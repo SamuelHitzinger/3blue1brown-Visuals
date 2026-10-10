@@ -178,3 +178,84 @@ test('submit-only repairs a failure in the final host validation', async () => {
   expect(contexts).toHaveLength(2);
   expect(JSON.stringify(contexts[1])).toContain('Final host validation failed.');
 });
+
+function referenceCall(sections: string[], id = 'read-1') {
+  const result = reply('', 'toolUse');
+  result.content = [{ type: 'toolCall', id, name: 'read_reference', arguments: { sections } }];
+  return result;
+}
+
+test('reference lookup is absent by default and existing validation tools stay unchanged', async () => {
+  const { runner, contexts } = await harness([reply('final')]);
+  let metrics: AgentRunMetrics | undefined;
+  expect(await runner.run({ ...base, validate: async () => {}, onMetrics: value => { metrics = value; } })).toBe('final');
+  const names = contexts[0].messages.flatMap(message => message.role === 'system' ? (message.toolsAdded ?? []).map(tool => tool.name) : []);
+  expect(names).toEqual(['validate_output']);
+  expect(metrics!.referenceCalls).toBe(0);
+  expect(metrics!.referenceReturnedChars).toBe(0);
+});
+
+test('opt-in reference lookup returns exact host sections and preserves explicit final review', async () => {
+  const library = { index: '# Index\r\nRead full.\r\n', full: '# Guide\r\nExact Unicode: π\r\n', timing: 'Timing section\n' };
+  const { runner, contexts } = await harness([referenceCall(['full', 'timing']), call('validate_output', 'scene'), reply('{"candidateId":"candidate-1"}')]);
+  let metrics: AgentRunMetrics | undefined;
+  const checked: string[] = [];
+  expect(await runner.run({ ...base, outputMode: 'validated-reference', referenceLibrary: library,
+    validate: async output => { checked.push(output); }, onMetrics: value => { metrics = value; } })).toBe('scene');
+  const names = contexts[0].messages.flatMap(message => message.role === 'system' ? (message.toolsAdded ?? []).map(tool => tool.name) : []);
+  expect(names).toEqual(['validate_output', 'read_reference']);
+  const result = contexts[1].messages.find(message => message.role === 'toolResult' && message.toolName === 'read_reference');
+  expect(result).toMatchObject({ isError: false, content: [{ type: 'text', text: library.full }, { type: 'text', text: library.timing }] });
+  expect(checked).toEqual(['scene', 'scene']);
+  expect(contexts).toHaveLength(3);
+  expect(metrics!.referenceCalls).toBe(1);
+  expect(metrics!.referenceReturnedChars).toBe(library.full.length + library.timing.length);
+  expect(JSON.stringify(metrics)).not.toContain('Exact Unicode');
+});
+
+test('unknown reference IDs return actionable errors without blocking later validation', async () => {
+  const { runner, contexts } = await harness([referenceCall(['constructor']), referenceCall(['timing'], 'read-2'), call('validate_output', 'scene'), reply('{"candidateId":"candidate-1"}')]);
+  expect(await runner.run({ ...base, outputMode: 'validated-reference', referenceLibrary: { timing: 'Timing rules.' }, validate: async () => {} })).toBe('scene');
+  const error = contexts[1].messages.find(message => message.role === 'toolResult' && message.toolName === 'read_reference');
+  expect(error).toMatchObject({ isError: true });
+  expect(JSON.stringify(error)).toContain('timing');
+  expect(JSON.stringify(error)).toContain('Unknown reference section');
+  const reads = contexts[2].messages.filter(message => message.role === 'toolResult' && message.toolName === 'read_reference');
+  expect(reads.at(-1)).toMatchObject({ isError: false, content: [{ type: 'text', text: 'Timing rules.' }] });
+});
+
+test('reference contents are snapshotted before the conversation can mutate the host map', async () => {
+  const library = { timing: 'Original timing rules.' };
+  const { runner, contexts } = await harness([call('validate_output', 'scene'), referenceCall(['timing']), reply('{"candidateId":"candidate-1"}')]);
+  expect(await runner.run({ ...base, outputMode: 'validated-reference', referenceLibrary: library,
+    validate: async () => { library.timing = 'Changed host rules.'; } })).toBe('scene');
+  const result = contexts[2].messages.find(message => message.role === 'toolResult' && message.toolName === 'read_reference');
+  expect(result).toMatchObject({ content: [{ type: 'text', text: 'Original timing rules.' }] });
+});
+
+test('reference output is bounded without aborting the completion protocol', async () => {
+  const { runner, contexts } = await harness([referenceCall(['large']), call('submit_output', 'scene')]);
+  let metrics: AgentRunMetrics | undefined;
+  expect(await runner.run({ ...base, outputMode: 'submit-only', referenceLibrary: { large: 'x'.repeat(256001) },
+    validate: async () => {}, onMetrics: value => { metrics = value; } })).toBe('scene');
+  const result = contexts[1].messages.find(message => message.role === 'toolResult' && message.toolName === 'read_reference');
+  expect(result).toMatchObject({ isError: true });
+  expect(JSON.stringify(result)).toContain('256000');
+  expect(metrics!.referenceReturnedChars).toBe(0);
+});
+
+test('reference call limit rejects excess reads while permitting final submission', async () => {
+  const batch = referenceCall(['timing'], 'r0');
+  batch.content.push(...Array.from({ length: 12 }, (_, index) => referenceCall(['timing'], `r${index + 1}`).content).flat());
+  const { runner, contexts } = await harness([batch, call('submit_output', 'scene')]);
+  let metrics: AgentRunMetrics | undefined;
+  expect(await runner.run({ ...base, outputMode: 'submit-only', referenceLibrary: { timing: 'rules' },
+    validate: async () => {}, onMetrics: value => { metrics = value; } })).toBe('scene');
+  const reads = contexts[1].messages.filter(message => message.role === 'toolResult' && message.toolName === 'read_reference');
+  expect(reads).toHaveLength(13);
+  expect(reads.filter(message => message.role === 'toolResult' && !message.isError)).toHaveLength(12);
+  expect(reads.at(-1)).toMatchObject({ isError: true });
+  expect(JSON.stringify(reads.at(-1))).toContain('limit');
+  expect(metrics!.referenceCalls).toBe(13);
+  expect(metrics!.referenceReturnedChars).toBe(60);
+});

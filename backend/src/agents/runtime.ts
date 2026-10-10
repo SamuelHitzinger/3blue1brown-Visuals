@@ -36,6 +36,10 @@ export interface AgentRunMetrics {
   providerCalls: number;
   turns: AgentTurnMetrics[];
   validations: AgentValidationMetrics[];
+  /** Executed lookup attempts, including rejected requests. */
+  referenceCalls?: number;
+  /** Exact section text characters returned by successful lookups. */
+  referenceReturnedChars?: number;
 }
 export interface AgentTask {
   systemPrompt: string;
@@ -44,6 +48,8 @@ export interface AgentTask {
   signal?: AbortSignal;
   images?: ImageContent[];
   outputMode?: 'text' | 'validated-reference' | 'submit' | 'submit-only';
+  /** Opt-in, host-owned section IDs and exact reference text; snapshotted per run. */
+  referenceLibrary?: Readonly<Record<string, string>>;
   /** Called once on success or failure; carries no prompt, source, credentials, or error text. */
   onMetrics?: (metrics: AgentRunMetrics) => void;
 }
@@ -53,6 +59,7 @@ export const AGENT_COMPLETION_INSTRUCTIONS: Record<NonNullable<AgentTask['output
   submit: '\n\nOutput completion protocol: validate_output is an optional nonterminal check. When your complete output is ready as your final answer, call submit_output with it, as the only tool call in that turn. A successful submission ends the task; errors are returned for repair. Do not submit a draft or repeat the source afterward. This replaces earlier final-output formatting and mandatory validate_output instructions only; all content and quality requirements still apply.',
   'submit-only': '\n\nOutput completion protocol: submit_output is the only available tool. It validates your complete final output and finishes the task on success. If validation fails, it returns errors so you can repair and resubmit. When satisfied with correctness and explanatory quality, call submit_output with the complete final output as the only tool call in that turn. Do not submit a draft or repeat the source afterward. This replaces earlier final-output formatting and mandatory validate_output instructions only; all content and quality requirements still apply.',
 };
+export const AGENT_REFERENCE_INSTRUCTIONS = '\n\nReference lookup: read_reference is additionally available to read exact host-provided reference sections by ID. Request 1 to 4 sections per call, at most 12 calls total. It only returns reference text; it never validates or finishes output. The output completion protocol still applies.';
 export interface AgentRunner { run(task: AgentTask): Promise<string> }
 
 /** One credential runtime, a fresh conversation for every script or scene. */
@@ -62,7 +69,8 @@ export class PiAgentRunner implements AgentRunner {
 
   async run(task: AgentTask): Promise<string> {
     const started = performance.now();
-    const metrics: AgentRunMetrics = { elapsedMs: 0, providerCalls: 0, turns: [], validations: [] };
+    const metrics: AgentRunMetrics = { elapsedMs: 0, providerCalls: 0, turns: [], validations: [], referenceCalls: 0, referenceReturnedChars: 0 };
+    const referenceLibrary = task.referenceLibrary === undefined ? undefined : Object.freeze({ ...task.referenceLibrary });
     const mode = task.outputMode ?? 'text';
     const isSubmission = mode === 'submit' || mode === 'submit-only';
     const controller = new AbortController();
@@ -89,7 +97,7 @@ export class PiAgentRunner implements AgentRunner {
       const settingsManager = SettingsManager.inMemory({ compaction: { enabled: false }, retry: { enabled: false, provider: { maxRetries: 0 } } });
       const resourceLoader = new DefaultResourceLoader({ cwd: this.config.agentDir, agentDir: this.config.agentDir, settingsManager,
         noExtensions: true, noSkills: true, noPromptTemplates: true, noThemes: true, noContextFiles: true,
-        systemPrompt: task.systemPrompt + completion, appendSystemPromptOverride: () => [] });
+        systemPrompt: task.systemPrompt + completion + (referenceLibrary ? AGENT_REFERENCE_INSTRUCTIONS : ''), appendSystemPromptOverride: () => [] });
       await resourceLoader.reload();
       const candidates = new Map<string, string>();
       const submissions = new Map<string, string>();
@@ -128,7 +136,26 @@ export class PiAgentRunner implements AgentRunner {
           } catch (error) { return { content: [{ type: 'text', text: validationMessage(error) }], details: {}, isError: true }; }
         },
       });
-      const customTools = task.validate ? [...(mode === 'submit-only' ? [] : [validationTool]), ...(isSubmission ? [submissionTool] : [])] : [];
+      const referenceTool = defineTool({ name: 'read_reference', label: 'Read reference sections',
+        description: 'Read exact reference text from the host-provided library. Request 1 to 4 known section IDs, or index to discover sections when available. Maximum 12 calls per task and 256000 returned characters per call. This is read-only and never validates or completes output.',
+        parameters: Type.Object({ sections: Type.Array(Type.String(), { minItems: 1, maxItems: 4 }) }),
+        async execute(_id, { sections }) {
+          metrics.referenceCalls = (metrics.referenceCalls ?? 0) + 1;
+          const fail = (text: string) => ({ content: [{ type: 'text' as const, text }], details: {}, isError: true });
+          if (metrics.referenceCalls > 12) return fail('Reference lookup call limit reached (12). Continue using the reference text already returned.');
+          const unknown = sections.filter(id => !referenceLibrary || !Object.hasOwn(referenceLibrary, id));
+          if (unknown.length) return fail(`Unknown reference section. Choose from: ${Object.keys(referenceLibrary ?? {}).join(', ') || '(no sections available)'}.`);
+          const texts = sections.map(id => referenceLibrary![id]!);
+          const returnedChars = texts.reduce((total, text) => total + text.length, 0);
+          if (returnedChars > 256000) return fail('Requested sections exceed the 256000-character response limit. Request fewer or smaller sections.');
+          metrics.referenceReturnedChars = (metrics.referenceReturnedChars ?? 0) + returnedChars;
+          return { content: texts.map(text => ({ type: 'text' as const, text })), details: {} };
+        },
+      });
+      const customTools = [
+        ...(task.validate ? [...(mode === 'submit-only' ? [] : [validationTool]), ...(isSubmission ? [submissionTool] : [])] : []),
+        ...(referenceLibrary ? [referenceTool] : []),
+      ];
       ({ session } = await createAgentSession({ modelRuntime: runtime, model, thinkingLevel: this.config.thinking,
         cwd: this.config.agentDir, agentDir: this.config.agentDir, settingsManager, resourceLoader,
         sessionManager: SessionManager.inMemory(), tools: customTools.map(tool => tool.name), customTools }));
