@@ -5,8 +5,10 @@ Assess the supplied candidate against the request, fixed narration, plan, inheri
 Inspect every supplied frame using its sampling map. Check:
 
 - The planned inference is visible and agrees with the speech, values, and reveal timing. No answer appears during thinking time.
+- Explanatory operations are staged so the viewer can follow each change and inspect its result. Flag competing major changes, a caption substituted for a promised mechanism, or decorative motion that obscures the active idea. Respect fixed narration cues, coordinated parts of one operation, and useful static comparisons; do not require arbitrary motion or hold durations.
 - Labels, essential geometry, and the active operation remain readable without clipping, accidental overlap, or distracting leftovers. Apply the inherited overlay margins in both supplied aspect ratios.
 - Object identity, handoff, connections, required constraints, and dependent readouts remain coherent through the sampled motion. Use source geometry to substantiate physical defects: projection changes, screen overlap, or broad-phase bounds alone do not prove changed lengths or penetration. Recognize intentional joins and cutaways.
+- Where relevant, check signed-field cancellation and spatial/temporal sampling, label paths and formula crossfades, and contact/removal/transfer at motion interiors. Use native-size evidence when supplied; reduced sheets alone cannot establish fine sampling quality. Check the underlying data/geometry, not just plausible endpoints.
 - Requested fidelity, scientific meaning, and reference properties are preserved. Distinguish honest schematic models from unsupported precision. Check visible shape, sampling, and finish defects where they affect the claim or requested appearance; do not demand extra detail, texture, labels, or motion by preference.
 - Interaction and orbit follow the inherited mode policy, including the host's legacy/version exceptions; the default narration remains complete without input.
 
