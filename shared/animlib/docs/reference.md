@@ -86,8 +86,9 @@ There is one authoring style: sequential `play(...)` and `wait(...)`. Multiple
 animations in a single `play` run together. Explicit timestamps stay internal.
 
 The application demos cover linear algebra, organic chemistry, and
-computer algorithms. Matrices, molecules, arrays, and graphs belong to application
-helpers built from animlib's shapes, text, paths, meshes, and groups.
+computer algorithms. Matrices, arrays, graphs, and molecular bonds are assembled
+from shapes, text, paths, meshes, and groups. Coordinate-centered molecular beads
+also have a dedicated `molecule` builder; supplied GLB assets use `model`.
 
 ### Decisions from the interview
 
@@ -378,6 +379,12 @@ Builders are synchronous and describe a finite animation. Ordinary variables,
 loops, conditionals, and helper functions are supported. There are no sleeps,
 timers, DOM operations, network requests, or per-frame mutation loops in scene code.
 
+Scene options are `mode: '2d' | '3d'`, `end: 'hold' | 'advance'`, an optional
+registered `audio` ID, `orbit`, a palette-token `background`, and `lighting`
+(`'studio'` or the lighting object documented below). Set `orbit: false` explicitly
+when viewer rotation is unwanted; 3D mode otherwise enables whole-scene orbit by
+default. The application may impose stricter controls/orbit rules than the library.
+
 ### Local timing
 
 The cursor starts at zero. A `play` occupies a duration and advances the cursor by
@@ -410,7 +417,9 @@ start of the interval. Scene-builder calls never draw intermediate frames.
 
 Basic creation methods are `circle`, `sphere`, `rectangle`, `line`, `arrow`,
 `path`, `text`, `latex`, `mesh`, and `group`. For spatial geometry, use
-`surface`, `parametricSurface`, `box`, `cylinder`, `cone`, `torus`, and `tube`.
+`surface`, `parametricSurface`, `box`, `cylinder`, `cone`, `torus`, `tube`,
+`line3D`, and `arrow3D`. Use `molecule` for batched coordinate-centered beads
+and `model` for registered static GLB assets.
 All take stable IDs. Groups supply parent transforms and operate on their children
 together. Surface callbacks run during scene compilation and produce plain mesh data.
 
@@ -518,8 +527,9 @@ animation or reactive binding targets.
   Sample coverage is averaged with normalized full-coverage opacity at every quality,
   including on dark receiver colors.
 
-Only opaque world-space **mesh and sphere fills** cast, including generated solids
-and surfaces, final morphed/deformed triangles, and group transforms. Unlit meshes
+Only opaque world-space **mesh, sphere, and imported-model fills** cast, including generated solids
+and surfaces, final morphed/deformed triangles, and group transforms. Alpha-masked
+model primitives do not cast. Unlit meshes
 can still cast. Strokes, labels, billboards, screen objects, viewport-offset geometry,
 translucent fills/textures and members of translucent isolated groups do not cast.
 `castShadow: false` on an element or `s.group(id, children, {castShadow: false})`
@@ -790,6 +800,57 @@ vertices and `2 * (n - 1) * r` triangles; two caps add `2 * (r + 1)` vertices
 and `2 * r` triangles. A closed tube uses `n * r` vertices and `2 * n * r`
 triangles. More radial segments round the cross-section; more centerline samples
 resolve bends. Keep both modest for interactive scenes.
+
+### Molecular coordinate display
+
+`s.molecule(id, { positions, radius, origin?, detail?, material?, ...style })`
+builds coordinate-centered display beads as batched meshes and returns one
+ordinary group handle. It is also available on a view builder. Each call has
+one display radius and color; use separate calls for differently colored chains
+or independently moving parts, with a shared origin and uniform scale.
+
+```js
+const protein = s.molecule('protein', {
+  positions: [0, 0, 0, 3.8, 0.2, 0], // illustrative XYZ sites, not deposited data
+  radius: 1.5,
+  origin: [0, 0, 0],
+  detail: 1,
+  scale: 0.2,
+  fill: Color.GOLD,
+  material: { roughness: 0.7, specular: 0.2 },
+});
+s.play(protein.rotateTo([0, 0.8, 0]), { duration: 2 });
+s.keep(protein);
+```
+
+`positions` is a nonempty packed XYZ number array for 1–10,000 sites, not an
+array of vectors. `radius` is required, finite and positive, at most 1,000,000.
+`origin` defaults to `[0,0,0]` and is subtracted before group transforms.
+Coordinates, origin and resulting bead vertices must remain within ±1,000,000.
+`detail: 0` (default) uses 8 triangular faces per site; `1` uses 32. Smooth
+radial normals affect lighting, while silhouettes remain polygonal.
+
+The group supports position, rotation, uniform scale, opacity, viewport offset,
+space and shadow casting. Fill, stroke, stroke width/profile and optional material
+are applied to its mesh children. Children have reserved IDs `id/batch-N`;
+individual beads are not separate handles. The molecule constructor does not
+accept per-site colors, bonds, textures or atom-specific radii. Use explicit
+geometry or separate batches when those are needed. Keep/retrieve the group
+across scenes as with any other group.
+
+Each batch respects the 20,000-vertex/triangle mesh limits; aggregate geometry,
+source-size and compilation-time limits still apply. Choose supplied sites and
+detail to fit those budgets. Display radii and subsampling are schematic;
+preserve source provenance and identify omissions rather than claiming atomic
+accuracy from bead density alone.
+
+`importPDB` and `createMolecularEnvelope` are host exports of `animlib/core`,
+not scene-builder methods or VM globals. The host can supply prepared coordinates
+or a finished envelope mesh; scene source cannot fetch structures or run those
+preprocessors. Envelope vertices already subtract their recorded origin: apply
+the common display scale once and do not center them again. Envelopes are
+smoothed display surfaces, not measured electron density or inferred bonds.
+The separate molecular guide documents host preparation and provenance.
 
 ### Curved paths and organic shapes
 
@@ -1066,9 +1127,11 @@ GPU handles are rebuilt after recovery;
 geometry unused by the current frame is released. See [performance](performance.md)
 for measurements and remaining limits.
 
-Common animatable properties include position, rotation, scale, opacity, fill,
-stroke, stroke width, and geometry. Elements expose actions such as `moveTo`,
-`rotateTo`, `scaleTo`, `fadeIn`, `fadeOut`, `animate`, and `morphTo`.
+`animate` accepts position, rotation, uniform scalar scale, opacity, fill,
+stroke, stroke width, and viewport offset. Geometry changes use `morphTo`,
+fixed-topology `s.deform`, or the supported reactive properties below; construction
+parameters are not ordinary animation properties. Elements also expose `moveTo`,
+`rotateTo`, `scaleTo`, `fadeIn`, `fadeOut`, and `countTo` for named formula numbers.
 
 ```js
 s.play(dot.animate({ scale: 1.5, fill: Color.WHITE }), { duration: 0.6 });
@@ -1587,8 +1650,9 @@ export default scene({}, s => {
 
 Left-button dragging rotates only the view where the drag started, even when the
 pointer leaves it. Set `orbitHitTest: "geometry"` alongside `orbit: true` to require
-a hit on a visible sphere, circle, rectangle, or triangle mesh before starting
-orbit. Standalone text, paths, lines and empty space do not start rotation;
+a hit on a visible sphere, circle, rectangle, triangle mesh, or imported model before starting
+orbit. Imported models use primitive bounding boxes, so gaps inside those boxes may
+also start orbit. Standalone text, paths, lines and space outside pickable geometry do not start rotation;
 billboard labels stay upright and may sit over pickable model surfaces. Keep
 explanatory text outside the model view. Omit this option for legacy region-wide
 orbit. Pan gestures remain available across the region. The setting is saved in
@@ -1738,11 +1802,12 @@ startup has a separate timeout; a failed worker can be recreated on a later
 submission. These limits protect the scene-building step; they are not a complete
 budget for subsequent TeX layout, tessellation, or GPU allocation.
 
-Current data limits include 256 KB per source, 100 scenes, 2,000 object IDs per
+Current data limits include 256,000 JavaScript string characters per source,
+100 scenes, 2,000 object IDs per
 builder, 100 controls, 32 view regions, 10,000 animation tracks, and a 24-hour visual timeline.
 SVG path data is limited to 20,000 characters and 20,000 normalized control
 points per path. Point arrays are limited to 20,000 entries; added scene geometry
-has a 100,000-point budget, including SVG path control points.
+has a 100,000-point budget, including mesh vertices and SVG path control points.
 The VM boundary validates finite numbers, geometry sizes, mesh indices, object
 lifetimes, and group references. The library intentionally does not expose
 arbitrary browser callbacks in the animation data.
@@ -2050,10 +2115,12 @@ This implementation targets modest explanatory scenes. It does not establish a
 large-scene performance guarantee. TeX layout is cached, and bounded caches reuse
 parsed paths, curve tessellations, contour triangulations, and morph correspondence
 across evaluated frames. Object transforms are prepared once per element, and
-vertex data is assembled directly
-in typed arrays. Vertex generation/upload and timeline evaluation still happen
-each frame. Selective reconstruction and GPU-side animation are possible
-improvements after measuring real scenes.
+vertex data is assembled directly in typed arrays. Eligible opaque geometry is
+retained in indexed GPU buffers; matching spheres and round bonds/arrows share
+geometry and compatible draws can be instanced. Camera and object transforms
+update uniforms. Transparent geometry, morphs, changing geometry/style and other
+fallback cases still use CPU processing. Timeline evaluation continues per frame;
+retention is not a guarantee that every scene avoids tessellation or uploads.
 
 Opaque meshes have depth testing. Translucent world geometry is sorted back to front
 per triangle, including sphere surfaces and round strokes, using the current camera

@@ -20,6 +20,10 @@ Plan speech and visual evidence together. In existing scene fields, specify the 
 
 Speech should locate the relevant object or relation and explain why the observation matters: identify what “this” refers to before asking viewers to inspect it. Teach unfamiliar encodings before drawing conclusions from them. Avoid reading every visible detail aloud, but do not hide the logical bridge only in animator notes. A caption repeating the conclusion is not evidence for it. Preserve relevant identities and reveal order across scenes. Specify necessary model/analogy limits where a picture could imply more than the argument supports.
 
+Keep an object's meaning, ID, and semantic color consistent across scenes and representations; explain how an old representation maps to a new one. Specify the example values, geometry, units, and relationships needed to support each claim. Moving geometry and its dependent labels or values must express the same quantities. Tie each planned operation and reveal to the corresponding spoken reasoning, including what must remain hidden until confirmation.
+
+Plan reusable objects for their later uses before introducing them. In each shared entity's `meaning`, name the later beat IDs and necessary relationships: which parts move together or independently, stay connected, or preserve rigid lengths. Put initial construction needs in the introducing scene's `visualDescription`, continuing structure in `endsWith` and appropriate `carry` IDs, and repeat relevant requirements in the scenes that use them. Use existing fields; for Markdown-only output, use the introducing beat's `Content needed:` or `Notes:`. Specify observable requirements and intentional changes without revealing later results early; leave their implementation to the scene agent.
+
 ## Participation and pacing
 
 Invite a prediction, comparison, construction, or explanation when the viewer has enough information to attempt it. Give a bounded task, then confirm with reasoning. Questions and pauses have no quota. Keep answers and new information out of thinking time, including visual labels and highlights that give the answer away.
@@ -30,7 +34,9 @@ Use precise, connected, conversational speech and clear referents. Respect confu
 
 ## Viewing mode
 
-Use `classic` when the field is absent. In this mode, classic scenes use empty `interactions` arrays; interactive scenes may plan meaningful supported controls, within the host's limits. Controls should vary something that teaches the idea; the narrated default must remain complete without input. Playback controls and reflection questions work in either mode. Keep controls in planning metadata, not speech.
+Use `classic` when `videoMode` is absent. Classic scenes have empty `interactions` arrays. Interactive scenes may plan 0–2 supported sliders, toggles, or selects when varying a quantity teaches the idea; no control is required. Specify each control's ID, type, and label; put driven quantities, range/options, and dependent geometry/readouts in `drives`, and the intended discovery in `discover`. The narrated default must remain complete without input. Playback controls and reflection questions work in either mode. Keep controls in planning metadata, not speech.
+
+Choose 2D or 3D for the relationship being explained and record the choice and its explanatory reason in each scene's `view` field. Neither viewing mode requires 3D. Describe meaningful representation changes in `visualDescription`; do not require a return to 3D when the explanation works in 2D.
 
 ## Output contract
 
