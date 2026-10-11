@@ -22,7 +22,7 @@ describe('imported model native WebGPU pixels',()=>{
  beforeAll(async()=>{
   for(const [name,value] of Object.entries(globals))vi.stubGlobal(name,value);
   vi.stubGlobal('ResizeObserver',class{observe(){}disconnect(){}});vi.stubGlobal('devicePixelRatio',1);
-  gpu=create(['backend=vulkan']);const adapter=await gpu.requestAdapter();if(!adapter)throw new Error('Native Vulkan adapter required');device=await adapter.requestDevice();format=gpu.getPreferredCanvasFormat();
+  gpu=create([]);const adapter=await gpu.requestAdapter();if(!adapter)throw new Error('Native WebGPU adapter required');device=await adapter.requestDevice();format=gpu.getPreferredCanvasFormat();
   device.addEventListener('uncapturederror',e=>errors.push(e.error.message));target=device.createTexture({size:[width,height],format,usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.COPY_SRC});
   vi.stubGlobal('navigator',{gpu:{requestAdapter:async()=>({requestDevice:async()=>device}),getPreferredCanvasFormat:()=>format}});
   const canvas={width,height,style:{},getBoundingClientRect:()=>({width,height}),getContext:(kind:string)=>{if(kind!=='webgpu')throw new Error('Unexpected backend fallback');return {configure(){},unconfigure(){},getCurrentTexture:()=>target};},addEventListener(){},removeEventListener(){}} as unknown as HTMLCanvasElement;

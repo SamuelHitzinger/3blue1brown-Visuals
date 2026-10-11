@@ -7,6 +7,7 @@ This is the maintainer map of active instructions. It is not injected into model
 | Canonical source | Owns | Used by |
 | --- | --- | --- |
 | [guidance.md](../backend/prompts/guidance.md) | Audience-dependent teaching, visual/explanation cohesion, reusable-object planning, narration, pauses, Markdown script format | Lesson author and editorial reviewer |
+| [scene-request-guidance.md](../backend/prompts/scene-request-guidance.md) | One contextual scene inserted into an existing lesson | Inserted-scene author and editorial reviewer, with shared capability and viewing-mode sections from guidance |
 | [scene-craft.md](../backend/prompts/scene-craft.md) | Visual implementation, continuity, layout, motion, readability, Classic/Interactive policy and saved-job compatibility | Scene author; verification and repairs inherit the author prompt |
 | [story-review.md](../backend/prompts/story-review.md) | Editorial checks and review response format | Editorial reviewer |
 | [scene-verify.md](../backend/prompts/scene-verify.md), [scene-repair.md](../backend/prompts/scene-repair.md) | First-pass visual verification, issue classification, and bounded repair | Scene verification gate and targeted scene repair |
@@ -20,7 +21,7 @@ Code owns machine-readable contracts: `PLANNING_CONTRACT` in `planning.ts` speci
 
 ## Assembly and precedence
 
-`agents/prompts.ts` loads named runtime assets. `buildStorylineMessages` loads only `guidance.md`. The lesson author adds the code-owned planning envelope. The editorial reviewer receives those same rules plus `story-review.md`. Guidance includes a concise planning-level capability summary for feasibility review and the minimal mode-dependent planning metadata; detailed APIs and interaction implementation belong to the reference and scene craft. No separate capabilities, viewing-mode, or animation-quality file is appended. Keep the embedded capability summary consistent with the installed reference when capabilities change.
+`agents/prompts.ts` loads named runtime assets. `buildStorylineMessages` loads `guidance.md` for full lessons. For contextual scene insertion it uses `scene-request-guidance.md` plus the capability and viewing-mode sections extracted from `guidance.md`, without whole-lesson pacing targets. The lesson author adds the code-owned planning envelope. The editorial reviewer receives those same rules plus `story-review.md`. Guidance includes a concise planning-level capability summary for feasibility review and the minimal mode-dependent planning metadata; detailed APIs and interaction implementation belong to the reference and scene craft. No separate capabilities, viewing-mode, or animation-quality file is appended. Keep the embedded capability summary consistent with the installed reference when capabilities change.
 
 The scene author receives the measured narration/handoff contract, `scene-craft.md`, and the authoring API reference. Its input includes the requested mode, approved scene plan, neighboring context, and evaluated previous frame. The reference extractor retains authoring sections verbatim, including molecular coordinate display, and omits host/player integration sections and engine internals; an unexpected heading fails closed until its coverage is reviewed. Verification and targeted repair inherit that assembled author prompt and append only their respective stage checklist. Do not maintain a second handwritten API cheat sheet.
 
@@ -36,7 +37,7 @@ The standard backend does not load `scenegen/prompts/planning.md` or `scenegen/p
 
 ## Validation and snapshots
 
-For newly authored lessons, plan validation rejects controls in Classic mode. Compiled scene validation rejects Classic controls and main/subview orbit, and rejects unplanned drag/custom input behaviors in either mode. Interactive scenes must implement exactly the planned controls. Authored camera animation and passive supported behavior are still allowed. Existing timing, audio, palette, identity, source-name, carry/cleanup, and view checks remain in force.
+All new app jobs normalize to Interactive before persistence and generation, including requests that omit the mode or send Classic. There is no viewing-mode selector. Saved jobs retain their original policy; compatibility plan validation rejects controls in Classic mode. Compiled scene validation rejects Classic controls and main/subview orbit, and rejects unplanned drag/custom input behaviors in either mode. Interactive scenes must implement exactly the planned controls. Authored camera animation and passive supported behavior are still allowed. Existing timing, audio, palette, identity, source-name, carry/cleanup, and view checks remain in force.
 
 These checks do not prove mathematical correctness, useful control behavior, visual readability, or teaching quality. Editorial review evaluates the planned explanation before paid speech. Newly generated scenes also pass the first-render verification gate before any targeted visual repair. Compilation and editorial approval do not substitute for inspecting a rendering. See [agent operation](agents.md).
 

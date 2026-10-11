@@ -1,4 +1,5 @@
 import { ModelStore } from './model-store.js';
+import type { AssetGeometryResolver } from './asset-types.js';
 import { AudioClock } from "./audio.js";
 import { ControlOverlay } from "./controls.js";
 import { CanvasRenderer } from "./renderer.js";
@@ -28,6 +29,7 @@ export class Player {
   private sampled?: { source: CompiledScene; bindings: CompiledScene['reactiveBindings']; time: number; snapshot: CompiledScene };
   private listeners = new Set<(state: PlayerState) => void>();
   private sceneId: string | null = null;
+  private sceneBarriers = new Set<string>();
   private time = 0;
   private status: PlayerState["status"] = "empty";
   private error?: string;
@@ -47,11 +49,13 @@ export class Player {
     const palette = paletteResolver(options.palette).palette;
     this.palette = palette;
     this.models = new ModelStore(options.assets);
-    this.renderer = new CanvasRenderer(options.canvas, palette, this.models);
+    const assetGeometry: AssetGeometryResolver = { resolve:ref=>this.sequence.assetGeometry.resolve(ref), resolveImage:ref=>this.sequence.assetGeometry.resolveImage(ref) };
+    this.renderer = new CanvasRenderer(options.canvas, palette, assetGeometry, this.models);
     this.behaviors = new BehaviorRuntime(options.behaviors);
-    this.input = new CanvasInput(options.canvas, this.behaviors, view => this.renderer.interactionSnapshot(view), () => this.invalidateFrame());
+    this.input = new CanvasInput(options.canvas, this.behaviors, view => this.renderer.interactionSnapshot(view), () => this.invalidateFrame(), { resolve:ref=>this.sequence.assetGeometry.resolve(ref) });
     this.audio = new AudioClock(Object.fromEntries(Object.entries(options.assets??{}).filter(([,a])=>a.kind==='audio')));
     this.sequence = new SceneSequence({
+      modelAssets: options.modelAssets,
       models: this.models.metadata,
       palette,
       seed: options.seed,
@@ -120,7 +124,7 @@ export class Player {
     if (!main || !element) return;
     const snapshot = element.view === undefined ? main : this.getInteractionSnapshot(element.view);
     if (!snapshot) return;
-    const settings = { ...options, width: snapshot.width, height: snapshot.height, camera: snapshot.camera, palette: this.displayPalette ?? this.palette };
+    const settings = { ...options, assetGeometry:this.sequence.assetGeometry, width: snapshot.width, height: snapshot.height, camera: snapshot.camera, palette: this.displayPalette ?? this.palette };
     switch (options.space ?? 'screen') {
       case 'local': return getLocalBounds(snapshot.frame, id, settings);
       case 'world': return getWorldBounds(snapshot.frame, id, settings);
@@ -305,6 +309,7 @@ export class Player {
     if (this.rendererError) throw this.rendererError;
     if (!this.sceneId || this.status === "playing") return;
     const scene = this.currentScene()!;
+    if (this.time >= scene.duration && this.sceneBarriers.has(this.sceneId)) return;
     if (this.time >= scene.duration && scene.duration > 0) this.time = 0;
     const generation = ++this.playbackGeneration;
     this.error = undefined;
@@ -342,7 +347,7 @@ export class Player {
       if (this.time >= scene.duration) {
         this.stopClock();
         const next = this.currentIndex() + 1;
-        if (scene.options.end === "advance" && next < this.sequence.sources.length) {
+        if (scene.options.end === "advance" && !this.sceneBarriers.has(this.sceneId!) && next < this.sequence.sources.length) {
           this.input.cancel();
           this.sceneId = this.sequence.sources[next].id;
           this.time = 0;
@@ -358,6 +363,12 @@ export class Player {
       }
       void this.refresh();
     });
+  }
+
+  /** Hold these scene ends before advancing or starting the next audio asset. */
+  setSceneBarriers(ids: string[]): void {
+    this.assertAlive();
+    this.sceneBarriers = new Set(ids);
   }
 
   pause(): void {

@@ -3,9 +3,12 @@ import { SourceCompiler } from "./compiler-client.js";
 import { evaluateScene } from "./timeline.js";
 import { paletteResolver } from "./palette.js";
 import { mergeReactiveUpdates } from './reactive.js';
+import { SceneAssets } from './scene-assets.js';
+import type { AssetRegistry } from './asset-types.js';
 import type { ColorPalette, CompiledScene, ControlValue, Frame, SceneSource, Submission, SubmitResult } from "./types.js";
 
 export interface SequenceOptions {
+  modelAssets?: AssetRegistry;
   models?: import("./types.js").CompileInput["models"];
   palette?: ColorPalette;
   seed?: number;
@@ -26,8 +29,10 @@ export class SceneSequence {
   private queue: Promise<unknown> = Promise.resolve();
   private compiler = new SourceCompiler();
   private disposed = false;
+  readonly assetGeometry: SceneAssets;
   constructor(private options: SequenceOptions = {}) {
     this.options = { ...options, palette: paletteResolver(options.palette).palette };
+    this.assetGeometry = new SceneAssets(options.modelAssets);
   }
 
   index(id: string): number {
@@ -53,7 +58,7 @@ export class SceneSequence {
           const candidate = await this.reconstruct(this.sources, this.values);
           this.compiled = candidate.compiled; this.values = candidate.values;
           scene = this.compiled[index];
-        } finally { this.compiler.retain(this.compiled); }
+        } finally { this.compiler.retain(this.compiled); this.assetGeometry.retain(this.compiled); }
       }
       return this.sampleScene(scene, time);
     });
@@ -74,10 +79,21 @@ export class SceneSequence {
   }
   private async reconstruct(sources: SceneSource[], values: Map<string, Record<string, ControlValue>>, prefix: CompiledScene[] = [], outgoing?: Frame) {
     const compiled: CompiledScene[] = prefix.slice();
+    for (const scene of compiled) this.assetGeometry.prepare(scene);
     let previous: Frame | undefined = sources.length > prefix.length ? outgoing ?? (compiled.length ? evaluateScene(await this.sampleScene(compiled.at(-1)!, compiled.at(-1)!.duration), compiled.at(-1)!.duration) : undefined) : undefined;
     for (const source of sources.slice(prefix.length)) {
       try {
-        const scene = await this.compiler.compile(source.source, { models: this.options.models, previous, controls: values.get(source.id), seed: this.options.seed ?? 1, palette: this.options.palette }, this.options);
+        if (source.handoffFrom !== undefined) {
+          const index = source.handoffFrom === null ? -1 : sources.findIndex(s => s.id === source.handoffFrom);
+          if (source.handoffFrom !== null && (index < 0 || index >= compiled.length)) throw new Error(`Invalid handoff scene: ${source.handoffFrom}`);
+          // Reactive control updates supply the changed prefix's sampled frame;
+          // its temporary compiled copy does not own a callback runtime.
+          previous = index < 0 ? undefined : outgoing && index === prefix.length - 1 ? outgoing
+            : evaluateScene(await this.sampleScene(compiled[index], compiled[index].duration), compiled[index].duration);
+        }
+        const scene = await this.compiler.compile(source.source, { models: this.options.models, assetCatalog: this.options.modelAssets?.catalog, previous, controls: values.get(source.id), seed: this.options.seed ?? 1, palette: this.options.palette }, this.options);
+        if (source.audioId !== undefined) scene.options.audio = source.audioId;
+        this.assetGeometry.prepare(scene);
         await this.options.prepare?.([scene]);
         if (this.disposed) throw new Error("Scene sequence is disposed");
         compiled.push(scene); previous = evaluateScene(await this.sampleScene(scene, scene.duration), scene.duration);
@@ -117,7 +133,7 @@ export class SceneSequence {
         return { ok: true, revision: this.revision, diagnostics: [] };
       } catch (error) {
         return { ok: false, revision: this.revision, diagnostics: [error instanceof SceneCompileError ? error.diagnostic : { severity: "error", code: "SUBMISSION", message: error instanceof Error ? error.message : String(error) }] };
-      } finally { this.compiler.retain(this.compiled); }
+      } finally { this.compiler.retain(this.compiled); this.assetGeometry.retain(this.compiled); }
     });
   }
   setControl(sceneId: string, id: string, value: ControlValue): Promise<void> {
@@ -149,12 +165,13 @@ export class SceneSequence {
           const candidate = await this.reconstruct(this.sources, values, control.reactive ? this.compiled.slice(0, index) : []);
           this.compiled = candidate.compiled; this.values = candidate.values;
         }
-      } finally { this.compiler.retain(this.compiled); }
+      } finally { this.compiler.retain(this.compiled); this.assetGeometry.retain(this.compiled); }
     });
   }
 
   dispose(): void {
     this.disposed = true;
     this.compiler.dispose();
+    this.assetGeometry.dispose();
   }
 }

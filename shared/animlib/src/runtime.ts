@@ -1,12 +1,33 @@
+import { createSampledState } from './diagrams/sampled-state.js';
+import { createNucleicBuilders } from './nucleic-structures.js';
+import { createNucleicProcessingBuilders } from './nucleic-processing.js';
+import { createNucleicTranscriptionCycleBuilders } from './nucleic-transcription-cycle.js';
+import { createNucleicTranslationBuilders } from './nucleic-translation.js';
+import { createPeptideBuilders } from './peptide-motion.js';
 import type { AnimationAction, CameraState, CompileInput, CompiledScene, ControlDefinition, ControlValue, ElementHandle, ElementProps, ElementState, ElementStyle, Geometry, ReactiveDependency, ReactiveProperties, ReactiveUpdate, SceneContext, SceneOptions, SliderHandle, SliderOptions, Vec2, Vec3, ViewState } from "./types.js";
-import type { createSurfaceBuilders } from "./surfaces.js";
-import type { createSolidBuilders } from "./solids.js";
-import type { createMoleculeBuilders } from './molecules.js';
+import { createSurfaceBuilders } from "./surfaces.js";
+import { createSolidBuilders } from "./solids.js";
+import { createMoleculeBuilders } from './molecules.js';
+import { createAssetBuilders } from './asset-builders.js';
+import { createMolecularBackboneBuilders } from './molecular-backbone.js';
+import { createCoordinateBuilders } from './diagrams/coordinates.js';
+import { createGraphAlgorithms, createGraphBuilders } from './diagrams/graphs.js';
+import { createCollectionBuilders } from './diagrams/collections.js';
+import { createCompactQueueBuilders } from './diagrams/compact-queue.js';
 
 type MeshBuilders = ReturnType<typeof createSurfaceBuilders> & ReturnType<typeof createSolidBuilders> & ReturnType<typeof createMoleculeBuilders>;
+type DomainFactories = {createCompactQueueBuilders: typeof createCompactQueueBuilders; createNucleicTranslationBuilders: typeof createNucleicTranslationBuilders; createNucleicTranscriptionCycleBuilders: typeof createNucleicTranscriptionCycleBuilders; createNucleicProcessingBuilders: typeof createNucleicProcessingBuilders; createPeptideBuilders: typeof createPeptideBuilders; createSampledState: typeof createSampledState; createAssetBuilders: typeof createAssetBuilders; createCoordinateBuilders: typeof createCoordinateBuilders; createGraphAlgorithms: typeof createGraphAlgorithms; createGraphBuilders: typeof createGraphBuilders; createCollectionBuilders: typeof createCollectionBuilders; createMolecularBackboneBuilders: typeof createMolecularBackboneBuilders; createNucleicBuilders: typeof createNucleicBuilders};
 
 /** Self-contained on purpose: the function is installed inside QuickJS, never eval'd by the host. */
-export function buildScene(options: SceneOptions, builder: (context: SceneContext) => void, input: CompileInput = {}, installReactive?: (update: (values: Record<string, ControlValue>, changed: string[], time?: number) => ReactiveUpdate[]) => void, meshBuilders?: MeshBuilders): CompiledScene {
+export function buildScene(options: SceneOptions, builder: (context: SceneContext) => void, input: CompileInput = {}, installReactive?: (update: (values: Record<string, ControlValue>, changed: string[], time?: number) => ReactiveUpdate[]) => void, meshBuilders: MeshBuilders = {...createSurfaceBuilders(), ...createSolidBuilders(), ...createMoleculeBuilders()}, domainFactories: DomainFactories = {createCompactQueueBuilders, createNucleicTranslationBuilders, createNucleicTranscriptionCycleBuilders, createNucleicProcessingBuilders, createPeptideBuilders, createSampledState, createAssetBuilders, createCoordinateBuilders, createGraphAlgorithms, createGraphBuilders, createCollectionBuilders, createMolecularBackboneBuilders, createNucleicBuilders}): CompiledScene {
+  const algorithms = domainFactories.createGraphAlgorithms();
+  const molecular = domainFactories.createMolecularBackboneBuilders(meshBuilders);
+  const nucleic = domainFactories.createNucleicBuilders(molecular);
+  const processing = domainFactories.createNucleicProcessingBuilders();
+  const transcriptionCycle = domainFactories.createNucleicTranscriptionCycleBuilders();
+  const translation = domainFactories.createNucleicTranslationBuilders();
+  const peptide = domainFactories.createPeptideBuilders();
+  const assets = domainFactories.createAssetBuilders(input.assetCatalog);
   const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value));
   const vector = (value: number[] = [0, 0, 0]): Vec3 => [value[0] ?? 0, value[1] ?? 0, value[2] ?? 0];
   const rotation = (value: number | number[] = 0): Vec3 => typeof value === "number" ? [0, 0, value] : vector(value);
@@ -79,6 +100,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
   const bindings: NonNullable<CompiledScene["bindings"]> = [];
   const callbacks: { target: string; slot?: number; controls: string[]; dependencies: ReactiveDependency[]; time?: true; callback: (...values: number[]) => ReactiveProperties; keys?: string[] }[] = [];
   const reactiveHandles = new Set<SliderHandle>();
+  const elementHandles = new WeakMap<ElementHandle, string>();
   const timeHandle = Object.freeze({ time: true as const, [Symbol.toPrimitive]() { throw new Error("Read s.time through a binding"); } });
   let building = true;
   let cursor = 0;
@@ -93,7 +115,32 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     return [...new Set(result)];
   };
 
-  const handle = (id: string): ElementHandle => ({
+  const validateIds = (ids: readonly string[]): void => {
+    const planned = new Set<string>();
+    for (const id of ids) {
+      idCheck(id);
+      if (used.has(id) || planned.has(id)) throw new Error(`Duplicate element ID: ${id}`);
+      planned.add(id);
+    }
+    if (used.size + planned.size > 2000) throw new Error("Scene element limit exceeded (2000)");
+  };
+  const validateGroup = (children: readonly ElementHandle[], newIds: readonly string[] = []): string[] => {
+    const childIds = Array.from(children, child => {
+      if (!child || elementHandles.get(child) !== child.id) throw new Error("Groups require handles from this scene");
+      return child.id;
+    });
+    if (new Set(childIds).size !== childIds.length) throw new Error("Duplicate group child handle");
+    for (const child of childIds) if (states.get(child)?.view !== currentView) throw new Error("Groups must contain elements from the same view");
+    for (const child of childIds) {
+      descendants(child);
+      if (groups.has(child)) throw new Error(`Element ${child} already has a parent group`);
+    }
+    validateIds(newIds);
+    return childIds;
+  };
+
+  const handle = (id: string): ElementHandle => {
+    const result: ElementHandle = {
     id,
     animate: properties => {
       const normalized = { ...properties };
@@ -107,22 +154,31 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     scaleTo: scale => ({ ids: [id], type: "animate", properties: { scale } }),
     fadeIn: () => ({ ids: [id], type: "animate", properties: { opacity: 1 }, fromOpacity: 0 }),
     fadeOut: () => ({ ids: [id], type: "animate", properties: { opacity: 0 } }),
-    morphTo: (geometry, morphOptions = {}) => { numericFormat(geometry.numberFormat);return { ids: [id], type: "morph", geometry: clone(geometry), map: morphOptions.map }; },
+    morphTo: (geometry, morphOptions = {}) => { if(geometry.asset || descendants(id).some(id=>states.get(id)?.geometry.asset)) throw new Error('Referenced model assets cannot morph'); numericFormat(geometry.numberFormat);return { ids: [id], type: "morph", geometry: clone(geometry), map: morphOptions.map }; },
     countTo: values => ({ ids: [id], type: "numbers", values: clone(values) }),
-  });
+    };
+    elementHandles.set(result, id);
+    return result;
+  };
 
   const add = (kind: Geometry["kind"], id: string, props: ElementProps = {}, internal = false): ElementHandle => {
-    if (!internal) idCheck(id);
-    if (used.has(id)) throw new Error(`Duplicate element ID: ${id}`);
-    if (used.size >= 2000) throw new Error("Scene element limit exceeded (2000)");
+    if (!internal) validateIds([id]);
+    else {
+      if (used.has(id)) throw new Error(`Duplicate element ID: ${id}`);
+      if (used.size >= 2000) throw new Error("Scene element limit exceeded (2000)");
+    }
     used.add(id);
-    const { position, rotation: r, scale, opacity, fill, stroke, strokeWidth, strokeProfile, space, castShadow, billboard, billboardOffset, viewportOffset, ...geometry } = props;
+    const { position, rotation: r, scale, opacity, fill, stroke, strokeWidth, strokeProfile, strokeStart, strokeEnd, dashArray, dashOffset, space, castShadow, billboard, billboardOffset, viewportOffset, ...geometry } = props;
     numericFormat(geometry.numberFormat);
     const element: ElementState = {
       id, geometry: { kind, ...clone(geometry) }, position: vector(position), rotation: rotation(r),
       scale: scale ?? 1, opacity: opacity ?? 1, fill: fill === undefined ? (kind === "line" || kind === "arrow" ? "none" : (input.palette?.foreground ?? "WHITE")) : fill,
       stroke: stroke === undefined ? (kind === "line" || kind === "arrow" ? (input.palette?.foreground ?? "WHITE") : "none") : stroke, strokeWidth: strokeWidth ?? (space === "screen" ? 1 : 0.04),
       ...(strokeProfile !== undefined ? { strokeProfile } : {}),
+      ...(strokeStart !== undefined ? { strokeStart } : {}),
+      ...(strokeEnd !== undefined ? { strokeEnd } : {}),
+      ...(dashArray !== undefined ? { dashArray: clone(dashArray) } : {}),
+      ...(dashOffset !== undefined ? { dashOffset } : {}),
       ...(castShadow !== undefined ? { castShadow } : {}),
       space: space ?? "world", ...(billboard !== undefined ? { billboard } : {}), ...(billboardOffset !== undefined ? { billboardOffset:vector(billboardOffset) } : {}), viewportOffset: viewportOffset !== undefined ? viewport(viewportOffset) : [0,0], ...(currentView ? { view: currentView } : {}), persistent: false,
     };
@@ -212,11 +268,38 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     text: (id, props) => add("text", id, { fontSize: props.space === "screen" ? 16 : 0.4, ...props }),
     latex: (id, props) => add("latex", id, { fontSize: props.space === "screen" ? 24 : 0.6, ...props }),
     mesh: (id, props) => add("mesh", id, props),
+    image: (id,props) => generatedMesh(id,assets.image(props),props),
+    modelInfo: id => assets.modelInfo(id),
     model: (id, props) => {
       idCheck(id);
-      const metadata = input.models?.[props.asset];
+      if (!props || typeof props.asset !== 'string') throw new Error('Model requires an asset ID');
+      if (props.source !== undefined && props.source !== 'prepared' && props.source !== 'glb') throw new Error('Invalid model source');
+      const prepared = input.assetCatalog?.some(asset => asset.kind === 'model' && asset.id === props.asset);
+      const metadata = Object.hasOwn(input.models ?? {}, props.asset) ? input.models![props.asset] : undefined;
+      if (props.source === undefined && prepared && metadata) throw new Error(`Ambiguous model asset: ${props.asset}. Specify source: 'prepared' or 'glb'.`);
+      const modelHandle = (element: ElementHandle) => Object.assign(element, {
+        tintTo: (color: import('./types.js').ColorValue): AnimationAction => ({ type: 'animate', ids: descendants(element.id).filter(id => ['mesh', 'model'].includes(states.get(id)!.geometry.kind)), properties: { fill: color } }),
+      });
+      if (props.source === 'prepared' || props.source === undefined && prepared) {
+        if ('tint' in props) throw new Error('Prepared models use fill instead of tint');
+        const style = props as import('./asset-types.js').PreparedModelProps;
+        const parts = assets.model(style);
+        validateIds([id, ...parts.map(part => `${id}.${part.id}`)]);
+        const children = parts.map(part => generatedMesh(`${id}.${part.id}`, part.geometry, {
+          fill:style.fill,stroke:style.stroke,strokeWidth:style.strokeWidth,strokeProfile:style.strokeProfile,material:style.material,
+          texture:style.texture,clipPlanes:style.clipPlanes,outline:style.outline,space:style.space,
+        }));
+        for (const child of children) groups.add(child.id);
+        const root = add('group',id,{children:children.map(child=>child.id),position:style.position,rotation:style.rotation,scale:style.scale,
+          opacity:style.opacity,space:style.space,castShadow:style.castShadow,viewportOffset:style.viewportOffset,billboard:style.billboard,billboardOffset:style.billboardOffset});
+        return Object.assign(modelHandle(root), { part: (key: string) => {
+          const index = parts.findIndex(part => part.id === key);
+          if (index < 0) throw new Error(`Unknown model part: ${key}`);
+          return modelHandle(children[index]);
+        } });
+      }
       if (!metadata) throw new Error(`Unknown model asset: ${props.asset}`);
-      const { asset, tint, ...style } = props;
+      const { asset, tint, source: _source, ...style } = props as import('./model-types.js').GLBModelProps;
       if (Object.keys(style).some(k => !['position','rotation','scale','opacity','castShadow'].includes(k))) throw new Error('Unsupported model property');
       const handles = new Map<string, ElementHandle>();
       const partId = (part: string) => `${id}/${part}`;
@@ -241,12 +324,11 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
       if (style.opacity !== undefined) state.opacity = style.opacity;
       if (style.castShadow !== undefined) state.castShadow = style.castShadow;
       lifecycle.at(-1)!.elements![0] = clone(state);
-      const modelHandle = (element: ElementHandle) => ({ ...element, tintTo: (color: import('./types.js').ColorValue) => ({type:'animate' as const,ids:descendants(element.id).filter(id=>states.get(id)!.geometry.kind==='model'),properties:{fill:color}}) });
-      return { ...modelHandle(root), part: key => {
+      return Object.assign(modelHandle(root), { part: (key: string) => {
         const matches = metadata.parts.filter(p => p.id === key || p.name === key);
         if (matches.length !== 1) throw new Error(`Unknown or ambiguous model part: ${key}. Use its node ID.`);
         return modelHandle(handles.get(matches[0].id)!);
-      } };
+      } });
     },
     surface: (id, props) => generatedMesh(id, meshBuilders!.surface(props), props),
     parametricSurface: (id, props) => generatedMesh(id, meshBuilders!.parametricSurface(props), props),
@@ -265,27 +347,47 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
       return add('group', id, {children: children.map(child => child.id), position: props.position, rotation: props.rotation,
         scale: props.scale, opacity: props.opacity, space: props.space, castShadow: props.castShadow, viewportOffset: props.viewportOffset});
     },
+    molecularBackbone: (id, props) => {
+      idCheck(id);
+      const children = molecular.molecularBackbone(props).meshes.map((geometry,i)=>generatedMesh(`${id}/batch-${i}`,geometry,{
+        fill:props.fill,stroke:props.stroke,strokeWidth:props.strokeWidth,strokeProfile:props.strokeProfile,material:props.material,space:props.space,
+      }));
+      for(const child of children)groups.add(child.id);
+      return add('group',id,{children:children.map(child=>child.id),position:props.position,rotation:props.rotation,scale:props.scale,opacity:props.opacity,space:props.space,castShadow:props.castShadow,viewportOffset:props.viewportOffset});
+    },
+    nucleicDuplex: (props, opening) => nucleic.nucleicDuplex(props, opening),
+    nucleicTranscript: (props, time) => nucleic.nucleicTranscript(props, time),
+    nucleicSplice: (props, progress) => processing.nucleicSplice(props, progress),
+    nucleicThread: (props, progress) => processing.nucleicThread(props, progress),
+    nucleicTranscriptionCycle: (props, time) => transcriptionCycle.nucleicTranscriptionCycle(props, time),
+    nucleicTranslationCycle: (props, time) => translation.nucleicTranslationCycle(props, time),
+    peptidePose: (spec, phi, psi) => peptide.peptidePose(spec, phi, psi),
+    molecularBackboneGeometry: props => molecular.molecularBackbone(props),
+    articulatedChainPose: (spec,time) => molecular.articulatedChainPose(spec,time),
+    sampledState: options => domainFactories.createSampledState(options),
+    plane: (id,options) => domainFactories.createCoordinateBuilders(context).plane(id,options),
+    graph: (id,data,options) => domainFactories.createGraphBuilders(context,algorithms).graph(id,data,options),
+    collection: (id,items,options) => domainFactories.createCollectionBuilders(context).collection(id,items,options),
+    compactQueue: (id,items,options) => domainFactories.createCompactQueueBuilders(context).compactQueue(id,items,options),
+    dijkstra: (data,source) => algorithms.dijkstra(data,source),
     behavior: (target, behavior) => {
       descendants(target.id);
       behaviors.push({ target: target.id, behavior: clone(behavior) });
     },
     attach: (target, source, spec = {}) => {
       descendants(target.id); descendants(source.id);
-      bindings.push({ type: "attach", target: target.id, source: source.id, ...(spec.offset ? { offset: vector(spec.offset) } : {}) });
+      bindings.push({ type: "attach", target: target.id, source: source.id, ...(spec.anchor !== undefined ? {anchor:spec.anchor} : {}), ...(spec.offset ? { offset: vector(spec.offset) } : {}) });
     },
     connect: (target, from, to, spec = {}) => {
       descendants(target.id); descendants(from.id); descendants(to.id);
       bindings.push({ type: "connect", target: target.id, from: from.id, to: to.id, ...clone(spec) });
     },
+    validateGroup: (children, newIds) => { validateGroup(children, newIds); },
     group: (id, children, spec = {}) => {
-      const childIds = children.map(child => child.id);
-      for (const child of childIds) if (states.get(child)?.view !== currentView) throw new Error("Groups must contain elements from the same view");
-      for (const child of childIds) {
-        descendants(child);
-        if (groups.has(child)) throw new Error(`Element ${child} already has a parent group`);
-        groups.add(child);
-      }
-      return add("group", id, { children: childIds, space: states.get(childIds[0])?.space ?? "world", ...clone(spec) });
+      const childIds = validateGroup(children, [id]);
+      const group = add("group", id, { children: childIds, space: states.get(childIds[0])?.space ?? "world", ...clone(spec) });
+      for (const child of childIds) groups.add(child);
+      return group;
     },
     play: (actionList, timing) => {
       const duration = finite(timing.duration, "duration");
@@ -369,6 +471,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     deform: (target, dependencies, callback) => {
       descendants(target.id);
       const geometry = states.get(target.id)!.geometry;
+      if(geometry.asset) throw new Error('Referenced model assets cannot deform');
       if (geometry.kind !== 'mesh' || typeof callback !== 'function') throw new Error('s.deform requires a mesh and a callback');
       const rest = geometry.vertices!.map(point => vector(point));
       context.bind(target, dependencies, (...values) => ({ vertices: rest.map((point, index) => {
@@ -417,7 +520,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
   // Retained callbacks may calculate property values, but cannot mutate the builder.
   for (const key of Object.keys(context)) {
     const fn = (context as unknown as Record<string, unknown>)[key];
-    if (typeof fn === 'function') (context as unknown as Record<string, unknown>)[key] = (...args: unknown[]) => {
+    if (typeof fn === 'function' && !['nucleicTranslationCycle','nucleicTranscriptionCycle','nucleicSplice','nucleicThread','peptidePose','molecularBackboneGeometry','articulatedChainPose','dijkstra','nucleicDuplex','nucleicTranscript'].includes(key)) (context as unknown as Record<string, unknown>)[key] = (...args: unknown[]) => {
       if (!building) throw new Error('Scene building APIs cannot be called from reactive bindings');
       return fn(...args);
     };
@@ -425,11 +528,27 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
   const returned: unknown = builder(context);
   if (returned && typeof (returned as { then?: unknown }).then === "function") throw new Error("Scene builders must be synchronous");
   building = false;
+  // A new object's first opacity animation declares its entrance. Hide it at
+  // creation, not just when fadeIn starts, including during earlier waits or
+  // movement tracks. Later reappearances must preserve the preceding visibility.
+  const births = new Map(lifecycle.flatMap(event => event.type === "add"
+    ? (event.elements ?? []).filter(e => !e.transient).map(e => [e.id, e] as const) : []));
+  const opacityAnimated = new Set<string>();
+  for (const track of tracks) {
+    if (track.action.type !== "animate" || !Object.hasOwn(track.action.properties ?? {}, "opacity")) continue;
+    for (const id of track.action.ids) {
+      if (opacityAnimated.has(id)) continue;
+      opacityAnimated.add(id);
+      const birth = births.get(id);
+      // Leave invalid authored opacity intact for boundary validation.
+      if (birth && track.action.fromOpacity === 0 && birth.opacity >= 0 && birth.opacity <= 1) birth.opacity = 0;
+    }
+  }
   const update = (values: Record<string, ControlValue>, changed: string[], time?: number): ReactiveUpdate[] => callbacks.filter(binding => time !== undefined && binding.time || binding.controls.some(id => changed.includes(id))).map(binding => {
     const output = binding.callback(...binding.dependencies.map(dep => dep === timeHandle ? time ?? 0 : values[(dep as SliderHandle).id] as number));
     if (!output || typeof output !== 'object' || Array.isArray(output)) throw new Error('Reactive bindings must return property objects');
     const keys = Object.keys(output).sort();
-    if (!keys.length || keys.some(key => !['radius','position','rotation','scale','opacity','fill','vertices','normals','material','texture','scalarColors'].includes(key))) throw new Error('Unsupported reactive property');
+    if (!keys.length || keys.some(key => !['radius','position','rotation','scale','opacity','fill','vertices','normals','material','texture','scalarColors','points','strokeStart','strokeEnd','dashOffset'].includes(key))) throw new Error('Unsupported reactive property');
     if (binding.keys && JSON.stringify(keys) !== JSON.stringify(binding.keys)) throw new Error('Reactive bindings must return the same property keys on every update');
     binding.keys ??= keys;
     const properties = { ...output };

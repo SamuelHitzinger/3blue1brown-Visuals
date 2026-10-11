@@ -59,7 +59,9 @@ At useful decisions, use established ingredients → bounded question → announ
 
 Every `Pause:` must immediately follow spoken words explicitly inviting time to think about or absorb a specific idea; a question alone is insufficient. This also applies after hints or reveals. No consecutive pauses. Usually allow 3–5 seconds for a prediction, 6–10 for reasoning, and 2–4 to absorb an insight; for longer work invite pausing the video and script about 3 seconds. Omit silence when unnecessary or prohibited.
 
-Use precise, connected, conversational speech and clear referents. Respect confusion; avoid hype, canned praise, and “obviously” substituting for reasoning. Spend time on the first unfamiliar operation and decisive inference; compress established repetition. Budget the whole lesson at roughly 125–150 words/minute, slower for dense reasoning: `(60 × spoken words / wpm + pause seconds) × 1.1`. This is an estimate, not measured timing. Remove tangents before essential reasoning; reconcile scope and timing rather than padding or silently dropping requested coverage.
+Write the spoken track for an enthusiastic, animated teacher who is excited to share the idea. Use warm, upbeat phrasing, lively questions, varied sentence lengths, and occasional exclamation marks on meaningful discoveries. Give key contrasts and reveals verbal emphasis while leaving room to absorb dense reasoning. Convey enthusiasm through the spoken wording and punctuation; never insert delivery directions or emotion tags. Adapt the energy to the subject and any tone explicitly requested by the user.
+
+Use precise, connected, conversational speech and clear referents. Respect confusion; avoid empty hype, canned praise, and “obviously” substituting for reasoning. Spend time on the first unfamiliar operation and decisive inference; compress established repetition. Budget the whole lesson at roughly 125–150 words/minute, slower for dense reasoning: `(60 × spoken words / wpm + pause seconds) × 1.1`. This is an estimate, not measured timing. Remove tangents before essential reasoning; reconcile scope and timing rather than padding or silently dropping requested coverage.
 
 ## Plan feasible visuals
 
@@ -69,7 +71,7 @@ Describe the actual geometry/data and operation needed for the claim. Diagrams a
 
 ## Viewing mode
 
-Use `classic` when `videoMode` is absent. Classic scenes have empty `interactions` arrays. Interactive scenes may plan 0–2 supported sliders, toggles, or selects when varying a quantity teaches the idea; no control is required. Specify each control's ID, type, and label; put driven quantities, range/options, and dependent geometry/readouts in `drives`, and the intended discovery in `discover`. The narrated default must remain complete without input. Playback controls and reflection questions work in either mode. Keep controls in planning metadata, not speech.
+All new app videos use `interactive`; the host normalizes their mode. Honor saved Classic lessons. Use `classic` when `videoMode` is absent from a legacy context. Classic scenes have empty `interactions` arrays. Interactive scenes may plan 0–2 supported sliders, toggles, or selects when varying a quantity teaches the idea; no control is required. Specify each control's ID, type, and label; put driven quantities, range/options, and dependent geometry/readouts in `drives`, and the intended discovery in `discover`. The narrated default must remain complete without input. Playback controls and reflection questions work in either mode. Keep controls in planning metadata, not speech.
 
 Record 2D/3D and its explanatory reason in each scene's `view` field. Use 3D only when depth, arrangement, rotation, or projection clarifies a relationship that 2D would obscure. Topic complexity and spectacle are not reasons. Prefer 2D when it communicates the relationship more clearly; there is no required return to 3D.
 

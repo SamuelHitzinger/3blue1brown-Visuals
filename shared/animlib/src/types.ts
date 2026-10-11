@@ -1,11 +1,36 @@
+import type { SampledState, SampledStateOptions } from './diagrams/sampled-state-types.js';
+export type * from './diagrams/sampled-state-types.js';
+import type { NucleicDuplexProps, NucleicDuplexResult, NucleicTranscriptProps, NucleicTranscriptResult } from './nucleic-types.js';
+import type { NucleicSpliceProps, NucleicSpliceResult, NucleicThreadProps, NucleicThreadResult } from './nucleic-processing-types.js';
+export type * from './nucleic-processing-types.js';
+import type { NucleicTranscriptionCycleProps, NucleicTranscriptionCycleResult } from './nucleic-transcription-cycle-types.js';
+export type * from './nucleic-transcription-cycle-types.js';
+import type { NucleicTranslationProps, NucleicTranslationResult } from './nucleic-translation-types.js';
+export type * from './nucleic-translation-types.js';
+import type { PeptideSpec, PeptidePose } from './peptide-types.js';
+export type * from './peptide-types.js';
+export type * from './nucleic-types.js';
+export type * from './molecular-structure-types.js';
 import type { ModelAsset, ModelMetadata, ModelProps, ModelHandle, ModelReference } from './model-types.js';
 export type * from './model-types.js';
 import type { ExplanatoryGeometry, ScalarColors } from "./explanatory-types.js";
+import type { AssetGeometryRef, AssetGeometryResolver, AssetRegistry, AssetDescriptor, ModelAssetDescriptor, ImageProps, ImageTexture } from './asset-types.js';
+export type * from './asset-types.js';
 export type { ClipPlane, MeshOutline, ScalarRamp, ScalarColors, SurfaceScalar, ExplanatoryGeometry } from "./explanatory-types.js";
 import type { Color, PaletteColor } from "./palette.js";
 import type { SurfaceProps, ParametricSurfaceProps } from "./surface-types.js";
 import type { BoxProps, CylinderProps, ConeProps, TorusProps, TubeProps } from "./solid-types.js";
 import type { MoleculeProps } from './molecule-types.js';
+import type { MolecularBackboneProps, MolecularBackboneResult, ArticulatedChainSpec } from './molecular-backbone-types.js';
+import type { PlaneOptions, CoordinatePlane } from './diagrams/coordinate-types.js';
+import type { GraphData, GraphOptions, GraphDiagram, SearchTrace } from './diagrams/graph-types.js';
+import type { CollectionItem, CollectionOptions, CollectionDiagram } from './diagrams/collection-types.js';
+import type { CompactQueueOptions, CompactQueueDiagram } from './diagrams/compact-queue-types.js';
+export type * from './diagrams/compact-queue-types.js';
+export type * from './molecular-backbone-types.js';
+export type * from './diagrams/coordinate-types.js';
+export type * from './diagrams/graph-types.js';
+export type * from './diagrams/collection-types.js';
 export type * from './molecule-types.js';
 export type { Color, PaletteColor } from "./palette.js";
 export type { SurfaceProps, ParametricSurfaceProps } from "./surface-types.js";
@@ -57,6 +82,8 @@ export interface Material {
 }
 
 export interface Geometry extends ExplanatoryGeometry {
+  /** Static host-owned mesh; inline vertices/indices/normals are mutually exclusive. */
+  asset?: AssetGeometryRef;
   /** Text/LaTeX: default depth tests glyphs; other modes act on the whole label anchor. */
   labelOcclusion?: "depth" | "overlay" | "hide" | "fade";
   kind: "circle" | "sphere" | "rectangle" | "path" | "line" | "arrow" | "text" | "latex" | "mesh" | "group" | "model";
@@ -80,6 +107,8 @@ export interface Geometry extends ExplanatoryGeometry {
   shading?: "unlit" | "flat" | "smooth";
   /** Optional per-vertex local normals for smooth mesh shading; normalized when rendered. */
   normals?: Vec3[];
+  uv0?: Vec2[];
+  imageTexture?: ImageTexture;
   /** Procedural fill on meshes and spheres only. */
   texture?: ProceduralTexture;
   /** Configurable lighting on spheres and meshes. */
@@ -94,7 +123,16 @@ export interface Geometry extends ExplanatoryGeometry {
   numberFormat?: { decimals?: number; digits?: number };
 }
 
-export interface ElementStyle {
+export interface PathStrokeStyle {
+  /** Normalized cumulative local arc length. Start >= end hides the stroke, not fill. */
+  strokeStart?: number;
+  strokeEnd?: number;
+  /** Positive local lengths, alternating painted and unpainted; odd arrays repeat. */
+  dashArray?: number[];
+  /** Signed local distance into the dash pattern. */
+  dashOffset?: number;
+}
+export interface ElementStyle extends PathStrokeStyle {
   position?: Position;
   rotation?: Position | number;
   scale?: number;
@@ -114,7 +152,7 @@ export interface ElementStyle {
 }
 
 export type ElementProps = Omit<Geometry, "kind"> & ElementStyle;
-export interface ElementState {
+export interface ElementState extends PathStrokeStyle {
   id: string;
   geometry: Geometry;
   position: Vec3;
@@ -162,6 +200,15 @@ export interface ViewState {
   orbitHitTest?: "geometry";
 }
 
+export interface CameraFocus {
+  /** Optical distance along the camera forward axis, in world units (0.01–1e6). */
+  distance:number;
+  /** Lens radius in world units (0–1000). Zero preserves exact pinhole output. */
+  aperture:number;
+  /** Deterministic disk samples, default 16. Fixed during an animated focus change. */
+  samples?:8|16|32;
+}
+
 export interface CameraState {
   yaw: number;
   pitch: number;
@@ -169,6 +216,8 @@ export interface CameraState {
   height: number;
   distance: number;
   perspective: number;
+  /** Optical focus. Omit or set aperture=0 for the exact pinhole rendering path. */
+  focus?: CameraFocus;
 }
 
 /** White scene lights. Intensities multiply the legacy studio contributions. */
@@ -258,7 +307,7 @@ export interface SliderOptions extends ControlPlacement {
 export interface TimeHandle { readonly time: true }
 export type ReactiveDependency = SliderHandle | TimeHandle;
 /** Absolute property replacements. Mesh connectivity is never writable. */
-export type ReactiveProperties = Pick<ElementStyle, 'position' | 'rotation' | 'scale' | 'opacity' | 'fill'> & Pick<Geometry, 'radius' | 'vertices'> & {
+export type ReactiveProperties = Pick<ElementStyle, 'position' | 'rotation' | 'scale' | 'opacity' | 'fill' | 'strokeStart' | 'strokeEnd' | 'dashOffset'> & Pick<Geometry, 'radius' | 'vertices' | 'points'> & {
   /** Null (or vertices without normals) recomputes shading normals. */
   normals?: Vec3[] | null;
   /** Whole-object replacements; null restores the original untextured/simple appearance. */
@@ -307,8 +356,8 @@ export type BehaviorSpec =
   | { type: "custom"; name: string; options?: JsonValue };
 export interface BehaviorDeclaration { target: string; behavior: BehaviorSpec; }
 export type BindingDeclaration =
-  | { type: "attach"; target: string; source: string; offset?: Vec3 }
-  | { type: "connect"; target: string; from: string; to: string; endpoints?: "center" | "surface"; offset?: number };
+  | { type: "attach"; target: string; source: string; anchor?: 'origin' | 'midpoint'; offset?: Vec3 }
+  | { type: "connect"; target: string; from: string; to: string; endpoints?: "center" | "surface" | "bounds"; offset?: number };
 export interface Ray { origin: Vec3; direction: Vec3; }
 export interface InteractionSnapshot {
   /** Detached copy of the displayed frame and effective view camera. */
@@ -354,6 +403,7 @@ export interface Bounds2D { left: number; top: number; right: number; bottom: nu
 /** Axis-aligned bounds in local/world units or camera coordinates. */
 export interface Bounds3D { min: Vec3; max: Vec3; }
 export interface BoundsOptions {
+  assetGeometry?: AssetGeometryResolver;
   /** Optional tessellation viewport; defaults to 800 × 450 CSS pixels. */
   width?: number;
   height?: number;
@@ -393,6 +443,7 @@ export interface OverlapDiagnostic {
   witness: Vec2;
 }
 export interface OverlapOptions {
+  assetGeometry?: AssetGeometryResolver;
   /** Logical canvas size in CSS pixels. Required: projection depends on aspect ratio. */
   width: number;
   height: number;
@@ -417,10 +468,11 @@ export interface SceneOverlapSample {
 
 export interface ElementHandle {
   readonly id: string;
-  animate(properties: Omit<ElementStyle, "space" | "billboard" | "billboardOffset" | "strokeProfile" | "castShadow">): AnimationAction;
+  animate(properties: Omit<ElementStyle, "space" | "billboard" | "billboardOffset" | "strokeProfile" | "castShadow" | "dashArray">): AnimationAction;
   moveTo(position: Position): AnimationAction;
   rotateTo(rotation: Position | number): AnimationAction;
   scaleTo(scale: number): AnimationAction;
+  /** New elements start hidden when this is their first scheduled opacity animation. */
   fadeIn(): AnimationAction;
   fadeOut(): AnimationAction;
   morphTo(geometry: Geometry, options?: { map?: Record<string, string> }): AnimationAction;
@@ -428,6 +480,8 @@ export interface ElementHandle {
 }
 
 export interface SceneContext {
+  modelInfo(asset: string): ModelAssetDescriptor;
+  image(id: string, props: ImageProps): ElementHandle;
   circle(id: string, props?: ElementProps): ElementHandle;
   sphere(id: string, props?: ElementProps): ElementHandle;
   rectangle(id: string, props?: ElementProps): ElementHandle;
@@ -439,6 +493,7 @@ export interface SceneContext {
   text(id: string, props: ElementProps): ElementHandle;
   latex(id: string, props: ElementProps): ElementHandle;
   mesh(id: string, props: ElementProps): ElementHandle;
+  /** Resolve either model inventory; duplicate asset IDs require an explicit source. */
   model(id: string, props: ModelProps): ModelHandle;
   /** Sample z = fn(x, y) into a shaded triangle mesh. */
   surface(id: string, props: SurfaceProps): ElementHandle;
@@ -450,10 +505,28 @@ export interface SceneContext {
   torus(id: string, props?: TorusProps): ElementHandle;
   tube(id: string, props: TubeProps): ElementHandle;
   molecule(id: string, props: MoleculeProps): ElementHandle;
+  molecularBackbone(id: string, props: MolecularBackboneProps): ElementHandle;
+  nucleicDuplex(props: NucleicDuplexProps, opening: number): NucleicDuplexResult;
+  nucleicTranscript(props: NucleicTranscriptProps, time: number): NucleicTranscriptResult;
+  nucleicSplice(props: NucleicSpliceProps, progress: number): NucleicSpliceResult;
+  nucleicThread(props: NucleicThreadProps, progress: number): NucleicThreadResult;
+  nucleicTranscriptionCycle(props: NucleicTranscriptionCycleProps, time: number): NucleicTranscriptionCycleResult;
+  nucleicTranslationCycle(props: NucleicTranslationProps, time: number): NucleicTranslationResult;
+  peptidePose(spec: PeptideSpec, phi: number[], psi: number[]): PeptidePose;
+  molecularBackboneGeometry(props: MolecularBackboneProps): MolecularBackboneResult;
+  articulatedChainPose(spec: ArticulatedChainSpec, time: number): Vec3[];
+  sampledState(options: SampledStateOptions): SampledState;
+  plane(id: string, options: PlaneOptions): CoordinatePlane;
+  graph(id: string, data: GraphData, options?: GraphOptions): GraphDiagram;
+  dijkstra(data: GraphData, source: string): SearchTrace;
+  collection(id: string, items: readonly CollectionItem[], options?: CollectionOptions): CollectionDiagram;
+  compactQueue(id: string, items: readonly CollectionItem[], options?: CompactQueueOptions): CompactQueueDiagram;
+  /** Read-only preflight of local, same-view, unparented, distinct children and optional planned element IDs/budget. Reserves nothing. */
+  validateGroup(children: readonly ElementHandle[], newIds?: readonly string[]): void;
   group(id: string, children: ElementHandle[], options?: { isolated?: boolean; castShadow?: boolean }): ElementHandle;
   behavior(target: ElementHandle, behavior: BehaviorSpec): void;
-  attach(target: ElementHandle, source: ElementHandle, options?: { offset?: Position }): void;
-  connect(target: ElementHandle, from: ElementHandle, to: ElementHandle, options?: { endpoints?: "center" | "surface"; offset?: number }): void;
+  attach(target: ElementHandle, source: ElementHandle, options?: { anchor?: 'origin' | 'midpoint'; offset?: Position }): void;
+  connect(target: ElementHandle, from: ElementHandle, to: ElementHandle, options?: { endpoints?: "center" | "surface" | "bounds"; offset?: number }): void;
   play(actions: AnimationAction | AnimationAction[], options: { duration: number; ease?: Ease }): void;
   wait(seconds: number): void;
   keep(element: ElementHandle): void;
@@ -477,7 +550,14 @@ export interface SceneContext {
 
 export type ViewContext = Omit<SceneContext, "view">;
 
-export interface SceneSource { id: string; source: string }
+export interface SceneSource {
+  id: string;
+  source: string;
+  /** Omitted: previous scene. Null: independent scene. ID: an earlier scene's end. */
+  handoffFrom?: string | null;
+  /** Host-owned audio asset binding, independent of IDs used by generated source. */
+  audioId?: string;
+}
 export type Submission =
   | { type: "load"; scenes: SceneSource[] }
   | { type: "replace"; scene: string; source: string }
@@ -510,6 +590,8 @@ export interface PlayerState {
 }
 
 export interface CompileInput {
+  /** Descriptor-only catalog; no bytes or resolver capabilities enter the VM. */
+  assetCatalog?: AssetDescriptor[];
   models?: Record<string, ModelMetadata>;
   /** Defaults to THREE_BLUE_ONE_BROWN_PALETTE. */
   palette?: ColorPalette;
@@ -520,6 +602,8 @@ export interface CompileInput {
 
 export type Asset = { kind: "audio"; url: string } | ModelAsset;
 export interface PlayerOptions {
+  /** Host-owned static models; existing audio assets remain independent. */
+  modelAssets?: AssetRegistry;
   /** Defaults to THREE_BLUE_ONE_BROWN_PALETTE; applies to every scene. */
   palette?: ColorPalette;
   /** Player owns the drawing surface until disposal. Mount it in an unmanaged host

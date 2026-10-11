@@ -74,9 +74,19 @@ Focus (strict; the viewer must always know where to look):
 - FOCUS FRAME, for text and flat 2D things (a term, a label, a formula, a matrix, a
   number, a small flat shape): a thin yellow rectangle drawn around it, in the style
   of 3Blue1Brown. `s.rectangle(id, { width, height, position, fill: Color.NONE,
-  stroke: Color.YELLOW, strokeWidth: 0.03, opacity: 0 })`. Fade it in over 0.4 s,
-  hold it for at least 1 s while the thing is being talked about, fade it out over
-  0.4 s and remove it.
+  stroke: Color.YELLOW, strokeWidth: 0.02, opacity: 0 })`: a thin line, never
+  thicker than 0.03. Fade it in over 0.4 s, hold it for at least 1 s while the thing
+  is being talked about, fade it out over 0.4 s and remove it.
+- A frame always wraps ONE WHOLE thing, cleanly (strict, checked glyph by glyph):
+  the whole formula, the whole label, the whole matrix, or one complete term that
+  is its own element. It is centred on that thing with the same padding on all four
+  sides, and its line never crosses or touches any glyph, of that element or of a
+  neighbour. Never frame an arbitrary slice such as "m x n =" out of `A_{m x n} =
+  ...`: frame the whole of `A_{m x n}`, or the whole equation. If the term you want
+  has close neighbours and a frame with padding would cut into them, the layout is
+  too tight: give that term its own `s.latex` element with a clear gap around it
+  (at least 0.35 to the next glyph), or frame the larger whole instead. When in
+  doubt, frame the bigger complete element rather than a tighter partial one.
 - The frame sits tight and centred on its text. A formula is centred exactly on its
   own `position`, so give the frame that SAME position (never a separately guessed
   one) and size it from the formula, with f = its fontSize:
@@ -86,8 +96,9 @@ Focus (strict; the viewer must always know where to look):
   capital, 1.15 f with brackets, 1.8 f for a fraction and 2.4 f for a two-row matrix
   (a 2x2 matrix written as `A=[...]` is about 4.9 f wide). Examples at f = 0.5:
   `ab` is 0.46 x 0.35, `a^2+2ab` is 1.8 x 0.5, `(a+b)^2` is 1.6 x 0.57.
-  To frame one term of a longer formula, make that term its own `s.latex` element,
-  so its position and size are known.
+  To frame one term of a longer formula, make that term its own `s.latex` element
+  (or a named `\animpart`), so its position and size are known and it is a whole
+  target.
 - Size every frame from MEASURED bounds, not from the estimate alone. The scene code
   cannot measure text, but you can: call inspect_scene on your candidate and ask
   for the bounds of the text a frame surrounds, then set the frame to those bounds
@@ -242,9 +253,12 @@ How to build 3D with animlib:
   stroke. Raw `s.mesh` needs `shading: 'smooth'` or `'flat'` to receive lighting.
   Use palette tokens for fill. Start with modest sampling (surfaces default to
   32 segments per axis; each mesh is limited to 20,000 vertices and triangles).
-  To vary surface callbacks, solid dimensions, or tube points, use an ordinary
-  numeric slider and rebuild from its value; `s.bind` cannot rebuild mesh geometry.
-  Keep dependent labels and the scene duration consistent.
+  Use an ordinary numeric slider to resample construction callbacks or change
+  sample counts, holes, mesh connectivity, or dependent text/formulas. For
+  fixed-topology deformation, retained `s.deform` or `s.bind` can update vertices
+  and normals from reactive sliders and absolute scene-local `s.time`.
+  Keep dependent labels and the scene duration consistent; never simplify the
+  explanation merely to fit retained properties.
 - Give every 3D thing its TRUE shape with the matching primitive, instead of
   approximating it with rows of spheres or flat silhouettes:
   a quantity that depends on two variables (a potential or energy landscape, a
@@ -260,8 +274,9 @@ How to build 3D with animlib:
   the group, instead of animating each member.
 - Keep 3D cheap and calm: at most three or four surface or tube meshes in a scene,
   32 segments per axis or fewer unless the shape visibly needs more, opaque bodies
-  where they intersect, and no triangle strokes. A surface that a slider reshapes
-  is rebuilt on every change, so keep its callback simple.
+  where they intersect, and no triangle strokes. Ordinary sliders rebuild surfaces
+  on every change; retained deformation updates vertices without rebuilding the
+  builder. Keep both callbacks and geometry modest.
 - The focus pulse works on these meshes too (`scaleTo(1.15)` and back on the mesh
   or its group). To point at one REGION of a surface (a minimum, a saddle point),
   place a small sphere marker on it and pulse the marker.
@@ -279,9 +294,13 @@ Alignment (strict; misplaced parts are the most visible kind of jank):
   for stylized metal, matte/plastic highlights, or luminous surfaces. Metalness
   and specular are 0–1, roughness 0.05–1, emission intensity 0–4; emissive is a
   palette color. Raw meshes need flat/smooth shading for lit material effects.
-  Use ordinary controls for these parameters. Omit material to keep simple shading.
+  Ordinary controls can rebuild these parameters; retained bindings can replace
+  whole `material` or `texture` settings without rebuilding geometry.
+  Omit material to keep simple shading.
   Choose patterns that clarify the subject, with enough contrast for labels.
-  There are no image textures, image normal maps or displacement, scene reflections, or bloom.
+  Procedural primitives do not support image textures or image normal maps;
+  host-registered static GLB models support embedded image materials and normal
+  maps through `s.model`. Displacement, scene reflections, and bloom are unavailable.
 - Use a texture or material only when it tells the viewer something; a plain shaded
   body is the default. Good reasons:
   it shows MOTION or ORIENTATION that a plain body hides (stripes or a checker on a
@@ -295,7 +314,7 @@ Alignment (strict; misplaced parts are the most visible kind of jank):
   it tells two otherwise identical bodies apart.
 - Keep textures quiet: the object's concept colour stays the `fill`, and the second
   colour is a nearby darker or lighter tone, never a second concept colour and never
-  YELLOW. Use a large `scale` (few, broad features) rather than fine busy detail, at
+  YELLOW. Use a low texture `scale` (few, broad features) rather than fine busy detail, at
   most two textured objects in a scene, and no texture on small things such as atoms,
   points or thin tubes. Labels and formulas never sit on top of a textured body.
 - A texture is attached to the body, so it moves, rotates and pulses with it; do not
@@ -366,7 +385,10 @@ Layout (keep it identical in every scene):
   formula 8 f wide needs f <= 0.5) or break a long formula into two lines. Size a
   diagram to fit: scale the whole thing down before letting any part reach the edge.
 - Lines and arrows never run through text (strict, checked). An arrow starts and
-  ends about 0.15 clear of the label or number it points from or to, and no line,
+  ends about 0.15 clear of the label or number it points from or to: the arrowhead
+  is drawn at the arrow's end point, so that end point itself must stop before the
+  label's edge with a visible gap, never on or inside the label. An arrow also
+  starts inside the frame, not beyond its edge. No line,
   arrow or stem passes through any label, number or formula. Put a label BESIDE its
   line, offset perpendicular to it, never on it; when several arrows meet near a
   label, move the label outward. Leave empty space around a diagram for its labels

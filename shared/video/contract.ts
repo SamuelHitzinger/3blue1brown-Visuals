@@ -3,9 +3,11 @@ export type VideoMode = 'classic' | 'interactive'
 /** Versioned delivery contract; source remains available for interactive recompilation. */
 export interface VideoRequest {
   title: string
+  /** Host-owned contextual follow-up: at most one scene. */
+  sceneRequest?: boolean
   topic: string
   documents: { name: string; text: string }[]
-  /** Viewing preference supplied to the storyline planner; omitted means classic. */
+  /** Legacy viewing metadata. New jobs normalize to interactive; saved jobs retain their original policy. */
   videoMode?: VideoMode
   /** Explicit subtitle-only delivery bypasses speech synthesis. */
   narrationMode?: 'speech' | 'subtitles'

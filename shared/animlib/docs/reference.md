@@ -2,6 +2,9 @@
 
 For the purpose and core requirements, see the [README](../README.md).
 
+For domain coverage, current visual direction, reusable fixture provenance and
+current independent proof decisions, see the [expansion index](expansion-index.md).
+
 For deposited coordinate import and `s.molecule` batched display beads, see
 [Molecular coordinates](molecules.md). Parsing and smooth density-envelope
 generation are host-side; scene source uses compact coordinates or finished meshes.
@@ -86,9 +89,11 @@ There is one authoring style: sequential `play(...)` and `wait(...)`. Multiple
 animations in a single `play` run together. Explicit timestamps stay internal.
 
 The application demos cover linear algebra, organic chemistry, and
-computer algorithms. Matrices, arrays, graphs, and molecular bonds are assembled
-from shapes, text, paths, meshes, and groups. Coordinate-centered molecular beads
-also have a dedicated `molecule` builder; supplied GLB assets use `model`.
+computer algorithms. Matrices, molecules, arrays, and graphs belong to application
+stories, with built-in helpers for coordinate planes, molecular backbones, graphs,
+and identity-based collections. These use the same shapes, text, paths, meshes,
+and groups as hand-authored scenes. See [domain helpers and prepared assets](#domain-helpers-and-prepared-assets)
+for the APIs and host/scene boundary.
 
 ### Decisions from the interview
 
@@ -245,12 +250,18 @@ await player.submit({
 });
 ```
 
+`setSceneBarriers(ids)` replaces the host's set of scene ends that must hold, even
+when authored with `end: "advance"`. At a barrier the final frame remains visible
+with status `ended`, and `play()` cannot restart it. Clearing a barrier does not
+resume automatically; the host can seek to the newly prepared scene and play when
+appropriate. Explicit seeks and navigation remain available while waiting.
+
 The host assigns stable scene IDs. Source code supplies the scene's options and
 builder, without duplicating its host-assigned ID. Element and control IDs are
 specified inside scene code. The host can read `player.canvas` after recovery and
 observe replacements through `onCanvasChange`. `player.backend` reports the active
-backend after initialization. `registerAssets` adds audio assets for progressive
-lessons; `unlockAudio` lets a host unlock audio during a user gesture.
+backend after initialization. `registerAssets` adds audio and model assets for
+progressive lessons; `unlockAudio` lets a host unlock audio during a user gesture.
 `setDisplayPalette` remaps the existing palette slots for rendering and controls
 without recompiling or changing authored scene state. It must retain all slot names from
 the original palette. `resetView` clears live navigation and behavior offsets.
@@ -268,6 +279,10 @@ type SceneId = string;
 type SceneSource = {
   id: SceneId;
   source: string;
+  // Default: adjacent predecessor. Null: independent start. ID: earlier scene's end.
+  handoffFrom?: SceneId | null;
+  // Optional host binding that overrides the source's audio asset ID.
+  audioId?: string;
 };
 
 type Submission =
@@ -306,6 +321,7 @@ interface Player {
   submit(change: Submission): Promise<SubmitResult>;
   play(): Promise<void>;
   pause(): void;
+  setSceneBarriers(ids: SceneId[]): void;
   seek(position: { scene: SceneId; time: number }): Promise<void>;
   next(): Promise<void>;
   previous(): Promise<void>;
@@ -325,6 +341,10 @@ interface Player {
   getPan(view?: string): Vec3;
   setPan(value: Vec3, view?: string): void;
   getInteractionSnapshot(view?: string): InteractionSnapshot | undefined;
+  project(point: Vec3, view?: string):
+    { x: number; y: number; depth: number; visible: boolean; scale: number } | undefined;
+  ray(x: number, y: number, view?: string): Ray | undefined;
+  getBounds(id: string, options?: PlayerBoundsOptions): Bounds2D | Bounds3D | undefined;
   /** Coalesced redraw on the next animation frame, also while paused. */
   invalidateFrame(): void;
   getState(): PlayerState;
@@ -370,7 +390,9 @@ export default scene(
 );
 ```
 
-The execution environment provides `scene` and approved `math` helpers.
+The execution environment provides `scene`, `Color`, `palette`, and `math`/`Math`.
+`math` is the frozen standard JavaScript `Math` object, with seeded randomness;
+it is not a symbolic algebra or vector/matrix package.
 Application helpers can be ordinary functions declared in the submitted source.
 Host-side helper registration is not yet exposed. Arbitrary imports are not part
 of the source contract.
@@ -408,18 +430,28 @@ Durations must be finite and nonnegative. Conflicting writes to the same propert
 in one `play` produce a diagnostic. Two animations may affect different properties
 of the same object in parallel.
 
-Object creation is recorded at the current cursor. A `fadeIn` begins from zero
-opacity at that cursor, so compiling the scene does not briefly expose its target
-state. Animation starting values come from the object's evaluated state at the
-start of the interval. Scene-builder calls never draw intermediate frames.
+Object creation is recorded at the current cursor. When a new element's first
+scheduled opacity animation is `fadeIn()`, it starts hidden from creation until
+that fade begins, even if other animations or waits come first. This also applies
+to groups: their children inherit the group's hidden state. No explicit
+`opacity: 0` is needed for these entrances. A zero-duration `fadeIn()` reveals the
+element instantly at its scheduled time.
+
+Elements without a fade-in entrance retain their authored opacity (default `1`).
+An earlier opacity animation, such as `fadeOut()`, preserves the preceding
+visibility; a later `fadeIn()` is a reappearance. Elements carried over from a
+previous scene also retain their initial visibility. Each `fadeIn()` animates
+from zero to one at its scheduled cursor. Other animation starting values come
+from the object's evaluated state at the start of the interval. Scene-builder
+calls never draw intermediate frames.
 
 ### Elements and coordinates
 
 Basic creation methods are `circle`, `sphere`, `rectangle`, `line`, `arrow`,
 `path`, `text`, `latex`, `mesh`, and `group`. For spatial geometry, use
 `surface`, `parametricSurface`, `box`, `cylinder`, `cone`, `torus`, `tube`,
-`line3D`, and `arrow3D`. Use `molecule` for batched coordinate-centered beads
-and `model` for registered static GLB assets.
+`line3D`, and `arrow3D`. `molecule` batches supplied coordinates into display
+beads, and `model` instantiates a host-registered static GLB with named parts.
 All take stable IDs. Groups supply parent transforms and operate on their children
 together. Surface callbacks run during scene compilation and produce plain mesh data.
 
@@ -588,8 +620,9 @@ export default scene({ mode: '3d', orbit: true }, s => {
 `ProceduralTexture` is exported as a TypeScript type from both package entry points:
 
 - `pattern` (required): `'checker'`, `'stripes'`, `'noise'`, `'marble'`, or `'wood'`.
-  Checker alternates 3D cells; stripes run across local X; noise is smooth 3D
-  value noise; marble distorts X bands with noise; wood distorts rings around
+  Checker alternates 3D cells; stripes run across local X; noise combines three
+  independently filtered scales of 3D value noise with subtle color variation;
+  marble distorts X bands with noise; wood distorts rings around
   local Y. These are stylized color patterns, not simulated physical materials.
 - `color` (required): the secondary `ColorValue`. The element's `fill` supplies
   the primary color. Both accept palette tokens or `{ color, opacity }`.
@@ -604,8 +637,10 @@ export default scene({ mode: '3d', orbit: true }, s => {
   checker and stripes ignore it. Independent of the scene's random seed.
 - `bumpStrength`: signed height in local scene units, from `-1` to `1`, default
   `0`. Perturbs the lighting normal using the filtered pattern as a height field.
-  Positive values raise the secondary-color regions; negative values invert the
-  relief. Start around `0.02`–`0.15`. Use matching fill and texture colors for
+  For noise, height uses weaker, finer detail independently of the broad color
+  variation. Other patterns raise the secondary-color regions. Negative values
+  invert the relief. Start around `0.02`–`0.15`, reducing strength for finer scales.
+  Use matching fill and texture colors for
   relief without color variation. Requires sphere lighting or flat/smooth mesh
   shading; works with both simple lighting and configurable materials.
 
@@ -662,9 +697,9 @@ settings for a continuous finish, or crossfade separate objects deliberately.
 
 The material model uses the renderer's camera-relative directional light and a
 procedural studio reflection approximation. It does not reflect other scene
-objects. Scene lighting can override its ambient and directional contributions. For procedural materials, no environment maps or image/video textures,
-image normal/bump maps, displacement, physically based material guarantees, or bloom
-are provided. Try the **Textures** study in `/spatial.html` for pattern, palette,
+objects. Scene lighting can override its ambient and directional contributions. Procedural materials do not provide environment maps, video textures,
+image normal/bump maps, displacement, physically based material guarantees, or bloom.
+Try the **Textures** study in `/spatial.html` for pattern, palette,
 frequency, seed, bump strength, metalness, roughness, highlight, and emission controls.
 
 ### Function and parametric surfaces
@@ -801,56 +836,42 @@ and `2 * r` triangles. A closed tube uses `n * r` vertices and `2 * n * r`
 triangles. More radial segments round the cross-section; more centerline samples
 resolve bends. Keep both modest for interactive scenes.
 
-### Molecular coordinate display
+### Molecular display beads
 
-`s.molecule(id, { positions, radius, origin?, detail?, material?, ...style })`
-builds coordinate-centered display beads as batched meshes and returns one
-ordinary group handle. It is also available on a view builder. Each call has
-one display radius and color; use separate calls for differently colored chains
-or independently moving parts, with a shared origin and uniform scale.
+`s.molecule(id, props)` builds batched, smooth-shaded mesh beads around supplied
+coordinates and returns one ordinary group handle. It does not create one
+individually addressable element per site or infer chemical bonds.
 
 ```js
 const protein = s.molecule('protein', {
-  positions: [0, 0, 0, 3.8, 0.2, 0], // illustrative XYZ sites, not deposited data
-  radius: 1.5,
-  origin: [0, 0, 0],
-  detail: 1,
-  scale: 0.2,
-  fill: Color.GOLD,
+  positions: [0, 0, 0, 3.8, 0.2, 0], // Packed XYZ; illustrative coordinates.
+  radius: 1.5, origin: [0, 0, 0], detail: 1,
+  scale: 0.2, fill: Color.GOLD,
   material: { roughness: 0.7, specular: 0.2 },
 });
 s.play(protein.rotateTo([0, 0.8, 0]), { duration: 2 });
 s.keep(protein);
 ```
 
-`positions` is a nonempty packed XYZ number array for 1–10,000 sites, not an
-array of vectors. `radius` is required, finite and positive, at most 1,000,000.
-`origin` defaults to `[0,0,0]` and is subtracted before group transforms.
-Coordinates, origin and resulting bead vertices must remain within ±1,000,000.
-`detail: 0` (default) uses 8 triangular faces per site; `1` uses 32. Smooth
-radial normals affect lighting, while silhouettes remain polygonal.
+Props: required nonempty packed `positions` (three finite numbers per site,
+at most 10,000 sites) and positive `radius`; optional `origin` (default `[0,0,0]`),
+`detail` (`0`: 8 faces/site, default; `1`: 32 faces/site), `material`, and ordinary
+style/transforms except billboard settings. Coordinates and generated vertices
+must stay within ±1,000,000. The origin is subtracted before the group transform;
+use one origin and scale across chains of a structure. Separate calls allow
+different colors, radii, or independently moving parts. Children reserve IDs
+`${id}/batch-N`; batches obey the 20,000-vertex/triangle per-mesh ceilings and
+the aggregate geometry/source/VM budgets. The 10,000-site input cap does not
+guarantee that a scene of that size will compile or render responsively.
 
-The group supports position, rotation, uniform scale, opacity, viewport offset,
-space and shadow casting. Fill, stroke, stroke width/profile and optional material
-are applied to its mesh children. Children have reserved IDs `id/batch-N`;
-individual beads are not separate handles. The molecule constructor does not
-accept per-site colors, bonds, textures or atom-specific radii. Use explicit
-geometry or separate batches when those are needed. Keep/retrieve the group
-across scenes as with any other group.
-
-Each batch respects the 20,000-vertex/triangle mesh limits; aggregate geometry,
-source-size and compilation-time limits still apply. Choose supplied sites and
-detail to fit those budgets. Display radii and subsampling are schematic;
-preserve source provenance and identify omissions rather than claiming atomic
-accuracy from bead density alone.
-
-`importPDB` and `createMolecularEnvelope` are host exports of `animlib/core`,
-not scene-builder methods or VM globals. The host can supply prepared coordinates
-or a finished envelope mesh; scene source cannot fetch structures or run those
-preprocessors. Envelope vertices already subtract their recorded origin: apply
-the common display scale once and do not center them again. Envelopes are
-smoothed display surfaces, not measured electron density or inferred bonds.
-The separate molecular guide documents host preparation and provenance.
+The host-only `importPDB` export prepares legacy PDB coordinates with chain
+selection, heavy-atom or CA/P residue selection, and provenance. It does not parse
+mmCIF, include HETATM records, infer bonds, or reconstruct biological assemblies.
+The host-only `createMolecularEnvelope` produces a bounded, Gaussian-smoothed
+native mesh from supplied positions; embed its finished arrays using `s.mesh`.
+Neither helper is available inside scene code. Radii, detail, subsampling, and
+envelopes are schematic display choices, not atomic surfaces or folding physics.
+See [molecular coordinates](molecules.md) for offline preparation and scientific limits.
 
 ### Curved paths and organic shapes
 
@@ -1010,8 +1031,18 @@ are ignored. Screen elements use pixel coordinates within their view.
 `attach(target, source, { offset })` binds the target's position to the source's
 center, with an optional offset in world units (pixels for screen elements).
 `connect(line, from, to, { endpoints, offset })` maintains a line/arrow's endpoints.
+By default, text/LaTeX endpoints use their **visual bounding-box centers** and
+trim the connecting segment to the boxes with a small gap. This follows the
+actual glyphs, named anchors, numeric values, morphs, and transformed groups.
+Other source kinds use their element origins. `endpoints: 'bounds'` explicitly
+selects this behavior; `endpoints: 'center'` opts out and joins element origins.
+Label padding shrinks when space is tight. If even the unpadded gap cannot fit
+a readable line (or an arrowhead plus shaft), the connector hides until there is
+room again; move the labels farther apart to make it visible. It never reverses
+direction or falls back to drawing through the expressions. Unbound lines are
+unaffected.
 `endpoints: 'surface'` clips to sphere/circle radii, accounting for scale and radius
-morphs; the default is `'center'`. A signed strand `offset` creates parallel bonds
+morphs. A signed strand `offset` creates parallel bonds
 using a deterministic perpendicular. Overlapping endpoint surfaces hide the rod.
 The connector binding owns the line's geometry. Bindings work across transformed
 groups, require the same view/coordinate space, resolve in dependency order, and
@@ -1500,7 +1531,7 @@ with supported properties. Keep an ordinary numeric slider when a control change
 text, LaTeX numbers, path geometry, mesh topology, object counts, camera settings, animation
 targets, or timing. For example, a vector-length slider that also updates a formula
 should continue using the ordinary builder path so both remain consistent. Both
-styles may coexist in one scene; this prototype does not replace or restrict the
+styles may coexist in one scene; retained bindings do not replace or restrict the
 existing authoring API. Do not simplify a planned explanation to fit the fast path.
 Reactive callbacks must use their supplied values and immutable captured data;
 mutation of closure state or consuming random values breaks reproducibility.
@@ -1736,7 +1767,81 @@ up, and toward the viewer in scene units; this keeps an atom label beside or in
 front of its sphere while orbiting. The molecule demo supplies tetrahedral spatial
 layout and surface-to-surface bond meshes. Procedural textures and configurable
 metalness, roughness, highlights, and emission work on spheres and meshes.
-Physically based materials and model loading are not implemented. Object interaction uses the behavior API above.
+Host-prepared static models and image textures are supported through the asset
+registry described below. Full physically based materials are not implemented.
+Object interaction uses the behavior API above.
+
+### Domain helpers and prepared assets
+
+These are public `SceneContext` methods, available in the sandbox without imports:
+
+| API | Contract |
+| --- | --- |
+| `s.plane(id,{xRange,yRange,...})` | `toWorld`, grid/axes/ticks, `path`, `vector`, `components`, sampled `curve`, upright `label`; one `map(dependencies,(point,...values)=>Vec2)` applies from original coordinates |
+| `s.graph(id,data,options)` | Authored positions, connected edges, labels/weights/cost handles and state actions; IDs remain stable |
+| `s.dijkstra(data,source)` | Immutable distances, predecessors and pop/relax/stale/frontier events; nonnegative weights, at most 256 nodes / 2,048 edges; no self-loops or parallel/opposite overlapping edges |
+| `s.collection(id,items,options)` | Identity-indexed items and slots; optional custom `handle` content and vertical layout; `swap` and complete `reorder` schedules preserve identity through separated lanes |
+| `s.compactQueue(id,items,options)` | Fixed record pool and visible ordered subsets; compact insertion, extraction and slot shifts preserve survivor order. Defaults vertical; 256 records/transitions; [API guide](compact-queue.md) |
+| `s.validateGroup(children,newIds?)` | Read-only builder preflight: dense distinct unparented handles from the current scene/view; optional planned element IDs check syntax, duplicates, existing IDs and total scene budget. Reserves nothing. Used by collections before wrapping any custom content. |
+| `s.sampledState({times,values,projection})` | Copied aligned samples; `at(time)` interpolates an explicit 3×N projection; fixed-topology `prefix` paths never bridge null gaps |
+| `s.molecularBackbone(id,props)` | Batched explicit segments/bonds in sticks, beads or backbone form; no bond inference |
+| `s.molecularBackboneGeometry(props)` | Pure meshes, anchors and residue ownership for fixed-topology retained motion |
+| `s.articulatedChainPose(spec,time)` | Fixed link lengths with authored bend/twist interpolation; no physics/collision solver |
+| `s.peptidePose(spec,phi,psi)` | Pure idealized atom/bond/anchor pose from explicit component templates, absolute torsions and trans omega; 2–96 residues; schematic, no folding physics |
+| `s.nucleicDuplex(props,opening)` / `s.nucleicTranscript(props,time)` | Pure bounded parts and anchors for explicit antiparallel complementary DNA / sequential RNA; optional incoming rotation and fixed-link emergence |
+| `s.model(id,{asset,shading,...})` / `s.modelInfo(asset)` | Instantiate or inspect a host-catalog model; geometry references carry ID/hash/part |
+| `s.image(id,{asset,width,height,...})` | Image card, preserved aspect ratio when only one size is supplied; unlit, untinted source colors by default |
+
+```js
+export default scene({},s=>{
+  const p=s.plane('p',{xRange:[-3,3],yRange:[-2,2]});
+  p.vector('v',[1,1],{stroke:Color.YELLOW});
+  p.map([s.time],(point,t)=>[point[0]+Math.min(t/2,1)*point[1],point[1]]);
+  s.wait(3);
+});
+```
+
+Host-only `importPDBStructure` / `structureBackboneProps` preserve deposited
+heavy-atom coordinates, stable residue IDs and TER/gap breaks. Bonds must have
+CONECT, supplied template, or explicitly selected peptide-rule provenance.
+`createMolecularEnvelope` prepares schematic density meshes offline. Importing
+PDB, glTF/GLB, PNG or native binary packages never happens inside scene source.
+
+Hosts use `createAssetRegistry` with validated prepared inputs, or
+`decodeModelPackage` / `decodeImagePackage` and bounded blob reads. Pass the
+registry as `modelAssets` to `createPlayer` / `SceneSequence`; give generation
+systems its descriptor-only `catalog`. For compile-only work, `assetCatalog`
+belongs in `CompileInput`. A descriptor catalog is not a geometry resolver.
+For native exports, `withOfflineScene(source,input,use,{modelAssets:registry})`
+keeps retained callbacks and leases alive; prepare the renderer with
+`sampler.scene` and `sampler.assetGeometry`, then render `sampler.sample(time)`
+inside the callback. Sampling supports direct and reverse seeks.
+
+Images require host `colorPolicy:'source'` when the registry is created. The
+scene cannot authorize this exception to palette-only authoring. Images are
+RGBA8 / encoded sRGB / top-left / straight-alpha. Source RGB is not palette
+quantized; optional `tint` multiplies by a palette token. Supported sampling is
+nearest/linear and clamp/repeat; alpha is opaque/blend. UV0 meshes preserve
+source seams. Use `shading:'unlit'` to inspect source colors. Encoded-space
+lighting and blending do not establish linear-light PBR fidelity.
+
+Static import accepts a bounded glTF/GLB triangle and eight-bit PNG subset.
+Skins, morphs, animations, compressed data, JPEG, multiple UV sets, mipmaps,
+image clipping/outlines, image scalar/procedural combinations and full PBR are
+unsupported. Image pixels and model arrays remain host-owned; repeated model
+instances still count logical vertices toward the 100,000-point scene budget.
+Registry/individual model decoded caps are 256 MiB / 32 MiB. A renderer/device
+owns its GPU resources; each player/sequence must be disposed. Shared registries
+keep decoded memory while host references remain, even after leases reach zero.
+
+See [sampled state](sampled-state.md) for interpolation/gap semantics,
+[identity transport](identity-transport.md) for custom collection content and
+reordering, and [helpers and assets](helpers-and-assets.md) for runnable graph, collection,
+catalog and host examples, and [static import](assets-import.md) for precise
+format rejection, provenance and derivative policies. Keep original/licensed
+asset metadata separate from stylistic reference footage. Artist palettes and
+choreography are authored scene contracts, not merged helper defaults. Text
+uses bundled MathJax glyphs/TeX variants; arbitrary font loading is unavailable.
 
 ## 7. Live source submissions
 
@@ -1802,8 +1907,9 @@ startup has a separate timeout; a failed worker can be recreated on a later
 submission. These limits protect the scene-building step; they are not a complete
 budget for subsequent TeX layout, tessellation, or GPU allocation.
 
-Current data limits include 256,000 JavaScript string characters per source,
-100 scenes, 2,000 object IDs per
+Current data limits include 256,000 JavaScript string units per source (the
+implementation uses `source.length`), 8 MiB compiled JSON string length, 1 MiB
+per reactive-update JSON string length, 100 scenes, 2,000 object IDs per
 builder, 100 controls, 32 view regions, 10,000 animation tracks, and a 24-hour visual timeline.
 SVG path data is limited to 20,000 characters and 20,000 normalized control
 points per path. Point arrays are limited to 20,000 entries; added scene geometry
@@ -2115,12 +2221,15 @@ This implementation targets modest explanatory scenes. It does not establish a
 large-scene performance guarantee. TeX layout is cached, and bounded caches reuse
 parsed paths, curve tessellations, contour triangulations, and morph correspondence
 across evaluated frames. Object transforms are prepared once per element, and
-vertex data is assembled directly in typed arrays. Eligible opaque geometry is
-retained in indexed GPU buffers; matching spheres and round bonds/arrows share
-geometry and compatible draws can be instanced. Camera and object transforms
-update uniforms. Transparent geometry, morphs, changing geometry/style and other
-fallback cases still use CPU processing. Timeline evaluation continues per frame;
-retention is not a guarantee that every scene avoids tessellation or uploads.
+vertex data is assembled directly in typed arrays. Stable opaque geometry retains
+indexed GPU buffers; camera/object transforms update uniforms and compatible draws
+can share geometry. Transparent geometry, morphs, adaptive curves, changing
+geometry, and other ineligible draws still use CPU preparation. Timeline evaluation
+continues each frame. Ordinary controls rebuild the sequence; retained controls
+reuse the changed builder and earlier scenes but reconstruct dependent later
+scenes. Appending sources reuses the existing prefix. See [performance](performance.md)
+for historical measurements and [retained geometry](#element-animation-and-coordinates)
+for current eligibility and invalidation rules.
 
 Opaque meshes have depth testing. Translucent world geometry is sorted back to front
 per triangle, including sphere surfaces and round strokes, using the current camera
@@ -2133,14 +2242,17 @@ and emission; procedural textures mix two palette colors. This is not a
 comprehensive physically based material system. Shape matching cannot infer semantic
 part correspondence or arbitrary mesh topology.
 
-Not yet included: custom fonts and general text shaping, standalone images/video textures,
+Not yet included: custom fonts and general text shaping, video textures,
 environment maps, image bump/normal maps on procedural primitives, displacement, bloom, arbitrary mesh receivers or self-shadowing, general path/text hit shapes, LaTeX split/merge mappings, a full physics solver,
 infinite scenes, branching navigation, playback-rate controls,
-video export, or mobile-browser support guarantees. The initial control surface
+in-player video recording, or mobile-browser support guarantees. Native Node
+frame/video export is provided by `tools/render-frames.mjs` and
+`tools/render-video.mjs`; use `withOfflineScene` to sample retained time bindings.
+The initial control surface
 is sliders, toggles, selects, and requested orbit rotation.
 
 Useful follow-up work should be driven by the three application demos: reusable
-domain helpers in the app, accessible descriptions of visual objects, measured
+additional domain helpers, accessible descriptions of visual objects, measured
 performance improvements, richer text support, and only then additional interaction
 or rendering features. The core contract remains plain scene code, local clocks,
 explicit persistence, and reproducible frames.
@@ -2304,6 +2416,22 @@ independent cutaway/top views, a scalar height field, and orbit-sensitive labels
 
 ## Imported static 3D models
 
+`model(id, props)` accepts both prepared descriptor assets and imported GLB assets.
+The host supplies prepared assets through `assetCatalog` / `modelAssets` and GLB
+assets through `models` / the player's `assets` inventory. Unique asset IDs resolve
+automatically. If both inventories contain the same ID, set `source: 'prepared'`
+or `source: 'glb'`; omitting it is an error. The exported `ModelProps` union contains
+`PreparedModelProps` and `GLBModelProps`.
+
+Both formats return a `ModelHandle` with ordinary element animations, `part()`
+and `tintTo()`. Prepared parts use descriptor IDs and retain child IDs such as
+`assembly.body`; their tint changes ordinary mesh fill. Prepared image colors
+remain controlled by their explicit image texture tint. GLB parts use node IDs
+or unambiguous names and retain child IDs such as `assembly/node-2`; their tint
+multiplies imported material colors. The formats keep their existing styling
+rules; see [prepared assets](helpers-and-assets.md) for descriptor preparation.
+
+For the GLB format specifically,
 `model(id, props)` instantiates a registered GLB asset, including its named parts,
 UV coordinates, vertex colors and embedded image materials. Geometry and image
 bytes stay in host-owned resources, outside QuickJS and serialized scene frames.
@@ -2323,7 +2451,7 @@ export default scene({ mode: '3d', orbit: true }, s => {
 });
 ```
 
-Props: `asset`, `position`, `rotation`, uniform `scale`, `opacity`, `castShadow`,
+Props: `asset`, optional `source: 'glb'`, `position`, `rotation`, uniform `scale`, `opacity`, `castShadow`,
 and optional palette `tint`. Handles support ordinary element animations,
 `part(idOrName)`, and `tintTo(color)`. Part lookup requires a unique name or its
 stable `node-N` ID. Root IDs produce stable child IDs such as
@@ -2339,6 +2467,11 @@ not the original node's rotated local axes. `moveTo` sets a position relative to
 the part's parent; the published metadata includes each initial position.
 Units and overall model size are preserved. Use the published bounds to choose
 scale and camera framing.
+
+A compiled scene may reference at most 500,000 imported triangles across all
+instances; model roots, parts, and primitives consume the ordinary object-ID budget.
+Use much smaller assets for interactive/mobile scenes. Per-asset and resident
+budgets are described in the host registration section below.
 
 Materials retain imported colors independently of the host palette. Explicit
 tints multiply imported colors in linear space; `WHITE` clears the tint. The

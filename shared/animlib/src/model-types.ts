@@ -1,3 +1,4 @@
+import type { PreparedModelProps } from './asset-types.js';
 import type { AnimationAction, ColorValue, Bounds3D, ElementHandle, ElementStyle, Vec3 } from './types.js';
 
 /** Serializable inventory. Mesh/image bytes never enter the scene VM. */
@@ -16,13 +17,16 @@ export interface ModelAsset {
   sha256?: string;
   metadata: ModelMetadata;
 }
-export interface ModelProps extends Pick<ElementStyle, "position" | "rotation" | "scale" | "opacity" | "castShadow"> { asset: string; tint?: ColorValue }
+/** Imported GLB model with its authored hierarchy and materials. */
+export interface GLBModelProps extends Pick<ElementStyle, "position" | "rotation" | "scale" | "opacity" | "castShadow"> { asset: string; source?: 'glb'; tint?: ColorValue }
+/** Omit source for a unique inventory ID; select it explicitly when both inventories contain the ID. */
+export type ModelProps = PreparedModelProps | GLBModelProps;
 export interface ModelPartHandle extends ElementHandle {
-  /** Multiply imported colors by a palette color. WHITE restores the original. */
+  /** Set prepared mesh fill, or multiply imported GLB colors (WHITE restores GLB colors). */
   tintTo(color: ColorValue): AnimationAction;
 }
 export interface ModelHandle extends ModelPartHandle {
-  /** Stable node ID or an unambiguous node name. */
+  /** Prepared part ID, or a GLB node ID / unambiguous node name. */
   part(id: string): ModelPartHandle;
 }
 export interface ModelReference { asset: string; primitive: number; bounds: Bounds3D }

@@ -34,7 +34,7 @@ test('retains every authoring section verbatim while excluding host and developm
 test('retains the complete texture/material contract including reactive controls and limits', () => {
   const output = buildAuthoringReference(reference);
   for (const term of ['bumpStrength', 'metalness', 'roughness', 'emissiveIntensity',
-    'localPosition * scale + offset', 'whole-object', 'For procedural materials, no environment maps or image/video textures']) {
+    'localPosition * scale + offset', 'whole-object', 'Procedural materials do not provide environment maps, video textures']) {
     expect(output).toContain(term);
   }
 });
@@ -116,7 +116,7 @@ test('retains model authoring and agent publication while excluding host loading
 });
 
 test('injected molecular example compiles and keeps the batched group at its final pose', async () => {
-  const section = between('### Molecular coordinate display', '### Curved paths and organic shapes');
+  const section = between('### Molecular display beads', '### Curved paths and organic shapes');
   const example = /```js\n([\s\S]*?)\n```/.exec(section)?.[1];
   expect(example).toBeDefined();
   expect(buildAuthoringReference(reference)).toContain(section);
@@ -126,4 +126,22 @@ test('injected molecular example compiles and keeps the batched group at its fin
   expect(frame.elements.find(element => element.id === 'protein')?.rotation).toEqual([0, 0.8, 0]);
   expect(frame.elements.find(element => element.id === 'protein/batch-0')?.geometry.kind).toBe('mesh');
   expect(frame.elements.find(element => element.id === 'protein')?.persistent).toBe(true);
+});
+
+test('includes callable molecular authoring guidance without relying on a linked document', () => {
+  const output = buildAuthoringReference(reference);
+  expect(output).toContain(between('### Molecular display beads', '### Curved paths and organic shapes'));
+  for (const text of ["s.molecule('protein'", 'positions:', 'radius:', 'origin:',
+    'detail:', '10,000 sites', '${id}/batch-N', 'Neither helper is available inside scene code.']) {
+    expect(output).toContain(text);
+  }
+});
+
+test('retains domain helpers, prepared asset authoring and host ownership limits', () => {
+  const output = buildAuthoringReference(reference);
+  expect(output).toContain(between('### Domain helpers and prepared assets', '## 7. Live source submissions'));
+  for (const text of ['s.sampledState', 's.molecularBackbone', 's.peptidePose', 's.nucleicDuplex',
+    's.modelInfo', 's.image', 'descriptor-only', "colorPolicy:'source'", 'sampler.sample(time)']) {
+    expect(output).toContain(text);
+  }
 });

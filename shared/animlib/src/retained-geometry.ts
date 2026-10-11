@@ -3,9 +3,11 @@ import { vec3 } from './geometry.js';
 import type { CameraState, ElementState, Frame, Geometry, Vec3 } from './types.js';
 import type { GeometryDrawItem } from './render-geometry.js';
 import { VERTEX_FLOATS } from './texture-shader.js';
+import type { ImageBinding } from './composition.js';
 
 /** Geometry is immutable once submitted; backends key resources by this identity. */
 export interface RetainedMesh {
+  imageBinding?:ImageBinding;
   modelMaterial?: ModelMaterial;
   vertices: Float32Array<ArrayBuffer>;
   indices: Uint32Array<ArrayBuffer>;
@@ -63,7 +65,7 @@ export function indexGeometry(items: GeometryDrawItem[]): RetainedMesh {
     if (count) for (let axis = 0; axis < 3; axis++) center[axis] /= count;
     centers.push(center);
   }
-  return { modelMaterial: items[0]?.modelMaterial, vertices: new Float32Array(values), indices: new Uint32Array(indices), centers, magnitude, component: items[0]?.component ?? 'fill' };
+  return { imageBinding: items[0]?.imageBinding, modelMaterial: items[0]?.modelMaterial, vertices: new Float32Array(values), indices: new Uint32Array(indices), centers, magnitude, component: items[0]?.component ?? 'fill' };
 }
 
 /** Narrowing local coordinates and a compensating transform separately can erase

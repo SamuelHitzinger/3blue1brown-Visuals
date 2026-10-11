@@ -4,6 +4,8 @@ Review the full script and scene plan against the request, guidance, planning co
 
 Read parsed speech in scene order alongside planned visuals. Check:
 
+Visual plans and reveal guards belong in nonspoken context; essential reasoning must reach the viewer through speech and visual evidence.
+
 - **Learner and opening:** Does the assessed background distinguish factual knowledge from intuitive understanding? Check necessary prerequisites, a gentle concrete setup, and an approachable opening question or hinted prediction. Flag missing advanced bridges; do not assume technical vocabulary establishes mastery.
 - **Earned explanation:** Does each beat introduce one new cognitive demand through concrete evidence before formalization? Check that the example creates a need for the tool, symbols gain meaning from visible referents, and each step follows causally. Honor explicit requests for a definition/equation first, then require it to be unpacked. Identify exact missing bridges; notes cannot supply an inference the viewer never receives. The ending must answer the opening question without introducing an essential new concept. Do not demand exhaustive audio description or unnecessary puzzles.
 - **Evidence and accuracy:** Recompute important examples; test assumptions, units, signs, generalizations, and source support. Distinguish illustration from proof, interpretation from fact, and model from reality. State unresolved uncertainty. Check that the visual encoding and observable relation support the claimed inference, rather than repeat its conclusion. Summaries must retain the qualifications established in the explanation.

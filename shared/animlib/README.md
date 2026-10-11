@@ -55,8 +55,21 @@ backends render these through the same geometry pipeline. The default player
 renders and handles input on its canvas; it creates
 no surrounding DOM. Generic drag/spring/custom behaviors and live attachments or
 connectors compose with the authored timeline. Isolated groups let overlapping
-parts fade as one object. Domain helpers for matrices, molecules, arrays, and graphs belong in the
-surrounding app. Internal dependencies are allowed; the public API requires no
+parts fade as one object. Built-in coordinate planes, graphs with Dijkstra traces,
+identity-based collections, and molecular/backbone helpers compose these same
+primitives. Host-side preparation supplies larger static models and images.
+Collections support custom content and complete reorder schedules; sampled-state
+data keeps numeric traces and projected trajectories aligned. Peptide torsions
+and RNA docking/emergence provide explicit schematic motion. See
+[helpers and assets](docs/helpers-and-assets.md),
+[sampled state](docs/sampled-state.md), and the
+[proof index](demo/expansion/README.md) for examples, limits and reviewed scope.
+The [capability showcase](docs/showcase.md) presents the reviewed operations as
+one chaptered film, with separate rendering supplements and reuse links.
+`s.molecule` also batches supplied coordinates into display beads; host-only
+`importPDB` and `createMolecularEnvelope` prepare deposited coordinates and
+schematic smooth envelopes. See [molecular coordinates](docs/molecules.md) for
+provenance and scientific limits. Internal dependencies are allowed; the public API requires no
 framework.
 
 Spatial builders include `surface` for `z = f(x, y)`, `parametricSurface` for
@@ -65,7 +78,9 @@ and `tube` for a constant-radius sweep through 3D points. They produce ordinary
 mesh handles with smooth shading by default (flat for boxes) and no stroke.
 Raw `mesh` remains unlit unless given `shading: 'flat'` or `'smooth'`; both GPU
 backends support the same simple directional lighting. Geometry-changing controls
-use ordinary numeric sliders to rebuild meshes, not retained `s.bind` callbacks.
+can use retained `s.deform` or `s.bind` callbacks to update existing vertices
+without changing topology. Use ordinary numeric sliders to rebuild sample counts,
+holes, connectivity, and dependent text or formulas.
 See [shaded meshes and sampled surfaces](docs/reference.md#shaded-meshes) for
 examples, periodic seams, invalid-sample holes, segment defaults, and geometry
 budgets. Start with modest sampling; the 20,000-vertex/20,000-triangle per-mesh
@@ -76,9 +91,12 @@ marble, and wood patterns, plus `material` for metalness, roughness, specular
 highlights, and emissive color/intensity. Patterns use local XYZ and two palette
 colors on both GPU backends; `texture.bumpStrength` adds raised or recessed relief
 to the lighting normals. Metal reflections approximate a studio environment.
-Ordinary controls can rebuild their parameters. Imported GLB models additionally support
-image textures, UV maps and image normal maps through `s.model`; see below.
-Displacement, scene reflections and bloom are not included. See
+Ordinary controls can rebuild their parameters; retained bindings can replace
+`material` and `texture` settings without rebuilding geometry. Host-prepared RGBA8
+images and UV0 base-color textures work on both backends with explicit host
+source-color permission. Imported GLB models additionally support two UV sets
+and image normal maps through `s.model`; see below. Displacement, scene reflections
+and bloom are not included. See
 [textures and materials](docs/reference.md#procedural-textures-and-materials).
 
 Open `http://localhost:5173/spatial.html` for interactive function, flower, and
@@ -90,7 +108,8 @@ compilation and CPU rendering measurements (GPU calls are stubbed).
 The library enforces a color palette, defaulting to 3Blue1Brown's Manim colors
 with a black background and white foreground. Scene styles use typed tokens such
 as `Color.BLUE` and `Color.NONE`; raw CSS colors are rejected by TypeScript and
-runtime validation. The host can remap named slots with a custom palette through
+runtime validation. Source-color image assets are a separate host-authorized
+exception; scene code cannot enable that policy. The host can remap named slots with a custom palette through
 `createPlayer`, `SceneSequence`, or `compileSource`. Transparency is preserved.
 See [color palettes](docs/reference.md#color-palettes) for configuration and shading behavior.
 
@@ -104,7 +123,8 @@ evolving; the API and current limits are described in the
 The [storyboard capability summary](docs/capabilities.md) describes feasible
 visuals, interaction, scene continuity, and current boundaries for a planning AI.
 The backend includes it in storyline authoring and editorial-review prompts;
-scene authors receive the full reference.
+scene authors receive the authoring sections extracted from the reference,
+including API limits and model-publication guidance.
 
 The [demo scenes](demo/scenes.ts) exercise the three subject areas. The demo uses a
 fullscreen black canvas, mostly white drawing with selective color accents, and a
@@ -142,11 +162,22 @@ want the native overlay should pass `canvas.parentElement` or another host.
 
 ## Development
 
+Start with [helpers and assets](docs/helpers-and-assets.md) for API boundaries,
+runnable examples, and efficient reuse. The [static importer guide](docs/assets-import.md)
+defines the accepted glTF/GLB and PNG subset; [molecular coordinates](docs/molecules.md)
+covers the original deposited-coordinate workflow. Source research and visual
+acceptance records live separately in `docs/animlib-expansion` at repository root.
+Public APIs remain style-neutral. Current explanatory examples use 3Blue1Brown
+art and graphing language, borrowing motion and timing from the other inspected
+channels. See [reusable explanatory motion](docs/explanatory-motion.md) and the
+[current coverage index](docs/expansion-index.md) for accepted operations.
+Reference footage is research evidence, not licensed production assets.
+
 Use Node.js 22.16 or newer. From the repository root:
 
 ```sh
 npm ci
-npm run build        # library JS and declarations; required by consumers in tests
+npm run build --workspace animlib # library JS and declarations; required by consumers in tests
 npm run dev          # demo at http://localhost:5173
 npm run typecheck
 npm test
@@ -173,16 +204,18 @@ import { compileSource, evaluateScene } from 'animlib/core';
 
 // source is the scene's JavaScript; previous is the preceding final Frame
 // (undefined for the first scene). Pass current controls and a stable seed.
-const compiled = await compileSource(source, { previous, controls, seed: 1 });
+const compiled = await compileSource(source, { previous, controls, seed: 1 }, { sampleTime: 'end' });
 const endState = evaluateScene(compiled, compiled.duration);
 const contextJson = JSON.stringify(endState);
 ```
 
 The final frame includes inherited persistent elements, outgoing elements, and
 the authored camera. To reconstruct a complete sequence, use `SceneSequence`
-and read `sequence.frame(index, sequence.compiled[index].duration)` after a
-successful submission. Upstream source or control changes require recomputing
-the handoff. A frame contains visual state; an LLM still needs the next scene's
+and read `await sequence.evaluate(index, sequence.compiled[index].duration)` after
+a successful submission. These examples sample retained `s.time` callbacks at the
+end; synchronous `evaluateScene` and `sequence.frame` use the callback values
+already stored in their snapshots. Upstream source or control changes require
+recomputing the handoff. A frame contains visual state; an LLM still needs the next scene's
 objective and any semantic context.
 
 The repository's Bun backend depends on this workspace and can import this API
