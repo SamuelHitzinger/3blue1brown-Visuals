@@ -43,7 +43,7 @@ async function harness(outputs: AssistantMessage[], wait?: (ms: number, signal?:
 }
 const base = { systemPrompt: 'Author a complete scene.', prompt: 'Generate a scene.' };
 
-function sceneCall(name: string, args: Record<string, string | number[] | string[]>, id = crypto.randomUUID()) {
+function sceneCall(name: string, args: Record<string, string | number | number[] | string[]>, id = crypto.randomUUID()) {
   const result = reply('', 'toolUse');
   result.content = [{ type: 'toolCall', id, name, arguments: args }];
   return result;
@@ -286,4 +286,39 @@ test('exhausted provider retries report every failed call in one metrics result'
   expect(reports).toHaveLength(1);
   expect(reports[0].providerCalls).toBe(3);
   expect(reports[0].turns).toHaveLength(3);
+});
+
+test('previous geometry lookup stays nonterminal and is available without scene author tools', async () => {
+  const geometryArgs = { ref: 'previous-frame:mesh:vertices', sha256: 'a'.repeat(64), start: 1, count: 1 };
+  const { runner, contexts } = await harness([
+    sceneCall('read_previous_geometry', geometryArgs), call('submit_output', 'review-complete'),
+  ]);
+  const requests: unknown[] = [];
+  const task = { ...base, outputMode: 'submit-only' as const, validate: async () => {},
+    readPreviousGeometry: async (input: typeof geometryArgs, signal: AbortSignal) => {
+      expect(signal.aborted).toBe(false); requests.push(input);
+      return { ...input, total: 3, data: [[1, 2, 3]] };
+    } };
+  expect(await runner.run(task)).toBe('review-complete');
+  expect(requests).toEqual([geometryArgs]);
+  const names = contexts[0].messages.flatMap(m => m.role === 'system' ? (m.toolsAdded ?? []).map(t => t.name) : []);
+  expect(names).toContain('read_previous_geometry');
+  expect(names).not.toContain('inspect_scene');
+  const response = contexts[1].messages.find(m => m.role === 'toolResult' && m.toolName === 'read_previous_geometry');
+  expect(response).toMatchObject({ isError: false });
+  if (response?.role !== 'toolResult' || response.content[0].type !== 'text') throw new Error('Missing geometry tool result');
+  expect(JSON.parse(response.content[0].text)).toMatchObject({ data: [[1, 2, 3]] });
+});
+test('previous geometry lookup reports scoped errors and is absent without the callback', async () => {
+  const { runner, contexts } = await harness([
+    sceneCall('read_previous_geometry', { ref: 'stale', sha256: 'b'.repeat(64), start: 0, count: 1 }), reply('done'),
+  ]);
+  expect(await runner.run({ ...base, readPreviousGeometry: async () => { throw new Error('Unknown or stale previous geometry reference.'); } })).toBe('done');
+  const response = contexts[1].messages.find(m => m.role === 'toolResult' && m.toolName === 'read_previous_geometry');
+  expect(response).toMatchObject({ isError: true });
+  expect(JSON.stringify(response)).toContain('Unknown or stale previous geometry');
+  const without = await harness([reply('done')]);
+  await without.runner.run(base);
+  const names = without.contexts[0].messages.flatMap(m => m.role === 'system' ? (m.toolsAdded ?? []).map(t => t.name) : []);
+  expect(names).not.toContain('read_previous_geometry');
 });

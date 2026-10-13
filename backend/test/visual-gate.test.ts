@@ -147,7 +147,10 @@ test('sampling includes camera transition interior, end points and a nonzero ope
 
 test('visual cap survives restart without starting round 51',async()=>{
   const input=await fixture();
-  await writeFile(join(input.directory,'scene-0.visual-state.json'),JSON.stringify({contextHash:sourceHash(JSON.stringify(input.input)),source,attempt:50,phase:'review',history:[]}));
+  await expect(reviewGeneratedScene({...input,runner:{async run(){throw new Error('No model call expected');}},
+    renderFrames:async()=>{throw new Error('Interrupted before review');}})).rejects.toThrow('Interrupted before review');
+  const path=join(input.directory,'scene-0.visual-state.json'),state=JSON.parse(await readFile(path,'utf8'));
+  state.attempt=50;await writeFile(path,JSON.stringify(state));
   let calls=0;
   await expect(reviewGeneratedScene({...input,runner:{async run(){calls++;return '';}}})).rejects.toMatchObject({code:'RECOVERY_EXHAUSTED'});
   expect(calls).toBe(0);

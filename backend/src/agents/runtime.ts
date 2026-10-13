@@ -13,6 +13,8 @@ import type { LogFields } from '../logging.js';
 import { fileURLToPath } from 'node:url';
 import type { InspectionOptions, InspectionReport, PreviewOptions } from './scene-inspection.js';
 import type { PreviewFrame } from './scene-preview.js';
+import { PREVIOUS_GEOMETRY_RANGE_LIMIT } from './inherited-scene-context.js';
+import type { ReadPreviousGeometry } from './inherited-scene-context.js';
 
 const webAccessExtension = fileURLToPath(import.meta.resolve('pi-web-access/dist/index.js'));
 
@@ -49,6 +51,8 @@ export interface AgentRunMetrics {
 export interface AgentTask {
   /** Host-owned asset publication, scoped to this generation job. */
   publishModel?: (input: { url?: string; generated?: string; license?: string; attribution?: string }, signal: AbortSignal) => Promise<unknown>;
+  /** Exact ranges from the immutable previous-frame snapshot; available to authoring and review. */
+  readPreviousGeometry?: ReadPreviousGeometry;
   systemPrompt: string;
   prompt: string;
   validate?: (output: string) => Promise<void>;
@@ -198,8 +202,21 @@ export class PiAgentRunner implements AgentRunner {
           catch(error){return {content:[{type:'text' as const,text:validationMessage(error)}],details:{},isError:true};}
         },
       })] : [];
+      const geometryTools = task.readPreviousGeometry ? [defineTool({
+        name: 'read_previous_geometry', label: 'Read inherited geometry',
+        description: 'Read an exact range from a vertices or triangles reference in the evaluated previousFrame. Pass its ref and sha256 unchanged. start is a zero-based tuple index; count is 1–2048 tuples. This is nonterminal, works during authoring or native review/repair, and never reads arbitrary files. Other frame fields are already complete. Prior scene source is subordinate to the evaluated frame.',
+        parameters: Type.Object({ ref: Type.String(), sha256: Type.String({ pattern: '^[a-f0-9]{64}$' }),
+          start: Type.Integer({ minimum: 0 }), count: Type.Integer({ minimum: 1, maximum: PREVIOUS_GEOMETRY_RANGE_LIMIT }) }),
+        async execute(_id, input) {
+          try {
+            signal.throwIfAborted();
+            const result = await task.readPreviousGeometry!(input, signal);
+            return { content: [{ type: 'text' as const, text: JSON.stringify(result) }], details: {} };
+          } catch (error) { return { content: [{ type: 'text' as const, text: validationMessage(error) }], details: {}, isError: true }; }
+        },
+      })] : [];
       const customTools: ToolDefinition[] =
-        [...modelTools, ...(task.validate ? [...(mode === 'submit-only' ? [] : [validationTool]), ...(isSubmission ? [submissionTool] : [])] : [])];
+        [...modelTools, ...geometryTools, ...(task.validate ? [...(mode === 'submit-only' ? [] : [validationTool]), ...(isSubmission ? [submissionTool] : [])] : [])];
       if (task.sceneTools) {
         if (!task.validate) throw new AgentError('CONFIG', 'Scene inspection requires a host validator.');
         const select = async ({ output, candidateId }: { output?: string; candidateId?: string }) => {
