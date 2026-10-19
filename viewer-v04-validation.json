@@ -1,0 +1,66 @@
+{
+  "engine": {
+    "scene": "function",
+    "execute": "function"
+  },
+  "proof": {
+    "revision": 1,
+    "expressionCount": 23,
+    "errors": [],
+    "evaluation": {
+      "status": "ready",
+      "recovered": false
+    },
+    "clocks": [
+      "angle"
+    ],
+    "verification": {
+      "passed": true,
+      "evaluation": {
+        "status": "ready",
+        "recovered": false
+      },
+      "errors": [],
+      "checks": [],
+      "motion": [
+        {
+          "latex": "a",
+          "before": 1004.6587999999999,
+          "after": 1004.7119599999994,
+          "passed": true
+        }
+      ],
+      "render": {
+        "changed": true
+      }
+    },
+    "preview": {
+      "format": "png",
+      "path": "C:\\Users\\samue\\Documents\\Codex\\DesmosStudio\\exports\\41b67087-d576-4759-90d1-7a5726ff5459-b5701a64-e924-4cb5-a4c4-3b8aacdc488a.png"
+    },
+    "timings": {
+      "operationMs": 247,
+      "verificationMs": 0,
+      "previewMs": 26,
+      "totalMs": 272
+    }
+  },
+  "summary": {
+    "revision": 1,
+    "expressionCount": 23,
+    "errors": [],
+    "evaluation": {
+      "status": "ready",
+      "recovered": false
+    },
+    "clocks": [
+      "angle"
+    ],
+    "timings": {
+      "operationMs": 0,
+      "verificationMs": 0,
+      "previewMs": 0,
+      "totalMs": 0
+    }
+  }
+}

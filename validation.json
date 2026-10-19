@@ -1,0 +1,124 @@
+[
+  {
+    "name": "Public batch + evaluation",
+    "pass": true,
+    "ms": 117,
+    "info": {
+      "revision": 1,
+      "expressionCount": 3,
+      "errors": [],
+      "clocks": [],
+      "elapsedMs": 76.6,
+      "persistence": {
+        "saved": true
+      }
+    }
+  },
+  {
+    "name": "1000 expressions in one direct API generator",
+    "pass": true,
+    "ms": 2095,
+    "info": {
+      "elapsedMs": 2086
+    }
+  },
+  {
+    "name": "Remove batch + folders + image",
+    "pass": true,
+    "ms": 7887,
+    "info": {
+      "revision": 4,
+      "expressionCount": 5,
+      "errors": [],
+      "clocks": [],
+      "elapsedMs": 21.3,
+      "persistence": {
+        "saved": true
+      }
+    }
+  },
+  {
+    "name": "Native action changes scalar",
+    "pass": true,
+    "ms": 71,
+    "info": {
+      "values": [
+        {
+          "latex": "n",
+          "value": 1
+        }
+      ]
+    }
+  },
+  {
+    "name": "Native ticker runs and stops",
+    "pass": true,
+    "ms": 341,
+    "info": {
+      "values": [
+        {
+          "latex": "n",
+          "value": 6
+        }
+      ]
+    }
+  },
+  {
+    "name": "Native slider animation",
+    "pass": true,
+    "ms": 237,
+    "info": {
+      "values": [
+        {
+          "latex": "t",
+          "value": 0.375
+        }
+      ]
+    }
+  },
+  {
+    "name": "Wall clock API timer",
+    "pass": true,
+    "ms": 234,
+    "info": {
+      "values": [
+        {
+          "latex": "q",
+          "value": 0.34320000000298023
+        }
+      ]
+    }
+  },
+  {
+    "name": "Invalid math reported",
+    "pass": true,
+    "ms": 34,
+    "info": [
+      {
+        "id": "bad",
+        "error": "Sorry, I don't understand this."
+      }
+    ]
+  },
+  {
+    "name": "PNG SVG state export and restore",
+    "pass": true,
+    "ms": 73,
+    "info": {
+      "png": "C:\\Users\\samue\\Documents\\Codex\\2026-10-19\\ma\\work\\desmos-live\\data\\exports\\187f47c1-f2c1-4202-bacb-948d176bdcb8-1792446855375-e21fecb8.png",
+      "svg": "C:\\Users\\samue\\Documents\\Codex\\2026-10-19\\ma\\work\\desmos-live\\data\\exports\\187f47c1-f2c1-4202-bacb-948d176bdcb8-1792446855392-7413d5b6.svg",
+      "state": "C:\\Users\\samue\\Documents\\Codex\\2026-10-19\\ma\\work\\desmos-live\\data\\exports\\187f47c1-f2c1-4202-bacb-948d176bdcb8-1792446855394-f89ddd39.json"
+    }
+  },
+  {
+    "name": "Complete orbit recipe has no errors and its native action executes",
+    "pass": true,
+    "ms": 157,
+    "info": {
+      "expressions": 12,
+      "persistence": {
+        "saved": true
+      }
+    }
+  }
+]

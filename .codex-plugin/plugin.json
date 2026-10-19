@@ -1,0 +1,28 @@
+{
+  "name": "desmos-studio",
+  "version": "0.4.0",
+  "description": "Build and display complex Desmos graphs through direct APIs: batch expressions, images, actions, tickers, animations and exports.",
+  "author": {
+    "name": "Personal Plugins"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "Desmos Studio",
+    "shortDescription": "Fast Desmos graph control through APIs, without computer use",
+    "longDescription": "Persistent local Desmos viewer with compact batch edits, JavaScript generators, images, native actions and tickers, animation clocks, numeric evaluation, and PNG/SVG/state export. Requires a Desmos API key for normal use. Advanced state operations are experimental. Independent integration, not affiliated with Desmos.",
+    "developerName": "Personal Plugins",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "Set up Desmos Studio",
+      "Build an interactive Desmos simulation with sliders, actions and a ticker"
+    ],
+    "brandColor": "#216b45"
+  }
+}

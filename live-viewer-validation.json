@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "shape": "cube",
+      "ms": 86,
+      "evaluation": {
+        "status": "ready",
+        "recovered": false
+      },
+      "errors": [],
+      "persistence": {
+        "saved": true
+      }
+    },
+    {
+      "shape": "pyramid",
+      "ms": 73,
+      "evaluation": {
+        "status": "ready",
+        "recovered": false
+      },
+      "errors": [],
+      "persistence": {
+        "saved": true
+      }
+    }
+  ],
+  "rotation": {
+    "before": 0.02477999999895708,
+    "after": 0.3007200000010428
+  }
+}

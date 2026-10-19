@@ -1,0 +1,55 @@
+[
+  {
+    "name": "Warm cube/pyramid ready within 2 seconds per call",
+    "pass": true,
+    "ms": 512,
+    "info": [
+      {
+        "shape": "cube",
+        "ms": 132
+      },
+      {
+        "shape": "pyramid",
+        "ms": 90
+      },
+      {
+        "shape": "cube",
+        "ms": 97
+      },
+      {
+        "shape": "pyramid",
+        "ms": 88
+      },
+      {
+        "shape": "pyramid",
+        "ms": 104
+      }
+    ]
+  },
+  {
+    "name": "Real rendering changes while rotation runs",
+    "pass": true,
+    "ms": 932,
+    "info": {
+      "before": 0.053059999997914,
+      "after": 0.5554499999999996
+    }
+  },
+  {
+    "name": "Raw numeric styles cannot crash worker through script/import",
+    "pass": true,
+    "ms": 173,
+    "info": {
+      "evaluatorValue": 12345
+    }
+  },
+  {
+    "name": "Rotation survives renderer disconnect/reconnect",
+    "pass": true,
+    "ms": 934,
+    "info": {
+      "before": 1.0898099999979138,
+      "after": 1.2940699999958276
+    }
+  }
+]

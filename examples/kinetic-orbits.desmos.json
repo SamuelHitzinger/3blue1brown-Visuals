@@ -1,0 +1,160 @@
+{
+  "version": 11,
+  "randomSeed": "4eea0dc3edfd2fe28cbb89fe0ce91d00",
+  "graph": {
+    "viewport": {
+      "xmin": -8,
+      "ymin": -5,
+      "xmax": 8,
+      "ymax": 5
+    },
+    "showGrid": false,
+    "showXAxis": false,
+    "showYAxis": false,
+    "squareAxes": false,
+    "__v12ViewportLatexStash": {
+      "xmin": "-8",
+      "xmax": "8",
+      "ymin": "-5",
+      "ymax": "5"
+    }
+  },
+  "expressions": {
+    "list": [
+      {
+        "type": "expression",
+        "id": "phase",
+        "color": "#2d70b3",
+        "latex": "a=0",
+        "slider": {
+          "hardMin": true,
+          "hardMax": true,
+          "min": "0",
+          "max": "6.283185307"
+        }
+      },
+      {
+        "type": "expression",
+        "id": "ratio",
+        "color": "#388c46",
+        "latex": "k=3",
+        "slider": {
+          "hardMin": true,
+          "hardMax": true,
+          "min": "1",
+          "max": "9",
+          "step": "1"
+        }
+      },
+      {
+        "type": "expression",
+        "id": "radius",
+        "color": "#6042a6",
+        "latex": "r=3",
+        "slider": {
+          "hardMin": true,
+          "hardMax": true,
+          "min": "1",
+          "max": "4"
+        }
+      },
+      {
+        "type": "expression",
+        "id": "counter",
+        "color": "#000000",
+        "latex": "n=0"
+      },
+      {
+        "type": "expression",
+        "id": "orbit",
+        "color": "#b6c9bc",
+        "latex": "(r\\cos(t),r\\sin(t))",
+        "parametricDomain": {
+          "min": "0",
+          "max": "2\\pi"
+        },
+        "lineWidth": "2",
+        "domain": {
+          "min": "0",
+          "max": "2\\pi"
+        }
+      },
+      {
+        "type": "expression",
+        "id": "trace",
+        "color": "#2d70b3",
+        "latex": "(r\\cos(t)+\\cos(kt),r\\sin(t)+\\sin(kt))",
+        "parametricDomain": {
+          "min": "0",
+          "max": "2\\pi"
+        },
+        "lineWidth": "3",
+        "domain": {
+          "min": "0",
+          "max": "2\\pi"
+        }
+      },
+      {
+        "type": "expression",
+        "id": "arm",
+        "color": "#388c46",
+        "latex": "((1-t)r\\cos(a)+t(r\\cos(a)+\\cos(ka)),(1-t)r\\sin(a)+t(r\\sin(a)+\\sin(ka)))",
+        "parametricDomain": {
+          "min": "0",
+          "max": "1"
+        },
+        "lineWidth": "4",
+        "domain": {
+          "min": "0",
+          "max": "1"
+        }
+      },
+      {
+        "type": "expression",
+        "id": "point",
+        "color": "#c74440",
+        "latex": "(r\\cos(a)+\\cos(ka),r\\sin(a)+\\sin(ka))",
+        "showLabel": true,
+        "label": "Orbiting point",
+        "pointSize": "14"
+      },
+      {
+        "type": "expression",
+        "id": "reset",
+        "color": "#c74440",
+        "latex": "a\\to0,n\\to0"
+      },
+      {
+        "type": "expression",
+        "id": "step",
+        "color": "#2d70b3",
+        "latex": "a\\to a+0.12,n\\to n+1"
+      },
+      {
+        "type": "text",
+        "id": "note",
+        "text": "Adjust k and r. Play a, run Step, or use the ticker to animate. Built entirely through the Desmos API."
+      },
+      {
+        "type": "expression",
+        "id": "button",
+        "color": "#6042a6",
+        "latex": "(-5,0)",
+        "showLabel": true,
+        "label": "Step",
+        "pointSize": "22",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to a+0.12,n\\to n+1"
+        }
+      }
+    ],
+    "ticker": {
+      "handlerLatex": "a\\to a+0.001dt,n\\to n+1",
+      "minStepLatex": "33",
+      "open": true
+    }
+  },
+  "includeFunctionParametersInRandomSeed": true,
+  "doNotMigrateMovablePointStyle": true
+}

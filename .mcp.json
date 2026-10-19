@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "desmos-studio": {
+      "command": "node",
+      "args": ["src/server.mjs"],
+      "cwd": ".",
+      "env_vars": ["DESMOS_API_KEY", "DESMOS_STUDIO_HOME"],
+      "startup_timeout_sec": 20,
+      "tool_timeout_sec": 60
+    }
+  }
+}
