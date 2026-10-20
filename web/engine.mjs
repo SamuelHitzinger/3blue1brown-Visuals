@@ -1,5 +1,6 @@
 // Public API operations and the deliberately isolated v1.11 state adapter.
 import { compileScene, mergeScene, makeRecipe, numberLatex } from './scenes.mjs';
+import { createFlow } from './flow.mjs';
 const clone = x => JSON.parse(JSON.stringify(x));
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 // Public setExpression accepts numeric styles. Raw setState does not: passing
@@ -39,12 +40,14 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
   const is3D = () => calculator.getState().graph?.threeDMode === true;
   const clocks = new Map();
   let activeScene = null;
+  let flow = null, flowPausedClocks = [];
+  const cancelFlow = () => { flow?.cancel(); flow?.dispose(); flow = null; flowPausedClocks = []; };
   let evaluation = { status: 'pending', reason: 'Not checked yet.' };
   function errors() {
     return Object.entries(calculator.expressionAnalysis || {}).filter(([, v]) => v.isError).map(([id, v]) => ({ id, error: v.errorMessage || v.error || 'Expression error' }));
   }
   function summary() {
-    return { revision, expressionCount: calculator.getState().expressions?.list?.length ?? calculator.getExpressions().length, errors: errors(), evaluation, clocks: [...clocks.keys()] };
+    return { revision, expressionCount: calculator.getState().expressions?.list?.length ?? calculator.getExpressions().length, errors: errors(), evaluation, clocks: [...clocks.keys()], ...(flow ? {flow:flow.status()} : {}) };
   }
   function compat(p) {
     requireExperimental(p);
@@ -144,16 +147,22 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
   }
   function exportState() {
     const state = calculator.getState();
-    if (clocks.size || activeScene) state.desmosStudio = { version: 1, clocks: [...clocks.values()].map(c => ({ ...c.config, from: c.value })), scene: activeScene };
+    if (clocks.size || activeScene) state.desmosStudio = { version: 1, clocks: [...clocks.values()].map(c => ({ ...c.config, from: c.value })), scene: activeScene, ...(flow && flow.status().state!=='cancelled' ? {flow:flow.snapshot(),flowPausedClocks} : {}) };
     return state;
   }
-  function restoreState(state, options) {
+  function restoreState(state, options, keepFlow = false) {
     const next = normalizeState(state);
+    if (!keepFlow) { flow?.dispose(); flow=null; flowPausedClocks=[]; }
     for (const id of clocks.keys()) stopClock(id);
     calculator.setState(next, options);
     activeScene = state.desmosStudio?.version === 1 ? state.desmosStudio.scene || null : null;
     for (const c of state.desmosStudio?.version === 1 ? state.desmosStudio.clocks || [] : []) {
       if (next.expressions?.list?.some(e => e.id === c.id)) clock(c);
+    }
+    if (!keepFlow && state.desmosStudio?.flow && activeScene) {
+      flow=createFlow({initial:activeScene,onFrame:applyFlowFrame}); flow.restore(state.desmosStudio.flow);
+      flowPausedClocks=state.desmosStudio.flowPausedClocks || [];
+      for (const [id,c] of [...clocks]) if (!c.config.paused) { if(!flowPausedClocks.includes(id))flowPausedClocks.push(id); clock({id,paused:true}); }
     }
     evaluation = { status: 'pending', reason: 'State restored.' };
   }
@@ -161,7 +170,7 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
   const scriptCalculator = new Proxy(calculator, { get(target, key) {
     if (key === 'setState') return restoreState;
     const value = Reflect.get(target, key, target);
-    if (['setExpression','setExpressions','removeExpression','removeExpressions','setBlank'].includes(key) && typeof value === 'function') return (...args) => { activeScene = null; return value.apply(target,args); };
+    if (['setExpression','setExpressions','removeExpression','removeExpressions','setBlank'].includes(key) && typeof value === 'function') return (...args) => { cancelFlow(); activeScene = null; return value.apply(target,args); };
     return typeof value === 'function' ? value.bind(target) : value;
   } });
   function scene(p) {
@@ -175,14 +184,21 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
     if (!previous) {
       const state = calculator.getState(); state.expressions.list = []; state.expressions.ticker = { playing: false };
       Object.assign(state.graph, { degreeMode: false, showAxis3D: false, showBox3D: false, showPlane3D: false, speed3D: 0 });
-      restoreState(state);
+      restoreState(state, undefined, true);
     }
     const old = new Map((previous?.expressions || []).map(e => [e.id, e]));
     const changed = compiled.expressions.filter(e => JSON.stringify(old.get(e.id)) !== JSON.stringify(e));
     const ids = new Set(compiled.expressions.map(e => e.id));
     const removed = [...old.keys()].filter(id => !ids.has(id));
     if (removed.length) calculator.removeExpressions(removed.map(id => ({ id })));
-    if (changed.length) calculator.setExpressions(changed);
+    if (changed.length) {
+      calculator.setExpressions(changed);
+      // v1.11's public expression whitelist drops surfaceOpacity. The internal
+      // API property dispatcher supports it with beta3d's per-surface blending.
+      for (const expression of changed) if (expression.surfaceOpacity !== undefined && calculator.controller?.dispatch) {
+        calculator.controller.dispatch({type:'set-expression-properties-from-api',id:expression.id,properties:{surfaceOpacity:String(expression.surfaceOpacity)}});
+      }
+    }
     if (JSON.stringify(previous?.bounds) !== JSON.stringify(compiled.bounds)) calculator.setMathBounds(compiled.bounds);
     if (previous?.spec.animation && previous.spec.animation.variable !== animation?.variable) stopClock('parameter:' + previous.spec.animation.variable);
     if (animation && (!previous || p.patch.animation !== undefined || Object.hasOwn(p.patch.parameters || {}, animation.variable))) {
@@ -190,6 +206,41 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
     }
     activeScene = compiled.spec;
     return { recipe: spec.recipe || null, objects: compiled.objectCount, changedExpressions: changed.length, removedExpressions: removed.length };
+  }
+  function applyFlowFrame(spec) {
+    if (!activeScene) throw Error('Structured scene was replaced; restart flow.');
+    const patch = { objects:spec.objects, removeIds:(activeScene.objects||[]).filter(o=>!spec.objects.some(n=>n.id===o.id)).map(o=>o.id),removeParameters:Object.keys(activeScene.parameters||{}).filter(k=>!Object.hasOwn(spec.parameters||{},k)) };
+    const parameters = Object.fromEntries(Object.entries(spec.parameters||{}).filter(([k,v])=>activeScene.parameters?.[k]!==v));
+    if (Object.keys(parameters).length) patch.parameters=parameters;
+    for (const key of ['animation','rotation','bounds','extent','recipe']) if (JSON.stringify(activeScene[key])!==JSON.stringify(spec[key])) patch[key]=spec[key]??null;
+    scene({patch}); activeScene=clone(spec); revision++;
+  }
+  function flowCommand(p) {
+    const operation=p.operation||'push';
+    if (operation==='start') {
+      let initial=p.scene ?? (p.recipe?makeRecipe(p.recipe):activeScene);
+      if(!initial)throw Error('Start flow with scene/recipe, or create a structured scene first.');
+      const config=calculator.controller?.getGraphSettings?.().config;
+      if(config && !config.beta3d)throw Error('Per-surface flow requires beta3d compatibility mode. Reload an upgraded Studio viewer with beta3d enabled.');
+      compileScene(initial); cancelFlow();
+      if(p.scene!==undefined||p.recipe!==undefined)scene({scene:initial});else initial=activeScene;
+      flow=createFlow({initial,onFrame:applyFlowFrame}); activeScene=flow.current(); revision++;
+    } else if (!flow) throw Error('No live flow. Start one first.');
+    let result;
+    if(operation==='push') {
+      for(const cue of p.cues||[])for(const c of clocks.values())if(!c.config.paused && Object.hasOwn(cue.patch?.parameters||{},c.config.variable) && cue.patch?.animation?.paused!==true)throw Error('Pause scene animation before tweening its clock variable; use animation.speed to change rotation speed.');
+      result=flow.push(p);
+    }
+    else if(operation==='pause') {
+      if(flow.status().state==='running') {
+        flow.pause();flowPausedClocks=[];
+        for(const [id,c] of [...clocks])if(!c.config.paused){flowPausedClocks.push(id);clock({id,paused:true});}
+      }
+    } else if(operation==='resume') { for(const id of flowPausedClocks)if(clocks.has(id))clock({id,paused:false});flowPausedClocks=[];flow.resume(); }
+    else if(operation==='cancel')flow.cancel();
+    else if(!['start','status'].includes(operation))throw Error('Unknown flow operation.');
+    if(operation==='start'||result?.accepted)evaluation={status:'pending',reason:'Flow accepted; verify current evaluated frame.'};
+    return {...summary(),...(result?{accepted:result.accepted,reason:result.reason}:{}),flow:flow.status()};
   }
   function shape(p) {
     if (!is3D()) throw Error('Shapes require a 3D session. Create with settings:{calculatorType:"3d"}.');
@@ -214,6 +265,7 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
   }
   async function executeCore(kind, p = {}) {
     const start = performance.now();
+    if (kind === 'flow') return flowCommand(p);
     if (kind === 'inspect') {
       if (evaluation.status === 'pending' && is3D()) await settled();
       const base = summary();
@@ -285,7 +337,7 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
       } else if (kind === 'script') {
         if (typeof p.code !== 'string' || p.code.length > 1000000) throw Error('code must be JavaScript under 1 MB.');
         const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-        const result = await new AsyncFunction('calculator', 'Desmos', 'bridge', `"use strict";\n${p.code}`)(scriptCalculator, Desmos, { evaluate, settled, execute, batch: p => execute('batch', p), shape: p => execute('shape', p), scene: p => execute('scene', p), clock, summary });
+        const result = await new AsyncFunction('calculator', 'Desmos', 'bridge', `"use strict";\n${p.code}`)(scriptCalculator, Desmos, { evaluate, settled, execute, flow:p=>execute('flow',p), batch: p => execute('batch', p), shape: p => execute('shape', p), scene: p => execute('scene', p), clock, summary });
         revision++;
         if (p.waitForEvaluation !== false) await settled();
         return { ...summary(), result: result ?? null, elapsedMs: Math.round((performance.now() - start) * 100) / 100 };
@@ -329,6 +381,7 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
   }
   async function execute(kind, p = {}) {
     const start = performance.now();
+    if (['batch','scene','shape','clock','action','history'].includes(kind)) cancelFlow();
     let result;
     if (kind === 'verify') { await settled(); const verification = await verify(p); result = { ...summary(), verification }; }
     else result = await executeCore(kind, p);
@@ -342,5 +395,5 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
     result.timings = { operationMs: Math.round(applied-start), verificationMs: Math.round(verified-applied), previewMs: Math.round(performance.now()-verified), totalMs: Math.round(performance.now()-start) };
     return result;
   }
-  return { execute, summary, exportState, restoreState, dispose: () => { for (const id of clocks.keys()) stopClock(id); } };
+  return { execute, summary, exportState, restoreState, dispose: () => { flow?.dispose(); for (const id of clocks.keys()) stopClock(id); } };
 }

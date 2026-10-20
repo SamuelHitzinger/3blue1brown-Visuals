@@ -1,6 +1,6 @@
 {
   "name": "desmos-studio",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "description": "Direct Desmos API bridge and local Codex plugin",
@@ -13,6 +13,7 @@
     "mcp": "node src/server.mjs",
     "test:live": "node tests/live.mjs",
     "test:live3d": "node tests/live3d.mjs",
-    "test:scenes": "node tests/live-scenes.mjs"
+    "test:scenes": "node tests/live-scenes.mjs",
+    "test:flow": "node tests/live-flow.mjs"
   }
 }

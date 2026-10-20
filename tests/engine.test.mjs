@@ -228,3 +228,44 @@ test('raw edits invalidate structured metadata instead of reusing stale specific
  assert.equal(calc.getExpressions().find(e=>e.id==='object:marker').latex,'(1,2,3)');
  }finally{engine.dispose();}
 });
+
+test('live flow accepts timed scene cues without waiting for animation completion',async()=>{
+ const calc=fake3D(),engine=createEngine(calc,{});
+ try{
+  await assert.doesNotReject(engine.execute('flow',{operation:'start',scene:{objects:[],extent:3}}));
+  const r=await engine.execute('flow',{operation:'push',cues:[{id:'appear',durationMs:1000,patch:{objects:[{id:'ball',type:'sphere',center:[0,0,0],radius:1}]}}]});
+  assert.equal(r.flow.state,'running');assert.equal(r.flow.active.id,'appear');
+ }finally{engine.dispose();}
+});
+
+test('flow pause is idempotent and restored flow waits for explicit resume',async()=>{
+ const calc=fake3D(),engine=createEngine(calc,{});try{
+ await engine.execute('flow',{operation:'start',recipe:'sphere'});
+ await engine.execute('flow',{operation:'push',cues:[{id:'change',durationMs:1000,patch:{objects:[{id:'marker',radius:.2}]}}]});
+ await engine.execute('flow',{operation:'pause'});await engine.execute('flow',{operation:'pause'});
+ assert.equal(engine.exportState().desmosStudio.clocks[0].paused,true);
+ await engine.execute('flow',{operation:'resume'});assert.equal(engine.exportState().desmosStudio.clocks[0].paused,false);
+ const saved=engine.exportState();await engine.execute('import',{state:saved});
+ assert.equal(engine.summary().flow.state,'paused');assert.equal(engine.exportState().desmosStudio.clocks[0].paused,true);
+ await engine.execute('flow',{operation:'resume'});assert.equal(engine.exportState().desmosStudio.clocks[0].paused,false);
+ await engine.execute('scene',{recipe:'methane'});assert.equal(engine.summary().flow,undefined);
+ }finally{engine.dispose();}
+});
+test('flow scene replacement removes old parameter expressions and recipe constraints',async()=>{
+ const calc=fake3D(),engine=createEngine(calc,{});try{
+ await engine.execute('flow',{operation:'start',recipe:'slider-crank'});
+ const r=await engine.execute('flow',{operation:'push',cues:[{id:'replacement',recipe:'benzene',durationMs:0}]});
+ assert.equal(r.flow.lastError,null);assert.equal(calc.getExpressions().some(e=>e.id==='parameter:c'),false);
+ assert.equal(engine.exportState().desmosStudio.scene.recipe,'benzene');
+ }finally{engine.dispose();}
+});
+
+test('starting flow on existing scene preserves animation phase',async()=>{
+ const calc=fake3D(),engine=createEngine(calc,{});try{
+ await engine.execute('scene',{recipe:'benzene'});await engine.execute('clock',{id:'parameter:a',from:3});
+ await engine.execute('flow',{operation:'start'});
+ assert.ok(engine.exportState().desmosStudio.clocks[0].from>=3);
+ const r=await engine.execute('flow',{operation:'push',cues:[{patch:{objects:[{id:'atom-c0',radius:.4}]},durationMs:0}]});
+ assert.equal(r.flow.lastError,null);
+ }finally{engine.dispose();}
+});

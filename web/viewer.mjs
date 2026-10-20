@@ -63,7 +63,7 @@ async function boot() {
         if (!lease || Date.now() > message.deadline) throw Error('Command expired before execution; no changes made.');
         const result = await engine.execute(message.kind, message.params);
         if (result.evaluation) el('status').textContent = result.evaluation.status === 'ready' ? 'Live · evaluator ready' : 'Connected · evaluation pending';
-        if (!['inspect', 'evaluate', 'export', 'verify'].includes(message.kind)) { dirty = true; result.persistence = await save(); }
+        if (!['inspect', 'evaluate', 'export', 'verify'].includes(message.kind) && !(message.kind==='flow'&&message.params.operation==='status')) { dirty = true; result.persistence = await save(); }
         await post('result', { id: message.id, result, lease });
       } catch (e) { await post('result', { id: message.id, error: e.message, lease }).catch(() => {}); }
     });

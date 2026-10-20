@@ -9,7 +9,7 @@ const variablePattern=/^[A-Za-z](?:_\{[A-Za-z0-9]+\})?$/;
 const styles=['color','lineWidth','lineOpacity','pointSize','pointOpacity','surfaceOpacity','hidden'];
 function rotate(p,rotation){if(!rotation)return p;const a=scalar(rotation.angle??'a'),b=scalar(rotation.tilt??0);const [x,y,z]=p;const X=`(${x})\\cos(${a})-(${y})\\sin(${a})`,Y=`(${x})\\sin(${a})+(${y})\\cos(${a})`;return [X,`(${Y})\\cos(${b})-(${z})\\sin(${b})`,`(${Y})\\sin(${b})+(${z})\\cos(${b})`];}
 const elementStyles={H:['#dbe6ef',0.18],C:['#34465a',0.32],N:['#3777d5',0.31],O:['#df4c4c',0.30],S:['#e6bf37',0.36],P:['#e68a32',0.35],F:['#78bf65',0.28],Cl:['#48a562',0.35]};
-function moleculeObjects(m){
+export function moleculeObjects(m){
  if(!Array.isArray(m.atoms)||!m.atoms.length||m.atoms.length>2000)throw Error('Molecule requires 1–2000 atoms with supplied XYZ coordinates.');
  const atoms=new Map(),objects=[];
  for(const a of m.atoms){if(!idPattern.test(a.id)||atoms.has(a.id)||!Array.isArray(a.position)||a.position.length!==3||!a.position.every(Number.isFinite))throw Error('Invalid/duplicate atom id or coordinate.');atoms.set(a.id,a);const [color,radius]=elementStyles[a.element]||['#9e8bc5',0.32];objects.push({id:'atom-'+a.id,type:'sphere',center:a.position,radius:a.radius??radius,color:a.color??color});}
@@ -46,9 +46,10 @@ export function compileScene(input){
 export function mergeScene(current,patch={}){
  const s=copy(current);if(!s)throw Error('No structured scene to update.');
  if(patch.parameters)s.parameters={...s.parameters,...copy(patch.parameters)};
+ if(patch.removeParameters)for(const name of patch.removeParameters)delete s.parameters?.[name];
  if(patch.objects){s.objects??=[];for(const o of patch.objects){const i=s.objects.findIndex(x=>x.id===o.id);if(i<0)s.objects.push(copy(o));else s.objects[i]={...s.objects[i],...copy(o)};}}
  if(patch.removeIds)s.objects=(s.objects||[]).filter(o=>!patch.removeIds.includes(o.id));
- for(const key of ['extent','bounds','rotation','molecule'])if(patch[key]!==undefined)s[key]=copy(patch[key]);
+ for(const key of ['extent','bounds','rotation','molecule','recipe'])if(patch[key]!==undefined)s[key]=copy(patch[key]);
  if(patch.animation!==undefined)s.animation=patch.animation===null?null:{...s.animation,...copy(patch.animation)};
  return s;
 }

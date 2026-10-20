@@ -1,0 +1,83 @@
+[
+  {
+    "name": "Cold renderer startup",
+    "ms": 553
+  },
+  {
+    "name": "MCP connects to existing viewer under another runtime",
+    "pass": true,
+    "ms": 23,
+    "info": {
+      "connected": true
+    }
+  },
+  {
+    "name": "Fade cue acknowledgement is immediate; intermediate opacity and frames verified",
+    "pass": true,
+    "ms": 1358,
+    "info": {
+      "ackMs": 6,
+      "intermediateOpacity": 0.04192451819201511,
+      "proof": {
+        "passed": true,
+        "evaluation": {
+          "status": "ready",
+          "recovered": false
+        },
+        "errors": [],
+        "checks": [],
+        "motion": [],
+        "render": {
+          "changed": true
+        }
+      }
+    }
+  },
+  {
+    "name": "Instruction interrupts tween from current visible value; stale packet rejected",
+    "pass": true,
+    "ms": 1020,
+    "info": {
+      "ackMs": 12,
+      "before": 0.3292000000001863,
+      "interruptionFrom": 0.38946666666679086,
+      "staleReason": "stale-sequence",
+      "proof": {
+        "passed": true,
+        "evaluation": {
+          "status": "ready",
+          "recovered": false
+        },
+        "errors": [],
+        "checks": [
+          {
+            "latex": "n",
+            "value": -1,
+            "expected": -1,
+            "passed": true
+          }
+        ],
+        "motion": []
+      }
+    }
+  },
+  {
+    "name": "Timed additions/removals run locally without chat polling",
+    "pass": true,
+    "ms": 932,
+    "info": {
+      "expressions": 2,
+      "frames": 61
+    }
+  },
+  {
+    "name": "Renderer reconnect restores paused flow; explicit resume continues it",
+    "pass": true,
+    "ms": 890,
+    "info": {
+      "before": -0.98245681736,
+      "restored": -0.98245681736,
+      "resumed": -0.9149895491699004
+    }
+  }
+]

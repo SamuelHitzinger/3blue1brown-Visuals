@@ -59,7 +59,7 @@ node scripts/cli.mjs C:\path\to\runtime-PID.json desmos_create arguments.json
 
 Server prints its runtime-file path to stderr. The runtime file includes a local bearer capability. CLI requires that exact file, preventing implicit selection of another chat's server. HTTP binds only to `127.0.0.1` on an ephemeral port. MCP is newline-delimited JSON-RPC over stdio.
 
-Tools: `desmos_create`, `sessions`, `connect`, `help`, `shape`, `scene`, `verify`, `configure`, `batch`, `inspect`, `evaluate`, `script`, `image`, `action`, `clock`, `history`, `export`, `import` (all with `desmos_` prefix).
+Tools: `desmos_create`, `sessions`, `connect`, `help`, `shape`, `scene`, `flow`, `verify`, `configure`, `batch`, `inspect`, `evaluate`, `script`, `image`, `action`, `clock`, `history`, `export`, `import` (all with `desmos_` prefix).
 
 ## Boundaries
 
@@ -81,6 +81,7 @@ $env:DESMOS_CHROMIUM = 'C:\path\to\chrome-headless-shell.exe'
 node tests/live.mjs
 node tests/live3d.mjs
 node tests/live-scenes.mjs
+node tests/live-flow.mjs
 ```
 
 Live tests load the local application in a hidden Chromium rendering process and communicate solely through HTTP/SSE and Desmos JS API. They use no browser control protocol. They require network access, including loopback. DESMOS_API_KEY selects a configured key; otherwise tests explicitly select the public demo key. Tests cover real expressions/evaluation, a 1,000-expression generator, images/folders, native action/ticker, native slider, host clock, errors, PNG/SVG and state restore. Physical clicking is not tested.
@@ -112,3 +113,34 @@ Sources: [Desmos API](https://www.desmos.com/api/v1.11/docs/index.html), [Codex 
 These timings include MCP transport, remote-runtime routing and checkpoint work, not model generation or cold viewer startup. They are local measurements, not latency guarantees. The helical model is synthetic geometry, not a validated chemical structure. Frame comparison proves visible change; it does not prove scientific or geometric correctness. See `validation-scenes.json` for raw results including separate startup measurement. Engine `timings` are a narrower measurement and labeled accordingly.
 
 The release also fixes startup readiness races, scientific-notation coordinates, reserved radial parameter names, animation resets on speed changes, stale structured metadata after raw edits, and unbounded default 2D readiness waits. Pending edits remain applied and report unverified status. New code cannot eliminate delays caused by arbitrary scripts, network outages or renderer throttling.
+
+## Live lecture-driven flow (0.5.0)
+
+`desmos_flow` runs structured 3D choreography inside the viewer. New cues can arrive while an existing transition runs. No chat round trip is needed for each animation frame. Use `desmos_help({topic:"flow"})` for self-contained protocol/examples.
+
+```javascript
+// Adopt current structured scene without resetting its clock phase.
+desmos_flow({sessionId, operation:"start"});
+// New instruction interrupts current transition from its visible state.
+desmos_flow({sessionId, operation:"push", source:"lecture", sequence:1,
+  cues:[{id:"move-earth", durationMs:450,
+    patch:{objects:[{id:"earth",radius:0.5}]}}]});
+```
+
+`start` may instead take `scene` or `recipe`. Cues take exactly one `patch`, `scene` or `recipe`. Stable object IDs preserve identity. Numeric positions, dimensions, colors and parameters interpolate; additions/removals fade; incompatible formula/type changes crossfade. Ordinary arbitrary expression scripts are outside the transition model. Flow supports the structured 3D scene schema.
+
+Default `mode:"interrupt"` discards queued obsolete instructions and starts from current interpolated state. `mode:"append"` preserves chronology. Optional `atMs` uses playhead milliseconds since start, excluding pauses. Without explicit times, cues run sequentially from now (or end of existing queue for append). `durationMs` defaults to 350, range 0–60000; easing is smooth or linear. `lateToleranceMs` defaults to 1000; older cues are skipped and reported. Maximum queue 128; source sequence numbers reject stale packets. Use increasing sequence per lecture source; do not blindly retry timed-out mutations.
+
+`status` exposes playhead, active cue, queue length, frame count, recent events and lastError. Acceptance is distinct from render verification. Use numeric assertions, motion/frame verification and previews at semantic milestones. `pause` freezes flow and running Studio clocks; `resume` continues them. `cancel` stops cues and keeps current graph; independent clocks remain. Raw batch/scene edits cancel competing flow. Reconnect/import restores flow paused, preventing stale lecture instructions from unexpectedly replaying. Explicit resume continues saved timeline. Pause a scene clock before tweening its variable; edit animation.speed to change rotation speed.
+
+3D surface fades require an **experimental compatibility layer**: viewer enables Desmos beta3d at construction, and Studio sends surfaceOpacity through a feature-detected internal property dispatcher because v1.11's public setExpression whitelist drops it. Opacity is stored as LaTeX strings. Opting out with settings.beta3d:false disables flow support. Existing ordinary APIs remain available. Verified against current Desmos renderer; future changes, GPU load and background throttling prevent a hard real-time or flawless-operation guarantee. [Official 3D API documentation](https://www.desmos.com/api/v1.11/docs/3d.html).
+
+Pipeline boundary: lecture capture/transcription and semantic instruction generation live upstream. They emit structured scene cues over MCP tools or the existing authenticated local RPC endpoint; plugin never evaluates transcript text as JavaScript. `examples/lecture-flow.mjs` exports a provider-independent async-stream adapter using an injected MCP client. `examples/live-flow.js` is a complete one-call choreography demo. No lecture source is connected by installing this feature; no background monitoring is scheduled.
+
+## Version 0.5.0 validation on 2026-10-20
+
+46 unit/protocol tests, 10 real 2D checks, 4 real 3D checks, 11 scene checks and 5 live-flow MCP checks passed. Flow checks cover rendered fades, mid-transition interruption, stale-sequence rejection, timed additions/removals and paused reconnect recovery. A regression test also covers interruption during a formula crossfade: temporary geometry disappears and target opacity is restored.
+
+On the final isolated live-flow run, full MCP cue acknowledgment took 6 ms and interruption acknowledgment 12 ms. The corresponding animation-and-verification checks took 1,358 ms and 1,020 ms. These measurements exclude model generation; acknowledgment does not mean animation completed. See `validation-flow.json`, `validation-v05-2d.json`, `validation-v05-3d.json` and `validation-v05-scenes.json`.
+
+Git rollback point before this feature: commit `434f7a9`, tag `desmos-studio-v0.4.0`. The repository is local; no remote push is performed by installation.

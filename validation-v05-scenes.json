@@ -1,0 +1,198 @@
+[
+  {
+    "name": "Cold renderer startup",
+    "ms": 547
+  },
+  {
+    "name": "MCP connects to existing viewer under another runtime",
+    "pass": true,
+    "ms": 19,
+    "info": {
+      "connected": true
+    }
+  },
+  {
+    "name": "sphere create + motion + two frames + preview, single MCP call",
+    "pass": true,
+    "ms": 1021,
+    "info": {
+      "objects": 12,
+      "timings": {
+        "operationMs": 129,
+        "verificationMs": 679,
+        "previewMs": 94,
+        "totalMs": 902
+      }
+    }
+  },
+  {
+    "name": "slider-crank create + motion + two frames + preview, single MCP call",
+    "pass": true,
+    "ms": 465,
+    "info": {
+      "objects": 8,
+      "timings": {
+        "operationMs": 71,
+        "verificationMs": 291,
+        "previewMs": 87,
+        "totalMs": 448
+      }
+    }
+  },
+  {
+    "name": "benzene create + motion + two frames + preview, single MCP call",
+    "pass": true,
+    "ms": 518,
+    "info": {
+      "objects": 27,
+      "timings": {
+        "operationMs": 97,
+        "verificationMs": 321,
+        "previewMs": 84,
+        "totalMs": 501
+      }
+    }
+  },
+  {
+    "name": "methane create + motion + two frames + preview, single MCP call",
+    "pass": true,
+    "ms": 480,
+    "info": {
+      "objects": 9,
+      "timings": {
+        "operationMs": 59,
+        "verificationMs": 337,
+        "previewMs": 74,
+        "totalMs": 470
+      }
+    }
+  },
+  {
+    "name": "solar-system create + motion + two frames + preview, single MCP call",
+    "pass": true,
+    "ms": 514,
+    "info": {
+      "objects": 20,
+      "timings": {
+        "operationMs": 80,
+        "verificationMs": 335,
+        "previewMs": 81,
+        "totalMs": 496
+      }
+    }
+  },
+  {
+    "name": "Tiny edits preserve phase and touch one expression",
+    "pass": true,
+    "ms": 326,
+    "info": {
+      "changedExpressions": 1,
+      "timings": {
+        "operationMs": 69,
+        "verificationMs": 168,
+        "previewMs": 0,
+        "totalMs": 237
+      }
+    }
+  },
+  {
+    "name": "Warm mutation latency without optional frame proofs",
+    "pass": true,
+    "ms": 227,
+    "info": [
+      84,
+      67,
+      76
+    ]
+  },
+  {
+    "name": "Pause freezes phase; resume changes evaluated values and frames",
+    "pass": true,
+    "ms": 754,
+    "info": {
+      "paused": {
+        "passed": false,
+        "evaluation": {
+          "status": "ready",
+          "recovered": false
+        },
+        "errors": [],
+        "checks": [],
+        "motion": [
+          {
+            "latex": "a",
+            "before": 2.212440000000596,
+            "after": 2.212440000000596,
+            "passed": false
+          }
+        ],
+        "render": {
+          "changed": false
+        }
+      },
+      "resumed": {
+        "passed": true,
+        "evaluation": {
+          "status": "ready",
+          "recovered": false
+        },
+        "errors": [],
+        "checks": [],
+        "motion": [
+          {
+            "latex": "a",
+            "before": 2.2698000000029803,
+            "after": 2.4318800000041723,
+            "passed": true
+          }
+        ],
+        "render": {
+          "changed": true
+        }
+      }
+    }
+  },
+  {
+    "name": "Mechanism constraint numeric proof; invalid patch preserves working scene",
+    "pass": true,
+    "ms": 379,
+    "info": {
+      "passed": true,
+      "evaluation": {
+        "status": "ready",
+        "recovered": false
+      },
+      "errors": [],
+      "checks": [
+        {
+          "latex": "(\\sqrt{l^2-c^2\\sin(a)^2})^2+(c\\sin(a))^2-l^2",
+          "value": -1.7763568394002505e-15,
+          "expected": 0,
+          "passed": true
+        }
+      ],
+      "motion": [
+        {
+          "latex": "a",
+          "before": 0.09401000000312923,
+          "after": 0.21014000000208613,
+          "passed": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "Generated 72-site helical ball-and-stick model through one script",
+    "pass": true,
+    "ms": 740,
+    "info": {
+      "objects": 143,
+      "timings": {
+        "operationMs": 201,
+        "verificationMs": 434,
+        "previewMs": 79,
+        "totalMs": 714
+      }
+    }
+  }
+]

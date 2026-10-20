@@ -1,0 +1,62 @@
+{
+  "engine": {
+    "flow": "function",
+    "beta3d": true
+  },
+  "proof": {
+    "revision": 1,
+    "expressionCount": 23,
+    "errors": [],
+    "evaluation": {
+      "status": "ready",
+      "recovered": false
+    },
+    "clocks": [
+      "angle"
+    ],
+    "verification": {
+      "passed": true,
+      "evaluation": {
+        "status": "ready",
+        "recovered": false
+      },
+      "errors": [],
+      "checks": [],
+      "motion": [
+        {
+          "latex": "a",
+          "before": 1238.406679999999,
+          "after": 1238.473239999999,
+          "passed": true
+        }
+      ],
+      "render": {
+        "changed": true
+      }
+    },
+    "timings": {
+      "operationMs": 246,
+      "verificationMs": 0,
+      "previewMs": 0,
+      "totalMs": 246
+    }
+  },
+  "summary": {
+    "revision": 1,
+    "expressionCount": 23,
+    "errors": [],
+    "evaluation": {
+      "status": "ready",
+      "recovered": false
+    },
+    "clocks": [
+      "angle"
+    ],
+    "timings": {
+      "operationMs": 0,
+      "verificationMs": 0,
+      "previewMs": 0,
+      "totalMs": 0
+    }
+  }
+}

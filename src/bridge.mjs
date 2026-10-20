@@ -110,7 +110,7 @@ export async function createBridge({ dataDir, apiKey = process.env.DESMOS_API_KE
         } else return send(res, 405, { error: 'Method not allowed.' });
         return send(res, 200, { ok: true });
       }
-      const files = { '/': ['index.html', 'text/html'], '/viewer.mjs': ['viewer.mjs', 'text/javascript'], '/engine.mjs': ['engine.mjs', 'text/javascript'], '/scenes.mjs': ['scenes.mjs', 'text/javascript'], '/persistence.mjs': ['persistence.mjs', 'text/javascript'], '/calculator.mjs': ['calculator.mjs', 'text/javascript'] };
+      const files = { '/': ['index.html', 'text/html'], '/viewer.mjs': ['viewer.mjs', 'text/javascript'], '/engine.mjs': ['engine.mjs', 'text/javascript'], '/flow.mjs': ['flow.mjs', 'text/javascript'], '/scenes.mjs': ['scenes.mjs', 'text/javascript'], '/persistence.mjs': ['persistence.mjs', 'text/javascript'], '/calculator.mjs': ['calculator.mjs', 'text/javascript'] };
       if (req.method === 'GET' && files[url.pathname]) {
         const [file, type] = files[url.pathname];
         res.writeHead(200, { 'content-type': type, 'cache-control': 'no-store', 'content-security-policy': "frame-ancestors 'none'" });

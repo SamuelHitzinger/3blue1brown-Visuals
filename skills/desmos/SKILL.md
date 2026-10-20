@@ -50,3 +50,11 @@ Use structured patches while editing structured scenes. Raw batch/script express
 Create only if no intended session exists: `desmos_create({settings:{calculatorType:"3d"}})` for 3D, default 2D. Open exact viewerUrl using host display tool; keep one renderer open. API key required; viewer accepts it, or use `desmos_configure`. Key must enable Calculator3D. `demo:true` selects published demo key only for development.
 
 PNG/state export works in 2D/3D; SVG only 2D. No account/cloud publishing. Native Geometry API outside scope. Raw setState numeric styles are normalized to avoid known worker crash. Bounded dropped-worker recovery is experimental. Timeout after dispatch means outcome unknown: inspect before retrying. Closing viewer pauses clocks; reopening restores checkpoint.
+
+## Live instruction flow
+
+For live lecture-following or continuous visual storytelling, call `desmos_flow` start once, then push short cues as upstream instructions arrive. Use stable object IDs and increasing source sequence numbers. Default interrupt discards obsolete scheduled work and starts next transition at currently visible geometry; append preserves a planned sequence. New/deleted objects fade; numeric edits tween; formula changes crossfade. One cue runs locally without repeated chat calls. `desmos_help({topic:"flow"})` contains protocol and examples.
+
+Use short scheduling horizons for live speech. `atMs` is flow playhead time, not wall-clock time. Skip obsolete instructions using lateToleranceMs. Report accepted versus rendered/verified distinctly. Check flow.lastError and relevant verification at semantic milestones, rather than screenshot every frame. Pause/resume/cancel available; reconnect restores paused. Direct raw scene/batch edits cancel competing flow.
+
+Flow covers structured 3D geometry. Surface fades rely on experimental beta3d and internal opacity adapter, verified by real frames. Upstream lecture agent interprets input and emits structured cues; plugin itself captures no audio and reads no transcript. No claim of perfect synchronization or hard real-time deadlines. Before tweening a clock-controlled parameter, pause that animation; use animation.speed for speed changes.

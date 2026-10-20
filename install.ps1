@@ -3,7 +3,7 @@ $pluginSource = $PSScriptRoot
 $marketplaceRoot = Join-Path (Split-Path $pluginSource -Parent) 'desmos-marketplace'
 $pluginTarget = Join-Path $marketplaceRoot 'plugins\desmos-studio'
 New-Item -ItemType Directory -Force -Path $pluginTarget, (Join-Path $marketplaceRoot '.agents\plugins') | Out-Null
-Get-ChildItem -LiteralPath $pluginSource -Force | Copy-Item -Destination $pluginTarget -Recurse -Force
+Get-ChildItem -LiteralPath $pluginSource -Force | Where-Object { $_.Name -notin @('.git', 'work', 'node_modules') } | Copy-Item -Destination $pluginTarget -Recurse -Force
 $catalog = @{
     name = 'desmos-local'
     interface = @{ displayName = 'Desmos Local Plugins' }
