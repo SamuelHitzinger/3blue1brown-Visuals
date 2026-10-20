@@ -23,6 +23,24 @@ function fakeCalculator() {
   return calc;
 }
 
+test('a valid style recovers an invalid saved style without touching graph contents',async()=>{
+ const calc=fakeCalculator(),engine=createEngine(calc,{});
+ engine.restoreState({version:11,graph:{},expressions:{list:[{id:'curve',latex:'y=x'}]},desmosStudio:{version:1,style:{preset:'invalid'}}});
+ await assert.rejects(engine.execute('inspect'),/preset/);
+ const recovered=await engine.execute('style',{preset:'midnight'});
+ assert.equal(recovered.style.preset,'midnight');assert.equal(recovered.expressionCount,1);
+ assert.equal((await engine.execute('inspect')).style.lastError,null);
+});
+test('style persists through shape replacement and export/import',async()=>{
+ const calc=fakeCalculator();calc.updateSettings({threeDMode:true});const engine=createEngine(calc,{});
+ await engine.execute('style',{preset:'paper'});
+ await engine.execute('shape',{shape:'cube',rotate:false,waitForEvaluation:false});
+ const saved=engine.exportState();assert.equal(saved.desmosStudio.style.preset,'paper');
+ await engine.execute('style',{preset:'midnight'});engine.restoreState(saved);
+ assert.equal(engine.summary().style.preset,'paper');
+ engine.dispose();
+});
+
 test('batch changes existing ids without duplicating and preserves unrelated expressions', async () => {
   const calc = fakeCalculator(), engine = createEngine(calc, {});
   await engine.execute('batch', { expressions: [{ id: 'a', latex: 'a=1' }, { id: 'curve', latex: 'y=ax' }] });

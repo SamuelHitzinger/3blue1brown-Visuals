@@ -1,6 +1,6 @@
 {
   "name": "desmos-studio",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Build and display complex Desmos graphs through direct APIs: batch expressions, images, actions, tickers, animations and exports.",
   "author": {
     "name": "Personal Plugins"

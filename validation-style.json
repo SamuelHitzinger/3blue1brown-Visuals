@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Cold renderer startup",
+    "ms": 3762
+  },
+  {
+    "name": "MCP connects to existing viewer under another runtime",
+    "pass": true,
+    "ms": 22,
+    "info": {
+      "connected": true
+    }
+  },
+  {
+    "name": "Solid presets preserve scene and motion with native PNG background",
+    "pass": true,
+    "ms": 1831,
+    "info": [
+      {
+        "preset": "midnight",
+        "ms": 5,
+        "background": "#080d18",
+        "rgb": [
+          8,
+          13,
+          24
+        ]
+      },
+      {
+        "preset": "paper",
+        "ms": 8,
+        "background": "#f5f0e6",
+        "rgb": [
+          246,
+          239,
+          231
+        ]
+      },
+      {
+        "preset": "ink",
+        "ms": 5,
+        "background": "#101010",
+        "rgb": [
+          16,
+          16,
+          16
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Cached star backdrop renders and survives scene edits",
+    "pass": true,
+    "ms": 581,
+    "info": {
+      "firstMs": 30,
+      "cachedMs": 16
+    }
+  },
+  {
+    "name": "Local raster backdrop, invalid image atomicity, checkpoint restoration",
+    "pass": true,
+    "ms": 719,
+    "info": {
+      "uploadMs": 16,
+      "restored": true
+    }
+  },
+  {
+    "name": "Style change does not interrupt live flow",
+    "pass": true,
+    "ms": 44,
+    "info": {
+      "preserved": true
+    }
+  }
+]

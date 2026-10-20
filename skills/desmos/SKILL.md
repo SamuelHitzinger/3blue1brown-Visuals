@@ -9,6 +9,10 @@ Use plugin MCP tools. No clicks, keyboard automation, DOM inspection, Playwright
 
 ## Fast path
 
+For visual explanations, choose style with the scene in the same call: `style:{preset:"midnight"}` for a quiet dark mathematical world, `space` for astronomy, `paper` for light diagrams, `ink` for neutral black. Keep meaningful colors stable; style changes never automatically recolor existing geometry. Use darker role colors when authoring for paper. Avoid decorative backgrounds when they distract from the mechanism.
+
+`desmos_style({sessionId,preset:"space"})` changes an existing viewer without replacing geometry, restarting clocks, or interrupting live flow. Solids require no images; space uses one cached built-in bitmap. Custom `background:"#RRGGBB"` and `foreground:"#RRGGBB"` supported. `presentation:false` exposes calculator controls; `preset:"classic"` restores white/editor defaults. For a relevant supplied raster, use `imageFilePath` with absolute PNG/JPEG/WebP path (3D only). No image generation or download unless requested/needed. `desmos_help({topic:"style"})` gives limits and role palettes. Verify once after new complex styling; no screenshot loop per edit.
+
 Reuse exact session from current context; call `desmos_sessions` only when session or connectivity is unknown. If intended viewer belongs to another local runtime, `desmos_connect({runtimePath})` registers its runtime JSON once. Future chats discover it automatically. Do not create duplicate viewers or use terminal RPC for routine authoring.
 
 For simple shapes, one `desmos_shape({sessionId,shape:"cube"|"pyramid"|"sphere"})` starts rotation. Add `verify:{motion:["a"],render:true}` and optional `preview:{width:800,height:600}` to create, check actual motion, compare frames and return PNG in the same call. These commands replace graph contents.

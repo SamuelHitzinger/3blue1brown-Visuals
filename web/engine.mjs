@@ -1,6 +1,7 @@
 // Public API operations and the deliberately isolated v1.11 state adapter.
 import { compileScene, mergeScene, makeRecipe, numberLatex } from './scenes.mjs';
 import { createFlow } from './flow.mjs';
+import { createStyleController } from './style.mjs';
 const clone = x => JSON.parse(JSON.stringify(x));
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 // Public setExpression accepts numeric styles. Raw setState does not: passing
@@ -34,7 +35,8 @@ function merge(base, patch) {
   return out;
 }
 
-export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } = {}) {
+export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750, onTheme } = {}) {
+  const visualStyle=createStyleController(calculator,{onTheme});
   let revision = 0;
   let barrier = 1000000;
   const is3D = () => calculator.getState().graph?.threeDMode === true;
@@ -47,7 +49,7 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
     return Object.entries(calculator.expressionAnalysis || {}).filter(([, v]) => v.isError).map(([id, v]) => ({ id, error: v.errorMessage || v.error || 'Expression error' }));
   }
   function summary() {
-    return { revision, expressionCount: calculator.getState().expressions?.list?.length ?? calculator.getExpressions().length, errors: errors(), evaluation, clocks: [...clocks.keys()], ...(flow ? {flow:flow.status()} : {}) };
+    return { revision, expressionCount: calculator.getState().expressions?.list?.length ?? calculator.getExpressions().length, errors: errors(), evaluation, clocks: [...clocks.keys()], ...(flow ? {flow:flow.status()} : {}), ...(visualStyle.summary()?{style:visualStyle.summary()}:{}) };
   }
   function compat(p) {
     requireExperimental(p);
@@ -89,6 +91,7 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
   }
   // asyncScreenshot is the documented evaluator barrier. It does not inspect the UI.
   async function settled() {
+    await visualStyle.ready();
     if (is3D()) {
       // 3D exposes asyncScreenshot but throws when it is called. A fresh helper
       // evaluation is a worker barrier, followed by a render opportunity.
@@ -147,7 +150,7 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
   }
   function exportState() {
     const state = calculator.getState();
-    if (clocks.size || activeScene) state.desmosStudio = { version: 1, clocks: [...clocks.values()].map(c => ({ ...c.config, from: c.value })), scene: activeScene, ...(flow && flow.status().state!=='cancelled' ? {flow:flow.snapshot(),flowPausedClocks} : {}) };
+    if (clocks.size || activeScene || visualStyle.snapshot()) state.desmosStudio = { version: 1, clocks: [...clocks.values()].map(c => ({ ...c.config, from: c.value })), scene: activeScene, style:visualStyle.snapshot(), ...(flow && flow.status().state!=='cancelled' ? {flow:flow.snapshot(),flowPausedClocks} : {}) };
     return state;
   }
   function restoreState(state, options, keepFlow = false) {
@@ -155,6 +158,7 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
     if (!keepFlow) { flow?.dispose(); flow=null; flowPausedClocks=[]; }
     for (const id of clocks.keys()) stopClock(id);
     calculator.setState(next, options);
+    if(keepFlow)visualStyle.reapply();else visualStyle.restore(state.desmosStudio?.style);
     activeScene = state.desmosStudio?.version === 1 ? state.desmosStudio.scene || null : null;
     for (const c of state.desmosStudio?.version === 1 ? state.desmosStudio.clocks || [] : []) {
       if (next.expressions?.list?.some(e => e.id === c.id)) clock(c);
@@ -257,7 +261,7 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
     state.expressions.list = [];
     state.expressions.ticker = { playing: false };
     Object.assign(state.graph, { degreeMode: false, showAxis3D: false, showBox3D: false, showPlane3D: false, speed3D: 0 });
-    restoreState(state);
+    restoreState(state, undefined, true);
     calculator.setExpressions(list);
     calculator.setMathBounds({ xmin: -2.2, xmax: 2.2, ymin: -2.2, ymax: 2.2, zmin: -2.2, zmax: 2.2 });
     if (p.rotate !== false) clock({ id: 'angle', variable: 'a', speed: p.speed ?? 0.7, loop: 2 * Math.PI, intervalMs: 33 });
@@ -284,13 +288,13 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
       if (is3D()) {
         if (options.format !== 'png') throw Error('Desmos 3D supports PNG export, not SVG.');
         if ((await settled()).status !== 'ready') throw Error('3D evaluator not ready; PNG export withheld to avoid a blank or stale image.');
-        return { format: 'png', data: calculator.screenshot(options) };
+        return { format: 'png', data: visualStyle.screenshot3d(options) };
       }
       const data = await new Promise((resolve, reject) => {
         const t = setTimeout(() => reject(Error('Screenshot timed out.')), 20000);
-        calculator.asyncScreenshot(options, x => { clearTimeout(t); resolve(x); });
+        calculator.asyncScreenshot({...options,...(options.format==='png'&&visualStyle.summary()?{transparentBackground:true}:{})}, x => { clearTimeout(t); resolve(x); });
       });
-      return { format: options.format, data };
+      return { format: options.format, data:options.format==='png'?await visualStyle.composite2d(data):data };
     }
     const before = exportState();
     evaluation = { status: 'pending', reason: 'Edit not yet evaluated.' };
@@ -337,7 +341,7 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
       } else if (kind === 'script') {
         if (typeof p.code !== 'string' || p.code.length > 1000000) throw Error('code must be JavaScript under 1 MB.');
         const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-        const result = await new AsyncFunction('calculator', 'Desmos', 'bridge', `"use strict";\n${p.code}`)(scriptCalculator, Desmos, { evaluate, settled, execute, flow:p=>execute('flow',p), batch: p => execute('batch', p), shape: p => execute('shape', p), scene: p => execute('scene', p), clock, summary });
+        const result = await new AsyncFunction('calculator', 'Desmos', 'bridge', `"use strict";\n${p.code}`)(scriptCalculator, Desmos, { evaluate, settled, execute, style:p=>execute('style',p), flow:p=>execute('flow',p), batch: p => execute('batch', p), shape: p => execute('shape', p), scene: p => execute('scene', p), clock, summary });
         revision++;
         if (p.waitForEvaluation !== false) await settled();
         return { ...summary(), result: result ?? null, elapsedMs: Math.round((performance.now() - start) * 100) / 100 };
@@ -354,11 +358,12 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
     const opts = { width: 800, height: 600, ...options, format: 'png' };
     if (![opts.width, opts.height].every(n => Number.isInteger(n) && n > 0 && n <= 2048)) throw Error('Preview dimensions must be 1–2048.');
     if (evaluation.status !== 'ready') return { status: 'pending', reason: 'Preview withheld until evaluator ready.' };
-    if (is3D()) return { format: 'png', data: calculator.screenshot(opts) };
-    return new Promise((resolve, reject) => {
+    if (is3D()) return { format: 'png', data: visualStyle.screenshot3d(opts) };
+    const result=await new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(Error('Preview timed out.')), 4000);
-      calculator.asyncScreenshot(opts, data => { clearTimeout(timer); resolve({ format: 'png', data }); });
+      calculator.asyncScreenshot({...opts,...(visualStyle.summary()?{transparentBackground:true}:{})}, data => { clearTimeout(timer); resolve({ format: 'png', data }); });
     });
+    result.data=await visualStyle.composite2d(result.data);return result;
   }
   async function verify(p = {}) {
     if (evaluation.status !== 'ready') await settled();
@@ -381,10 +386,22 @@ export function createEngine(calculator, Desmos, { evaluationTimeoutMs = 750 } =
   }
   async function execute(kind, p = {}) {
     const start = performance.now();
+    if(kind==='style') {
+      // A valid replacement must also recover failed saved-style restoration.
+      await visualStyle.ready().catch(()=>{});
+      await visualStyle.apply(p);revision++;
+      const result={...summary()};
+      if(p.verify)result.verification=await verify(p.verify);
+      if(p.preview){if(evaluation.status!=='ready')await settled();result.preview=await preview(p.preview);}
+      result.timings={totalMs:Math.round(performance.now()-start)};
+      return result;
+    }
+    if(kind!=='import')await visualStyle.ready();
     if (['batch','scene','shape','clock','action','history'].includes(kind)) cancelFlow();
     let result;
     if (kind === 'verify') { await settled(); const verification = await verify(p); result = { ...summary(), verification }; }
     else result = await executeCore(kind, p);
+    if(p.style){await visualStyle.apply(p.style);result.style=visualStyle.summary();}
     const applied = performance.now();
     if (p.verify) result.verification = await verify(p.verify);
     const verified = performance.now();

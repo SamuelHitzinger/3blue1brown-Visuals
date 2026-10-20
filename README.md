@@ -59,7 +59,7 @@ node scripts/cli.mjs C:\path\to\runtime-PID.json desmos_create arguments.json
 
 Server prints its runtime-file path to stderr. The runtime file includes a local bearer capability. CLI requires that exact file, preventing implicit selection of another chat's server. HTTP binds only to `127.0.0.1` on an ephemeral port. MCP is newline-delimited JSON-RPC over stdio.
 
-Tools: `desmos_create`, `sessions`, `connect`, `help`, `shape`, `scene`, `flow`, `verify`, `configure`, `batch`, `inspect`, `evaluate`, `script`, `image`, `action`, `clock`, `history`, `export`, `import` (all with `desmos_` prefix).
+Tools: `desmos_create`, `sessions`, `connect`, `help`, `shape`, `scene`, `style`, `flow`, `verify`, `configure`, `batch`, `inspect`, `evaluate`, `script`, `image`, `action`, `clock`, `history`, `export`, `import` (all with `desmos_` prefix).
 
 ## Boundaries
 
@@ -82,6 +82,7 @@ node tests/live.mjs
 node tests/live3d.mjs
 node tests/live-scenes.mjs
 node tests/live-flow.mjs
+node tests/live-style.mjs
 ```
 
 Live tests load the local application in a hidden Chromium rendering process and communicate solely through HTTP/SSE and Desmos JS API. They use no browser control protocol. They require network access, including loopback. DESMOS_API_KEY selects a configured key; otherwise tests explicitly select the public demo key. Tests cover real expressions/evaluation, a 1,000-expression generator, images/folders, native action/ticker, native slider, host clock, errors, PNG/SVG and state restore. Physical clicking is not tested.
@@ -144,3 +145,26 @@ Pipeline boundary: lecture capture/transcription and semantic instruction genera
 On the final isolated live-flow run, full MCP cue acknowledgment took 6 ms and interruption acknowledgment 12 ms. The corresponding animation-and-verification checks took 1,358 ms and 1,020 ms. These measurements exclude model generation; acknowledgment does not mean animation completed. See `validation-flow.json`, `validation-v05-2d.json`, `validation-v05-3d.json` and `validation-v05-scenes.json`.
 
 Git rollback point before this feature: commit `434f7a9`, tag `desmos-studio-v0.4.0`. The repository is local; no remote push is performed by installation.
+
+## Fast visual styles (0.6.0)
+
+```javascript
+// New scene and visual style in one MCP call.
+desmos_scene({sessionId, recipe:"solar-system", style:{preset:"space"}});
+// Restyle an existing graph while preserving geometry, clocks, and live flow.
+desmos_style({sessionId, preset:"midnight"});
+desmos_style({sessionId, background:"#172435"});
+desmos_style({sessionId, preset:"paper", presentation:false});
+// Optional supplied local raster, decoded once and saved with the graph.
+desmos_style({sessionId, preset:"midnight", imageFilePath:"C:/images/backdrop.png"});
+```
+
+Presets: **midnight** (navy), **ink** (near black), **paper** (warm light), **space** (quiet stars), **classic** (white and editing controls). Normal style updates preserve the previous preset; selecting a preset resets previous image overrides. `imageDataUrl:null` clears a custom image; `texture:null` clears stars. PNG/JPEG/WebP backdrops support 3D only, up to 10 MiB and 16 megapixels. Images stretch to the view; these are fixed backdrops, not textures mapped onto geometry. Solid colors work in 2D and 3D. PNG exports include styling; 2D SVG retains native Desmos export behavior.
+
+Styling adds no graph expressions or animation timer. Solid presets require no asset generation/network fetch. Space generates and encodes a small deterministic image once; repeated use caches it. Supplied images decode once until replaced. Backgrounds remain secondary to geometry. Returned palettes provide stable primary/secondary/emphasis/tertiary/neutral roles. Existing objects are never silently recolored; use darker palette colors for readable paper scenes.
+
+Compatibility details: 3D colors use Desmos's internal graph-setting dispatcher, with beta3d color-space compensation verified against exported pixels. Raster backdrops use a transparent native canvas with a cached background image; PNG export composites the same image with a separate native renderer. This compensates for Desmos's stripped texture-background support. No computer use, external rendering service, or per-frame chat calls. Future Desmos internals may require adapter updates.
+
+Validation: 3D checks assert actual PNG background pixels, evaluated motion, frame changes, image restore, invalid-image atomicity, and uninterrupted live flow. 2D checks verify styled PNG pixels alongside existing action/image/ticker/export operations. Warm complete MCP style calls measured **5–8 ms** for solids, **30 ms** for initial stars, **16 ms** for cached stars, and **16 ms** for the small local test image. These exclude model generation, cold startup, and optional screenshot verification; no fixed latency guarantee. Reports: `validation-style.json`, `validation-style-2d.json`.
+
+Release checks: 51 unit/protocol tests, 5 style integration checks, 11 2D checks and 5 live-flow regression checks passed. Independent review inspected the actual dark/paper/space/image proofs and approved readability and reference inspiration for reusable styling. Paper proofs use explicit darker object colors. These are static styling proofs, not evidence of a complete explanatory sequence or temporal equivalence to 3Blue1Brown. Example PNGs: `examples/style-previews/`.

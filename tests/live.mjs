@@ -5,6 +5,7 @@ import { mkdir, writeFile, access, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import assert from 'node:assert/strict';
+import {inflateSync} from 'node:zlib';
 import { createBridge } from '../src/bridge.mjs';
 import { createTools } from '../src/tools.mjs';
 
@@ -91,6 +92,16 @@ try {
     const button = (await call('inspect', { view: 'expressions', ids: ['button'] })).expressions[0];
     assert.equal(button.clickableInfo.enabled, true);
     return { expressions: r.expressionCount, persistence: r.persistence };
+  });
+  await check('2D styles preserve graph and export actual background colors', async()=>{
+    const count=(await call('inspect')).expressionCount;
+    const result=await call('style',{preset:'midnight',preview:{width:800,height:600}});
+    assert.equal(result.expressionCount,count);
+    const png=await readFile(result.preview.path),chunks=[];let offset=8;
+    while(offset<png.length){const n=png.readUInt32BE(offset);if(png.toString('ascii',offset+4,offset+8)==='IDAT')chunks.push(png.subarray(offset+8,offset+8+n));offset+=12+n;}
+    const row=inflateSync(Buffer.concat(chunks));assert.deepEqual([...row.subarray(1,4)],[8,13,24]);
+    await assert.rejects(call('style',{preset:'space'}),/3D/);
+    return {background:[...row.subarray(1,4)],expressions:count,preview:result.preview.path};
   });
 } finally {
   renderer.kill(); await new Promise(resolve => renderer.exitCode !== null ? resolve() : renderer.once('exit', resolve));

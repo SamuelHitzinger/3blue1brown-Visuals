@@ -1,0 +1,180 @@
+[
+  {
+    "name": "Public batch + evaluation",
+    "pass": true,
+    "ms": 118,
+    "info": {
+      "revision": 1,
+      "expressionCount": 3,
+      "errors": [],
+      "evaluation": {
+        "status": "ready"
+      },
+      "clocks": [],
+      "elapsedMs": 93.7,
+      "timings": {
+        "operationMs": 94,
+        "verificationMs": 0,
+        "previewMs": 0,
+        "totalMs": 94
+      },
+      "persistence": {
+        "saved": true
+      }
+    }
+  },
+  {
+    "name": "1000 expressions in one direct API generator",
+    "pass": true,
+    "ms": 2754,
+    "info": {
+      "elapsedMs": 2738.7
+    }
+  },
+  {
+    "name": "Remove batch + folders + image",
+    "pass": true,
+    "ms": 7639,
+    "info": {
+      "revision": 4,
+      "expressionCount": 5,
+      "errors": [],
+      "evaluation": {
+        "status": "ready"
+      },
+      "clocks": [],
+      "elapsedMs": 18,
+      "timings": {
+        "operationMs": 18,
+        "verificationMs": 0,
+        "previewMs": 0,
+        "totalMs": 18
+      },
+      "persistence": {
+        "saved": true
+      }
+    }
+  },
+  {
+    "name": "Native action changes scalar",
+    "pass": true,
+    "ms": 54,
+    "info": {
+      "values": [
+        {
+          "latex": "n",
+          "value": 1
+        }
+      ],
+      "timings": {
+        "operationMs": 16,
+        "verificationMs": 0,
+        "previewMs": 0,
+        "totalMs": 16
+      }
+    }
+  },
+  {
+    "name": "Native ticker runs and stops",
+    "pass": true,
+    "ms": 313,
+    "info": {
+      "values": [
+        {
+          "latex": "n",
+          "value": 5
+        }
+      ],
+      "timings": {
+        "operationMs": 16,
+        "verificationMs": 0,
+        "previewMs": 0,
+        "totalMs": 16
+      }
+    }
+  },
+  {
+    "name": "Native slider animation",
+    "pass": true,
+    "ms": 220,
+    "info": {
+      "values": [
+        {
+          "latex": "t",
+          "value": 0.375
+        }
+      ],
+      "timings": {
+        "operationMs": 16,
+        "verificationMs": 0,
+        "previewMs": 0,
+        "totalMs": 16
+      }
+    }
+  },
+  {
+    "name": "Wall clock API timer",
+    "pass": true,
+    "ms": 200,
+    "info": {
+      "values": [
+        {
+          "latex": "q",
+          "value": 0.268
+        }
+      ],
+      "timings": {
+        "operationMs": 17,
+        "verificationMs": 0,
+        "previewMs": 0,
+        "totalMs": 17
+      }
+    }
+  },
+  {
+    "name": "Invalid math reported",
+    "pass": true,
+    "ms": 32,
+    "info": [
+      {
+        "id": "bad",
+        "error": "Sorry, I don't understand this."
+      }
+    ]
+  },
+  {
+    "name": "PNG SVG state export and restore",
+    "pass": true,
+    "ms": 73,
+    "info": {
+      "png": "C:\\Users\\samue\\Documents\\Codex\\2026-10-19\\ma\\work\\desmos-style-2d\\data\\exports\\d8f85900-7afc-4d64-8223-8ba4fb3ba187-1792490805555-4c0680a3.png",
+      "svg": "C:\\Users\\samue\\Documents\\Codex\\2026-10-19\\ma\\work\\desmos-style-2d\\data\\exports\\d8f85900-7afc-4d64-8223-8ba4fb3ba187-1792490805571-1ee420e8.svg",
+      "state": "C:\\Users\\samue\\Documents\\Codex\\2026-10-19\\ma\\work\\desmos-style-2d\\data\\exports\\d8f85900-7afc-4d64-8223-8ba4fb3ba187-1792490805572-a9d34619.json"
+    }
+  },
+  {
+    "name": "Complete orbit recipe has no errors and its native action executes",
+    "pass": true,
+    "ms": 133,
+    "info": {
+      "expressions": 12,
+      "persistence": {
+        "saved": true
+      }
+    }
+  },
+  {
+    "name": "2D styles preserve graph and export actual background colors",
+    "pass": true,
+    "ms": 28,
+    "info": {
+      "background": [
+        8,
+        13,
+        24
+      ],
+      "expressions": 12,
+      "preview": "C:\\Users\\samue\\Documents\\Codex\\2026-10-19\\ma\\work\\desmos-style-2d\\data\\exports\\d8f85900-7afc-4d64-8223-8ba4fb3ba187-dff4df92-6316-441a-8655-d6bfa2a04571.png"
+    }
+  }
+]

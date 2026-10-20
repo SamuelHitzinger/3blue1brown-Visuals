@@ -30,7 +30,14 @@ async function boot() {
     document.head.appendChild(script);
   });
   const calculator = makeCalculator(globalThis.Desmos, el('calculator'), config.settings);
-  const engine = createEngine(calculator, Desmos);
+  const engine = createEngine(calculator, Desmos, {onTheme:theme=>{
+    document.body.style.backgroundColor=theme.background;
+    document.body.style.color=theme.foreground;
+    document.querySelector('header').style.backgroundColor=theme.background;
+    document.querySelector('header').style.color=theme.foreground;
+    el('status').style.color=theme.foreground;
+    el('status').style.opacity='.7';
+  }});
   if (config.state) engine.restoreState(config.state);
   let dirty = true, lease = null;
   calculator.observeEvent('change', () => { dirty = true; });

@@ -1,0 +1,99 @@
+{
+  "engine": {
+    "style": "function",
+    "beta3d": true
+  },
+  "styleMs": 13,
+  "proof": {
+    "revision": 2,
+    "expressionCount": 23,
+    "errors": [],
+    "evaluation": {
+      "status": "ready",
+      "recovered": false
+    },
+    "clocks": [
+      "angle"
+    ],
+    "style": {
+      "preset": "space",
+      "background": "#070b16",
+      "foreground": "#f0f2f8",
+      "presentation": true,
+      "texture": "stars",
+      "image": false,
+      "palette": {
+        "primary": "#7ea8ff",
+        "secondary": "#47d7c8",
+        "emphasis": "#ffac66",
+        "tertiary": "#c7a0ff",
+        "neutral": "#f0f2f8"
+      },
+      "lastError": null
+    },
+    "verification": {
+      "passed": true,
+      "evaluation": {
+        "status": "ready",
+        "recovered": false
+      },
+      "errors": [],
+      "checks": [],
+      "motion": [
+        {
+          "latex": "a",
+          "before": 5485.817439999998,
+          "after": 5485.881719999998,
+          "passed": true
+        }
+      ],
+      "render": {
+        "changed": true
+      }
+    },
+    "preview": {
+      "format": "png",
+      "path": "C:\\Users\\samue\\Documents\\Codex\\DesmosStudio\\exports\\41b67087-d576-4759-90d1-7a5726ff5459-1c4e98be-2479-4a14-ad54-22066f9b16c3.png"
+    },
+    "timings": {
+      "operationMs": 243,
+      "verificationMs": 0,
+      "previewMs": 34,
+      "totalMs": 277
+    }
+  },
+  "summary": {
+    "revision": 2,
+    "expressionCount": 23,
+    "errors": [],
+    "evaluation": {
+      "status": "ready",
+      "recovered": false
+    },
+    "clocks": [
+      "angle"
+    ],
+    "style": {
+      "preset": "space",
+      "background": "#070b16",
+      "foreground": "#f0f2f8",
+      "presentation": true,
+      "texture": "stars",
+      "image": false,
+      "palette": {
+        "primary": "#7ea8ff",
+        "secondary": "#47d7c8",
+        "emphasis": "#ffac66",
+        "tertiary": "#c7a0ff",
+        "neutral": "#f0f2f8"
+      },
+      "lastError": null
+    },
+    "timings": {
+      "operationMs": 0,
+      "verificationMs": 0,
+      "previewMs": 0,
+      "totalMs": 0
+    }
+  }
+}
