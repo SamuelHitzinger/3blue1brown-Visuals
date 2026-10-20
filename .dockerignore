@@ -19,3 +19,11 @@ frontend/site
 **/secrets
 **/.ssh
 **/__pycache__
+
+# Local experiments and evidence are not release build inputs.
+docs/
+research/
+scenegen/
+exports/
+.tmp*/
+.test-tmp/

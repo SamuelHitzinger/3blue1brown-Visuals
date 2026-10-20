@@ -15,7 +15,7 @@ This is the maintainer map of active instructions. It is not injected into model
 | [thumbnail.md](../backend/prompts/thumbnail.md) | Thumbnail artwork style | Thumbnail author, with the separate SVG examples asset |
 | [reference.md](../shared/animlib/docs/reference.md) | Actual animlib APIs and semantics | Scene author receives selected sections; developers use the full reference |
 
-`capabilities.md`, `viewing-mode.md`, `animation-quality.md`, and `scene-review.md` are not loaded by the active pipeline. Their files remain for reference; the optional `agents:review` command has been removed. `narration-smoke.md` is a sample lesson, not another instruction layer. READMEs and `docs/` explain operation and design; they do not override runtime prompts.
+`capabilities.md`, `viewing-mode.md`, `animation-quality.md`, and `scene-review.md` are not loaded by the active pipeline. The optional `agents:review` command and its prompt have been removed. Historical story-prompt evaluations retain frozen viewing-mode and animation-quality fixtures in `research/story-prompt-eval/legacy-prompts/`; production never loads them. Git history retains the removed review prompt. `narration-smoke.md` is a sample lesson, not another instruction layer. READMEs and `docs/` explain operation and design; they do not override runtime prompts.
 
 Code owns machine-readable contracts: `PLANNING_CONTRACT` in `planning.ts` specifies the lesson envelope; `COURSE_CLASSIFICATION` in `study-plan.ts` extends course output with grouping and duration fields; narration handoff and optional timing-prelude code specify measured scene timing. Keep these contracts beside their validators rather than maintaining independent Markdown schemas.
 
@@ -34,6 +34,10 @@ Within these application prompts:
 The purpose is an original educational video whose narration and visuals earn its central inference. Assess the learner first, open gently with a concrete setting and approachable question, and introduce one new cognitive demand per beat. Prefer concrete evidence before formalization, one major visual operation at a time, and time to inspect its result. Explicit user requests take priority; unpack requested definitions or equations through concrete examples. There are no fixed scene word targets or additional question quotas. Check planning feasibility before narration becomes fixed. View choice and layout serve the inference; there is no 3D quota, interaction quota, fixed split layout, or blanket ban on deliberate cuts or useful comparison copies. Closing summaries answer the opening question and retain necessary qualifications.
 
 The standard backend does not load `scenegen/prompts/planning.md` or `scenegen/prompts/visualization.md`. The separately launched legacy `scenegen` wrapper still appends those layers; it is not the production prompt bundle described here. Topic prompts live beside the other active prompts.
+
+## Pipeline ownership
+
+`agents/generation-input.ts` prepares the durable lesson and narration inputs: request fingerprint, approved lesson or legacy script reuse, editorial approval, subtitle timing, and speech-job resume/polling. `agents/generator.ts` then assembles scene inputs, manages model assets, validates and inspects candidates, runs rendered verification, and publishes the scene package. This split preserves stage order, cancellation, saved filenames, and compatibility checks.
 
 ## Validation and snapshots
 

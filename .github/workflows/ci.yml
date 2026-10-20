@@ -31,14 +31,8 @@ jobs:
           python3 scripts/test-cleanup-images.py
       - run: npm ci
       - run: npm ci --prefix frontend/app
-      - run: npm run build
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run typecheck --workspace @aha/backend
-      - run: npm run test --workspace @aha/backend
-      - run: npm run app:test
-      - run: npm run app:build
-      - run: npm run demo:build
+      - name: Build and check all application packages
+        run: npm run check
       - name: Build, test container lifecycle, and package the Docker image
         env:
           DEPLOY_REVISION: ${{ github.sha }}

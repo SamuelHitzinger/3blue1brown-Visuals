@@ -129,6 +129,12 @@ values in `deployment.env` beside the archive or in the VM runtime files.
 Never run a second writer
 or the narration CLI against the active data directory. See [narration](narration.md).
 
+## Local build and checks
+
+After `npm ci` and `npm ci --prefix frontend/app`, run `npm run check` for the same application checks as CI: release assets, library/backend typechecks and tests, frontend tests, and demo build. `npm run build:release` builds only the release assets. Both compile the shared library and scene preview once; direct frontend commands retain their prerequisite build hooks. Docker uses the same release build command in its isolated builder.
+
+Bash scripts use LF line endings on every platform. Run the Python deployment tests and Bash checks under Linux or WSL.
+
 ## Build and verify without activating production
 
 On a machine with Docker, Compose >=2.30, and Python 3:
