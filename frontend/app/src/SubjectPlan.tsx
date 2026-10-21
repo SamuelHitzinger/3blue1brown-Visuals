@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { BookOpen, FileText, LoaderCircle, Plus, Upload, X } from './Icons'
 import LessonGrid from './LessonGrid'
 import type { CourseSubject } from './curriculum'
-import type { StudyPlan } from './plan'
+import type { StudyPlan } from '../../../shared/study-plan'
 import { requestMaterialPlan } from './studyPlanClient'
 import type { CourseLessonRef, SavedMaterial, TopicParent, TopicVideoRequest } from './subjectPlans'
 

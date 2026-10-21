@@ -33,7 +33,6 @@ export const Upload = icon('Upload', <><path d="M12 15V5M7 9l3.5-3.5q1.5-1.5 3 0
 export const SlidersHorizontal = icon('SlidersHorizontal', <><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><rect x="6" y="4" width="6" height="6" rx="3"/><rect x="12" y="14" width="6" height="6" rx="3"/></>)
 export const Atom = icon('Atom', <><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-40 12 12)" strokeWidth="2.5"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(40 12 12)" strokeWidth="2.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></>)
 export const Layers3 = icon('Layers3', <><path d="m10 3-6 3q-2 1 0 2l6 3q2 1 4 0l6-3q2-1 0-2l-6-3q-2-1-4 0ZM3 13l7 3.5q2 1 4 0l7-3.5M3 18l7 3.5q2 1 4 0l7-3.5"/></>)
-export const Sparkles = icon('Sparkles', <path d="M10 5v14M3 12h14m3-9v4m-2-2h4"/>)
 export const Play = icon('Play', <path d="M7 6q0-3 2.5-1.5l10 6q2.5 1.5 0 3l-10 6Q7 21 7 18V6Z"/>)
 export const Pause = icon('Pause', <path d="M7 5v14M17 5v14" strokeWidth="5"/>)
 export const RotateCcw = icon('RotateCcw', <path d="M4 10a8 8 0 1 1 1 7M3 4v3q0 3 3 3h3"/>)

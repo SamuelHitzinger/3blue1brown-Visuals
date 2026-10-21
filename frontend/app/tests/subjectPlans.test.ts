@@ -1,19 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { exampleCurriculum } from '../src/curriculum.ts'
-import { createStudyPlan, exampleDocument } from '../src/plan.ts'
+import { studyPlan } from './fixtures/studyPlan.ts'
 import { addSubjectTopic, appendSubjectMaterials, deleteSubjectLesson, deleteSubjectTopic, isStudyPlan, loadSubjectPlans, removeGeneratedCourseLessons, subjectPlansKey } from '../src/subjectPlans.ts'
 import type { SubjectPlans } from '../src/subjectPlans.ts'
 
 const empty = (): SubjectPlans => ({ version: 1, subjects: {} })
 const store = (values: Record<string, string>) => ({ getItem: (key: string) => values[key] || null })
-const script = () => createStudyPlan(exampleDocument)
 
 test('material belongs only to its selected subject and additional scripts preserve previous chapters', () => {
   const initial = empty()
-  const first = appendSubjectMaterials(initial, 'analysis', [script()])
-  const next = appendSubjectMaterials(first, 'analysis', [{ ...script(), sourceName: 'Second script.pdf' }])
-  const other = appendSubjectMaterials(next, 'informatik', [{ ...script(), sourceName: 'Programming.pdf' }])
+  const first = appendSubjectMaterials(initial, 'analysis', [studyPlan()])
+  const next = appendSubjectMaterials(first, 'analysis', [{ ...studyPlan(), sourceName: 'Second script.pdf' }])
+  const other = appendSubjectMaterials(next, 'informatik', [{ ...studyPlan(), sourceName: 'Programming.pdf' }])
   assert.deepEqual(initial.subjects, {})
   assert.equal(first.subjects.analysis.length, 1)
   assert.equal(other.subjects.analysis.length, 2)
@@ -24,14 +23,14 @@ test('material belongs only to its selected subject and additional scripts prese
 })
 
 test('duplicate files do not partially add a batch or overwrite existing source material', () => {
-  const current = appendSubjectMaterials(empty(), 'analysis', [script()])
-  assert.throws(() => appendSubjectMaterials(current, 'analysis', [{ ...script(), sourceName: 'New.pdf' }, script()]), /already in this subject/)
+  const current = appendSubjectMaterials(empty(), 'analysis', [studyPlan()])
+  assert.throws(() => appendSubjectMaterials(current, 'analysis', [{ ...studyPlan(), sourceName: 'New.pdf' }, studyPlan()]), /already in this subject/)
   assert.equal(current.subjects.analysis.length, 1)
-  assert.throws(() => appendSubjectMaterials(empty(), 'analysis', [script(), script()]), /already in this subject/)
+  assert.throws(() => appendSubjectMaterials(empty(), 'analysis', [studyPlan(), studyPlan()]), /already in this subject/)
 })
 
 test('saved plans restore source text, ordered chapters, and separate subject ownership', () => {
-  const current = appendSubjectMaterials(appendSubjectMaterials(empty(), 'analysis', [script()]), 'physik', [{ ...script(), sourceName: 'Physics.pdf' }])
+  const current = appendSubjectMaterials(appendSubjectMaterials(empty(), 'analysis', [studyPlan()]), 'physik', [{ ...studyPlan(), sourceName: 'Physics.pdf' }])
   const json = JSON.stringify(current)
   const restored = loadSubjectPlans(store({ [subjectPlansKey]: json }), exampleCurriculum)
   assert.deepEqual(restored, JSON.parse(json))
@@ -40,7 +39,7 @@ test('saved plans restore source text, ordered chapters, and separate subject ow
 })
 
 test('corrupt material is skipped while valid subject plans remain readable', () => {
-  const current = appendSubjectMaterials(empty(), 'analysis', [script()])
+  const current = appendSubjectMaterials(empty(), 'analysis', [studyPlan()])
   const data = { version: 1, subjects: { ...current.subjects, physik: [null, { id: 'bad', plan: { chapters: [null] } }] } }
   const restored = loadSubjectPlans(store({ [subjectPlansKey]: JSON.stringify(data) }), exampleCurriculum)
   assert.equal(restored.subjects.analysis.length, 1)
@@ -51,7 +50,7 @@ test('corrupt material is skipped while valid subject plans remain readable', ()
 })
 
 test('older saved scripts migrate into the matching curriculum subject', () => {
-  const restored = loadSubjectPlans(store({ 'aha-study-plan': JSON.stringify(script()) }), exampleCurriculum)
+  const restored = loadSubjectPlans(store({ 'aha-study-plan': JSON.stringify(studyPlan()) }), exampleCurriculum)
   assert.equal(restored.subjects['lineare-algebra'][0].plan.title, 'Linear algebra')
   assert.equal(restored.subjects.analysis, undefined)
 })
@@ -74,7 +73,7 @@ test('manual topics can start empty and persist with their nested subtopics', ()
 })
 
 test('adding a subtopic preserves uploaded sources, existing lessons, and other courses', () => {
-  const initial = appendSubjectMaterials(appendSubjectMaterials(empty(), 'analysis', [script()]), 'physik', [script()])
+  const initial = appendSubjectMaterials(appendSubjectMaterials(empty(), 'analysis', [studyPlan()]), 'physik', [studyPlan()])
   const material = initial.subjects.analysis[0]
   const chapter = material.plan.chapters[0]
   const next = addSubjectTopic(initial, 'analysis', 'New idea', { materialId: material.id, chapterId: chapter.id })
@@ -100,7 +99,7 @@ test('topic names are validated within their own parent and stale parents cannot
 })
 
 test('deleting a topic removes only that chapter and its lessons, preserving other sources and courses', () => {
-  const current = appendSubjectMaterials(appendSubjectMaterials(empty(), 'analysis', [script(), { ...script(), sourceName: 'Second.pdf' }]), 'physik', [script()])
+  const current = appendSubjectMaterials(appendSubjectMaterials(empty(), 'analysis', [studyPlan(), { ...studyPlan(), sourceName: 'Second.pdf' }]), 'physik', [studyPlan()])
   const material = current.subjects.analysis[0]
   const removed = material.plan.chapters[0]
   const next = deleteSubjectTopic(current, 'analysis', material.id, removed.id)
@@ -135,7 +134,7 @@ test('deleting a stale topic or a topic in the wrong course changes nothing', ()
 })
 
 test('deleting a lesson preserves its topic, remaining lessons, and uploaded source', () => {
-  const current = appendSubjectMaterials(appendSubjectMaterials(empty(), 'analysis', [script()]), 'physik', [script()])
+  const current = appendSubjectMaterials(appendSubjectMaterials(empty(), 'analysis', [studyPlan()]), 'physik', [studyPlan()])
   const material = current.subjects.analysis[0]
   const chapter = material.plan.chapters[0]
   const reference = { subjectId: 'analysis', materialId: material.id, chapterId: chapter.id, lessonId: chapter.segments[0].id }
@@ -165,7 +164,7 @@ test('deleting the last lesson keeps an empty topic and permits another title-fi
 })
 
 test('only completed videos with exact course lesson references remove their source lesson', () => {
-  const current = appendSubjectMaterials(empty(), 'analysis', [script(), { ...script(), sourceName: 'Second.pdf' }])
+  const current = appendSubjectMaterials(empty(), 'analysis', [studyPlan(), { ...studyPlan(), sourceName: 'Second.pdf' }])
   const material = current.subjects.analysis[0]
   const chapter = material.plan.chapters[0]
   const reference = { subjectId: 'analysis', materialId: material.id, chapterId: chapter.id, lessonId: chapter.segments[0].id }
@@ -183,7 +182,7 @@ test('only completed videos with exact course lesson references remove their sou
 })
 
 test('plans without premature runtime estimates and legacy estimates both survive storage', () => {
-  const plan = script();
+  const plan = studyPlan();
   for (const chapter of plan.chapters) for (const segment of chapter.segments) delete (segment as { minutes?: number }).minutes;
   assert.equal(isStudyPlan(plan), true);
   const saved = appendSubjectMaterials(empty(), 'analysis', [plan]);

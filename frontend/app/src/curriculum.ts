@@ -7,7 +7,6 @@ export interface CourseSubject {
   sessions: ClassSession[]
 }
 export interface Curriculum { subjects: CourseSubject[] }
-export const dayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
 // The supplied ETH timetable. Times are used only to preserve the original spacing.
 export const exampleCurriculum: Curriculum = {

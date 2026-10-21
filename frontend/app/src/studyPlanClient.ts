@@ -1,4 +1,4 @@
-import type { PlanDocument, StudyPlan, VideoSegment } from './plan'
+import type { StudyPlan, VideoSegment } from '../../../shared/study-plan'
 import { isStudyPlan } from './subjectPlans.ts'
 
 type Progress = (message: string) => void
@@ -56,11 +56,6 @@ export async function waitForStudyPlan(response: Response, signal: AbortSignal, 
       return data
     }
   } finally { polling.removeEventListener('abort', cancel) }
-}
-
-export async function requestStudyPlan(document: PlanDocument, signal: AbortSignal): Promise<StudyPlan> {
-  const response = await fetch('/api/study-plans', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'respond-async' }, body: JSON.stringify(document), signal })
-  return waitForStudyPlan(response, signal)
 }
 
 /** Submit files and notes together so AI can group overlapping material. */

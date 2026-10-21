@@ -6,7 +6,7 @@ import { Atom, BookOpen, Check, ChevronDown, Layers3, Library, ListTree, Play, P
 import { courseColors } from './courses'
 import type { Curriculum, SubjectColor } from './curriculum'
 import type { Lesson } from './data'
-import type { StudyPlan } from './plan'
+import type { StudyPlan } from '../../../shared/study-plan'
 import type { CourseLessonRef, SubjectPlans, TopicParent, TopicVideoRequest } from './subjectPlans'
 
 type CoursesPageProps = {

@@ -1,8 +1,6 @@
 import type { VideoMode } from '../../../shared/video/contract'
 import type { CourseLessonRef } from './subjectPlans'
-export type { VideoMode } from '../../../shared/video/contract'
 
-export type Subject = string
 export type Artwork = 'molecule' | 'orbitals' | 'reaction' | 'vectors' | 'matrix' | 'eigen' | 'idea'
 export interface Lesson {
   archivedAt?: string
@@ -11,7 +9,7 @@ export interface Lesson {
   id: string
   title: string
   subtitle: string
-  subject: Subject
+  subject: string
   duration: number
   artwork: Artwork
   thumbnail?: import('../../../shared/video/thumbnail').ThumbnailArtwork
