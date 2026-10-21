@@ -2,7 +2,6 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import type { MouseEvent, RefObject } from 'react'
 import type { SceneRequestContext } from '../../../shared/video/scene-requests'
 import { ArrowUpRight } from './Icons'
-import './canvas-question.css'
 
 type Point = { x: number; y: number }
 const questionColors = ['butter', 'sage', 'lavender', 'blue', 'peach'] as const

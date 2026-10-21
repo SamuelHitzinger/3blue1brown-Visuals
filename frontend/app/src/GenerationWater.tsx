@@ -1,5 +1,4 @@
 import { useId, type CSSProperties } from 'react'
-import './generation-water.css'
 
 const glassMilliliters = 250
 const maximumGlasses = 12

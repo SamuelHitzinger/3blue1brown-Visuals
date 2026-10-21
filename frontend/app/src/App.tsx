@@ -1,9 +1,7 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Check, MenuGlyph } from './Icons'
-import LessonPlayer from './LessonPlayer'
 import NavigationDrawer from './NavigationDrawer'
 import SettingsPage from './SettingsPage'
-import CoursesPage from './CoursesPage'
 import WorkspacePage from './WorkspacePage'
 import LibraryPage, { useLibraryFilters } from './LibraryPage'
 import { VideoThumbnail } from './VideoCard'
@@ -15,6 +13,11 @@ import { useCourses } from './useCourses'
 import { readStored, usePersistentState } from './usePersistentState'
 import { useRoute } from './useRoute'
 import { useVideoLibrary } from './useVideoLibrary'
+import { loadLessonPlayer, preloadLessonRuntime } from './lessonRuntime'
+
+const LessonPlayer = lazy(loadLessonPlayer)
+const loadCoursesPage = () => import('./CoursesPage')
+const CoursesPage = lazy(loadCoursesPage)
 
 type Theme = 'light' | 'dark'
 const titles = { workspace: 'Aha! — Make it click.', library: 'Library — Aha!', courses: 'Courses — Aha!', settings: 'Settings — Aha!' }
@@ -39,6 +42,10 @@ export default function App() {
     document.documentElement.dataset.theme = theme
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f5f4f8' : '#000000')
   }, [theme])
+  // Courses is a separate chunk; fetch it once the first page has settled.
+  useEffect(() => { const timer = setTimeout(() => { void loadCoursesPage().catch(() => {}) }, 2000); return () => clearTimeout(timer) }, [])
+  // Fetch the player and animation runtime together rather than one after the other.
+  useEffect(() => { if (route.page === 'watch') preloadLessonRuntime() }, [route.page])
   useEffect(() => { if (!toast) return; const timer = setTimeout(() => setToast(''), 3500); return () => clearTimeout(timer) }, [toast])
   useEffect(() => { document.title = selected ? `${selected.title} — Aha!` : titles[page as keyof typeof titles] }, [selected, page])
 
@@ -90,19 +97,19 @@ export default function App() {
   />
 
   return <>
-    {selected ? <LessonPlayer key={selected.id} lesson={selected} onPlayed={onPlayed} overlayOpen={false} menuOpen={menu} onMenu={() => setMenu(!menu)} menuContent={menuContent} onHome={goLibrary}/>
+    {selected ? <Suspense fallback={<div className="player-page"/>}><LessonPlayer key={selected.id} lesson={selected} onPlayed={onPlayed} overlayOpen={false} menuOpen={menu} onMenu={() => setMenu(!menu)} menuContent={menuContent} onHome={goLibrary}/></Suspense>
     : <div className={`app-shell ${page === 'settings' ? 'settings-shell' : page === 'workspace' ? 'workspace-shell' : ''}`}>
       <header className="header">
         <div className="header-start"><div className="menu-anchor"><button className={`icon-button menu-toggle ${menu ? 'is-open' : ''}`} aria-label="Open navigation" aria-expanded={menu} aria-controls="navigation-drawer" onClick={() => setMenu(!menu)}><MenuGlyph/></button>{menuContent}</div><button className="wordmark" onClick={goWorkspace}>Aha!</button></div>
         {page === 'workspace' && <button className="workspace-library-link" onClick={goLibrary}>Your library <ArrowUpRight size={15}/></button>}
       </header>
       {route.page === 'settings' ? <SettingsPage theme={theme} onTheme={setTheme}/>
-      : route.page === 'courses' ? <CoursesPage curriculum={course.courses} selectedId={route.courseId} onSelect={id => navigate(id ? `/courses/${id}` : '/courses', false)}
+      : route.page === 'courses' ? <Suspense fallback={<main className="plan-page courses-page"/>}><CoursesPage curriculum={course.courses} selectedId={route.courseId} onSelect={id => navigate(id ? `/courses/${id}` : '/courses', false)}
           plans={course.plans} onAddMaterial={course.addMaterial} onAddTopic={course.addTopic} onDeleteTopic={course.removeTopic}
           onAddLesson={(subjectId, parent, title) => course.addTopic(subjectId, title, parent)} onDeleteLesson={course.removeLesson}
           pendingLessons={library.pendingCourseLessons} onMakeVideo={makeTopicVideo} onAddCourse={createCourse} onDeleteCourse={removeCourse} onNewVideo={goWorkspace}
           recent={overviewLessons(playHistory, library.lessons.filter(lesson => !lesson.archivedAt), course.courses)}
-          renderVideo={lesson => <VideoThumbnail lesson={lesson} color={lesson.color} onOpen={() => openLesson(lesson)}/>} storageNote={course.storageNote}/>
+          renderVideo={lesson => <VideoThumbnail lesson={lesson} color={lesson.color} onOpen={() => openLesson(lesson)}/>} storageNote={course.storageNote}/></Suspense>
       : route.page === 'library' ? <LibraryPage lessons={library.lessons} bookmarks={bookmarks} deleting={library.deleting} filters={filters} subjectTitle={subjectTitle}
           onOpen={openLesson} onToggleSaved={toggleSaved} onDelete={lesson => { void removeLesson(lesson) }}/>
       : <>
