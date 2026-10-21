@@ -7,9 +7,7 @@ import '@fontsource/dm-sans/700.css'
 import '@fontsource/dynapuff/600.css'
 import App from './App'
 import './styles.css'
-import './interface.css'
-import './plan.css'
-import './artwork.css'
+import './courses.css'
 import './workspace.css'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>)
