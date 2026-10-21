@@ -1,162 +1,97 @@
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { buildAuthoringReference } from '../src/agents/authoring-reference.js';
-import { compileSource, evaluateScene } from 'animlib/core';
+import { buildAuthoringReference, referenceFamilies } from '../src/agents/authoring-reference.js';
+import { STYLE_FAMILIES } from '../src/agents/visual-references.js';
 
 const reference = readFileSync(new URL('../../shared/animlib/docs/reference.md', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
-function between(start: string, end?: string): string {
-  return reference.slice(reference.indexOf(start), end ? reference.indexOf(end) : undefined).trim();
-}
+const none = buildAuthoringReference(reference, { familyIds: [] });
+const molecular = buildAuthoringReference(reference, { familyIds: ['molecular-mechanisms'] });
+const title = '# animlib scene-authoring reference';
 
-test('retains every authoring section verbatim while excluding host and development sections', () => {
-  const output = buildAuthoringReference(reference);
-  expect(output).toBe([
-    '# animlib scene-authoring reference',
-    between('### Color palettes', '### Player API'),
-    between('## 3. Writing a scene', '## 7. Live source submissions'),
-    between('### Execution environment', '## 8. One audio track per scene'),
-    between('## 8. One audio track per scene', '## 9. Engine structure and verification'),
-    between('## 10. Current boundaries and next steps', '### Registering and delivering models'),
-    between('### Scene-agent publication'),
-  ].join('\n\n') + '\n');
-  for (const heading of ['### Player API', '### TypeScript surface', '## 7. Live source submissions', '## 9. Engine structure and verification']) {
-    expect(output).not.toContain(heading);
-  }
-  expect(output.length).toBeLessThan(reference.length);
-  expect(output).toContain(between('### Procedural textures and materials', '### Function and parametric surfaces'));
-  expect(output).toContain('### Retained reactive bindings');
-  for (const heading of ['### Shaded meshes', '### Function and parametric surfaces',
-    '### Basic solids and swept tubes', '### Curved paths and organic shapes']) expect(output).toContain(heading);
-  expect(output).toContain('Do not simplify a planned explanation to fit the fast path.');
-  expect(output).toContain(between('## Object bounds', '## Overlap inspection'));
-});
+const core = ['## 1. Scene source', '## 2. Timing', '## 3. Colors', '## 4. Elements and coordinates',
+  '## 5. Animating elements', '## 6. LaTeX and text', '## 7. Layout and relationships',
+  '## 8. Persistence and scene handoffs', '## 9. Controls and reactive bindings', '## 10. Behaviors', '## 11. 3D',
+  '## 12. Domain helpers', '## 13. Assets: images and models', '## 15. Audio', '## 16. Limits', '## 17. Inspection semantics'];
+const hostOnly = ['## Host integration', 'interface Player', 'type Submission', 'createPlayer(', 'setSceneBarriers',
+  'POST /api/models', 'parseModelGLB(bytes)', 'getInteractionSnapshot', 'Custom behaviors', 'tools/load-assets.mjs'];
+const familyRecipes: Record<string, string> = {
+  'analytical-canvas': '#### Function plots and a visible residual',
+  'discrete-computation': '#### Graph traversal and compact frontiers',
+  'statistical-ensembles': '#### Scientific traces and projected state',
+  'spatial-geometry': '#### Surfaces, fields, and informative views',
+  'molecular-mechanisms': '## 14. Molecular and biological scenes',
+};
 
-test('retains the complete texture/material contract including reactive controls and limits', () => {
-  const output = buildAuthoringReference(reference);
-  for (const term of ['bumpStrength', 'metalness', 'roughness', 'emissiveIntensity',
-    'localPosition * scale + offset', 'whole-object', 'Procedural materials do not provide environment maps, video textures']) {
-    expect(output).toContain(term);
+test('keeps every core authoring section and key API names for every family selection', () => {
+  for (const output of [none, molecular, buildAuthoringReference(reference)]) {
+    expect(output.startsWith(`${title}\n\n`)).toBe(true);
+    for (const heading of core) expect(output).toContain(heading);
+    for (const name of ['s.play', 's.wait', 's.keep', 's.previous.get', 's.previous.exiting', 'morphTo', '\\animpart',
+      '\\animnum', 'countTo', 's.bind', 's.deform', 's.time', 's.nextTo', 's.pin', 's.connect', 's.attach',
+      "type: 'drag'", 'control: split', 'along:', 'bounds:', 'path:', 's.view', 's.camera.to3D', 'clipPlanes',
+      'labelOcclusion', 'bumpStrength', 'emissiveIntensity', 'castShadow', 'publish_model', 's.model', 's.image',
+      's.plane', 's.graph', 's.collection', 's.compactQueue', 's.sampledState', 'strokeEnd', '#### Persistent objects, controls, and timing discipline']) {
+      expect(output).toContain(name);
+    }
   }
 });
 
-test('normalizes line endings deterministically without changing authoring prose', () => {
-  expect(buildAuthoringReference(reference.replaceAll('\n', '\r\n'))).toBe(buildAuthoringReference(reference));
+test('omits host-only content and strips every marker', () => {
+  for (const output of [none, molecular, buildAuthoringReference(reference)]) {
+    for (const text of hostOnly) expect(output).not.toContain(text);
+    expect(output).not.toMatch(/^\s*<!--/m);
+  }
+  for (const text of hostOnly) expect(reference).toContain(text);
+});
+
+test('includes family recipes only when their family is selected', () => {
+  for (const [family, heading] of Object.entries(familyRecipes)) {
+    expect(none).not.toContain(heading);
+    expect(buildAuthoringReference(reference, { familyIds: [family] })).toContain(heading);
+    expect(buildAuthoringReference(reference)).toContain(heading);
+  }
+  expect(molecular).toContain("s.molecule('protein'");
+  expect(molecular).toContain('s.nucleicTranslationCycle');
+  expect(none).not.toContain("s.molecule('protein'");
+  expect(none).not.toContain('importPDBStructure');
+  const spatial = buildAuthoringReference(reference, { familyIds: ['spatial-geometry'] });
+  expect(spatial).toContain('#### Coordinate maps, basis vectors, and algebra');
+  expect(spatial).not.toContain('#### Graph traversal and compact frontiers');
+});
+
+test('family markers name only real style families, and every family has content', () => {
+  expect(referenceFamilies(reference).sort()).toEqual([...STYLE_FAMILIES].sort());
+});
+
+test('stays compact', () => {
+  expect(Buffer.byteLength(none)).toBeLessThan(70_000);
+  expect(Buffer.byteLength(molecular)).toBeLessThan(90_000);
+});
+
+test('normalizes line endings and keeps fenced marker-like lines verbatim', () => {
+  expect(buildAuthoringReference(reference.replaceAll('\n', '\r\n'), { familyIds: [] })).toBe(none);
+  const fenced = '```md\n<!-- host-only -->\n# not a title\n```\n';
+  expect(buildAuthoringReference(`# t\n\n${fenced}`)).toBe(`${title}\n\n${fenced}`);
+});
+
+test('extracts blocks by marker regardless of headings', () => {
+  const doc = ['# Doc', 'core', '<!-- host-only -->', 'host', '<!-- /host-only -->',
+    '<!-- family: a b -->', 'ab', '<!-- /family -->', '<!-- example: skip -->', 'tail'].join('\n');
+  expect(buildAuthoringReference(doc, { familyIds: [] })).toBe(`${title}\n\ncore\ntail\n`);
+  expect(buildAuthoringReference(doc, { familyIds: ['b'] })).toBe(`${title}\n\ncore\nab\ntail\n`);
+  expect(buildAuthoringReference(doc)).toBe(`${title}\n\ncore\nab\ntail\n`);
 });
 
 test.each([
-  ['unknown heading', reference.replace('### Local timing', '### New timing API')],
-  ['new nested heading', reference.replace('### Local timing', '#### New API\n\n### Local timing')],
-  ['new lighting subsection', reference.replace('### Scene lighting and planar shadows', '### Scene lighting and planar shadows\n\n#### New light API')],
-  ['missing heading', reference.replace('### Local timing\n', '')],
-  ['duplicate heading', reference.replace('### Local timing', '### Local timing\n\n### Local timing')],
-  ['reordered headings', reference.replace('### Source format', '### TEMP').replace('### Local timing', '### Source format').replace('### TEMP', '### Local timing')],
-  ['missing title', reference.replace('# animlib reference\n', '')],
-])('rejects %s instead of silently dropping changed reference content', (_name, input) => {
-  expect(() => buildAuthoringReference(input)).toThrow('reference structure');
-});
-
-test('rejects a retained section whose content has disappeared', () => {
-  const input = reference.replace(between('### Color palettes', '### Player API'), '### Color palettes');
-  expect(() => buildAuthoringReference(input)).toThrow('empty');
-});
-
-test('ignores heading-looking lines inside fenced examples but rejects unclosed fences', () => {
-  const input = reference.replace('```js\nexport default scene(', '```js\n# example heading\nexport default scene(');
-  expect(buildAuthoringReference(input)).toContain('## 3. Writing a scene');
-  expect(() => buildAuthoringReference(reference + '\n```js\n')).toThrow('fence');
-});
-
-test('retains curved-path authoring rules and the Bézier example', () => {
-  const output = buildAuthoringReference(reference);
-  expect(output).toContain(between('### Curved paths and organic shapes', '### Choosing how objects relate and move'));
-  expect(output).toContain("d: 'M0 0 C0.5 0.6 1.3 0.7 2 0 C1.3 -0.5 0.5 -0.4 0 0 Z'");
-});
-
-test('retains the complete lighting API, example, casting policy and limits verbatim', () => {
-  const output = buildAuthoringReference(reference);
-  const lighting = between('### Scene lighting and planar shadows', '### Procedural textures and materials');
-  expect(lighting).toStartWith('### Scene lighting and planar shadows');
-  expect(output).toContain(lighting);
-  for (const prose of [
-    "direction: [-0.7, 1, 0.5], space: 'world', intensity: 1",
-    "lighting: 'studio'",
-    "space: 'camera'",
-    "`castShadow: false`",
-    'translucent fills/textures and members of translucent isolated groups do not cast',
-    'no self-shadowing',
-    'arbitrary mesh receivers',
-    'Use medium quality and modest caster counts for interactive scenes.',
-  ]) expect(lighting).toContain(prose);
-});
-
-test('retains deformation topology, sandbox, and snapshot authoring rules verbatim', () => {
-  const output = buildAuthoringReference(reference);
-  expect(output).toContain(between('### Fixed-topology deformation and scene time', '### Control appearance'));
-  expect(output).toContain('s.deform(wave, [s.time, amplitude]');
-  expect(output).toContain('triangle indices, order, and winding never change');
-  expect(output).toContain('Callbacks remain synchronous and sandboxed');
-  expect(output).toContain('await sequence.evaluate(index, time)');
-});
-test('retains explanatory geometry APIs, topology limits, palette ramps and label semantics', () => {
-  const output = buildAuthoringReference(reference);
-  expect(output).toContain(between('## Sections, feature edges, scalar fields, and label depth', '## Imported static 3D models'));
-  for (const text of ['dot(normal, localPosition) <= offset', 'nested holes', 'creaseAngle',
-    'scalarColors', 'uniformly spaced palette', "'hide'", "'fade'", 'same view']) {
-    expect(output).toContain(text);
-  }
-});
-
-test('retains model authoring and agent publication while excluding host loading APIs', () => {
-  const output = buildAuthoringReference(reference);
-  expect(output).toContain(between('## Imported static 3D models', '### Registering and delivering models'));
-  expect(output).toContain(between('### Scene-agent publication'));
-  expect(output).not.toContain('### Registering and delivering models');
-  expect(output).toContain("assembly.part('Panel')");
-  expect(output).toContain('publish_model');
-});
-
-test('injected molecular example compiles and keeps the batched group at its final pose', async () => {
-  const section = between('### Molecular display beads', '### Curved paths and organic shapes');
-  const example = /```js\n([\s\S]*?)\n```/.exec(section)?.[1];
-  expect(example).toBeDefined();
-  expect(buildAuthoringReference(reference)).toContain(section);
-  const compiled = await compileSource(`export default scene({ mode: '3d', orbit: false }, s => {\n${example}\n});`);
-  const frame = evaluateScene(compiled, compiled.duration);
-  expect(compiled.duration).toBe(2);
-  expect(frame.elements.find(element => element.id === 'protein')?.rotation).toEqual([0, 0.8, 0]);
-  expect(frame.elements.find(element => element.id === 'protein/batch-0')?.geometry.kind).toBe('mesh');
-  expect(frame.elements.find(element => element.id === 'protein')?.persistent).toBe(true);
-});
-
-test('includes callable molecular authoring guidance without relying on a linked document', () => {
-  const output = buildAuthoringReference(reference);
-  expect(output).toContain(between('### Molecular display beads', '### Curved paths and organic shapes'));
-  for (const text of ["s.molecule('protein'", 'positions:', 'radius:', 'origin:',
-    'detail:', '10,000 sites', '${id}/batch-N', 'Neither helper is available inside scene code.']) {
-    expect(output).toContain(text);
-  }
-});
-
-test('retains domain helpers, prepared asset authoring and host ownership limits', () => {
-  const output = buildAuthoringReference(reference);
-  expect(output).toContain(between('### Domain helpers and prepared assets', '## 7. Live source submissions'));
-  for (const text of ['s.sampledState', 's.molecularBackbone', 's.peptidePose', 's.nucleicDuplex',
-    's.modelInfo', 's.image', 'descriptor-only', "colorPolicy:'source'", 'sampler.sample(time)']) {
-    expect(output).toContain(text);
-  }
-});
-
-test('delivers both complete recipe collections and their execution boundaries to scene authors', () => {
-  const output = buildAuthoringReference(reference);
-  expect(output).toContain(between('### General animation recipes', '### Molecular and biological animation recipes'));
-  expect(output).toContain(between('### Molecular and biological animation recipes', '## 7. Live source submissions'));
-  for (const text of ['```js scene', '```ts host', 'importPDBStructure',
-    'structureBackboneProps', 'createMolecularEnvelopeParts', 's.peptidePose',
-    's.nucleicTranscriptionCycle', 's.nucleicSplice', 's.nucleicThread',
-    's.nucleicTranslationCycle', 'withOfflineScene', 'HETATM']) {
-    expect(output).toContain(text);
-  }
-  const scenes = (text: string) => [...text.matchAll(/^```js scene\n([\s\S]*?)^```\s*$/gm)].map(match => match[1]);
-  expect(scenes(output)).toEqual(scenes(reference));
-  expect(scenes(output).length).toBeGreaterThan(0);
+  ['unclosed block', 'a\n<!-- host-only -->\nb\n', 'Unclosed host-only'],
+  ['stray close', 'a\n<!-- /family -->\n', 'Unmatched'],
+  ['mismatched close', '<!-- family: a -->\nx\n<!-- /host-only -->\n', 'Unmatched'],
+  ['nested blocks', '<!-- family: a -->\n<!-- host-only -->\n<!-- /host-only -->\n<!-- /family -->\n', 'Nested'],
+  ['empty family list', '<!-- family: -->\nx\n<!-- /family -->\n', 'Malformed family'],
+  ['invalid family id', '<!-- family: Bad_ID -->\nx\n<!-- /family -->\n', 'Malformed family'],
+  ['unknown marker', 'a\n<!-- hostonly -->\n', 'Unknown reference marker'],
+  ['multi-line comment', 'a\n<!-- host-only\n-->\n', 'Malformed reference marker'],
+  ['unclosed fence', 'a\n```js\nb\n', 'Unclosed fence'],
+])('rejects %s', (_name, input, message) => {
+  expect(() => buildAuthoringReference(input)).toThrow(message);
 });
