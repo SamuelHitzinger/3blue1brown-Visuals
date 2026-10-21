@@ -15,7 +15,8 @@ const MAX_MODELS = 16;
 export const MAX_LESSON_ATOMS = 6_000_000;
 
 /** The models a job has published, persisted in its directory. Publications run one at a time. */
-export async function jobModels(directory: string) {
+export async function jobModels(directory: string, options: { atomBudget?: number } = {}) {
+  const atomBudget = options.atomBudget ?? MAX_LESSON_ATOMS;
   const store = new ModelAssets();
   const path = join(directory, 'model-assets.json');
   const assets: Record<string, HostAsset> = JSON.parse(await readSaved(path) ?? '{}');
@@ -72,7 +73,7 @@ export async function jobModels(directory: string) {
     const { summary } = prepared;
     const used = Object.values(assets).reduce((sum, asset) => sum + (asset.kind === 'atoms' ? asset.metadata.count : 0), 0);
     const existing = Object.hasOwn(assets, `atoms-${createHash('sha256').update(prepared.bytes).digest('hex')}`);
-    if (!existing && used + summary.count > MAX_LESSON_ATOMS) throw new Error(`Lesson atom budget exceeded: ${used.toLocaleString('en-US')} atoms already published + ${summary.count.toLocaleString('en-US')} requested > ${MAX_LESSON_ATOMS.toLocaleString('en-US')}. Reuse an existing atoms asset or select fewer chains.`);
+    if (!existing && used + summary.count > atomBudget) throw new Error(`Lesson atom budget exceeded: ${used.toLocaleString("en-US")} atoms already published + ${summary.count.toLocaleString("en-US")} requested > ${atomBudget.toLocaleString("en-US")}. Reuse an existing atoms asset or select fewer chains.`);
     const published = await store.publishAtoms(prepared.bytes, { source: summary.provenance.url, license: 'CC0-1.0', attribution: 'wwPDB depositors via RCSB PDB', atoms: summary });
     signal.throwIfAborted();
     assets[published.id] = published.asset;

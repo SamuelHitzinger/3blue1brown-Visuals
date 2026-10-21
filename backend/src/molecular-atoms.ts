@@ -140,8 +140,8 @@ export function parsePdbAtoms(text: string): ParsedStructure {
   const table = new AtomTable(), entities = new Map<string, EntityInfo>(), dropped = { hydrogens: 0, waters: 0 };
   let model = 1, models = 0, inModel = false, done = false;
   for (const line of lines) {
-    if (done) break;
     if (line.startsWith('MODEL ')) { models++; if (models === 1) { model = Number(line.slice(10, 14)) || 1; inModel = true; } else done = true; continue; }
+    if (done) continue;
     if (line.startsWith('ENDMDL')) { if (inModel) done = true; continue; }
     if (!line.startsWith('ATOM  ') && !line.startsWith('HETATM')) continue;
     const name = line.slice(12, 16).trim(), comp = line.slice(17, 20).trim(), chain = line.slice(21, 22).trim();
@@ -186,7 +186,7 @@ export interface PreparedAtoms { bytes: Uint8Array; header: AtomsHeader; summary
 interface ChainGroup { key: string; kind: AtomsKind; auth: string; label: string; entity: string; comps: string[]; atoms: number[]; id?: string }
 
 /** Select, order, center and encode one AATM v1 asset. Pure apart from the supplied parse result. */
-export function buildAtomsAsset(parsed: ParsedStructure, source: AtomsSource, selection: AtomsSelection = {}): PreparedAtoms {
+export function buildAtomsAsset(parsed: ParsedStructure, source: AtomsSource, selection: AtomsSelection = {}, limits: { atoms: number; chains: number } = AATM_LIMITS): PreparedAtoms {
   const t = parsed.table, s = t.strings, n = t.length, ligands = selection.ligands ?? true;
   const residueKey = (i: number) => `${t.labelAsym[i]},${t.authAsym[i]},${t.residue[i]}`;
   // Entity-declared waters (non-standard residue names) are dropped too.
@@ -230,7 +230,8 @@ export function buildAtomsAsset(parsed: ParsedStructure, source: AtomsSource, se
     if (seen.has(atomKey)) { alternatesDropped++; continue; }
     seen.add(atomKey);
     const kind = kindOf(i), auth = s[t.authAsym[i]], label = s[t.labelAsym[i]], entity = s[t.entity[i]];
-    const key = kind === 'ligand' ? `L\u0000${auth}\u0000${entity || s[t.comp[i]]}` : `P\u0000${label}\u0000${auth}`;
+    // Ligand instances of one declared entity under one author chain share a chain; undeclared ones group by residue name.
+    const key = kind === 'ligand' ? `L\u0000${auth}\u0000${parsed.entities.has(entity) ? entity : `comp:${s[t.comp[i]]}`}` : `P\u0000${label}\u0000${auth}`;
     let group = groups.get(key);
     if (!group) { group = { key, kind, auth, label, entity, comps: [], atoms: [] }; groups.set(key, group); }
     group.atoms.push(i);
@@ -265,8 +266,8 @@ export function buildAtomsAsset(parsed: ParsedStructure, source: AtomsSource, se
   if (!ligands) selected = selected.filter(g => g.kind !== 'ligand');
   const count = selected.reduce((sum, g) => sum + g.atoms.length, 0);
   if (!count) throw new Error('No heavy atoms remain after selection');
-  if (count > AATM_LIMITS.atoms) throw new Error(`Selection has ${count.toLocaleString('en-US')} heavy atoms; atoms assets are limited to ${AATM_LIMITS.atoms.toLocaleString('en-US')}. Select fewer chains with pdbChains${source.assembly ? ', use the deposited model instead of an assembly' : ''}${ligands && ligandAtoms ? ' or set ligands:false' : ''}.`);
-  if (selected.length > AATM_LIMITS.chains) throw new Error(`Selection has ${selected.length} chains; atoms assets are limited to ${AATM_LIMITS.chains}. Select fewer chains or set ligands:false.`);
+  if (count > limits.atoms) throw new Error(`Selection has ${count.toLocaleString('en-US')} heavy atoms; atoms assets are limited to ${limits.atoms.toLocaleString('en-US')}. Select fewer chains with pdbChains${source.assembly ? ', use the deposited model instead of an assembly' : ''}${ligands && ligandAtoms ? ' or set ligands:false' : ''}.`);
+  if (selected.length > limits.chains) throw new Error(`Selection has ${selected.length} chains; atoms assets are limited to ${limits.chains}. Select fewer chains or set ligands:false.`);
   const positions = new Float32Array(3 * count), radii = new Float32Array(count), chain = new Uint16Array(count), element = new Uint8Array(count), residue = new Uint32Array(count);
   const chains: AtomsChain[] = [], min: Vec3 = [Infinity, Infinity, Infinity], max: Vec3 = [-Infinity, -Infinity, -Infinity];
   for (const group of selected) for (const i of group.atoms) {
