@@ -954,6 +954,7 @@ scenes can retrieve them and preserve their relationships.
 | Independent geometry, such as an axis or reference mark | `s.line`, `s.arrow`, `s.path`; `line3D`/`arrow3D` for round shafts | Authored points. Creating a segment does not associate it with nearby objects. |
 | A bond, graph edge, or arrow joining two objects | Create a line/arrow, then `s.connect(segment, from, to)` | Endpoints follow both sources every frame, even during authored motion. Their distance may change. |
 | A label following an object's center | `s.attach(label, object, { offset })` | Position with a world-space offset. It does not inherit the source's rotation or scale. |
+| A label beside an object, or a title/caption in a safe screen corner | `s.nextTo(label, object, 'up')`, `s.pin(title, 'upLeft')` | Measured spacing that follows the object's bounds; screen anchors clear of overlay bands. |
 | Parts moving as one rigid object | `s.group`, then group `moveTo`/`rotateTo` | Relative distances, while child positions and scale stay fixed. `scaleTo` deliberately changes size and distances. |
 | A chain bending while each link keeps its length | Nested groups with origins at joints and fixed local offsets; `rotateTo` on joints | Segment lengths throughout interpolation. The author supplies the hierarchy and joint angles. |
 | Independent translation or style changes | `moveTo` or `animate` | Interpolated properties, without inferring relationships to other objects. |
@@ -977,6 +978,47 @@ tail; a folding chain should rotate about its joints. Neither a geometry morph
 nor smoother easing enforces those constraints. Animlib has no built-in
 fixed-distance chain solver or generated per-frame callback API. See the
 [chain handoff example](#example-a-chain-that-folds-in-a-later-scene).
+
+### Label placement and safe areas
+
+Place labels relative to what they name instead of guessing coordinates. Both
+helpers are live bindings measured from painted bounds every frame, so they keep
+their spacing while the referent moves, morphs, scales or fades in.
+
+```js scene
+export default scene({}, s => {
+  const square = s.rectangle('square', { width: 2, height: 2, fill: Color.BLUE_E });
+  const side = s.latex('side', { tex: 'a', fontSize: 0.5 });
+  const area = s.latex('area', { tex: 'a^2', fontSize: 0.5 });
+  s.nextTo(side, square, 'down');                  // below, centered, 0.25 apart
+  s.nextTo(area, square, 'right', { buffer: 0.4 });
+  const title = s.text('title', { text: 'Area of a square', space: 'screen', fontSize: 28 });
+  s.pin(title, 'upLeft');                          // top-left of the safe area
+  s.play(square.scaleTo(1.5), { duration: 2 });    // labels keep their gaps
+});
+```
+
+`s.nextTo(label, target, side = 'right', { buffer, offset })` keeps the label's
+bounding box beside the target's box, centered on the other axis (Manim's
+`next_to`). It is shorthand for `s.attach(label, target, { side, buffer })`.
+Sides are `'up'`, `'down'`, `'left'`, `'right'`, `'upLeft'`, `'upRight'`,
+`'downLeft'` and `'downRight'`; diagonals clear both edges. `buffer` is the gap
+(default 0.25 world units, 12 pixels for screen elements); an optional `offset`
+is added afterwards. Boxes are measured in the XY plane of the shared
+coordinate space, including group descendants and invisible elements; for
+labels on 3D objects seen at an angle, prefer `attach` with an offset.
+
+`s.pin(element, anchor, { margin })` keeps a `space: 'screen'` element (text,
+LaTeX, a legend group) at one of nine safe-area anchors: `'upLeft'`, `'up'`,
+`'upRight'`, `'left'`, `'center'`, `'right'`, `'downLeft'`, `'down'`,
+`'downRight'`. The element's box is aligned inside the anchor with `margin`
+pixels (default 24). Top and bottom anchors sit inside the middle 76% of the
+canvas height, clear of the top/bottom 12% bands reserved for player overlays,
+on any aspect ratio. Pins require main-canvas (not view) screen elements.
+
+Both are bindings: they own the element's position (pins also own
+`viewportOffset`), so do not also `attach`, `moveTo`, or drag it. Animate the
+target instead, or fade the label itself.
 
 ### Fading a composed object
 

@@ -42,6 +42,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     const decimals=format.decimals===undefined?2:format.decimals,digits=format.digits===undefined?1:format.digits;
     if(!Number.isInteger(decimals)||decimals<0||decimals>4||!Number.isInteger(digits)||digits<1||digits>6)throw new Error("Numeric format requires decimals 0–4 and digits 1–6");
   };
+  const sides = ['up', 'down', 'left', 'right', 'upLeft', 'upRight', 'downLeft', 'downRight'];
   const idCheck = (id: string) => { if (typeof id !== "string" || !id || id.length > 256 || id.startsWith("@")) throw new Error("IDs must be nonempty strings <=256 characters, without an @ prefix"); };
   const mode = options.mode ?? "2d";
   const defaultCamera: CameraState = { yaw: mode === "3d" ? 0.55 : 0, pitch: mode === "3d" ? 0.35 : 0, target: [0, 0, 0], height: 8, distance: 12, perspective: mode === "3d" ? 1 : 0 };
@@ -387,7 +388,16 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     },
     attach: (target, source, spec = {}) => {
       descendants(target.id); descendants(source.id);
-      bindings.push({ type: "attach", target: target.id, source: source.id, ...(spec.anchor !== undefined ? {anchor:spec.anchor} : {}), ...(spec.offset ? { offset: vector(spec.offset) } : {}) });
+      if (spec.side !== undefined && !sides.includes(spec.side)) throw new Error(`side must be one of ${sides.join(', ')}`);
+      bindings.push({ type: "attach", target: target.id, source: source.id, ...(spec.anchor !== undefined ? {anchor:spec.anchor} : {}), ...(spec.offset ? { offset: vector(spec.offset) } : {}),
+        ...(spec.side !== undefined ? { side: spec.side } : {}), ...(spec.buffer !== undefined ? { buffer: finite(spec.buffer, 'buffer') } : {}) });
+    },
+    nextTo: (target, source, side = 'right', spec = {}) => context.attach(target, source, { ...spec, side }),
+    pin: (target, to, spec = {}) => {
+      descendants(target.id);
+      if (to !== 'center' && !sides.includes(to as never)) throw new Error(`pin anchor must be center or one of ${sides.join(', ')}`);
+      if (states.get(target.id)!.space !== 'screen') throw new Error("pin requires a space: 'screen' element; use nextTo or attach for world labels");
+      bindings.push({ type: 'pin', target: target.id, to, ...(spec.margin !== undefined ? { margin: finite(spec.margin, 'margin') } : {}) });
     },
     connect: (target, from, to, spec = {}) => {
       descendants(target.id); descendants(from.id); descendants(to.id);

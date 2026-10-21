@@ -363,8 +363,14 @@ export type BehaviorSpec =
   | { type: "spring"; stiffness?: number; damping?: number }
   | { type: "custom"; name: string; options?: JsonValue };
 export interface BehaviorDeclaration { target: string; behavior: BehaviorSpec; }
+/** Layout direction in the XY plane; `pin` also accepts `center`. */
+export type Side = 'up' | 'down' | 'left' | 'right' | 'upLeft' | 'upRight' | 'downLeft' | 'downRight';
+export type ScreenAnchor = Side | 'center';
 export type BindingDeclaration =
-  | { type: "attach"; target: string; source: string; anchor?: 'origin' | 'midpoint'; offset?: Vec3 }
+  | { type: "attach"; target: string; source: string; anchor?: 'origin' | 'midpoint'; offset?: Vec3;
+      /** Place the target's bounds beside the source's bounds (Manim next_to), `buffer` apart. */
+      side?: Side; buffer?: number }
+  | { type: "pin"; target: string; to: ScreenAnchor; margin?: number }
   | { type: "connect"; target: string; from: string; to: string; endpoints?: "center" | "surface" | "bounds"; offset?: number };
 export interface Ray { origin: Vec3; direction: Vec3; }
 export interface InteractionSnapshot {
@@ -533,7 +539,11 @@ export interface SceneContext {
   validateGroup(children: readonly ElementHandle[], newIds?: readonly string[]): void;
   group(id: string, children: ElementHandle[], options?: { isolated?: boolean; castShadow?: boolean }): ElementHandle;
   behavior(target: ElementHandle, behavior: BehaviorSpec): void;
-  attach(target: ElementHandle, source: ElementHandle, options?: { anchor?: 'origin' | 'midpoint'; offset?: Position }): void;
+  attach(target: ElementHandle, source: ElementHandle, options?: { anchor?: 'origin' | 'midpoint'; offset?: Position; side?: Side; buffer?: number }): void;
+  /** attach(target, source, { side, buffer }): keep target's bounds beside source's bounds. */
+  nextTo(target: ElementHandle, source: ElementHandle, side?: Side, options?: { buffer?: number; offset?: Position }): void;
+  /** Keep a screen-space element at a safe-area anchor of the canvas, clear of the reserved top/bottom 12%. */
+  pin(target: ElementHandle, to: ScreenAnchor, options?: { margin?: number }): void;
   connect(target: ElementHandle, from: ElementHandle, to: ElementHandle, options?: { endpoints?: "center" | "surface" | "bounds"; offset?: number }): void;
   play(actions: AnimationAction | AnimationAction[], options: { duration: number; ease?: Ease }): void;
   wait(seconds: number): void;

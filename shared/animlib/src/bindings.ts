@@ -1,6 +1,36 @@
 import { SpatialFrame, add, sub, mul, cross, unit } from './spatial.js';
 import { connectorLabel } from './connector-bounds.js';
-import type { BindingDeclaration, Frame, Vec3 } from './types.js';
+import { getLocalBounds } from './bounds.js';
+import { GeometryCache } from './cache.js';
+import type { BindingDeclaration, Bounds3D, Frame, ScreenAnchor, Vec3 } from './types.js';
+
+export const bindingSources = (b: BindingDeclaration): string[] => b.type === 'attach' ? [b.source] : b.type === 'connect' ? [b.from, b.to] : [];
+
+const layoutCache = new GeometryCache<Bounds3D | null>();
+/** Painted XY box after transforms, from cached local bounds (invisible elements still have a layout). */
+function layoutBox(space: SpatialFrame, id: string): Bounds3D | undefined {
+  const ids = new Set<string>(), visit = (id: string) => { if (ids.has(id)) return; ids.add(id); for (const c of space.elements.get(id)?.geometry.children ?? []) visit(c); };
+  visit(id);
+  const subtree = [...ids].map(i => space.elements.get(i)!).filter(Boolean);
+  const key = JSON.stringify(subtree.map(e => e.id === id ? { ...e, position: 0, rotation: 0, scale: 1, opacity: 1, viewportOffset: 0 } : e));
+  let local = layoutCache.get(key);
+  if (local === undefined) local = layoutCache.set(key, getLocalBounds({ ...space.frame, elements: subtree }, id, { includeInvisible: true }) ?? null, 128);
+  if (!local) return;
+  let box: Bounds3D | undefined;
+  for (let corner = 0; corner < 8; corner++) {
+    const p = space.world(id, [0, 1, 2].map(axis => corner >> axis & 1 ? local!.max[axis] : local!.min[axis]) as Vec3);
+    if (!box) box = { min: [...p], max: [...p] };
+    else for (let axis = 0; axis < 3; axis++) { box.min[axis] = Math.min(box.min[axis], p[axis]); box.max[axis] = Math.max(box.max[axis], p[axis]); }
+  }
+  return box;
+}
+/** Direction signs in X and Y for a side/anchor name. */
+const signs = (side: ScreenAnchor): [number, number] => [/left/i.test(side) ? -1 : /right/i.test(side) ? 1 : 0, /up/.test(side) ? 1 : /down/.test(side) ? -1 : 0];
+/** Translation along X/Y moving `box` so that, per axis, it sits beyond `edge` (sign != 0) or centers on it. */
+function placement(box: Bounds3D, [sx, sy]: [number, number], low: Vec3, high: Vec3, gap: number): Vec3 {
+  return [[sx, 0], [sy, 1]].map(([sign, axis]) => sign > 0 ? high[axis] + gap - box.min[axis] : sign < 0 ? low[axis] - gap - box.max[axis]
+    : (low[axis] + high[axis] - box.min[axis] - box.max[axis]) / 2).concat(0) as Vec3;
+}
 
 /** Resolve parent/source dependencies, optionally updating unbound elements as visited. */
 export function applyBindings(frame: Frame, bindings: BindingDeclaration[] = [], update?: (id: string) => void): Frame {
@@ -12,9 +42,19 @@ export function applyBindings(frame: Frame, bindings: BindingDeclaration[] = [],
     const parent = space.parents.get(id); if (parent) visit(parent);
     const b = byTarget.get(id), e = space.elements.get(id); if (!e) return;
     if (!b) { update?.(id); return; }
-    const ids = b.type === 'attach' ? [b.source] : [b.from, b.to];
-    for (const source of ids) { visit(source); if (!space.elements.has(source)) { e.opacity = 0; return; } }
-    if (b.type === 'attach') {
+    for (const source of bindingSources(b)) { visit(source); if (!space.elements.has(source)) { e.opacity = 0; return; } }
+    if (b.type === 'pin') {
+      // Viewport fractions place the anchor on any canvas; pixel bounds align the element inside the safe area.
+      const [sx, sy] = signs(b.to), margin = b.margin ?? 24, box = layoutBox(space, id);
+      e.viewportOffset = [sx / 2, sy * 0.38];
+      if (box) e.position = space.local(id, add(space.world(id), placement(box, [-sx, -sy], [0, 0, 0], [0, 0, 0], margin)), true);
+    } else if (b.type === 'attach' && b.side) {
+      const source = layoutBox(space, b.source), box = layoutBox(space, id);
+      if (source && box) {
+        const gap = b.buffer ?? (e.space === 'screen' ? 12 : 0.25);
+        e.position = space.local(id, add(add(space.world(id), placement(box, signs(b.side), source.min, source.max, gap)), b.offset ?? [0, 0, 0]), true);
+      }
+    } else if (b.type === 'attach') {
       const points = space.elements.get(b.source)!.geometry.points;
       const midpoint: Vec3 = b.anchor === 'midpoint' && points?.length
         ? [0,1,2].map(axis => ((points[0][axis] ?? 0) + (points.at(-1)![axis] ?? 0))/2) as Vec3 : [0,0,0];

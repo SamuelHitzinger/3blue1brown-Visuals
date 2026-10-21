@@ -33,6 +33,7 @@ export class SceneCompileError extends Error {
   constructor(public diagnostic: Diagnostic) { super(diagnostic.message); this.name = "SceneCompileError"; }
 }
 
+const sides: readonly string[] = ['up', 'down', 'left', 'right', 'upLeft', 'upRight', 'downLeft', 'downRight'];
 const kinds = new Set(["circle", "sphere", "rectangle", "path", "line", "arrow", "text", "latex", "mesh", "group", "model"]);
 function check(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -258,15 +259,22 @@ export function validateCompiledScene(scene: CompiledScene, catalog: AssetDescri
   for (const e of all.values()) for (const id of e.geometry.children ?? []) dependencies.set(id, [e.id]);
   const bound = new Set<string>();
   for (const b of scene.bindings ?? []) {
-    check(b && ["attach", "connect"].includes(b.type) && all.has(b.target), "Invalid binding");
+    check(b && ["attach", "connect", "pin"].includes(b.type) && all.has(b.target), "Invalid binding");
     check(!bound.has(b.target), "An element can have only one binding"); bound.add(b.target);
     const target = all.get(b.target)!;
-    const sources = b.type === "attach" ? [b.source] : [b.from, b.to];
+    const sources = b.type === "attach" ? [b.source] : b.type === "connect" ? [b.from, b.to] : [];
     for (const id of sources) check(all.has(id) && all.get(id)!.view === target.view && all.get(id)!.space === target.space, "Bindings require existing elements in the same view and space");
     if (b.type === "attach") {
       if (b.offset !== undefined) vec(b.offset, "attachment offset");
       check(b.anchor===undefined || b.anchor==='origin' || b.anchor==='midpoint', 'Invalid attachment anchor');
       if(b.anchor==='midpoint') check(['line','arrow'].includes(all.get(b.source)!.geometry.kind), 'Midpoint attachment requires a line or arrow');
+      check(b.side === undefined || sides.includes(b.side) && b.anchor === undefined, 'Invalid attachment side (sides cannot combine with an anchor)');
+      if (b.buffer !== undefined) { number(b.buffer, 'attachment buffer'); check(b.buffer >= 0, 'Attachment buffer must be nonnegative'); }
+    }
+    else if (b.type === "pin") {
+      check(b.to === 'center' || sides.includes(b.to), 'Invalid pin anchor');
+      check(target.space === 'screen' && target.view === undefined, "pin requires a screen-space element outside views");
+      if (b.margin !== undefined) { number(b.margin, 'pin margin'); check(b.margin >= 0, 'Pin margin must be nonnegative'); }
     }
     else {
       check(["line", "arrow"].includes(target.geometry.kind), "Connect requires a line or arrow");

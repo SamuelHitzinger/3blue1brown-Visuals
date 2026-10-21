@@ -1,0 +1,56 @@
+import { describe, expect, it } from 'vitest';
+import { compileSource } from '../src/compiler.js';
+import { evaluateScene } from '../src/timeline.js';
+import { getScreenBounds, getWorldBounds } from '../src/bounds.js';
+import type { Frame } from '../src/types.js';
+
+const compile = (body: string) => compileSource(`export default scene({},s=>{${body}});`);
+const box = (frame: Frame, id: string) => getWorldBounds(frame, id, { includeInvisible: true })!;
+
+describe('layout helpers', () => {
+  it.each([
+    ['right', 0, 1], ['left', 0, -1], ['up', 1, 1], ['down', 1, -1],
+  ] as const)('nextTo %s keeps the label box beside the target box with the buffer', async (side, axis, sign) => {
+    const scene = await compile(`const dot=s.circle('dot',{radius:0.5,position:[1,2]});
+      const label=s.text('label',{text:'radius r',fontSize:0.4,position:[9,9]});
+      s.nextTo(label,dot,'${side}',{buffer:0.2});s.play(dot.moveTo([-2,0]),{duration:1});`);
+    for (const time of [0, 0.5, 1]) {
+      const frame = evaluateScene(scene, time), dot = box(frame, 'dot'), label = box(frame, 'label');
+      const gap = sign > 0 ? label.min[axis] - dot.max[axis] : dot.min[axis] - label.max[axis];
+      expect(gap).toBeCloseTo(0.2, 6);
+      const other = 1 - axis;
+      expect((label.min[other] + label.max[other]) / 2).toBeCloseTo((dot.min[other] + dot.max[other]) / 2, 6);
+    }
+  });
+
+  it('places diagonal sides at both edges and follows fading labels', async () => {
+    const scene = await compile(`const dot=s.rectangle('dot',{width:2,height:1});
+      const label=s.latex('label',{tex:'x^2',opacity:0});s.attach(label,dot,{side:'upRight',buffer:0});
+      s.play(label.fadeIn(),{duration:1});`);
+    const frame = evaluateScene(scene, 0), dot = box(frame, 'dot'), label = box(frame, 'label');
+    expect(label.min[0]).toBeCloseTo(dot.max[0], 6); expect(label.min[1]).toBeCloseTo(dot.max[1], 6);
+  });
+
+  it.each([
+    ['upLeft', (b: { left: number; top: number }) => [b.left, b.top - 0.12 * 600]],
+    ['downRight', (b: { right: number; bottom: number }) => [800 - b.right, 600 * 0.88 - b.bottom]],
+  ] as const)('pins screen text to the %s safe-area anchor on any canvas', async (anchor, inset) => {
+    const scene = await compile(`const title=s.text('title',{text:'Similar triangles',space:'screen',position:[50,50]});s.pin(title,'${anchor}',{margin:20});s.wait(1);`);
+    const frame = evaluateScene(scene, 0.5);
+    for (const [width, height] of [[800, 600], [1600, 600]]) {
+      const b = getScreenBounds(frame, 'title', { width, height })!;
+      const [x, y] = (inset as (b: object) => number[])({ ...b, right: b.right - (width - 800) });
+      expect(x).toBeCloseTo(20, 4); expect(y).toBeCloseTo(20, 4);
+    }
+  });
+
+  it('centers a pinned element and rejects invalid layout declarations', async () => {
+    const scene = await compile(`const t=s.text('t',{text:'Hi',space:'screen'});s.pin(t,'center');s.wait(1);`);
+    const b = getScreenBounds(evaluateScene(scene, 0), 't', { width: 800, height: 600 })!;
+    expect((b.left + b.right) / 2).toBeCloseTo(400, 4); expect((b.top + b.bottom) / 2).toBeCloseTo(300, 4);
+    await expect(compile(`const t=s.text('t',{text:'Hi'});s.pin(t,'up');`)).rejects.toThrow("space: 'screen'");
+    await expect(compile(`const t=s.text('t',{text:'Hi',space:'screen'});s.pin(t,'top');`)).rejects.toThrow('pin anchor');
+    await expect(compile(`const a=s.circle('a'),t=s.text('t',{text:'Hi'});s.nextTo(t,a,'north');`)).rejects.toThrow('side must be');
+    await expect(compile(`const a=s.circle('a'),t=s.text('t',{text:'Hi'});s.attach(t,a,{side:'up',buffer:-1});`)).rejects.toThrow('nonnegative');
+  });
+});

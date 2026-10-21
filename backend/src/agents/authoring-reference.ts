@@ -20,6 +20,7 @@ const headings = [
   '### Molecular display beads',
   '### Curved paths and organic shapes',
   '### Choosing how objects relate and move',
+  '### Label placement and safe areas',
   '### Fading a composed object',
   '### Behaviors and live bindings',
   '#### Dragging a handle to drive a slider',
