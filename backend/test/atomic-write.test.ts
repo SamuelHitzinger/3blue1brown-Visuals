@@ -2,7 +2,7 @@ import { expect, test, spyOn } from 'bun:test';
 import * as fs from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { atomicWrite } from '../src/narration/service.js';
+import { atomicWrite } from '../src/files.js';
 
 test('atomic replacement retries transient reader locks without removing destination', async () => {
   const root = await fs.mkdtemp(join(tmpdir(), 'aha-atomic-'));

@@ -2,10 +2,12 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { AgentError } from './config.js';
 import { validationMessage } from './runtime.js';
 import type { AgentRunner, AgentTask } from './runtime.js';
-import { atomicWrite } from '../narration/service.js';
+import { atomicWrite } from '../files.js';
 import { logEvent } from '../logging.js';
 
-export const MAX_REVIEW_ROUNDS = 50;
+/** Repair loops plateau after a few rounds (Self-Refine, TheoremExplainAgent); a fresh
+ * conversation with an error summary beats a long repair chat. */
+export const MAX_OUTPUT_ATTEMPTS = 5;
 
 export const waitForRecovery = async (ms: number, signal: AbortSignal) => {
   await delay(ms, undefined, { signal });
@@ -68,7 +70,7 @@ export async function runWithValidationRecovery(runner: AgentRunner, task: Agent
       diagnostics.push({ attempt, code, detail: feedback });
       if (diagnostics.length > 20) diagnostics.shift();
       if (options.diagnosticsPath) await atomicWrite(options.diagnosticsPath, JSON.stringify(diagnostics.slice(-20), null, 2));
-      if (attempt >= (options.maxAttempts ?? MAX_REVIEW_ROUNDS)) throw new AgentError(options.maxAttempts ? 'VALIDATION' : 'RECOVERY_EXHAUSTED', feedback);
+      if (attempt >= (options.maxAttempts ?? MAX_OUTPUT_ATTEMPTS)) throw new AgentError(options.maxAttempts ? 'VALIDATION' : 'RECOVERY_EXHAUSTED', feedback);
       logEvent('agent.validation_retrying', { ...task.logContext, attempt, code }, 'warn');
       await (options.wait ?? waitForRecovery)(Math.min(30_000, 1000 * attempt), signal);
     }

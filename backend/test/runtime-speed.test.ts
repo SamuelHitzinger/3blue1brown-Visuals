@@ -144,27 +144,27 @@ test('failed validation never creates a reference', async () => {
 test('explicit submission returns validated source without a duplicate provider call', async () => {
   const { runner, contexts } = await harness([call('submit_output', 'final-source')]);
   const checked: string[] = [];
-  expect(await runner.run({ ...base, outputMode: 'submit', validate: async text => { checked.push(text); } })).toBe('final-source');
+  expect(await runner.run({ ...base, outputMode: 'submit-only', validate: async text => { checked.push(text); } })).toBe('final-source');
   expect(checked).toEqual(['final-source', 'final-source']);
   expect(contexts).toHaveLength(1);
 });
 
-test('ordinary validation stays nonterminal in submission mode and invalid submissions can be repaired', async () => {
-  const { runner, contexts } = await harness([call('validate_output', 'draft'), call('submit_output', 'bad'), call('submit_output', 'final-source')]);
-  expect(await runner.run({ ...base, outputMode: 'submit', validate: async text => { if (text === 'bad') throw new Error('Fix duration'); } })).toBe('final-source');
-  expect(contexts).toHaveLength(3);
-  expect(JSON.stringify(contexts[2])).toContain('Fix duration');
+test('invalid submissions return diagnostics and can be repaired', async () => {
+  const { runner, contexts } = await harness([call('submit_output', 'bad'), call('submit_output', 'final-source')]);
+  expect(await runner.run({ ...base, outputMode: 'submit-only', validate: async text => { if (text === 'bad') throw new Error('Fix duration'); } })).toBe('final-source');
+  expect(contexts).toHaveLength(2);
+  expect(JSON.stringify(contexts[1])).toContain('Fix duration');
 });
 
 test('a batch with multiple final submissions is rejected and repaired unambiguously', async () => {
   const batch = call('submit_output', 'first', 's1');
   batch.content.push(...call('submit_output', 'second', 's2').content);
   const { runner, contexts } = await harness([batch, call('submit_output', 'chosen', 's3')]);
-  expect(await runner.run({ ...base, outputMode: 'submit', validate: async () => {} })).toBe('chosen');
+  expect(await runner.run({ ...base, outputMode: 'submit-only', validate: async () => {} })).toBe('chosen');
   expect(contexts).toHaveLength(2);
 });
 
-for (const outputMode of ['validated-reference', 'submit'] as const) {
+for (const outputMode of ['validated-reference', 'submit-only'] as const) {
   test(`${outputMode} rejects provider errors after a valid draft`, async () => {
     const { runner } = await harness([call('validate_output', 'draft'), reply('secret-partial', 'error')]);
     await expect(runner.run({ ...base, outputMode, validate: async () => {} })).rejects.toMatchObject({ code: 'AUTH' });
@@ -179,14 +179,14 @@ for (const outputMode of ['validated-reference', 'submit'] as const) {
 test('aborting during submission validation cannot become success', async () => {
   const { runner } = await harness([call('submit_output', 'final-source')]);
   const controller = new AbortController();
-  await expect(runner.run({ ...base, outputMode: 'submit', signal: controller.signal,
+  await expect(runner.run({ ...base, outputMode: 'submit-only', signal: controller.signal,
     validate: async () => { controller.abort(); } })).rejects.toMatchObject({ code: 'ABORTED' });
 });
 
 test('metrics report per-call usage and validation without storing source or errors', async () => {
   const { runner } = await harness([call('submit_output', 'private-source')]);
   let metrics: AgentRunMetrics | undefined;
-  await runner.run({ ...base, outputMode: 'submit', validate: async () => {}, onMetrics: value => { metrics = value; } });
+  await runner.run({ ...base, outputMode: 'submit-only', validate: async () => {}, onMetrics: value => { metrics = value; } });
   expect(metrics!.providerCalls).toBe(1);
   expect(metrics!.turns).toHaveLength(1);
   expect(metrics!.turns[0]).toMatchObject({ inputTokens: 100, outputTokens: 30, reasoningTokens: 10, cacheReadTokens: 40, cacheWriteTokens: 0, textChars: 0 });

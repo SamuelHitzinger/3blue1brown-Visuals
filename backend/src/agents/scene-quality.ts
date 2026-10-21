@@ -2,12 +2,11 @@ import { detectSceneOverlaps, evaluateScene, validateRenderableScene } from 'ani
 import type { CompiledScene } from 'animlib/core';
 
 /** Reuse the renderer's projected glyph geometry; repairs remain authored source. */
-export function validateSceneQuality(compiled: CompiledScene, options: { legacyOrbit?: boolean } = {}): void {
+export function validateSceneQuality(compiled: CompiledScene): void {
   validateRenderableScene(compiled);
-  // Saved pre-policy lessons retain their approved orbit contract.
-  if (!options.legacyOrbit && compiled.options.orbit) throw new Error('Disable whole-scene orbit with orbit:false. Put the visual model in an orbitable s.view with orbitHitTest:"geometry"; text and empty canvas must not be rotation handles.');
+  if (compiled.options.orbit) throw new Error('Disable whole-scene orbit with orbit:false. Put the visual model in an orbitable s.view with orbitHitTest:"geometry"; text and empty canvas must not be rotation handles.');
   for (const view of compiled.views ?? []) {
-    if (!options.legacyOrbit && view.orbit && view.orbitHitTest !== 'geometry') throw new Error(`Orbitable view ${JSON.stringify(view.id)} must use orbitHitTest:"geometry" so text and empty space cannot rotate the model.`);
+    if (view.orbit && view.orbitHitTest !== 'geometry') throw new Error(`Orbitable view ${JSON.stringify(view.id)} must use orbitHitTest:"geometry" so text and empty space cannot rotate the model.`);
   }
   validateTextReplacements(compiled);
   // Include short transition interiors as well as a regular grid. Endpoints alone

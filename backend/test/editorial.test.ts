@@ -3,7 +3,7 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { authorReviewedLesson, parseEditorialReview } from '../src/agents/editorial.js';
+import { authorReviewedLesson, MAX_EDITORIAL_ROUNDS, parseEditorialReview } from '../src/agents/editorial.js';
 import type { EditorialReview } from '../src/agents/editorial.js';
 import { PLANNING_CONTRACT, type PlannedLesson } from '../src/agents/planning.js';
 import type { AgentTask } from '../src/agents/runtime.js';
@@ -31,23 +31,6 @@ function review(verdict: 'pass' | 'revise' = 'pass'): EditorialReview {
 }
 const image = { type: 'image' as const, mimeType: 'image/png', data: 'fixture-image' };
 
-test.each(['classic', 'interactive', undefined] as const)('viewing preference %s reaches authoring, review and repair', async videoMode => {
-  const root = await directory(), tasks: AgentTask[] = [];
-  const outputs = [lesson('five'), review('revise'), lesson(), review()];
-  await authorReviewedLesson({ async run(task) {
-    tasks.push(task); return JSON.stringify(outputs.shift());
-  } }, { ...request, videoMode }, root, new AbortController().signal);
-  expect(tasks).toHaveLength(4);
-  tasks.forEach((task, index) => {
-    const payload = JSON.parse(task.prompt.slice(task.prompt.indexOf('\n') + 1));
-    expect((index === 0 ? payload : payload.request).videoMode).toBe(videoMode);
-    expect(task.systemPrompt).toContain('Use `classic` when `videoMode` is absent');
-    expect(task.systemPrompt).toContain('empty `interactions` arrays');
-    expect(task.systemPrompt).toContain('Prefer direct manipulation over sliders');
-    expect(task.systemPrompt).not.toContain('0–2');
-  });
-});
-
 test('review verdicts agree with material findings and identify actual scenes', () => {
   const warnings = review(); warnings.issues = [{ severity: 'warning', sceneId: null, detail: 'Optional wording preference.' }];
   expect(parseEditorialReview(JSON.stringify(warnings), lesson())).toEqual(warnings);
@@ -66,20 +49,24 @@ test('editorial repairs update speech and plan together, forward sources, and pr
   const outputs = [lesson('five'), review('revise'), lesson(), review()];
   const approved = await authorReviewedLesson({ async run(task) {
     tasks.push(task); const output = JSON.stringify(outputs.shift()); await task.validate!(output); return output;
-  } }, request, root, new AbortController().signal, [image]);
+  } }, request, root, new AbortController().signal, { images: [image] });
   expect(approved).toMatchObject(lesson()); expect(tasks).toHaveLength(4);
   tasks.forEach(task => expect(task.images).toEqual([image]));
   expect(tasks[1].prompt).toContain('Sixteen, eight, four.');
   expect(tasks[1].prompt).toContain('parsedScenes');
   for (const task of tasks) {
     expect(task.systemPrompt).toContain(await loadPrompt('guidance'));
-    expect(task.systemPrompt).toContain(PLANNING_CONTRACT);
+    expect(task.systemPrompt).toContain(await loadPrompt('visual-planning'));
     expect(task.systemPrompt).not.toContain('# Viewing mode policy');
     expect(task.systemPrompt).not.toContain('# Current animation quality policy');
     expect(task.systemPrompt).not.toContain('# Animlib capabilities for storyboard planning');
     expect(task.systemPrompt).not.toContain('3D is the default');
   }
-  expect(tasks[1].systemPrompt).toContain('Visual plans and reveal guards belong in nonspoken context');
+  for (const i of [0, 2]) expect(tasks[i].systemPrompt).toContain(PLANNING_CONTRACT);
+  for (const i of [1, 3]) expect(tasks[i].systemPrompt).toContain(await loadPrompt('story-review'));
+  // Draft and review share their long guidance prefix for provider prompt caching.
+  const shared = tasks[0].systemPrompt.slice(0, tasks[0].systemPrompt.indexOf(PLANNING_CONTRACT));
+  expect(tasks[1].systemPrompt.startsWith(shared)).toBe(true);
   expect(tasks[2].prompt).toContain('Correct speech and all plan values');
   expect(approved.instructionVersion).toBe(INSTRUCTION_VERSION);
   const run = join(root, 'editorial', approved.editorialReview.runId);
@@ -117,13 +104,11 @@ test.each([false, true])('requested controls survive editorial repair and become
   expect(tasks).toHaveLength(4);
   for (const task of tasks) {
     expect(task.systemPrompt).toContain('An explicit request for interactivity');
-    expect(task.systemPrompt).toContain('may add useful interactions');
-    expect(task.systemPrompt).toContain('every 3D model view must allow viewer rotation');
+    expect(task.systemPrompt).toContain('Every 3D view lets the viewer orbit it');
     expect(task.systemPrompt).not.toContain('no control is required');
     expect(task.systemPrompt).not.toContain('Controls are optional when they do not help');
   }
-  expect(tasks[1].systemPrompt).toContain('Missing requested interactions');
-  expect(tasks[1].systemPrompt).toContain('material errors requiring revision');
+  expect(tasks[1].systemPrompt).toContain('Explicitly requested interactivity, toys, or gestures must appear in `interactions`');
   expect(tasks[2].prompt).toContain(missingControls.issues[0].detail);
   expect(tasks[2].prompt).toContain(interactiveRequest.topic);
   expect(approved.plan.scenes[0].interactions).toEqual(repaired.plan.scenes[0].interactions);
@@ -156,26 +141,6 @@ test('restart resumes the saved draft and links approval to those exact bytes', 
   const draft = await readFile(join(root, 'editorial', runId, `lesson-draft-${attempt}.json`), 'utf8');
   expect(createHash('sha256').update(draft).digest('hex')).toBe(draftSha256);
   expect(JSON.parse(draft)).toEqual(lesson());
-});
-
-test('editorial continues beyond three rejected drafts, retains bounded evidence, and remains cancellable before speech', async () => {
-  const root = await directory(); let calls = 0, speechCalls = 0;
-  const controller = new AbortController();
-  const narration = new NarrationService({ root: join(root, 'speech'), provider: {
-    settings: settingsFromEnv({ ELEVENLABS_VOICE_ID: 'test' }), async synthesize() { speechCalls++; throw new Error('Speech must not run'); },
-  } });
-  const id = crypto.randomUUID();
-  const generate = createPiGenerator({ async run() {
-    if (calls === 10) controller.abort(new Error('Stopped after five reviews'));
-    return JSON.stringify(calls++ % 2 === 0 ? lesson('five') : review('revise'));
-  } }, narration, root);
-  await expect(generate(request, 0, { owner: 'shared-user', videoId: id, signal: controller.signal })).rejects.toThrow('Stopped after five reviews');
-  expect(calls).toBe(11); expect(speechCalls).toBe(0);
-  const files = await readdir(join(root, id));
-  const runs = await readdir(join(root, id, 'editorial'));
-  const evidence = await readdir(join(root, id, 'editorial', runs[0]));
-  expect(evidence).toContain('lesson-review-4.json'); expect(evidence).not.toContain('lesson-review-0.json');
-  expect(files).not.toContain('lesson.json'); expect(files).not.toContain('narration-id');
 });
 
 test('cancellation during review cannot publish an approved lesson or start speech', async () => {
@@ -215,20 +180,19 @@ test('inserted scene authoring, review and repair receive no lesson duration or 
   expect(tasks).toHaveLength(4);
   for (const task of tasks) {
     expect(task.systemPrompt).toContain('# Inserted scene guidance');
-    expect(task.systemPrompt).toContain('## Plan feasible visuals');
-    expect(task.systemPrompt).toContain('All new app videos use `interactive`');
-    expect(task.systemPrompt).not.toContain('# Storyline agent guidance');
+    expect(task.systemPrompt).toContain('# Visual planning');
+    expect(task.systemPrompt).not.toContain('# Lesson guidance');
     expect(task.systemPrompt).not.toMatch(/2–6 minutes|20-30 spoken words|30-60 words|within 30 seconds|125–150 words/);
     expect(task.prompt).not.toContain('concise visual lesson');
   }
   expect(tasks[0].prompt).toContain('Write one inserted scene');
 });
 
-test('editorial stops at 50 reviews and cannot reset its cap after restart', async () => {
+test('editorial stops at its round cap and cannot reset it after restart', async () => {
   const root = await directory(); let calls = 0;
   const runner = { async run() { return JSON.stringify(calls++ % 2 === 0 ? lesson('five') : review('revise')); } };
   await expect(authorReviewedLesson(runner, request, root, new AbortController().signal)).rejects.toMatchObject({ code: 'RECOVERY_EXHAUSTED' });
-  expect(calls).toBe(100);
+  expect(calls).toBe(2 * MAX_EDITORIAL_ROUNDS);
   await expect(authorReviewedLesson(runner, request, root, new AbortController().signal)).rejects.toMatchObject({ code: 'RECOVERY_EXHAUSTED' });
-  expect(calls).toBe(100);
+  expect(calls).toBe(2 * MAX_EDITORIAL_ROUNDS);
 });

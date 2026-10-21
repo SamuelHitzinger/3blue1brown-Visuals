@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { compileSource } from 'animlib/core';
-import { reviewGeneratedScene, sampleReviewTimes } from '../src/agents/visual-gate.js';
+import { reviewGeneratedScene, sampleReviewTimes, MAX_VISUAL_ROUNDS } from '../src/agents/visual-gate.js';
 import type { AgentTask } from '../src/agents/runtime.js';
 import { sourceHash } from '../src/agents/visual-edits.js';
 import { createModelGLB, parseModelGLB } from 'animlib/core';
@@ -42,7 +42,7 @@ test('image rejection produces an automatically repaired candidate that must be 
   const runner={async run(task:AgentTask){tasks.push(task);expect(task.outputMode).toBe('submit-only');
     const output=task.logContext?.stage==='repair'
       ? JSON.stringify({sourceSha256:sourceHash(source),edits:[{finding:0,before:'[5,0]',after:'[0,0]'}]})
-      : tasks.length===1?JSON.stringify({approved:false,findings:[{timeSec:4,objectIds:['label'],problem:'Clipped label',fix:'Move inside frame'}]}):JSON.stringify({approved:true,findings:[]});
+      : tasks.length===1?JSON.stringify({approved:false,findings:[{severity:'blocker',timeSec:4,objectIds:['label'],problem:'Clipped label',fix:'Move inside frame'}]}):JSON.stringify({approved:true,findings:[]});
     await task.validate!(output);return output;
   }};
   const result=await reviewGeneratedScene({...input,runner,renderFrames});
@@ -56,7 +56,7 @@ test('image rejection produces an automatically repaired candidate that must be 
   const receipt=JSON.parse(await readFile(join(input.directory,'scene-0.visual-review.json'),'utf8'));
   expect(receipt.approved).toBe(true);expect(receipt.attempt).toBe(1);expect(receipt.sourceSha256).toHaveLength(64);
 });
-test('visual review keeps repairing beyond the original limit until approval',async()=>{
+test('visual review repairs until approval within its round budget',async()=>{
   const input=await fixture();let renders=0,repairs=0,current=source;
   const result=await reviewGeneratedScene({...input,renderFrames:async args=>{
     renders++;current=args.source;return {backend:'test',frames:[],sheets:[]};
@@ -64,11 +64,26 @@ test('visual review keeps repairing beyond the original limit until approval',as
     if(task.logContext?.stage==='repair'){
       repairs++;return JSON.stringify({sourceSha256:sourceHash(current),edits:[{finding:0,before:`[${6-repairs},0]`,after:`[${5-repairs},0]`}]});
     }
-    return JSON.stringify(renders>=5?{approved:true,findings:[]}:{approved:false,findings:[{timeSec:4,objectIds:['label'],problem:'Unreadable',fix:'Move left'}]});
+    return JSON.stringify(renders>=5?{approved:true,findings:[]}:{approved:false,findings:[{severity:'blocker',timeSec:4,objectIds:['label'],problem:'Unreadable',fix:'Move left'}]});
   }}});
   expect(result).toBe(source.replace('[5,0]','[1,0]'));expect(renders).toBe(5);expect(repairs).toBe(4);
   const receipt=JSON.parse(await readFile(join(input.directory,'scene-0.visual-review.json'),'utf8'));
   expect(receipt.approved).toBe(true);expect(receipt.attempt).toBe(4);
+});
+test('visual review stops at its round cap without publishing a rejected candidate',async()=>{
+  const input=await fixture();let renders=0,current=source,repairs=0;
+  await expect(reviewGeneratedScene({...input,renderFrames:async args=>{renders++;current=args.source;return {backend:'test',frames:[],sheets:[]};},runner:{async run(task){
+    if(task.logContext?.stage==='repair'){repairs++;return JSON.stringify({sourceSha256:sourceHash(current),edits:[{finding:0,before:`[${6-repairs},0]`,after:`[${5-repairs},0]`}]});}
+    return JSON.stringify({approved:false,findings:[{severity:'blocker',timeSec:4,objectIds:['label'],problem:'Unreadable',fix:'Move left'}]});
+  }}})).rejects.toMatchObject({code:'RECOVERY_EXHAUSTED'});
+  expect(renders).toBe(MAX_VISUAL_ROUNDS);
+});
+test('polish findings accompany approval without another repair round',async()=>{
+  const input=await fixture();let calls=0;
+  const result=await reviewGeneratedScene({...input,renderFrames:async()=>({backend:'test',frames:[],sheets:[]}),runner:{async run(){
+    calls++;return JSON.stringify({approved:true,findings:[{severity:'polish',timeSec:4,objectIds:['label'],problem:'Slightly tight spacing',fix:'Nudge label'}]});
+  }}});
+  expect(result).toBe(source);expect(calls).toBe(1);
 });
 test('initial approval preserves exact source and never calls repair',async()=>{
   const input=await fixture();let calls=0;
@@ -88,7 +103,7 @@ test('verification retries invalid findings without invoking repair or approving
   const input=await fixture();const stages:string[]=[];
   const result=await reviewGeneratedScene({...input,renderFrames:async()=>({backend:'test',frames:[],sheets:[]}),runner:{async run(task){
     stages.push(task.logContext!.stage!);
-    if(stages.length===1)return JSON.stringify({approved:false,findings:[{timeSec:4,objectIds:['label'],problem:'Clipped',fix:'Move'}],source:repair});
+    if(stages.length===1)return JSON.stringify({approved:false,findings:[{severity:'blocker',timeSec:4,objectIds:['label'],problem:'Clipped',fix:'Move'}],source:repair});
     expect(task.prompt).toContain('verification never edits');
     return JSON.stringify({approved:true,findings:[]});
   }}});
@@ -101,7 +116,7 @@ test('invalid patches fall back to full regeneration, which must render and pass
       if(task.outputMode==='text'){rewrites++;return repair;}
       patches++;return JSON.stringify({sourceSha256:'stale',edits:[]});
     }
-    return JSON.stringify(renders===1?{approved:false,findings:[{timeSec:4,objectIds:['label'],problem:'Clipped',fix:'Move'}]}:{approved:true,findings:[]});
+    return JSON.stringify(renders===1?{approved:false,findings:[{severity:'blocker',timeSec:4,objectIds:['label'],problem:'Clipped',fix:'Move'}]}:{approved:true,findings:[]});
   }}});
   expect(result).toBe(repair);expect(patches).toBe(3);expect(rewrites).toBe(1);expect(renders).toBe(2);
 });
@@ -118,7 +133,7 @@ test('restart resumes the last rejected candidate at repair without reauthoring'
   const input=await fixture();const renderFrames=async()=>({backend:'test',frames:[],sheets:[]});
   await expect(reviewGeneratedScene({...input,renderFrames,runner:{async run(task){
     if(task.logContext?.stage==='repair')throw new Error('Interrupted');
-    return JSON.stringify({approved:false,findings:[{timeSec:4,objectIds:['label'],problem:'Clipped',fix:'Move'}]});
+    return JSON.stringify({approved:false,findings:[{severity:'blocker',timeSec:4,objectIds:['label'],problem:'Clipped',fix:'Move'}]});
   }}})).rejects.toThrow('Interrupted');
   const stages:string[]=[];
   const result=await reviewGeneratedScene({...input,renderFrames,runner:{async run(task){
@@ -136,7 +151,7 @@ test('cancellation during repair prevents re-render and approval',async()=>{
       controller.abort(new Error('cancelled during repair'));
       return JSON.stringify({sourceSha256:sourceHash(source),edits:[{finding:0,before:'[5,0]',after:'[0,0]'}]});
     }
-    return JSON.stringify({approved:false,findings:[{timeSec:4,objectIds:['label'],problem:'Clipped',fix:'Move'}]});
+    return JSON.stringify({approved:false,findings:[{severity:'blocker',timeSec:4,objectIds:['label'],problem:'Clipped',fix:'Move'}]});
   }}})).rejects.toThrow('cancelled during repair');
   expect(renders).toBe(1);
   await expect(readFile(join(input.directory,'scene-0.visual-review.json'))).rejects.toThrow();
@@ -169,7 +184,7 @@ test('consecutive render failures clear stale evidence before bounded directory 
     reviews++;
     expect(task.systemPrompt).toContain('Submit only JSON:');
     expect(task.systemPrompt).not.toContain('The last image is the default style reference');
-    return JSON.stringify(reviews===1?{approved:false,findings:[{timeSec:0,objectIds:['label'],problem:'Clipped',fix:'Move'}]}:{approved:true,findings:[]});
+    return JSON.stringify(reviews===1?{approved:false,findings:[{severity:'blocker',timeSec:0,objectIds:['label'],problem:'Clipped',fix:'Move'}]}:{approved:true,findings:[]});
   }}});
   expect(result).toBe(repair);expect(reviews).toBe(2);expect(rewrites).toBe(2);
 });

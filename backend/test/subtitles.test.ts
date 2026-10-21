@@ -14,6 +14,6 @@ test('subtitle timing preserves text and explicit pauses with readable bounded c
  expect(scene.utterances.flatMap(u=>u.sentences).map(c=>c.text).join(' ')).toBe('Read these words carefully. Then reveal another dot.');
  for(const u of scene.utterances)for(const cue of u.sentences){expect(cue.endSec-cue.startSec).toBeGreaterThanOrEqual(1.5);expect(cue.endSec).toBeLessThanOrEqual(scene.durationSec);}
  const input=buildSceneAgentInput(pkg,scene.id);
- expect(input.instructions).toContain('No speech');
+ expect(input.instructions).toContain('silent clock');
  expect(input.instructions).not.toContain('provider-derived alignment');
 });

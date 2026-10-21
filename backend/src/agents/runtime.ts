@@ -55,7 +55,9 @@ export interface AgentTask {
   signal?: AbortSignal;
   images?: ImageContent[];
   logContext?: Pick<LogFields, 'videoId' | 'stage' | 'sceneIndex'>;
-  outputMode?: 'text' | 'validated-reference' | 'submit' | 'submit-only';
+  outputMode?: 'text' | 'validated-reference' | 'submit-only';
+  /** Provider prompt-cache routing key. Reuse it only for calls that never run concurrently. */
+  cacheKey?: string;
   /** Scene-only, nonterminal tools. Sources still pass the authoritative validator. */
   sceneTools?: {
     inspect(output: string, options: InspectionOptions, signal: AbortSignal): Promise<InspectionReport>;
@@ -67,7 +69,6 @@ export interface AgentTask {
 export const AGENT_COMPLETION_INSTRUCTIONS: Record<NonNullable<AgentTask['outputMode']>, string> = {
   text: '',
   'validated-reference': '\n\nOutput completion protocol: validate_output stores each valid complete output and returns its candidateId. You may review and revise it further. When finished, return only {"candidateId":"the chosen validated candidate ID"}. Do not repeat the source in your final response. This replaces earlier final-output formatting instructions only.',
-  submit: '\n\nOutput completion protocol: validate_output is an optional nonterminal check. When your complete output is ready as your final answer, call submit_output with it, as the only tool call in that turn. A successful submission ends the task; errors are returned for repair. Do not submit a draft or repeat the source afterward. This replaces earlier final-output formatting and mandatory validate_output instructions only; all content and quality requirements still apply.',
   'submit-only': '\n\nOutput completion protocol: submit_output is the only output validation tool. Web research tools are available for gathering evidence before submission. submit_output validates your complete final output and finishes the task on success. If validation fails, it returns errors so you can repair and resubmit. When satisfied with correctness and explanatory quality, call submit_output with the complete final output as the only tool call in that turn. Do not submit a draft or repeat the source afterward. This replaces earlier final-output formatting and mandatory validate_output instructions only; all content and quality requirements still apply.',
 };
 export interface AgentRunner {
@@ -118,7 +119,7 @@ export class PiAgentRunner implements AgentRunner {
   /** Recreate the conversation so failed partial output never enters a retry. */
   private async runAttempt(task: AgentTask, metrics: AgentRunMetrics, sceneBudget: { inspections: number; previews: number }): Promise<string> {
     const mode = task.outputMode ?? 'text';
-    const isSubmission = mode === 'submit' || mode === 'submit-only';
+    const isSubmission = mode === 'submit-only';
     const controller = new AbortController();
     const signal = task.signal ? AbortSignal.any([task.signal, controller.signal]) : controller.signal;
     let session: Awaited<ReturnType<typeof createAgentSession>>["session"] | undefined;
@@ -204,7 +205,7 @@ export class PiAgentRunner implements AgentRunner {
         },
       })] : [];
       const customTools: ToolDefinition[] =
-        [...modelTools, ...(task.validate ? [...(mode === 'submit-only' ? [] : [validationTool]), ...(isSubmission ? [submissionTool] : [])] : [])];
+        [...modelTools, ...(task.validate ? [isSubmission ? submissionTool : validationTool] : [])];
       if (task.sceneTools) {
         if (!task.validate) throw new AgentError('CONFIG', 'Scene inspection requires a host validator.');
         const select = async ({ output, candidateId }: { output?: string; candidateId?: string }) => {
@@ -261,7 +262,7 @@ export class PiAgentRunner implements AgentRunner {
       }
       ({ session } = await createAgentSession({ modelRuntime: runtime, model, thinkingLevel: this.config.thinking,
         cwd: this.config.agentDir, agentDir: this.config.agentDir, settingsManager, resourceLoader,
-        sessionManager: SessionManager.inMemory(), tools: [...customTools.map(tool => tool.name), ...webTools], customTools }));
+        sessionManager: SessionManager.inMemory(this.config.agentDir, task.cacheKey ? { id: task.cacheKey } : undefined), tools: [...customTools.map(tool => tool.name), ...webTools], customTools }));
       await session.bindExtensions({ mode: 'print' });
       signal.throwIfAborted();
       session.subscribe(usage);

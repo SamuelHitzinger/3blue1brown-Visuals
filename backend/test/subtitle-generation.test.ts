@@ -6,12 +6,13 @@ import {createPiGenerator} from '../src/agents/generator.js';
 import type {NarrationService} from '../src/narration/service.js';
 import type {AgentTask} from '../src/agents/runtime.js';
 import type {GenerationProgressUpdate} from '../src/videos.js';
+import { savedLesson } from './helpers/lesson.js';
 
 test('subtitle resume bypasses unavailable speech and still verifies generated scenes',async()=>{
  const root=await mkdtemp(join(tmpdir(),'subtitle-resume-'));
  try{
   const id=crypto.randomUUID(),directory=join(root,id);await mkdir(directory);
-  await writeFile(join(directory,'script.md'),'# Dots\n\n## Beat 1\n\nContent needed: Show one dot.\n\nNarration: One dot.\n\n## Beat 2\n\nContent needed: Show another dot.\n\nNarration: Another dot appears.');
+  await writeFile(join(directory,'lesson.json'),savedLesson('# Dots\n\n## Beat 1\n\nContent needed: Show one dot.\n\nNarration: One dot.\n\n## Beat 2\n\nContent needed: Show another dot.\n\nNarration: Another dot appears.'));
   const narration=new Proxy({available:false},{get(target,key){if(key==='available')return target.available;throw new Error('Speech service must not be called');}}) as unknown as NarrationService;
   let reviews=0;
   const runner={async run(task:AgentTask){

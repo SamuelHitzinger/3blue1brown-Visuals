@@ -1,33 +1,35 @@
-import { prepareLesson, prepareNarration, readSaved } from './generation-input.js';
-import { ModelAssets } from '../model-assets.js';
-import { bundledModelCatalog, describeBundledModel, prepareBundledModel } from '../bundled-models.js';
-import { prepareMolecularModel } from '../molecular-models.js';
-import { createModelGLB } from 'animlib/core';
-import type { ModelAsset, GeneratedModel } from 'animlib/core';
-import { mkdir, readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { mkdir, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import type { Frame } from 'animlib/core';
-import type { Generator, GenerationContext } from "../videos.js";
-import { buildSceneAgentInput, validateSceneAgainstNarration } from "../narration/handoff.js";
-import { atomicWrite } from "../narration/service.js";
-import type { NarrationService } from "../narration/service.js";
-import { AgentError } from "./config.js";
-import { attachTimingPrelude, TIMING_PRELUDE_INSTRUCTIONS } from "./timing-prelude.js";
-import type { AgentRunner, AgentTask } from "./runtime.js";
+import type { Generator, GenerationContext } from '../videos.js';
+import { buildSceneAgentInput, validateSceneAgainstNarration } from '../narration/handoff.js';
+import type { NarrationService } from '../narration/service.js';
+import { silence, wav } from '../narration/audio.js';
+import { atomicWrite, readSaved } from '../files.js';
+import { bundledModelCatalog } from '../bundled-models.js';
+import { logEvent, logStage } from '../logging.js';
+import { AgentError } from './config.js';
+import { prepareLesson, prepareNarration } from './generation-input.js';
+import { jobModels } from './model-publication.js';
+import { attachTimingPrelude } from './timing-prelude.js';
+import { validationMessage } from './runtime.js';
+import type { AgentRunner, AgentTask } from './runtime.js';
 import { scenePlanningContext } from './planning.js';
 import { validateSceneQuality } from './scene-quality.js';
-import { validateScenePlan, validateViewingMode } from './scene-plan.js';
+import { validateScenePlan } from './scene-plan.js';
 import { instructionSnapshot, loadPrompt } from './prompts.js';
 import { buildAuthoringReference } from './authoring-reference.js';
-import { prepareStylePacket, styleAudit, styleImages, styleInstructions } from './visual-references.js';
-import { validationMessage } from './runtime.js';
+import { scenePacket, styleAudit, styleImages, styleInstructions } from './visual-references.js';
 import { runWithValidationRecovery } from './recovery.js';
-import { logEvent, logStage } from '../logging.js';
-import { silence, wav } from '../narration/audio.js';
 import { reviewGeneratedScene } from './visual-gate.js';
 import { inspectInWorker, sampleInWorker } from './scene-inspection-client.js';
 import type { SceneCandidate } from './scene-inspection.js';
 import type { ScenePreviewRenderer } from './scene-preview.js';
+
+const referencePath = new URL('../../../shared/animlib/docs/reference.md', import.meta.url);
+let referenceSource: Promise<string> | undefined;
+const reference = (familyIds: readonly string[]) =>
+  (referenceSource ??= readFile(referencePath, 'utf8')).then(source => buildAuthoringReference(source, { familyIds }));
 
 export function sceneSource(output: string): string {
   const fenced = /^```(?:js|javascript)?\s*\n([\s\S]*?)\n```$/.exec(output.trim());
@@ -36,62 +38,20 @@ export function sceneSource(output: string): string {
 
 /** Host-owned stages. Script and narration identity survive restarts; model tools cannot access disk. */
 export function createPiGenerator(runner: AgentRunner, narration: NarrationService, root: string, options: {
-  outputMode?: AgentTask['outputMode']; timingMode?: 'inline' | 'host'; preview?: ScenePreviewRenderer; visualGate?: typeof reviewGeneratedScene;
-  styleCatalogPath?: string;
+  preview?: ScenePreviewRenderer; visualGate?: typeof reviewGeneratedScene; styleCatalogPath?: string;
 } = {}): Generator {
   return async (request, index, context?: GenerationContext) => {
-    if (!context) throw new AgentError("CONTEXT", "Pi generation requires a video job context.");
+    if (!context) throw new AgentError('CONTEXT', 'Pi generation requires a video job context.');
     const { videoId, owner, previousFrame, signal } = context;
-    if (!/^[a-f0-9-]{36}$/.test(videoId)) throw new AgentError("CONTEXT", "Invalid video job ID.");
+    if (!/^[a-f0-9-]{36}$/.test(videoId)) throw new AgentError('CONTEXT', 'Invalid video job ID.');
     signal.throwIfAborted();
     const subtitles = request.narrationMode === 'subtitles';
-    if (!subtitles && !narration.available) throw new AgentError("NARRATION", "Configure ElevenLabs before generating a narrated video.");
+    if (!subtitles && !narration.available) throw new AgentError('NARRATION', 'Configure ElevenLabs before generating a narrated video.');
     const directory = join(root, videoId);
     await mkdir(directory, { recursive: true, mode: 0o700 });
-    const modelStore = new ModelAssets();
-    const assetsPath = join(directory, 'model-assets.json');
-    const assets: Record<string,ModelAsset> = JSON.parse(await readSaved(assetsPath) ?? '{}');
-    const modelMetadata = () => Object.fromEntries(Object.entries(assets).map(([id,a]) => [id,a.metadata]));
-    const assetProvenance=await modelStore.provenance(assets);
-    const modelAssetContext=()=>Object.fromEntries(Object.entries(assetProvenance).flatMap(([id,p])=>p.scientific?[[id,describeBundledModel(p.scientific)]]:[]));
-    let publication: Promise<unknown> = Promise.resolve();
-    const publishModel: NonNullable<AgentTask['publishModel']> = (input, toolSignal) => {
-      const work = publication.then(async () => {
-      toolSignal.throwIfAborted();
-      if ([input.fixtureId,input.url,input.generated,input.pdbId].filter(value=>value!==undefined).length!==1) throw new Error('Provide exactly one of fixtureId, pdbId, url or generated');
-      if (input.pdbChains !== undefined && input.pdbId === undefined) throw new Error('pdbChains requires pdbId');
-      if (Object.keys(assets).length >= 16) throw new Error('Lesson model limit reached (16)');
-      let published;
-      const provenance = { license: input.license, attribution: input.attribution };
-      if (input.fixtureId!==undefined || input.pdbId!==undefined) {
-        const prepared=input.pdbId!==undefined
-          ? await prepareMolecularModel({accession:input.pdbId,chains:input.pdbChains},toolSignal)
-          : await prepareBundledModel(input.fixtureId!);
-        toolSignal.throwIfAborted();
-        const scientific=prepared.context;
-        published=await modelStore.publish(prepared.bytes,{source:scientific.provenance.source,license:scientific.provenance.license,attribution:scientific.provenance.creator,scientific});
-      }
-      else if (input.url!==undefined) published = await modelStore.importURL(input.url, provenance, toolSignal);
-      else {
-        const generated = JSON.parse(input.generated!) as GeneratedModel;
-        for (const part of generated.parts ?? []) if (part.texture) {
-          const texture = part.texture as unknown as {base64:string;mime:'image/png'|'image/jpeg'};
-          if (typeof texture.base64 !== 'string') throw new Error('Generated texture requires base64');
-          part.texture = {bytes:new Uint8Array(Buffer.from(texture.base64,'base64')),mime:texture.mime};
-        }
-        published = await modelStore.publish(await createModelGLB(generated), { ...provenance, source:'agent-generated' });
-      }
-      toolSignal.throwIfAborted();
-      assets[published.id] = published.asset;
-      Object.assign(assetProvenance,await modelStore.provenance({[published.id]:published.asset}));
-      await atomicWrite(assetsPath, JSON.stringify(assets));
-      return {id:published.id, ...published.asset.metadata, ...(assetProvenance[published.id]?.scientific?{context:describeBundledModel(assetProvenance[published.id].scientific!)}:{})};
-      });
-      publication = work.catch(() => undefined);
-      return work;
-    };
-    const { markdown, story, plan, legacyPlan, instructionVersion } = await prepareLesson(runner, request, directory, context,
-      { publishModel, modelAssets: modelMetadata, modelAssetContext, styleCatalogPath: options.styleCatalogPath });
+    const models = await jobModels(directory);
+    const { markdown, story, plan, styles: lessonStyles } = await prepareLesson(runner, request, directory, context,
+      { publishModel: models.publish, modelAssets: models.metadata, modelAssetContext: models.context, styleCatalogPath: options.styleCatalogPath });
     if (index >= story.beats.length) return null;
     const progress = { sceneIndex: index, totalScenes: request.sceneRequest ? 1 : story.beats.length };
     context.onProgress?.({ stage: 'narration', ...progress });
@@ -100,62 +60,52 @@ export function createPiGenerator(runner: AgentRunner, narration: NarrationServi
     if (!scene) return null;
     const { instructions, ...input } = buildSceneAgentInput(pkg, scene.id, previousFrame);
     const planning = scenePlanningContext(story, index, plan);
-    // Preserve explicit visual preferences even when a saved plan omitted them.
-    const packet = { ...input, planning, videoMode: request.videoMode ?? 'classic', legacyPlan, instructionVersion,
-      request: { title: request.title, topic: request.topic, videoMode: request.videoMode ?? 'classic' } };
-    const assemble = (output: string) => options.timingMode === 'host'
-      ? attachTimingPrelude(sceneSource(output), input) : sceneSource(output);
+    const packet = { ...input, planning, request: { title: request.title, topic: request.topic } };
+    const assemble = (output: string) => attachTimingPrelude(sceneSource(output), input);
     const diagnostics: string[] = [];
     // Scoped to this immutable narration/previous-frame context; failures are never cached.
-    const verifiedSources = new Map<string, { candidate: SceneCandidate; finalFrame: Frame }>();
-    // Cached sources are already self-contained; only new model output needs assembly.
-    const validateCandidate = async (output: string, checkQuality = true) => {
+    const verified = new Map<string, { candidate: SceneCandidate; finalFrame: Frame }>();
+    const validateCandidate = async (source: string, checkQuality = true) => {
       signal.throwIfAborted();
-      const normalizedSource = sceneSource(output);
-      const key = `${checkQuality}\0${normalizedSource}`;
-      const cached = verifiedSources.get(key);
+      const key = `${checkQuality}\0${source}`;
+      const cached = verified.get(key);
       if (cached) return cached;
       try {
-        const { compiled, finalFrame } = await validateSceneAgainstNarration(normalizedSource, pkg, scene.id, previousFrame, modelMetadata());
+        const { compiled, finalFrame } = await validateSceneAgainstNarration(source, pkg, scene.id, previousFrame, models.metadata());
         if (Math.abs(compiled.duration - scene.durationSec) > 1e-6) throw new Error(`The scene must last ${scene.durationSec} seconds; it currently lasts ${compiled.duration}. Add the remaining time with a final s.wait().`);
-        if (!legacyPlan) validateViewingMode(compiled, packet.videoMode);
         if (plan) validateScenePlan(compiled, finalFrame, plan.scenes[index]);
-        if (checkQuality) validateSceneQuality(compiled, { legacyOrbit: instructionVersion === undefined || instructionVersion < 2 });
-        if (verifiedSources.size >= 4) verifiedSources.delete(verifiedSources.keys().next().value!);
-        const verified = { candidate: { source: normalizedSource, compiled, previous: previousFrame, models: modelMetadata() }, finalFrame };
-        verifiedSources.set(key, verified);
-        return verified;
+        if (checkQuality) validateSceneQuality(compiled);
+        if (verified.size >= 4) verified.delete(verified.keys().next().value!);
+        const result = { candidate: { source, compiled, previous: previousFrame, models: models.metadata() }, finalFrame };
+        verified.set(key, result);
+        return result;
       } catch (error) {
         diagnostics.push(validationMessage(error));
         if (diagnostics.length > 20) diagnostics.shift();
         logEvent('scene.validation_failed', { videoId, sceneIndex: index, attempt: diagnostics.length }, 'warn');
-        await atomicWrite(join(directory, `scene-${index}.diagnostics.json`), JSON.stringify(diagnostics.slice(-20), null, 2));
+        await atomicWrite(join(directory, `scene-${index}.diagnostics.json`), JSON.stringify(diagnostics, null, 2));
         throw error;
       }
     };
-    const validateSource = async (output: string, checkQuality = true) =>
-      structuredClone((await validateCandidate(output, checkQuality)).finalFrame);
-    const validate = async (output: string) => { await validateSource(assemble(output)); };
+    const validateSource = async (source: string, checkQuality = true) => structuredClone((await validateCandidate(sceneSource(source), checkQuality)).finalFrame);
     const path = join(directory, subtitles ? `scene-${index}.subtitles.js` : `scene-${index}.js`);
     let source = await readSaved(path);
-    if (!source) {
+    if (source) {
+      context.onProgress?.({ stage: 'validating', ...progress });
+      // Published scenes stay playable when later quality policy tightens.
+      const finalFrame = await validateSource(source, false);
+      await atomicWrite(join(directory, `scene-${index}.final-frame.json`), JSON.stringify(finalFrame));
+      logEvent('scene.reused', { videoId, sceneIndex: index, cached: true });
+    } else {
       context.onProgress?.({ stage: 'scene', ...progress });
-      // Route this scene's reasoning, never copy the whole lesson's style selection.
-      const styleContext = JSON.stringify(planning.current ? {
-        purpose: planning.current.purpose, visualDescription: planning.current.visualDescription,
-        keyPoints: planning.current.keyPoints, view: planning.current.view,
-      } : { title: story.beats[index].title, context: story.beats[index].context });
-      const styles = await prepareStylePacket(styleContext, join(directory, `scene-${index}.styles.json`),
-        options.styleCatalogPath, runner.routeStyles?.bind(runner), signal);
+      const styles = scenePacket(lessonStyles, planning.current?.references);
       const visualReferences = styleAudit(styles), attached = styleImages(styles, context.images);
       const molecular = visualReferences.familyIds.includes('molecular-mechanisms');
-      const modelCatalog=molecular ? await bundledModelCatalog() : [];
-      const sceneInput=()=>({...packet,visualReferences,modelAssets:modelMetadata(),modelAssetContext:modelAssetContext(),modelCatalog});
-      const scenePrompt=()=>`Generate this scene using the authoritative narration packet and lesson plan:${options.timingMode === 'host' ? '\n' + TIMING_PRELUDE_INSTRUCTIONS : ''}\n${JSON.stringify(sceneInput())}`;
-      const [reference, craft] = await Promise.all([
-        readFile(new URL("../../../shared/animlib/docs/reference.md", import.meta.url), "utf8").then(value => buildAuthoringReference(value, { familyIds: visualReferences.familyIds })),
-        loadPrompt('scene-craft'),
-      ]);
+      const modelCatalog = molecular ? await bundledModelCatalog() : [];
+      const sceneInput = () => ({ ...packet, visualReferences, modelAssets: models.metadata(), modelAssetContext: models.context(), modelCatalog });
+      const scenePrompt = () => `Implement this scene from the authoritative narration packet and lesson plan:\n${JSON.stringify(sceneInput())}`;
+      const [apiReference, craft, molecularCraft] = await Promise.all([reference(visualReferences.familyIds),
+        loadPrompt('scene-craft'), molecular ? loadPrompt('molecular-craft') : '']);
       const reviewDirectory = join(directory, 'scene-inspection', `${index}-${crypto.randomUUID()}`);
       let inspectionNumber = 0;
       const record = async (kind: string, candidate: SceneCandidate, report: unknown) => {
@@ -167,7 +117,7 @@ export function createPiGenerator(runner: AgentRunner, narration: NarrationServi
       };
       const sceneTools: NonNullable<AgentTask['sceneTools']> = {
         inspect: async (output, inspection, toolSignal) => {
-          const start = performance.now(), candidate = (await validateCandidate(assemble(output))).candidate;
+          const start = performance.now(), { candidate } = await validateCandidate(assemble(output));
           const report = await inspectInWorker(candidate, inspection, toolSignal);
           const elapsedMs = performance.now() - start;
           await record('inspect', candidate, { ...report, elapsedMs });
@@ -175,31 +125,27 @@ export function createPiGenerator(runner: AgentRunner, narration: NarrationServi
           return report;
         },
         ...(options.preview ? { preview: (async (output, preview, toolSignal) => {
-          const start = performance.now(), candidate = (await validateCandidate(assemble(output))).candidate;
+          const start = performance.now(), { candidate } = await validateCandidate(assemble(output));
           const samples = await sampleInWorker(candidate, preview, toolSignal);
-          const frames = await options.preview!.render(candidate.compiled, samples, toolSignal, await modelStore.forRendering(assets));
+          const frames = await options.preview!.render(candidate.compiled, samples, toolSignal, await models.forRendering());
           const elapsedMs = performance.now() - start;
           const prefix = await record('preview', candidate, { times: frames.map(f => f.time), focusObjectId: preview.focusObjectId, elapsedMs });
-          for (let i = 0; i < frames.length; i++) {
-            await atomicWrite(`${prefix}-${i}.png`, Buffer.from(frames[i].image.data, 'base64'));
-          }
+          for (let i = 0; i < frames.length; i++) await atomicWrite(`${prefix}-${i}.png`, Buffer.from(frames[i].image.data, 'base64'));
           logEvent('scene.previewed', { videoId, sceneIndex: index, elapsedMs, frames: frames.length });
           return frames;
         }) satisfies NonNullable<AgentTask['sceneTools']>['preview'] } : {}),
       };
-      const task = {
-        publishModel,
-        outputMode: options.outputMode ?? 'text',
-        systemPrompt: `Use publish_model when imported or custom mesh assets help the explanation. Existing model assets are listed in the input. Geometry/image bytes belong in assets, never scene code.\n${instructions.replace("Return animlib SceneSource { id, source }.", "Return only JavaScript with one default-exported scene, without a JSON wrapper.")}\nFor video delivery, end your timeline at exactly durationSec using a final s.wait() as needed. Validate your complete output using inspect_scene or validate_output before finishing. The host output/timing contract and viewing-mode policy take priority over illustrative API examples; implement the approved plan within those constraints.
-Before final submission, call inspect_scene on your complete candidate. Reuse the returned candidateId for later tool calls; send source again only when revising it. Inspect relevant reveal/settled timestamps and specific object bounds as needed. Reports are advisory: distinguish intentional entrances, exits and overlaps from defects. Four inspections are available.
-${options.preview ? 'Then call preview_scene to see up to six actual rendered frames. Choose important reveals, settled layouts and at least one transition midpoint using local narration times. Two preview batches are available: review once, repair concrete defects if needed, and use the second to verify. Optional focusObjectId crops one object. Avoid cosmetic iteration. If rendering is unavailable, use analytical feedback and finish; never claim you saw unavailable frames.' : 'Visual preview is unavailable for this run; use analytical feedback.'}
-Still samples do not establish continuous motion, occlusion-free visibility, interactive-control correctness or acoustic sync. Preserve narration, timing, carry/cleanup and planned interactions during repairs. Inspection and preview never submit the scene.\n\n${craft}\n\n${styleInstructions(styles)}${molecular ? '\n\n' + await loadPrompt('molecular-craft') : ''}\n\n${attached.roleMap}\n\n${reference}`,
-        prompt: scenePrompt(), validate, signal, images: attached.images,
-        logContext: { videoId, sceneIndex: index, stage: 'scene' as const }, sceneTools,
+      // Stable text first: the timing contract, craft, and API reference are identical across this
+      // lesson's scenes and its review/repair calls, so the provider can reuse that cached prefix.
+      const task: AgentTask = {
+        systemPrompt: [instructions, craft, apiReference, molecularCraft, styleInstructions(styles), attached.roleMap,
+          options.preview ? '' : 'Rendered preview is unavailable for this run: rely on inspect_scene and validation feedback.'].filter(Boolean).join('\n\n'),
+        prompt: scenePrompt(), publishModel: models.publish, outputMode: 'validated-reference', cacheKey: `aha-${videoId}`,
+        validate: async output => { await validateSource(assemble(output)); }, signal, images: attached.images,
+        logContext: { videoId, sceneIndex: index, stage: 'scene' }, sceneTools,
       };
       await atomicWrite(join(directory, `scene-${index}.instructions.json`), JSON.stringify(instructionSnapshot(task.systemPrompt)));
       await atomicWrite(join(directory, `scene-${index}.prompt.md`), `${task.systemPrompt}\n\n${task.prompt}`);
-      await atomicWrite(join(directory, `scene-${index}.input.json`), JSON.stringify(sceneInput()));
       const pendingPath = join(directory, `scene-${index}.candidate.js`);
       source = await readSaved(pendingPath);
       if (!source) {
@@ -210,20 +156,14 @@ Still samples do not establish continuous motion, occlusion-free visibility, int
       context.onProgress?.({ stage: 'validating', ...progress });
       source = await (options.visualGate ?? reviewGeneratedScene)({ runner, source, input: { ...packet, visualReferences }, task: { ...task, prompt: scenePrompt() },
         stylePacket: styles, sourceImages: context.images,
-        directory, index, videoId, signal, validate: validateSource, models: await modelStore.forRendering(assets) });
+        directory, index, videoId, signal, validate: validateSource, models: await models.forRendering() });
       const finalFrame = await validateSource(source);
       signal.throwIfAborted();
       await atomicWrite(path, source);
       await atomicWrite(join(directory, `scene-${index}.final-frame.json`), JSON.stringify(finalFrame));
-    } else {
-      context.onProgress?.({ stage: 'validating', ...progress });
-      // New quality policy must not make already published legacy scenes unplayable.
-      const finalFrame = await validateSource(source, false);
-      await atomicWrite(join(directory, `scene-${index}.final-frame.json`), JSON.stringify(finalFrame));
-      logEvent('scene.reused', { videoId, sceneIndex: index, cached: true });
     }
     const audio = subtitles ? wav(silence(scene.durationSec)) : new Uint8Array(await readFile(await narration.audio(owner, pkg.id, scene.audio.id)));
-    return { audio, scene: { id: scene.id, index, source, assets: structuredClone(assets), duration: scene.durationSec,
+    return { audio, scene: { id: scene.id, index, source, assets: structuredClone(models.assets), duration: scene.durationSec,
       audio: { id: scene.audio.id },
       narration: scene.utterances.map(utterance => utterance.text).join(' '), visualDescription: scene.context,
       words: scene.utterances.flatMap(utterance => utterance.words.map(word => ({ id: word.id, text: word.text, start: word.startSec, end: word.endSec }))),

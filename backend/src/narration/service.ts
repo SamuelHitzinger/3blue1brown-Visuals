@@ -1,7 +1,6 @@
-import { mkdir, readFile, readdir, rename, unlink, writeFile } from "node:fs/promises";
-import { setTimeout as delay } from 'node:timers/promises';
+import { mkdir, readFile, readdir, unlink } from "node:fs/promises";
 import { join, resolve } from "node:path";
-import { randomUUID } from "node:crypto";
+import { atomicWrite } from "../files.js";
 import { alignWords, validateAlignment } from "./alignment.js";
 import { hash, joinPcm, sampleCount, SAMPLE_RATE, silence, wav } from "./audio.js";
 import { createElevenLabs, settingsFromEnv } from "./elevenlabs.js";
@@ -14,22 +13,6 @@ import { logEvent } from '../logging.js';
 
 const PROCESSING_VERSION = "narration-v1.1";
 const validId = /^[a-f0-9]{64}$/;
-export async function atomicWrite(path: string, data: string | Uint8Array) {
-  const tmp = `${path}.${randomUUID()}.tmp`;
-  try {
-    await writeFile(tmp, data, { mode: 0o600 });
-    for (let attempt = 0; ; attempt++) {
-      try { await rename(tmp, path); return; }
-      catch (error) {
-        // Windows readers/antivirus may briefly prevent replacement. Never unlink
-        // the destination: readers must always see either the old or new state.
-        const code = (error as NodeJS.ErrnoException).code;
-        if (attempt >= 4 || !['EPERM', 'EACCES', 'EBUSY'].includes(code ?? '')) throw error;
-        await delay(10 * 2 ** attempt);
-      }
-    }
-  } catch (error) { await unlink(tmp).catch(() => {}); throw error; }
-}
 async function json<T>(path: string): Promise<T> { return JSON.parse(await readFile(path, "utf8")); }
 function split(text: string): string[] {
   const parts: string[] = [];
@@ -57,7 +40,9 @@ export class NarrationService {
   private initialized?: Promise<void>;
   private mutations: Promise<unknown> = Promise.resolve();
   private work = new Set<Promise<void>>();
-  constructor(options: { root?: string; provider?: SpeechProvider } = {}) {
+  private readonly concurrency: number;
+  constructor(options: { root?: string; provider?: SpeechProvider; concurrency?: number } = {}) {
+    this.concurrency = Math.max(1, Math.floor(options.concurrency ?? Number(process.env.NARRATION_CONCURRENCY ?? 3)) || 1);
     this.root = resolve(options.root ?? process.env.NARRATION_DATA_DIR ?? ".narration");
     this.provider = options.provider ?? createElevenLabs(settingsFromEnv());
     this.available = Boolean(options.provider || (process.env.ELEVENLABS_API_KEY && this.provider.settings.voiceId));
@@ -197,6 +182,18 @@ export class NarrationService {
     try {
       job.status = "running"; job.completedChunks = 0; await this.saveJob(job);
       const speeches = story.beats.flatMap(b => b.blocks).filter(b => b.kind === "speech");
+      // Each request's context is neighboring text, not audio, so later chunks can synthesize while
+      // earlier ones are assembled. Results are consumed strictly in order.
+      const inputs = speeches.map((block, i) => ({ text: block.text, previousText: speeches[i - 1]?.text.slice(-1000) ?? "", nextText: speeches[i + 1]?.text.slice(0, 1000) ?? "" }));
+      const pending = new Map<number, Promise<SpeechResult>>();
+      const synthesize = (i: number) => {
+        for (let next = i; next < Math.min(inputs.length, i + this.concurrency); next++) if (!pending.has(next)) {
+          const result = this.speech(job, inputs[next]);
+          result.catch(() => {}); // Observed when awaited; avoid unhandled rejections for prefetched work.
+          pending.set(next, result);
+        }
+        const result = pending.get(i)!; pending.delete(i); return result;
+      };
       let speechIndex = 0, lessonSamples = 0;
       const scenes: NarrationScene[] = [], allPcm: Uint8Array[] = [], raw: RawAlignment[] = [];
       const saveAudio = async (id: string, pcm: Uint8Array): Promise<AudioAsset> => {
@@ -216,8 +213,7 @@ export class NarrationService {
             if (lessonSamples + samples > 1800 * SAMPLE_RATE) throw new NarrationError("AUDIO_LIMIT", "Narration exceeds the thirty-minute audio limit; split the lesson.");
             scene.pauses.push({ id: block.id, startSec: offsetSec, endSec: samples / SAMPLE_RATE }); continue;
           }
-          const input = { text: block.text, previousText: speeches[speechIndex - 1]?.text.slice(-1000) ?? "", nextText: speeches[speechIndex + 1]?.text.slice(0, 1000) ?? "" };
-          const result = await this.speech(job, input);
+          const result = await synthesize(speechIndex);
           const aligned = alignWords(result.normalizedAlignment, block.id, offsetSec, sampleCount(result.pcm) / SAMPLE_RATE);
           parts.push(result.pcm); samples += sampleCount(result.pcm);
           if (lessonSamples + samples > 1800 * SAMPLE_RATE) throw new NarrationError("AUDIO_LIMIT", "Narration exceeds the thirty-minute audio limit; split the lesson.");

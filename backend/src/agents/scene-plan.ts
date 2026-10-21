@@ -1,14 +1,6 @@
 import type { CameraState, CompiledScene, Frame } from 'animlib/core';
 import type { ScenePlan } from './planning.js';
 
-/** Check input mechanisms, not camera animation or ordinary playback controls. */
-export function validateViewingMode(compiled: CompiledScene, mode: 'classic' | 'interactive') {
-  const inputBehaviors = compiled.behaviors?.some(({ behavior }) => behavior.type === 'drag' || behavior.type === 'custom');
-  if (mode === 'classic' && (inputBehaviors || compiled.controls.length || compiled.options.orbit || compiled.views?.some(view => view.orbit))) {
-    throw new Error('Classic scenes cannot contain lesson controls, input behaviors, or camera orbit. Remove interactive behaviors and controls and set orbit: false on the scene and every subview. Authored camera animation is allowed.');
-  }
-}
-
 /** Enforce declarations we can observe. Visual quality and teaching remain review questions. */
 export function validateScenePlan(compiled: CompiledScene, finalFrame: Frame, plan: ScenePlan) {
   const errors: string[] = [];

@@ -10,7 +10,8 @@ import { NarrationError } from "../src/narration/errors.js";
 import { buildNarrationPreview, buildSceneAgentInput, validateSceneAgainstNarration } from "../src/narration/handoff.js";
 import { parseStoryline } from "../src/narration/markdown.js";
 import { narrationRoutes } from "../src/narration/routes.js";
-import { atomicWrite, chunkStoryline, NarrationService } from "../src/narration/service.js";
+import { chunkStoryline, NarrationService } from "../src/narration/service.js";
+import { atomicWrite } from "../src/files.js";
 import type { Alignment, SpeechResult } from "../src/narration/types.js";
 import { buildStorylineMessages } from "../src/storyline-prompt.js";
 
@@ -32,11 +33,11 @@ function alignment(text: string): Alignment {
   return { characters, character_start_times_seconds: characters.map((_, i) => i * 0.02), character_end_times_seconds: characters.map((_, i) => (i + 1) * 0.02) };
 }
 function speech(text: string): SpeechResult { return { pcm: new Uint8Array(96_000), normalizedAlignment: alignment(text), alignment: alignment(text) }; }
-async function setup(synthesize = async (input: { text: string }) => speech(input.text)) {
+async function setup(synthesize = async (input: { text: string }) => speech(input.text), concurrency = 1) {
   const root = await mkdtemp(join(tmpdir(), "aha-narration-")); roots.push(root);
   const inputs: { text: string; previousText: string; nextText: string }[] = [];
   const provider: SpeechProvider = { settings, synthesize: async input => { inputs.push(input); return synthesize(input); } };
-  return { root, inputs, provider, service: new NarrationService({ root, provider }) };
+  return { root, inputs, provider, service: new NarrationService({ root, provider, concurrency }) };
 }
 
 test("normal-speed speech gets a new job and synthesis instead of reusing cached fast audio", async () => {
@@ -99,7 +100,7 @@ test("guidance production example is accepted by the actual parser", async () =>
   const example = /```md\r?\n([\s\S]*?)```/.exec(guidance)![1];
   const parsed = parseStoryline(example);
   expect(parsed.beats).toHaveLength(2);
-  expect(parsed.beats[0].blocks.filter(b => b.kind === "pause")).toHaveLength(2);
+  expect(parsed.beats[0].blocks.filter(b => b.kind === "pause")).toHaveLength(3);
   expect(parsed.beats[1].blocks.filter(b => b.kind === "pause")).toHaveLength(0);
   const messages = await buildStorylineMessages("Explain binary search.");
   expect(messages[0].role).toBe("system");
@@ -161,6 +162,22 @@ test("coalesces submissions and measures offsets from full audio including trail
   expect(inputs).toHaveLength(3);
   await expect(service.package("bob", job.id)).rejects.toMatchObject({ status: 404 });
   await expect(service.audio("alice", job.id, "../../.env")).rejects.toMatchObject({ status: 404 });
+});
+test("speech chunks synthesize concurrently but assemble in script order", async () => {
+  let active = 0, peak = 0;
+  const { service, inputs } = await setup(async input => {
+    active++; peak = Math.max(peak, active);
+    await new Promise(resolve => setTimeout(resolve, 20));
+    active--; return speech(input.text);
+  }, 3);
+  const job = await service.submit("alice", script); await service.idle();
+  expect((await service.get("alice", job.id)).status).toBe("complete");
+  expect(peak).toBeGreaterThan(1); expect(peak).toBeLessThanOrEqual(3);
+  const pkg = await service.package("alice", job.id);
+  const spoken = pkg.scenes.flatMap(scene => scene.utterances.map(utterance => utterance.text));
+  expect(spoken).toEqual(["One, two.", "Two dots.", "Two again."]);
+  expect(inputs.map(input => input.text).sort()).toEqual([...spoken].sort());
+  for (const scene of pkg.scenes) for (let i = 1; i < scene.utterances.length; i++) expect(scene.utterances[i].startSec).toBeGreaterThanOrEqual(scene.utterances[i - 1].endSec);
 });
 test("failure retries reuse completed chunks, and repeated submission does not auto-retry", async () => {
   let count = 0;
@@ -250,7 +267,7 @@ test("variable Markdown travels through HTTP, the ElevenLabs provider and animli
     const input = JSON.parse(options!.body as string); sent.push(input.text);
     return Response.json({ audio_base64: Buffer.from(speech(input.text).pcm).toString("base64"), normalized_alignment: alignment(input.text) });
   }) as typeof fetch);
-  const service = new NarrationService({ root, provider }), route = narrationRoutes(service);
+  const service = new NarrationService({ root, provider, concurrency: 1 }), route = narrationRoutes(service);
   const markdown = "Here's the script:\n\n```md\n# Counting\n\n| Scene | Voice-over | Visuals | Reveal |\n| --- | --- | --- | --- |\n| 1 — Count | One. [pause 500ms] Two. | Do not speak these notes. | Two dots. |\n| 2 — Check | Count again. | Keep the dots. | |\n```";
   const created = await route(new Request("http://localhost/api/narrations", { method: "POST", headers: { "x-user-id": "alice", "Content-Type": "application/json" }, body: JSON.stringify({ markdown }) }), "/api/narrations");
   expect(created.status).toBe(202);

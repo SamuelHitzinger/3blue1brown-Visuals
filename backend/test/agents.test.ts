@@ -385,7 +385,7 @@ test("the video pipeline preserves narration audio IDs and reuses completed scri
     expect(approval.attempt).toBe(0);
     expect(JSON.parse(await readFile(join(settings.dataDir, video.id, 'lesson.json'), 'utf8')).instructionVersion).toBe(INSTRUCTION_VERSION);
     const scenePrompt = await readFile(join(settings.dataDir, video.id, 'scene-0.prompt.md'), 'utf8');
-    const sceneSystem = scenePrompt.split('\n\nGenerate this scene')[0];
+    const sceneSystem = scenePrompt.split('\n\nImplement this scene')[0];
     expect(JSON.parse(await readFile(join(settings.dataDir, video.id, 'scene-0.instructions.json'), 'utf8'))).toEqual(instructionSnapshot(sceneSystem));
     expect(JSON.parse(await readFile(join(settings.dataDir, video.id, 'editorial', approval.runId, 'lesson-review-0.json'), 'utf8')).verdict).toBe('pass');
     expect(await readFile(join(settings.dataDir, video.id, 'scene-0.prompt.md'), 'utf8')).toContain('Count dots');
@@ -407,7 +407,7 @@ test("the video pipeline preserves narration audio IDs and reuses completed scri
   } finally { await service.close(); await narration.idle(); }
 });
 
-test.each(['classic', 'interactive', undefined] as const)('%s requests generate interactive scenes that receive the shared policy and evaluated end-state while later TTS is pending', async videoMode => {
+test('scenes receive the shared policy and evaluated end-state while later TTS is pending', async () => {
   const settings = await config();
   let release!: () => void, secondSpeechStarted = false;
   const gate = new Promise<void>(resolve => { release = resolve; });
@@ -437,8 +437,6 @@ test.each(['classic', 'interactive', undefined] as const)('%s requests generate 
     expect(task.systemPrompt).toContain('# animlib scene-authoring reference');
     expect(task.systemPrompt).not.toContain('### Player API');
     expect(task.systemPrompt).not.toContain('3D is the default');
-    expect(input.videoMode).toBe('interactive');
-    expect(input.legacyPlan).toBe(false);
     expect(task.systemPrompt).toContain('s.previous');
     expect(input.scene.utterances[0].words[0].startSec).toBe(0);
     expect(input.planning.lesson.entities[0].id).toBe('dot');
@@ -460,7 +458,7 @@ test.each(['classic', 'interactive', undefined] as const)('%s requests generate 
     await task.validate!(source); return source;
   } };
   const service = new VideoService(join(settings.agentDir, 'progressive.sqlite'), createPiGenerator(runner, narration, settings.dataDir), 'pi');
-  const video = service.create('shared-user', 'progressive', { title: 'Dots', topic: 'Dots', documents: [], videoMode });
+  const video = service.create('shared-user', 'progressive', { title: 'Dots', topic: 'Dots', documents: [] });
   const until = async (check: () => boolean) => {
     for (let i = 0; i < 300; i++) { if (check()) return; await Bun.sleep(10); }
     throw new Error('Timed out waiting for scene');
@@ -492,23 +490,17 @@ test('compiler repair messages retain locations and hints in the actual Pi conve
   expect(JSON.stringify(contexts[1])).toContain('Preserve the task');
 });
 
-test.each(['markdown', 'planned', 'version-1', 'version-2'])('existing saved %s videos resume their historical contract without a new planning call', async format => {
+test('a saved approved lesson resumes without a new planning call, and its scene is reused', async () => {
   const settings = await config();
   const videoId = crypto.randomUUID(), owner = 'shared-user';
-  const version = format === 'version-1' ? 1 : format === 'version-2' ? 2 : undefined;
-  const request = { title: 'Old lesson', topic: 'Dots', documents: [], ...(version ? { videoMode: 'interactive' as const } : {}) };
+  const request = { title: 'Saved lesson', topic: 'Dots', documents: [] };
   const directory = join(settings.dataDir, videoId);
   const { mkdir } = await import('node:fs/promises');
   await mkdir(directory, { recursive: true });
-  const markdown = '# Old lesson\n\n## Beat 1\n\nContent needed: One dot.\n\nNarration: One dot.';
-  if (format === 'markdown') await writeFile(join(directory, 'script.md'), markdown);
-  else {
-    const cached = JSON.parse(planned(markdown));
-    if (version) cached.instructionVersion = version;
-    cached.plan.scenes[0].interactions = [{ id: 'explore', type: 'toggle', label: 'Explore', drives: 'Example', discover: 'Count' }];
-    await writeFile(join(directory, 'lesson.json'), JSON.stringify(cached));
-  }
-  const narration = new NarrationService({ root: join(settings.agentDir, 'old-narration'), provider: {
+  const cached = JSON.parse(planned('# Saved lesson\n\n## Beat 1\n\nContent needed: One dot.\n\nNarration: One dot.'));
+  cached.plan.scenes[0].interactions = [{ id: 'explore', type: 'toggle', label: 'Explore', drives: 'Example', discover: 'Count' }];
+  await writeFile(join(directory, 'lesson.json'), JSON.stringify(cached));
+  const narration = new NarrationService({ root: join(settings.agentDir, 'saved-narration'), provider: {
     settings: settingsFromEnv({ ELEVENLABS_VOICE_ID: 'test' }),
     async synthesize({ text }) {
       const characters = Array.from(text);
@@ -519,19 +511,29 @@ test.each(['markdown', 'planned', 'version-1', 'version-2'])('existing saved %s 
   let calls = 0;
   const generator = createPiGenerator({ async run(task) {
     calls++;
-    expect(task.prompt).toStartWith('Generate');
+    expect(task.prompt).toStartWith('Implement this scene');
     const input = JSON.parse(task.prompt.slice(task.prompt.indexOf('\n') + 1));
-    expect(input.legacyPlan).toBe(version === undefined);
-    expect(input.instructionVersion).toBe(version);
-    expect(input.videoMode).toBe(version ? 'interactive' : 'classic');
-    if (format === 'markdown') expect(input.planning.outline[0].context).toContain('One dot');
-    return `export default scene({audio:${JSON.stringify(input.audioAssetId)},end:"hold",orbit:${version === 2 ? false : true}},s=>{s.circle('dot');${format !== 'markdown' ? "s.toggle('explore',{default:false});" : ''}s.wait(${input.scene.durationSec});});`;
+    return `export default scene({audio:${JSON.stringify(input.audioAssetId)},end:"hold"},s=>{s.circle('dot');s.toggle('explore',{default:false});s.wait(${input.scene.durationSec});});`;
   } }, narration, settings.dataDir);
   const result = await generator(request, 0, { videoId, owner, signal: new AbortController().signal });
   expect(result?.scene.narration).toBe('One dot.'); expect(calls).toBe(1);
   const resumed = await generator(request, 0, { videoId, owner, signal: new AbortController().signal });
   expect(resumed?.scene.source).toBe(result?.scene.source); expect(calls).toBe(1);
   await narration.idle();
+});
+
+test('an unfinished video planned by an older version stops with an actionable message', async () => {
+  const settings = await config();
+  const videoId = crypto.randomUUID();
+  const directory = join(settings.dataDir, videoId);
+  const { mkdir } = await import('node:fs/promises');
+  await mkdir(directory, { recursive: true });
+  await writeFile(join(directory, 'lesson.json'), JSON.stringify({ schemaVersion: 1, markdown: 'not a script', plan: {} }));
+  const generator = createPiGenerator({ async run() { throw new Error('No model call expected'); } },
+    new NarrationService({ root: join(settings.agentDir, 'old-narration'), provider: { settings: settingsFromEnv({ ELEVENLABS_VOICE_ID: 'test' }), async synthesize() { throw new Error('unused'); } } }),
+    settings.dataDir);
+  await expect(generator({ title: 'Old', topic: 'Dots', documents: [] }, 0, { videoId, owner: 'shared-user', signal: new AbortController().signal }))
+    .rejects.toMatchObject({ code: 'CONTEXT' });
 });
 
 test('existing Pi subscription credentials use their selected provider without falling back to OpenAI keys', async () => {

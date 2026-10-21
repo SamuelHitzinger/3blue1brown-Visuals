@@ -3,13 +3,13 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { compileSource, evaluateScene } from 'animlib/core';
-import { agentConfig } from '../src/agents/config.js';
 import { createPiGenerator as createProductionGenerator } from '../src/agents/generator.js';
 import { reviewGeneratedScene } from '../src/agents/visual-gate.js';
 import { sourceHash } from '../src/agents/visual-edits.js';
 import type { AgentTask } from '../src/agents/runtime.js';
 import type { NarrationService } from '../src/narration/service.js';
 import type { NarrationScenePackage } from '../src/narration/types.js';
+import { savedLesson } from './helpers/lesson.js';
 
 const roots: string[] = [];
 afterEach(async () => { await Promise.all(roots.splice(0).map(root => rm(root, { recursive: true, force: true }))); });
@@ -35,7 +35,7 @@ async function fixture() {
   const root = await mkdtemp(join(tmpdir(), 'aha-timing-')); roots.push(root);
   const context = { videoId: crypto.randomUUID(), owner: 'test-owner', signal: new AbortController().signal };
   const directory = join(root, context.videoId); await mkdir(directory);
-  await writeFile(join(directory, 'script.md'), '# Dot\n\n## Beat 1\n\nContent needed: Move a dot.\n\nNarration: One dot.');
+  await writeFile(join(directory, 'lesson.json'), savedLesson('# Dot\n\n## Beat 1\n\nContent needed: Move a dot.\n\nNarration: One dot.'));
   const audio = join(root, 'audio.wav'); await writeFile(audio, new Uint8Array([1, 2, 3]));
   const narration = { available: true, async submit() { return { id: packet.id, status: 'complete' }; },
     async get() { return { id: packet.id, status: 'complete' }; }, async scenePackage() { return packet; },
@@ -43,25 +43,19 @@ async function fixture() {
   return { root, context, directory, narration, request: { title: 'Dot', topic: 'One dot', documents: [] } };
 }
 
-test('timing mode defaults to inline and rejects unsupported values', () => {
-  expect(agentConfig({}).sceneTimingMode).toBe('inline');
-  expect(agentConfig({ AGENT_SCENE_TIMING_MODE: 'host' }).sceneTimingMode).toBe('host');
-  for (const value of ['', 'HOST', 'automatic']) expect(() => agentConfig({ AGENT_SCENE_TIMING_MODE: value })).toThrow('AGENT_SCENE_TIMING_MODE');
-});
-
-for (const outputMode of ['text', 'validated-reference'] as const) {
-  test(`host timing validates raw ${outputMode} output and persists a standalone scene reusable after disabling it`, async () => {
+{
+  test('host timing validates raw output and persists a standalone scene', async () => {
     const f = await fixture(); let calls = 0;
     const runner = { async run(task: AgentTask) {
-      calls++; expect(task.outputMode).toBe(outputMode);
-      expect(task.prompt).toContain('__narration.start(fullWordId)');
+      calls++; expect(task.outputMode).toBe('validated-reference');
+      expect(task.systemPrompt).toContain('__narration.start(wordId)');
       await expect(task.validate!(raw.replaceAll('beat-1.u1.w1', 'absent'))).rejects.toThrow('Unknown narration word ID');
       await task.validate!(raw); await task.validate!(raw);
       const report = await task.sceneTools!.inspect(raw, { times: [0, 1], objectIds: ['dot'] }, f.context.signal);
       expect(report.bounds[1].bounds!.left).toBeGreaterThan(report.bounds[0].bounds!.left);
       return '```javascript\n' + raw + '\n```';
     } };
-    const generate = createPiGenerator(runner, f.narration, f.root, { outputMode, timingMode: 'host' });
+    const generate = createPiGenerator(runner, f.narration, f.root);
     const first = await generate(f.request, 0, f.context);
     const saved = await readFile(join(f.directory, 'scene-0.js'), 'utf8');
     expect(saved).toBe(first!.scene.source);
@@ -70,10 +64,6 @@ for (const outputMode of ['text', 'validated-reference'] as const) {
     for (const t of [0, 0.125, 0.375, 0.625, 1]) expect(evaluateScene(actual, t)).toEqual(evaluateScene(expected, t));
     const cached = await generate(f.request, 0, f.context);
     expect(cached!.scene.source).toBe(saved); expect(calls).toBe(1);
-    const disabled = createPiGenerator(runner, f.narration, f.root, { timingMode: 'inline' });
-    const resumed = await disabled(f.request, 0, f.context);
-    expect(resumed!.scene.source).toBe(saved); expect(calls).toBe(1);
-    expect(await readFile(join(f.directory, 'scene-0.js'), 'utf8')).toBe(saved);
   });
 }
 
@@ -82,11 +72,12 @@ test('generator previews assembled host-timing sources and preserves private rev
   const image = { type: 'image' as const, mimeType: 'image/png', data: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGOQi7rzHwAEQgJUZSSrPwAAAABJRU5ErkJggg==' };
   let rendered = 0;
   const generate = createPiGenerator({ async run(task) {
-    expect(task.systemPrompt).toContain('Then call preview_scene');
+    expect(task.systemPrompt).toContain('preview_scene');
+    expect(task.systemPrompt).not.toContain('Rendered preview is unavailable');
     const previews = await task.sceneTools!.preview!(raw, { times: [0, 1] }, f.context.signal);
     expect(previews.map(p => p.time)).toEqual([0, 1]);
     return raw;
-  } }, f.narration, f.root, { timingMode: 'host', preview: {
+  } }, f.narration, f.root, { preview: {
     async render(compiled, samples, signal) {
       rendered++; expect(signal).toBe(f.context.signal);
       expect(compiled.options.audio).toBe(packet.scenes[0].audio.id);
@@ -104,9 +95,9 @@ test('generator previews assembled host-timing sources and preserves private rev
   expect(await readFile(join(artifacts, '1-preview-0.png'))).toEqual(Buffer.from(image.data, 'base64'));
 });
 
-test('enabling host timing preserves existing cached literal scenes byte for byte', async () => {
+test('cached literal scenes are reused byte for byte', async () => {
   const f = await fixture(); await writeFile(join(f.directory, 'scene-0.js'), literal);
-  const generate = createPiGenerator({ async run() { throw new Error('Cached scene should not regenerate'); } }, f.narration, f.root, { timingMode: 'host' });
+  const generate = createPiGenerator({ async run() { throw new Error('Cached scene should not regenerate'); } }, f.narration, f.root);
   const result = await generate(f.request, 0, f.context);
   expect(result!.scene.source).toBe(literal);
   expect(await readFile(join(f.directory, 'scene-0.js'), 'utf8')).toBe(literal);
@@ -156,11 +147,12 @@ test('production generator publishes only the re-rendered approved repair and it
     // Neither the initial source nor a proposed repair may escape before approval.
     await expect(readFile(join(f.directory, 'scene-0.js'))).rejects.toThrow();
     if (task.logContext?.stage === 'repair') {
-      const patch = JSON.stringify({ sourceSha256: sourceHash(literal), edits: [{ finding: 0, before: 'moveTo([1,0])', after: 'moveTo([2,0])' }] });
+      const sourceSha256 = /Original candidate sourceSha256: ([a-f0-9]{64})/.exec(task.prompt)![1];
+      const patch = JSON.stringify({ sourceSha256, edits: [{ finding: 0, before: 'moveTo([1,0])', after: 'moveTo([2,0])' }] });
       await task.validate!(patch); return patch;
     }
     const result = reviews++ === 0
-      ? { approved: false, findings: [{ timeSec: 1, objectIds: ['dot'], problem: 'Dot placement', fix: 'Move dot' }] }
+      ? { approved: false, findings: [{ severity: 'blocker', timeSec: 1, objectIds: ['dot'], problem: 'Dot placement', fix: 'Move dot' }] }
       : { approved: true, findings: [] };
     await task.validate!(JSON.stringify(result)); return JSON.stringify(result);
   } }, f.narration, f.root, { visualGate: options => reviewGeneratedScene({ ...options, renderFrames: async input => {
@@ -170,8 +162,10 @@ test('production generator publishes only the re-rendered approved repair and it
       sheets: [{ path, width: 1280, height: 720, times: [1], columns: 2 }] };
   } }) });
   const result = await generate(f.request, 0, f.context);
-  expect(renders).toEqual([literal, repair]); expect(result!.scene.source).toBe(repair);
-  expect(await readFile(join(f.directory, 'scene-0.js'), 'utf8')).toBe(repair);
+  // Published sources carry the host's timing prelude ahead of the authored scene.
+  expect(renders).toHaveLength(2); expect(renders[0].endsWith(literal)).toBe(true); expect(renders[1].endsWith(repair)).toBe(true);
+  expect(result!.scene.source).toBe(renders[1]);
+  expect(await readFile(join(f.directory, 'scene-0.js'), 'utf8')).toBe(renders[1]);
   expect(JSON.parse(await readFile(join(f.directory, 'scene-0.final-frame.json'), 'utf8')))
     .toEqual(evaluateScene(await compileSource(repair), 1));
   await generate(f.request, 0, f.context); expect(reviews).toBe(2);

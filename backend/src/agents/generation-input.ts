@@ -1,9 +1,8 @@
-import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import type { Generator, GenerationContext } from '../videos.js';
 import { parseStoryline } from '../narration/markdown.js';
-import { atomicWrite } from '../narration/service.js';
+import { atomicWrite, readSaved } from '../files.js';
 import type { NarrationService } from '../narration/service.js';
 import { buildSubtitlePackage } from '../narration/subtitles.js';
 import { hash } from '../narration/audio.js';
@@ -11,51 +10,39 @@ import type { NarrationScenePackage } from '../narration/types.js';
 import { AgentError } from './config.js';
 import type { AgentRunner } from './runtime.js';
 import { parsePlannedLesson, validateStory } from './planning.js';
-import type { LessonPlan } from './planning.js';
-import { authorReviewedLesson } from './editorial.js';
+import type { PlannedLesson } from './planning.js';
+import { authorReviewedLesson, lessonStyles } from './editorial.js';
+import type { EditorialCapabilities } from './editorial.js';
+import { styleReferenceIds } from './visual-references.js';
 import { logEvent, logStage } from '../logging.js';
-
-export async function readSaved(path: string): Promise<string | undefined> {
-  try { return await readFile(path, "utf8"); }
-  catch (error) { if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined; throw error; }
-}
 
 /** Resume the approved lesson without rewriting its script or paid speech identity. */
 export async function prepareLesson(runner: AgentRunner, request: Parameters<Generator>[0], directory: string, context: GenerationContext,
-  capabilities: Parameters<typeof authorReviewedLesson>[6] = {}) {
+  capabilities: EditorialCapabilities = {}) {
   const { owner, videoId, signal } = context;
   const fingerprint = createHash("sha256").update(JSON.stringify({ owner, request })).digest("hex");
   const prior = await readSaved(join(directory, "request.sha256"));
   if (prior && prior !== fingerprint) throw new AgentError("CONTEXT", "Saved generation belongs to a different request.");
   if (!prior) await atomicWrite(join(directory, "request.sha256"), fingerprint);
+  const styles = await lessonStyles(runner, request, directory, signal, capabilities.styleCatalogPath);
   const lessonPath = join(directory, 'lesson.json');
-  const cachedLesson = await readSaved(lessonPath);
-  let plan: LessonPlan | undefined;
-  let markdown: string | undefined;
-  let legacyPlan = false;
-  let instructionVersion: number | undefined;
-  if (cachedLesson) {
-    instructionVersion = JSON.parse(cachedLesson).instructionVersion;
-    legacyPlan = instructionVersion === undefined;
-    const lesson = parsePlannedLesson(cachedLesson, request, { legacy: legacyPlan });
-    markdown = lesson.markdown; plan = lesson.plan;
+  const cached = await readSaved(lessonPath);
+  let lesson: PlannedLesson;
+  if (cached) {
+    try { lesson = parsePlannedLesson(cached, request, styleReferenceIds(styles)); }
+    catch { throw new AgentError('CONTEXT', 'This unfinished video was planned by an older version of Aha. Delete it and create it again.'); }
+    logEvent('script.reused', { videoId, cached: true });
   } else {
-    markdown = await readSaved(join(directory, 'script.md')); // Resume videos authored before structured planning.
-    legacyPlan = !!markdown;
-  }
-  if (!markdown) {
     context.onProgress?.({ stage: 'script' });
-    const lesson = await logStage({ videoId, stage: 'script' }, () => authorReviewedLesson(runner, request, directory, signal, context.images, videoId, capabilities));
-    markdown = lesson.markdown; plan = lesson.plan; instructionVersion = lesson.instructionVersion;
+    const reviewed = await logStage({ videoId, stage: 'script' }, () => authorReviewedLesson(runner, request, directory, signal, { ...capabilities, images: context.images, videoId, styles }));
     signal.throwIfAborted();
-    await atomicWrite(join(directory, 'storyline.prompt.md'), await readFile(join(directory, 'editorial', lesson.editorialReview.runId,
-      `lesson-draft-${lesson.editorialReview.attempt}.prompt.md`), 'utf8'));
     // The atomic envelope is authoritative; script.md is a readable export for local review.
-    await atomicWrite(lessonPath, JSON.stringify(lesson, null, 2));
-    await atomicWrite(join(directory, "script.md"), markdown);
-  } else logEvent('script.reused', { videoId, cached: true });
-  const story = parseStoryline(markdown); validateStory(story);
-  return { markdown, story, plan, legacyPlan, instructionVersion };
+    await atomicWrite(lessonPath, JSON.stringify(reviewed, null, 2));
+    await atomicWrite(join(directory, "script.md"), reviewed.markdown);
+    lesson = reviewed;
+  }
+  const story = parseStoryline(lesson.markdown); validateStory(story);
+  return { markdown: lesson.markdown, story, plan: lesson.plan, styles };
 }
 
 /** Wait for one durable speech scene, or reuse the deterministic subtitle timing. */

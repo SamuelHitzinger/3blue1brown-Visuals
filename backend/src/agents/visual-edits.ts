@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 
 export interface VisualVerification {
   approved: boolean;
-  findings: { timeSec: number | null; objectIds: string[]; problem: string; fix: string }[];
+  /** Blockers prevent publication; polish findings are recorded but never hold a scene back. */
+  findings: { severity: 'blocker' | 'polish'; timeSec: number | null; objectIds: string[]; problem: string; fix: string }[];
 }
 export const sourceHash = (source: string) => createHash('sha256').update(source).digest('hex');
 
@@ -19,13 +20,14 @@ export function parseVisualVerification(output: string, duration: number): Visua
   if (!record(result) || !exactKeys(result, ['approved', 'findings']) || typeof result.approved !== 'boolean'
     || !Array.isArray(result.findings) || result.findings.length > 40) throw new Error('Return only approved and at most 40 findings; verification never edits source.');
   for (const finding of result.findings) {
-    if (!record(finding) || !exactKeys(finding, ['timeSec', 'objectIds', 'problem', 'fix'])
+    if (!record(finding) || !exactKeys(finding, ['severity', 'timeSec', 'objectIds', 'problem', 'fix'])
+      || (finding.severity !== 'blocker' && finding.severity !== 'polish')
       || !(finding.timeSec === null || typeof finding.timeSec === 'number' && Number.isFinite(finding.timeSec) && finding.timeSec >= 0 && finding.timeSec <= duration)
       || !Array.isArray(finding.objectIds) || finding.objectIds.length > 100 || finding.objectIds.some(id => typeof id !== 'string' || !id || id.length > 128)
       || typeof finding.problem !== 'string' || !finding.problem.trim() || finding.problem.length > 4000
-      || typeof finding.fix !== 'string' || !finding.fix.trim() || finding.fix.length > 4000) throw new Error('Each finding needs an in-range time or null, objectIds, a concrete problem and a fix.');
+      || typeof finding.fix !== 'string' || !finding.fix.trim() || finding.fix.length > 4000) throw new Error('Each finding needs severity blocker or polish, an in-range time or null, objectIds, a concrete problem and a fix.');
   }
-  if (result.approved !== (result.findings.length === 0)) throw new Error('Approval requires no findings; rejection requires concrete findings.');
+  if (result.approved !== !result.findings.some(f => (f as { severity: string }).severity === 'blocker')) throw new Error('Approve exactly when no blocker findings remain; polish findings alone do not block approval.');
   return result as unknown as VisualVerification;
 }
 

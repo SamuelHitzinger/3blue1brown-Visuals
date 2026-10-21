@@ -10,11 +10,15 @@ import { applyVisualEdits, parseVisualVerification, sourceHash } from './visual-
 import type { VisualVerification } from './visual-edits.js';
 import type { ScenePlan } from './planning.js';
 import { loadPrompt } from './prompts.js';
-import { atomicWrite } from '../narration/service.js';
+import { atomicWrite } from '../files.js';
 import { logStage, logEvent } from '../logging.js';
 import { AgentError } from './config.js';
 import { validationMessage } from './runtime.js';
-import { MAX_REVIEW_ROUNDS, runWithValidationRecovery, waitForRecovery } from './recovery.js';
+import { runWithValidationRecovery, waitForRecovery } from './recovery.js';
+
+/** Initial review plus four repairs. Self-repair gains plateau after a few rounds; exhaustion stops
+ * the job with its published scenes intact rather than publishing a rejected candidate. */
+export const MAX_VISUAL_ROUNDS = 5;
 import { styleImages, styleAudit, type StylePacket } from './visual-references.js';
 
 /** Bound image cost while sampling actual action interiors, holds and camera transitions. */
@@ -44,16 +48,13 @@ export function sampleReviewTimes(scene: CompiledScene): number[] {
 
 export interface SceneVerificationInput {
   audioAssetId: string; endMode: 'hold' | 'advance'; scene: { id: string; durationSec: number };
-  videoMode?: 'classic' | 'interactive'; legacyPlan?: boolean;
-  /** Absent in historical scene packets, before targeted orbit became policy. */
-  instructionVersion?: number;
   visualReferences?: ReturnType<typeof styleAudit>;
   previousFrame?: Frame; planning: { current?: ScenePlan };
 }
 
 export interface VisualGateInput {
   runner: AgentRunner; source: string; input: SceneVerificationInput;
-  task: Pick<AgentTask,'systemPrompt'|'prompt'>;
+  task: Pick<AgentTask,'systemPrompt'|'prompt'|'cacheKey'>;
   directory: string; index: number; videoId: string; signal: AbortSignal;
   validate: (source: string) => Promise<unknown>;
   renderFrames?: FrameRenderer;
@@ -74,7 +75,7 @@ interface VisualProgress {
 }
 
 /** Every candidate must pass validation, actual rendering and independent review.
- * A checkpoint preserves up to 50 review rounds across interruptions.
+ * A checkpoint preserves review rounds across interruptions.
  */
 export async function reviewGeneratedScene(options: VisualGateInput): Promise<string> {
   const { runner, input, directory, index, videoId, signal } = options;
@@ -101,7 +102,7 @@ export async function reviewGeneratedScene(options: VisualGateInput): Promise<st
     await atomicWrite(join(attemptDirectory, `${phase}.prompt.md`), `${task.systemPrompt}\n\n${task.prompt}`);
     try {
       return await logStage({ videoId, sceneIndex: index, stage: phase, attempt: state.attempt }, () => runWithValidationRecovery(runner, {
-        ...task, onMetrics: value => { metrics = value; },
+        ...task, cacheKey: options.task.cacheKey, onMetrics: value => { metrics = value; },
       }, { diagnosticsPath: join(attemptDirectory, `${phase}.diagnostics.json`), maxAttempts, wait }));
     } finally {
       await atomicWrite(join(attemptDirectory, `${phase}.metrics.json`), JSON.stringify(metrics ?? { elapsedMs: performance.now() - started }, null, 2));
@@ -109,7 +110,7 @@ export async function reviewGeneratedScene(options: VisualGateInput): Promise<st
   };
   for (;;) {
     signal.throwIfAborted();
-    if (state.attempt >= MAX_REVIEW_ROUNDS) throw new AgentError('RECOVERY_EXHAUSTED', 'Visual review reached 50 rounds.');
+    if (state.attempt >= MAX_VISUAL_ROUNDS) throw new AgentError('RECOVERY_EXHAUSTED', `Visual review did not approve the scene after ${MAX_VISUAL_ROUNDS} rounds.`);
     const attemptDirectory = join(directory, `scene-${index}.visual`, String(state.attempt));
     await mkdir(attemptDirectory, { recursive: true });
     // A repaired candidate needs new evidence; old frames must never describe it.
@@ -160,14 +161,15 @@ export async function reviewGeneratedScene(options: VisualGateInput): Promise<st
         signal.throwIfAborted();
         await atomicWrite(join(attemptDirectory, 'review.json'), JSON.stringify({ sourceSha256: sourceHash(state.source), sampleMap, ...review }, null, 2));
         if (review.approved) {
+          if (review.findings.length) logEvent('scene.polish_deferred', { videoId, sceneIndex: index, warnings: review.findings.length });
           await atomicWrite(join(directory, `scene-${index}.visual-review.json`), JSON.stringify({ approved: true,
             sourceSha256: sourceHash(state.source), attempt: state.attempt, evidence, review }, null, 2));
           return state.source;
         }
-        state.history = [...state.history, review].slice(-3);
+        state.history = [...state.history, { ...review, findings: review.findings.filter(f => f.severity === 'blocker') }].slice(-3);
         state.rewrite = false;
       } else {
-        state.history = [...state.history, { approved: false, findings: [{ timeSec: null, objectIds: [],
+        state.history = [...state.history, { approved: false, findings: [{ severity: 'blocker' as const, timeSec: null, objectIds: [],
           problem: `The candidate cannot be compiled/rendered reliably: ${renderProblem}`,
           fix: 'Simplify expensive geometry, loops and timeline construction. Preserve narration, timing, IDs and planned interactions. Use supported animation APIs and keep within the existing compiler resource limits.',
         }] }].slice(-3);

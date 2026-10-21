@@ -14,7 +14,7 @@ const config = generation === 'pi' ? agentConfig() : undefined;
 const preview = config && process.env.SCENE_PREVIEW !== '0' ? new ChromiumScenePreview() : undefined;
 const videos = new VideoService(process.env.VIDEO_DB_PATH ?? 'data/videos.sqlite',
   config ? createPiGenerator(new PiAgentRunner(config), narration, config.dataDir,
-    { outputMode: config.sceneOutputMode, timingMode: config.sceneTimingMode, preview }) : undefined, generation,
+    { preview }) : undefined, generation,
   config ? createThumbnailGenerator(new PiAgentRunner(thumbnailAgentConfig())) : undefined);
 
 const localNarration = process.env.NODE_ENV !== "production" && process.env.NARRATION_ALLOW_LOCAL === "1";

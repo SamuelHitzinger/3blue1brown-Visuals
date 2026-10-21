@@ -4,11 +4,6 @@ interface TimingPacket {
   scene: { durationSec: number; utterances: { words: { id: string; startSec: number; endSec: number }[] }[] };
 }
 
-export const TIMING_PRELUDE_INSTRUCTIONS = `The host supplies a read-only __narration constant before your source. Do not declare it or copy its timing table into your output. Its API is:
-__narration.audioAssetId (exact assigned audio ID), __narration.endMode, __narration.durationSec,
-__narration.start(fullWordId) and __narration.end(fullWordId) (exact local startSec/endSec; unknown IDs throw).
-Use these supplied values directly when writing scene options and timing expressions; you may alias the accessors inside your scene. All word IDs and timings remain in the authoritative packet below. Keep your usual sequential cursor and timing helpers. This removes copied data only; preserve all explanatory operations, composition, labels, pauses and timing. Return a complete default-exported scene as usual. Validation and playback prepend the same one-line host constant automatically; diagnostics include that extra source line.`;
-
 /** Deterministic source assembly: no scene behavior or timing is inferred. */
 export function attachTimingPrelude(source: string, input: TimingPacket): string {
   const { durationSec } = input.scene;

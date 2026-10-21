@@ -2,25 +2,12 @@ import { afterEach, expect, test } from 'bun:test';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { agentConfig } from '../src/agents/config.js';
 import { createPiGenerator } from '../src/agents/generator.js';
 import type { AgentTask } from '../src/agents/runtime.js';
 import type { PlannedLesson } from '../src/agents/planning.js';
 import type { NarrationService } from '../src/narration/service.js';
 import type { NarrationScenePackage } from '../src/narration/types.js';
 import { parseModelGLB } from 'animlib/core';
-
-test('scene output config preserves text by default and accepts explicit supported modes', () => {
-  expect(agentConfig({}).sceneOutputMode).toBe('text');
-  expect(agentConfig({ AGENT_SCENE_OUTPUT_MODE: 'text' }).sceneOutputMode).toBe('text');
-  expect(agentConfig({ AGENT_SCENE_OUTPUT_MODE: 'validated-reference' }).sceneOutputMode).toBe('validated-reference');
-});
-
-test('scene output config rejects unsupported or misspelled completion protocols', () => {
-  for (const value of ['', 'submit', 'submit-only', 'validated_reference', 'TEXT']) {
-    expect(() => agentConfig({ AGENT_SCENE_OUTPUT_MODE: value })).toThrow('AGENT_SCENE_OUTPUT_MODE');
-  }
-});
 
 const roots: string[] = [];
 afterEach(async () => { await Promise.all(roots.splice(0).map(root => rm(root, { recursive: true, force: true }))); });
@@ -47,8 +34,8 @@ const packet: NarrationScenePackage = {
     }], pauses: [] }],
 };
 
-for (const outputMode of [undefined, 'text', 'validated-reference'] as const) {
-  test(`generator scopes ${outputMode ?? 'default'} output mode to scenes, preserving editorial tasks`, async () => {
+{
+  test('scenes finish by validated reference with a per-video cache key; editorial tasks return text', async () => {
     const root = await mkdtemp(join(tmpdir(), 'aha-scene-output-')); roots.push(root);
     const tasks: AgentTask[] = [];
     // Stop at the model boundary: no provider, speech synthesis, or audio fixtures are needed.
@@ -65,15 +52,16 @@ for (const outputMode of [undefined, 'text', 'validated-reference'] as const) {
         summary: 'The example counts one object.', issues: [], checks: ['One dot represents one object.'] });
       throw stoppedAtScene;
     } };
-    const generator = outputMode === undefined
-      ? createPiGenerator(runner, narration, root)
-      : createPiGenerator(runner, narration, root, { outputMode });
-    await expect(generator({ title: 'Counting', topic: 'One dot', documents: [] }, 0,
-      { videoId: crypto.randomUUID(), owner: 'test-owner', signal: new AbortController().signal })).rejects.toBe(stoppedAtScene);
+    const videoId = crypto.randomUUID();
+    await expect(createPiGenerator(runner, narration, root)({ title: 'Counting', topic: 'One dot', documents: [] }, 0,
+      { videoId, owner: 'test-owner', signal: new AbortController().signal })).rejects.toBe(stoppedAtScene);
     expect(tasks).toHaveLength(3);
     expect(tasks[0].outputMode).toBeUndefined();
     expect(tasks[1].outputMode).toBeUndefined();
-    expect(tasks[2].outputMode).toBe(outputMode ?? 'text');
+    expect(tasks[2].outputMode).toBe('validated-reference');
+    for (const task of tasks) expect(task.cacheKey).toBe(`aha-${videoId}`);
+    // Stable instructions precede per-scene style material so cached prefixes are shared.
+    expect(tasks[2].systemPrompt.indexOf('# Scene craft')).toBeLessThan(tasks[2].systemPrompt.indexOf('Image role map'));
     expect(tasks[2].validate).toBeFunction();
     expect(tasks[0].sceneTools).toBeUndefined();
     expect(tasks[1].sceneTools).toBeUndefined();

@@ -4,8 +4,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { compileSource } from 'animlib/core';
 import { STYLE_FAMILIES, parseVisualReferenceCatalog, prepareStylePacket, routeVisualReferences,
-  selectVisualReferences, styleAudit, styleImages, styleInstructions, type VisualReferenceCatalog } from '../src/agents/visual-references.js';
+  selectVisualReferences, styleAudit, styleImages, styleInstructions, type VisualReferenceCatalog, scenePacket } from '../src/agents/visual-references.js';
 import { PiAgentRunner, type AgentTask } from '../src/agents/runtime.js';
+import type { StylePacket } from '../src/agents/visual-references.js';
+import type { PlannedLesson } from '../src/agents/planning.js';
 import { reviewGeneratedScene } from '../src/agents/visual-gate.js';
 import { sourceHash } from '../src/agents/visual-edits.js';
 import { authorReviewedLesson } from '../src/agents/editorial.js';
@@ -57,38 +59,42 @@ test('metadata scoring respects dimensions, unknown topics and bounded mixed pac
   expect(mixed.every(f => f.references.length <= 3)).toBe(true);
 });
 
-test('semantic router sees metadata only, then only chosen family examples; handles negative intent', async () => {
+test('semantic router chooses families and examples in one metadata-only call; handles negative intent', async () => {
   const tasks: AgentTask[] = [], c = catalog();
   const route = async (task: AgentTask) => {
     tasks.push(task);
     expect(task.images).toBeUndefined();
     expect(task.prompt).not.toContain('PRIVATE-INSTRUCTIONS');
-    if (tasks.length === 1) {
-      expect(task.prompt).not.toContain('purpose-');
-      expect(task.systemPrompt).toContain('Negated requests and metaphors');
-      return '{"familyIds":["spatial-geometry"]}';
-    }
     expect(task.prompt).toContain('purpose-spatial-geometry');
-    expect(task.prompt).not.toContain('purpose-molecular-mechanisms');
-    return '{"referenceIds":["spatial-geometry-1","spatial-geometry-0"]}';
+    expect(task.systemPrompt).toContain('negations and metaphors are not evidence');
+    return '{"familyIds":["spatial-geometry"],"referenceIds":["spatial-geometry-1","spatial-geometry-0"]}';
   };
   const chosen = await routeVisualReferences(c, 'Explain rotations of a hypersphere. Do not use molecular imagery; a neural network is only an analogy.', route);
   expect(chosen.map(x => x.family.id)).toEqual(['spatial-geometry']);
   expect(chosen[0].references[0].dimension).toBe('4d-projection');
-  expect(tasks).toHaveLength(2);
-  expect(await routeVisualReferences(c, 'Unknown task', async () => '{"familyIds":[]}')).toEqual([]);
+  expect(tasks).toHaveLength(1);
+  expect(await routeVisualReferences(c, 'Unknown task', async () => '{"familyIds":[],"referenceIds":[]}')).toEqual([]);
 });
 
 test('production Pi routing uses the real runner entrypoint and enforces chosen-family limits', async () => {
   let calls = 0;
-  const delegated = { async run(task: AgentTask) { calls++; expect(task.logContext?.stage).toBe('style-route'); return calls === 1
-    ? '{"familyIds":["spatial-geometry"]}' : '{"referenceIds":["spatial-geometry-1"]}'; } };
+  const delegated = { async run(task: AgentTask) { calls++; expect(task.logContext?.stage).toBe('style-route');
+    return '{"familyIds":["spatial-geometry"],"referenceIds":["spatial-geometry-1"]}'; } };
   const route = (task: AgentTask) => PiAgentRunner.prototype.routeStyles.call(delegated as PiAgentRunner, task);
   const selected = await routeVisualReferences(catalog(), 'Explain a quaternion using a labeled 4D projection', route);
-  expect(selected[0].references[0].dimension).toBe('4d-projection'); expect(calls).toBe(2);
-  let index = 0;
-  await expect(routeVisualReferences(catalog(), '3D', async () => ++index === 1
-    ? '{"familyIds":["spatial-geometry"]}' : '{"referenceIds":["molecular-mechanisms-0"]}')).rejects.toThrow('selected-family');
+  expect(selected[0].references[0].dimension).toBe('4d-projection'); expect(calls).toBe(1);
+  await expect(routeVisualReferences(catalog(), '3D', async () => '{"familyIds":["spatial-geometry"],"referenceIds":["molecular-mechanisms-0"]}')).rejects.toThrow('chosen families');
+});
+
+test('scene packets keep only the references a plan cites, inheriting the lesson packet when unspecified', () => {
+  const packet = { schemaVersion: 1 as const, selectionVersion: 1 as const, catalogVersion: 'v', catalogSha256: 'c', contextSha256: 'x',
+    families: [{ id: 'spatial-geometry' as const, instructions: 'S' }, { id: 'analytical-canvas' as const, instructions: 'A' }],
+    references: [{ id: 'a', familyId: 'spatial-geometry' as const }, { id: 'b', familyId: 'analytical-canvas' as const }] as StylePacket['references'] };
+  expect(scenePacket(packet)).toBe(packet);
+  expect(scenePacket(packet, []).references).toEqual([]);
+  const scene = scenePacket(packet, ['b']);
+  expect(scene.references.map(ref => ref.id)).toEqual(['b']);
+  expect(scene.families.map(f => f.id)).toEqual(['analytical-canvas']);
 });
 
 test('packet persists exact context, selected bytes/instructions and version across catalog replacement', async () => {
@@ -136,7 +142,7 @@ test('review and repair retain selected styles, source roles and actual evidence
     validate: async (s: string) => { await compileSource(s); },
     renderFrames: async () => ({ backend: 'test', frames: [], sheets: [{ path: frame, width: 100, height: 100, times: [0], columns: 1 }] }),
   };
-  const rejection = '{"approved":false,"findings":[{"timeSec":0,"objectIds":["label"],"problem":"Clipped","fix":"Move inside"}]}';
+  const rejection = '{"approved":false,"findings":[{"severity":"blocker","timeSec":0,"objectIds":["label"],"problem":"Clipped","fix":"Move inside"}]}';
   await expect(reviewGeneratedScene({ ...common, runner: { async run(task) {
     if (task.logContext?.stage === 'repair') throw new Error('interrupted');
     expect(task.images).toHaveLength(5); expect(task.prompt).toContain('"image":5,"role":"rendered-evidence"');
@@ -157,7 +163,7 @@ test('review and repair retain selected styles, source roles and actual evidence
   expect(result).toBe(repaired); expect(stages).toEqual(['repair', 'review']);
 });
 
-function lesson() {
+function lesson(): PlannedLesson {
   return { schemaVersion: 1, markdown: '# Algebra\n\n## Beat 1\n\nContent needed: Algebra representation.\n\nNarration: Consider one point.',
     plan: { audience: 'Novice', prerequisites: [], learningGoal: 'Understand one point', centralQuestion: 'Where is it?',
       keyInsight: 'Keep its identity', runningExample: 'One point', misconceptions: [], entities: [],
@@ -172,7 +178,7 @@ test('lesson draft, editorial and repair share selected instructions and source 
   const outputs = [lesson(), { ...pass, verdict: 'revise', issues: [{ severity: 'error', sceneId: 'beat-1', detail: 'Explain why the point persists.' }] }, lesson(), pass];
   const source = { type: 'image' as const, mimeType: 'image/png', data: 'SOURCE' };
   const result = await authorReviewedLesson({ async run(task) { tasks.push(task); return JSON.stringify(outputs.shift()); } },
-    { title: 'Algebra', topic: 'algebra', documents: [] }, f.directory, new AbortController().signal, [source], undefined, { styleCatalogPath: f.path });
+    { title: 'Algebra', topic: 'algebra', documents: [] }, f.directory, new AbortController().signal, { images: [source], styleCatalogPath: f.path });
   expect(tasks).toHaveLength(4);
   for (const task of tasks) {
     expect(task.images).toHaveLength(4); expect(task.images![0]).toEqual(source);
@@ -183,28 +189,35 @@ test('lesson draft, editorial and repair share selected instructions and source 
   expect(result.visualReferences?.familyIds).toEqual(['analytical-canvas']);
 });
 
-test('scene author selects local operation instead of copying molecular lesson style; restart reuses it', async () => {
+test('scene author receives only the lesson references its plan cites; restart reuses the scene', async () => {
   const f = await fixture(), id = crypto.randomUUID(), tasks: AgentTask[] = [];
   const narration = new NarrationService({ root: join(f.directory, 'narration') });
+  let cited = '';
   const generate = createPiGenerator({ async run(task) {
     tasks.push(task);
-    if (task.prompt.startsWith('Write')) return JSON.stringify(lesson());
+    if (task.prompt.startsWith('Write')) {
+      cited = /"referenceId":"(analytical-canvas-\d+)"/.exec(task.systemPrompt)![1];
+      const planned = lesson(); planned.plan.scenes[0].references = [cited];
+      return JSON.stringify(planned);
+    }
     if (task.prompt.startsWith('Review')) return JSON.stringify(pass);
     const input = JSON.parse(task.prompt.slice(task.prompt.indexOf('\n') + 1));
     expect(input.visualReferences.familyIds).toEqual(['analytical-canvas']);
+    expect(input.visualReferences.referenceIds).toEqual([cited]);
     expect(task.systemPrompt).not.toContain('# Molecular scene craft');
     expect(task.systemPrompt).not.toContain('### Molecular and biological animation recipes');
-    expect(task.images![0].data).toBe('SOURCE');
+    expect(task.images).toHaveLength(2); expect(task.images![0].data).toBe('SOURCE');
     return `export default scene({audio:${JSON.stringify(input.audioAssetId)},end:${JSON.stringify(input.endMode)}},s=>{s.circle('point');s.wait(${input.scene.durationSec});});`;
   } }, narration, f.directory, { styleCatalogPath: f.path, visualGate: async options => {
     expect(options.stylePacket!.families.map(f => f.id)).toEqual(['analytical-canvas']);
     expect(options.sourceImages![0].data).toBe('SOURCE'); return options.source;
   } });
-  const request = { title: 'Molecular example', topic: 'molecular', documents: [], narrationMode: 'subtitles' as const };
+  const request = { title: 'Molecular algebra', topic: 'molecular algebra', documents: [], narrationMode: 'subtitles' as const };
   const context = { owner: 'demo', videoId: id, signal: new AbortController().signal,
     images: [{ type: 'image' as const, mimeType: 'image/png', data: 'SOURCE' }] };
   const first = await generate(request, 0, context);
   expect(tasks[0].systemPrompt).toContain('PRIVATE-INSTRUCTIONS-molecular-mechanisms');
+  expect(tasks[0].systemPrompt).toContain('PRIVATE-INSTRUCTIONS-analytical-canvas');
   expect(first).not.toBeNull();
   const count = tasks.length;
   expect((await generate(request, 0, context))?.scene.source).toBe(first?.scene.source);
