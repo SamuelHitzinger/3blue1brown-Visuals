@@ -15,7 +15,7 @@ export interface VideoRequest {
 }
 
 export interface VideoScene {
-  assets?: Record<string, import("../animlib/src/model-types").ModelAsset>
+  assets?: Record<string, import("../animlib/src/model-types").ModelAsset | import("../animlib/src/model-types").AtomsAsset>
   id: string
   index: number
   source: string
