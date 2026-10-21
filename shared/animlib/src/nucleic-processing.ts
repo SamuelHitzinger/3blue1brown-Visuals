@@ -1,6 +1,6 @@
 import type {Vec3} from './types.js';
 import type {NucleicAnchor} from './nucleic-types.js';
-import type {NucleicSpliceProps,NucleicSpliceResult,NucleicThreadProps,NucleicThreadResult} from './nucleic-processing-types.js';
+import type {NucleicSpliceProps,NucleicSpliceResult,NucleicThreadProps,NucleicThreadResult} from './nucleic-types.js';
 
 /** Pure, bounded schematic poses. Self-contained after TypeScript erasure for QuickJS. */
 export function createNucleicProcessingBuilders(){

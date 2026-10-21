@@ -45,7 +45,7 @@ export function retainableElement(element: ElementState): boolean {
 }
 
 /** Deduplicate complete vertices, including normals/UVs: hard edges remain split. */
-export function indexGeometry(items: GeometryDrawItem[]): RetainedMesh {
+function indexGeometry(items: GeometryDrawItem[]): RetainedMesh {
   const values: number[] = [], indices: number[] = [], unique = new Map<string, number>();
   const centers: Vec3[] = [], magnitude: Vec3 = [0,0,0];
   for (const item of items) {

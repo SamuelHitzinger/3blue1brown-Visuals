@@ -1,7 +1,7 @@
 /// <reference types="@webgpu/types" />
 import type { ModelImage, ModelMaterial } from './models.js';
 import type { DecodedModelImage } from './model-store.js';
-export function modelUniform(m?:ModelMaterial):Float32Array<ArrayBuffer> {
+function modelUniform(m?:ModelMaterial):Float32Array<ArrayBuffer> {
   const data=new Float32Array(56);
   data.set(m?.base??[1,1,1,1]);data.set([...(m?.emission??[0,0,0]),m?.unlit?1:0],4);
   data.set([m?.metal??0,m?.rough??1,m?.normalScale??1,m?.occlusion??1],8);

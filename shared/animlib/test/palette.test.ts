@@ -65,7 +65,10 @@ describe("typed palette colors", () => {
     });`, { palette: monochrome });
     const middle = evaluateScene(scene, 1);
     expect(middle.elements[0].fill).toEqual({ color: Color.WHITE, opacity: 0.3 });
-    expect([Color.BLACK, Color.WHITE]).toContain(middle.elements[0].stroke);
+    // Distinct slots blend in OKLab: perceptual mid-grey, not a snap to either token.
+    expect(middle.elements[0].stroke).toEqual({ color: Color.BLACK, mix: Color.WHITE, amount: 0.5 });
+    const grey = parseColor(new PaletteResolver(monochrome).resolve(middle.elements[0].stroke));
+    expect(grey[0]).toBe(121/255); // OKLab L midway between #222 and #ddd expect(grey[0]).toBe(grey[2]); expect(grey[3]).toBe(1);
     expect(evaluateScene(scene, 0).elements[0].fill).toBe(Color.NONE);
     expect(evaluateScene(scene, 2).elements[0].fill).toEqual({ color: Color.WHITE, opacity: 0.6 });
     expect(evaluateScene(scene, 1)).toEqual(middle);

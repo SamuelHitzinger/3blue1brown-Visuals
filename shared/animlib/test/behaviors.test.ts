@@ -180,6 +180,67 @@ describe('declarative behaviors and bindings',()=>{
   });
 });
 
+describe('drag handles that drive reactive controls',()=>{
+  const source=(extra='',spec="control:split")=>`const split=s.slider('split',{reactive:true,default:0.5,min:0,max:1,step:0.05});
+    const handle=s.circle('handle',{radius:0.3}),bar=s.line('bar',{points:[[-3,0],[0,0]]}),label=s.text('label',{text:'p'});
+    s.attach(label,handle,{offset:[0,0.6,0]});${extra}
+    s.behavior(handle,{type:'drag',${spec},along:{from:[-3,0],to:[3,0,0]}});
+    s.bind(bar,[split],v=>({points:[[-3,0],[-3+6*v,0]]}));s.wait(2);`;
+
+  it('compiles the slider handle or its ID and places the handle from the control value',async()=>{
+    for(const spec of ["control:split","control:'split'"]) {
+      const scene=await compile(source('',spec));
+      expect(scene.behaviors).toEqual([{target:'handle',behavior:{type:'drag',control:'split',along:{from:[-3,0,0],to:[3,0,0]}}}]);
+      const frame=evaluateScene(scene,2);
+      expect(at(frame,'handle').position).toEqual([0,0,0]);expect(at(frame,'label').position).toEqual([0,0.6,0]);
+      scene.controls[0].value=0.25;
+      expect(at(evaluateScene(scene,1),'handle').position).toEqual([-1.5,0,0]);
+    }
+  });
+
+  it.each([
+    ["s.slider('x',{default:0,min:0,max:1});",`control:'x'`,'reactive slider'],
+    ['',"control:split,plane:'xy'",'along instead of plane'],
+    ['s.group("g",[handle]);',"control:split",'top-level'],
+    ['s.play(handle.moveTo([1,0]),{duration:1});',"control:split",'do not animate'],
+    ["s.behavior(handle,{type:'spring'});","control:split",'cannot also spring'],
+  ])('rejects invalid control handle declarations (%#)',async(extra,spec,message)=>{
+    await expect(compile(source(extra,spec))).rejects.toThrow(message);
+  });
+  it('rejects a control drag without along or with a degenerate segment',async()=>{
+    await expect(compile(source().replace(",along:{from:[-3,0],to:[3,0,0]}",''))).rejects.toThrow('requires along');
+    await expect(compile(source().replace('to:[3,0,0]','to:[-3,0,0]'))).rejects.toThrow('nonzero length');
+  });
+
+  it('maps a drag onto snapped slider values and shows requested values until they commit',async()=>{
+    const scene=await compile(source()),sent:number[]=[];
+    let commit!:()=>void;
+    const runtime=new BehaviorRuntime({},(id,value)=>{expect(id).toBe('split');sent.push(value);return new Promise<void>(resolve=>{commit=()=>{scene.controls[0].value=value;resolve();};});});
+    const position=()=>at(runtime.evaluate(scene,raw(scene),0,0),'handle').position;
+    position();
+    expect(runtime.input('handle',{type:'start',ray:ray(0.1)})).toBe(true);
+    runtime.input('handle',{type:'move',ray:ray(1.1)}); // grab offset kept: handle t = 0.5 + 1/6
+    expect(sent).toEqual([0.65]);expect(position()[0]).toBeCloseTo(0.9,12);
+    runtime.input('handle',{type:'move',ray:ray(50)});expect(sent).toEqual([0.65,1]);expect(position()).toEqual([3,0,0]);
+    runtime.input('handle',{type:'end'});
+    expect(position()).toEqual([3,0,0]); // Pending update keeps the released handle in place.
+    commit();await Promise.resolve();await Promise.resolve();
+    expect(position()).toEqual([3,0,0]);expect(at(evaluateScene(scene,0),'handle').position).toEqual([3,0,0]);
+    // An external slider change moves the handle.
+    scene.controls[0].value=0;expect(position()).toEqual([-3,0,0]);
+    runtime.input('handle',{type:'key',key:'ArrowRight'});expect(sent.at(-1)).toBe(0.05);
+  });
+
+  it('releases a pending value when its update fails',async()=>{
+    const scene=await compile(source());
+    const runtime=new BehaviorRuntime({},()=>Promise.reject(new Error('worker lost')));
+    runtime.evaluate(scene,raw(scene),0,0);
+    runtime.input('handle',{type:'start',ray:ray(0)});runtime.input('handle',{type:'move',ray:ray(3)});runtime.input('handle',{type:'end'});
+    await new Promise(resolve=>setTimeout(resolve,0));
+    expect(at(runtime.evaluate(scene,raw(scene),0,0),'handle').position).toEqual([0,0,0]);
+  });
+});
+
 describe('camera and hit testing',()=>{
   it.each(['circle','rectangle'])('picks interpolated %s dimensions during growth and shrinkage',async kind=>{
     const small=kind==='circle'?{radius:.5}:{width:1,height:1};

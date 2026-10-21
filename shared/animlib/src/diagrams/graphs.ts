@@ -1,5 +1,5 @@
 import type { ElementHandle, SceneContext } from '../types.js';
-import type { GraphData, GraphDiagram, GraphOptions, GraphState, SearchTrace, FrontierCandidate, SearchEvent } from './graph-types.js';
+import type { GraphData, GraphDiagram, GraphOptions, GraphState, SearchTrace, FrontierCandidate, SearchEvent } from './types.js';
 
 /** Pure, bounded, immutable algorithm data, independent of scene styling. */
 export function createGraphAlgorithms() {

@@ -1,5 +1,5 @@
 import colorString from "color-string";
-import type { ColorPalette, ColorValue, CompiledScene, ElementState, Geometry } from "./types.js";
+import type { ColorBlend, ColorPalette, ColorValue, CompiledScene, ElementState, Geometry } from "./types.js";
 
 // Source: https://github.com/3b1b/manim/blob/master/manimlib/default_config.yml
 // Median aliases follow manimlib/constants.py. Black background follows
@@ -81,6 +81,12 @@ function oklab(rgb: readonly number[]): number[] {
     1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
     0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
 }
+function srgb(lab: readonly number[]): number[] {
+  const [L, a, b] = lab;
+  const [l, m, s] = [L + 0.3963377774 * a + 0.2158037573 * b, L - 0.1055613458 * a - 0.0638541728 * b, L - 0.0894841775 * a - 1.291485548 * b].map(v => v ** 3);
+  return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s].map(v => Math.max(0, Math.min(1, v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)));
+}
 function hex(rgb: readonly number[]): string {
   return "#" + rgb.slice(0, 3).map(v => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
 }
@@ -100,7 +106,6 @@ export function validateColor(value: unknown): asserts value is ColorValue {
 
 export class PaletteResolver {
   readonly palette: ColorPalette;
-  private entries: { name: PaletteColor; rgba: number[]; lab: number[] }[];
 
   constructor(palette: ColorPalette = THREE_BLUE_ONE_BROWN_PALETTE) {
     if (!palette || typeof palette !== "object" || !palette.colors || typeof palette.colors !== "object" || Array.isArray(palette.colors)) throw new Error("Invalid color palette");
@@ -114,7 +119,6 @@ export class PaletteResolver {
       if (rgba[3] !== 1) throw new Error(`Palette color ${name} must be opaque`);
       colors[name as PaletteColor] = hex(rgba);
     }
-    this.entries = Object.entries(colors).map(([name, color]) => { const rgba = parseColor(color); return { name: name as PaletteColor, rgba, lab: oklab(rgba) }; });
     const role = (value: PaletteColor, label: string) => {
       if (typeof value !== "string" || !Object.hasOwn(colors, value)) throw new Error(`Palette ${label} must be an active Color token`);
       return value;
@@ -127,18 +131,32 @@ export class PaletteResolver {
     const name = typeof value === "string" ? value : value.color;
     if (name !== "none" && !Object.hasOwn(this.palette.colors, name)) throw new Error(`Color.${name} is not defined in the active palette`);
   }
+  /** Evaluated frames may also carry an in-progress blend of two active tokens. */
+  validateFrame(value: unknown): void {
+    if (!value || typeof value !== "object" || !Object.hasOwn(value, "mix")) return this.validate(value);
+    const { color, mix, amount, opacity, ...rest } = value as ColorBlend;
+    const fraction = (n: unknown) => typeof n === "number" && n >= 0 && n <= 1;
+    if (Object.keys(rest).length || !fraction(amount) || opacity !== undefined && !fraction(opacity)) throw new Error(`Invalid color blend ${JSON.stringify(value)}`);
+    this.validate(color); this.validate(mix);
+    if ((color as string) === "none" || (mix as string) === "none") throw new Error("Color blends require two opaque tokens");
+  }
 
   /** Resolve validated tokens to CSS only at the drawing boundary. */
   resolve(value: ColorValue): string {
-    this.validate(value);
+    this.validateFrame(value);
     if (value === "none") return "none";
     const name = typeof value === "string" ? value : value.color;
     const color = this.palette.colors[name]!;
+    if (typeof value !== "string" && "mix" in value) {
+      const a = oklab(parseColor(color)), b = oklab(parseColor(this.palette.colors[value.mix]!));
+      const rgb = srgb(a.map((v, i) => v + (b[i] - v) * value.amount)).map(v => Math.round(v * 255));
+      return `rgba(${rgb.join(",")},${value.opacity ?? 1})`;
+    }
     if (typeof value === "string" || value.opacity === 1) return color;
     return `rgba(${parseColor(color).slice(0, 3).map(v => Math.round(v * 255)).join(",")},${value.opacity})`;
   }
 
-  /** Interpolate only validated tokens; intermediate base colors stay in the palette. */
+  /** Interpolate validated tokens: fades keep their slot; distinct slots blend in OKLab between exact endpoints. */
   interpolate(from: ColorValue, to: ColorValue, t: number): ColorValue {
     this.validate(from); this.validate(to);
     if (t === 0 || from === "none" && to === "none") return structuredClone(from);
@@ -152,13 +170,8 @@ export class PaletteResolver {
     const name = fromName === "none" ? toName : toName === "none" || fromName === toName ? fromName : undefined;
     // Fades retain the authored slot, including median aliases such as BLUE.
     if (name && name !== "none") return rgba[3] === 1 ? name : { color: name, opacity: rgba[3] };
-    const lab = oklab(rgba);
-    let nearest = this.entries[0], distance = Infinity;
-    for (const entry of this.entries) {
-      const d = entry.lab.reduce((sum, v, i) => sum + (v - lab[i]) ** 2, 0);
-      if (d < distance) { nearest = entry; distance = d; }
-    }
-    return rgba[3] === 1 ? nearest.name : { color: nearest.name, opacity: rgba[3] };
+    // Display palettes recolor blends too: they reference tokens, not resolved CSS.
+    return { color: fromName as PaletteColor, mix: toName as PaletteColor, amount: t, ...(rgba[3] === 1 ? {} : { opacity: rgba[3] }) };
   }
 }
 

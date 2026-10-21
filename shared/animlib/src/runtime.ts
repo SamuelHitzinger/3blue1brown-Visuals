@@ -15,19 +15,24 @@ import { createGraphAlgorithms, createGraphBuilders } from './diagrams/graphs.js
 import { createCollectionBuilders } from './diagrams/collections.js';
 import { createCompactQueueBuilders } from './diagrams/compact-queue.js';
 
+/** Self-contained builder factories. compiler.ts installs these by source inside QuickJS. */
+export const meshFactories = { createSurfaceBuilders, createSolidBuilders, createMoleculeBuilders };
+export const domainFactories = { createCompactQueueBuilders, createNucleicTranslationBuilders, createNucleicTranscriptionCycleBuilders, createNucleicProcessingBuilders,
+  createPeptideBuilders, createSampledState, createAssetBuilders, createCoordinateBuilders, createGraphAlgorithms, createGraphBuilders, createCollectionBuilders,
+  createMolecularBackboneBuilders, createNucleicBuilders };
 type MeshBuilders = ReturnType<typeof createSurfaceBuilders> & ReturnType<typeof createSolidBuilders> & ReturnType<typeof createMoleculeBuilders>;
-type DomainFactories = {createCompactQueueBuilders: typeof createCompactQueueBuilders; createNucleicTranslationBuilders: typeof createNucleicTranslationBuilders; createNucleicTranscriptionCycleBuilders: typeof createNucleicTranscriptionCycleBuilders; createNucleicProcessingBuilders: typeof createNucleicProcessingBuilders; createPeptideBuilders: typeof createPeptideBuilders; createSampledState: typeof createSampledState; createAssetBuilders: typeof createAssetBuilders; createCoordinateBuilders: typeof createCoordinateBuilders; createGraphAlgorithms: typeof createGraphAlgorithms; createGraphBuilders: typeof createGraphBuilders; createCollectionBuilders: typeof createCollectionBuilders; createMolecularBackboneBuilders: typeof createMolecularBackboneBuilders; createNucleicBuilders: typeof createNucleicBuilders};
+type DomainFactories = typeof domainFactories;
 
 /** Self-contained on purpose: the function is installed inside QuickJS, never eval'd by the host. */
-export function buildScene(options: SceneOptions, builder: (context: SceneContext) => void, input: CompileInput = {}, installReactive?: (update: (values: Record<string, ControlValue>, changed: string[], time?: number) => ReactiveUpdate[]) => void, meshBuilders: MeshBuilders = {...createSurfaceBuilders(), ...createSolidBuilders(), ...createMoleculeBuilders()}, domainFactories: DomainFactories = {createCompactQueueBuilders, createNucleicTranslationBuilders, createNucleicTranscriptionCycleBuilders, createNucleicProcessingBuilders, createPeptideBuilders, createSampledState, createAssetBuilders, createCoordinateBuilders, createGraphAlgorithms, createGraphBuilders, createCollectionBuilders, createMolecularBackboneBuilders, createNucleicBuilders}): CompiledScene {
-  const algorithms = domainFactories.createGraphAlgorithms();
-  const molecular = domainFactories.createMolecularBackboneBuilders(meshBuilders);
-  const nucleic = domainFactories.createNucleicBuilders(molecular);
-  const processing = domainFactories.createNucleicProcessingBuilders();
-  const transcriptionCycle = domainFactories.createNucleicTranscriptionCycleBuilders();
-  const translation = domainFactories.createNucleicTranslationBuilders();
-  const peptide = domainFactories.createPeptideBuilders();
-  const assets = domainFactories.createAssetBuilders(input.assetCatalog);
+export function buildScene(options: SceneOptions, builder: (context: SceneContext) => void, input: CompileInput = {}, installReactive?: (update: (values: Record<string, ControlValue>, changed: string[], time?: number) => ReactiveUpdate[]) => void, meshBuilders: MeshBuilders = {...createSurfaceBuilders(), ...createSolidBuilders(), ...createMoleculeBuilders()}, factories: DomainFactories = domainFactories): CompiledScene {
+  const algorithms = factories.createGraphAlgorithms();
+  const molecular = factories.createMolecularBackboneBuilders(meshBuilders);
+  const nucleic = factories.createNucleicBuilders(molecular);
+  const processing = factories.createNucleicProcessingBuilders();
+  const transcriptionCycle = factories.createNucleicTranscriptionCycleBuilders();
+  const translation = factories.createNucleicTranslationBuilders();
+  const peptide = factories.createPeptideBuilders();
+  const assets = factories.createAssetBuilders(input.assetCatalog);
   const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value));
   const vector = (value: number[] = [0, 0, 0]): Vec3 => [value[0] ?? 0, value[1] ?? 0, value[2] ?? 0];
   const rotation = (value: number | number[] = 0): Vec3 => typeof value === "number" ? [0, 0, value] : vector(value);
@@ -42,6 +47,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     const decimals=format.decimals===undefined?2:format.decimals,digits=format.digits===undefined?1:format.digits;
     if(!Number.isInteger(decimals)||decimals<0||decimals>4||!Number.isInteger(digits)||digits<1||digits>6)throw new Error("Numeric format requires decimals 0–4 and digits 1–6");
   };
+  const sides = ['up', 'down', 'left', 'right', 'upLeft', 'upRight', 'downLeft', 'downRight'];
   const idCheck = (id: string) => { if (typeof id !== "string" || !id || id.length > 256 || id.startsWith("@")) throw new Error("IDs must be nonempty strings <=256 characters, without an @ prefix"); };
   const mode = options.mode ?? "2d";
   const defaultCamera: CameraState = { yaw: mode === "3d" ? 0.55 : 0, pitch: mode === "3d" ? 0.35 : 0, target: [0, 0, 0], height: 8, distance: 12, perspective: mode === "3d" ? 1 : 0 };
@@ -72,6 +78,14 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
   };
   const initial = clone(previousElements.filter(e => e.persistent)).map(e => {
     e.viewportOffset ??= [0,0];
+    // An unfinished color transition in a handoff frame settles on its nearer token.
+    for (const key of ['fill', 'stroke'] as const) {
+      const c = e[key] as { color: string; mix?: string; amount: number; opacity?: number };
+      if (c && typeof c === 'object' && c.mix !== undefined) {
+        const name = (c.amount < 0.5 ? c.color : c.mix) as ElementState['fill'];
+        e[key] = c.opacity === undefined ? name : { color: name, opacity: c.opacity } as ElementState['fill'];
+      }
+    }
     // Keeping one child does not implicitly keep its siblings. Bake departing
     // ancestors until the next durable ancestor, preserving the child's visual pose.
     let parent = originalParents.get(e.id);
@@ -150,7 +164,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
       return { ids: [id], type: "animate", properties: normalized as Partial<ElementState> };
     },
     moveTo: position => ({ ids: [id], type: "animate", properties: { position: vector(position) } }),
-    rotateTo: value => ({ ids: [id], type: "animate", properties: { rotation: rotation(value) } }),
+    rotateTo: (value, rotateOptions = {}) => ({ ids: [id], type: "animate", properties: { rotation: rotation(value) }, ...(rotateOptions.shortest ? { shortest: true } : {}) }),
     scaleTo: scale => ({ ids: [id], type: "animate", properties: { scale } }),
     fadeIn: () => ({ ids: [id], type: "animate", properties: { opacity: 1 }, fromOpacity: 0 }),
     fadeOut: () => ({ ids: [id], type: "animate", properties: { opacity: 0 } }),
@@ -364,19 +378,39 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     peptidePose: (spec, phi, psi) => peptide.peptidePose(spec, phi, psi),
     molecularBackboneGeometry: props => molecular.molecularBackbone(props),
     articulatedChainPose: (spec,time) => molecular.articulatedChainPose(spec,time),
-    sampledState: options => domainFactories.createSampledState(options),
-    plane: (id,options) => domainFactories.createCoordinateBuilders(context).plane(id,options),
-    graph: (id,data,options) => domainFactories.createGraphBuilders(context,algorithms).graph(id,data,options),
-    collection: (id,items,options) => domainFactories.createCollectionBuilders(context).collection(id,items,options),
-    compactQueue: (id,items,options) => domainFactories.createCompactQueueBuilders(context).compactQueue(id,items,options),
+    sampledState: options => factories.createSampledState(options),
+    plane: (id,options) => factories.createCoordinateBuilders(context).plane(id,options),
+    graph: (id,data,options) => factories.createGraphBuilders(context,algorithms).graph(id,data,options),
+    collection: (id,items,options) => factories.createCollectionBuilders(context).collection(id,items,options),
+    compactQueue: (id,items,options) => factories.createCompactQueueBuilders(context).compactQueue(id,items,options),
     dijkstra: (data,source) => algorithms.dijkstra(data,source),
     behavior: (target, behavior) => {
       descendants(target.id);
-      behaviors.push({ target: target.id, behavior: clone(behavior) });
+      const spec = clone(behavior);
+      if (behavior && behavior.type === 'drag' && (behavior.control !== undefined || behavior.along !== undefined)) {
+        // A handle drives a reactive slider; the compiled declaration stores its ID.
+        const id = typeof behavior.control === 'string' ? behavior.control : behavior.control?.id;
+        const slider = controls.find(c => c.id === id);
+        if (!slider?.reactive) throw new Error("drag control requires a reactive slider handle (s.slider(id, { reactive: true, ... })) declared earlier");
+        const along = behavior.along;
+        if (!along || !Array.isArray(along.from) || !Array.isArray(along.to)) throw new Error("drag control requires along: { from: [x, y, z], to: [x, y, z] }");
+        if (groups.has(target.id)) throw new Error('A drag control handle must be a top-level element, not a group child');
+        Object.assign(spec, { control: id, along: { from: vector(along.from), to: vector(along.to) } });
+      }
+      behaviors.push({ target: target.id, behavior: spec });
     },
     attach: (target, source, spec = {}) => {
       descendants(target.id); descendants(source.id);
-      bindings.push({ type: "attach", target: target.id, source: source.id, ...(spec.anchor !== undefined ? {anchor:spec.anchor} : {}), ...(spec.offset ? { offset: vector(spec.offset) } : {}) });
+      if (spec.side !== undefined && !sides.includes(spec.side)) throw new Error(`side must be one of ${sides.join(', ')}`);
+      bindings.push({ type: "attach", target: target.id, source: source.id, ...(spec.anchor !== undefined ? {anchor:spec.anchor} : {}), ...(spec.offset ? { offset: vector(spec.offset) } : {}),
+        ...(spec.side !== undefined ? { side: spec.side } : {}), ...(spec.buffer !== undefined ? { buffer: finite(spec.buffer, 'buffer') } : {}) });
+    },
+    nextTo: (target, source, side = 'right', spec = {}) => context.attach(target, source, { ...spec, side }),
+    pin: (target, to, spec = {}) => {
+      descendants(target.id);
+      if (to !== 'center' && !sides.includes(to as never)) throw new Error(`pin anchor must be center or one of ${sides.join(', ')}`);
+      if (states.get(target.id)!.space !== 'screen') throw new Error("pin requires a space: 'screen' element; use nextTo or attach for world labels");
+      bindings.push({ type: 'pin', target: target.id, to, ...(spec.margin !== undefined ? { margin: finite(spec.margin, 'margin') } : {}) });
     },
     connect: (target, from, to, spec = {}) => {
       descendants(target.id); descendants(from.id); descendants(to.id);
@@ -392,7 +426,15 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     play: (actionList, timing) => {
       const duration = finite(timing.duration, "duration");
       if (duration < 0) throw new Error("Animation duration must be nonnegative");
-      const actions = Array.isArray(actionList) ? actionList : [actionList];
+      const actions = (Array.isArray(actionList) ? actionList : [actionList]).map(action => {
+        if (!action?.shortest) return action;
+        // Replace the target with the equivalent angle nearest the current one.
+        const { shortest: _shortest, ...rest } = action, target = (action.properties as Partial<ElementState>)?.rotation;
+        const current = states.get(action.ids[0])?.rotation;
+        if (!target || !current || action.ids.length !== 1) return rest;
+        const turn = (to: number, from: number) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from));
+        return { ...rest, properties: { ...action.properties, rotation: target.map((v, i) => turn(v, current[i])) as Vec3 } };
+      });
       const writes = new Set<string>();
       for (const action of actions) {
         if (action.type === "camera" && action.view !== undefined && !viewCameras.has(action.view)) throw new Error(`Unknown camera view: ${action.view}`);

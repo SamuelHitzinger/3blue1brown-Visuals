@@ -1,4 +1,4 @@
-import type {NucleicTranslationProps,NucleicTranslationResult} from './nucleic-translation-types.js';
+import type {NucleicTranslationProps,NucleicTranslationResult} from './nucleic-types.js';
 import type {Vec3} from './types.js';
 /** Self-contained factory for identical host and QuickJS absolute-time evaluation. */
 export function createNucleicTranslationBuilders(){

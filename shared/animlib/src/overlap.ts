@@ -4,6 +4,7 @@ import { paletteResolver } from './palette.js';
 import { buildDrawItems } from './render-geometry.js';
 import { SpatialFrame } from './spatial.js';
 import { evaluateScene } from './timeline.js';
+import { bindingSources } from './bindings.js';
 import type { CompiledScene, Frame, OverlapBounds, OverlapDiagnostic, OverlapOptions, SceneOverlapOptions, SceneOverlapSample, Vec2, Vec3 } from './types.js';
 
 interface Primitive { points: Vec2[]; bounds: OverlapBounds; }
@@ -108,8 +109,7 @@ function animatingElements(scene: CompiledScene, frame: Frame, time: number): Se
     for (const child of element.geometry.children ?? []) dependsOn(child, element.id);
   }
   for (const binding of scene.bindings ?? []) {
-    const sources = binding.type === 'attach' ? [binding.source] : [binding.from, binding.to];
-    for (const source of sources) dependsOn(binding.target, source);
+    for (const source of bindingSources(binding)) dependsOn(binding.target, source);
   }
   for (const track of scene.tracks) {
     // Half-open intervals include the first animation frame but allow the settled endpoint.

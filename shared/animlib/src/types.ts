@@ -1,36 +1,29 @@
-import type { SampledState, SampledStateOptions } from './diagrams/sampled-state-types.js';
-export type * from './diagrams/sampled-state-types.js';
-import type { NucleicDuplexProps, NucleicDuplexResult, NucleicTranscriptProps, NucleicTranscriptResult } from './nucleic-types.js';
-import type { NucleicSpliceProps, NucleicSpliceResult, NucleicThreadProps, NucleicThreadResult } from './nucleic-processing-types.js';
-export type * from './nucleic-processing-types.js';
-import type { NucleicTranscriptionCycleProps, NucleicTranscriptionCycleResult } from './nucleic-transcription-cycle-types.js';
-export type * from './nucleic-transcription-cycle-types.js';
-import type { NucleicTranslationProps, NucleicTranslationResult } from './nucleic-translation-types.js';
-export type * from './nucleic-translation-types.js';
+import type {
+  SampledState, SampledStateOptions, PlaneOptions, CoordinatePlane, GraphData, GraphOptions, GraphDiagram,
+  SearchTrace, CollectionItem, CollectionOptions, CollectionDiagram, CompactQueueOptions, CompactQueueDiagram,
+} from './diagrams/types.js';
+export type * from './diagrams/types.js';
+import type {
+  NucleicDuplexProps, NucleicDuplexResult, NucleicTranscriptProps, NucleicTranscriptResult, NucleicSpliceProps,
+  NucleicSpliceResult, NucleicThreadProps, NucleicThreadResult, NucleicTranscriptionCycleProps,
+  NucleicTranscriptionCycleResult, NucleicTranslationProps, NucleicTranslationResult,
+} from './nucleic-types.js';
+export type * from './nucleic-types.js';
 import type { PeptideSpec, PeptidePose } from './peptide-types.js';
 export type * from './peptide-types.js';
-export type * from './nucleic-types.js';
 export type * from './molecular-structure-types.js';
 import type { ModelAsset, ModelMetadata, ModelProps, ModelHandle, ModelReference } from './model-types.js';
 export type * from './model-types.js';
-import type { ExplanatoryGeometry, ScalarColors } from "./explanatory-types.js";
+import type { ExplanatoryGeometry, ScalarColors } from './explanatory-types.js';
 import type { AssetGeometryRef, AssetGeometryResolver, AssetRegistry, AssetDescriptor, ModelAssetDescriptor, ImageProps, ImageTexture } from './asset-types.js';
 export type * from './asset-types.js';
 export type { ClipPlane, MeshOutline, ScalarRamp, ScalarColors, SurfaceScalar, ExplanatoryGeometry } from "./explanatory-types.js";
-import type { Color, PaletteColor } from "./palette.js";
-import type { SurfaceProps, ParametricSurfaceProps } from "./surface-types.js";
-import type { BoxProps, CylinderProps, ConeProps, TorusProps, TubeProps } from "./solid-types.js";
+import type { Color, PaletteColor } from './palette.js';
+import type { SurfaceProps, ParametricSurfaceProps } from './surface-types.js';
+import type { BoxProps, CylinderProps, ConeProps, TorusProps, TubeProps } from './solid-types.js';
 import type { MoleculeProps } from './molecule-types.js';
 import type { MolecularBackboneProps, MolecularBackboneResult, ArticulatedChainSpec } from './molecular-backbone-types.js';
-import type { PlaneOptions, CoordinatePlane } from './diagrams/coordinate-types.js';
-import type { GraphData, GraphOptions, GraphDiagram, SearchTrace } from './diagrams/graph-types.js';
-import type { CollectionItem, CollectionOptions, CollectionDiagram } from './diagrams/collection-types.js';
-import type { CompactQueueOptions, CompactQueueDiagram } from './diagrams/compact-queue-types.js';
-export type * from './diagrams/compact-queue-types.js';
 export type * from './molecular-backbone-types.js';
-export type * from './diagrams/coordinate-types.js';
-export type * from './diagrams/graph-types.js';
-export type * from './diagrams/collection-types.js';
 export type * from './molecule-types.js';
 export type { Color, PaletteColor } from "./palette.js";
 export type { SurfaceProps, ParametricSurfaceProps } from "./surface-types.js";
@@ -40,7 +33,8 @@ export type Vec2 = [number, number];
 export type Vec3 = [number, number, number];
 export type Position = Vec2 | Vec3;
 export type Mode = "2d" | "3d";
-export type Ease = "linear" | "smooth" | "in" | "out";
+/** smooth = smoothstep; smoother = smootherstep; rushInto/rushFrom end/start at full speed; overshoot passes the target and settles back. */
+export type Ease = "linear" | "smooth" | "in" | "out" | "smoother" | "rushInto" | "rushFrom" | "overshoot";
 export type ControlValue = number | boolean | string;
 
 /** Immutable host-owned palette. Scene code cannot replace or disable it. */
@@ -51,7 +45,9 @@ export interface ColorPalette {
 }
 
 /** A named color, optionally with separate alpha; arbitrary CSS is not accepted. */
-export type ColorValue = Color | { readonly color: PaletteColor; readonly opacity: number };
+export type ColorValue = Color | { readonly color: PaletteColor; readonly opacity: number } | ColorBlend;
+/** Evaluated frames only: an in-progress fill/stroke transition, mixed in OKLab at draw time. Not authorable. */
+export interface ColorBlend { readonly color: PaletteColor; readonly mix: PaletteColor; readonly amount: number; readonly opacity?: number }
 
 /** Two palette colors mixed by a deterministic, object-space 3D pattern. */
 export interface ProceduralTexture {
@@ -273,6 +269,8 @@ export interface AnimationAction {
   /** Camera region; omitted for the main scene camera. */
   view?: string;
   fromOpacity?: number;
+  /** Builder-only: resolved into an equivalent target rotation before compilation. */
+  shortest?: boolean;
   values?: Record<string, number>;
 }
 
@@ -355,12 +353,22 @@ export type BehaviorSpec =
       /** World-space limits on the target origin during a gesture; choose a fixed plane or axis. */
       bounds?: { min: Vec3; max: Vec3 };
       /** Ordered world-space polyline on the selected fixed plane. Mutually exclusive with bounds/axis. */
-      path?: { points: Vec3[]; closed?: boolean } }
+      path?: { points: Vec3[]; closed?: boolean };
+      /** Reactive slider driven by this handle (a handle or its ID); requires `along`. Compiled as the ID. */
+      control?: string | SliderHandle;
+      /** Segment mapped linearly onto the control's [min, max], in the handle's coordinate space. */
+      along?: { from: Position; to: Position } }
   | { type: "spring"; stiffness?: number; damping?: number }
   | { type: "custom"; name: string; options?: JsonValue };
 export interface BehaviorDeclaration { target: string; behavior: BehaviorSpec; }
+/** Layout direction in the XY plane; `pin` also accepts `center`. */
+export type Side = 'up' | 'down' | 'left' | 'right' | 'upLeft' | 'upRight' | 'downLeft' | 'downRight';
+export type ScreenAnchor = Side | 'center';
 export type BindingDeclaration =
-  | { type: "attach"; target: string; source: string; anchor?: 'origin' | 'midpoint'; offset?: Vec3 }
+  | { type: "attach"; target: string; source: string; anchor?: 'origin' | 'midpoint'; offset?: Vec3;
+      /** Place the target's bounds beside the source's bounds (Manim next_to), `buffer` apart. */
+      side?: Side; buffer?: number }
+  | { type: "pin"; target: string; to: ScreenAnchor; margin?: number }
   | { type: "connect"; target: string; from: string; to: string; endpoints?: "center" | "surface" | "bounds"; offset?: number };
 export interface Ray { origin: Vec3; direction: Vec3; }
 export interface InteractionSnapshot {
@@ -474,7 +482,8 @@ export interface ElementHandle {
   readonly id: string;
   animate(properties: Omit<ElementStyle, "space" | "billboard" | "billboardOffset" | "strokeProfile" | "castShadow" | "dashArray">): AnimationAction;
   moveTo(position: Position): AnimationAction;
-  rotateTo(rotation: Position | number): AnimationAction;
+  /** `shortest` turns each angle by its equivalent change within [-PI, PI]. */
+  rotateTo(rotation: Position | number, options?: { shortest?: boolean }): AnimationAction;
   scaleTo(scale: number): AnimationAction;
   /** New elements start hidden when this is their first scheduled opacity animation. */
   fadeIn(): AnimationAction;
@@ -529,7 +538,11 @@ export interface SceneContext {
   validateGroup(children: readonly ElementHandle[], newIds?: readonly string[]): void;
   group(id: string, children: ElementHandle[], options?: { isolated?: boolean; castShadow?: boolean }): ElementHandle;
   behavior(target: ElementHandle, behavior: BehaviorSpec): void;
-  attach(target: ElementHandle, source: ElementHandle, options?: { anchor?: 'origin' | 'midpoint'; offset?: Position }): void;
+  attach(target: ElementHandle, source: ElementHandle, options?: { anchor?: 'origin' | 'midpoint'; offset?: Position; side?: Side; buffer?: number }): void;
+  /** attach(target, source, { side, buffer }): keep target's bounds beside source's bounds. */
+  nextTo(target: ElementHandle, source: ElementHandle, side?: Side, options?: { buffer?: number; offset?: Position }): void;
+  /** Keep a screen-space element at a safe-area anchor of the canvas, clear of the reserved top/bottom 12%. */
+  pin(target: ElementHandle, to: ScreenAnchor, options?: { margin?: number }): void;
   connect(target: ElementHandle, from: ElementHandle, to: ElementHandle, options?: { endpoints?: "center" | "surface" | "bounds"; offset?: number }): void;
   play(actions: AnimationAction | AnimationAction[], options: { duration: number; ease?: Ease }): void;
   wait(seconds: number): void;

@@ -136,7 +136,6 @@ This changes the previous automatic-parent-overlay default; pass
 declared with behaviors, and the player owns pointer capture and frame scheduling.
 Open the demo at `http://localhost:5173/?interactive` for positioned controls and
 two independently rotatable 3D views.
-Open `/behaviors.html` for a canvas-only drag/spring/binding/compositing example.
 
 ## 2. The host interface
 
@@ -434,6 +433,15 @@ This describes fade-in at `0–0.5`, simultaneous movement and fade-out at
 and easing. Initially, nested scheduling and different per-animation start times
 are unnecessary public concepts.
 
+`ease` defaults to `"smooth"` (smoothstep). Others: `"linear"`, `"in"`/`"out"`
+(quadratic), `"smoother"` (smootherstep: gentler starts and stops, good for
+camera-like glides), `"rushInto"` (eases in, arrives at full speed),
+`"rushFrom"` (leaves at full speed, eases out), and `"overshoot"` (passes about
+10% beyond the target and settles back, for a lively arrival). Every ease ends
+exactly on its target. Overshoot applies only to position, rotation, scale
+(never below zero) and viewport offset; colors, opacity, strokes, morphs,
+counters and cameras simply settle.
+
 Durations must be finite and nonnegative. Conflicting writes to the same property
 in one `play` produce a diagnostic. Two animations may affect different properties
 of the same object in parallel.
@@ -707,8 +715,6 @@ The material model uses the renderer's camera-relative directional light and a
 procedural studio reflection approximation. It does not reflect other scene
 objects. Scene lighting can override its ambient and directional contributions. Procedural materials do not provide environment maps, video textures,
 image normal/bump maps, displacement, physically based material guarantees, or bloom.
-Try the **Textures** study in `/spatial.html` for pattern, palette,
-frequency, seed, bump strength, metalness, roughness, highlight, and emission controls.
 
 ### Function and parametric surfaces
 
@@ -954,11 +960,13 @@ scenes can retrieve them and preserve their relationships.
 | Independent geometry, such as an axis or reference mark | `s.line`, `s.arrow`, `s.path`; `line3D`/`arrow3D` for round shafts | Authored points. Creating a segment does not associate it with nearby objects. |
 | A bond, graph edge, or arrow joining two objects | Create a line/arrow, then `s.connect(segment, from, to)` | Endpoints follow both sources every frame, even during authored motion. Their distance may change. |
 | A label following an object's center | `s.attach(label, object, { offset })` | Position with a world-space offset. It does not inherit the source's rotation or scale. |
+| A label beside an object, or a title/caption in a safe screen corner | `s.nextTo(label, object, 'up')`, `s.pin(title, 'upLeft')` | Measured spacing that follows the object's bounds; screen anchors clear of overlay bands. |
 | Parts moving as one rigid object | `s.group`, then group `moveTo`/`rotateTo` | Relative distances, while child positions and scale stay fixed. `scaleTo` deliberately changes size and distances. |
 | A chain bending while each link keeps its length | Nested groups with origins at joints and fixed local offsets; `rotateTo` on joints | Segment lengths throughout interpolation. The author supplies the hierarchy and joint angles. |
 | Independent translation or style changes | `moveTo` or `animate` | Interpolated properties, without inferring relationships to other objects. |
 | An intentional change of shape | `morphTo` | Object identity and supported geometric correspondence, not physical constraints such as length or rigidity. |
 | Viewer dragging, bounded handles, path-following, or spring return | `s.behavior` with `drag` or `spring` | Live presentation behavior. A spring returns toward an authored target; it is not a distance constraint between objects. |
+| A draggable handle that changes a parameter and rebuilds dependent geometry | `drag` with `control` and `along` plus `s.bind` on a reactive slider | The slider value; the handle and every binding follow it. |
 
 For a semantic connection, prefer `connect` even if its sources are initially
 still. Animate the sources instead of independently moving or replacing the
@@ -976,6 +984,47 @@ tail; a folding chain should rotate about its joints. Neither a geometry morph
 nor smoother easing enforces those constraints. Animlib has no built-in
 fixed-distance chain solver or generated per-frame callback API. See the
 [chain handoff example](#example-a-chain-that-folds-in-a-later-scene).
+
+### Label placement and safe areas
+
+Place labels relative to what they name instead of guessing coordinates. Both
+helpers are live bindings measured from painted bounds every frame, so they keep
+their spacing while the referent moves, morphs, scales or fades in.
+
+```js scene
+export default scene({}, s => {
+  const square = s.rectangle('square', { width: 2, height: 2, fill: Color.BLUE_E });
+  const side = s.latex('side', { tex: 'a', fontSize: 0.5 });
+  const area = s.latex('area', { tex: 'a^2', fontSize: 0.5 });
+  s.nextTo(side, square, 'down');                  // below, centered, 0.25 apart
+  s.nextTo(area, square, 'right', { buffer: 0.4 });
+  const title = s.text('title', { text: 'Area of a square', space: 'screen', fontSize: 28 });
+  s.pin(title, 'upLeft');                          // top-left of the safe area
+  s.play(square.scaleTo(1.5), { duration: 2 });    // labels keep their gaps
+});
+```
+
+`s.nextTo(label, target, side = 'right', { buffer, offset })` keeps the label's
+bounding box beside the target's box, centered on the other axis (Manim's
+`next_to`). It is shorthand for `s.attach(label, target, { side, buffer })`.
+Sides are `'up'`, `'down'`, `'left'`, `'right'`, `'upLeft'`, `'upRight'`,
+`'downLeft'` and `'downRight'`; diagonals clear both edges. `buffer` is the gap
+(default 0.25 world units, 12 pixels for screen elements); an optional `offset`
+is added afterwards. Boxes are measured in the XY plane of the shared
+coordinate space, including group descendants and invisible elements; for
+labels on 3D objects seen at an angle, prefer `attach` with an offset.
+
+`s.pin(element, anchor, { margin })` keeps a `space: 'screen'` element (text,
+LaTeX, a legend group) at one of nine safe-area anchors: `'upLeft'`, `'up'`,
+`'upRight'`, `'left'`, `'center'`, `'right'`, `'downLeft'`, `'down'`,
+`'downRight'`. The element's box is aligned inside the anchor with `margin`
+pixels (default 24). Top and bottom anchors sit inside the middle 76% of the
+canvas height, clear of the top/bottom 12% bands reserved for player overlays,
+on any aspect ratio. Pins require main-canvas (not view) screen elements.
+
+Both are bindings: they own the element's position (pins also own
+`viewportOffset`), so do not also `attach`, `moveTo`, or drag it. Animate the
+target instead, or fade the label itself.
 
 ### Fading a composed object
 
@@ -1117,6 +1166,41 @@ first `play`/`wait` for clarity; they apply throughout the bound target's lifeti
 in that scene, rather than starting at the builder's current cursor. Matching
 incoming geometry and binding parameters prevents a snap at time zero.
 
+#### Dragging a handle to drive a slider
+
+For "drag this point and watch the construction rebuild", let a handle drive a
+reactive slider. Dragging projects the pointer onto the segment `along.from` →
+`along.to`, maps it linearly onto the slider's `[min, max]` (clamped, snapped to
+`step`), and sets the slider, which reruns every `s.bind` that depends on it. The
+link is two-way: the handle always sits at the slider's value, so the overlay
+slider, `player.setControl`, and the default value all move it too.
+
+```js scene
+export default scene({}, s => {
+  const split = s.slider('split', { label: 'Split', reactive: true, default: 0.4, min: 0, max: 1, step: 0.01 });
+  const left = s.line('left', { points: [[-3, 0], [0, 0]], stroke: Color.BLUE, strokeWidth: 0.08 });
+  const right = s.line('right', { points: [[0, 0], [3, 0]], stroke: Color.YELLOW, strokeWidth: 0.08 });
+  const handle = s.circle('handle', { radius: 0.18, fill: Color.WHITE });
+  const label = s.latex('ratio', { tex: '\\tfrac{a}{a+b}', fontSize: 0.45 });
+  s.attach(label, handle, { offset: [0, 0.6, 0] });
+  s.behavior(handle, { type: 'drag', control: split, along: { from: [-3, 0], to: [3, 0] } });
+  s.bind(left, [split], p => ({ points: [[-3, 0], [-3 + 6 * p, 0]] }));
+  s.bind(right, [split], p => ({ points: [[-3 + 6 * p, 0], [3, 0]] }));
+  s.wait(6);
+});
+```
+
+`control` is the reactive slider handle (or its ID) and must be declared first.
+`along` is required and uses the handle's coordinate space (world units, or
+pixels for `space: 'screen'`); `from` is the slider's `min`, `to` its `max`.
+Do not combine it with `plane`, `axis`, `bounds`, `path` or `spring`. The slider
+owns the handle's position: the handle must be a top-level element (not a group
+child), and neither `animate`/`moveTo` nor a reactive binding may move it.
+Attach labels to it, `connect` lines to it, or bind other geometry to the slider.
+Pick a hit-testable handle (circle, sphere, rectangle or mesh) large enough to grab.
+Arrow keys step a focused handle. It works while paused and on the held final
+frame; headless frames and handoffs place the handle at the slider's value.
+
 #### Custom behaviors
 
 Register trusted host implementations by name. Generated scene code still contains
@@ -1213,6 +1297,15 @@ stroke, stroke width, and viewport offset. Geometry changes use `morphTo`,
 fixed-topology `s.deform`, or the supported reactive properties below; construction
 parameters are not ordinary animation properties. Elements also expose `moveTo`,
 `rotateTo`, `scaleTo`, `fadeIn`, `fadeOut`, and `countTo` for named formula numbers.
+`rotateTo(angle, { shortest: true })` turns by the equivalent angle nearest the
+current one (each Euler component's change wrapped into [-π, π]), so going from
+0.2 to 2π − 0.2 rotates 0.4 backwards instead of almost a full turn. Without it,
+the literal angle difference is animated, which keeps deliberate full spins.
+
+Fill and stroke changes between two different palette tokens blend smoothly in
+the perceptual OKLab space; frames mid-transition carry a temporary blend of the
+two tokens and the endpoints stay exact tokens. Fades to or from `Color.NONE`
+keep the color and change only its opacity.
 
 ```js
 s.play(dot.animate({ scale: 1.5, fill: Color.WHITE }), { duration: 0.6 });
@@ -3750,7 +3843,6 @@ are future additions. Agent inspection, browser previews, and native visual revi
 receive the same published model assets; isolated renderers decode verified bytes
 without fetching external URLs.
 
-Open `/model-viewer.html` in the demo to import a local GLB, orbit, highlight named
-parts, and replay rotation. `/models.html` runs focused WebGL2/WebGPU browser
+`/models.html` runs focused WebGL2/WebGPU browser
 checks; `npm --workspace animlib run test:gpu` includes native Vulkan model pixel
 checks when the browser has no WebGPU adapter.

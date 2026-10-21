@@ -1,5 +1,5 @@
 import type { Vec3 } from '../types.js';
-import type { SampledState, SampledStateOptions } from './sampled-state-types.js';
+import type { SampledState, SampledStateOptions } from './types.js';
 
 /** Pure, self-contained factory installed verbatim in the scene VM. */
 export function createSampledState(options:SampledStateOptions):SampledState {

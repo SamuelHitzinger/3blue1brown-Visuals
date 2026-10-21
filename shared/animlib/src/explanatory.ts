@@ -38,7 +38,7 @@ function polygonClip(poly: Corner[], plane: ClipPlane, epsilon: number): Corner[
   return output;
 }
 const fan = (poly: Corner[]) => poly.slice(2).flatMap((c,i)=>[poly[0],poly[i+1],c]);
-export function clipTriangles(corners: Corner[], planes: ClipPlane[], epsilon=meshEpsilon(corners)): Corner[] {
+function clipTriangles(corners: Corner[], planes: ClipPlane[], epsilon=meshEpsilon(corners)): Corner[] {
   let result = corners;
   for (const plane of planes) {
     const next: Corner[]=[];

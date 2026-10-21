@@ -1,26 +1,11 @@
-import { createSampledState } from './diagrams/sampled-state.js';
-import { createNucleicBuilders } from './nucleic-structures.js';
-import { createNucleicProcessingBuilders } from './nucleic-processing.js';
-import { createNucleicTranscriptionCycleBuilders } from './nucleic-transcription-cycle.js';
-import { createNucleicTranslationBuilders } from './nucleic-translation.js';
-import { createPeptideBuilders } from './peptide-motion.js';
 import { validateImageGeometry } from "./image-validation.js";
 import { validateModelMetadata } from './model-metadata.js';
 import { validateSurfaceAppearance } from "./appearance-validation.js";
 import { parse } from "acorn";
 import { getQuickJS } from "quickjs-emscripten";
-import { buildScene } from "./runtime.js";
-import { createSurfaceBuilders } from "./surfaces.js";
-import { createSolidBuilders } from "./solids.js";
-import { createMoleculeBuilders } from './molecules.js';
-import { createAssetBuilders } from './asset-builders.js';
+import { buildScene, domainFactories, meshFactories } from "./runtime.js";
 import { catalogImage, catalogPart, validateAssetCatalog } from './asset-catalog.js';
 import type { AssetDescriptor } from './asset-types.js';
-import { createMolecularBackboneBuilders } from './molecular-backbone.js';
-import { createCoordinateBuilders } from './diagrams/coordinates.js';
-import { createGraphAlgorithms, createGraphBuilders } from './diagrams/graphs.js';
-import { createCollectionBuilders } from './diagrams/collections.js';
-import { createCompactQueueBuilders } from './diagrams/compact-queue.js';
 import { validateLighting } from "./lighting.js";
 import { validatePath } from "./path.js";
 import { validatePathStroke } from './path-stroke.js';
@@ -28,11 +13,17 @@ import { Color, enforceScenePalette, paletteResolver, validateColor } from "./pa
 import type { CameraState, CompileInput, CompiledScene, ControlValue, Diagnostic, ElementState, Geometry, ReactiveUpdate } from "./types.js";
 import { mergeReactiveUpdates, validateReactiveBindings } from './reactive.js';
 import {normalizeFocus} from './depth-focus.js';
+import { numberFormat } from './number-format.js';
+
+/** Source for a frozen object of self-contained factories, evaluated inside the sandbox. */
+const installed = (factories: Record<string, (...args: never[]) => unknown>): string =>
+  `Object.freeze({${Object.entries(factories).map(([name, factory]) => `${name}:${factory.toString()}`).join(',')}})`;
 
 export class SceneCompileError extends Error {
   constructor(public diagnostic: Diagnostic) { super(diagnostic.message); this.name = "SceneCompileError"; }
 }
 
+const sides: readonly string[] = ['up', 'down', 'left', 'right', 'upLeft', 'upRight', 'downLeft', 'downRight'];
 const kinds = new Set(["circle", "sphere", "rectangle", "path", "line", "arrow", "text", "latex", "mesh", "group", "model"]);
 function check(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -64,9 +55,8 @@ function geometry(g: Geometry, catalog: AssetDescriptor[] = []) {
   if (g.kind === "text") check(typeof g.text === "string", "Text requires a string");
   if (g.kind === "latex") check(typeof g.tex === "string", "LaTeX requires a tex string");
   if (g.anchor !== undefined) check(g.kind === "latex" && typeof g.anchor === "string" && /^[A-Za-z][A-Za-z0-9_-]*$/.test(g.anchor), "Invalid LaTeX anchor");
-  if (g.numberFormat !== undefined) check(g.kind === "latex" && g.numberFormat && typeof g.numberFormat === "object" && !Array.isArray(g.numberFormat), "Invalid numeric format");
-  const decimals = g.numberFormat?.decimals === undefined ? 2 : g.numberFormat.decimals, digits = g.numberFormat?.digits === undefined ? 1 : g.numberFormat.digits;
-  check(Number.isInteger(decimals) && decimals >= 0 && decimals <= 4 && Number.isInteger(digits) && digits >= 1 && digits <= 6, "Numeric format requires decimals 0–4 and digits 1–6");
+  if (g.numberFormat !== undefined) check(g.kind === "latex", "Invalid numeric format");
+  const { decimals, digits } = numberFormat(g.numberFormat);
   if (g.numbers !== undefined) {
     check(g.kind === "latex" && g.numbers && typeof g.numbers === "object" && !Array.isArray(g.numbers) && Object.keys(g.numbers).length <= 100, "Invalid numeric slots");
     for (const [id,value] of Object.entries(g.numbers)) {
@@ -234,6 +224,17 @@ export function validateCompiledScene(scene: CompiledScene, catalog: AssetDescri
           check(Math.hypot(...a.map((v,j)=>v-next[j]))>1e-6, 'Drag path segments must have nonzero length; do not repeat the closing point');
         }
       }
+      if (b.control !== undefined || b.along !== undefined) {
+        const c = Array.isArray(scene.controls) ? scene.controls.find(c => c?.id === b.control) : undefined;
+        check(typeof b.control === 'string' && c?.kind === 'slider' && c.reactive === true, 'Drag control requires a reactive slider');
+        check(b.along && typeof b.along === 'object', 'Drag control requires along');
+        vec(b.along.from, 'drag along'); vec(b.along.to, 'drag along');
+        check(Math.hypot(...b.along.from.map((v,i)=>v-b.along!.to[i]!)) > 1e-6, 'Drag along must have nonzero length');
+        check(b.plane === undefined && b.axis === undefined && b.bounds === undefined && b.path === undefined, 'A drag control uses along instead of plane, axis, bounds or path');
+        check(!scene.behaviors!.some(o => o.target === target && o.behavior?.type === 'spring'), 'A drag control handle cannot also spring');
+        check(![...all.values()].some(e => e.geometry.children?.includes(target)), 'A drag control handle must be a top-level element');
+        check(!(Array.isArray(scene.tracks) && scene.tracks.some(t => t?.action?.ids?.includes(target) && Object.hasOwn(t.action.properties ?? {}, 'position'))), 'A drag control owns its handle position; do not animate it');
+      }
     } else if (b.type === "spring") {
       for (const k of ["stiffness", "damping"] as const) if (b[k] !== undefined) { number(b[k], k); check(b[k]! > 0 && b[k]! <= 1000, `Invalid spring ${k}`); }
     } else {
@@ -247,15 +248,22 @@ export function validateCompiledScene(scene: CompiledScene, catalog: AssetDescri
   for (const e of all.values()) for (const id of e.geometry.children ?? []) dependencies.set(id, [e.id]);
   const bound = new Set<string>();
   for (const b of scene.bindings ?? []) {
-    check(b && ["attach", "connect"].includes(b.type) && all.has(b.target), "Invalid binding");
+    check(b && ["attach", "connect", "pin"].includes(b.type) && all.has(b.target), "Invalid binding");
     check(!bound.has(b.target), "An element can have only one binding"); bound.add(b.target);
     const target = all.get(b.target)!;
-    const sources = b.type === "attach" ? [b.source] : [b.from, b.to];
+    const sources = b.type === "attach" ? [b.source] : b.type === "connect" ? [b.from, b.to] : [];
     for (const id of sources) check(all.has(id) && all.get(id)!.view === target.view && all.get(id)!.space === target.space, "Bindings require existing elements in the same view and space");
     if (b.type === "attach") {
       if (b.offset !== undefined) vec(b.offset, "attachment offset");
       check(b.anchor===undefined || b.anchor==='origin' || b.anchor==='midpoint', 'Invalid attachment anchor');
       if(b.anchor==='midpoint') check(['line','arrow'].includes(all.get(b.source)!.geometry.kind), 'Midpoint attachment requires a line or arrow');
+      check(b.side === undefined || sides.includes(b.side) && b.anchor === undefined, 'Invalid attachment side (sides cannot combine with an anchor)');
+      if (b.buffer !== undefined) { number(b.buffer, 'attachment buffer'); check(b.buffer >= 0, 'Attachment buffer must be nonnegative'); }
+    }
+    else if (b.type === "pin") {
+      check(b.to === 'center' || sides.includes(b.to), 'Invalid pin anchor');
+      check(target.space === 'screen' && target.view === undefined, "pin requires a screen-space element outside views");
+      if (b.margin !== undefined) { number(b.margin, 'pin margin'); check(b.margin >= 0, 'Pin margin must be nonnegative'); }
     }
     else {
       check(["line", "arrow"].includes(target.geometry.kind), "Connect requires a line or arrow");
@@ -297,7 +305,7 @@ export function validateCompiledScene(scene: CompiledScene, catalog: AssetDescri
   for (const track of scene.tracks) {
     number(track.start, "track start"); number(track.duration, "track duration");
     check(track.start >= 0 && track.duration >= 0 && track.start + track.duration <= scene.duration + 1e-6, "Track outside scene duration");
-    check(["linear", "smooth", "in", "out"].includes(track.ease), "Invalid easing");
+    check(["linear", "smooth", "in", "out", "smoother", "rushInto", "rushFrom", "overshoot"].includes(track.ease), "Invalid easing");
     const a = track.action;
     check(a && ["camera", "animate", "morph", "numbers"].includes(a.type) && Array.isArray(a.ids) && a.ids.length <= 2000, "Invalid animation action");
     if (a.type === "camera") {
@@ -392,8 +400,8 @@ export async function createSceneProgram(source: string, input: CompileInput = {
       const Color = __tokens(${JSON.stringify(Color)});
       const palette = Object.freeze({ ...__input.palette, colors: __tokens(Object.fromEntries(Object.keys(__input.palette.colors).map(name => [name, name]))) });
       const __buildScene = ${buildScene.toString()};
-      const __meshBuilders = Object.freeze({ ...(${createSurfaceBuilders.toString()})(), ...(${createSolidBuilders.toString()})(), ...(${createMoleculeBuilders.toString()})() });
-      const __domainFactories = Object.freeze({createCompactQueueBuilders:${createCompactQueueBuilders.toString()},createNucleicTranslationBuilders:${createNucleicTranslationBuilders.toString()},createNucleicTranscriptionCycleBuilders:${createNucleicTranscriptionCycleBuilders.toString()},createNucleicProcessingBuilders:${createNucleicProcessingBuilders.toString()},createPeptideBuilders:${createPeptideBuilders.toString()},createSampledState:${createSampledState.toString()},createAssetBuilders:${createAssetBuilders.toString()},createCoordinateBuilders:${createCoordinateBuilders.toString()},createGraphAlgorithms:${createGraphAlgorithms.toString()},createGraphBuilders:${createGraphBuilders.toString()},createCollectionBuilders:${createCollectionBuilders.toString()},createMolecularBackboneBuilders:${createMolecularBackboneBuilders.toString()},createNucleicBuilders:${createNucleicBuilders.toString()}});
+      const __meshBuilders = Object.freeze(Object.assign({}, ...Object.values(${installed(meshFactories)}).map(create => create())));
+      const __domainFactories = ${installed(domainFactories)};
       const scene = (options, builder) => __buildScene(options, builder, __input, update => { globalThis.__animlibUpdate = update; }, __meshBuilders, __domainFactories);
       let __seed = ${JSON.stringify(input.seed ?? 1)} >>> 0;
       Math.random = () => { __seed = (__seed * 1664525 + 1013904223) >>> 0; return __seed / 4294967296; };

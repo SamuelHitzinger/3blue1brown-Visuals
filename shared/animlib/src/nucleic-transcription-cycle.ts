@@ -1,4 +1,4 @@
-import type {NucleicTranscriptionCycleProps,NucleicTranscriptionCycleResult} from './nucleic-transcription-cycle-types.js';
+import type {NucleicTranscriptionCycleProps,NucleicTranscriptionCycleResult} from './nucleic-types.js';
 import type {NucleicAnchor} from './nucleic-types.js';
 import type {Vec3} from './types.js';
 

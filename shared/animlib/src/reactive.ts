@@ -7,7 +7,7 @@ function check(value: unknown, message: string): asserts value { if (!value) thr
 const finite = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && Math.abs(value) <= 1e6;
 
 /** Validate every callback result after it crosses the untrusted VM boundary. */
-export function validateReactiveProperties(properties: ReactiveProperties, target: ElementState, scene: CompiledScene): void {
+function validateReactiveProperties(properties: ReactiveProperties, target: ElementState, scene: CompiledScene): void {
   check(properties && typeof properties === 'object' && !Array.isArray(properties), 'Invalid reactive properties');
   check(Object.keys(properties).length > 0 && Object.keys(properties).every(key => keys.has(key)), 'Unsupported reactive property');
   for (const [key, value] of Object.entries(properties)) {

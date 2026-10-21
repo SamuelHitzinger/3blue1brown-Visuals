@@ -5,7 +5,7 @@ import { ASSET_LIMITS, assetCheck, assetHash, assetId, assetKeys, hashAssetBytes
 
 /** A host reader must enforce real-path containment and byteLength before reading. */
 export type AssetBlobReader = (relativePath: string, byteLength: number) => Promise<Uint8Array<ArrayBuffer>>;
-export function validateAssetPath(path: string): void {
+function validateAssetPath(path: string): void {
   assetCheck(typeof path === 'string' && path.length <= 256 && /^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(path)
     && path.split('/').every(p=>p!=='.'&&p!=='..'), 'package path escapes root or is unsupported');
 }

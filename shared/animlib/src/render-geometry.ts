@@ -8,7 +8,7 @@ import earcut from 'earcut';
 import { GeometryCache } from './cache.js';
 import { parseColor } from './palette.js';
 import type { PaletteResolver } from './palette.js';
-import type { CameraState, ColorValue, ElementState, Frame, Geometry, Material, ProceduralTexture, Vec2, Vec3 } from './types.js';
+import type { CameraState, ColorValue, ElementState, Frame, Geometry, Material, ProceduralTexture, Vec3 } from './types.js';
 import type { DrawItem, ImageBinding } from './composition.js';
 import { lerp, matchPoints, morphOutline, outline, project, rotate, vec3, strokeTriangles, sphereTriangles, tubeTriangles, coneTriangles } from './geometry.js';
 import { layoutLatex, layoutLatexGeometry } from './latex.js';

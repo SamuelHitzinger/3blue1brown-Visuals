@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {createNucleicProcessingBuilders} from '../src/nucleic-processing.js';
-import type {NucleicSpliceProps,NucleicThreadProps} from '../src/nucleic-processing-types.js';
+import type {NucleicSpliceProps,NucleicThreadProps} from '../src/nucleic-types.js';
 import type {Vec3} from '../src/types.js';
 const api=createNucleicProcessingBuilders(),dist=(a:Vec3,b:Vec3)=>Math.hypot(...a.map((v,j)=>v-b[j]));
 const splice=():NucleicSpliceProps=>({sites:Array.from({length:12},(_,i)=>({id:'r'+i,base:'A',position:[i*.5,0,0]})),intron:{start:4,end:7},initialNormal:[0,1,0],baseReach:.25,joinDistance:.5,departure:{translation:[0,3,1],axis:[0,0,1],angle:1.4}});

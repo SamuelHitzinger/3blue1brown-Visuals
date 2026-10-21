@@ -1,5 +1,5 @@
 import type { ElementHandle, ElementProps, ReactiveDependency, ReactiveProperties, SceneContext, Vec2 } from '../types.js';
-import type { CoordinateMap, CoordinatePlane, PlaneOptions } from './coordinate-types.js';
+import type { CoordinateMap, CoordinatePlane, PlaneOptions } from './types.js';
 
 /** Self-contained factory: safe to install inside the scene VM. */
 export function createCoordinateBuilders(s: SceneContext) {

@@ -7,6 +7,7 @@ import 'mathjax-full/js/input/tex/ams/AmsConfiguration.js';
 import 'mathjax-full/js/input/tex/newcommand/NewcommandConfiguration.js';
 import 'mathjax-full/js/input/tex/html/HtmlConfiguration.js';
 import { flattenSvgPath } from './path.js';
+import { numberFormat } from './number-format.js';
 export { flattenSvgPath } from './path.js';
 import type { Geometry, Vec3 } from './types.js';
 
@@ -64,9 +65,15 @@ export function rewriteParts(source:string): {tex:string; parts:Set<string>} {
 const adaptor=liteAdaptor();
 RegisterHTMLHandler(adaptor);
 const document=mathjax.document('',{InputJax:new TeX({packages:['base','ams','newcommand','html'],maxBuffer:20000}),OutputJax:new SVG({fontCache:'none'})});
+/** Bounded least-recently-used memo; cached layouts are shared and never mutated. */
+function remember<T>(map:Map<string,T>,key:string,limit:number,value?:T):T|undefined {
+  if(value===undefined){const hit=map.get(key);if(hit!==undefined){map.delete(key);map.set(key,hit);}return hit;}
+  if(map.size>=limit)map.delete(map.keys().next().value!);
+  map.set(key,value);return value;
+}
 const cache=new Map<string,LatexLayout>();
 export function layoutLatex(source:string): LatexLayout {
-  const existing=cache.get(source);if(existing)return existing;
+  const existing=remember(cache,source,256);if(existing)return existing;
   if(source.length>20000)throw new Error('LaTeX exceeds 20,000 characters.');
   const {tex,parts}=rewriteParts(source);
   const root=document.convert(tex,{display:true,em:16,ex:8,containerWidth:80*16});
@@ -102,17 +109,33 @@ export function layoutLatex(source:string): LatexLayout {
   }
   visit(svg,identity);
   const layout={paths,parts,width:box[2]/1000,height:box[3]/1000,baseline:(box[1]+box[3]/2)/1000,numericSlots};
-  if(cache.size>256)cache.delete(cache.keys().next().value!);
-  cache.set(source,layout);return layout;
+  return remember(cache,source,256,layout)!;
 }
 
+/** A formatted counter value, composed from cached single-glyph layouts. MathJax sets
+ * digits, '.' and '-' at their advance widths, so this matches a whole layout to
+ * floating-point rounding without a TeX conversion per new value. Baseline is y = 0. */
+const numberCache=new Map<string,{paths:LatexPath[]}>();
+function layoutNumber(formatted:string):{paths:LatexPath[]} {
+  const existing=remember(numberCache,formatted,4096);if(existing)return existing;
+  const paths:LatexPath[]=[];let x=0;
+  for(const character of formatted) {
+    const glyph=layoutLatex(character),dx=x+glyph.width/2;
+    for(const path of glyph.paths)paths.push({contours:path.contours.map(c=>c.map(p=>[p[0]+dx,p[1]-glyph.baseline,p[2]] as Vec3))});
+    x+=glyph.width;
+  }
+  return remember(numberCache,formatted,4096,{paths})!;
+}
+
+const geometryCache=new Map<string,LatexLayout>();
 /** Anchors a formula to an authored named part and fills stable-width numeric slots. */
 export function layoutLatexGeometry(geometry:Geometry):LatexLayout {
+  const key=JSON.stringify([geometry.tex,geometry.numbers,geometry.numberFormat,geometry.anchor]);
+  return remember(geometryCache,key,512)??remember(geometryCache,key,512,placeLatexGeometry(geometry))!;
+}
+function placeLatexGeometry(geometry:Geometry):LatexLayout {
   const source=geometry.tex??'',numbers=geometry.numbers??{};
-  const format=geometry.numberFormat;
-  if(format!==undefined&&(!format||typeof format!=='object'||Array.isArray(format)))throw new Error('Invalid numeric format');
-  const decimals=format?.decimals===undefined?2:format.decimals,digits=format?.digits===undefined?1:format.digits;
-  if(!Number.isInteger(decimals)||decimals<0||decimals>4||!Number.isInteger(digits)||digits<1||digits>6)throw new Error('Invalid numeric format');
+  const {decimals,digits}=numberFormat(geometry.numberFormat);
   const reserved=`-${'0'.repeat(digits)}${decimals?'.'+'0'.repeat(decimals):''}`;
   const used=new Set<string>();
   const template=source.replace(/\\animnum\s*\{([A-Za-z][A-Za-z0-9_-]{0,31})\}/g,(_match,id:string)=>{
@@ -133,9 +156,9 @@ export function layoutLatexGeometry(geometry:Geometry):LatexLayout {
   for(const slot of base.numericSlots) {
     const value=numbers[slot.id];
     if(!Number.isFinite(value)||Math.abs(Number(value.toFixed(decimals)))>=10**digits)throw new Error(`Numeric slot ${slot.id} exceeds its reserved digit width`);
-    const formatted=Number(value.toFixed(decimals)).toFixed(decimals),glyphs=layoutLatex(formatted),slotPoints=slot.contours.flat(),glyphPoints=glyphs.paths.flatMap(p=>p.contours.flat());
+    const formatted=Number(value.toFixed(decimals)).toFixed(decimals),glyphs=layoutNumber(formatted),slotPoints=slot.contours.flat(),glyphPoints=glyphs.paths.flatMap(p=>p.contours.flat());
     const right=Math.max(...slotPoints.map(p=>p[0])),glyphRight=Math.max(...glyphPoints.map(p=>p[0]))*slot.scale;
-    const offset:Vec3=[right-glyphRight,slot.baseline-glyphs.baseline*slot.scale,0];
+    const offset:Vec3=[right-glyphRight,slot.baseline,0];
     for(const path of glyphs.paths)paths.push({part:slot.part,contours:translate(path.contours.map(contour=>contour.map(p=>p.map(v=>v*slot.scale) as Vec3)),offset)});
   }
   return {...base,paths,baseline:base.baseline-anchor[1],numericSlots:base.numericSlots.map(slot=>({...slot,contours:translate(slot.contours,[0,0,0]),baseline:slot.baseline-anchor[1]}))};
