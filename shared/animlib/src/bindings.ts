@@ -63,6 +63,8 @@ export function applyBindings(frame: Frame, bindings: BindingDeclaration[] = [],
       const settle = (node: string) => { for (const child of space.elements.get(node)?.geometry.children ?? []) { visit(child); settle(child); } };
       settle(b.source); settle(id);
       const source = layoutBox(space, b.source), box = layoutBox(space, id);
+      // Bound descendants were placed against the target's old position; re-resolve them after it moves.
+      const reconcile = (node: string) => { for (const child of space.elements.get(node)?.geometry.children ?? []) { if (byTarget.has(child)) { done.delete(child); visit(child); } reconcile(child); } };
       if (source && box) {
         // Share the source's viewport offset (e.g. a pinned heading) so world-space gaps stay true on screen.
         const [sx, sy] = viewportOffset(space, b.source), [px, py] = viewportOffset(space, id, false);
@@ -70,6 +72,7 @@ export function applyBindings(frame: Frame, bindings: BindingDeclaration[] = [],
         const gap = b.buffer ?? (e.space === 'screen' ? 12 : 0.25);
         e.position = space.local(id, add(add(space.world(id), placement(box, signs(b.side), source.min, source.max, gap)), b.offset ?? [0, 0, 0]), true);
       }
+      reconcile(id);
     } else if (b.type === 'attach') {
       const points = space.elements.get(b.source)!.geometry.points;
       const midpoint: Vec3 = b.anchor === 'midpoint' && points?.length

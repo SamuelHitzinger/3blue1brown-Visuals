@@ -24,19 +24,20 @@ export async function prepareLesson(runner: AgentRunner, request: Parameters<Gen
   const prior = await readSaved(join(directory, "request.sha256"));
   if (prior && prior !== fingerprint) throw new AgentError("CONTEXT", "Saved generation belongs to a different request.");
   if (!prior) await atomicWrite(join(directory, "request.sha256"), fingerprint);
-  const styles = await lessonStyles(runner, request, directory, signal, capabilities.styleCatalogPath);
   const lessonPath = join(directory, 'lesson.json');
   const cached = await readSaved(lessonPath);
+  // Older versions saved script.md or started narration before lesson.json existed. Refuse them before any
+  // model call (including style routing), so they fail terminally instead of being replanned or retried.
+  if (!cached && (await readSaved(join(directory, 'script.md')) !== undefined || await readSaved(join(directory, 'narration-id')) !== undefined)) {
+    throw new AgentError('INCOMPATIBLE', 'This unfinished video was planned by an older version of Aha. Delete it and create it again.');
+  }
+  const styles = await lessonStyles(runner, request, directory, signal, capabilities.styleCatalogPath);
   let lesson: PlannedLesson;
   if (cached) {
     try { lesson = parsePlannedLesson(cached, request, styleReferenceIds(styles)); }
     catch { throw new AgentError('INCOMPATIBLE', 'This unfinished video was planned by an older version of Aha. Delete it and create it again.'); }
     logEvent('script.reused', { videoId, cached: true });
   } else {
-    // Older versions saved script.md or started narration before lesson.json existed; never replan under them.
-    if (await readSaved(join(directory, 'script.md')) !== undefined || await readSaved(join(directory, 'narration-id')) !== undefined) {
-      throw new AgentError('INCOMPATIBLE', 'This unfinished video was planned by an older version of Aha. Delete it and create it again.');
-    }
     context.onProgress?.({ stage: 'script' });
     const reviewed = await logStage({ videoId, stage: 'script' }, () => authorReviewedLesson(runner, request, directory, signal, { ...capabilities, images: context.images, videoId, styles }));
     signal.throwIfAborted();

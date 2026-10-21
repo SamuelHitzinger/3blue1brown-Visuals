@@ -97,3 +97,14 @@ describe('layout dependencies', () => {
     expect(left(childFirst)).toBeCloseTo(9.5, 6);
   });
 });
+
+describe('layout reconciliation', () => {
+  it('a bound child keeps its own placement after its bound group moves, in either declaration order', async () => {
+    const order = (first: string, second: string) => compile(`const a=s.circle('a',{radius:0.5,position:[2,0]});const b=s.circle('b',{radius:0.5,position:[8,0]});
+      const fixed=s.circle('fixed',{radius:0.5});const child=s.circle('child',{radius:0.5});const g=s.group('g',[fixed,child]);
+      ${first}${second}s.wait(1);`);
+    const groupFirst = await order(`s.nextTo(g,a,'right',{buffer:0});`, `s.nextTo(child,b,'right',{buffer:0});`);
+    const childFirst = await order(`s.nextTo(child,b,'right',{buffer:0});`, `s.nextTo(g,a,'right',{buffer:0});`);
+    for (const scene of [groupFirst, childFirst]) expect(box(evaluateScene(scene, 0), 'child').min[0]).toBeCloseTo(8.5, 6);
+  });
+});

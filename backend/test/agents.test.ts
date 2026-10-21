@@ -529,7 +529,8 @@ test.each(['script.md', 'narration-id'])('an older checkpoint (%s without lesson
   await mkdir(directory, { recursive: true });
   await writeFile(join(directory, file), file === 'script.md' ? '# Old\n\n## Beat 1\n\nContent needed: Dot.\n\nNarration: Dot.' : 'a'.repeat(64));
   let calls = 0;
-  const generator = createPiGenerator({ async run() { calls++; return '{}'; } },
+  // A routing stub that would fail proves the guard runs before any model call, including style routing.
+  const generator = createPiGenerator({ async run() { calls++; return '{}'; }, async routeStyles() { calls++; throw new Error('Routing must not run'); } },
     new NarrationService({ root: join(settings.agentDir, 'old-narration'), provider: { settings: settingsFromEnv({ ELEVENLABS_VOICE_ID: 'test' }), async synthesize() { throw new Error('unused'); } } }),
     settings.dataDir);
   await expect(generator({ title: 'Old', topic: 'Dots', documents: [] }, 0, { videoId, owner: 'shared-user', signal: new AbortController().signal }))
