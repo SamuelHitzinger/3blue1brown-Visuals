@@ -122,11 +122,11 @@ test('packet persists exact context, selected bytes/instructions and version acr
 test('scoped authoring reference removes unrelated domain recipes while retaining core APIs', async () => {
   const raw = await readFile(new URL('../../shared/animlib/docs/reference.md', import.meta.url), 'utf8');
   const ref = buildAuthoringReference(raw, { familyIds: ['spatial-geometry'] });
-  expect(ref).toContain('### Shaded meshes');
+  expect(ref).toContain('### 11.1 Meshes and shading');
   expect(ref).toContain('#### Surfaces, fields, and informative views');
   expect(ref).not.toContain('#### Graph traversal and compact frontiers');
-  expect(ref).not.toContain('### Molecular and biological animation recipes');
-  expect(ref).not.toContain('### Molecular display beads');
+  expect(ref).not.toContain('## 14. Molecular and biological scenes');
+  expect(ref).not.toContain('### 14.1 Beads: `s.molecule`');
 });
 
 test('review and repair retain selected styles, source roles and actual evidence after restart', async () => {
