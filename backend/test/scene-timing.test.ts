@@ -10,6 +10,10 @@ import type { AgentTask } from '../src/agents/runtime.js';
 import type { NarrationService } from '../src/narration/service.js';
 import type { NarrationScenePackage } from '../src/narration/types.js';
 import { savedLesson } from './helpers/lesson.js';
+import { hash } from '../src/narration/audio.js';
+
+// Fake narration packages carry the real hash of the script they were given, as the service does.
+let lastScript = '';
 
 const roots: string[] = [];
 afterEach(async () => { await Promise.all(roots.splice(0).map(root => rm(root, { recursive: true, force: true }))); });
@@ -37,8 +41,8 @@ async function fixture() {
   const directory = join(root, context.videoId); await mkdir(directory);
   await writeFile(join(directory, 'lesson.json'), savedLesson('# Dot\n\n## Beat 1\n\nContent needed: Move a dot.\n\nNarration: One dot.'));
   const audio = join(root, 'audio.wav'); await writeFile(audio, new Uint8Array([1, 2, 3]));
-  const narration = { available: true, async submit() { return { id: packet.id, status: 'complete' }; },
-    async get() { return { id: packet.id, status: 'complete' }; }, async scenePackage() { return packet; },
+  const narration = { available: true, async submit(_owner: string, script: string) { lastScript = script; return { id: packet.id, status: 'complete' }; },
+    async get() { return { id: packet.id, status: 'complete' }; }, async scenePackage() { return { ...packet, scriptHash: hash(lastScript) }; },
     async audio() { return audio; } } as unknown as NarrationService;
   return { root, context, directory, narration, request: { title: 'Dot', topic: 'One dot', documents: [] } };
 }
@@ -186,4 +190,11 @@ test('cached validation returns isolated frames and rejects changed invalid sour
   });
   await generate(f.request, 0, f.context);
   expect(JSON.parse(await readFile(join(f.directory, 'scene-0.final-frame.json'), 'utf8'))).toEqual(expected);
+});
+
+test('narration saved for a different script is never paired with the current plan', async () => {
+  const f = await fixture();
+  const stale = { ...f.narration, async scenePackage() { return { ...packet, scriptHash: 'different-script' }; } } as unknown as NarrationService;
+  const generate = createPiGenerator({ async run() { throw new Error('No scene should be authored'); } }, stale, f.root);
+  await expect(generate(f.request, 0, f.context)).rejects.toMatchObject({ code: 'INCOMPATIBLE' });
 });

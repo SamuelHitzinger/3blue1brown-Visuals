@@ -522,6 +522,21 @@ test('a saved approved lesson resumes without a new planning call, and its scene
   await narration.idle();
 });
 
+test.each(['script.md', 'narration-id'])('an older checkpoint (%s without lesson.json) is never replanned', async file => {
+  const settings = await config();
+  const videoId = crypto.randomUUID(), directory = join(settings.dataDir, videoId);
+  const { mkdir } = await import('node:fs/promises');
+  await mkdir(directory, { recursive: true });
+  await writeFile(join(directory, file), file === 'script.md' ? '# Old\n\n## Beat 1\n\nContent needed: Dot.\n\nNarration: Dot.' : 'a'.repeat(64));
+  let calls = 0;
+  const generator = createPiGenerator({ async run() { calls++; return '{}'; } },
+    new NarrationService({ root: join(settings.agentDir, 'old-narration'), provider: { settings: settingsFromEnv({ ELEVENLABS_VOICE_ID: 'test' }), async synthesize() { throw new Error('unused'); } } }),
+    settings.dataDir);
+  await expect(generator({ title: 'Old', topic: 'Dots', documents: [] }, 0, { videoId, owner: 'shared-user', signal: new AbortController().signal }))
+    .rejects.toMatchObject({ code: 'INCOMPATIBLE' });
+  expect(calls).toBe(0);
+});
+
 test('an unfinished video planned by an older version stops with an actionable message', async () => {
   const settings = await config();
   const videoId = crypto.randomUUID();

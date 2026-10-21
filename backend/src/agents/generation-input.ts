@@ -33,6 +33,10 @@ export async function prepareLesson(runner: AgentRunner, request: Parameters<Gen
     catch { throw new AgentError('INCOMPATIBLE', 'This unfinished video was planned by an older version of Aha. Delete it and create it again.'); }
     logEvent('script.reused', { videoId, cached: true });
   } else {
+    // Older versions saved script.md or started narration before lesson.json existed; never replan under them.
+    if (await readSaved(join(directory, 'script.md')) !== undefined || await readSaved(join(directory, 'narration-id')) !== undefined) {
+      throw new AgentError('INCOMPATIBLE', 'This unfinished video was planned by an older version of Aha. Delete it and create it again.');
+    }
     context.onProgress?.({ stage: 'script' });
     const reviewed = await logStage({ videoId, stage: 'script' }, () => authorReviewedLesson(runner, request, directory, signal, { ...capabilities, images: context.images, videoId, styles }));
     signal.throwIfAborted();
@@ -66,6 +70,7 @@ export async function prepareNarration(narration: NarrationService, request: Par
       while (true) {
         signal.throwIfAborted();
         const ready = await narration.scenePackage(owner, job.id, index);
+        if (ready && ready.scriptHash !== hash(markdown)) throw new AgentError('INCOMPATIBLE', 'Saved narration belongs to a different script.');
         if (ready) return ready;
         const status = await narration.get(owner, job.id);
         if (status.status === "failed" || status.status === "interrupted") throw new AgentError(status.error?.code ?? "NARRATION", "Narration is waiting for recovery.");

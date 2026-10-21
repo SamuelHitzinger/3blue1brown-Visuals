@@ -55,10 +55,13 @@ export function applyBindings(frame: Frame, bindings: BindingDeclaration[] = [],
     for (const source of bindingSources(b)) { visit(source); if (!space.elements.has(source)) { e.opacity = 0; return; } }
     if (b.type === 'pin') {
       // Viewport fractions place the anchor on any canvas; pixel bounds align the element inside the safe area.
-      const [sx, sy] = signs(b.to), margin = b.margin ?? 24, box = layoutBox(space, id);
-      e.viewportOffset = [sx / 2, sy * 0.38];
+      const [sx, sy] = signs(b.to), margin = b.margin ?? 24, box = layoutBox(space, id), [px, py] = viewportOffset(space, id, false);
+      e.viewportOffset = [sx / 2 - px, sy * 0.38 - py];
       if (box) e.position = space.local(id, add(space.world(id), placement(box, [-sx, -sy], [0, 0, 0], [0, 0, 0], margin)), true);
     } else if (b.type === 'attach' && b.side) {
+      // A group's painted bounds depend on its descendants' own bindings; resolve them before measuring.
+      const settle = (node: string) => { for (const child of space.elements.get(node)?.geometry.children ?? []) { visit(child); settle(child); } };
+      settle(b.source); settle(id);
       const source = layoutBox(space, b.source), box = layoutBox(space, id);
       if (source && box) {
         // Share the source's viewport offset (e.g. a pinned heading) so world-space gaps stay true on screen.

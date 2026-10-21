@@ -8,6 +8,10 @@ import type { PlannedLesson } from '../src/agents/planning.js';
 import type { NarrationService } from '../src/narration/service.js';
 import type { NarrationScenePackage } from '../src/narration/types.js';
 import { parseModelGLB } from 'animlib/core';
+import { hash } from '../src/narration/audio.js';
+
+// Fake narration packages carry the real hash of the script they were given, as the service does.
+let lastScript = '';
 
 const roots: string[] = [];
 afterEach(async () => { await Promise.all(roots.splice(0).map(root => rm(root, { recursive: true, force: true }))); });
@@ -42,8 +46,8 @@ const packet: NarrationScenePackage = {
     const stoppedAtScene = new Error('Scene task captured');
     const narration = {
       available: true,
-      async submit() { return { id: packet.id, status: 'complete' }; },
-      async scenePackage() { return packet; },
+      async submit(_owner: string, script: string) { lastScript = script; return { id: packet.id, status: 'complete' }; },
+      async scenePackage() { return { ...packet, scriptHash: hash(lastScript) }; },
     } as unknown as NarrationService;
     const runner = { async run(task: AgentTask) {
       tasks.push(task);
@@ -83,7 +87,7 @@ test('scene agent publishes generated models, validates references and persists 
   const videoId=crypto.randomUUID(), signal=new AbortController().signal;
   let publishedId='';
   const stop=new Error('Published and validated');
-  const narration={available:true,async submit(){return {id:packet.id,status:'complete'};},async scenePackage(){return packet;}} as unknown as NarrationService;
+  const narration={available:true,async submit(_owner:string,script:string){lastScript=script;return {id:packet.id,status:'complete'};},async scenePackage(){return {...packet,scriptHash:hash(lastScript)};}} as unknown as NarrationService;
   const runner={async run(task:AgentTask){
     if(task.prompt.startsWith('Write'))return JSON.stringify(lesson);
     if(task.prompt.startsWith('Review'))return JSON.stringify({schemaVersion:1,verdict:'pass',summary:'Correct',issues:[],checks:['One object']});
@@ -106,7 +110,7 @@ test('bundled protein publication preserves scientific identity and is available
   const root = await mkdtemp(join(tmpdir(), 'aha-protein-publication-')); roots.push(root);
   const prior = process.env.MODEL_ASSET_DIR; process.env.MODEL_ASSET_DIR = join(root, 'assets');
   const videoId=crypto.randomUUID(), signal=new AbortController().signal, stop=new Error('Protein inspected');
-  const narration={available:true,async submit(){return {id:packet.id,status:'complete'};},async get(){return {id:packet.id,status:'complete'};},async scenePackage(){return packet;}} as unknown as NarrationService;
+  const narration={available:true,async submit(_owner:string,script:string){lastScript=script;return {id:packet.id,status:'complete'};},async get(){return {id:packet.id,status:'complete'};},async scenePackage(){return {...packet,scriptHash:hash(lastScript)};}} as unknown as NarrationService;
   let id='', runs=0;
   const runner={async run(task:AgentTask){
     if(task.prompt.startsWith('Write'))return JSON.stringify(lesson);
@@ -143,7 +147,7 @@ test('bundled protein publication preserves scientific identity and is available
 test('model publication rejects unknown fixture selectors and mixed sources without attaching an asset', async () => {
   const root=await mkdtemp(join(tmpdir(),'aha-protein-selection-'));roots.push(root);
   const videoId=crypto.randomUUID(),signal=new AbortController().signal,stop=new Error('Selection checked');
-  const narration={available:true,async submit(){return {id:packet.id,status:'complete'};},async scenePackage(){return packet;}} as unknown as NarrationService;
+  const narration={available:true,async submit(_owner:string,script:string){lastScript=script;return {id:packet.id,status:'complete'};},async scenePackage(){return {...packet,scriptHash:hash(lastScript)};}} as unknown as NarrationService;
   const runner={async run(task:AgentTask){
     if(task.prompt.startsWith('Write'))return JSON.stringify(lesson);
     if(task.prompt.startsWith('Review'))return JSON.stringify({schemaVersion:1,verdict:'pass',summary:'Correct',issues:[],checks:['One object']});
@@ -163,7 +167,7 @@ test('the same compact protein inventory reaches planning, review, repair and sc
   molecularLesson.markdown = '# Molecular structure\n\n## Beat 1\n\nContent needed: Compare molecular residue anchors and atoms.\n\nNarration: One protein.';
   Object.assign(molecularLesson.plan.scenes[0], { purpose: 'Compare molecular residue anchors and atoms',
     keyPoints: ['Protein molecular representation'], visualDescription: 'A molecular protein model with its residue anchors' });
-  const narration={available:true,async submit(){return {id:packet.id,status:'complete'};},async scenePackage(){return packet;}} as unknown as NarrationService;
+  const narration={available:true,async submit(_owner:string,script:string){lastScript=script;return {id:packet.id,status:'complete'};},async scenePackage(){return {...packet,scriptHash:hash(lastScript)};}} as unknown as NarrationService;
   const runner={async run(task:AgentTask){
     tasks.push(task);
     if(task.logContext?.stage==='draft'){drafts++;return JSON.stringify(molecularLesson);}

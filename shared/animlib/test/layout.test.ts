@@ -75,3 +75,25 @@ describe('layout helper edge cases', () => {
     expect(box(frame, 'label').min[0]).toBeCloseTo(1.2, 6);
   });
 });
+
+describe('layout dependencies', () => {
+  it('pin subtracts inherited viewport offsets so pinned text stays in the safe area', async () => {
+    const plain = await compile(`const t=s.text('title',{text:'Heading',space:'screen',fontSize:28});s.pin(t,'upLeft');s.wait(1);`);
+    const nested = await compile(`const t=s.text('title',{text:'Heading',space:'screen',fontSize:28});
+      s.group('g',[t],{space:'screen',viewportOffset:[0.2,0.1]});s.pin(t,'upLeft');s.wait(1);`);
+    const size = { width: 800, height: 600 };
+    const a = getScreenBounds(evaluateScene(plain, 0), 'title', size)!, b = getScreenBounds(evaluateScene(nested, 0), 'title', size)!;
+    expect(b.left).toBeCloseTo(a.left, 3); expect(b.top).toBeCloseTo(a.top, 3);
+  });
+
+  it('nextTo a group measures it after its children resolve their own bindings', async () => {
+    const order = (first: string, second: string) => compile(`const anchor=s.circle('anchor',{radius:0.5,position:[8,0]});
+      const child=s.circle('child',{radius:0.5});const g=s.group('g',[child]);const label=s.text('label',{text:'L',fontSize:0.4});
+      ${first}${second}s.wait(1);`);
+    const groupFirst = await order(`s.nextTo(label,g,'right',{buffer:0});`, `s.nextTo(child,anchor,'right',{buffer:0});`);
+    const childFirst = await order(`s.nextTo(child,anchor,'right',{buffer:0});`, `s.nextTo(label,g,'right',{buffer:0});`);
+    const left = (scene: Awaited<ReturnType<typeof compile>>) => box(evaluateScene(scene, 0), 'label').min[0];
+    expect(left(groupFirst)).toBeCloseTo(left(childFirst), 6);
+    expect(left(childFirst)).toBeCloseTo(9.5, 6);
+  });
+});
