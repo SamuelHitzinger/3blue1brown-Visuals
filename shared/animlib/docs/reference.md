@@ -136,7 +136,6 @@ This changes the previous automatic-parent-overlay default; pass
 declared with behaviors, and the player owns pointer capture and frame scheduling.
 Open the demo at `http://localhost:5173/?interactive` for positioned controls and
 two independently rotatable 3D views.
-Open `/behaviors.html` for a canvas-only drag/spring/binding/compositing example.
 
 ## 2. The host interface
 
@@ -716,8 +715,6 @@ The material model uses the renderer's camera-relative directional light and a
 procedural studio reflection approximation. It does not reflect other scene
 objects. Scene lighting can override its ambient and directional contributions. Procedural materials do not provide environment maps, video textures,
 image normal/bump maps, displacement, physically based material guarantees, or bloom.
-Try the **Textures** study in `/spatial.html` for pattern, palette,
-frequency, seed, bump strength, metalness, roughness, highlight, and emission controls.
 
 ### Function and parametric surfaces
 
@@ -3846,7 +3843,6 @@ are future additions. Agent inspection, browser previews, and native visual revi
 receive the same published model assets; isolated renderers decode verified bytes
 without fetching external URLs.
 
-Open `/model-viewer.html` in the demo to import a local GLB, orbit, highlight named
-parts, and replay rotation. `/models.html` runs focused WebGL2/WebGPU browser
+`/models.html` runs focused WebGL2/WebGPU browser
 checks; `npm --workspace animlib run test:gpu` includes native Vulkan model pixel
 checks when the browser has no WebGPU adapter.
