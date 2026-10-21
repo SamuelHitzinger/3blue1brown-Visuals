@@ -1,19 +1,24 @@
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { createModelGLB } from 'animlib/core';
-import type { GeneratedModel, ModelAsset } from 'animlib/core';
-import { ModelAssets } from '../model-assets.js';
+import type { AtomsMetadata, GeneratedModel } from 'animlib/core';
+import { ModelAssets, modelMetadata } from '../model-assets.js';
+import type { HostAsset } from '../model-assets.js';
 import { describeBundledModel, prepareBundledModel } from '../bundled-models.js';
 import { prepareMolecularModel } from '../molecular-models.js';
+import { prepareBundledAtoms, prepareMolecularAtoms } from '../molecular-atoms.js';
 import { atomicWrite, readSaved } from '../files.js';
 import type { AgentTask } from './runtime.js';
 
 const MAX_MODELS = 16;
+/** Total heavy atoms across a lesson's atoms assets (each asset is separately limited to 2,000,000). */
+export const MAX_LESSON_ATOMS = 6_000_000;
 
 /** The models a job has published, persisted in its directory. Publications run one at a time. */
 export async function jobModels(directory: string) {
   const store = new ModelAssets();
   const path = join(directory, 'model-assets.json');
-  const assets: Record<string, ModelAsset> = JSON.parse(await readSaved(path) ?? '{}');
+  const assets: Record<string, HostAsset> = JSON.parse(await readSaved(path) ?? '{}');
   const provenance = await store.provenance(assets);
   let queue: Promise<unknown> = Promise.resolve();
 
@@ -21,8 +26,13 @@ export async function jobModels(directory: string) {
     const work = queue.then(async () => {
       signal.throwIfAborted();
       if ([input.fixtureId, input.url, input.generated, input.pdbId].filter(value => value !== undefined).length !== 1) throw new Error('Provide exactly one of fixtureId, pdbId, url or generated');
-      if (input.pdbChains !== undefined && input.pdbId === undefined) throw new Error('pdbChains requires pdbId');
+      if (input.representation !== undefined && input.representation !== 'atoms' && input.representation !== 'model') throw new Error('representation must be "atoms" or "model"');
+      const atoms = input.representation === 'atoms';
+      if (!atoms && (input.assembly !== undefined || input.ligands !== undefined)) throw new Error('assembly and ligands require representation "atoms"');
+      if (atoms && input.pdbId === undefined && input.fixtureId === undefined) throw new Error('representation "atoms" requires pdbId or fixtureId');
+      if (input.pdbChains !== undefined && input.pdbId === undefined && !(atoms && input.fixtureId !== undefined)) throw new Error('pdbChains requires pdbId');
       if (Object.keys(assets).length >= MAX_MODELS) throw new Error(`Lesson model limit reached (${MAX_MODELS})`);
+      if (atoms) return publishAtoms(input, signal);
       const license = { license: input.license, attribution: input.attribution };
       let published;
       if (input.fixtureId !== undefined || input.pdbId !== undefined) {
@@ -53,11 +63,31 @@ export async function jobModels(directory: string) {
     return work;
   };
 
+  async function publishAtoms(input: Parameters<NonNullable<AgentTask['publishModel']>>[0], signal: AbortSignal) {
+    const selection = { chains: input.pdbChains, ligands: input.ligands, assembly: input.assembly };
+    const prepared = input.pdbId !== undefined
+      ? await prepareMolecularAtoms({ accession: input.pdbId, ...selection }, signal)
+      : await prepareBundledAtoms(input.fixtureId!, selection, signal);
+    signal.throwIfAborted();
+    const { summary } = prepared;
+    const used = Object.values(assets).reduce((sum, asset) => sum + (asset.kind === 'atoms' ? asset.metadata.count : 0), 0);
+    const existing = Object.hasOwn(assets, `atoms-${createHash('sha256').update(prepared.bytes).digest('hex')}`);
+    if (!existing && used + summary.count > MAX_LESSON_ATOMS) throw new Error(`Lesson atom budget exceeded: ${used.toLocaleString('en-US')} atoms already published + ${summary.count.toLocaleString('en-US')} requested > ${MAX_LESSON_ATOMS.toLocaleString('en-US')}. Reuse an existing atoms asset or select fewer chains.`);
+    const published = await store.publishAtoms(prepared.bytes, { source: summary.provenance.url, license: 'CC0-1.0', attribution: 'wwPDB depositors via RCSB PDB', atoms: summary });
+    signal.throwIfAborted();
+    assets[published.id] = published.asset;
+    Object.assign(provenance, await store.provenance({ [published.id]: published.asset }));
+    await atomicWrite(path, JSON.stringify(assets));
+    return { id: published.id, ...summary };
+  }
+
   return {
     assets,
     publish,
-    metadata: () => Object.fromEntries(Object.entries(assets).map(([id, asset]) => [id, asset.metadata])),
-    context: () => Object.fromEntries(Object.entries(provenance).flatMap(([id, p]) => p.scientific ? [[id, describeBundledModel(p.scientific)]] : [])),
+    /** GLB model inventory for the scene compiler. Atoms assets are listed by atoms(). */
+    metadata: () => modelMetadata(assets),
+    atoms: (): Record<string, AtomsMetadata> => Object.fromEntries(Object.entries(assets).flatMap(([id, asset]) => asset.kind === 'atoms' ? [[id, asset.metadata]] : [])),
+    context: () => Object.fromEntries(Object.entries(provenance).flatMap(([id, p]): [string, unknown][] => p.scientific ? [[id, describeBundledModel(p.scientific)]] : p.atoms ? [[id, p.atoms]] : [])),
     forRendering: () => store.forRendering(assets),
   };
 }
