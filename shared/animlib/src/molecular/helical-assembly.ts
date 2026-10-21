@@ -90,7 +90,8 @@ export function validateHelicalAssemblyParams(params: unknown): void {
 export function arrivalFraction(a: number, i: number, N: number, span: number): number {
   const s = Math.min(span, N);
   const start = N > 1 ? i * (N - s) / (N - 1) : 0;
-  return kit.clamp01((a - start) / s);
+  const f = (a - start) / s;
+  return f >= 1 - 1e-9 ? 1 : f <= 1e-9 ? 0 : f;
 }
 
 export interface HelicalAssemblyGeometry { buffer: AtomBuffer; deformer: AtomDeformer; poses: Pose[] }
