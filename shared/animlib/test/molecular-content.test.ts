@@ -5,6 +5,7 @@ import { generateCrowdSpecies, CROWD_SHAPES, CROWD_SHAPE_EXTENT } from '../src/m
 import { buildHelicalAssembly, arrivalFraction, validateHelicalAssemblyParams } from '../src/molecular/helical-assembly.js';
 import { buildDna, generateDna } from '../src/molecular/dna.js';
 import { createMolecularKit } from '../src/molecular/kit.js';
+import { buildChromatinLayout } from '../src/molecular/chromatin.js';
 import { registerMolecularGenerators, MOLECULAR_GENERATORS } from '../src/molecular/generators.js';
 import { getAtomGenerator } from '../src/molecular/contract.js';
 import type { AtomBuffer } from '../src/molecular/contract.js';
@@ -177,6 +178,28 @@ describe('chromatin', () => {
     const nucleotideAtoms = Array.from(b.groups).filter(id => id < 2 * g.model.basePairs).length;
     expect(b.count - nucleotideAtoms).toBeGreaterThan(3 * 2000); // three cores
     expect(g.model.basePairs).toBeGreaterThan(3 * 140);
+  });
+
+  it('lays a left-handed superhelix at ~42 Å radius with ~1.65 turns per nucleosome', () => {
+    const layout = buildChromatinLayout({ nucleosomes: 2 }, undefined, 1);
+    expect(layout.cores.length).toBe(2);
+    for (const [ci, [a, b]] of layout.wrappedRanges.entries()) {
+      const core = layout.cores[ci], w = kit.qRotate(core.rotation, [0, 0, 1]);
+      let turn = 0, prevAngle: number | undefined;
+      const u = kit.qRotate(core.rotation, [1, 0, 0]), v = kit.qRotate(core.rotation, [0, 1, 0]);
+      for (let i = a + 1; i < b; i++) {
+        const d = kit.sub(layout.centerline[i], core.center), along = kit.dot(d, w);
+        const radial = Math.hypot(...kit.sub(d, kit.scale(w, along)));
+        expect(radial).toBeCloseTo(42, 0);
+        const angle = Math.atan2(kit.dot(d, v), kit.dot(d, u));
+        if (prevAngle !== undefined) turn += Math.atan2(Math.sin(angle - prevAngle), Math.cos(angle - prevAngle));
+        prevAngle = angle;
+      }
+      expect(turn / (2 * Math.PI)).toBeGreaterThan(1.55); expect(turn / (2 * Math.PI)).toBeLessThan(1.7);
+      // Left-handed: counter-clockwise turning about w while advancing along −w.
+      const first = kit.dot(kit.sub(layout.centerline[a + 1], core.center), w), last = kit.dot(kit.sub(layout.centerline[b - 1], core.center), w);
+      expect(last).toBeLessThan(first);
+    }
   });
 
   it('offers a coarse rope representation for far shots', () => {
