@@ -206,16 +206,26 @@ export function inlineAtomBuffer(atoms: number[][]): AtomBuffer {
   });
   return { count: n, positions, radii, colors: new Uint8Array(4 * n).fill(255), groups, elements, bounds: computeAtomBounds(positions, radii, n), identity: `inline:${hashBytes(JSON.stringify(atoms))}` };
 }
-/** Deterministic test fixture: a ball of `count` carbon-sized atoms in `radius` Å, residues of 8. Tests and examples only. */
+/** Deterministic test fixture: a lumpy, protein-like blob of `count` atoms within ~`radius` Å (3–5 overlapping lobes),
+ * residues of 8 consecutive atoms. progress.opening splits the lobes apart. Tests and examples only. */
 export function fixtureAtomBuffer(params: { count?: number; radius?: number; seed?: number }, progress: Record<string, number> = {}): AtomBuffer {
   const n = params.count ?? 500, radius = params.radius ?? 20, seed = params.seed ?? 1, open = progress.opening ?? 0;
-  const positions = new Float32Array(3 * n), radii = new Float32Array(n).fill(1.9), groups = new Uint32Array(n), elements = new Uint8Array(n);
+  const lobes = Array.from({ length: 3 + Math.floor(hash01(seed, 99) * 3) }, (_, k) => {
+    const u = hash01(seed, 3 * k), v = hash01(seed, 3 * k + 1), phi = Math.acos(1 - 2 * u), theta = 2 * Math.PI * v, d = k ? radius * 0.45 : 0;
+    return { c: [d * Math.sin(phi) * Math.cos(theta), d * Math.cos(phi), d * Math.sin(phi) * Math.sin(theta)], r: radius * (k ? 0.45 + 0.2 * hash01(seed, 3 * k + 2) : 0.62) };
+  });
+  const weights = lobes.map(l => l.r ** 3), total = weights.reduce((a, b) => a + b, 0);
+  const positions = new Float32Array(3 * n), radii = new Float32Array(n), groups = new Uint32Array(n), elements = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
-    // Fibonacci shells: dense, deterministic, spatially coherent per residue.
-    const f = (i + 0.5) / n, shell = radius * Math.cbrt(f), phi = Math.acos(1 - 2 * hash01(i, seed)), theta = i * 2.399963 + hash01(seed, i) * 0.2;
-    positions[3 * i] = shell * Math.sin(phi) * Math.cos(theta) + open * radius * Math.sign(Math.cos(theta));
-    positions[3 * i + 1] = shell * Math.cos(phi); positions[3 * i + 2] = shell * Math.sin(phi) * Math.sin(theta);
-    groups[i] = Math.floor(i / 8); elements[i] = [0, 0, 1, 2, 0, 3][i % 6];
+    // Residues share a lobe and a local neighbourhood, so groups stay spatially coherent.
+    const residue = Math.floor(i / 8);
+    let pick = hash01(residue, seed + 17) * total, k = 0; while (k < lobes.length - 1 && pick > weights[k]) pick -= weights[k++];
+    const lobe = lobes[k], u = hash01(i, seed), v = hash01(seed + 1, i), w = hash01(residue, seed + 5);
+    const phi = Math.acos(1 - 2 * hash01(residue, seed + 7)), theta = 2 * Math.PI * hash01(residue, seed + 9), shell = lobe.r * Math.cbrt(0.15 + 0.85 * w);
+    const centre = [shell * Math.sin(phi) * Math.cos(theta), shell * Math.cos(phi), shell * Math.sin(phi) * Math.sin(theta)];
+    const jitter = [u - 0.5, v - 0.5, hash01(i + 7, seed) - 0.5].map(x => x * 4.5);
+    for (let a = 0; a < 3; a++) positions[3 * i + a] = lobe.c[a] * (1 + open) + centre[a] + jitter[a];
+    elements[i] = [0, 0, 0, 1, 2, 0, 0, 2, 3][Math.floor(hash01(i, 5) * 9)]; radii[i] = ELEMENT_RADII[elements[i]]; groups[i] = residue;
   }
   return { count: n, positions, radii, colors: new Uint8Array(4 * n).fill(255), groups, elements, bounds: computeAtomBounds(positions, radii, n), identity: `fixture:${n}:${radius}:${seed}:${open}` };
 }
@@ -404,9 +414,14 @@ function raySphere(o: Vec3, d: Vec3, c: Vec3, r: number): number {
   const s = Math.sqrt(disc), near = (-b - s) / a, far = (-b + s) / a;
   return near >= 0 ? near : far >= 0 ? far : Infinity;
 }
+/** Uncolored prepared buffer at the geometry's (quantized) progress: bounds, picking and inspection. */
+export function atomBaseBuffer(geometry: Geometry, assets?: AtomAssetResolver): AtomBuffer {
+  const g = atomsGeometry(geometry);
+  return baseBuffer(g.source, g.source.type === 'generator' ? quantizeProgress(g.progress) : undefined, assets);
+}
 /** Nearest ray parameter t (point = origin + direction·t) hitting an atom sphere, in element-local world units. */
-export function pickAtoms(geometry: Geometry, origin: Vec3, direction: Vec3, assets?: AtomAssetResolver, palette?: ColorPalette): number {
-  const g = atomsGeometry(geometry), buffer = prepareAtomSourceSync(atomSourceFor(geometry, palette), assets), list = clusters(buffer), pad = g.wiggle?.amplitude ?? 0;
+export function pickAtoms(geometry: Geometry, origin: Vec3, direction: Vec3, assets?: AtomAssetResolver): number {
+  const g = atomsGeometry(geometry), buffer = atomBaseBuffer(geometry, assets), list = clusters(buffer), pad = g.wiggle?.amplitude ?? 0;
   const test = (o: Vec3, d: Vec3): number => {
     let best = Infinity;
     for (const cluster of list) {

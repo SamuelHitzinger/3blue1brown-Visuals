@@ -4,6 +4,7 @@ import { cameraPoint, clip, projectedTriangle } from './projection.js';
 import { SpatialFrame } from './spatial.js';
 import { VERTEX_FLOATS } from './texture-shader.js';
 import type { Bounds2D, Bounds3D, BoundsOptions, CameraState, ElementState, Frame, Geometry, ScreenBoundsOptions, Vec2, Vec3 } from './types.js';
+import { atomsLocalBounds } from './molecular-resources.js';
 
 function dimensions(options: BoundsOptions): [number, number] {
   const width = options.width ?? 800, height = options.height ?? 450;
@@ -52,8 +53,27 @@ function nondegenerate([a, b, c]: Vec3[]): boolean {
   return Math.hypot(u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]) > 0;
 }
 
+const BOX_FACES = [[0,1,3],[0,3,2],[4,6,7],[4,7,5],[0,4,5],[0,5,1],[2,3,7],[2,7,6],[0,2,6],[0,6,4],[1,5,7],[1,7,3]];
+/** Atoms contribute their conservative box (wiggle, instances and thermal jitter included), never per-atom triangles. */
+function atomBoxes(frame: Frame, ids: Set<string>, root: ElementState, options: BoundsOptions, consume: (triangle: Vec3[], screen: boolean, offset: Vec2) => void): void {
+  const space = new SpatialFrame(frame);
+  for (const e of frame.elements) {
+    if (e.geometry.kind !== 'atoms' || !ids.has(e.id) || e.view !== root.view) continue;
+    const chain = space.chain(e.id);
+    if (!options.includeInvisible && chain.reduce((n, x) => n * x.opacity, 1) <= 0) continue;
+    const instanced = Boolean(e.geometry.instances), b = atomsLocalBounds(e.geometry, options.assetGeometry, instanced ? e.thermal : undefined);
+    // Element-level thermal moves the element itself; pad by its amplitude and rotation sweep for stable layout.
+    const extent = Math.max(...b.min.map(Math.abs), ...b.max.map(Math.abs)), scale = e.scale || 1;
+    const pad = !instanced && e.thermal ? (e.thermal.amplitude / scale + extent * Math.sqrt(3) * Math.min(1, e.thermal.rotation)) : 0;
+    const corners = [0, 1, 2, 3, 4, 5, 6, 7].map(i => space.world(e.id, [i & 1 ? b.max[0] + pad : b.min[0] - pad, i & 2 ? b.max[1] + pad : b.min[1] - pad, i & 4 ? b.max[2] + pad : b.min[2] - pad]));
+    const offset = chain.reduce((a, x) => [a[0] + (x.viewportOffset?.[0] ?? 0), a[1] + (x.viewportOffset?.[1] ?? 0)] as Vec2, [0, 0] as Vec2);
+    for (const face of BOX_FACES) consume(face.map(i => corners[i]), false, offset);
+  }
+}
+
 function triangles(frame: Frame, ids: Set<string>, root: ElementState, camera: CameraState, width: number, height: number, options: BoundsOptions,
   consume: (triangle: Vec3[], screen: boolean, offset: Vec2) => void): void {
+  atomBoxes(presentation(frame, options), ids, root, options, consume);
   for (const item of buildDrawItems(presentation(frame, options), camera, width, height, paletteResolver(options.palette), root.view, false, undefined, ids, options.assetGeometry)) {
     if (options.includeStroke === false && item.component === 'stroke') continue;
     const data = item.vertices;

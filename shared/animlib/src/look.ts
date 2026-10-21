@@ -7,13 +7,13 @@ export type LookColor = PaletteColor | `#${string}`;
 export interface LookOptions {
   /** Default #050b16 (deep navy). */
   background?: LookColor;
-  /** Hemisphere SSAO. radius in world units (default 0.6), strength 0–2 (default 0.8). */
+  /** Hemisphere SSAO. radius in world units (default 0.5), strength 0–2 (default 0.9). */
   ambientOcclusion?: { radius?: number; strength?: number } | false;
   /** Depth fog toward `color` (default background). near/far are eye distances in world units
-   * (defaults: camera distance and 3× camera distance); desaturate 0–1 (default 0.6). */
+   * (defaults: camera distance and 2.2× camera distance); desaturate 0–1 (default 0.7). */
   fog?: { color?: LookColor; near?: number; far?: number; desaturate?: number } | false;
   /** Post depth of field. focus: eye distance in world units (default camera.focus.distance, else camera distance);
-   * range: sharp half-depth (default 15% of focus); maxBlur: radius as a fraction of view height, 0–0.04 (default 0.008). */
+   * range: sharp half-depth (default 15% of focus); maxBlur: radius as a fraction of view height, 0–0.04 (default 0.012). */
   depthOfField?: { focus?: number; range?: number; maxBlur?: number } | false;
   /** Linear exposure multiplier, 0.05–8, default 1. */
   exposure?: number;
@@ -74,14 +74,14 @@ export function resolveLook(look: SceneLook | undefined, camera: CameraState, pa
   const l: LookOptions = look === 'cinematic' ? {} : look;
   const background = rgb(l.background ?? CINEMATIC_BACKGROUND, palette);
   const focusDistance = camera.focus?.distance ?? camera.distance;
-  const ao = l.ambientOcclusion === false ? undefined : { radius: l.ambientOcclusion?.radius ?? 0.6, strength: l.ambientOcclusion?.strength ?? 0.8 };
+  const ao = l.ambientOcclusion === false ? undefined : { radius: l.ambientOcclusion?.radius ?? 0.5, strength: l.ambientOcclusion?.strength ?? 0.9 };
   const fog = l.fog === false ? undefined : (() => {
-    const near = l.fog?.near ?? camera.distance, far = Math.max(near + 1e-3, l.fog?.far ?? Math.max(near * 1.5, camera.distance * 3));
-    return { color: l.fog?.color ? rgb(l.fog.color, palette) : background, near, far, desaturate: l.fog?.desaturate ?? 0.6 };
+    const near = l.fog?.near ?? camera.distance, far = Math.max(near + 1e-3, l.fog?.far ?? Math.max(near * 1.5, camera.distance * 2.2));
+    return { color: l.fog?.color ? rgb(l.fog.color, palette) : background, near, far, desaturate: l.fog?.desaturate ?? 0.7 };
   })();
   const dof = l.depthOfField === false ? undefined : (() => {
     const focus = l.depthOfField?.focus ?? focusDistance;
-    return { focus, range: l.depthOfField?.range ?? focus * 0.15, maxBlur: l.depthOfField?.maxBlur ?? 0.008 };
+    return { focus, range: l.depthOfField?.range ?? focus * 0.15, maxBlur: l.depthOfField?.maxBlur ?? 0.012 };
   })();
   return { background, ...(ao ? { ao } : {}), ...(fog ? { fog } : {}), ...(dof ? { dof } : {}), exposure: l.exposure ?? 1, aces: (l.toneMap ?? 'aces') === 'aces' };
 }

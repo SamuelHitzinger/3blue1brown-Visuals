@@ -2,6 +2,7 @@ import { project, rotate } from './geometry.js';
 import { resolveAssetGeometry } from './asset-geometry.js';
 import type { AssetGeometryResolver } from './asset-types.js';
 import type { CameraState, ElementState, Frame, Ray, Vec3 } from './types.js';
+import { atomsLocalBounds, pickAtoms } from './molecular-resources.js';
 
 export const add = (a: Vec3, b: Vec3): Vec3 => a.map((v, i) => v + b[i]) as Vec3;
 export const sub = (a: Vec3, b: Vec3): Vec3 => a.map((v, i) => v - b[i]) as Vec3;
@@ -106,6 +107,13 @@ export function pick(frame: Frame, ray: Ray, targets: Set<string>, camera: Camer
         const inside = g.kind === 'circle' ? p[0]**2+p[1]**2 <= dimension('radius', 1)**2 : Math.abs(p[0]) <= dimension('width', 2)/2 && Math.abs(p[1]) <= dimension('height', 1)/2;
         if (inside) t = distance;
       }
+    } else if (g.kind === 'atoms') {
+      // Sphere-level hit test over a coarse cluster hierarchy; an unresolvable source falls back to its bounds.
+      try { t = pickAtoms(g, o, d, assetGeometry); }
+      catch { const b = atomsLocalBounds(g); let near=0,far=Infinity;
+        for(let axis=0;axis<3;axis++) { if(Math.abs(d[axis])<1e-12){ if(o[axis]<b.min[axis]||o[axis]>b.max[axis]){near=Infinity;break;} continue; }
+          const a=(b.min[axis]-o[axis])/d[axis],c=(b.max[axis]-o[axis])/d[axis];near=Math.max(near,Math.min(a,c));far=Math.min(far,Math.max(a,c)); }
+        if(near<=far)t=near; }
     } else if (g.kind === 'model') {
       const bounds=g.model!.bounds;let near=0,far=Infinity;
       for(let axis=0;axis<3;axis++) {

@@ -73,7 +73,8 @@ export function buildDrawItems(frame:Frame,camera:CameraState,width:number,heigh
   const depthAt=(x:number,y:number,z:number):number=>camera.distance
     -(x-camera.target[0])*sy*cp+(y-camera.target[1])*sp-(z-camera.target[2])*cy*cp;
   for(const [elementIndex,element] of frame.elements.entries()) {
-    if(element.geometry.kind==='group'||element.view!==view)continue;
+    // Atoms are drawn by the impostor renderers, never tessellated.
+    if(element.geometry.kind==='group'||element.geometry.kind==='atoms'||element.view!==view)continue;
     if(elementIds&&!elementIds.has(element.id))continue;
     if(textOnly && !(element.morph ? isText(element.morph.from)||isText(element.morph.to) : isText(element.geometry)))continue;
     // Check the live lease even on a retained-cache hit; cached GPU geometry is not authorization.

@@ -13,6 +13,9 @@ import type { RenderCommand } from './composition.js';
 import { GLCompositor } from './gl-compositor.js';
 import {GLDepthFocus} from './gl-depth-focus.js';
 import {apertureSamples,normalizeFocus} from './depth-focus.js';
+import {GLAtoms,GLPost,type GLCameraUniforms} from './gl-molecular.js';
+import type {AtomFrame} from './atom-render.js';
+import type {ResolvedLook} from './look.js';
 
 /** The same packed triangles and camera data are submitted by both backends. */
 export interface RenderBatch {
@@ -25,6 +28,8 @@ export interface RenderBatch {
   floatCount: number;
   commands?: RenderCommand[];
   screen?:boolean;
+  /** Cinematic post settings for this view (non-screen batches only). */
+  look?: ResolvedLook;
 }
 
 const vertex = `#version 300 es
@@ -163,6 +168,8 @@ export class WebGLBackend {
   private objectInfo: WebGLUniformLocation;
   private meshes = new Map<RetainedMesh, { vertices: WebGLBuffer; indices: WebGLBuffer; vao: WebGLVertexArrayObject }>();
   private compositor?: GLCompositor;
+  private atoms?: GLAtoms;
+  private post?: GLPost;
   readonly maxSize: number;
 
   constructor(readonly gl: WebGL2RenderingContext,images:Map<ModelImage,DecodedModelImage>=new Map()) {
@@ -231,9 +238,17 @@ export class WebGLBackend {
     return resource;
   }
 
-  render(data: Float32Array, batches: RenderBatch[], clear: number[], width: number, height: number): void {
+  /** Compile molecular programs before playback (atoms always, post chain for cinematic looks). */
+  prepareMolecular(look: boolean): void {
+    this.atoms ??= new GLAtoms(this.gl); this.atoms.prepare(look);
+    if (look) this.post ??= new GLPost(this.gl);
+  }
+
+  render(data: Float32Array, batches: RenderBatch[], clear: number[], width: number, height: number, atomFrame?: AtomFrame, time = 0): void {
     const gl = this.gl;
     if (gl.isContextLost()) return;
+    if (atomFrame) this.atoms ??= new GLAtoms(gl);
+    this.atoms?.beginFrame(atomFrame);
     const focuses=batches.map(b=>b.screen?undefined:normalizeFocus(b.camera.focus));
     if(focuses.some(f=>f?.aperture)){GLDepthFocus.validate(gl);this.depthFocus??=new GLDepthFocus(gl);this.depthFocus.prepare(width,height);}
     gl.useProgram(this.program); gl.bindVertexArray(this.vao); gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
@@ -267,6 +282,19 @@ export class WebGLBackend {
       const light = lightingUniform(batch.lighting, c);
       gl.uniform4f(this.light, light[0], light[1], light[2], light[3]);
       gl.uniform4f(this.ambient, light[4], 0, 0, 0);
+      const atomCamera: GLCameraUniforms = { focus: [...c.target, time], angles: [c.yaw, c.pitch, c.distance, c.perspective], viewport: [batch.width, batch.height, c.height, 0], lens: [0, 0, 0, 0], light: light.slice(0, 4), ambient: [light[4], 0, 0, 0] };
+      const atomsHere = Boolean(this.atoms?.hasDraws(batchIndex));
+      let cinematic = false;
+      if (batch.look) {
+        // Cinematic: atoms into single-sample scene targets, post chain into this view (color + restored depth).
+        this.post ??= new GLPost(gl);
+        const rect = batch.rect ?? [0, 0, width, height];
+        if (this.post.beginScene(rect, width, height)) {
+          if (atomsHere) this.atoms!.draw(batchIndex, atomCamera, 'cinematic');
+          this.post.composite(batch.look, c, rect, width, height, light); cinematic = true;
+        }
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(x, y, w, h); gl.enable(gl.SCISSOR_TEST); gl.scissor(x, y, w, h); gl.useProgram(this.program);
+      }
       const count = batch.floatCount / VERTEX_FLOATS;
       const commands = batch.commands ?? [{ first, count: batch.opaqueVertices, opaque: true }, { first: first+batch.opaqueVertices, count: count-batch.opaqueVertices, opaque: false }];
       const draw = (command: Extract<RenderCommand,{first:number}>) => {
@@ -284,18 +312,20 @@ export class WebGLBackend {
           gl.drawElementsInstanced(gl.TRIANGLES,command.mesh.indices.length,gl.UNSIGNED_INT,0,instances.length);
         } else gl.drawArrays(gl.TRIANGLES,command.first,command.count);
       };
-      const renderCommands=(parent:WebGLFramebuffer|null)=>{
+      const renderCommands=(parent:WebGLFramebuffer|null,lens=[0,0,0,0])=>{
+      // Opaque impostors first in the same target; ordinary geometry then depth-tests against them.
+      if (atomsHere && !cinematic) { this.atoms!.draw(batchIndex, { ...atomCamera, lens }, 'direct'); gl.useProgram(this.program); }
       if (commands.some(command => 'children' in command)) {
         this.compositor ??= new GLCompositor(gl);
         this.compositor.render(commands,batch.rect,width,height,draw,parent);
       } else for (const command of commands) if ('first' in command) draw(command);
       };
       const focus=focuses[batchIndex];
-      if(focus?.aperture){this.depthFocus??=new GLDepthFocus(gl);const samples=apertureSamples(focus.samples);this.depthFocus.render(batch.rect,width,height,focus.samples,(parent,i)=>{gl.useProgram(this.program);gl.uniform4f(this.lens,samples[i][0]*focus.aperture,samples[i][1]*focus.aperture,focus.distance,0);renderCommands(parent);});}
+      if(focus?.aperture){this.depthFocus??=new GLDepthFocus(gl);const samples=apertureSamples(focus.samples);this.depthFocus.render(batch.rect,width,height,focus.samples,(parent,i)=>{gl.useProgram(this.program);const lens=[samples[i][0]*focus.aperture,samples[i][1]*focus.aperture,focus.distance,0];gl.uniform4f(this.lens,lens[0],lens[1],lens[2],lens[3]);renderCommands(parent,lens);});}
       else renderCommands(null);
       first += count;
     }
-    this.images?.endFrame();
+    this.images?.endFrame(); this.atoms?.endFrame();
     gl.depthMask(true); gl.disable(gl.SCISSOR_TEST); gl.bindVertexArray(null);
     for (const [mesh,resource] of this.meshes) if (!used.has(mesh)) {
       gl.deleteBuffer(resource.vertices); gl.deleteBuffer(resource.indices); gl.deleteVertexArray(resource.vao); this.meshes.delete(mesh);
@@ -303,6 +333,7 @@ export class WebGLBackend {
   }
 
   dispose(): void {
+    this.atoms?.dispose(); this.post?.dispose();
     this.depthFocus?.dispose();
     this.images?.dispose();
     this.modelTextures.dispose();

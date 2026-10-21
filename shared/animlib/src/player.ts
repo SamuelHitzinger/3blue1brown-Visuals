@@ -50,7 +50,7 @@ export class Player {
     const palette = paletteResolver(options.palette).palette;
     this.palette = palette;
     this.models = new ModelStore(options.assets);
-    const assetGeometry: AssetGeometryResolver = { resolve:ref=>this.sequence.assetGeometry.resolve(ref), resolveImage:ref=>this.sequence.assetGeometry.resolveImage(ref) };
+    const assetGeometry: AssetGeometryResolver = { resolve:ref=>this.sequence.assetGeometry.resolve(ref), resolveImage:ref=>this.sequence.assetGeometry.resolveImage(ref), resolveAtoms:ref=>this.sequence.assetGeometry.resolveAtoms(ref) };
     this.renderer = new CanvasRenderer(options.canvas, palette, assetGeometry, this.models);
     // Control handles write their slider through the same coalesced reactive path as the overlay.
     this.behaviors = new BehaviorRuntime(options.behaviors, (id, value) => this.sceneId

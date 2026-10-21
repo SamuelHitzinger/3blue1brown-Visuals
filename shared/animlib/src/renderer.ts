@@ -25,6 +25,10 @@ import type { AssetGeometryResolver } from './asset-types.js';
 import {sceneAssetRefs} from './asset-geometry.js';
 import {apertureSamples,normalizeFocus,focusPreflight,FocusBudgetError} from './depth-focus.js';
 import {GPUDepthFocus} from './gpu-depth-focus.js';
+import {AtomStore,collectAtomFrame,prepareSceneAtoms} from './atom-render.js';
+import {GPUAtoms} from './gpu-atoms.js';
+import {GPUPost} from './gpu-post.js';
+import {resolveLook,type ResolvedLook} from './look.js';
 
 const shader=`
 struct Camera { focus: vec4f, angles: vec4f, viewport: vec4f, light: vec4f, ambient: vec4f, lens: vec4f };
@@ -146,10 +150,14 @@ export class CanvasRenderer {
   private disposed=false;
   private assetGeometry?:AssetGeometryResolver;
   private models?:ModelStore;
+  private atomStore=new AtomStore();
+  private gpuAtoms:GPUAtoms|undefined;
+  private gpuPost:GPUPost|undefined;
   constructor(private canvas:HTMLCanvasElement, private hostPalette?:ColorPalette, assetsOrModels?:AssetGeometryResolver|ModelStore, models?:ModelStore) {
     // Preserve both pre-merge constructor forms; combined hosts pass models fourth.
     if(assetsOrModels && 'images' in assetsOrModels)this.models=assetsOrModels;
     else {this.assetGeometry=assetsOrModels;this.models=models;}
+    this.atomStore.assets=this.assetGeometry;
     this.originalCanvas=canvas;
     if(hostPalette)this.hostPalette=paletteResolver(hostPalette).palette;
     this.observer=new ResizeObserver(()=>{this.resize();if(this.onInvalidate)this.onInvalidate();else if(this.lastFrame&&this.lastOptions)this.render(this.lastFrame,this.lastOptions);});
@@ -173,6 +181,7 @@ export class CanvasRenderer {
   }
   private releaseGPU():void {
     this.depthFocus?.dispose();this.depthFocus=undefined;for(const buffer of this.focusCameras)buffer.destroy();this.focusCameras=[];
+    this.gpuAtoms?.dispose();this.gpuAtoms=undefined;this.gpuPost?.dispose();this.gpuPost=undefined;
     this.modelTextures?.dispose();this.modelTextures=undefined;
     this.gpuRetained?.dispose();this.gpuRetained=undefined;
     this.gpuImages?.dispose();this.gpuImages=undefined;this.imagePipeline=undefined;this.imageTransparentPipeline=undefined;this.imageDepthPipeline=undefined;this.imageDescriptor=undefined;this.imageCameras.clear();
@@ -387,9 +396,19 @@ export class CanvasRenderer {
   async prepare(scenes:CompiledScene[], assetGeometry:AssetGeometryResolver|undefined=this.assetGeometry):Promise<void> {
     if(this.disposed)throw new Error('Renderer is disposed.');
     for(const scene of scenes)validateRenderableScene(scene,this.hostPalette,assetGeometry);
-    this.assetGeometry=assetGeometry;
+    this.assetGeometry=assetGeometry;this.atomStore.assets=assetGeometry;
     if(!this.initializing)this.initializing=this.initialize().catch(error=>{this.initializing=undefined;throw error;});
     await this.initializing;
+    // Atom sources are generated/decoded/colored and budget-checked here, never during a frame.
+    const atoms=scenes.some(scene=>[...scene.initial,...scene.lifecycle.flatMap(e=>e.elements??[])].some(e=>e.geometry.kind==='atoms')),look=scenes.some(scene=>scene.options.look!==undefined);
+    for(const scene of scenes)await prepareSceneAtoms([scene],paletteResolver(this.hostPalette??scene.options.palette).palette,assetGeometry);
+    if(this.device&&(atoms||look)) {
+      const device=this.device;
+      const gpuAtoms=this.gpuAtoms??await GPUAtoms.create(device,this.format!),gpuPost=look?this.gpuPost??await GPUPost.create(device,this.format!):this.gpuPost;
+      if(this.disposed||this.device!==device){if(gpuAtoms!==this.gpuAtoms)gpuAtoms.dispose();if(gpuPost!==this.gpuPost)gpuPost?.dispose();throw new Error('Renderer is disposed.');}
+      this.gpuAtoms=gpuAtoms;this.gpuPost=gpuPost;
+    }
+    if(this.gl&&(atoms||look))this.gl.prepareMolecular(look);
     for(const ref of sceneAssetRefs(scenes))if(!('part' in ref)) {
       const image=assetGeometry!.resolveImage!(ref),limit=this.device?.limits.maxTextureDimension2D??this.gl!.gl.getParameter(this.gl!.gl.MAX_TEXTURE_SIZE);
       if(image.width>limit||image.height>limit)throw new Error('Image exceeds device texture dimension limit');
@@ -434,17 +453,20 @@ export class CanvasRenderer {
     this.lastFrame=frame;this.lastOptions=options;this.regions=frame.views??[];
     frame=this.models?.resolve(frame)??frame;
     const {width,height}=this.size;
-    const camera=this.effectiveCamera(frame.camera,options.orbit);
     const palette=paletteResolver(this.hostPalette??options.palette);
+    // Cinematic looks use post depth of field: the lens-sampled focus path is skipped for that view.
+    const lookOf=(c:CameraState):ResolvedLook|undefined=>options.look===undefined?undefined:resolveLook(options.look,c,palette.palette);
+    const cinematic=(c:CameraState):CameraState=>{const look=lookOf(c);if(!look?.dof||!c.focus)return c;const {focus:_focus,...rest}=c;return rest;};
+    const rawCamera=this.effectiveCamera(frame.camera,options.orbit),camera=cinematic(rawCamera);
     const lighting=frame.lighting??options.lighting;
     try {
-      const focused=[camera,...this.regions.map(v=>v.camera)].map(c=>normalizeFocus(c.focus)).filter(f=>f&&f.aperture>0);
+      const focused=[camera,...this.regions.map(v=>cinematic(v.camera))].map(c=>normalizeFocus(c.focus)).filter(f=>f&&f.aperture>0);
       focusPreflight(this.canvas.width,this.canvas.height,focused.map(f=>({samples:f!.samples,vertices:0})));
     }catch(error){this.reportError(error instanceof Error?error:new Error(String(error)));return;}
     this.retained.beginFrame();
     const retention=retentionForFrame({...frame,lighting})?this.retained:undefined;
     const mainItems=addPlanarShadows(buildDrawItems(frame,camera,width,height,palette,undefined,false,retention,undefined,this.assetGeometry),lighting,camera,palette);
-    const batches=[{camera,width,height,rect:undefined as number[]|undefined,items:mainItems.filter(i=>!i.screen),id:'',screen:false}];
+    const batches=[{camera,width,height,rect:undefined as number[]|undefined,items:mainItems.filter(i=>!i.screen),id:'',screen:false,look:lookOf(rawCamera)}];
     for(const region of this.regions) {
       const [left,top,w,h]=region.rect;
       // Round shared edges once: adjacent regions neither overlap nor leave gaps at fractional DPR.
@@ -452,13 +474,13 @@ export class CanvasRenderer {
       const pixelWidth=Math.round((left+w)*this.canvas.width)-x,pixelHeight=Math.round((top+h)*this.canvas.height)-y;
       if(pixelWidth<1||pixelHeight<1)continue;
       const viewWidth=width*pixelWidth/this.canvas.width,viewHeight=height*pixelHeight/this.canvas.height;
-      const viewCamera=this.effectiveCamera(region.camera,region.orbit,region.id);
+      const rawViewCamera=this.effectiveCamera(region.camera,region.orbit,region.id),viewCamera=cinematic(rawViewCamera);
       const items=addPlanarShadows(buildDrawItems(frame,viewCamera,viewWidth,viewHeight,palette,region.id,false,retention,undefined,this.assetGeometry),lighting,viewCamera,palette);
       // Screen vertices bypass lens displacement; keep regional group/order semantics intact.
-      batches.push({camera:viewCamera,width:viewWidth,height:viewHeight,rect:[x,y,pixelWidth,pixelHeight],items,id:region.id,screen:false});
+      batches.push({camera:viewCamera,width:viewWidth,height:viewHeight,rect:[x,y,pixelWidth,pixelHeight],items,id:region.id,screen:false,look:lookOf(rawViewCamera)});
     }
     // Scene-wide screen labels stay above every regional 3D view.
-    if(mainItems.some(i=>i.screen))batches.push({camera,width,height,rect:undefined,items:mainItems.filter(i=>i.screen),id:'',screen:true});
+    if(mainItems.some(i=>i.screen))batches.push({camera,width,height,rect:undefined,items:mainItems.filter(i=>i.screen),id:'',screen:true,look:undefined});
     let vertexOffset=0;
     const ordered=batches.map(batch=>{
       const composition=composeItems(batch.items,vertexOffset);
@@ -484,13 +506,16 @@ export class CanvasRenderer {
     for(const batch of ordered)for(const item of batch.items){data.set(item.vertices,offset);offset+=item.vertices.length;}
     this.retained.endFrame();
     const clear=parseColor(palette.resolve(options.background));
-    if(this.gl){this.gl.render(data,ordered,clear,this.canvas.width,this.canvas.height);this.frameRendered();return;}
+    const atomFrame=collectAtomFrame(frame,ordered,this.atomStore,palette.palette,this.canvas.width/Math.max(1e-6,width));
+    if(this.gl){this.gl.render(data,ordered,clear,this.canvas.width,this.canvas.height,atomFrame,frame.time??0);this.frameRendered();return;}
+    if((atomFrame||ordered.some(b=>b.look))&&(!this.gpuAtoms||ordered.some(b=>b.look)&&!this.gpuPost))throw new Error('Molecular rendering was not prepared for this scene.');
+    this.gpuAtoms?.beginFrame(atomFrame);
     const device=this.device!;
     this.modelTextures??=new GPUModelTextures(device,this.models?.images??new Map());
     this.gpuRetained??=new GPURetained(device);
     this.gpuRetained.beginFrame();this.gpuImages?.beginFrame();
     const viewIds=new Set(this.regions.map(v=>v.id));
-    for(const [id,resource] of this.viewResources)if(!viewIds.has(id)){resource.uniform.destroy();for(const cameras of this.imageCameras.values())cameras.delete(resource.uniform);this.viewResources.delete(id);}
+    for(const [id,resource] of this.viewResources)if(!viewIds.has(id)){this.gpuAtoms?.forgetCamera(resource.uniform);resource.uniform.destroy();for(const cameras of this.imageCameras.values())cameras.delete(resource.uniform);this.viewResources.delete(id);}
     if(data.byteLength>this.capacity){this.vertices?.destroy();this.capacity=capacity;this.vertices=device.createBuffer({size:this.capacity,usage:GPUBufferUsage.VERTEX|GPUBufferUsage.COPY_DST});}
     if(data.length)device.queue.writeBuffer(this.vertices!,0,data);
     const encoder=device.createCommandEncoder();
@@ -505,10 +530,27 @@ export class CanvasRenderer {
         this.viewResources.set(batch.id,resources);
       }
       const c=batch.camera;
-      const cameraData=[...c.target,0,c.yaw,c.pitch,c.distance,c.perspective,batch.width,batch.height,c.height,0,...lightingUniform(lighting,c),0,0,0,0];
+      // focus.w carries scene time for animated atom shaders; the mesh shader ignores it.
+      const cameraData=[...c.target,frame.time??0,c.yaw,c.pitch,c.distance,c.perspective,batch.width,batch.height,c.height,0,...lightingUniform(lighting,c),0,0,0,0];
       device.queue.writeBuffer(resources.uniform,0,new Float32Array(cameraData));
-      const descriptor:GPURenderPassDescriptor={colorAttachments:[{view:colorView,resolveTarget:target,clearValue:{r:clear[0],g:clear[1],b:clear[2],a:1},loadOp:index===0?'clear':'load',storeOp:'store'}],depthStencilAttachment:{view:depthView,depthClearValue:1,depthLoadOp:'clear',depthStoreOp:'store'}};
+      let descriptor:GPURenderPassDescriptor={colorAttachments:[{view:colorView,resolveTarget:target,clearValue:{r:clear[0],g:clear[1],b:clear[2],a:1},loadOp:index===0?'clear':'load',storeOp:'store'}],depthStencilAttachment:{view:depthView,depthClearValue:1,depthLoadOp:'clear',depthStoreOp:'store'}};
+      const loaded=(d:GPURenderPassDescriptor):GPURenderPassDescriptor=>({...d,colorAttachments:[...d.colorAttachments].map(a=>a?{...a,loadOp:'load' as const}:a),depthStencilAttachment:{...d.depthStencilAttachment!,depthLoadOp:'load'}});
+      const atomsHere=Boolean(this.gpuAtoms?.hasDraws(index));
+      if(batch.look) {
+        // Cinematic: atoms → single-sample HDR/normal/depth targets → post chain → this view's canvas pass (color + depth).
+        const rect=batch.rect??[0,0,this.canvas.width,this.canvas.height],scene=this.gpuPost!.scenePass(encoder,rect,this.canvas.width,this.canvas.height);
+        if(atomsHere)this.gpuAtoms!.draw(scene,index,resources.uniform,'cinematic');
+        scene.end();
+        this.gpuPost!.composite(encoder,batch.id||'@main',batch.look,c,rect,this.canvas.width,this.canvas.height,descriptor,cameraData.slice(12,15));
+        descriptor=loaded(descriptor);
+      }
       const renderBatch=(descriptor:GPURenderPassDescriptor,resources:{uniform:GPUBuffer;bindGroup:GPUBindGroup;transparentBindGroup:GPUBindGroup})=>{
+      if(atomsHere&&!batch.look) {
+        // Opaque impostors first (same MSAA color/depth), then ordinary geometry loads and depth-tests against them.
+        const pass=encoder.beginRenderPass(descriptor);
+        if(batch.rect){const [x,y,w,h]=batch.rect;pass.setViewport(x,y,w,h,0,1);pass.setScissorRect(x,y,w,h);}
+        this.gpuAtoms!.draw(pass,index,resources.uniform,'direct');pass.end();descriptor=loaded(descriptor);
+      }
       if(batch.commands.some(command=>'children' in command)) {
         this.compositor??=new GPUCompositor(device,this.format!);
         this.depthOnlyPipeline??=device.createRenderPipeline({...this.pipelineDescriptor!,fragment:{...this.pipelineDescriptor!.fragment!,targets:[{format:this.format!,writeMask:0}]}});
@@ -535,7 +577,8 @@ export class CanvasRenderer {
       }else renderBatch(descriptor,resources);
     }
     device.queue.submit([encoder.finish()]);
-    this.gpuRetained.endFrame();this.gpuImages?.endFrame();
+    this.gpuRetained.endFrame();this.gpuImages?.endFrame();this.gpuAtoms?.endFrame();
+    this.gpuPost?.retainViews(new Set(ordered.filter(b=>b.look).map(b=>b.id||'@main')));
     this.frameRendered();
     } catch(error) {
       if(error instanceof VertexBufferLimitError||error instanceof FocusBudgetError){this.reportError(error);return;}
