@@ -4,6 +4,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY backend/package.json backend/package.json
 COPY shared/animlib/package.json shared/animlib/package.json
+COPY frontend/app/package.json frontend/app/package.json
 RUN npm ci --no-audit --no-fund
 COPY shared/ shared/
 COPY backend/ backend/
@@ -11,8 +12,7 @@ COPY frontend/app/ frontend/app/
 COPY scripts/smoke-release.ts scripts/smoke-release.ts
 COPY scripts/container-health.ts scripts/container-health.ts
 COPY scripts/smoke-scene-preview.ts scripts/smoke-scene-preview.ts
-RUN npm ci --prefix frontend/app --no-audit --no-fund \
-    && npm run build:release
+RUN npm run build
 ARG APP_REVISION
 RUN echo "$APP_REVISION" | grep -Eq '^[0-9a-f]{40}$' \
     && printf '%s\n' "$APP_REVISION" > REVISION \

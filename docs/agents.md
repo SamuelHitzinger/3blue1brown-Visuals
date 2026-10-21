@@ -273,7 +273,7 @@ Use Node >=22.19 for npm tooling; the repository supplies Bun 1.4.2.
    **Aha Demo <host-id prefix>**. Verify that registration in ChatGPT Settings.
 5. Run `npm run agents:check`. This makes a small real inference request and
    consumes some account usage. `npm run agents:status` only checks local config.
-6. With `VIDEO_GENERATOR=pi`, run `npm run backend:dev` and create a video normally.
+6. With `VIDEO_GENERATOR=pi`, run `npm run dev` and create a video normally.
 
 These npm commands run from `backend/`, so Bun reads the same `.env.local` for
 login and the server. Credentials default to `~/.aha/pi/auth.json`, outside the

@@ -64,7 +64,7 @@ describe('independent domain review regressions',()=>{
     expect(()=>buildScene({},s=>createCoordinateBuilders(s).plane('p',{xRange:[1,2],yRange:[1,2],step:Number.MIN_VALUE}))).toThrow(/budget|count/i);
   });
   it('emits a TeX spacing command in the actual compiled frontier record',async()=>{
-    const source=readFileSync(new URL('../demo/expansion/graph-relaxation.js',import.meta.url),'utf8');
+    const source=readFileSync(new URL('./scenes/graph-relaxation.js',import.meta.url),'utf8');
     await withOfflineScene(source,{},sampler=>{
       const record=sampler.sample(7).elements.find(e=>e.id==='frontier-C')!;
       expect(record.geometry.tex).toContain(String.raw`\quad\animnum{cost}`);

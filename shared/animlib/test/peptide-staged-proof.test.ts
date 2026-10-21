@@ -3,7 +3,7 @@ import {expect,it} from 'vitest';
 import {createPeptideBuilders} from '../src/peptide-motion.js';
 import {rotate} from '../src/geometry.js';
 import type {Vec3} from '../src/types.js';
-const modulePath='../demo/expansion/peptide-staged-pose.mjs';
+const modulePath='./scenes/peptide-staged-pose.mjs';
 const {createStagedPeptideSampler}=await import(modulePath);
 const fixture='../fixtures/biological/';
 const read=async(path:string)=>JSON.parse(await readFile(new URL(fixture+path,import.meta.url),'utf8'));

@@ -1,0 +1,47 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`generated scene corpus > .js compiles and evaluates deterministically 1`] = `"78f0f0c6dbe28739"`;
+
+exports[`generated scene corpus > attention-matrix-and-token-mixing.js compiles and evaluates deterministically 1`] = `"45d99d781b2ba64c"`;
+
+exports[`generated scene corpus > bicubic-surface-patch.js compiles and evaluates deterministically 1`] = `"40a9179e01e4f4bf"`;
+
+exports[`generated scene corpus > complex-mobius-map.js compiles and evaluates deterministically 1`] = `"b22731adb91dee4d"`;
+
+exports[`generated scene corpus > continuous-convolution.js compiles and evaluates deterministically 1`] = `"81caca117ac6e7e6"`;
+
+exports[`generated scene corpus > electric-dipole-field.js compiles and evaluates deterministically 1`] = `"43707dcad0d07cac"`;
+
+exports[`generated scene corpus > electromagnetic-plane-wave.js compiles and evaluates deterministically 1`] = `"30f277b61ec6a4a5"`;
+
+exports[`generated scene corpus > fourier-epicycles.js compiles and evaluates deterministically 1`] = `"b44ff22eced830fc"`;
+
+exports[`generated scene corpus > gyroscope-orientation.js compiles and evaluates deterministically 1`] = `"edc967dbb82546a2"`;
+
+exports[`generated scene corpus > icosahedral-viral-capsid.js compiles and evaluates deterministically 1`] = `"6c49928a965f70ba"`;
+
+exports[`generated scene corpus > membrane-and-ion-channel.js compiles and evaluates deterministically 1`] = `"78f0f0c6dbe28739"`;
+
+exports[`generated scene corpus > planetary-gear-train.js compiles and evaluates deterministically 1`] = `"ce41111d24b131ba"`;
+
+exports[`generated scene corpus > protein-alpha-helix.js compiles and evaluates deterministically 1`] = `"11cbc60f7c02df98"`;
+
+exports[`generated scene corpus > pythagorean-four-triangles.js compiles and evaluates deterministically 1`] = `"38778ba6d6219b94"`;
+
+exports[`generated scene corpus > refraction-through-a-prism.js compiles and evaluates deterministically 1`] = `"863f05146828d174"`;
+
+exports[`generated scene corpus > rock-salt-crystal-lattice.js compiles and evaluates deterministically 1`] = `"268c805c6757fd3b"`;
+
+exports[`generated scene corpus > singular-value-decomposition.js compiles and evaluates deterministically 1`] = `"cdf8f627748defe7"`;
+
+exports[`generated scene corpus > slider-crank-mechanism.js compiles and evaluates deterministically 1`] = `"37769dd78002b8db"`;
+
+exports[`generated scene corpus > three-joint-robot-arm.js compiles and evaluates deterministically 1`] = `"170560237fb58437"`;
+
+exports[`generated scene corpus > torus-knot-and-moving-frame.js compiles and evaluates deterministically 1`] = `"5930796ce4485752"`;
+
+exports[`generated scene corpus > two-source-wave-interference.js compiles and evaluates deterministically 1`] = `"04c126717e3a1544"`;
+
+exports[`generated scene corpus > voxel-excavator-at-work.js compiles and evaluates deterministically 1`] = `"5f56cf66c45f78e6"`;
+
+exports[`generated scene corpus > weighted-shortest-path-frontier.js compiles and evaluates deterministically 1`] = `"2b3edd8a1a8393a8"`;

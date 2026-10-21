@@ -19,9 +19,6 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            frontend/app/package-lock.json
       - name: Validate deployment configuration
         run: |
           bash -n scripts/deploy-release.sh scripts/package-release.sh scripts/smoke-container.sh
@@ -30,7 +27,6 @@ jobs:
           python3 scripts/test-release-stream.py
           python3 scripts/test-cleanup-images.py
       - run: npm ci
-      - run: npm ci --prefix frontend/app
       - name: Build and check all application packages
         run: npm run check
       - name: Build, test container lifecycle, and package the Docker image

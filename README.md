@@ -20,7 +20,7 @@ Run these commands from the repository root:
 
 ```sh
 npm ci
-npm run backend:dev
+npm run dev
 ```
 
 Open <http://localhost:8080>. The backend serves the checked-in frontend build,
@@ -31,12 +31,11 @@ set `ELEVENLABS_API_KEY`, and run `npm run agents:login`. Follow the
 [agent setup guide](docs/agents.md#local-setup) for model authentication and local
 rendering requirements. AI course planning requires model credentials; narrated
 lesson generation also requires ElevenLabs. For a test generator with a test tone,
-start with `VIDEO_GENERATOR=simulated npm run backend:dev` (AI planning is unavailable).
+start with `VIDEO_GENERATOR=simulated npm run dev` (AI planning is unavailable).
 
 **Develop the frontend:** keep the backend running and use a second terminal:
 
 ```sh
-npm ci --prefix frontend/app
 npm run app:dev
 ```
 
@@ -57,7 +56,7 @@ secrets, manual deployment, and recovery. Production sign-in requires an identit
 To run the app directly without watch mode:
 
 ```sh
-npm run backend:start
+npm start
 ```
 
 The server defaults to `0.0.0.0:8080`; configure `HOST` and `PORT` as needed.

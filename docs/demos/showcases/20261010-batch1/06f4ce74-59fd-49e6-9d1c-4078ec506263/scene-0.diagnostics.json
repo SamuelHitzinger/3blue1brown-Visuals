@@ -1,4 +1,0 @@
-[
-  "EXECUTION_LIMIT at line 16:22: interrupted\nHint: Use a synchronous scene builder, bounded loops, and the provided scene API.",
-  "EXECUTION_LIMIT at line 24:83: interrupted\nHint: Use a synchronous scene builder, bounded loops, and the provided scene API."
-]

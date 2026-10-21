@@ -4,8 +4,8 @@ import {withOfflineScene} from '../src/offline-sampling.js';
 import type {Frame,ColorPalette} from '../src/types.js';
 const get=(f:Frame,id:string)=>{const e=f.elements.find(e=>e.id===id);if(!e)throw Error(`Missing ${id}`);return e;};
 it('transports the displayed trace sample into the same projected point and growing path on any seek',async()=>{
- const source=await readFile(new URL('../demo/expansion/neural-trajectory.js',import.meta.url),'utf8');
- const palette=JSON.parse(await readFile(new URL('../demo/expansion/neural-trajectory-manifest.json',import.meta.url),'utf8')).palette as ColorPalette;
+ const source=await readFile(new URL('./scenes/neural-trajectory.js',import.meta.url),'utf8');
+ const palette=JSON.parse(await readFile(new URL('./scenes/neural-trajectory-manifest.json',import.meta.url),'utf8')).palette as ColorPalette;
  // The dense trajectory checks numerical/seek parity, not compilation speed.
  // Use a test-only budget for slower CI CPUs; production limits stay unchanged.
  await withOfflineScene(source,{palette},s=>{

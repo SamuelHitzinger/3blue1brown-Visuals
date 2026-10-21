@@ -124,7 +124,7 @@ while app HTML revalidates to pick up new deployment asset references.
 
 ## Development
 
-Run `npm run backend:dev` on port 8080 and optionally `npm run app:dev` for Vite,
+Run `npm run dev` on port 8080 and optionally `npm run app:dev` for Vite,
 which proxies `/api`. Run `npm test`, `npm run app:test`, `npm run backend:test`,
 `npm run backend:typecheck`, and `npm run app:build` for validation.
 `npm run test:scene-insertion` builds and tests the service-to-player insertion

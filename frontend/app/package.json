@@ -4,29 +4,25 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "predev": "npm --prefix ../.. run build",
     "dev": "vite --host 0.0.0.0",
-    "pretest": "npm --prefix ../.. run build",
     "test": "node --test tests/*.test.ts",
-    "prebuild": "npm --prefix ../.. run build",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview --host 0.0.0.0"
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "typecheck": "tsc -b"
   },
-  "dependencies": {
-    "animlib": "file:../../shared/animlib",
+  "devDependencies": {
     "@fontsource/dm-sans": "^5.2.7",
     "@fontsource/dynapuff": "^5.2.6",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "animlib": "file:../../shared/animlib",
     "lucide-react": "^0.468.0",
     "mammoth": "^1.13.0",
     "pdfjs-dist": "^6.4.299",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
-  },
-  "devDependencies": {
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^4.3.4",
-    "typescript": "~5.7.2",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.9.3",
     "vite": "^6.0.5"
   }
 }

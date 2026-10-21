@@ -4,32 +4,25 @@
   "type": "module",
   "workspaces": [
     "shared/animlib",
-    "backend"
+    "backend",
+    "frontend/app"
   ],
   "overrides": {
     "@xmldom/xmldom": "0.9.12"
   },
   "scripts": {
-    "agents:login": "npm run agents:login --workspace @aha/backend",
-    "agents:status": "npm run agents:status --workspace @aha/backend",
-    "agents:check": "npm run agents:check --workspace @aha/backend",
-    "agents:logout": "npm run agents:logout --workspace @aha/backend",
-    "agents:thumbnails": "npm run agents:thumbnails --workspace @aha/backend --",
-    "dev": "npm run dev --workspace animlib",
-    "build": "npm run build --workspace animlib && npm run build:preview --workspace @aha/backend",
-    "test": "npm run test --workspace animlib",
-    "typecheck": "npm run typecheck --workspace animlib",
-    "demo:build": "npm run demo:build --workspace animlib",
-    "app:dev": "npm --prefix frontend/app run dev",
-    "app:build": "npm --prefix frontend/app run build",
-    "app:test": "npm --prefix frontend/app test",
-    "test:scene-insertion": "npm run build && bun test scripts/scene-insertion-integration.test.ts",
-    "backend:dev": "npm run build && npm run dev --workspace @aha/backend",
-    "backend:start": "npm run build && npm run start --workspace @aha/backend",
-    "backend:test": "npm run build && npm run test --workspace @aha/backend",
-    "backend:typecheck": "npm run build && npm run typecheck --workspace @aha/backend",
-    "build:release": "npm run build && npm --prefix frontend/app --ignore-scripts run build",
-    "check": "npm run build:release && npm run typecheck && npm test && npm run typecheck --workspace @aha/backend && npm run test --workspace @aha/backend && bun test scripts/scene-insertion-integration.test.ts && npm --prefix frontend/app --ignore-scripts test && npm run demo:build"
+    "build": "npm run build -w animlib && npm run build:preview -w @aha/backend && npm run build -w aha",
+    "dev": "npm run build && npm run dev -w @aha/backend",
+    "start": "npm run build && npm run start -w @aha/backend",
+    "app:dev": "npm run dev -w aha",
+    "typecheck": "npm run typecheck -w animlib && npm run typecheck -w @aha/backend && npm run typecheck -w aha",
+    "test": "npm test -w animlib && npm test -w @aha/backend && npm test -w aha && bun test scripts/scene-insertion-integration.test.ts",
+    "check": "npm run build && npm run typecheck && npm test && npm run demo:build -w animlib",
+    "agents:login": "npm run agents:login -w @aha/backend",
+    "agents:status": "npm run agents:status -w @aha/backend",
+    "agents:check": "npm run agents:check -w @aha/backend",
+    "agents:logout": "npm run agents:logout -w @aha/backend",
+    "agents:thumbnails": "npm run agents:thumbnails -w @aha/backend --"
   },
   "devDependencies": {
     "bun": "1.4.2"

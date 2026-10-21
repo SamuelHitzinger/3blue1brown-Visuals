@@ -5,8 +5,8 @@ import type {Frame,ColorPalette} from '../src/types.js';
 
 const get=(f:Frame,id:string)=>{const e=f.elements.find(e=>e.id===id);if(!e)throw Error(`Missing ${id}`);return e;};
 async function proof(name:string,check:Parameters<typeof withOfflineScene>[2]){
- const source=await readFile(new URL(`../demo/expansion/${name}.js`,import.meta.url),'utf8');
- const palette=JSON.parse(await readFile(new URL(`../demo/expansion/${name}-palette.json`,import.meta.url),'utf8')) as ColorPalette;
+ const source=await readFile(new URL(`./scenes/${name}.js`,import.meta.url),'utf8');
+ const palette=JSON.parse(await readFile(new URL(`./scenes/${name}-palette.json`,import.meta.url),'utf8')) as ColorPalette;
  // These fixtures check numerical invariants, not compilation speed. Allow
  // slower CI CPUs to build their dense timelines without changing VM defaults.
  return withOfflineScene(source,{palette},check,{executionLimitMs:2000});

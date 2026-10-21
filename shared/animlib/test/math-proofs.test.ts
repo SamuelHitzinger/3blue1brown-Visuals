@@ -5,7 +5,7 @@ import type {Frame} from '../src/types.js';
 
 const get=(frame:Frame,id:string)=>frame.elements.find(element=>element.id===id)!;
 async function proof(name:string,check:Parameters<typeof withOfflineScene>[2]) {
-  return withOfflineScene(await readFile(new URL(`../demo/expansion/${name}.js`,import.meta.url),'utf8'),{},check);
+  return withOfflineScene(await readFile(new URL(`./scenes/${name}.js`,import.meta.url),'utf8'),{},check);
 }
 
 describe('mathematical proof continuity',()=>{

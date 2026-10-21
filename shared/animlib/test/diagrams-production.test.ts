@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {describe,expect,it} from 'vitest';
 import {withOfflineScene} from '../src/offline-sampling.js';
-const source=(name:string)=>readFileSync(new URL(`../demo/expansion/${name}.js`,import.meta.url),'utf8');
+const source=(name:string)=>readFileSync(new URL(`./scenes/${name}.js`,import.meta.url),'utf8');
 describe('integrated diagram source proofs',()=>{
   it('samples original shear geometry, quiet scaffold, labels and coefficients through the production VM',async()=>{
     await withOfflineScene(source('shear'),{},sampler=>{
