@@ -22,6 +22,9 @@ export { strokeContours } from './path-stroke.js';
 export { createAssetRegistry } from './asset-registry.js';
 export { decodeModelPackage, decodeImagePackage } from './asset-package.js';
 export { sceneAssetRefs } from './asset-geometry.js';
+export { registerAtomGenerator, atomGeneratorVersions, prepareAtomSource, decodeAtomsAsset, clearAtomCaches, ATOM_LIMITS, ELEMENT_RADII } from './molecular-resources.js';
+export type { AtomAssetResolver, AtomSource, AtomAppearance, DecodedAtoms } from './molecular-resources.js';
+export { thermalOffset } from './thermal.js';
 
 export { createNucleicBuilders } from './nucleic-structures.js';
 export { createNucleicProcessingBuilders } from './nucleic-processing.js';

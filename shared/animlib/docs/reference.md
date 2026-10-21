@@ -182,7 +182,8 @@ s.play(leaf.morphTo({ kind: 'path', d: 'M0 0 C0.5 0.8 1.3 1.0 2 0.3 C1.3 -0.2 0.
 Handle methods return actions for `s.play`:
 
 - `animate({...})`: `position`, `rotation`, `scale`, `opacity`, `fill`, `stroke`,
-  `strokeWidth`, `viewportOffset`, `strokeStart`, `strokeEnd`, `dashOffset`.
+  `strokeWidth`, `viewportOffset`, `strokeStart`, `strokeEnd`, `dashOffset`, and
+  `progress` (named generator controls of `s.atoms`, merged per key).
 - `moveTo(position)`, `rotateTo(angle, { shortest? })`, `scaleTo(s)`, `fadeIn()`,
   `fadeOut()`, `morphTo(geometry, { map? })`, `countTo(values)` (§6.3).
 - `rotateTo(a, { shortest: true })` turns each Euler component by its equivalent
@@ -194,7 +195,16 @@ Handle methods return actions for `s.play`:
 - `s.remove(handle)` removes it (and descendants) at the cursor; a fade only
   hides. Removing a child detaches it from its group.
 
-### 5.1 Morphs
+### 5.1 Thermal jitter
+
+`thermal: { amplitude, rotation, frequency, seed }` (world units, radians ≤ π/4,
+Hz ≤ 60, integer seed) adds a smooth, deterministic wobble computed from absolute
+scene time on top of the animated pose: seeking shows the same jitter, it never
+accumulates, and bounds/layout include its amplitude. Use small values (molecules
+drifting in solution), not as a substitute for meaningful motion. Not animatable;
+world space only. On instanced `s.atoms` every instance jitters independently.
+
+### 5.2 Morphs
 
 ```js
 s.play(shape.morphTo({ kind: 'rectangle', width: 2, height: 1 }), { duration: 1 });
@@ -229,6 +239,11 @@ not (write `\mathrm{H_2O}`; color with `fill` or named parts). `tex` ≤ 20,000
 characters. `s.text` uses bundled vector glyphs: one line, no font choice, no
 emoji; unsupported characters are rejected. Default world sizes: text 0.4,
 LaTeX 0.6.
+
+`glow: true | { color?, opacity?, radius? }` on text/LaTeX draws a soft feathered
+halo (default `BLACK`, opacity 0.55, radius 0.6 font sizes) just behind the
+glyphs, keeping white captions legible over busy or bright 3D imagery. The halo
+does not count toward bounds, layout or overlap checks.
 
 ### 6.1 Named parts and morphs
 
@@ -825,6 +840,13 @@ export default scene({ mode: '3d', orbit: true }, s => {
   viewer rotation stays as an offset and blends into authored yaw/pitch moves so
   the authored pose is reached exactly. Never rely on viewer orbit to show the
   essential operation. Scrolling does not zoom.
+- `s.camera.path(keys, { fromCurrent? })` returns one camera action through a
+  smooth spline: each key may set `target`, `yaw`, `pitch`, `distance`, `height`,
+  `perspective` (omitted fields repeat the previous key) and an optional time
+  fraction `at`. It starts from the current camera unless `fromCurrent: false`,
+  ends exactly on the last key, follows `play`'s ease and interpolates `distance`
+  and `height` in log space, so zooms across scales feel constant-speed:
+  `s.play(s.camera.path([{ yaw: 1.2, distance: 5 }, { yaw: 2, distance: 60, target: [0, 3, 0] }]), { duration: 8 });`
 - Rendering has depth testing and 4× MSAA. Circles and text are planar unless
   billboarded.
 
@@ -1447,11 +1469,70 @@ subunit separation; elongation alone is not a complete translation.
 | Processing helpers | 2–128 sites; thread path 2–512 points |
 | Translation | 6–192 bases, schedule ≤ 86,400 s |
 
+| `s.atoms` | ≤ 4,000,000 prepared atoms, 20,000 instances, 24,000,000 coarsest-LOD atoms × instances per scene; inline fixture ≤ 2,000 atoms. Atoms do not count toward geometry points |
+
 Keep mesh count, triangle indices and vertex ownership fixed in retained
 deformation and supply new normals with changed vertices. Sample setup, interior,
 event boundaries and the final hold, plus a backward seek; check stable IDs,
 links and shared origins. Never fix compile failures by deleting inconvenient
 residues.
+
+### 14.9 Atomic spacefill and the cinematic look
+
+For molecular-cinema shots (every heavy atom a sphere, crowded solution, depth
+haze and focus) use `s.atoms` with a scene `look`. Atoms are ray-cast sphere
+impostors: hundreds of thousands per frame stay real time.
+
+```js scene
+export default scene({ mode: '3d', look: 'cinematic' }, s => {
+  const ring = Array.from({ length: 24 }, (_, i) => [Math.cos(i / 4) * 6, Math.sin(i / 4) * 6, (i % 4) * 1.5, i % 3, i >> 2]);
+  const hero = s.atoms('hero', { source: { atoms: ring }, color: Color.BLUE_D, wiggle: { amplitude: 0.2 } });
+  const crowd = [];
+  for (let i = 0; i < 40; i++) crowd.push((i % 8 - 3.5) * 1.6, (Math.floor(i / 8) - 2) * 1.4, -4 - (i % 5), 0, 0, Math.sin(i), Math.cos(i), 0.8);
+  s.atoms('crowd', { source: { atoms: ring }, color: Color.TEAL_E, instances: { transforms: crowd },
+    thermal: { amplitude: 0.05, rotation: 0.05, frequency: 0.3, seed: 2 } });
+  const label = s.text('label', { text: 'Ring complex', glow: true, position: [0, 1.2, 0], billboard: true });
+  s.play(s.camera.path([{ yaw: 0.3, distance: 6 }, { yaw: 0.6, distance: 4 }]), { duration: 6 });
+  s.play([hero.animate({ opacity: 0.4 }), label.fadeOut()], { duration: 1 });
+});
+```
+
+- `s.atoms(id, { source, scale?, colorBy?, color?, chainColors?, valueJitter?,
+  wiggle?, instances?, progress?, position?, rotation?, opacity?, thermal? })`.
+  `source`: `{ asset: id, chains?: [...] }` (a prepared atoms asset from the
+  task catalog; chain IDs as listed there), `{ generator: name, params? }` (a
+  host-registered builder such as `dna`, `blob`, `crowd-species`,
+  `helical-assembly`; use only names the task provides), or `{ atoms: [[x, y, z,
+  element?, group?], …] }` (≤ 2,000 inline atoms in Å for tiny fixtures; element
+  0 C, 1 N, 2 O, 3 S, 4 P, 5 other). Never paste real coordinates into source.
+- Units: coordinates are Å; `scale` = world units per Å (default 0.1, so 1 world
+  unit = 1 nm). The element's own `scale` (animatable) multiplies it.
+- Color: one saturated palette hue per molecule. `colorBy: 'molecule'` (default
+  for generators/inline; `color`, default `BLUE`), `'chain'` (default for assets;
+  `chainColors: { A: Color.RED }`, others cycle), `'element'` (`color` = carbon).
+  `valueJitter` 0–0.3 (default 0.12) varies per-atom brightness. Generators keep
+  their own colors unless you pass `color`/`chainColors`.
+- `wiggle: { amplitude (Å, ≤ 5, default 0.3), frequency (per Å, default 0.12),
+  speed (default 1) }`: constant, spatially correlated thermal motion of atoms.
+- `instances: { transforms: [x, y, z, qx, qy, qz, qw, s, …], seeds? }` draws the
+  same molecule many times (unit quaternions, positions in world units) — the
+  way to fill a crowded background. Keep crowd elements static (few tracks).
+- `progress: { name: value }` feeds named controls to a generator (e.g. an
+  opening fraction); animate with `el.animate({ progress: { opening: 1 } })`.
+- Fades (`opacity`) dither instead of blending; atoms are opaque, world space,
+  never billboarded.
+- `look: 'cinematic'` (or an object overriding `background` (token or `#rrggbb`,
+  default `#050b16`), `ambientOcclusion: { radius (world, 0.5), strength (0.9) }`,
+  `fog: { color, near, far, desaturate (0.7) }` (eye distances; defaults camera
+  distance → 2.2×), `depthOfField: { focus, range, maxBlur }` (focus defaults to
+  `camera.focus.distance` or camera distance, so camera focus animations rack
+  focus; `maxBlur` 0–0.04 of view height, default 0.012), `exposure`,
+  `toneMap: 'aces' | 'none'`; `false` disables an effect). It applies to atoms:
+  contact shading, haze toward the background, defocus. Ordinary elements
+  (labels, arrows) draw crisp on top, depth-tested against the atoms.
+- Composition: one or two focused hero molecules near the camera target, a
+  dense dim crowd behind (fog and blur do the dimming), continuous gentle camera
+  motion (`s.camera.path`), labels with `glow`.
 <!-- /family -->
 
 ## 15. Audio
@@ -1657,6 +1738,37 @@ Build animlib before importing it from other workspaces.
   clamp; omitted = end; direct and reverse seeks). Consume frames inside the
   scope. `tools/render-frames.mjs` renders frames natively (needs a WebGPU
   adapter).
+
+### Molecular atoms (host)
+
+- Generators: `registerAtomGenerator(name, version, generator, validate)` from
+  `animlib/core` (`generator(params, progress) => AtomBuffer`; `params.progress`
+  is also set when progress exists). Generators must be pure, deterministic and
+  registered in every realm that compiles or renders (import the module from the
+  host entry; a compiler worker accepts host-declared versions via
+  `CompileInput.atomGenerators`, which `SceneSequence` fills automatically).
+  Unknown names or versions fail compilation; `validate(params)` runs at compile
+  and preparation time. Outputs are validated (array lengths, radii) and cached by
+  identity; progress is quantized to 1/32 and neighbouring states blend linearly.
+- Assets: `createAssetRegistry([{ id, kind: 'atoms', version: 1, bytes }])` decodes
+  an `AATM` v1 file (header JSON, f32 positions/radii, u16 chain, u8 element, u32
+  residue), hashes it and publishes a descriptor `{ id, kind: 'atoms', hash,
+  count, bounds, chains: [{ id, name, kind, atomCount, bounds }] }` to the VM.
+  `decodeAtomsAsset(bytes)` is available directly. Node tools accept `.aatm` paths
+  in `loadAssetRegistry` (ID = file name) — `tools/render-frames.mjs` therefore
+  renders atoms assets passed in `modelAssets`.
+- Preparation: `renderer.prepare(scenes)` (called by the player before playback
+  and by offline review/export) generates, decodes, colors and budget-checks every
+  atom source (≤ 4,000,000 prepared atoms, 20,000 instances, 24,000,000
+  coarsest-LOD atoms × instances per scene) and compiles the impostor/post
+  pipelines. Frames never fetch; a progress change runs a registered generator
+  synchronously (CPU only). `prepareAtomSource(source, assets)` is the same cache.
+- WebGL2 fallback: data textures for atoms and instances; without
+  `EXT_color_buffer_float` the HDR buffer is 8-bit, and an incomplete post
+  framebuffer disables the look (atoms still render). `node
+  tools/benchmark-atoms.mjs [atoms] [instances] [w] [h] [out.png]` measures native
+  WebGPU frame time with the test-only `fixture` generator
+  (`registerAtomTestFixtures()`).
 
 ```ts
 import { withOfflineScene } from 'animlib/core';
