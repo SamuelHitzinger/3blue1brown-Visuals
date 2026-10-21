@@ -1,7 +1,5 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`generated scene corpus > .js compiles and evaluates deterministically 1`] = `"78f0f0c6dbe28739"`;
-
 exports[`generated scene corpus > attention-matrix-and-token-mixing.js compiles and evaluates deterministically 1`] = `"45d99d781b2ba64c"`;
 
 exports[`generated scene corpus > bicubic-surface-patch.js compiles and evaluates deterministically 1`] = `"40a9179e01e4f4bf"`;
