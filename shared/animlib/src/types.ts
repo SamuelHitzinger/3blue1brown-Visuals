@@ -40,7 +40,8 @@ export type Vec2 = [number, number];
 export type Vec3 = [number, number, number];
 export type Position = Vec2 | Vec3;
 export type Mode = "2d" | "3d";
-export type Ease = "linear" | "smooth" | "in" | "out";
+/** smooth = smoothstep; smoother = smootherstep; rushInto/rushFrom end/start at full speed; overshoot passes the target and settles back. */
+export type Ease = "linear" | "smooth" | "in" | "out" | "smoother" | "rushInto" | "rushFrom" | "overshoot";
 export type ControlValue = number | boolean | string;
 
 /** Immutable host-owned palette. Scene code cannot replace or disable it. */
@@ -51,7 +52,9 @@ export interface ColorPalette {
 }
 
 /** A named color, optionally with separate alpha; arbitrary CSS is not accepted. */
-export type ColorValue = Color | { readonly color: PaletteColor; readonly opacity: number };
+export type ColorValue = Color | { readonly color: PaletteColor; readonly opacity: number } | ColorBlend;
+/** Evaluated frames only: an in-progress fill/stroke transition, mixed in OKLab at draw time. Not authorable. */
+export interface ColorBlend { readonly color: PaletteColor; readonly mix: PaletteColor; readonly amount: number; readonly opacity?: number }
 
 /** Two palette colors mixed by a deterministic, object-space 3D pattern. */
 export interface ProceduralTexture {
@@ -273,6 +276,8 @@ export interface AnimationAction {
   /** Camera region; omitted for the main scene camera. */
   view?: string;
   fromOpacity?: number;
+  /** Builder-only: resolved into an equivalent target rotation before compilation. */
+  shortest?: boolean;
   values?: Record<string, number>;
 }
 
@@ -484,7 +489,8 @@ export interface ElementHandle {
   readonly id: string;
   animate(properties: Omit<ElementStyle, "space" | "billboard" | "billboardOffset" | "strokeProfile" | "castShadow" | "dashArray">): AnimationAction;
   moveTo(position: Position): AnimationAction;
-  rotateTo(rotation: Position | number): AnimationAction;
+  /** `shortest` turns each angle by its equivalent change within [-PI, PI]. */
+  rotateTo(rotation: Position | number, options?: { shortest?: boolean }): AnimationAction;
   scaleTo(scale: number): AnimationAction;
   /** New elements start hidden when this is their first scheduled opacity animation. */
   fadeIn(): AnimationAction;

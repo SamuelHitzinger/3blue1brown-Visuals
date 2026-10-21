@@ -434,6 +434,15 @@ This describes fade-in at `0–0.5`, simultaneous movement and fade-out at
 and easing. Initially, nested scheduling and different per-animation start times
 are unnecessary public concepts.
 
+`ease` defaults to `"smooth"` (smoothstep). Others: `"linear"`, `"in"`/`"out"`
+(quadratic), `"smoother"` (smootherstep: gentler starts and stops, good for
+camera-like glides), `"rushInto"` (eases in, arrives at full speed),
+`"rushFrom"` (leaves at full speed, eases out), and `"overshoot"` (passes about
+10% beyond the target and settles back, for a lively arrival). Every ease ends
+exactly on its target. Overshoot applies only to position, rotation, scale
+(never below zero) and viewport offset; colors, opacity, strokes, morphs,
+counters and cameras simply settle.
+
 Durations must be finite and nonnegative. Conflicting writes to the same property
 in one `play` produce a diagnostic. Two animations may affect different properties
 of the same object in parallel.
@@ -1291,6 +1300,15 @@ stroke, stroke width, and viewport offset. Geometry changes use `morphTo`,
 fixed-topology `s.deform`, or the supported reactive properties below; construction
 parameters are not ordinary animation properties. Elements also expose `moveTo`,
 `rotateTo`, `scaleTo`, `fadeIn`, `fadeOut`, and `countTo` for named formula numbers.
+`rotateTo(angle, { shortest: true })` turns by the equivalent angle nearest the
+current one (each Euler component's change wrapped into [-π, π]), so going from
+0.2 to 2π − 0.2 rotates 0.4 backwards instead of almost a full turn. Without it,
+the literal angle difference is animated, which keeps deliberate full spins.
+
+Fill and stroke changes between two different palette tokens blend smoothly in
+the perceptual OKLab space; frames mid-transition carry a temporary blend of the
+two tokens and the endpoints stay exact tokens. Fades to or from `Color.NONE`
+keep the color and change only its opacity.
 
 ```js
 s.play(dot.animate({ scale: 1.5, fill: Color.WHITE }), { duration: 0.6 });

@@ -42,4 +42,4 @@ exports[`generated scene corpus > two-source-wave-interference.js compiles and e
 
 exports[`generated scene corpus > voxel-excavator-at-work.js compiles and evaluates deterministically 1`] = `"5f56cf66c45f78e6"`;
 
-exports[`generated scene corpus > weighted-shortest-path-frontier.js compiles and evaluates deterministically 1`] = `"2b3edd8a1a8393a8"`;
+exports[`generated scene corpus > weighted-shortest-path-frontier.js compiles and evaluates deterministically 1`] = `"d0f3579272441485"`;

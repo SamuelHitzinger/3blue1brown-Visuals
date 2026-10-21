@@ -316,7 +316,7 @@ export function validateCompiledScene(scene: CompiledScene, catalog: AssetDescri
   for (const track of scene.tracks) {
     number(track.start, "track start"); number(track.duration, "track duration");
     check(track.start >= 0 && track.duration >= 0 && track.start + track.duration <= scene.duration + 1e-6, "Track outside scene duration");
-    check(["linear", "smooth", "in", "out"].includes(track.ease), "Invalid easing");
+    check(["linear", "smooth", "in", "out", "smoother", "rushInto", "rushFrom", "overshoot"].includes(track.ease), "Invalid easing");
     const a = track.action;
     check(a && ["camera", "animate", "morph", "numbers"].includes(a.type) && Array.isArray(a.ids) && a.ids.length <= 2000, "Invalid animation action");
     if (a.type === "camera") {

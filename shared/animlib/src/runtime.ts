@@ -73,6 +73,14 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
   };
   const initial = clone(previousElements.filter(e => e.persistent)).map(e => {
     e.viewportOffset ??= [0,0];
+    // An unfinished color transition in a handoff frame settles on its nearer token.
+    for (const key of ['fill', 'stroke'] as const) {
+      const c = e[key] as { color: string; mix?: string; amount: number; opacity?: number };
+      if (c && typeof c === 'object' && c.mix !== undefined) {
+        const name = (c.amount < 0.5 ? c.color : c.mix) as ElementState['fill'];
+        e[key] = c.opacity === undefined ? name : { color: name, opacity: c.opacity } as ElementState['fill'];
+      }
+    }
     // Keeping one child does not implicitly keep its siblings. Bake departing
     // ancestors until the next durable ancestor, preserving the child's visual pose.
     let parent = originalParents.get(e.id);
@@ -151,7 +159,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
       return { ids: [id], type: "animate", properties: normalized as Partial<ElementState> };
     },
     moveTo: position => ({ ids: [id], type: "animate", properties: { position: vector(position) } }),
-    rotateTo: value => ({ ids: [id], type: "animate", properties: { rotation: rotation(value) } }),
+    rotateTo: (value, rotateOptions = {}) => ({ ids: [id], type: "animate", properties: { rotation: rotation(value) }, ...(rotateOptions.shortest ? { shortest: true } : {}) }),
     scaleTo: scale => ({ ids: [id], type: "animate", properties: { scale } }),
     fadeIn: () => ({ ids: [id], type: "animate", properties: { opacity: 1 }, fromOpacity: 0 }),
     fadeOut: () => ({ ids: [id], type: "animate", properties: { opacity: 0 } }),
@@ -413,7 +421,15 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     play: (actionList, timing) => {
       const duration = finite(timing.duration, "duration");
       if (duration < 0) throw new Error("Animation duration must be nonnegative");
-      const actions = Array.isArray(actionList) ? actionList : [actionList];
+      const actions = (Array.isArray(actionList) ? actionList : [actionList]).map(action => {
+        if (!action?.shortest) return action;
+        // Replace the target with the equivalent angle nearest the current one.
+        const { shortest: _shortest, ...rest } = action, target = (action.properties as Partial<ElementState>)?.rotation;
+        const current = states.get(action.ids[0])?.rotation;
+        if (!target || !current || action.ids.length !== 1) return rest;
+        const turn = (to: number, from: number) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from));
+        return { ...rest, properties: { ...action.properties, rotation: target.map((v, i) => turn(v, current[i])) as Vec3 } };
+      });
       const writes = new Set<string>();
       for (const action of actions) {
         if (action.type === "camera" && action.view !== undefined && !viewCameras.has(action.view)) throw new Error(`Unknown camera view: ${action.view}`);

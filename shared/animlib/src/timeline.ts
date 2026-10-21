@@ -5,10 +5,18 @@ import { applyReactiveProperties } from "./reactive.js";
 import {normalizeFocus} from './depth-focus.js';
 import { applyControlHandles } from "./behaviors.js";
 
+const smoother = (t: number) => t * t * t * (t * (6 * t - 15) + 10);
+const easings: Record<Track["ease"], (t: number) => number> = {
+  linear: t => t, smooth: t => t * t * (3 - 2 * t), in: t => t * t, out: t => 1 - (1 - t) ** 2,
+  smoother, rushInto: t => 2 * smoother(t / 2), rushFrom: t => 2 * smoother(t / 2 + 0.5) - 1,
+  // Back-out: about 10% past the target, then settles; exactly 0 and 1 at the ends.
+  overshoot: t => t <= 0 ? 0 : 1 + 2.70158 * (t - 1) ** 3 + 1.70158 * (t - 1) ** 2,
+};
 export function easeAt(progress: number, ease: Track["ease"]): number {
-  const t = Math.max(0, Math.min(1, progress));
-  return ease === "smooth" ? t * t * (3 - 2 * t) : ease === "in" ? t * t : ease === "out" ? 1 - (1 - t) ** 2 : t;
+  return (easings[ease] ?? easings.linear)(Math.max(0, Math.min(1, progress)));
 }
+/** Properties allowed to pass their target with an overshooting ease. */
+const overshootable = new Set(["position", "rotation", "scale", "viewportOffset"]);
 
 function interpolate(from: unknown, to: unknown, t: number): unknown {
   if (t === 0) return structuredClone(from);
@@ -44,7 +52,7 @@ export function evaluateScene(scene: CompiledScene, requestedTime: number, optio
       continue;
     }
     const track = item.track;
-    const t = easeAt(track.duration === 0 ? 1 : (time - track.start) / track.duration, track.ease);
+    const eased = easeAt(track.duration === 0 ? 1 : (time - track.start) / track.duration, track.ease), t = Math.min(1, eased);
     if (track.action.type === "camera") {
       const view = track.action.view ? views.get(track.action.view) : undefined;
       const targetCamera = view?.camera ?? camera;
@@ -80,7 +88,9 @@ export function evaluateScene(scene: CompiledScene, requestedTime: number, optio
         }
       } else for (const [key, target] of Object.entries(track.action.properties ?? {})) {
         const start=key==='viewportOffset'?from.viewportOffset??[0,0]:key==='strokeEnd'?from.strokeEnd??1:key==='strokeStart'||key==='dashOffset'?from[key]??0:from[key as keyof ElementState];
-        (e as unknown as Record<string, unknown>)[key] = key === "fill" || key === "stroke" ? palette.interpolate(start as ColorValue, target as ColorValue, t) : interpolate(start, target, t);
+        const value = key === "fill" || key === "stroke" ? palette.interpolate(start as ColorValue, target as ColorValue, t)
+          : interpolate(start, target, overshootable.has(key) ? eased : t);
+        (e as unknown as Record<string, unknown>)[key] = key === "scale" ? Math.max(0, value as number) : value;
       }
     }
   }
@@ -90,7 +100,7 @@ export function evaluateScene(scene: CompiledScene, requestedTime: number, optio
   }
   applyControlHandles(scene, elements);
   for (const e of elements.values()) {
-    palette.validate(e.fill); palette.validate(e.stroke);
+    palette.validateFrame(e.fill); palette.validateFrame(e.stroke);
   }
   const frame = { ...(scene.options.lighting !== undefined ? { lighting: structuredClone(scene.options.lighting) } : {}), elements: [...elements.values()], camera, cameraAnimated, views: [...views.values()] };
   return options.bindings === false ? frame : applyBindings(frame, scene.bindings);
