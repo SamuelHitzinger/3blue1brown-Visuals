@@ -600,3 +600,16 @@ test('deletion cancels backoff and shutdown preserves the retry for restart', as
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test.each(['RECOVERY_EXHAUSTED', 'INCOMPATIBLE'])('%s stops a Pi job with a terminal, user-facing failure instead of retrying', async code => {
+  let calls = 0
+  const service = new VideoService(':memory:', async () => { calls++; throw new AgentError(code, 'private detail') }, 'pi', undefined,
+    { wait: async () => {}, delay: () => 0 }); services.push(service)
+  const video = service.create(SHARED_OWNER, `terminal-${code}`, input)
+  await waitFor(() => service.get(video.id, SHARED_OWNER)?.status === 'failed')
+  const manifest = service.get(video.id, SHARED_OWNER)!
+  expect(manifest.errorCode).toBe(code)
+  expect(manifest.error).not.toContain('private detail')
+  if (code === 'INCOMPATIBLE') expect(manifest.error).toContain('Delete it and create it again')
+  expect(calls).toBe(1)
+})

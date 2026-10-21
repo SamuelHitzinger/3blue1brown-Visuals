@@ -1,7 +1,9 @@
 /** Video responses never expose operator instructions or arbitrary error text. */
 export function videoFailureMessage(code?: string, hasScenes = false): string {
   const message = code === 'RECOVERY_EXHAUSTED'
-    ? 'Generation stopped after 50 unsuccessful attempts. Your progress is saved.'
+    ? 'Generation stopped after repeated unsuccessful attempts. Your progress is saved.'
+    : code === 'INCOMPATIBLE'
+    ? 'This unfinished video was started by an older version of Aha. Delete it and create it again.'
     : code === 'DOCUMENT'
     ? 'Your source material is too large. Please split it into smaller videos.'
     : code === 'LIMIT'

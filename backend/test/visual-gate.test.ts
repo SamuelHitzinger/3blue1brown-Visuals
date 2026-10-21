@@ -208,3 +208,18 @@ test('crowded annotation transitions retain late-scene review coverage',async()=
   expect(times.some(t=>Math.abs(t-(19*1.1+.05))<1e-6)).toBe(true);
   expect(times.length).toBeLessThanOrEqual(16);
 });
+test('full-rewrite recovery assembles host-supplied source before validating and publishing it',async()=>{
+  const input=await fixture();const prelude='const __narration=1;\n';
+  const assemble=(output:string)=>output.startsWith(prelude)?output:prelude+output;
+  // Only assembled source is valid: the raw rewrite relies on the host prelude.
+  const validate=async(value:string)=>{if(!value.startsWith(prelude))throw new Error('__narration is not defined');await compileSource(value.slice(prelude.length));};
+  let renders=0;
+  const result=await reviewGeneratedScene({...input,source:prelude+source,assemble,validate,renderFrames:async()=>{renders++;return {backend:'test',frames:[],sheets:[]};},runner:{async run(task){
+    if(task.logContext?.stage==='repair'){
+      if(task.outputMode==='text'){const output=repair;await task.validate!(output);return output;}
+      return JSON.stringify({sourceSha256:'stale',edits:[]});
+    }
+    return JSON.stringify(renders===1?{approved:false,findings:[{severity:'blocker',timeSec:4,objectIds:['label'],problem:'Clipped',fix:'Move'}]}:{approved:true,findings:[]});
+  }}});
+  expect(result).toBe(prelude+repair);
+});

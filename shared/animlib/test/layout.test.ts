@@ -3,6 +3,8 @@ import { compileSource } from '../src/compiler.js';
 import { evaluateScene } from '../src/timeline.js';
 import { getScreenBounds, getWorldBounds } from '../src/bounds.js';
 import type { Frame } from '../src/types.js';
+import { createAssetRegistry } from '../src/asset-registry.js';
+import { model } from './asset-fixture.js';
 
 const compile = (body: string) => compileSource(`export default scene({},s=>{${body}});`);
 const box = (frame: Frame, id: string) => getWorldBounds(frame, id, { includeInvisible: true })!;
@@ -52,5 +54,24 @@ describe('layout helpers', () => {
     await expect(compile(`const t=s.text('t',{text:'Hi',space:'screen'});s.pin(t,'top');`)).rejects.toThrow('pin anchor');
     await expect(compile(`const a=s.circle('a'),t=s.text('t',{text:'Hi'});s.nextTo(t,a,'north');`)).rejects.toThrow('side must be');
     await expect(compile(`const a=s.circle('a'),t=s.text('t',{text:'Hi'});s.attach(t,a,{side:'up',buffer:-1});`)).rejects.toThrow('nonnegative');
+  });
+});
+
+describe('layout helper edge cases', () => {
+  it('nextTo shares a pinned source viewport offset so the gap holds on screen', async () => {
+    const scene = await compile(`const title=s.text('title',{text:'Heading',space:'screen',fontSize:28});s.pin(title,'upLeft');
+      const sub=s.text('sub',{text:'Subtitle',space:'screen',fontSize:18});s.nextTo(sub,title,'down',{buffer:8});s.wait(1);`);
+    const frame = evaluateScene(scene, 0), size = { width: 800, height: 600 };
+    const title = getScreenBounds(frame, 'title', size)!, sub = getScreenBounds(frame, 'sub', size)!;
+    expect(sub.top - title.bottom).toBeCloseTo(8, 0);
+    expect(Math.abs((sub.left + sub.right) / 2 - (title.left + title.right) / 2)).toBeLessThan(1);
+  });
+
+  it('nextTo an asset-backed model lays out around its origin instead of failing the frame', async () => {
+    const registry = await createAssetRegistry([model()]);
+    const scene = await compileSource(`export default scene({},s=>{const m=s.model('m',{asset:'test',position:[1,0,0]});
+      const label=s.text('label',{text:'model'});s.nextTo(label,m,'right',{buffer:0.2});s.wait(1);});`, { assetCatalog: registry.catalog });
+    const frame = evaluateScene(scene, 0.5);
+    expect(box(frame, 'label').min[0]).toBeCloseTo(1.2, 6);
   });
 });

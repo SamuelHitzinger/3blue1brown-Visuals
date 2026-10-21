@@ -284,7 +284,7 @@ export class VideoService {
           const current = this.row(row.id)
           if (!current) return
           const persisted: VideoManifest = JSON.parse(current.manifest)
-          if (code === 'RECOVERY_EXHAUSTED') {
+          if (code === 'RECOVERY_EXHAUSTED' || code === 'INCOMPATIBLE') {
             persisted.status = 'failed'; persisted.errorCode = code
             persisted.error = videoFailureMessage(code, persisted.scenes.length > 0)
             delete persisted.recovery

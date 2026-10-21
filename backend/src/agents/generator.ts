@@ -155,7 +155,7 @@ export function createPiGenerator(runner: AgentRunner, narration: NarrationServi
       }
       context.onProgress?.({ stage: 'validating', ...progress });
       source = await (options.visualGate ?? reviewGeneratedScene)({ runner, source, input: { ...packet, visualReferences }, task: { ...task, prompt: scenePrompt() },
-        stylePacket: styles, sourceImages: context.images,
+        stylePacket: styles, sourceImages: context.images, assemble,
         directory, index, videoId, signal, validate: validateSource, models: await models.forRendering() });
       const finalFrame = await validateSource(source);
       signal.throwIfAborted();

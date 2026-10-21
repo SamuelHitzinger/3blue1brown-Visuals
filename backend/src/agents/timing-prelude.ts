@@ -4,8 +4,12 @@ interface TimingPacket {
   scene: { durationSec: number; utterances: { words: { id: string; startSec: number; endSec: number }[] }[] };
 }
 
-/** Deterministic source assembly: no scene behavior or timing is inferred. */
+const PRELUDE = 'const __narration=';
+
+/** Deterministic source assembly: no scene behavior or timing is inferred. A prelude the model copied
+ * from an earlier candidate (e.g. during a full rewrite) is replaced, never duplicated. */
 export function attachTimingPrelude(source: string, input: TimingPacket): string {
+  if (source.startsWith(PRELUDE)) source = source.slice(source.indexOf('\n') + 1);
   const { durationSec } = input.scene;
   if (!Number.isFinite(durationSec) || durationSec < 0) throw new Error('Invalid narration duration');
   const words: Record<string, [number, number]> = Object.create(null);

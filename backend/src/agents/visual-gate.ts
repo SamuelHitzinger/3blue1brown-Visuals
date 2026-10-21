@@ -57,6 +57,8 @@ export interface VisualGateInput {
   task: Pick<AgentTask,'systemPrompt'|'prompt'|'cacheKey'>;
   directory: string; index: number; videoId: string; signal: AbortSignal;
   validate: (source: string) => Promise<unknown>;
+  /** Turns raw model output into complete scene source (e.g. adds the host timing prelude). */
+  assemble?: (output: string) => string;
   renderFrames?: FrameRenderer;
   models?: RenderModelAssets;
   recoveryWait?: typeof waitForRecovery;
@@ -80,6 +82,7 @@ interface VisualProgress {
 export async function reviewGeneratedScene(options: VisualGateInput): Promise<string> {
   const { runner, input, directory, index, videoId, signal } = options;
   const wait = options.recoveryWait ?? waitForRecovery;
+  const assemble = options.assemble ?? ((output: string) => output);
   signal.throwIfAborted();
   const [genericGuidance, repairGuidance] = await Promise.all([
     loadPrompt('scene-verify'), loadPrompt('scene-repair'),
@@ -211,11 +214,11 @@ export async function reviewGeneratedScene(options: VisualGateInput): Promise<st
     }
     if (state.rewrite) {
       logEvent('scene.regenerating', { videoId, sceneIndex: index, attempt: state.attempt }, 'warn');
-      state.source = await run({
+      state.source = assemble(await run({
         systemPrompt: `${authorContract}\n\nReturn complete replacement scene JavaScript, without markdown fences. Preserve the authoritative narration, exact duration, inherited IDs, planned controls and earlier corrections.`,
         prompt: `Repair this scene with a complete implementation. The targeted patch or rendering path could not finish. Simplify the implementation where needed; do not relax its required behavior.\n${attached.roleMap}\nFindings: ${JSON.stringify(state.history)}\nAuthoritative request:\n${options.task.prompt}\nCurrent source:\n${originalSource}`,
-        signal, images: attached.images, outputMode: 'text', logContext: { videoId, sceneIndex: index, stage: 'repair' }, validate: async output => { await options.validate(output); },
-      }, attemptDirectory, 'repair');
+        signal, images: attached.images, outputMode: 'text', logContext: { videoId, sceneIndex: index, stage: 'repair' }, validate: async output => { await options.validate(assemble(output)); },
+      }, attemptDirectory, 'repair'));
     }
     signal.throwIfAborted();
     state.attempt++;

@@ -179,13 +179,13 @@ export class NarrationService {
   private async run(job: NarrationJob, story: Storyline) {
     const started = performance.now();
     logEvent('narration.started', { narrationId: job.id, totalChunks: job.totalChunks });
+    const pending = new Map<number, Promise<SpeechResult>>();
     try {
       job.status = "running"; job.completedChunks = 0; await this.saveJob(job);
       const speeches = story.beats.flatMap(b => b.blocks).filter(b => b.kind === "speech");
       // Each request's context is neighboring text, not audio, so later chunks can synthesize while
       // earlier ones are assembled. Results are consumed strictly in order.
       const inputs = speeches.map((block, i) => ({ text: block.text, previousText: speeches[i - 1]?.text.slice(-1000) ?? "", nextText: speeches[i + 1]?.text.slice(0, 1000) ?? "" }));
-      const pending = new Map<number, Promise<SpeechResult>>();
       const synthesize = (i: number) => {
         for (let next = i; next < Math.min(inputs.length, i + this.concurrency); next++) if (!pending.has(next)) {
           const result = this.speech(job, inputs[next]);
@@ -239,6 +239,8 @@ export class NarrationService {
       job.status = "complete"; delete job.error; await this.saveJob(job);
       logEvent('narration.completed', { narrationId: job.id, sceneCount: scenes.length, completedChunks: job.completedChunks, totalChunks: job.totalChunks, elapsedMs: Math.round(performance.now() - started) });
     } catch (error) {
+      // Let prefetched requests settle (and cache) before a retry can start the same paid work again.
+      await Promise.allSettled(pending.values());
       const failure = publicError(error); job.status = "failed";
       logEvent('narration.failed', { narrationId: job.id, code: failure.code, completedChunks: job.completedChunks, totalChunks: job.totalChunks, elapsedMs: Math.round(performance.now() - started) }, 'error');
       job.error = { code: failure.code, message: failure.message, retryable: failure.retryable }; await this.saveJob(job);

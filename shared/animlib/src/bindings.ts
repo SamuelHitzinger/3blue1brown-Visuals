@@ -14,7 +14,14 @@ function layoutBox(space: SpatialFrame, id: string): Bounds3D | undefined {
   const subtree = [...ids].map(i => space.elements.get(i)!).filter(Boolean);
   const key = JSON.stringify(subtree.map(e => e.id === id ? { ...e, position: 0, rotation: 0, scale: 1, opacity: 1, viewportOffset: 0 } : e));
   let local = layoutCache.get(key);
-  if (local === undefined) local = layoutCache.set(key, getLocalBounds({ ...space.frame, elements: subtree }, id, { includeInvisible: true }) ?? null, 128);
+  if (local === undefined) {
+    let measured: Bounds3D | null;
+    // Asset-backed geometry (models, image textures) needs a held lease that frame evaluation does not
+    // have; lay out around the element's origin instead of failing the frame.
+    try { measured = getLocalBounds({ ...space.frame, elements: subtree }, id, { includeInvisible: true }) ?? null; }
+    catch { measured = { min: [0, 0, 0], max: [0, 0, 0] }; }
+    local = layoutCache.set(key, measured, 128);
+  }
   if (!local) return;
   let box: Bounds3D | undefined;
   for (let corner = 0; corner < 8; corner++) {
@@ -24,6 +31,9 @@ function layoutBox(space: SpatialFrame, id: string): Bounds3D | undefined {
   }
   return box;
 }
+/** Total viewport offset an element inherits from itself and its ancestors. */
+const viewportOffset = (space: SpatialFrame, id: string, includeSelf = true): [number, number] =>
+  space.chain(id).filter(e => includeSelf || e.id !== id).reduce<[number, number]>((sum, e) => [sum[0] + (e.viewportOffset?.[0] ?? 0), sum[1] + (e.viewportOffset?.[1] ?? 0)], [0, 0]);
 /** Direction signs in X and Y for a side/anchor name. */
 const signs = (side: ScreenAnchor): [number, number] => [/left/i.test(side) ? -1 : /right/i.test(side) ? 1 : 0, /up/.test(side) ? 1 : /down/.test(side) ? -1 : 0];
 /** Translation along X/Y moving `box` so that, per axis, it sits beyond `edge` (sign != 0) or centers on it. */
@@ -51,6 +61,9 @@ export function applyBindings(frame: Frame, bindings: BindingDeclaration[] = [],
     } else if (b.type === 'attach' && b.side) {
       const source = layoutBox(space, b.source), box = layoutBox(space, id);
       if (source && box) {
+        // Share the source's viewport offset (e.g. a pinned heading) so world-space gaps stay true on screen.
+        const [sx, sy] = viewportOffset(space, b.source), [px, py] = viewportOffset(space, id, false);
+        e.viewportOffset = [sx - px, sy - py];
         const gap = b.buffer ?? (e.space === 'screen' ? 12 : 0.25);
         e.position = space.local(id, add(add(space.world(id), placement(box, signs(b.side), source.min, source.max, gap)), b.offset ?? [0, 0, 0]), true);
       }

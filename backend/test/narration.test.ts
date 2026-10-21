@@ -179,6 +179,20 @@ test("speech chunks synthesize concurrently but assemble in script order", async
   expect(inputs.map(input => input.text).sort()).toEqual([...spoken].sort());
   for (const scene of pkg.scenes) for (let i = 1; i < scene.utterances.length; i++) expect(scene.utterances[i].startSec).toBeGreaterThanOrEqual(scene.utterances[i - 1].endSec);
 });
+test("a failed run waits for prefetched speech before reporting failure", async () => {
+  let active = 0;
+  const { service } = await setup(async input => {
+    active++;
+    try {
+      if (input.text === "One, two.") throw new NarrationError("PROVIDER_OUTCOME_UNKNOWN", "Failed", 502, true);
+      await new Promise(resolve => setTimeout(resolve, 30));
+      return speech(input.text);
+    } finally { active--; }
+  }, 3);
+  const job = await service.submit("alice", script); await service.idle();
+  expect((await service.get("alice", job.id)).status).toBe("failed");
+  expect(active).toBe(0);
+});
 test("failure retries reuse completed chunks, and repeated submission does not auto-retry", async () => {
   let count = 0;
   const { service, inputs } = await setup(async input => {

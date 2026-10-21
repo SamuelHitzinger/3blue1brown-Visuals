@@ -30,7 +30,7 @@ export async function prepareLesson(runner: AgentRunner, request: Parameters<Gen
   let lesson: PlannedLesson;
   if (cached) {
     try { lesson = parsePlannedLesson(cached, request, styleReferenceIds(styles)); }
-    catch { throw new AgentError('CONTEXT', 'This unfinished video was planned by an older version of Aha. Delete it and create it again.'); }
+    catch { throw new AgentError('INCOMPATIBLE', 'This unfinished video was planned by an older version of Aha. Delete it and create it again.'); }
     logEvent('script.reused', { videoId, cached: true });
   } else {
     context.onProgress?.({ stage: 'script' });

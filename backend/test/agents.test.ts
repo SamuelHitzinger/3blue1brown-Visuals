@@ -533,7 +533,7 @@ test('an unfinished video planned by an older version stops with an actionable m
     new NarrationService({ root: join(settings.agentDir, 'old-narration'), provider: { settings: settingsFromEnv({ ELEVENLABS_VOICE_ID: 'test' }), async synthesize() { throw new Error('unused'); } } }),
     settings.dataDir);
   await expect(generator({ title: 'Old', topic: 'Dots', documents: [] }, 0, { videoId, owner: 'shared-user', signal: new AbortController().signal }))
-    .rejects.toMatchObject({ code: 'CONTEXT' });
+    .rejects.toMatchObject({ code: 'INCOMPATIBLE' });
 });
 
 test('existing Pi subscription credentials use their selected provider without falling back to OpenAI keys', async () => {
