@@ -40,7 +40,7 @@ export function cameraDependentGeometry(geometry: Geometry): boolean {
     || geometry.kind === 'path' && (geometry.d !== undefined || geometry.curve === 'smooth');
 }
 export function retainableElement(element: ElementState): boolean {
-  return !element.morph && !cameraDependentGeometry(element.geometry)
+  return !element.morph && !element.geometry.glow && !cameraDependentGeometry(element.geometry)
     && !(element.geometry.kind === 'mesh' && element.stroke !== 'none' && element.strokeWidth > 0);
 }
 

@@ -75,7 +75,7 @@ function triangles(frame: Frame, ids: Set<string>, root: ElementState, camera: C
   consume: (triangle: Vec3[], screen: boolean, offset: Vec2) => void): void {
   atomBoxes(presentation(frame, options), ids, root, options, consume);
   for (const item of buildDrawItems(presentation(frame, options), camera, width, height, paletteResolver(options.palette), root.view, false, undefined, ids, options.assetGeometry)) {
-    if (options.includeStroke === false && item.component === 'stroke') continue;
+    if (options.includeStroke === false && item.component === 'stroke' || item.component === 'glow') continue;
     const data = item.vertices;
     for (let i = 0; i < data.length; i += 3 * VERTEX_FLOATS) {
       const triangle: Vec3[] = [0, VERTEX_FLOATS, 2 * VERTEX_FLOATS].map(j => [data[i+j], data[i+j+1], data[i+j+2]]);
