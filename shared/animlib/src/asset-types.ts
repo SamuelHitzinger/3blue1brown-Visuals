@@ -1,4 +1,5 @@
 import type { Bounds3D, ColorValue, ElementStyle, Geometry, Vec2, Vec3 } from './types.js';
+import type { AtomBuffer } from './molecular-resources.js';
 
 export interface AssetGeometryRef { id: string; hash: string; part: string }
 export interface AssetImageRef { id: string; hash: string }
@@ -18,7 +19,14 @@ export interface PreparedImageInput {
 export interface ImageDescriptor {
   id: string; kind: 'image'; hash: string; width: number; height: number;
 }
-export type AssetDescriptor = ModelAssetDescriptor | ImageDescriptor;
+/** Decoded AATM atoms asset; arrays stay host-side, scenes see this descriptor only. */
+export interface AtomsAssetDescriptor {
+  id: string; kind: 'atoms'; hash: string; count: number; bounds: Bounds3D;
+  chains: { id: string; name?: string; kind: string; atomCount: number; bounds: Bounds3D }[];
+}
+/** Host input: raw 'AATM' v1 bytes (decoded and hashed by the registry). */
+export interface PreparedAtomsInput { id: string; kind: 'atoms'; version: 1; bytes: Uint8Array }
+export type AssetDescriptor = ModelAssetDescriptor | ImageDescriptor | AtomsAssetDescriptor;
 export interface ResolvedImage extends ImageDescriptor { copyPixels(): Uint8Array<ArrayBuffer> }
 export interface ImageProps extends ElementStyle {
   asset: string; width?: number; height?: number;
@@ -71,7 +79,7 @@ export interface PreparedModelProps extends ElementStyle {
   outline?: Geometry['outline'];
 }
 /** Explicit host capability. Resolution never mutates or expands a Frame. */
-export interface AssetGeometryResolver { resolve(ref: AssetGeometryRef): Geometry; resolveImage?(ref: AssetImageRef): ResolvedImage }
+export interface AssetGeometryResolver { resolve(ref: AssetGeometryRef): Geometry; resolveImage?(ref: AssetImageRef): ResolvedImage; resolveAtoms?(ref: AssetImageRef): AtomBuffer }
 export interface AssetLease extends AssetGeometryResolver { dispose(): void }
 export interface AssetRegistry<D extends AssetDescriptor = AssetDescriptor> {
   readonly catalog: D[];

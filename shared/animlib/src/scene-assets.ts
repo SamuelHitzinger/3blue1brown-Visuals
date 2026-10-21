@@ -13,7 +13,7 @@ export class SceneAssets implements AssetGeometryResolver {
     if(this.held.has(scene)) return;
     const refs=sceneAssetRefs([scene]);
     if(!refs.length) return;
-    if(!this.registry) throw new Error('Referenced models require a host asset registry');
+    if(!this.registry) throw new Error('Referenced models, images and atoms assets require a host asset registry');
     // Recheck live counts as well as identity; a forged descriptor cannot evade host work budgets.
     validateCompiledScene(scene,this.registry.catalog);
     for(const ref of [...refs])if('part' in ref){
@@ -35,6 +35,12 @@ export class SceneAssets implements AssetGeometryResolver {
     const key=JSON.stringify([ref.id,ref.hash,undefined]);
     for(const entry of this.held.values())if(entry.keys.has(key))return entry.lease.resolveImage!(ref);
     throw new Error('Image reference has no prepared scene lease: '+ref.id);
+  }
+  resolveAtoms(ref:AssetImageRef) {
+    if(this.disposed)throw new Error('Scene assets are disposed');
+    const key=JSON.stringify([ref.id,ref.hash,undefined]);
+    for(const entry of this.held.values())if(entry.keys.has(key))return entry.lease.resolveAtoms!(ref);
+    throw new Error('Atoms reference has no prepared scene lease: '+ref.id);
   }
   retain(scenes:readonly CompiledScene[]):void {
     const keep=new Set(scenes);

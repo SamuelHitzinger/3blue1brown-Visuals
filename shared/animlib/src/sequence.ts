@@ -1,5 +1,6 @@
 import { SceneCompileError } from "./compiler.js";
 import { SourceCompiler } from "./compiler-client.js";
+import { atomGeneratorVersions } from "./molecular-resources.js";
 import { evaluateScene } from "./timeline.js";
 import { paletteResolver } from "./palette.js";
 import { mergeReactiveUpdates } from './reactive.js';
@@ -112,7 +113,7 @@ export class SceneSequence {
           previous = index < 0 ? undefined : outgoing && index === prefix.length - 1 ? outgoing
             : evaluateScene(await this.sampleScene(compiled[index], compiled[index].duration), compiled[index].duration);
         }
-        const scene = await this.compiler.compile(source.source, { models: this.options.models, assetCatalog: this.options.modelAssets?.catalog, previous, controls: values.get(source.id), seed: this.options.seed ?? 1, palette: this.options.palette }, this.options);
+        const scene = await this.compiler.compile(source.source, { models: this.options.models, assetCatalog: this.options.modelAssets?.catalog, previous, controls: values.get(source.id), seed: this.options.seed ?? 1, palette: this.options.palette, atomGenerators: atomGeneratorVersions() }, this.options);
         if (source.audioId !== undefined) scene.options.audio = source.audioId;
         this.assetGeometry.prepare(scene);
         await this.options.prepare?.([scene]);

@@ -1,0 +1,138 @@
+import { describe, expect, it } from 'vitest';
+import { clearAtomCaches, decodeAtomsAsset, prepareAtomSource, prepareAtomSourceSync, registerAtomGenerator, registerAtomTestFixtures, fixtureAtomBuffer,
+  validateAtomGenerator, atomGeneratorVersions, computeAtomBounds, quantizeProgress, progressNeighbours } from '../src/molecular-resources.js';
+import { AtomStore, collectAtomFrame, prepareSceneAtoms, INSTANCE_FLOATS } from '../src/atom-render.js';
+import { createAssetRegistry } from '../src/asset-registry.js';
+import { SceneAssets } from '../src/scene-assets.js';
+import { compileSource, evaluateScene, getWorldBounds, getScreenBounds } from '../src/core.js';
+import { cameraRay, pick } from '../src/spatial.js';
+import { buildDrawItems } from '../src/render-geometry.js';
+import { paletteResolver } from '../src/palette.js';
+import { encodeAATM, twoChainAtoms } from './atoms-fixture.js';
+
+registerAtomTestFixtures();
+const compile = (body: string, input = {}) => compileSource(`export default scene({ mode: '3d' }, s => { ${body} });`, input, { executionLimitMs: 5000 });
+
+describe('AATM decoding', () => {
+  it('decodes positions, radii, chains, elements and residues with conservative bounds', () => {
+    const atoms = decodeAtomsAsset(twoChainAtoms());
+    expect(atoms.count).toBe(4); expect(atoms.chainIds).toEqual(['A', 'B']);
+    expect([...atoms.chains]).toEqual([0, 0, 1, 1]); expect([...atoms.elements]).toEqual([0, 1, 2, 3]); expect([...atoms.groups]).toEqual([1, 1, 2, 3]);
+    expect(atoms.radii[1]).toBeCloseTo(1.74); expect(atoms.bounds.min[0]).toBeCloseTo(-1.9); expect(atoms.bounds.max[0]).toBeCloseTo(14.02);
+    expect(atoms.header.provenance?.accession).toBe('TEST');
+  });
+  it('rejects malformed files', () => {
+    const good = twoChainAtoms();
+    const corrupt = (edit: (b: Uint8Array, v: DataView) => void) => { const b = good.slice(); edit(b, new DataView(b.buffer)); return () => decodeAtomsAsset(b); };
+    expect(corrupt(b => { b[0] = 66; })).toThrow(/magic/);
+    expect(corrupt((_, v) => v.setUint32(4, 2, true))).toThrow(/version/);
+    expect(() => decodeAtomsAsset(good.slice(0, good.length - 4))).toThrow(/length/);
+    expect(corrupt((_, v) => v.setUint32(8, 1e9, true))).toThrow(/header length/);
+    const json = JSON.parse(new TextDecoder().decode(good.subarray(12, 12 + new DataView(good.buffer).getUint32(8, true))));
+    const radiusAt = (12 + JSON.stringify(json).length + 3 & ~3) + 12 * 4;
+    expect(corrupt((_, v) => v.setFloat32(radiusAt, -1, true))).toThrow(/radius/);
+    expect(() => decodeAtomsAsset(encodeAATM([{ position: [0, 0, 0], chain: 3 }]))).toThrow(/chain/);
+  });
+});
+
+describe('preparation, coloring and caches', () => {
+  it('colors by chain/element/molecule from palette tokens with deterministic value jitter, cached by identity', async () => {
+    const registry = await createAssetRegistry([{ id: 'pair', kind: 'atoms', version: 1, bytes: twoChainAtoms() }]);
+    const descriptor = registry.catalog[0] as { kind: string; hash: string; chains: { id: string; atomCount: number }[] };
+    expect(descriptor).toMatchObject({ kind: 'atoms', count: 4, chains: [{ id: 'A', atomCount: 2, kind: 'protein' }, { id: 'B', atomCount: 2, kind: 'dna' }] });
+    const lease = registry.acquire([{ id: 'pair', hash: descriptor.hash }]);
+    const source = { type: 'asset' as const, ref: { id: 'pair', hash: descriptor.hash }, bounds: { min: [0, 0, 0] as [number, number, number], max: [0, 0, 0] as [number, number, number] } };
+    const byChain = await prepareAtomSource({ source, appearance: { colorBy: 'chain', chainColors: { A: 'RED', B: 'BLUE' } } }, lease);
+    expect([...byChain.colors.slice(0, 3)]).toEqual([0xfc, 0x62, 0x55]); expect([...byChain.colors.slice(8, 11)]).toEqual([0x58, 0xc4, 0xdd]);
+    const jittered = prepareAtomSourceSync({ source, appearance: { colorBy: 'molecule', color: 'GREY_C', valueJitter: 0.3 } }, lease);
+    expect(new Set([0, 1, 2, 3].map(i => jittered.colors[4 * i])).size).toBeGreaterThan(1);
+    expect(prepareAtomSourceSync({ source, appearance: { colorBy: 'molecule', color: 'GREY_C', valueJitter: 0.3 } }, lease)).toBe(jittered);
+    const filtered = prepareAtomSourceSync({ source: { ...source, chains: ['B'] }, appearance: { colorBy: 'element' } }, lease);
+    expect(filtered.count).toBe(2); expect(filtered.positions[0]).toBe(10); expect([...filtered.colors.slice(0, 3)]).toEqual([0xe6, 0x5a, 0x4c]);
+    lease.dispose();
+    expect(() => lease.resolveAtoms!(source.ref)).toThrow(/disposed/);
+  });
+  it('runs registered generators once per quantized progress and validates their output', () => {
+    clearAtomCaches();
+    let calls = 0;
+    registerAtomGenerator('counted', 2, (params, progress) => { calls++; return fixtureAtomBuffer({ count: params.count }, progress); }, p => { if ((p as { count: number }).count > 100) throw new Error('too many'); });
+    const source = { type: 'generator' as const, name: 'counted', version: 2, params: { count: 50 } };
+    const a = prepareAtomSourceSync({ source, progress: { opening: 0.5 } }), b = prepareAtomSourceSync({ source, progress: { opening: 0.505 } });
+    expect(a).toBe(b); expect(calls).toBe(1);
+    prepareAtomSourceSync({ source, progress: { opening: 0.6 } }); expect(calls).toBe(2);
+    expect(quantizeProgress({ opening: 0.505 })).toEqual({ opening: 0.5 });
+    expect(progressNeighbours({ opening: 0.51 })).toMatchObject({ lower: { opening: 0.5 }, upper: { opening: 0.53125 } });
+    expect(() => validateAtomGenerator('counted', 2, { count: 500 })).toThrow(/too many/);
+    expect(() => validateAtomGenerator('counted', 1, { count: 5 })).toThrow(/version 2/);
+    expect(atomGeneratorVersions()).toMatchObject({ counted: 2, fixture: 1 });
+    registerAtomGenerator('broken', 1, () => ({ count: 2, positions: new Float32Array(3), radii: new Float32Array(2), colors: new Uint8Array(8), groups: new Uint32Array(2), bounds: { min: [0, 0, 0], max: [0, 0, 0] }, identity: 'x' }), () => {});
+    expect(() => prepareAtomSourceSync({ source: { type: 'generator', name: 'broken', version: 1, params: {} } })).toThrow(/positions/);
+  });
+  it('blends neighbouring progress states for smooth animation without re-generating every frame', () => {
+    const store = new AtomStore();
+    const geometry = { kind: 'atoms', source: { type: 'generator', name: 'fixture', version: 1, params: { count: 40 } }, scale: 0.1, colorBy: 'molecule', valueJitter: 0, progress: { opening: 0.25 + 0.5 / 32 } } as never;
+    const blended = store.resolve(geometry, undefined, 'slot').buffer;
+    const lower = prepareAtomSourceSync({ source: (geometry as { source: never }).source, progress: { opening: 0.25 } });
+    const upper = prepareAtomSourceSync({ source: (geometry as { source: never }).source, progress: { opening: 0.25 + 1 / 32 } });
+    expect(blended.positions[0]).toBeCloseTo((lower.positions[0] + upper.positions[0]) / 2, 5);
+    expect(store.resolve(geometry, undefined, 'slot').buffer).toBe(blended);
+  });
+  it('enforces per-scene prepared and drawn atom budgets at preparation', async () => {
+    const big = await compile(`s.atoms('a', { source: { generator: 'fixture', params: { count: 2100000 } } }); s.atoms('b', { source: { generator: 'fixture', params: { count: 2100000, seed: 2 } } });`);
+    await expect(prepareSceneAtoms([big], undefined)).rejects.toThrow(/atom budget exceeded/);
+    const drawn = await compile(`s.atoms('a', { source: { generator: 'fixture', params: { count: 5000 } }, instances: { transforms: Array.from({ length: 5000 }, () => [0,0,0, 0,0,0,1, 1]).flat() } });`);
+    await expect(prepareSceneAtoms([drawn], undefined)).rejects.toThrow(/drawn atom budget/);
+    const ok = await compile(`s.atoms('a', { source: { generator: 'fixture', params: { count: 3000 } }, instances: { transforms: Array.from({ length: 100 }, () => [0,0,0, 0,0,0,1, 1]).flat() } });`);
+    await expect(prepareSceneAtoms([ok], undefined)).resolves.toBeUndefined();
+  }, 30000);
+  it('computes bounds over atom spheres', () => {
+    expect(computeAtomBounds(new Float32Array([0, 0, 0, 2, 0, 0]), new Float32Array([1, 0.5]), 2)).toEqual({ min: [-1, -1, -1], max: [2.5, 1, 1] });
+  });
+});
+
+describe('scene integration', () => {
+  it('compiles asset sources against the catalog and leases them through SceneAssets', async () => {
+    const registry = await createAssetRegistry([{ id: 'pair', kind: 'atoms', version: 1, bytes: twoChainAtoms() }]);
+    const scene = await compile(`s.atoms('m', { source: { asset: 'pair', chains: ['B'] }, chainColors: { B: Color.TEAL } });`, { assetCatalog: registry.catalog });
+    const g = scene.lifecycle[0].elements![0].geometry;
+    expect(g.source).toMatchObject({ type: 'asset', ref: { id: 'pair' }, chains: ['B'] });
+    expect(g.colorBy).toBe('chain');
+    await expect(compile(`s.atoms('m', { source: { asset: 'pair', chains: ['Z'] } });`, { assetCatalog: registry.catalog })).rejects.toThrow(/Unknown chain Z/);
+    await expect(compile(`s.atoms('m', { source: { asset: 'nope' } });`, { assetCatalog: registry.catalog })).rejects.toThrow(/Missing atoms asset/);
+    const assets = new SceneAssets(registry); assets.prepare(scene);
+    await prepareSceneAtoms([scene], undefined, assets);
+    expect(registry.stats().leases).toBe(1);
+    const frame = evaluateScene(scene, 0), store = new AtomStore(assets);
+    const atomFrame = collectAtomFrame(frame, [{ camera: frame.camera, width: 800, height: 450 }], store, undefined, 1)!;
+    expect(atomFrame.draws[0]).toHaveLength(1); expect(atomFrame.draws[0][0].level.count).toBe(2);
+    expect(atomFrame.instances.length).toBe(INSTANCE_FLOATS);
+    assets.dispose(); expect(registry.stats().leases).toBe(0);
+  });
+  it('derives world/screen bounds and sphere picks for atoms, including instances', async () => {
+    const scene = await compile(`s.atoms('m', { source: { atoms: [[0,0,0],[10,0,0]] }, scale: 0.1, position: [1, 0, 0] });
+      s.atoms('crowd', { source: { atoms: [[0,0,0]] }, scale: 0.1, instances: { transforms: [0,3,0, 0,0,0,1, 1, 0,-3,0, 0,0,0,1, 2] } });
+      s.play(s.camera.animate({ yaw: 0, pitch: 0, target: [1.5, 0, 0], distance: 10 }), { duration: 0 });`);
+    const frame = evaluateScene(scene, 0);
+    const b = getWorldBounds(frame, 'm')!;
+    expect(b.min[0]).toBeCloseTo(1 - 0.19, 5); expect(b.max[0]).toBeCloseTo(1 + 1 + 0.19, 5);
+    const crowd = getWorldBounds(frame, 'crowd')!;
+    expect(crowd.max[1]).toBeCloseTo(3.19, 5); expect(crowd.min[1]).toBeCloseTo(-3 - 0.38, 5);
+    expect(getScreenBounds(frame, 'm', { width: 800, height: 450 })).toBeTruthy();
+    const ray = (x: number, y: number) => cameraRay(x, y, frame.camera, 800, 450);
+    const hit = (x: number, y: number) => pick(frame, ray(x, y), new Set(['m', 'crowd']), frame.camera, 800, 450, undefined, [x, y]);
+    // Atom centers project at x = 400 ± (0.5 world units × 450/8 px per unit); the gap between them is empty.
+    const unit = 450 / 8;
+    expect(hit(400 - 0.5 * unit, 225)?.id).toBe('m'); expect(hit(400 + 0.5 * unit, 225)?.id).toBe('m'); expect(hit(400, 225)).toBeUndefined();
+    expect(hit(400 - 1.5 * unit, 225 - 3 * unit)?.id).toBe('crowd'); expect(hit(400 - 1.5 * unit, 225 + 3 * unit)?.id).toBe('crowd');
+    expect(buildDrawItems(frame, frame.camera, 800, 450, paletteResolver())).toEqual([]);
+  });
+  it('draws a feathered glow halo behind text, excluded from layout bounds', async () => {
+    const scene = await compileSource(`export default scene({}, s => { s.text('plain', { text: 'Hi' }); s.text('glow', { text: 'Hi', glow: { opacity: 0.6 }, position: [0, 2, 0] }); });`);
+    const frame = evaluateScene(scene, 0), items = buildDrawItems(frame, frame.camera, 800, 450, paletteResolver());
+    const halo = items.filter(i => i.component === 'glow');
+    expect(halo.length).toBeGreaterThan(0);
+    expect(halo.every(i => i.elementId === 'glow' && i.transparent)).toBe(true);
+    const plain = getWorldBounds(frame, 'plain')!, glow = getWorldBounds(frame, 'glow')!;
+    expect(glow.max[0] - glow.min[0]).toBeCloseTo(plain.max[0] - plain.min[0], 6);
+  });
+});

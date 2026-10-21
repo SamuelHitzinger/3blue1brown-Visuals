@@ -51,7 +51,7 @@ export function triangulateContours(contours:Vec3[][]):Vec3[] {
   // a triangulation retained for a previous frame or scene.
   return triangulations.set(key,result.map(p=>[...p] as Vec3),result.length*64);
 }
-type DrawComponent = 'content' | 'fill' | 'stroke';
+type DrawComponent = 'content' | 'fill' | 'stroke' | 'glow';
 export interface GeometryDrawItem extends DrawItem { elementId: string; castShadow?: boolean; retentionUnsafe?: boolean; component: DrawComponent; cameraDependentGeometry?: boolean; }
 const isText = (geometry: Geometry): boolean => geometry.kind === 'text' || geometry.kind === 'latex';
 
@@ -73,7 +73,8 @@ export function buildDrawItems(frame:Frame,camera:CameraState,width:number,heigh
   const depthAt=(x:number,y:number,z:number):number=>camera.distance
     -(x-camera.target[0])*sy*cp+(y-camera.target[1])*sp-(z-camera.target[2])*cy*cp;
   for(const [elementIndex,element] of frame.elements.entries()) {
-    if(element.geometry.kind==='group'||element.view!==view)continue;
+    // Atoms are drawn by the impostor renderers, never tessellated.
+    if(element.geometry.kind==='group'||element.geometry.kind==='atoms'||element.view!==view)continue;
     if(elementIds&&!elementIds.has(element.id))continue;
     if(textOnly && !(element.morph ? isText(element.morph.from)||isText(element.morph.to) : isText(element.geometry)))continue;
     // Check the live lease even on a retained-cache hit; cached GPU geometry is not authorization.
@@ -230,6 +231,20 @@ export function buildDrawItems(frame:Frame,camera:CameraState,width:number,heigh
       contours(paths.filter(path=>path.closed).map(path=>path.points),alpha);
       for(const path of strokeContours(paths,element))stroke(path.points,path.closed,alpha);
     };
+    // Soft dark halo behind a label: a feathered box (alpha falls off over `radius` font sizes), drawn just behind the glyphs.
+    const glowHalo=(paths:LatexPath[],size:number,alpha:number,glow:NonNullable<Geometry['glow']>):void=> {
+      const points=paths.flatMap(p=>p.contours.flat());if(!points.length)return;
+      const options:Exclude<Geometry['glow'],boolean|undefined>=typeof glow==='object'?glow:{},token=options.color??'BLACK',peak=(options.opacity??0.55),R=(options.radius??0.6)*size,pad=size*0.12;
+      const x=[Math.min(...points.map(p=>p[0]))*size-pad,Math.max(...points.map(p=>p[0]))*size+pad],y=[Math.min(...points.map(p=>p[1]))*size-pad,Math.max(...points.map(p=>p[1]))*size+pad];
+      const xs=[x[0]-R,x[0]-0.35*R,x[0],x[1],x[1]+0.35*R,x[1]+R],ys=[y[0]-R,y[0]-0.35*R,y[0],y[1],y[1]+0.35*R,y[1]+R],g=[0,0.45,1,1,0.45,0];
+      const rgb=parseColor(palette.resolve(token as ColorValue)),triangles:Vec3[]=[],colors:RGBA[]=[];
+      for(let j=0;j<5;j++)for(let i=0;i<5;i++)for(const [a,b] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]) {
+        triangles.push([xs[i+a],ys[j+b],0]);colors.push([rgb[0],rgb[1],rgb[2],peak*g[i+a]*g[j+b]]);
+      }
+      const before=items.length;addTriangles(triangles,token as ColorValue,alpha,undefined,'glow',false,undefined,undefined,colors);
+      // Half a layer behind the element's own glyphs: coplanar halos never darken the text.
+      for(const item of items.slice(before))for(let j=12;j<item.vertices.length;j+=VERTEX_FLOATS)item.vertices[j]-=0.5;
+    };
     const latexPaths=(paths:LatexPath[],size:number,alpha:number,offset:Vec3=[0,0,0]):void=> {
       const color=element.fill==='none'?element.stroke:element.fill;
       if(color==='none')return;
@@ -288,7 +303,11 @@ export function buildDrawItems(frame:Frame,camera:CameraState,width:number,heigh
     const drawGeometry=(geometry:Geometry,alpha=1):void=> {
       geometry=resolveAssetGeometry(geometry,assetGeometry);
       if(textOnly&&!isText(geometry))return;
-      if(geometry.kind==='text'||geometry.kind==='latex'){latexPaths((geometry.kind==='text'?layoutLatex(textTex(geometry.text??'')):layoutLatexGeometry(geometry)).paths,geometry.fontSize??(element.space==='screen'?(geometry.kind==='text'?16:24):(geometry.kind==='text'?0.4:0.6)),alpha);return;}
+      if(geometry.kind==='text'||geometry.kind==='latex'){
+        const paths=(geometry.kind==='text'?layoutLatex(textTex(geometry.text??'')):layoutLatexGeometry(geometry)).paths,size=geometry.fontSize??(element.space==='screen'?(geometry.kind==='text'?16:24):(geometry.kind==='text'?0.4:0.6));
+        if(geometry.glow&&!textOnly)glowHalo(paths,size,alpha,geometry.glow);
+        latexPaths(paths,size,alpha);return;
+      }
       if(geometry.kind==='model'){addMesh(modelBoundsGeometry(geometry.model!.bounds),alpha);return;}
       if(geometry.kind==='mesh'){addMesh(geometry,alpha);return;}
       if(geometry.kind==='sphere'){

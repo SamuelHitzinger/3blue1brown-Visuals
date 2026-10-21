@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>animlib atoms WebGL2 browser tests</title>
+<style>body{font:14px system-ui;background:#17191d;color:#eee;margin:24px}button{padding:12px}#stage{position:relative;width:960px;height:540px;max-width:100%}canvas{width:100%;height:100%;display:block}pre{white-space:pre-wrap}</style></head>
+<body><h1>Atoms: WebGL2 browser tests</h1><p>Ray-cast impostors, cinematic post chain and depth interplay with WebGPU forced unavailable.</p><button id="run">Run atoms tests</button><pre id="results">Ready</pre><div id="stage"></div>
+<script type="module">
+import {runAtomsTests} from '../test/atoms.browser.ts';
+document.querySelector('#run').onclick=()=>{
+  document.querySelector('#run').disabled=true;
+  window.atomsTests=runAtomsTests().then(result=>{window.atomsResult=result;document.querySelector('#results').textContent=JSON.stringify({...result,images:Object.keys(result.images)},null,2);return result;});
+};
+</script></body></html>

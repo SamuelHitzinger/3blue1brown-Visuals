@@ -19,7 +19,8 @@ export function resolveAssetGeometry(geometry: ReferencedGeometry, resolver?: As
 /** Includes dormant lifecycle elements and track snapshots before a candidate is committed. */
 export function sceneAssetRefs(scenes: readonly CompiledScene[]): AssetRef[] {
   const refs = new Map<string,AssetRef>();
-  const visit = (geometry?: ReferencedGeometry) => { if (geometry?.asset) refs.set(JSON.stringify(geometry.asset),geometry.asset); if(geometry?.imageTexture)refs.set(JSON.stringify(geometry.imageTexture.image),geometry.imageTexture.image); };
+  const visit = (geometry?: ReferencedGeometry) => { if (geometry?.asset) refs.set(JSON.stringify(geometry.asset),geometry.asset); if(geometry?.imageTexture)refs.set(JSON.stringify(geometry.imageTexture.image),geometry.imageTexture.image);
+    if(geometry?.kind==='atoms'&&geometry.source?.type==='asset')refs.set(JSON.stringify(geometry.source.ref),geometry.source.ref); };
   for (const scene of scenes) {
     for (const element of [...scene.initial,...scene.lifecycle.flatMap(event=>event.elements??[])]) { visit(element.geometry); visit(element.morph?.from); visit(element.morph?.to); }
     for (const track of scene.tracks) { visit(track.action.geometry); for (const element of Object.values(track.from)) { visit(element.geometry); visit(element.morph?.from); visit(element.morph?.to); } }
