@@ -234,6 +234,17 @@ export function validateCompiledScene(scene: CompiledScene, catalog: AssetDescri
           check(Math.hypot(...a.map((v,j)=>v-next[j]))>1e-6, 'Drag path segments must have nonzero length; do not repeat the closing point');
         }
       }
+      if (b.control !== undefined || b.along !== undefined) {
+        const c = Array.isArray(scene.controls) ? scene.controls.find(c => c?.id === b.control) : undefined;
+        check(typeof b.control === 'string' && c?.kind === 'slider' && c.reactive === true, 'Drag control requires a reactive slider');
+        check(b.along && typeof b.along === 'object', 'Drag control requires along');
+        vec(b.along.from, 'drag along'); vec(b.along.to, 'drag along');
+        check(Math.hypot(...b.along.from.map((v,i)=>v-b.along!.to[i]!)) > 1e-6, 'Drag along must have nonzero length');
+        check(b.plane === undefined && b.axis === undefined && b.bounds === undefined && b.path === undefined, 'A drag control uses along instead of plane, axis, bounds or path');
+        check(!scene.behaviors!.some(o => o.target === target && o.behavior?.type === 'spring'), 'A drag control handle cannot also spring');
+        check(![...all.values()].some(e => e.geometry.children?.includes(target)), 'A drag control handle must be a top-level element');
+        check(!(Array.isArray(scene.tracks) && scene.tracks.some(t => t?.action?.ids?.includes(target) && Object.hasOwn(t.action.properties ?? {}, 'position'))), 'A drag control owns its handle position; do not animate it');
+      }
     } else if (b.type === "spring") {
       for (const k of ["stiffness", "damping"] as const) if (b[k] !== undefined) { number(b[k], k); check(b[k]! > 0 && b[k]! <= 1000, `Invalid spring ${k}`); }
     } else {

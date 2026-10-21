@@ -52,7 +52,9 @@ export class Player {
     this.models = new ModelStore(options.assets);
     const assetGeometry: AssetGeometryResolver = { resolve:ref=>this.sequence.assetGeometry.resolve(ref), resolveImage:ref=>this.sequence.assetGeometry.resolveImage(ref) };
     this.renderer = new CanvasRenderer(options.canvas, palette, assetGeometry, this.models);
-    this.behaviors = new BehaviorRuntime(options.behaviors);
+    // Control handles write their slider through the same coalesced reactive path as the overlay.
+    this.behaviors = new BehaviorRuntime(options.behaviors, (id, value) => this.sceneId
+      ? this.setControl({ scene: this.sceneId, id, value }).catch(error => this.report(error)) : undefined);
     this.input = new CanvasInput(options.canvas, this.behaviors, view => this.renderer.interactionSnapshot(view), () => this.invalidateFrame(), { resolve:ref=>this.sequence.assetGeometry.resolve(ref) });
     this.audio = new AudioClock(Object.fromEntries(Object.entries(options.assets??{}).filter(([,a])=>a.kind==='audio')));
     this.sequence = new SceneSequence({

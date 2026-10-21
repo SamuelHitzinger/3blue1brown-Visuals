@@ -207,6 +207,35 @@ const reactive = `export default scene({},s=>{
 });`;
 
 describe('reactive player controls', () => {
+  it('drives a reactive slider from a dragged handle while paused and on the held final frame', async () => {
+    const canvas=new Canvas(),player=createPlayer({canvas:canvas as unknown as HTMLCanvasElement});
+    try {
+      expect((await player.submit({type:'load',scenes:[{id:'a',source:`export default scene({},s=>{
+        const split=s.slider('split',{reactive:true,default:0.5,min:0,max:1,step:0.05});
+        const handle=s.circle('handle',{radius:0.3}),bar=s.line('bar',{points:[[-3,0],[0,0]]});
+        s.behavior(handle,{type:'drag',control:split,along:{from:[-3,0],to:[3,0]}});
+        s.bind(bar,[split],v=>({points:[[-3,0],[-3+6*v,0]]}));s.wait(2);
+      });`}]})).ok).toBe(true);
+      const at=(id:string)=>rendering.frame!.elements.find(e=>e.id===id)!;
+      const value=()=>player.getState().controls[0].value;
+      // Canvas CSS x 300 is world x 0; every 37.5 CSS pixels is one world unit.
+      canvas.send('pointerdown',300,200);canvas.send('pointermove',337.5,200);
+      await vi.waitFor(()=>expect(value()).toBe(0.65));
+      expect(at('bar').geometry.points![1][0]).toBeCloseTo(0.9);expect(at('handle').position[0]).toBeCloseTo(0.9);
+      canvas.send('pointerup',337.5,200);
+      expect(player.getState().status).toBe('paused');
+      await player.seek({scene:'a',time:2});
+      await player.play();now+=3000;frames.forEach(f=>f(now));
+      await vi.waitFor(()=>expect(player.getState().status).toBe('ended'));
+      canvas.send('pointerdown',337.5,200);canvas.send('pointermove',262.5,200);canvas.send('pointerup',262.5,200);
+      await vi.waitFor(()=>expect(value()).toBe(0.3));
+      expect(at('bar').geometry.points![1][0]).toBeCloseTo(-1.2);expect(at('handle').position[0]).toBeCloseTo(-1.2);
+      // The slider UI path moves the handle too.
+      await player.setControl({scene:'a',id:'split',value:1});
+      expect(at('handle').position[0]).toBeCloseTo(3);expect(at('bar').geometry.points![1][0]).toBeCloseTo(3);
+    } finally { player.dispose(); }
+  });
+
   it('keeps input ordering when an ordinary control changes reactive slider bounds',async()=>{
     const player=createPlayer({canvas:new Canvas() as unknown as HTMLCanvasElement});
     try {

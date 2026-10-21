@@ -22,6 +22,7 @@ const headings = [
   '### Choosing how objects relate and move',
   '### Fading a composed object',
   '### Behaviors and live bindings',
+  '#### Dragging a handle to drive a slider',
   '#### Custom behaviors',
   '#### Canvas navigation and camera access',
   '### Element animation and coordinates',

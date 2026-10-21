@@ -3,6 +3,7 @@ import { paletteResolver } from "./palette.js";
 import { applyBindings } from "./bindings.js";
 import { applyReactiveProperties } from "./reactive.js";
 import {normalizeFocus} from './depth-focus.js';
+import { applyControlHandles } from "./behaviors.js";
 
 export function easeAt(progress: number, ease: Track["ease"]): number {
   const t = Math.max(0, Math.min(1, progress));
@@ -87,6 +88,7 @@ export function evaluateScene(scene: CompiledScene, requestedTime: number, optio
     const target = elements.get(binding.target);
     if (target) applyReactiveProperties(target, binding.properties);
   }
+  applyControlHandles(scene, elements);
   for (const e of elements.values()) {
     palette.validate(e.fill); palette.validate(e.stroke);
   }

@@ -355,7 +355,11 @@ export type BehaviorSpec =
       /** World-space limits on the target origin during a gesture; choose a fixed plane or axis. */
       bounds?: { min: Vec3; max: Vec3 };
       /** Ordered world-space polyline on the selected fixed plane. Mutually exclusive with bounds/axis. */
-      path?: { points: Vec3[]; closed?: boolean } }
+      path?: { points: Vec3[]; closed?: boolean };
+      /** Reactive slider driven by this handle (a handle or its ID); requires `along`. Compiled as the ID. */
+      control?: string | SliderHandle;
+      /** Segment mapped linearly onto the control's [min, max], in the handle's coordinate space. */
+      along?: { from: Position; to: Position } }
   | { type: "spring"; stiffness?: number; damping?: number }
   | { type: "custom"; name: string; options?: JsonValue };
 export interface BehaviorDeclaration { target: string; behavior: BehaviorSpec; }

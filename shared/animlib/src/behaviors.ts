@@ -1,6 +1,6 @@
 import { applyBindings } from './bindings.js';
 import { SpatialFrame, add, sub, mul, dot, planePoint } from './spatial.js';
-import type { Behavior, BehaviorContext, BehaviorFactory, BehaviorInput, BehaviorSpec, CompiledScene, ElementState, Frame, Vec3 } from './types.js';
+import type { Behavior, BehaviorContext, BehaviorFactory, BehaviorInput, BehaviorSpec, CompiledScene, ControlDefinition, ElementState, Frame, Vec3 } from './types.js';
 
 function drag(spec: Extract<BehaviorSpec, { type: 'drag' }>): Behavior {
   let held: Vec3 | undefined, origin: Vec3 = [0,0,0], normal: Vec3 = [0,0,1], grab: Vec3 = [0,0,0];
@@ -59,6 +59,82 @@ function drag(spec: Extract<BehaviorSpec, { type: 'drag' }>): Behavior {
   };
 }
 
+type DragSpec = Extract<BehaviorSpec, { type: 'drag' }>;
+type ControlSink = (id: string, value: number) => Promise<void> | void;
+const along = (spec: DragSpec) => spec.along as { from: Vec3; to: Vec3 };
+
+/** Handle position for a control value: linear on `along`, min at `from`. */
+export function controlHandlePosition(spec: DragSpec, control: ControlDefinition): Vec3 {
+  const { from, to } = along(spec), min = control.min!, max = control.max!;
+  const t = max > min ? Math.max(0, Math.min(1, (Number(control.value) - min) / (max - min))) : 0;
+  return add(from, mul(sub(to, from), t));
+}
+/** Clamp and snap a control value the way a native range input does. */
+export function snapControl(control: ControlDefinition, value: number): number {
+  const min = control.min!, max = control.max!;
+  if (control.step) value = min + Math.round((value - min) / control.step) * control.step;
+  return Number(Math.max(min, Math.min(max, value)).toPrecision(12));
+}
+/** Pin control handles to their sliders' values, before attachments resolve. */
+export function applyControlHandles(scene: CompiledScene, elements: Map<string, ElementState>): void {
+  for (const { target, behavior: b } of scene.behaviors ?? []) {
+    const e = b.type === 'drag' && b.control !== undefined ? elements.get(target) : undefined;
+    const control = e && scene.controls.find(c => c.id === (b as DragSpec).control);
+    if (control) e.position = controlHandlePosition(b as DragSpec, control);
+  }
+}
+
+/** Drag a handle along a segment, writing the projected value to its reactive slider. */
+function controlDrag(spec: DragSpec, control: () => ControlDefinition | undefined, sink?: ControlSink): Behavior {
+  const { from, to } = along(spec), direction = sub(to, from), length2 = dot(direction, direction);
+  let held = false, grab = 0, value: number | undefined, pending: number | undefined, settled: number | undefined;
+  // Parameter of the point on the infinite segment line closest to the pointer ray.
+  const parameter = (event: BehaviorInput): number | undefined => {
+    if (!event.ray) return;
+    const u = mul(direction, 1 / Math.sqrt(length2)), d = event.ray.direction, delta = sub(event.ray.origin, from);
+    const a = dot(u, d), denominator = 1 - a * a;
+    if (denominator < 1e-8) return;
+    return (dot(u, delta) - a * dot(d, delta)) / denominator / Math.sqrt(length2);
+  };
+  const current = () => { const c = control(); return c && typeof c.value === 'number' ? c : undefined; };
+  const fraction = (c: ControlDefinition, v: number) => c.max! > c.min! ? (v - c.min!) / (c.max! - c.min!) : 0;
+  const send = (c: ControlDefinition, next: number) => {
+    value = snapControl(c, next);
+    if (value === (pending ?? c.value)) return;
+    const sent = pending = value; settled = undefined;
+    // Settled or failed requests stop overriding the committed slider value.
+    void Promise.resolve(sink?.(c.id, sent)).catch(() => undefined).finally(() => { settled = sent; });
+  };
+  const release = (c: ControlDefinition) => { if (!held && (pending === c.value || pending === settled)) pending = undefined; };
+  return {
+    input(event, context) {
+      const c = current(); if (!c) return false;
+      if (event.type === 'start') {
+        const t = parameter(event); if (t === undefined) return false;
+        grab = fraction(c, pending ?? c.value as number) - t; held = true; value = pending ?? c.value as number;
+        context.setWorldPosition(controlHandlePosition(spec, { ...c, value })); return true;
+      }
+      if (event.type === 'move' && held) {
+        const t = parameter(event);
+        if (t !== undefined) send(c, c.min! + Math.max(0, Math.min(1, t + grab)) * (c.max! - c.min!));
+      }
+      if (event.type === 'key' && /^Arrow(Left|Right|Up|Down)$/.test(event.key ?? '')) {
+        const step = c.step ?? (c.max! - c.min!) / 100, sign = /Right|Up/.test(event.key!) ? 1 : -1;
+        send(c, (pending ?? c.value as number) + sign * step); return true;
+      }
+      if (event.type === 'end' || event.type === 'cancel') { held = false; release(c); }
+    },
+    update(context) {
+      const c = current(); if (!c) return false;
+      release(c);
+      // Show the requested value while its reactive update is in flight.
+      const shown = held ? value : pending;
+      context.setWorldPosition(shown === undefined ? context.authoredWorldPosition() : controlHandlePosition(spec, { ...c, value: shown }));
+      return false;
+    },
+  };
+}
+
 function spring(spec: Extract<BehaviorSpec, { type: 'spring' }>): Behavior {
   let velocity: Vec3 = [0,0,0];
   const stiffness = spec.stiffness ?? 65, damping = spec.damping ?? 9;
@@ -91,7 +167,8 @@ export class BehaviorRuntime {
   private displayed?: Frame;
   private time = 0;
   active = false;
-  constructor(private readonly factories: Record<string, BehaviorFactory> = {}) {}
+  /** `onControl` receives values from control handles (the player forwards them to setControl). */
+  constructor(private readonly factories: Record<string, BehaviorFactory> = {}, private readonly onControl?: ControlSink) {}
 
   validate(scenes: CompiledScene[]): void {
     for (const scene of scenes) for (const { behavior: b } of scene.behaviors ?? []) {
@@ -103,7 +180,9 @@ export class BehaviorRuntime {
     this.targets.clear(); this.scene = undefined; this.authored = this.displayed = undefined; this.active = false;
   }
   private create(id: string): TargetState {
-    const instances = (this.scene?.behaviors ?? []).filter(b => b.target === id).map(({ behavior: b }) => b.type === 'drag' ? drag(b) : b.type === 'spring' ? spring(b) : this.factories[b.name](structuredClone(b.options)));
+    const instances = (this.scene?.behaviors ?? []).filter(b => b.target === id).map(({ behavior: b }) => b.type === 'spring' ? spring(b)
+      : b.type === 'custom' ? this.factories[b.name](structuredClone(b.options))
+      : b.control === undefined ? drag(b) : controlDrag(b, () => this.scene?.controls.find(c => c.id === b.control), this.onControl));
     return { offset: [0,0,0], instances, held: false };
   }
   get inputTargets(): Set<string> { return new Set([...this.targets].filter(([, s]) => s.instances.some(b => b.input)).map(([id]) => id)); }

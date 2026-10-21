@@ -959,6 +959,7 @@ scenes can retrieve them and preserve their relationships.
 | Independent translation or style changes | `moveTo` or `animate` | Interpolated properties, without inferring relationships to other objects. |
 | An intentional change of shape | `morphTo` | Object identity and supported geometric correspondence, not physical constraints such as length or rigidity. |
 | Viewer dragging, bounded handles, path-following, or spring return | `s.behavior` with `drag` or `spring` | Live presentation behavior. A spring returns toward an authored target; it is not a distance constraint between objects. |
+| A draggable handle that changes a parameter and rebuilds dependent geometry | `drag` with `control` and `along` plus `s.bind` on a reactive slider | The slider value; the handle and every binding follow it. |
 
 For a semantic connection, prefer `connect` even if its sources are initially
 still. Animate the sources instead of independently moving or replacing the
@@ -1116,6 +1117,41 @@ In each receiving scene, retrieve the existing objects and declare needed
 first `play`/`wait` for clarity; they apply throughout the bound target's lifetime
 in that scene, rather than starting at the builder's current cursor. Matching
 incoming geometry and binding parameters prevents a snap at time zero.
+
+#### Dragging a handle to drive a slider
+
+For "drag this point and watch the construction rebuild", let a handle drive a
+reactive slider. Dragging projects the pointer onto the segment `along.from` →
+`along.to`, maps it linearly onto the slider's `[min, max]` (clamped, snapped to
+`step`), and sets the slider, which reruns every `s.bind` that depends on it. The
+link is two-way: the handle always sits at the slider's value, so the overlay
+slider, `player.setControl`, and the default value all move it too.
+
+```js scene
+export default scene({}, s => {
+  const split = s.slider('split', { label: 'Split', reactive: true, default: 0.4, min: 0, max: 1, step: 0.01 });
+  const left = s.line('left', { points: [[-3, 0], [0, 0]], stroke: Color.BLUE, strokeWidth: 0.08 });
+  const right = s.line('right', { points: [[0, 0], [3, 0]], stroke: Color.YELLOW, strokeWidth: 0.08 });
+  const handle = s.circle('handle', { radius: 0.18, fill: Color.WHITE });
+  const label = s.latex('ratio', { tex: '\\tfrac{a}{a+b}', fontSize: 0.45 });
+  s.attach(label, handle, { offset: [0, 0.6, 0] });
+  s.behavior(handle, { type: 'drag', control: split, along: { from: [-3, 0], to: [3, 0] } });
+  s.bind(left, [split], p => ({ points: [[-3, 0], [-3 + 6 * p, 0]] }));
+  s.bind(right, [split], p => ({ points: [[-3 + 6 * p, 0], [3, 0]] }));
+  s.wait(6);
+});
+```
+
+`control` is the reactive slider handle (or its ID) and must be declared first.
+`along` is required and uses the handle's coordinate space (world units, or
+pixels for `space: 'screen'`); `from` is the slider's `min`, `to` its `max`.
+Do not combine it with `plane`, `axis`, `bounds`, `path` or `spring`. The slider
+owns the handle's position: the handle must be a top-level element (not a group
+child), and neither `animate`/`moveTo` nor a reactive binding may move it.
+Attach labels to it, `connect` lines to it, or bind other geometry to the slider.
+Pick a hit-testable handle (circle, sphere, rectangle or mesh) large enough to grab.
+Arrow keys step a focused handle. It works while paused and on the held final
+frame; headless frames and handoffs place the handle at the slider's value.
 
 #### Custom behaviors
 

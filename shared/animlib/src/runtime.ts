@@ -372,7 +372,18 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     dijkstra: (data,source) => algorithms.dijkstra(data,source),
     behavior: (target, behavior) => {
       descendants(target.id);
-      behaviors.push({ target: target.id, behavior: clone(behavior) });
+      const spec = clone(behavior);
+      if (behavior && behavior.type === 'drag' && (behavior.control !== undefined || behavior.along !== undefined)) {
+        // A handle drives a reactive slider; the compiled declaration stores its ID.
+        const id = typeof behavior.control === 'string' ? behavior.control : behavior.control?.id;
+        const slider = controls.find(c => c.id === id);
+        if (!slider?.reactive) throw new Error("drag control requires a reactive slider handle (s.slider(id, { reactive: true, ... })) declared earlier");
+        const along = behavior.along;
+        if (!along || !Array.isArray(along.from) || !Array.isArray(along.to)) throw new Error("drag control requires along: { from: [x, y, z], to: [x, y, z] }");
+        if (groups.has(target.id)) throw new Error('A drag control handle must be a top-level element, not a group child');
+        Object.assign(spec, { control: id, along: { from: vector(along.from), to: vector(along.to) } });
+      }
+      behaviors.push({ target: target.id, behavior: spec });
     },
     attach: (target, source, spec = {}) => {
       descendants(target.id); descendants(source.id);
