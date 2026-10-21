@@ -38,3 +38,6 @@ export { parseModelGLB, MODEL_LIMITS } from "./models.js";
 export { validateModelMetadata } from "./model-metadata.js";
 export { createModelGLB } from './model-export.js';
 export type { GeneratedModel } from './model-export.js';
+
+/** Cinematic molecular content layer (generators, LODs, choreography, stage facade). */
+export * as molecular from './molecular/index.js';

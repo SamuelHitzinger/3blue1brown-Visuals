@@ -1,0 +1,207 @@
+import { describe, expect, it } from 'vitest';
+import { stage, molecularStageSource, molecularStageFactories, createMolecularKit, createChoreography, buildDna, validateDnaParams, validateHelicalAssemblyParams, validateCrowdSpeciesParams, validateBlobParams } from '../src/molecular/index.js';
+
+type Bind = { id: string; cb: (t: number) => { position: number[]; rotation: number[] } };
+function mockScene() {
+  const atoms: { id: string; props: any; time: number }[] = [], plays: { actions: any[]; timing: any; time: number }[] = [], binds: Bind[] = [];
+  let cursor = 0;
+  const s: any = {
+    time: Object.freeze({ time: true }),
+    atoms: (id: string, props: any) => { atoms.push({ id, props: JSON.parse(JSON.stringify(props)), time: cursor }); return { id, animate: (p: any) => ({ ids: [id], type: 'animate', properties: p }), fadeIn: () => ({ ids: [id], type: 'animate', properties: { opacity: 1 }, fromOpacity: 0 }), fadeOut: () => ({ ids: [id], type: 'animate', properties: { opacity: 0 } }) }; },
+    play: (actions: any, timing: any) => { plays.push({ actions: Array.isArray(actions) ? actions : [actions], timing, time: cursor }); cursor += timing.duration; },
+    wait: (seconds: number) => { cursor += seconds; },
+    bind: (handle: any, deps: any[], cb: Bind['cb']) => { expect(deps).toEqual([s.time]); binds.push({ id: handle.id, cb }); },
+    camera: { animate: (p: any) => ({ type: 'camera', ids: [], properties: p }) },
+  };
+  return { s, atoms, plays, binds, cursor: () => cursor };
+}
+const dist = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const bindOf = (m: ReturnType<typeof mockScene>, id: string) => { const b = m.binds.find(x => x.id === id); if (!b) throw new Error(`no binding for ${id}`); return b.cb; };
+const kit = createMolecularKit();
+const rotate = (e: number[], v: number[]) => kit.qRotate(kit.qFromEuler(e as [number, number, number]), v as [number, number, number]);
+
+/** A small generic scene: a protein finds a site on DNA, rides it, then leaves. */
+function exampleScene(make: (s: any, o: any) => any) {
+  const m = mockScene();
+  const st = make(m.s, { scale: 0.1, seed: 4, camera: { distance: 60 } });
+  const dna = st.dna('dna', { basePairs: 120, segments: [{ from: 50, to: 70, state: 'open' }] });
+  const protein = st.blob('protein', { radius: 30, position: [30, 25, 0], sites: { face: { position: [0, -30, 0], normal: [0, -1, 0] } } });
+  const fil = st.filament('fil', { count: 10, assembled: 0, position: [0, -30, 0] });
+  st.play([protein.dock(dna, { site: { basePair: 40, groove: 'major' }, ownSite: 'face' }), dna.open()], { duration: 4 });
+  st.play([dna.moveTo([5, 2, 0]), fil.assemble()], { duration: 3, ease: 'linear' });
+  st.wait(1);
+  st.play(protein.release({ distance: 80 }), { duration: 2 });
+  return { m, st, dna, protein, fil };
+}
+
+describe('molecular stage facade', () => {
+  it('emits contract atoms descriptors with good defaults', () => {
+    const { m } = exampleScene(stage);
+    const dna = m.atoms.find(a => a.id === 'dna')!;
+    expect(dna.props.source).toMatchObject({ type: 'generator', name: 'dna', version: 1 });
+    expect(() => validateDnaParams(dna.props.source.params)).not.toThrow();
+    expect(dna.props).toMatchObject({ scale: 0.1, colorBy: 'molecule', valueJitter: 0, progress: { opening: 0 } });
+    expect(dna.props.thermal).toMatchObject({ frequency: 0.3 });
+    expect(dna.props.thermal.amplitude).toBeCloseTo(0.12, 6);
+    const fil = m.atoms.find(a => a.id === 'fil')!;
+    expect(fil.props.progress).toEqual({ assembled: 0 });
+    expect(() => validateHelicalAssemblyParams(fil.props.source.params)).not.toThrow();
+    expect(() => validateBlobParams(m.atoms.find(a => a.id === 'protein')!.props.source.params)).not.toThrow();
+    // Crowd is on by default, created before time first advances, as instanced species.
+    const crowd = m.atoms.filter(a => a.id.startsWith('crowd-'));
+    expect(crowd.length).toBeGreaterThan(1);
+    for (const c of crowd) {
+      expect(c.time).toBe(0);
+      expect(c.props.instances.transforms.length).toBe(8 * c.props.instances.seeds.length);
+      expect(() => validateCrowdSpeciesParams(c.props.source.params)).not.toThrow();
+      expect(c.props.thermal.amplitude).toBeGreaterThan(dna.props.thermal.amplitude);
+    }
+    // Camera set once at creation.
+    expect(m.plays[0]).toMatchObject({ timing: { duration: 0 }, actions: [{ type: 'camera' }] });
+  });
+
+  it('keeps the crowd clear of the protagonists', () => {
+    const { m, st } = exampleScene(stage);
+    const dnaG = buildDna({ basePairs: 120 });
+    for (const c of m.atoms.filter(a => a.id.startsWith('crowd-'))) {
+      const t = c.props.instances.transforms, center = c.props.position;
+      for (let i = 0; i < t.length; i += 8) {
+        const world = [center[0] + t[i] * st.scale, center[1] + t[i + 1] * st.scale, center[2] + t[i + 2] * st.scale];
+        // Distance to the DNA axis (straight along x through the origin at t = 0).
+        if (Math.abs(world[0]) < dnaG.model.basePairs * 3.38 * 0.05) expect(Math.hypot(world[1], world[2])).toBeGreaterThan(1.6 + 2.5 - 1e-6);
+      }
+    }
+  });
+
+  it('docks continuously onto a DNA site, rides along, and releases', () => {
+    const { m, dna, protein } = exampleScene(stage);
+    const cb = bindOf(m, 'protein');
+    let previous = cb(0);
+    expect(dist(previous.position, [30, 25, 0])).toBeLessThan(1e-9);
+    let maxStep = 0;
+    for (let t = 0.01; t <= 10.0001; t += 0.01) {
+      const next = cb(t);
+      expect(next.position.every(Number.isFinite)).toBe(true);
+      maxStep = Math.max(maxStep, dist(next.position, previous.position));
+      previous = next;
+    }
+    expect(maxStep).toBeLessThan(0.4); // world units per 10 ms: no pops
+    // At docking end the protein's face site coincides with the DNA major-groove site.
+    const atDock = cb(4), site = dna.site({ basePair: 40, groove: 'major' }, 4);
+    const face = [atDock.position[0] + rotate(atDock.rotation, [0, -3, 0])[0], atDock.position[1] + rotate(atDock.rotation, [0, -3, 0])[1], atDock.position[2] + rotate(atDock.rotation, [0, -3, 0])[2]];
+    expect(dist(face, site.position)).toBeLessThan(1e-6);
+    // Faces oppose: protein face normal = −site normal.
+    const n = rotate(atDock.rotation, [0, -1, 0]);
+    expect(n[0] * site.normal[0] + n[1] * site.normal[1] + n[2] * site.normal[2]).toBeCloseTo(-1, 6);
+    // While the DNA drifts, the docked protein keeps its relative pose.
+    const dnaCb = bindOf(m, 'dna');
+    for (const t of [5, 6.5, 8]) {
+      const d = dnaCb(t), p = cb(t);
+      const rel = kit.qRotate(kit.qConj(kit.qFromEuler(d.rotation as [number, number, number])), kit.sub(p.position as [number, number, number], d.position as [number, number, number]));
+      const rel4 = kit.qRotate(kit.qConj(kit.qFromEuler(dnaCb(4).rotation as [number, number, number])), kit.sub(cb(4).position as [number, number, number], dnaCb(4).position as [number, number, number]));
+      expect(dist(rel, rel4)).toBeLessThan(1e-6);
+    }
+    expect(dist(dnaCb(7).position, [5, 2, 0])).toBeLessThan(1e-9);
+    // After release it ends 8 world units (80 Å) away from where it started releasing.
+    expect(dist(cb(10).position, cb(8).position)).toBeGreaterThan(7);
+    expect(dist(cb(12).position, cb(10).position)).toBe(0);
+    expect(protein.pose(10).position).toEqual(cb(10).position);
+  });
+
+  it('is seekable: bindings are pure functions of time', () => {
+    const { m } = exampleScene(stage);
+    const cb = bindOf(m, 'protein');
+    const times = [9.3, 0.4, 7.1, 3.99, 2.2, 9.3, 0];
+    const first = times.map(t => cb(t));
+    const { m: again } = exampleScene(stage);
+    const cb2 = bindOf(again, 'protein');
+    expect([...times].reverse().map(t => cb2(t)).reverse()).toEqual(first);
+  });
+
+  it('forwards progress and engine actions while keeping the clock in step', () => {
+    const { m, st } = exampleScene(stage);
+    const open = m.plays.find(p => p.actions.some(a => a.properties?.progress?.opening === 1))!;
+    expect(open.time).toBe(0); expect(open.timing.duration).toBe(4);
+    const assemble = m.plays.find(p => p.actions.some(a => a.properties?.progress?.assembled === 10))!;
+    expect(assemble.timing).toEqual({ duration: 3, ease: 'linear' });
+    expect(st.now()).toBe(m.cursor());
+    expect(st.now()).toBe(10);
+  });
+
+  it('runs identically from its installable self-contained source', () => {
+    const vmStage = new Function(`${molecularStageSource()}; return molecularStage;`)();
+    const host = exampleScene(stage), vm = exampleScene(vmStage);
+    expect(vm.m.atoms).toEqual(host.m.atoms);
+    for (const t of [0.5, 3.2, 6, 9.9]) expect(bindOf(vm.m, 'protein')(t)).toEqual(bindOf(host.m, 'protein')(t));
+    for (const factory of Object.values(molecularStageFactories)) expect(() => new Function(`return (${factory.toString()})`)()).not.toThrow();
+  });
+
+  it('anchors match generated DNA geometry', () => {
+    const m = mockScene();
+    const st = stage(m.s, { crowd: false });
+    const path: [number, number, number][] = [[0, 0, 0], [200, 80, 0], [400, 0, 60]];
+    const h = st.dna('curvy', { path, position: [1, 2, 3] });
+    const g = buildDna({ path });
+    for (const bp of [0, 37, g.model.basePairs - 1]) {
+      const a = h.anchor(bp), o = [g.model.o[3 * bp], g.model.o[3 * bp + 1], g.model.o[3 * bp + 2]];
+      expect(dist(a, [1 + o[0] * 0.1, 2 + o[1] * 0.1, 3 + o[2] * 0.1])).toBeLessThan(1e-9);
+    }
+  });
+
+  it('approaches partners with clearance and stops at the requested gap', () => {
+    const m = mockScene();
+    const st = stage(m.s, { crowd: false, thermal: false });
+    const a = st.structure('a', { asset: 'atoms:example', radius: 40 });
+    const b = st.blob('b', { radius: 20, position: [-30, 0, 0] });
+    st.play(b.approach(a, { gap: 10 }), { duration: 5 });
+    const cb = bindOf(m, 'b');
+    for (let t = 0; t <= 5; t += 0.05) expect(Math.hypot(...cb(t).position)).toBeGreaterThan((40 + 23) * 0.1 - 1e-6);
+    expect(Math.hypot(...cb(5).position)).toBeCloseTo((40 + 23 + 10) * 0.1, 6);
+    expect(m.atoms[0].props.thermal).toBeUndefined();
+    expect(m.atoms[0].props.source).toEqual({ type: 'asset', ref: 'atoms:example' });
+  });
+
+  it('fits the crowd around chromatin and junction protagonists', () => {
+    const m = mockScene();
+    const st = stage(m.s, { crowd: { density: 0.1, seed: 2 } });
+    expect(st.look).toMatchObject({ background: '#0a1430', fog: { color: '#0a1430' } });
+    st.chromatin('fibre', { nucleosomes: 6, arrangement: 'string' });
+    st.dna('hj', { topology: 'junction', junction: { arms: [[1, 0, 0], [0, 1, 0], [-1, 0, 0], [0, -1, 0]].map(d => ({ direction: d, basePairs: 20 })) }, position: [0, 60, 0] });
+    st.wait(1);
+    const crowd = m.atoms.filter(a => a.id.startsWith('crowd-'));
+    expect(crowd.length).toBeGreaterThan(0);
+    for (const c of crowd) {
+      const t = c.props.instances.transforms;
+      for (let i = 0; i < t.length; i += 8) {
+        const w = [c.props.position[0] + t[i] * 0.1, c.props.position[1] + t[i + 1] * 0.1, c.props.position[2] + t[i + 2] * 0.1];
+        if (Math.abs(w[0]) < 30) expect(Math.hypot(w[1], w[2])).toBeGreaterThan(10);        // fibre radius ~10.5 nm
+        expect(Math.hypot(w[0], w[1] - 60, w[2])).toBeGreaterThan(2.4 - 1e-6);            // junction centre
+      }
+    }
+  });
+
+  it('reports authoring mistakes clearly', () => {
+    const m = mockScene();
+    expect(() => stage({ play() {}, wait() {} })).toThrow(/s.atoms/);
+    const st = stage(m.s, { crowd: false });
+    const p = st.blob('p');
+    expect(() => st.play([p.moveTo([1, 0, 0]), p.wander()], { duration: 1 })).toThrow(/two motions/);
+    expect(() => st.blob('p')).toThrow(/Duplicate/);
+    expect(() => st.structure('x', {})).toThrow(/asset/);
+    expect(() => p.site('nowhere')).toThrow(/no site/);
+    expect(() => st.dna('c', { topology: 'chromatin' }).anchor(3)).toThrow(/not a duplex/);
+  });
+
+  it('exposes choreography samplers with zero end velocity and exact docking', () => {
+    const ch = createChoreography(kit);
+    const from = { position: [50, 40, 0] as [number, number, number], rotation: kit.qIdentity() };
+    const { sample, final } = ch.dock(from, { site: { position: [0, 10, 0], normal: [0, 1, 0] }, moverRadius: 8, partnerRadius: 10 });
+    expect(dist(sample(1).position, final.position)).toBeLessThan(1e-9);
+    expect(dist(sample(0).position, from.position)).toBeLessThan(1e-9);
+    expect(dist(sample(1e-4).position, sample(0).position)).toBeLessThan(1e-3);
+    expect(dist(sample(1).position, sample(1 - 1e-4).position)).toBeLessThan(1e-3);
+    const frames = ch.keyframes(sample, 2, 10);
+    expect(frames.length).toBe(21);
+    expect(frames[20].time).toBe(2);
+  });
+});

@@ -1,0 +1,37 @@
+/**
+ * Cinematic molecular content layer: generators (dna, blob, crowd-species,
+ * helical-assembly), LOD builder, VM-safe kit/choreography and the stage facade.
+ */
+import { createMolecularKit } from './kit.js';
+import { createChoreography } from './choreography.js';
+import { createMolecularStage, type StageOptions } from './stage.js';
+
+export * from './contract.js';
+export { buildAtomLods, unionVolume, DEFAULT_LOD_LEVELS } from './lod.js';
+export { generateBlob, validateBlobParams, BLOB_VERSION, type BlobParams } from './blob.js';
+export { generateCrowdSpecies, validateCrowdSpeciesParams, CROWD_SPECIES_VERSION, type CrowdSpeciesParams } from './crowd.js';
+export { buildDna, generateDna, createDnaDeformer, validateDnaParams, dnaNucleotideId, DNA_VERSION, type DnaParams, type DnaSegment, type DnaInvasion, type DnaJunction } from './dna.js';
+export { type ChromatinParams } from './chromatin.js';
+export { buildHelicalAssembly, generateHelicalAssembly, createHelicalAssemblyDeformer, validateHelicalAssemblyParams, HELICAL_ASSEMBLY_VERSION, type HelicalAssemblyParams } from './helical-assembly.js';
+export { registerMolecularGenerators, MOLECULAR_GENERATORS, type MolecularGeneratorDefinition } from './generators.js';
+export { createMolecularKit, type MolecularKit, type Pose } from './kit.js';
+export { createChoreography, type Choreography, type Site } from './choreography.js';
+export { createMolecularStage, type StageOptions, type MolecularHandle, type MolecularStage } from './stage.js';
+
+/** Self-contained factories, installable by source in the scene VM (like runtime.ts domainFactories). */
+export const molecularStageFactories = Object.freeze({ createMolecularKit, createChoreography, createMolecularStage });
+
+/**
+ * JavaScript source defining `molecularStage(s, options)` inside a sandbox
+ * (the compiler can prepend it to scene code or expose it on the scene API).
+ */
+export function molecularStageSource(name = 'molecularStage'): string {
+  if (!/^[A-Za-z_$][\w$]*$/.test(name)) throw new Error('Invalid identifier');
+  return `const ${name} = (() => { const kit = (${createMolecularKit.toString()})(); const choreography = (${createChoreography.toString()})(kit); return (${createMolecularStage.toString()})({ kit, choreography }).stage; })();`;
+}
+
+/** Host-side convenience (tests, node tools): a stage bound to fresh kit/choreography instances. */
+export function stage(s: unknown, options?: StageOptions) {
+  const kit = createMolecularKit();
+  return createMolecularStage({ kit, choreography: createChoreography(kit) }).stage(s, options);
+}

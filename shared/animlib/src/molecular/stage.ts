@@ -1,0 +1,406 @@
+/**
+ * Molecular stage: the small, LLM-friendly authoring facade.
+ *
+ * `createMolecularStage({ kit, choreography })` is SELF-CONTAINED so the
+ * compiler can install it by source inside the QuickJS scene VM next to the
+ * other builder factories. It emits the contract's `atoms` descriptors through
+ * the engine's `s.atoms(id, props)` (or an injected `atoms` function), and turns
+ * choreography (approach / dock / attach / release / wander) into seekable
+ * per-element `s.bind(handle, [s.time], …)` pose functions. Time advances only
+ * through `st.play` / `st.wait`, which forward to `s.play` / `s.wait` and keep
+ * the stage clock in step with the scene cursor.
+ */
+import type { Choreography, Site } from './choreography.js';
+import type { KQuat, KVec3, MolecularKit, Pose } from './kit.js';
+
+type AnyRecord = Record<string, any>;
+export interface StageThermal { amplitude?: number /* Å */; rotation?: number /* rad */; frequency?: number /* Hz */ }
+export interface StageCrowdSpecies { shape?: 'globular' | 'elongated' | 'dimer' | 'ring' | 'fibrous'; size?: number /* Å */; color?: string; asset?: string; chains?: string[]; radius?: number /* Å, for assets */; weight?: number }
+export interface StageCrowdOptions { density?: number; palette?: string[]; seed?: number; species?: StageCrowdSpecies[]; /** Half extents of the crowd box in world units (default: fitted around the protagonists). */ volume?: KVec3; center?: KVec3; maxPerSpecies?: number; clearance?: number /* Å margin */ }
+export interface StageOptions {
+  /** World units per Å (default 0.1: 1 world unit = 1 nm). */
+  scale?: number;
+  look?: string | AnyRecord;
+  crowd?: false | StageCrowdOptions;
+  camera?: { target?: KVec3 | MolecularHandle; distance?: number; yaw?: number; pitch?: number };
+  thermal?: false | StageThermal;
+  seed?: number;
+  /** Override for s.atoms (testing, or engines that expose it elsewhere). */
+  atoms?: (id: string, props: AnyRecord) => any;
+  /** Scene time at which the stage is created (default 0). */
+  startTime?: number;
+}
+export interface MolecularHandle {
+  readonly id: string;
+  readonly kind: string;
+  readonly element: any;
+  [key: string]: any;
+}
+
+export function createMolecularStage(deps: { kit: MolecularKit; choreography: Choreography }) {
+  const kit = deps.kit, ch = deps.choreography;
+  const RISE = 3.38, TWIST = 34.3, DEG = Math.PI / 180;
+  // 'navy' is the default WEHI-style look (deep blue fog + AO, world-unit distances for scale 0.1);
+  // 'cinematic' (or any other string) is passed through to the engine's look presets.
+  const LOOKS: Record<string, AnyRecord> = {
+    navy: { background: '#0a1430', ambientOcclusion: { radius: 1.5, strength: 0.9 }, fog: { color: '#0a1430', near: 25, far: 220, desaturate: 0.45 }, depthOfField: false, exposure: 1.05, toneMap: 'aces' },
+  };
+  const CROWD_EXTENT: Record<string, number> = { globular: 1.25, elongated: 1.6, dimer: 1.6, ring: 1.15, fibrous: 1.9 };
+  const DEFAULT_SPECIES: StageCrowdSpecies[] = [{ shape: 'globular', size: 30 }, { shape: 'elongated', size: 24 }, { shape: 'ring', size: 26 }, { shape: 'dimer', size: 22 }];
+  const DEFAULT_CROWD_PALETTE = ['#5d6f8f', '#7a6f93', '#5f8a86', '#8f7d66'];
+  const hashId = (text: string): number => { let h = 0x811c9dc5; for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0; return h % 1000000007; };
+  const vec = (v: any, label: string): KVec3 => {
+    if (!Array.isArray(v) || v.length !== 3 || v.some((x: any) => typeof x !== 'number' || !Number.isFinite(x))) throw new Error(`${label} must be a finite [x, y, z]`);
+    return [v[0], v[1], v[2]];
+  };
+  const euler = (r: any): KVec3 => r === undefined ? [0, 0, 0] : typeof r === 'number' ? [0, 0, r] : vec(r, 'rotation');
+
+  function stage(s: any, options: StageOptions = {}) {
+    if (!s || typeof s.play !== 'function' || typeof s.wait !== 'function') throw new Error('stage(s, options) needs the scene context `s`');
+    const scale = options.scale ?? 0.1;
+    if (!(scale > 0 && scale <= 100)) throw new Error('stage scale must be in (0, 100] world units per Å');
+    const atomsFn = options.atoms ?? (typeof s.atoms === 'function' ? (id: string, props: AnyRecord) => s.atoms(id, props) : undefined);
+    if (!atomsFn) throw new Error('This engine build has no s.atoms primitive yet; pass { atoms } to stage()');
+    const seed = options.seed ?? 1;
+    const look = options.look === undefined ? LOOKS.navy : typeof options.look === 'string' ? (LOOKS[options.look] ?? options.look) : options.look;
+    if (typeof s.look === 'function') s.look(look);
+    const thermalDefaults = options.thermal === false ? null : { amplitude: 1.2, rotation: 0.03, frequency: 0.3, ...(options.thermal ?? {}) };
+    let clock = options.startTime ?? 0;
+    let crowdDone = options.crowd === false;
+    const elements: Element[] = [];
+    const byId = new Map<string, Element>();
+
+    interface Segment { start: number; duration: number; frame: Element | null; make: (from: Pose) => (u: number) => Pose; sampler?: (u: number) => Pose }
+    interface Element {
+      id: string; kind: string; handle: any; base: Pose; radius: number /* Å */; segments: Segment[]; bound: boolean;
+      progress: Record<string, number>; sites: Record<string, Site>; clearance: () => { center: KVec3; radius: number }[];
+      api: MolecularHandle; dna?: { points: KVec3[]; mode: 'catmull-rom' | 'polyline'; count: number; phase: number; up?: KVec3; frames?: any };
+      filament?: { poses?: Pose[]; spec: AnyRecord; subunitRadius: number };
+      attachedTo?: Element | null;
+    }
+
+    // ---------------- pose evaluation (seekable; evaluated lazily inside bindings) ----------------
+    const evaluate = (el: Element, t: number, depth = 0, limit = el.segments.length): Pose => {
+      if (depth > 24) throw new Error(`Attachment cycle involving ${el.id}`);
+      let i = -1;
+      for (let k = Math.min(limit, el.segments.length) - 1; k >= 0; k--) if (el.segments[k].start <= t) { i = k; break; }
+      if (i < 0) return el.base;
+      const seg = el.segments[i];
+      if (!seg.sampler) {
+        const fromWorld = evaluate(el, seg.start, depth, i);
+        const from = seg.frame ? ch.relative(evaluate(seg.frame, seg.start, depth + 1), fromWorld) : fromWorld;
+        seg.sampler = seg.make(from);
+      }
+      const u = seg.duration > 0 ? Math.max(0, Math.min(1, (t - seg.start) / seg.duration)) : 1;
+      const local = seg.sampler(u);
+      return seg.frame ? ch.compose(evaluate(seg.frame, t, depth + 1), local) : local;
+    };
+    const ensureBound = (el: Element) => {
+      if (el.bound) return;
+      el.bound = true;
+      if (typeof s.bind !== 'function' || !s.time) throw new Error('Molecular choreography needs s.bind and s.time');
+      s.bind(el.handle, [s.time], (t: number) => { const p = evaluate(el, t); return { position: p.position, rotation: kit.qToEuler(p.rotation) }; });
+    };
+    const addSegment = (el: Element, seg: Segment) => {
+      const last = el.segments[el.segments.length - 1];
+      if (last && seg.start < last.start + last.duration - 1e-9) throw new Error(`${el.id} already has a motion running at t=${seg.start.toFixed(2)}s; give it one motion per play()`);
+      el.segments.push(seg); ensureBound(el);
+    };
+    const holdWorld = (el: Element, at: number) => addSegment(el, { start: at, duration: 0, frame: null, make: from => () => from });
+
+    // ---------------- descriptors ----------------
+    const thermalFor = (id: string, factor: { amplitude?: number; rotation?: number } = {}, override?: false | StageThermal) => {
+      if (override === false || !thermalDefaults) return undefined;
+      const t = { ...thermalDefaults, ...(override ?? {}) };
+      return { amplitude: t.amplitude * (factor.amplitude ?? 1) * scale, rotation: t.rotation * (factor.rotation ?? 1), frequency: t.frequency, seed: (hashId(id) + seed * 7919) % 1000000007 };
+    };
+    const createElement = (id: string, kind: string, props: AnyRecord, o: AnyRecord, radius: number, extra: Partial<Element> = {}): Element => {
+      if (byId.has(id)) throw new Error(`Duplicate molecular element id: ${id}`);
+      const position = o.position === undefined ? [0, 0, 0] as KVec3 : vec(o.position, `${id}.position`), rotation = euler(o.rotation);
+      const descriptor: AnyRecord = { ...props, scale, position, rotation };
+      if (o.opacity !== undefined) descriptor.opacity = o.opacity;
+      const handle = atomsFn(id, descriptor);
+      const el: Element = { id, kind, handle, base: { position, rotation: kit.qFromEuler(rotation) }, radius, segments: [], bound: false, progress: { ...(props.progress ?? {}) }, sites: {}, clearance: () => [], api: null as any, ...extra };
+      for (const [name, site] of Object.entries((o.sites ?? {}) as Record<string, any>)) el.sites[name] = { position: kit.scale(vec(site.position, `${id}.sites.${name}.position`), scale), normal: kit.normalize(vec(site.normal ?? [0, 1, 0], `${id}.sites.${name}.normal`)), ...(site.up ? { up: vec(site.up, `${id}.sites.${name}.up`) } : {}) };
+      if (!extra.clearance) el.clearance = () => { const p = evaluate(el, clock).position; return [{ center: p, radius: radius * scale }]; };
+      el.api = makeApi(el);
+      elements.push(el); byId.set(id, el);
+      return el;
+    };
+    const generator = (name: string, params: AnyRecord) => ({ type: 'generator', name, version: 1, params });
+    const strip = (o: AnyRecord, keys: string[]) => { const out: AnyRecord = {}; for (const k of Object.keys(o)) if (!keys.includes(k) && o[k] !== undefined) out[k] = o[k]; return out; };
+    const STYLE_KEYS = ['position', 'rotation', 'opacity', 'thermal', 'sites', 'progress', 'radius', 'wiggle', 'colorBy', 'color', 'chainColors', 'valueJitter'];
+
+    // ---------------- handle API ----------------
+    const resolve = (target: any): Element => {
+      const el = target && typeof target === 'object' && typeof target.id === 'string' ? byId.get(target.id) : typeof target === 'string' ? byId.get(target) : undefined;
+      if (!el) throw new Error('Expected a molecular handle from this stage');
+      return el;
+    };
+    const motion = (el: Element, register: (start: number, duration: number) => void) => ({ __molecularMotion: true, element: el.id, register });
+    const siteOf = (el: Element, spec: any): Site => {
+      if (spec === undefined) return undefined as any;
+      if (typeof spec === 'string') { const site = el.sites[spec]; if (!site) throw new Error(`${el.id} has no site "${spec}" (define it with sites: { ${spec}: { position, normal } })`); return site; }
+      if (spec && typeof spec === 'object' && spec.position) return { position: kit.scale(vec(spec.position, 'site.position'), scale), normal: kit.normalize(vec(spec.normal ?? [0, 1, 0], 'site.normal')), ...(spec.up ? { up: vec(spec.up, 'site.up') } : {}) };
+      if (spec && typeof spec === 'object' && spec.basePair !== undefined) return dnaSite(el, spec.basePair, spec.groove ?? 'major', spec.offset);
+      if (spec && typeof spec === 'object' && spec.subunit !== undefined) return filamentSite(el, spec.subunit, spec.offset);
+      throw new Error('A site is a name, { position, normal }, { basePair, groove } or { subunit }');
+    };
+    const dnaFrames = (el: Element) => {
+      const d = el.dna; if (!d) throw new Error(`${el.id} is not a duplex DNA element`);
+      if (!d.frames) d.frames = kit.frames(kit.polyline(d.points, d.mode), d.count, RISE, 0, d.up);
+      return d.frames;
+    };
+    const dnaSite = (el: Element, bp: number, groove: 'major' | 'minor', offset?: number): Site => {
+      const f = dnaFrames(el), d = el.dna!;
+      if (!Number.isInteger(bp) || bp < 0 || bp >= d.count) throw new Error(`${el.id}: basePair must be an integer in [0, ${d.count - 1}]`);
+      const a = 3 * bp, th = (d.phase + bp * TWIST) * DEG, c = Math.cos(th), sn = Math.sin(th);
+      const n: KVec3 = [f.normal[a], f.normal[a + 1], f.normal[a + 2]], b: KVec3 = [f.binormal[a], f.binormal[a + 1], f.binormal[a + 2]], t: KVec3 = [f.tangent[a], f.tangent[a + 1], f.tangent[a + 2]];
+      // +X of the base-pair frame faces the major groove.
+      const X = kit.normalize(kit.add(kit.scale(n, c), kit.scale(b, sn))), dir = groove === 'minor' ? kit.scale(X, -1) : X;
+      const p = kit.add([f.position[a], f.position[a + 1], f.position[a + 2]], kit.scale(dir, offset ?? 10));
+      return { position: kit.scale(p, scale), normal: dir, up: t };
+    };
+    const filamentSite = (el: Element, index: number, offset?: number): Site => {
+      const fl = el.filament; if (!fl) throw new Error(`${el.id} is not a filament`);
+      if (!fl.poses) fl.poses = kit.helicalPoses(fl.spec as any);
+      const pose = fl.poses[index]; if (!pose) throw new Error(`${el.id}: subunit must be in [0, ${fl.poses.length - 1}]`);
+      const radial = kit.qRotate(pose.rotation, [1, 0, 0]), axis = kit.qRotate(pose.rotation, [0, 0, 1]);
+      return { position: kit.scale(kit.add(pose.position, kit.scale(radial, offset ?? fl.subunitRadius)), scale), normal: radial, up: axis };
+    };
+    const worldSite = (el: Element, site: Site, t: number) => { const p = evaluate(el, t); return { position: kit.add(p.position, kit.qRotate(p.rotation, site.position)), normal: kit.qRotate(p.rotation, site.normal) }; };
+    const animateAction = (el: Element, props: AnyRecord) => {
+      if (typeof el.handle?.animate === 'function') return el.handle.animate(props);
+      return { ids: [el.id], type: 'animate', properties: props };
+    };
+
+    function makeApi(el: Element): MolecularHandle {
+      const api: MolecularHandle = {
+        id: el.id, kind: el.kind, element: el.handle,
+        /** World pose at time t (default: now) — position and engine Euler rotation. */
+        pose: (t?: number) => { const p = evaluate(el, t ?? clock); return { position: p.position, rotation: kit.qToEuler(p.rotation) }; },
+        /** World position of a local point given in Å. */
+        point: (local: KVec3, t?: number) => { const p = evaluate(el, t ?? clock); return kit.add(p.position, kit.qRotate(p.rotation, kit.scale(vec(local, 'point'), scale))); },
+        /** World position and normal of a site (name or spec). */
+        site: (spec: any, t?: number) => worldSite(el, siteOf(el, spec), t ?? clock),
+        approach: (target: any, o: AnyRecord = {}) => motion(el, (start, duration) => {
+          if (Array.isArray(target)) {
+            const to = vec(target, 'approach target');
+            addSegment(el, { start, duration, frame: null, make: from => ch.approach(from, { to, gap: (o.gap ?? 0) * scale, drift: o.drift !== undefined ? o.drift * scale : undefined, bend: o.bend, seed: seed + hashId(el.id) + start * 1000 }) });
+          } else {
+            const partner = resolve(target);
+            const gap = ((o.gap ?? 8) + partner.radius + el.radius) * scale;
+            addSegment(el, { start, duration, frame: partner, make: from => ch.approach(from, { to: [0, 0, 0], gap, drift: o.drift !== undefined ? o.drift * scale : undefined, bend: o.bend, avoid: { center: [0, 0, 0], radius: (partner.radius + el.radius) * scale }, seed: seed + hashId(el.id) + start * 1000 }) });
+            holdWorld(el, start + duration);
+          }
+        }),
+        moveTo: (position: KVec3, o: AnyRecord = {}) => motion(el, (start, duration) => {
+          const to = vec(position, 'moveTo position');
+          addSegment(el, { start, duration, frame: null, make: from => ch.approach(from, { to, bend: o.bend ?? 0.08, drift: (o.drift ?? 1.5) * scale, rotation: o.rotation !== undefined ? kit.qFromEuler(euler(o.rotation)) : undefined, seed: seed + hashId(el.id) + start * 1000 }) });
+        }),
+        dock: (target: any, o: AnyRecord = {}) => motion(el, (start, duration) => {
+          const partner = resolve(target);
+          const site = o.site !== undefined ? siteOf(partner, o.site) : undefined;
+          const ownSite = o.ownSite !== undefined ? siteOf(el, o.ownSite) : undefined;
+          addSegment(el, { start, duration, frame: partner, make: from => {
+            const resolvedSite: Site = site ?? (() => {
+              // Default partner site: the partner surface point facing the mover.
+              const dir = kit.normalize(from.position, [0, 1, 0]);
+              return { position: kit.scale(dir, partner.radius * scale), normal: dir };
+            })();
+            return ch.dock(from, { site: resolvedSite, ownSite, standoff: o.standoff !== undefined ? o.standoff * scale : undefined, partnerRadius: partner.radius * scale * 0.9, moverRadius: el.radius * scale, gap: (o.gap ?? 0) * scale, overshoot: o.overshoot !== undefined ? o.overshoot * scale : undefined, drift: o.drift !== undefined ? o.drift * scale : undefined, seed: seed + hashId(el.id) + start * 1000 }).sample;
+          } });
+          if (o.attach === false) holdWorld(el, start + duration); else el.attachedTo = partner;
+        }),
+        attachTo: (target: any) => motion(el, start => {
+          const partner = resolve(target);
+          addSegment(el, { start, duration: 0, frame: partner, make: from => () => from });
+          el.attachedTo = partner;
+        }),
+        detach: () => motion(el, start => { holdWorld(el, start); el.attachedTo = null; }),
+        release: (o: AnyRecord = {}) => motion(el, (start, duration) => {
+          const frame = el.attachedTo ?? null;
+          const distance = (o.distance ?? 2.5 * el.radius) * scale;
+          addSegment(el, { start, duration, frame, make: from => ch.release(from, { direction: o.direction ? vec(o.direction, 'release direction') : undefined, distance, spin: o.spin, drift: o.drift !== undefined ? o.drift * scale : undefined, seed: seed + hashId(el.id) + start * 1000 }) });
+          holdWorld(el, start + duration); el.attachedTo = null;
+        }),
+        wander: (o: AnyRecord = {}) => motion(el, (start, duration) => {
+          addSegment(el, { start, duration, frame: el.attachedTo ?? null, make: from => ch.wanderAround(from, { amplitude: (o.amplitude ?? 4) * scale, turn: o.turn, seed: seed + hashId(el.id) + start * 1000 }) });
+        }),
+        /** Engine action animating named progress scalars (merged with current values). */
+        progress: (values: Record<string, number>) => { el.progress = { ...el.progress, ...values }; return animateAction(el, { progress: { ...el.progress } }); },
+        fadeIn: () => (typeof el.handle?.fadeIn === 'function' ? el.handle.fadeIn() : { ids: [el.id], type: 'animate', properties: { opacity: 1 }, fromOpacity: 0 }),
+        fadeOut: () => (typeof el.handle?.fadeOut === 'function' ? el.handle.fadeOut() : { ids: [el.id], type: 'animate', properties: { opacity: 0 } }),
+        animate: (props: AnyRecord) => animateAction(el, props),
+      };
+      if (el.kind === 'dna') {
+        api.open = (value = 1, key = 'opening') => api.progress({ [key]: value });
+        api.close = (key = 'opening') => api.progress({ [key]: 0 });
+        api.invade = (value = 1) => api.progress({ invasion: value });
+        api.anchor = (bp: number, groove: 'major' | 'minor' = 'major', t?: number) => worldSite(el, dnaSite(el, bp, groove, 0), t ?? clock).position;
+      }
+      if (el.kind === 'filament') {
+        api.assemble = (to?: number) => api.progress({ assembled: to ?? el.filament!.spec.count });
+        api.subunit = (index: number, t?: number) => worldSite(el, filamentSite(el, index, 0), t ?? clock).position;
+      }
+      return api;
+    }
+
+    // ---------------- element constructors ----------------
+    const structure = (id: string, o: AnyRecord = {}) => {
+      if (!o.asset && !o.pdb) throw new Error(`structure(${id}) needs { asset } (an atoms asset id) or { pdb }`);
+      const props: AnyRecord = { source: { type: 'asset', ref: o.asset ?? `pdb:${String(o.pdb).toUpperCase()}`, ...(o.chains ? { chains: o.chains } : {}) },
+        colorBy: o.colorBy ?? (o.color ? 'molecule' : 'chain'), valueJitter: o.valueJitter ?? 0.1, wiggle: o.wiggle ?? { amplitude: 0.35, frequency: 0.1, speed: 0.5 } };
+      if (o.color) props.color = o.color; if (o.chainColors) props.chainColors = o.chainColors;
+      const thermal = thermalFor(id, {}, o.thermal); if (thermal) props.thermal = thermal;
+      return createElement(id, 'structure', props, o, o.radius ?? 35).api;
+    };
+    const blob = (id: string, o: AnyRecord = {}) => {
+      const params = strip(o, STYLE_KEYS);
+      const props: AnyRecord = { source: generator('blob', { seed: hashId(id) % 100000, ...params }), colorBy: 'molecule', valueJitter: 0, wiggle: o.wiggle ?? { amplitude: 0.3, frequency: 0.1, speed: 0.5 } };
+      const thermal = thermalFor(id, {}, o.thermal); if (thermal) props.thermal = thermal;
+      const radius = (o.radius ?? (o.atoms ? Math.cbrt(3 * o.atoms * 17.2 / (4 * Math.PI)) : 25)) * 1.15;
+      return createElement(id, 'blob', props, o, radius).api;
+    };
+    const dna = (id: string, o: AnyRecord = {}) => {
+      const params = strip(o, STYLE_KEYS);
+      const topology = params.topology ?? 'duplex';
+      const rope = params.representation === 'rope';
+      // Mirror the generator's default path so anchors match the geometry.
+      let count = params.basePairs ?? (params.length !== undefined ? Math.floor(params.length / RISE) + 1 : undefined);
+      let points: KVec3[] | undefined = params.path?.map((p: any, i: number) => vec(p, `${id}.path[${i}]`));
+      const mode = params.curve ?? 'catmull-rom';
+      if (topology === 'duplex') {
+        if (count === undefined) count = points ? Math.max(1, Math.floor(kit.polyline(points, mode).length / RISE) + 1) : 24;
+        if (!points) points = [[-(count - 1) * RISE / 2, 0, 0], [(count - 1) * RISE / 2, 0, 0]];
+      }
+      const keys: string[] = [];
+      for (const seg of params.segments ?? []) if (seg.state === 'open') keys.push(seg.progress ?? 'opening');
+      if (params.invasion) keys.push('invasion');
+      const progress: Record<string, number> = {};
+      for (const k of keys) progress[k] = o.progress?.[k] ?? 0;
+      const props: AnyRecord = { source: generator('dna', { seed: hashId(id) % 100000, ...params }), colorBy: 'molecule', valueJitter: 0, wiggle: o.wiggle ?? { amplitude: rope ? 0.8 : 0.4, frequency: 0.12, speed: 0.6 } };
+      if (keys.length) props.progress = progress;
+      const thermal = thermalFor(id, { rotation: 0.15 }, o.thermal); if (thermal) props.thermal = thermal;
+      const el = createElement(id, 'dna', props, o, 10, topology === 'duplex' ? { dna: { points: points!, mode, count: count!, phase: params.phase ?? 0, up: params.up } } : {});
+      if (topology === 'duplex') el.clearance = () => {
+        const f = dnaFrames(el), out: { center: KVec3; radius: number }[] = [], step = Math.max(1, Math.round(30 / RISE)), p = evaluate(el, clock);
+        for (let k = 0; k < count!; k += step) out.push({ center: kit.add(p.position, kit.qRotate(p.rotation, kit.scale([f.position[3 * k], f.position[3 * k + 1], f.position[3 * k + 2]], scale))), radius: 16 * scale });
+        return out;
+      };
+      else {
+        // Junction arms / chromatin fibre: spheres along the arms or the fibre axis (Å, element-local).
+        const local: { center: KVec3; radius: number }[] = [];
+        if (topology === 'junction') {
+          const j = params.junction ?? { arms: [] }, c: KVec3 = j.center ?? [0, 0, 0], gap = j.gap ?? 12;
+          local.push({ center: c, radius: gap + 12 });
+          for (const arm of j.arms ?? []) { const d = kit.normalize(vec(arm.direction, 'junction arm direction')); for (let k = 0; k < arm.basePairs; k += 9) local.push({ center: kit.add(c, kit.scale(d, gap + k * RISE)), radius: 16 }); }
+        } else {
+          const ch2 = params.chromatin ?? {}, n = ch2.nucleosomes ?? 6, linker = (ch2.linker ?? 40) * RISE, arrangement = ch2.arrangement ?? 'zigzag';
+          const spacing = ch2.spacing ?? (arrangement === 'string' ? 70 + linker * 0.55 : arrangement === 'zigzag' ? 40 + linker * 0.35 : 110 / 6);
+          const axis = points ?? [[-spacing * n / 2, 0, 0], [spacing * n / 2, 0, 0]] as KVec3[];
+          const curve = kit.polyline(axis, 'catmull-rom'), radius = arrangement === 'solenoid' ? 125 : 105;
+          for (let sArc = 0; sArc <= curve.length + 1e-6; sArc += 50) { const P = [0, 0, 0], T = [0, 0, 0]; kit.pointAt(curve, sArc, P, T); local.push({ center: P as KVec3, radius }); }
+        }
+        el.clearance = () => { const p = evaluate(el, clock); return local.map(c => ({ center: kit.add(p.position, kit.qRotate(p.rotation, kit.scale(c.center, scale))), radius: c.radius * scale })); };
+      }
+      return el.api;
+    };
+    const chromatin = (id: string, o: AnyRecord = {}) => {
+      const { nucleosomes, linker, wrap, arrangement, spacing, superhelixRadius, pitch, coreRadii, ...rest } = o;
+      return dna(id, { ...rest, topology: 'chromatin', chromatin: strip({ nucleosomes, linker, wrap, arrangement, spacing, superhelixRadius, pitch, coreRadii }, []) });
+    };
+    const filament = (id: string, o: AnyRecord = {}) => {
+      const params = strip(o, [...STYLE_KEYS, 'assembled']);
+      const count = params.count ?? 24, rise = params.rise ?? 25;
+      const subunitRadius = o.subunitRadius ?? params.subunit?.blob?.radius ?? 22;
+      const axis = params.axis?.map((p: any, i: number) => vec(p, `${id}.axis[${i}]`)) ?? [[-rise * (count - 1) / 2, 0, 0], [rise * (count - 1) / 2 + 1e-3, 0, 0]];
+      const spec = { axis, curve: params.curve, count, rise, twist: params.twist ?? 60, radius: params.radius ?? 30, subunitRotation: params.subunitRotation, phase: params.phase };
+      const props: AnyRecord = { source: generator('helical-assembly', { seed: hashId(id) % 100000, ...params }), colorBy: 'molecule', valueJitter: 0, progress: { assembled: o.assembled ?? count }, wiggle: o.wiggle ?? { amplitude: 0.3, frequency: 0.1, speed: 0.5 } };
+      const thermal = thermalFor(id, { rotation: 0.2 }, o.thermal); if (thermal) props.thermal = thermal;
+      const el = createElement(id, 'filament', props, o, (spec.radius + subunitRadius) * 1.1, { filament: { spec, subunitRadius } });
+      el.clearance = () => {
+        const p = evaluate(el, clock), curve = kit.polyline(axis, spec.curve ?? 'catmull-rom'), out: { center: KVec3; radius: number }[] = [];
+        const r = spec.radius + subunitRadius, step = Math.max(r, 20);
+        for (let sArc = 0; sArc <= curve.length + 1e-6; sArc += step) { const P = [0, 0, 0], T = [0, 0, 0]; kit.pointAt(curve, sArc, P, T); out.push({ center: kit.add(p.position, kit.qRotate(p.rotation, kit.scale(P as KVec3, scale))), radius: r * 1.1 * scale }); }
+        return out;
+      };
+      return el.api;
+    };
+    const crowd = (o: StageCrowdOptions = {}) => {
+      crowdDone = true;
+      const cfg = { ...(typeof options.crowd === 'object' ? options.crowd : {}), ...o };
+      const species = cfg.species ?? DEFAULT_SPECIES, palette = cfg.palette ?? DEFAULT_CROWD_PALETTE, crowdSeed = cfg.seed ?? seed;
+      const density = Math.max(0, Math.min(0.45, cfg.density ?? 0.05));
+      // Fit the crowd box around everything on stage (world units), unless given.
+      const clear: { center: KVec3; radius: number }[] = [];
+      for (const el of elements) for (const c of el.clearance()) clear.push(c);
+      let center: KVec3 = cfg.center ?? [0, 0, 0], half: KVec3 = cfg.volume ?? [24, 14, 14];
+      if (!cfg.volume && clear.length) {
+        const lo: KVec3 = [Infinity, Infinity, Infinity], hi: KVec3 = [-Infinity, -Infinity, -Infinity];
+        for (const c of clear) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], c.center[k] - c.radius); hi[k] = Math.max(hi[k], c.center[k] + c.radius); }
+        if (!cfg.center) center = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2];
+        half = [Math.max(24, (hi[0] - lo[0]) / 2 + 12), Math.max(14, (hi[1] - lo[1]) / 2 + 10), Math.max(14, (hi[2] - lo[2]) / 2 + 10)];
+      }
+      const margin = (cfg.clearance ?? 25) * scale;
+      const clearLocal = clear.map(c => ({ center: kit.scale(kit.sub(c.center, center), 1 / scale), radius: (c.radius + margin) / scale }));
+      const totalWeight = species.reduce((sum, sp) => sum + (sp.weight ?? 1), 0) || 1;
+      const handles: MolecularHandle[] = [];
+      species.forEach((sp, i) => {
+        const id = `crowd-${i}`;
+        const size = sp.size ?? 28, radius = sp.asset ? (sp.radius ?? 35) : size * (CROWD_EXTENT[sp.shape ?? 'globular'] ?? 1.3);
+        const placed = kit.placeCrowd({ halfExtents: kit.scale(half, 1 / scale), instanceRadius: radius, density: density * (sp.weight ?? 1) / totalWeight, clear: clearLocal, seed: crowdSeed * 31 + i, maxCount: cfg.maxPerSpecies ?? 400 });
+        if (!placed.count) return;
+        const color = sp.color ?? palette[i % palette.length];
+        const source = sp.asset ? { type: 'asset', ref: sp.asset, ...(sp.chains ? { chains: sp.chains } : {}) } : generator('crowd-species', { shape: sp.shape ?? 'globular', size, seed: crowdSeed * 131 + i, color });
+        const props: AnyRecord = { source, colorBy: 'molecule', valueJitter: sp.asset ? 0.1 : 0, instances: { transforms: placed.transforms, seeds: placed.seeds } };
+        if (sp.asset) props.color = color;
+        const thermal = thermalFor(id, { amplitude: 3, rotation: 2.5 }); if (thermal) props.thermal = thermal;
+        handles.push(createElement(id, 'crowd', props, { position: center }, radius, { clearance: () => [] }).api);
+      });
+      return handles;
+    };
+
+    // ---------------- time ----------------
+    const advanceGuard = () => { if (!crowdDone) crowd(); };
+    const play = (items: any, timing: { duration: number; ease?: string }) => {
+      if (!timing || typeof timing.duration !== 'number' || !(timing.duration >= 0)) throw new Error('st.play(items, { duration }) needs a nonnegative duration');
+      advanceGuard();
+      const list = Array.isArray(items) ? items : [items];
+      const engine: any[] = [], motions: any[] = [];
+      for (const item of list) (item && item.__molecularMotion ? motions : engine).push(item);
+      const seen = new Set<string>();
+      for (const m of motions) { if (seen.has(m.element)) throw new Error(`${m.element} has two motions in one play()`); seen.add(m.element); m.register(clock, timing.duration); }
+      if (engine.length) s.play(engine, timing); else s.wait(timing.duration);
+      clock += timing.duration;
+    };
+    const wait = (seconds: number) => { advanceGuard(); s.wait(seconds); clock += seconds; };
+
+    // ---------------- camera ----------------
+    const cameraTarget = (target: any): KVec3 => Array.isArray(target) ? vec(target, 'camera target') : evaluate(resolve(target), clock).position;
+    const camera = {
+      /** Engine camera action framing a handle or point. */
+      focus: (target: any, o: AnyRecord = {}) => s.camera.animate({ target: cameraTarget(target), ...(o.distance !== undefined ? { distance: o.distance } : {}), ...(o.yaw !== undefined ? { yaw: o.yaw } : {}), ...(o.pitch !== undefined ? { pitch: o.pitch } : {}), perspective: 1 }),
+    };
+    if (options.camera) {
+      const c = options.camera;
+      s.play(s.camera.animate({ target: c.target ? cameraTarget(c.target) : [0, 0, 0], distance: c.distance ?? 40, yaw: c.yaw ?? 0.5, pitch: c.pitch ?? 0.2, perspective: 1 }), { duration: 0 });
+    }
+
+    return {
+      scale, look, seed,
+      structure, blob, dna, chromatin, filament, crowd, play, wait, camera,
+      /** Stage clock in scene seconds (advanced by st.play / st.wait). */
+      now: () => clock,
+      /** Re-align the stage clock if the scene cursor was advanced outside the stage. */
+      sync: (seconds: number) => { if (!(seconds >= clock)) throw new Error('st.sync can only move the clock forward'); clock = seconds; },
+      get: (id: string) => byId.get(id)?.api,
+      /** Sampled world poses of an element (diagnostics / keyframe export). */
+      sample: (handle: any, t: number) => { const p = evaluate(resolve(handle), t); return { position: p.position, rotation: kit.qToEuler(p.rotation) }; },
+    };
+  }
+  (stage as any).looks = LOOKS;
+  return { stage, looks: LOOKS };
+}
+export type MolecularStageFactory = ReturnType<typeof createMolecularStage>;
+export type MolecularStage = ReturnType<MolecularStageFactory['stage']>;
