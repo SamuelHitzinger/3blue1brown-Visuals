@@ -1,9 +1,5 @@
 import type { Artwork as ArtworkType } from './data'
 
-export function Spark({ className = '' }: { className?: string }) {
-  return <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round"/></svg>
-}
-
 function SoftArrow() {
   return <g strokeWidth="18">
     <path d="M135 195c48-35 87-83 139-118"/>

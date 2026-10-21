@@ -1,5 +1,5 @@
 import type { Curriculum, SubjectColor } from './curriculum'
-import type { StudyPlan } from './plan'
+import type { StudyPlan } from '../../../shared/study-plan'
 import type { Lesson } from './data'
 
 export interface SavedMaterial { id: string; plan: StudyPlan }

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { topicLessonText } from '../src/studyPlanClient.ts'
-import type { StudyPlan } from '../src/plan.ts'
+import type { StudyPlan } from '../../../shared/study-plan.ts'
 
 test('topic handoff preserves source notes without asserting mastery of earlier topics', () => {
   const plan: StudyPlan = { version: 1, title: 'Course', sourceName: 'lecture.pdf', chapters: [{ id: 'c', title: 'Chapter', segments: [

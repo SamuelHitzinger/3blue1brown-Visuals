@@ -1,6 +1,5 @@
 import type { VideoManifest } from '../../../shared/video/contract'
 import { generationEstimate } from './generationProgressState'
-import './generation-progress.css'
 
 export default function GenerationEstimate({ video, subject = 'video' }: { video: VideoManifest; subject?: 'video' | 'scene' }) {
   const { percent, label, scenes } = generationEstimate(video, subject)

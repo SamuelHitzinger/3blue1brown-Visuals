@@ -4,14 +4,14 @@ import { addCourse, coursesKey, courseForSubject, loadCourses, loadRecentPlaybac
 import { exampleCurriculum } from '../src/curriculum.ts'
 import { lessons } from './fixtures/lessons.ts'
 import { appendSubjectMaterials, loadSubjectPlans, subjectPlansKey } from '../src/subjectPlans.ts'
-import { createStudyPlan, exampleDocument } from '../src/plan.ts'
+import { studyPlan } from './fixtures/studyPlan.ts'
 
 const storage = (data: Record<string, string> = {}) => ({ getItem: (key: string) => data[key] ?? null })
 
 test('new courses and their material survive reload without dropping the listed courses', () => {
   const courses = addCourse(exampleCurriculum, '  Organic   chemistry  ', 'sage')
   const course = courses.subjects.at(-1)!
-  const plans = appendSubjectMaterials({ version: 1, subjects: {} }, course.id, [createStudyPlan(exampleDocument)])
+  const plans = appendSubjectMaterials({ version: 1, subjects: {} }, course.id, [studyPlan()])
   const saved = storage({ [coursesKey]: JSON.stringify({ version: 1, ...courses }), [subjectPlansKey]: JSON.stringify(plans) })
   const restored = loadCourses(saved)
   assert.deepEqual(restored, courses)
@@ -76,7 +76,7 @@ test('deleting default and custom courses persists, including an empty course li
 
 test('deleting a course does not restore its material or remove its videos', () => {
   const courses = deleteCourse(exampleCurriculum, 'lineare-algebra')
-  const plans = appendSubjectMaterials({ version: 1, subjects: {} }, 'lineare-algebra', [createStudyPlan(exampleDocument)])
+  const plans = appendSubjectMaterials({ version: 1, subjects: {} }, 'lineare-algebra', [studyPlan()])
   const saved = storage({ [coursesKey]: JSON.stringify({ version: 2, ...courses }), [subjectPlansKey]: JSON.stringify(plans) })
   assert.equal(loadSubjectPlans(saved, loadCourses(saved)).subjects['lineare-algebra'], undefined)
   const recent = overviewLessons(['vectors'], lessons, courses)

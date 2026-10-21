@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from 'react'
 import { ArrowRight, LoaderCircle, Plus, Trash, X } from './Icons'
 import type { CourseSubject } from './curriculum'
-import type { PlanChapter, VideoSegment } from './plan'
+import type { PlanChapter, VideoSegment } from '../../../shared/study-plan'
 import type { CourseLessonRef, SavedMaterial, TopicVideoRequest } from './subjectPlans'
 import { topicLessonText } from './studyPlanClient'
 

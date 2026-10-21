@@ -3,7 +3,6 @@ import type { VideoManifest } from '../../../shared/video/contract'
 import GenerationWater from './GenerationWater'
 import GenerationEstimate from './GenerationEstimate'
 import { illustrativeWaterMl } from './generationWaterEstimate'
-import './generation-progress.css'
 
 const number = new Intl.NumberFormat('en-US')
 
