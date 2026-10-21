@@ -161,6 +161,25 @@ describe('molecular stage facade', () => {
     expect(m.atoms[0].props.source).toEqual({ type: 'asset', ref: 'atoms:example' });
   });
 
+  it('fits the crowd around chromatin and junction protagonists', () => {
+    const m = mockScene();
+    const st = stage(m.s, { crowd: { density: 0.1, seed: 2 } });
+    expect(st.look).toMatchObject({ background: '#0a1430', fog: { color: '#0a1430' } });
+    st.chromatin('fibre', { nucleosomes: 6, arrangement: 'string' });
+    st.dna('hj', { topology: 'junction', junction: { arms: [[1, 0, 0], [0, 1, 0], [-1, 0, 0], [0, -1, 0]].map(d => ({ direction: d, basePairs: 20 })) }, position: [0, 60, 0] });
+    st.wait(1);
+    const crowd = m.atoms.filter(a => a.id.startsWith('crowd-'));
+    expect(crowd.length).toBeGreaterThan(0);
+    for (const c of crowd) {
+      const t = c.props.instances.transforms;
+      for (let i = 0; i < t.length; i += 8) {
+        const w = [c.props.position[0] + t[i] * 0.1, c.props.position[1] + t[i + 1] * 0.1, c.props.position[2] + t[i + 2] * 0.1];
+        if (Math.abs(w[0]) < 30) expect(Math.hypot(w[1], w[2])).toBeGreaterThan(10);        // fibre radius ~10.5 nm
+        expect(Math.hypot(w[0], w[1] - 60, w[2])).toBeGreaterThan(2.4 - 1e-6);            // junction centre
+      }
+    }
+  });
+
   it('reports authoring mistakes clearly', () => {
     const m = mockScene();
     expect(() => stage({ play() {}, wait() {} })).toThrow(/s.atoms/);

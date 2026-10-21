@@ -40,6 +40,8 @@ export interface MolecularHandle {
 export function createMolecularStage(deps: { kit: MolecularKit; choreography: Choreography }) {
   const kit = deps.kit, ch = deps.choreography;
   const RISE = 3.38, TWIST = 34.3, DEG = Math.PI / 180;
+  // 'navy' is the default WEHI-style look (deep blue fog + AO, world-unit distances for scale 0.1);
+  // 'cinematic' (or any other string) is passed through to the engine's look presets.
   const LOOKS: Record<string, AnyRecord> = {
     navy: { background: '#0a1430', ambientOcclusion: { radius: 1.5, strength: 0.9 }, fog: { color: '#0a1430', near: 25, far: 220, desaturate: 0.45 }, depthOfField: false, exposure: 1.05, toneMap: 'aces' },
   };
@@ -60,7 +62,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     const atomsFn = options.atoms ?? (typeof s.atoms === 'function' ? (id: string, props: AnyRecord) => s.atoms(id, props) : undefined);
     if (!atomsFn) throw new Error('This engine build has no s.atoms primitive yet; pass { atoms } to stage()');
     const seed = options.seed ?? 1;
-    const look = options.look === undefined ? 'cinematic' : typeof options.look === 'string' ? (LOOKS[options.look] ?? options.look) : options.look;
+    const look = options.look === undefined ? LOOKS.navy : typeof options.look === 'string' ? (LOOKS[options.look] ?? options.look) : options.look;
     if (typeof s.look === 'function') s.look(look);
     const thermalDefaults = options.thermal === false ? null : { amplitude: 1.2, rotation: 0.03, frequency: 0.3, ...(options.thermal ?? {}) };
     let clock = options.startTime ?? 0;
@@ -286,6 +288,22 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         for (let k = 0; k < count!; k += step) out.push({ center: kit.add(p.position, kit.qRotate(p.rotation, kit.scale([f.position[3 * k], f.position[3 * k + 1], f.position[3 * k + 2]], scale))), radius: 16 * scale });
         return out;
       };
+      else {
+        // Junction arms / chromatin fibre: spheres along the arms or the fibre axis (Å, element-local).
+        const local: { center: KVec3; radius: number }[] = [];
+        if (topology === 'junction') {
+          const j = params.junction ?? { arms: [] }, c: KVec3 = j.center ?? [0, 0, 0], gap = j.gap ?? 12;
+          local.push({ center: c, radius: gap + 12 });
+          for (const arm of j.arms ?? []) { const d = kit.normalize(vec(arm.direction, 'junction arm direction')); for (let k = 0; k < arm.basePairs; k += 9) local.push({ center: kit.add(c, kit.scale(d, gap + k * RISE)), radius: 16 }); }
+        } else {
+          const ch2 = params.chromatin ?? {}, n = ch2.nucleosomes ?? 6, linker = (ch2.linker ?? 40) * RISE, arrangement = ch2.arrangement ?? 'zigzag';
+          const spacing = ch2.spacing ?? (arrangement === 'string' ? 70 + linker * 0.55 : arrangement === 'zigzag' ? 40 + linker * 0.35 : 110 / 6);
+          const axis = points ?? [[-spacing * n / 2, 0, 0], [spacing * n / 2, 0, 0]] as KVec3[];
+          const curve = kit.polyline(axis, 'catmull-rom'), radius = arrangement === 'solenoid' ? 125 : 105;
+          for (let sArc = 0; sArc <= curve.length + 1e-6; sArc += 50) { const P = [0, 0, 0], T = [0, 0, 0]; kit.pointAt(curve, sArc, P, T); local.push({ center: P as KVec3, radius }); }
+        }
+        el.clearance = () => { const p = evaluate(el, clock); return local.map(c => ({ center: kit.add(p.position, kit.qRotate(p.rotation, kit.scale(c.center, scale))), radius: c.radius * scale })); };
+      }
       return el.api;
     };
     const chromatin = (id: string, o: AnyRecord = {}) => {
@@ -381,6 +399,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       sample: (handle: any, t: number) => { const p = evaluate(resolve(handle), t); return { position: p.position, rotation: kit.qToEuler(p.rotation) }; },
     };
   }
+  (stage as any).looks = LOOKS;
   return { stage, looks: LOOKS };
 }
 export type MolecularStageFactory = ReturnType<typeof createMolecularStage>;
