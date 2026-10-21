@@ -18,6 +18,7 @@ import { ATOM_ONLY_FIELDS, validateAtomsGeometry, validateCameraPath, validatePr
 import { ATOM_LIMITS, atomGeneratorVersions } from './molecular-resources.js';
 import { validateThermal } from './thermal.js';
 import { validateLook } from './look.js';
+import './molecular-generators.js';
 
 /** Source for a frozen object of self-contained factories, evaluated inside the sandbox. */
 const installed = (factories: Record<string, (...args: never[]) => unknown>): string =>

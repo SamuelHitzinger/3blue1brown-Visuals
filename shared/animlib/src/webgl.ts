@@ -170,6 +170,7 @@ export class WebGLBackend {
   private compositor?: GLCompositor;
   private atoms?: GLAtoms;
   private post?: GLPost;
+  private postFailed = false;
   readonly maxSize: number;
 
   constructor(readonly gl: WebGL2RenderingContext,images:Map<ModelImage,DecodedModelImage>=new Map()) {
@@ -241,7 +242,8 @@ export class WebGLBackend {
   /** Compile molecular programs before playback (atoms always, post chain for cinematic looks). */
   prepareMolecular(look: boolean): void {
     this.atoms ??= new GLAtoms(this.gl); this.atoms.prepare(look);
-    if (look) this.post ??= new GLPost(this.gl);
+    // A post chain that cannot compile degrades to directly shaded atoms instead of failing playback.
+    if (look && !this.post && !this.postFailed) try { this.post = new GLPost(this.gl); } catch { this.postFailed = true; }
   }
 
   render(data: Float32Array, batches: RenderBatch[], clear: number[], width: number, height: number, atomFrame?: AtomFrame, time = 0): void {
@@ -287,13 +289,15 @@ export class WebGLBackend {
       let cinematic = false;
       if (batch.look) {
         // Cinematic: atoms into single-sample scene targets, post chain into this view (color + restored depth).
-        this.post ??= new GLPost(gl);
+        if (!this.post && !this.postFailed) try { this.post = new GLPost(gl); } catch { this.postFailed = true; }
         const rect = batch.rect ?? [0, 0, width, height];
-        if (this.post.beginScene(rect, width, height)) {
+        if (this.post?.beginScene(rect, width, height)) {
           if (atomsHere) this.atoms!.draw(batchIndex, atomCamera, 'cinematic');
           this.post.composite(batch.look, c, rect, width, height, light); cinematic = true;
         }
         gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(x, y, w, h); gl.enable(gl.SCISSOR_TEST); gl.scissor(x, y, w, h); gl.useProgram(this.program);
+        // Degraded (no post chain): keep the look's background behind directly shaded atoms.
+        if (!cinematic) { gl.clearColor(...batch.look.background, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
       }
       const count = batch.floatCount / VERTEX_FLOATS;
       const commands = batch.commands ?? [{ first, count: batch.opaqueVertices, opaque: true }, { first: first+batch.opaqueVertices, count: count-batch.opaqueVertices, opaque: false }];
