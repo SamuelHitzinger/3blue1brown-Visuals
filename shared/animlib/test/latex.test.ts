@@ -57,6 +57,18 @@ describe('stable formula placement and numeric slots',()=>{
     expect(numeric.numericSlots).toHaveLength(1);
     expect(layoutLatex(String.raw`\phantom{-00.00}`).paths).toHaveLength(0);
   });
+  it('composes counter values that match a whole MathJax layout of the same digits',()=>{
+    for(const value of [0,-0.5,12.34,-99.99,7.01,-3.86,45.67,80.09]) {
+      const formatted=value.toFixed(2),whole=layoutLatex(formatted).paths.flatMap(p=>p.contours.flat());
+      const slot=layoutLatexGeometry({kind:'latex',tex:String.raw`\animnum{x}`,numbers:{x:value},numberFormat:{decimals:2,digits:2}});
+      const composed=slot.paths.flatMap(p=>p.contours.flat());
+      expect(composed.length).toBe(whole.length);
+      const dx=composed[0][0]-whole[0][0],dy=composed[0][1]-whole[0][1];
+      composed.forEach((p,i)=>{expect(p[0]-dx).toBeCloseTo(whole[i][0],9);expect(p[1]-dy).toBeCloseTo(whole[i][1],9);});
+    }
+    const g:Geometry={kind:'latex',tex:String.raw`x=\animnum{x}`,numbers:{x:1}};
+    expect(layoutLatexGeometry({...g})).toBe(layoutLatexGeometry({...g}));
+  });
   it('reports missing numeric values and missing named anchors',()=>{
     expect(()=>layoutLatexGeometry({...formula,numbers:{x:1}})).toThrow('Missing numeric');
     expect(()=>layoutLatexGeometry({...formula,anchor:'missing'})).toThrow('anchor');
