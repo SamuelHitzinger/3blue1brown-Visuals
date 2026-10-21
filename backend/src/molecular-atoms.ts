@@ -181,7 +181,7 @@ export interface AtomsSummary {
   bounds: Bounds3D; origin: Vec3;
   provenance: { source: string; accession: string; assembly?: string; model: number; url: string; sourceSha256: string; license: string; altloc: string; selection: string; title?: string };
 }
-export interface PreparedAtoms { bytes: Uint8Array; header: AtomsHeader; summary: AtomsSummary }
+export interface PreparedAtoms { bytes: Uint8Array<ArrayBuffer>; header: AtomsHeader; summary: AtomsSummary }
 
 interface ChainGroup { key: string; kind: AtomsKind; auth: string; label: string; entity: string; comps: string[]; atoms: number[]; id?: string }
 

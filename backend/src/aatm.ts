@@ -33,7 +33,7 @@ function layout(headerBytes: number, count: number) {
   return { positions, radii, chain, element, residue, total };
 }
 
-export function encodeAATM(header: AtomsHeader, arrays: AtomsArrays): Uint8Array {
+export function encodeAATM(header: AtomsHeader, arrays: AtomsArrays): Uint8Array<ArrayBuffer> {
   const n = header.count;
   if (!Number.isInteger(n) || n < 1) throw new Error('Atoms asset has no atoms');
   if (n > AATM_LIMITS.atoms) throw new Error(`Atoms asset has ${n.toLocaleString('en-US')} atoms; the limit is ${AATM_LIMITS.atoms.toLocaleString('en-US')}`);
