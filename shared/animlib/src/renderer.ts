@@ -16,7 +16,6 @@ import { paletteResolver, parseColor } from './palette.js';
 import type { CameraState, ColorPalette, CompiledScene, Frame, InteractionSnapshot, Vec3 } from './types.js';
 import { add, sub, cameraRay, planePoint, pick } from './spatial.js';
 import { composeItems } from './composition.js';
-import type { DrawItem } from './composition.js';
 import { GPUCompositor } from './gpu-compositor.js';
 import { rotate } from './geometry.js';
 import { buildDrawItems } from './render-geometry.js';

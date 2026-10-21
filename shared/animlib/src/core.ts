@@ -21,7 +21,7 @@ export { createMoleculeBuilders } from './molecules.js';
 export { strokeContours } from './path-stroke.js';
 export { createAssetRegistry } from './asset-registry.js';
 export { decodeModelPackage, decodeImagePackage } from './asset-package.js';
-export { resolveAssetGeometry, sceneAssetRefs } from './asset-geometry.js';
+export { sceneAssetRefs } from './asset-geometry.js';
 
 export { createNucleicBuilders } from './nucleic-structures.js';
 export { createNucleicProcessingBuilders } from './nucleic-processing.js';

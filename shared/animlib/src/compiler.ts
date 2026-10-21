@@ -1,26 +1,11 @@
-import { createSampledState } from './diagrams/sampled-state.js';
-import { createNucleicBuilders } from './nucleic-structures.js';
-import { createNucleicProcessingBuilders } from './nucleic-processing.js';
-import { createNucleicTranscriptionCycleBuilders } from './nucleic-transcription-cycle.js';
-import { createNucleicTranslationBuilders } from './nucleic-translation.js';
-import { createPeptideBuilders } from './peptide-motion.js';
 import { validateImageGeometry } from "./image-validation.js";
 import { validateModelMetadata } from './model-metadata.js';
 import { validateSurfaceAppearance } from "./appearance-validation.js";
 import { parse } from "acorn";
 import { getQuickJS } from "quickjs-emscripten";
-import { buildScene } from "./runtime.js";
-import { createSurfaceBuilders } from "./surfaces.js";
-import { createSolidBuilders } from "./solids.js";
-import { createMoleculeBuilders } from './molecules.js';
-import { createAssetBuilders } from './asset-builders.js';
+import { buildScene, domainFactories, meshFactories } from "./runtime.js";
 import { catalogImage, catalogPart, validateAssetCatalog } from './asset-catalog.js';
 import type { AssetDescriptor } from './asset-types.js';
-import { createMolecularBackboneBuilders } from './molecular-backbone.js';
-import { createCoordinateBuilders } from './diagrams/coordinates.js';
-import { createGraphAlgorithms, createGraphBuilders } from './diagrams/graphs.js';
-import { createCollectionBuilders } from './diagrams/collections.js';
-import { createCompactQueueBuilders } from './diagrams/compact-queue.js';
 import { validateLighting } from "./lighting.js";
 import { validatePath } from "./path.js";
 import { validatePathStroke } from './path-stroke.js';
@@ -28,6 +13,11 @@ import { Color, enforceScenePalette, paletteResolver, validateColor } from "./pa
 import type { CameraState, CompileInput, CompiledScene, ControlValue, Diagnostic, ElementState, Geometry, ReactiveUpdate } from "./types.js";
 import { mergeReactiveUpdates, validateReactiveBindings } from './reactive.js';
 import {normalizeFocus} from './depth-focus.js';
+import { numberFormat } from './number-format.js';
+
+/** Source for a frozen object of self-contained factories, evaluated inside the sandbox. */
+const installed = (factories: Record<string, (...args: never[]) => unknown>): string =>
+  `Object.freeze({${Object.entries(factories).map(([name, factory]) => `${name}:${factory.toString()}`).join(',')}})`;
 
 export class SceneCompileError extends Error {
   constructor(public diagnostic: Diagnostic) { super(diagnostic.message); this.name = "SceneCompileError"; }
@@ -65,9 +55,8 @@ function geometry(g: Geometry, catalog: AssetDescriptor[] = []) {
   if (g.kind === "text") check(typeof g.text === "string", "Text requires a string");
   if (g.kind === "latex") check(typeof g.tex === "string", "LaTeX requires a tex string");
   if (g.anchor !== undefined) check(g.kind === "latex" && typeof g.anchor === "string" && /^[A-Za-z][A-Za-z0-9_-]*$/.test(g.anchor), "Invalid LaTeX anchor");
-  if (g.numberFormat !== undefined) check(g.kind === "latex" && g.numberFormat && typeof g.numberFormat === "object" && !Array.isArray(g.numberFormat), "Invalid numeric format");
-  const decimals = g.numberFormat?.decimals === undefined ? 2 : g.numberFormat.decimals, digits = g.numberFormat?.digits === undefined ? 1 : g.numberFormat.digits;
-  check(Number.isInteger(decimals) && decimals >= 0 && decimals <= 4 && Number.isInteger(digits) && digits >= 1 && digits <= 6, "Numeric format requires decimals 0–4 and digits 1–6");
+  if (g.numberFormat !== undefined) check(g.kind === "latex", "Invalid numeric format");
+  const { decimals, digits } = numberFormat(g.numberFormat);
   if (g.numbers !== undefined) {
     check(g.kind === "latex" && g.numbers && typeof g.numbers === "object" && !Array.isArray(g.numbers) && Object.keys(g.numbers).length <= 100, "Invalid numeric slots");
     for (const [id,value] of Object.entries(g.numbers)) {
@@ -411,8 +400,8 @@ export async function createSceneProgram(source: string, input: CompileInput = {
       const Color = __tokens(${JSON.stringify(Color)});
       const palette = Object.freeze({ ...__input.palette, colors: __tokens(Object.fromEntries(Object.keys(__input.palette.colors).map(name => [name, name]))) });
       const __buildScene = ${buildScene.toString()};
-      const __meshBuilders = Object.freeze({ ...(${createSurfaceBuilders.toString()})(), ...(${createSolidBuilders.toString()})(), ...(${createMoleculeBuilders.toString()})() });
-      const __domainFactories = Object.freeze({createCompactQueueBuilders:${createCompactQueueBuilders.toString()},createNucleicTranslationBuilders:${createNucleicTranslationBuilders.toString()},createNucleicTranscriptionCycleBuilders:${createNucleicTranscriptionCycleBuilders.toString()},createNucleicProcessingBuilders:${createNucleicProcessingBuilders.toString()},createPeptideBuilders:${createPeptideBuilders.toString()},createSampledState:${createSampledState.toString()},createAssetBuilders:${createAssetBuilders.toString()},createCoordinateBuilders:${createCoordinateBuilders.toString()},createGraphAlgorithms:${createGraphAlgorithms.toString()},createGraphBuilders:${createGraphBuilders.toString()},createCollectionBuilders:${createCollectionBuilders.toString()},createMolecularBackboneBuilders:${createMolecularBackboneBuilders.toString()},createNucleicBuilders:${createNucleicBuilders.toString()}});
+      const __meshBuilders = Object.freeze(Object.assign({}, ...Object.values(${installed(meshFactories)}).map(create => create())));
+      const __domainFactories = ${installed(domainFactories)};
       const scene = (options, builder) => __buildScene(options, builder, __input, update => { globalThis.__animlibUpdate = update; }, __meshBuilders, __domainFactories);
       let __seed = ${JSON.stringify(input.seed ?? 1)} >>> 0;
       Math.random = () => { __seed = (__seed * 1664525 + 1013904223) >>> 0; return __seed / 4294967296; };

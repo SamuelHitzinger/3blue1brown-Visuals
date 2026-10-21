@@ -64,13 +64,13 @@ type ControlSink = (id: string, value: number) => Promise<void> | void;
 const along = (spec: DragSpec) => spec.along as { from: Vec3; to: Vec3 };
 
 /** Handle position for a control value: linear on `along`, min at `from`. */
-export function controlHandlePosition(spec: DragSpec, control: ControlDefinition): Vec3 {
+function controlHandlePosition(spec: DragSpec, control: ControlDefinition): Vec3 {
   const { from, to } = along(spec), min = control.min!, max = control.max!;
   const t = max > min ? Math.max(0, Math.min(1, (Number(control.value) - min) / (max - min))) : 0;
   return add(from, mul(sub(to, from), t));
 }
 /** Clamp and snap a control value the way a native range input does. */
-export function snapControl(control: ControlDefinition, value: number): number {
+function snapControl(control: ControlDefinition, value: number): number {
   const min = control.min!, max = control.max!;
   if (control.step) value = min + Math.round((value - min) / control.step) * control.step;
   return Number(Math.max(min, Math.min(max, value)).toPrecision(12));

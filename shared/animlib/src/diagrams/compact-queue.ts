@@ -1,6 +1,6 @@
 import type {SceneContext,Vec2,ElementHandle} from '../types.js';
-import type {CollectionItem} from './collection-types.js';
-import type {CompactQueueOptions,CompactQueueTransition,CompactQueueDiagram} from './compact-queue-types.js';
+import type {CollectionItem} from './types.js';
+import type {CompactQueueOptions,CompactQueueTransition,CompactQueueDiagram} from './types.js';
 
 /** Compact subset changes, separate from the collection's arbitrary permutations. */
 export function createCompactQueueBuilders(s:SceneContext){

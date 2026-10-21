@@ -1,7 +1,7 @@
 import {expect,it} from 'vitest';
 import {getQuickJS} from 'quickjs-emscripten';
 import {createNucleicTranslationBuilders} from '../src/nucleic-translation.js';
-import type {NucleicTranslationProps} from '../src/nucleic-translation-types.js';
+import type {NucleicTranslationProps} from '../src/nucleic-types.js';
 
 // Reviewer regression: discrete state follows explicitly computed absolute events.
 const props=(start=3,cycleDuration=4.4):NucleicTranslationProps=>({

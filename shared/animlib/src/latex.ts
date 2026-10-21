@@ -7,6 +7,7 @@ import 'mathjax-full/js/input/tex/ams/AmsConfiguration.js';
 import 'mathjax-full/js/input/tex/newcommand/NewcommandConfiguration.js';
 import 'mathjax-full/js/input/tex/html/HtmlConfiguration.js';
 import { flattenSvgPath } from './path.js';
+import { numberFormat } from './number-format.js';
 export { flattenSvgPath } from './path.js';
 import type { Geometry, Vec3 } from './types.js';
 
@@ -134,10 +135,7 @@ export function layoutLatexGeometry(geometry:Geometry):LatexLayout {
 }
 function placeLatexGeometry(geometry:Geometry):LatexLayout {
   const source=geometry.tex??'',numbers=geometry.numbers??{};
-  const format=geometry.numberFormat;
-  if(format!==undefined&&(!format||typeof format!=='object'||Array.isArray(format)))throw new Error('Invalid numeric format');
-  const decimals=format?.decimals===undefined?2:format.decimals,digits=format?.digits===undefined?1:format.digits;
-  if(!Number.isInteger(decimals)||decimals<0||decimals>4||!Number.isInteger(digits)||digits<1||digits>6)throw new Error('Invalid numeric format');
+  const {decimals,digits}=numberFormat(geometry.numberFormat);
   const reserved=`-${'0'.repeat(digits)}${decimals?'.'+'0'.repeat(decimals):''}`;
   const used=new Set<string>();
   const template=source.replace(/\\animnum\s*\{([A-Za-z][A-Za-z0-9_-]{0,31})\}/g,(_match,id:string)=>{

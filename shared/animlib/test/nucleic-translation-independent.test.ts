@@ -1,7 +1,7 @@
 import {expect,it} from 'vitest';
 import {getQuickJS} from 'quickjs-emscripten';
 import {createNucleicTranslationBuilders} from '../src/nucleic-translation.js';
-import type {NucleicTranslationProps} from '../src/nucleic-translation-types.js';
+import type {NucleicTranslationProps} from '../src/nucleic-types.js';
 
 // Independently grouped assignments, cross-checked against NCBI table 1.
 const groups:Record<string,string>={Phe:'UUU UUC',Leu:'UUA UUG CUU CUC CUA CUG',Ile:'AUU AUC AUA',Met:'AUG',Val:'GUU GUC GUA GUG',Ser:'UCU UCC UCA UCG AGU AGC',Pro:'CCU CCC CCA CCG',Thr:'ACU ACC ACA ACG',Ala:'GCU GCC GCA GCG',Tyr:'UAU UAC',His:'CAU CAC',Gln:'CAA CAG',Asn:'AAU AAC',Lys:'AAA AAG',Asp:'GAU GAC',Glu:'GAA GAG',Cys:'UGU UGC',Trp:'UGG',Arg:'CGU CGC CGA CGG AGA AGG',Gly:'GGU GGC GGA GGG'};

@@ -15,19 +15,24 @@ import { createGraphAlgorithms, createGraphBuilders } from './diagrams/graphs.js
 import { createCollectionBuilders } from './diagrams/collections.js';
 import { createCompactQueueBuilders } from './diagrams/compact-queue.js';
 
+/** Self-contained builder factories. compiler.ts installs these by source inside QuickJS. */
+export const meshFactories = { createSurfaceBuilders, createSolidBuilders, createMoleculeBuilders };
+export const domainFactories = { createCompactQueueBuilders, createNucleicTranslationBuilders, createNucleicTranscriptionCycleBuilders, createNucleicProcessingBuilders,
+  createPeptideBuilders, createSampledState, createAssetBuilders, createCoordinateBuilders, createGraphAlgorithms, createGraphBuilders, createCollectionBuilders,
+  createMolecularBackboneBuilders, createNucleicBuilders };
 type MeshBuilders = ReturnType<typeof createSurfaceBuilders> & ReturnType<typeof createSolidBuilders> & ReturnType<typeof createMoleculeBuilders>;
-type DomainFactories = {createCompactQueueBuilders: typeof createCompactQueueBuilders; createNucleicTranslationBuilders: typeof createNucleicTranslationBuilders; createNucleicTranscriptionCycleBuilders: typeof createNucleicTranscriptionCycleBuilders; createNucleicProcessingBuilders: typeof createNucleicProcessingBuilders; createPeptideBuilders: typeof createPeptideBuilders; createSampledState: typeof createSampledState; createAssetBuilders: typeof createAssetBuilders; createCoordinateBuilders: typeof createCoordinateBuilders; createGraphAlgorithms: typeof createGraphAlgorithms; createGraphBuilders: typeof createGraphBuilders; createCollectionBuilders: typeof createCollectionBuilders; createMolecularBackboneBuilders: typeof createMolecularBackboneBuilders; createNucleicBuilders: typeof createNucleicBuilders};
+type DomainFactories = typeof domainFactories;
 
 /** Self-contained on purpose: the function is installed inside QuickJS, never eval'd by the host. */
-export function buildScene(options: SceneOptions, builder: (context: SceneContext) => void, input: CompileInput = {}, installReactive?: (update: (values: Record<string, ControlValue>, changed: string[], time?: number) => ReactiveUpdate[]) => void, meshBuilders: MeshBuilders = {...createSurfaceBuilders(), ...createSolidBuilders(), ...createMoleculeBuilders()}, domainFactories: DomainFactories = {createCompactQueueBuilders, createNucleicTranslationBuilders, createNucleicTranscriptionCycleBuilders, createNucleicProcessingBuilders, createPeptideBuilders, createSampledState, createAssetBuilders, createCoordinateBuilders, createGraphAlgorithms, createGraphBuilders, createCollectionBuilders, createMolecularBackboneBuilders, createNucleicBuilders}): CompiledScene {
-  const algorithms = domainFactories.createGraphAlgorithms();
-  const molecular = domainFactories.createMolecularBackboneBuilders(meshBuilders);
-  const nucleic = domainFactories.createNucleicBuilders(molecular);
-  const processing = domainFactories.createNucleicProcessingBuilders();
-  const transcriptionCycle = domainFactories.createNucleicTranscriptionCycleBuilders();
-  const translation = domainFactories.createNucleicTranslationBuilders();
-  const peptide = domainFactories.createPeptideBuilders();
-  const assets = domainFactories.createAssetBuilders(input.assetCatalog);
+export function buildScene(options: SceneOptions, builder: (context: SceneContext) => void, input: CompileInput = {}, installReactive?: (update: (values: Record<string, ControlValue>, changed: string[], time?: number) => ReactiveUpdate[]) => void, meshBuilders: MeshBuilders = {...createSurfaceBuilders(), ...createSolidBuilders(), ...createMoleculeBuilders()}, factories: DomainFactories = domainFactories): CompiledScene {
+  const algorithms = factories.createGraphAlgorithms();
+  const molecular = factories.createMolecularBackboneBuilders(meshBuilders);
+  const nucleic = factories.createNucleicBuilders(molecular);
+  const processing = factories.createNucleicProcessingBuilders();
+  const transcriptionCycle = factories.createNucleicTranscriptionCycleBuilders();
+  const translation = factories.createNucleicTranslationBuilders();
+  const peptide = factories.createPeptideBuilders();
+  const assets = factories.createAssetBuilders(input.assetCatalog);
   const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value));
   const vector = (value: number[] = [0, 0, 0]): Vec3 => [value[0] ?? 0, value[1] ?? 0, value[2] ?? 0];
   const rotation = (value: number | number[] = 0): Vec3 => typeof value === "number" ? [0, 0, value] : vector(value);
@@ -373,11 +378,11 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     peptidePose: (spec, phi, psi) => peptide.peptidePose(spec, phi, psi),
     molecularBackboneGeometry: props => molecular.molecularBackbone(props),
     articulatedChainPose: (spec,time) => molecular.articulatedChainPose(spec,time),
-    sampledState: options => domainFactories.createSampledState(options),
-    plane: (id,options) => domainFactories.createCoordinateBuilders(context).plane(id,options),
-    graph: (id,data,options) => domainFactories.createGraphBuilders(context,algorithms).graph(id,data,options),
-    collection: (id,items,options) => domainFactories.createCollectionBuilders(context).collection(id,items,options),
-    compactQueue: (id,items,options) => domainFactories.createCompactQueueBuilders(context).compactQueue(id,items,options),
+    sampledState: options => factories.createSampledState(options),
+    plane: (id,options) => factories.createCoordinateBuilders(context).plane(id,options),
+    graph: (id,data,options) => factories.createGraphBuilders(context,algorithms).graph(id,data,options),
+    collection: (id,items,options) => factories.createCollectionBuilders(context).collection(id,items,options),
+    compactQueue: (id,items,options) => factories.createCompactQueueBuilders(context).compactQueue(id,items,options),
     dijkstra: (data,source) => algorithms.dijkstra(data,source),
     behavior: (target, behavior) => {
       descendants(target.id);

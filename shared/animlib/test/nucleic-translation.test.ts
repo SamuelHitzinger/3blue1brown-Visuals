@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {createNucleicTranslationBuilders} from '../src/nucleic-translation.js';
-import type {NucleicTranslationProps} from '../src/nucleic-translation-types.js';
+import type {NucleicTranslationProps} from '../src/nucleic-types.js';
 export const translationProps=():NucleicTranslationProps=>({sites:Array.from('AUGGGUGCUUAA',(base,i)=>({id:'rna-'+i,base:base as 'A'})),direction:'5to3',carriers:[{id:'t0',anticodon:'UAC',residueId:'p0',aminoAcid:'Met'},{id:'t1',anticodon:'CCA',residueId:'p1',aminoAcid:'Gly'},{id:'t2',anticodon:'CGA',residueId:'p2',aminoAcid:'Ala'}],anticodonDirection:'3to5',origin:[0,0,0],axis:[1,0,0],normal:[0,1,0],pitch:.6,carrierHeight:2.2,peptideSpacing:.45,arrivalOffset:[-4,1,2],exitOffset:[-3,-1,2],subunitSeparation:2,assembly:{start:0,duration:2},start:3,cycleDuration:4,releaseDuration:2,disassemblyDuration:2});
 const api=createNucleicTranslationBuilders(),dist=(a:number[],b:number[])=>Math.hypot(...a.map((v,i)=>v-b[i]));
 describe('translation absolute-time cycle',()=>{

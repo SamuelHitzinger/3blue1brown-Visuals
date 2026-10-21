@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {createNucleicTranscriptionCycleBuilders} from '../src/nucleic-transcription-cycle.js';
-import type {NucleicTranscriptionCycleProps} from '../src/nucleic-transcription-cycle-types.js';
+import type {NucleicTranscriptionCycleProps} from '../src/nucleic-types.js';
 const api=createNucleicTranscriptionCycleBuilders(),distance=(a:number[],b:number[])=>Math.hypot(...a.map((v,i)=>v-b[i]));
 const props=():NucleicTranscriptionCycleProps=>({template:Array.from({length:24},(_,i)=>({id:'t'+i,base:'ACGT'[i%4] as 'A'})),coding:Array.from({length:24},(_,i)=>({id:'c'+i,base:'TGCA'[i%4] as 'T'})),pairs:Array.from({length:24},(_,i)=>['t'+i,'c'+i]),transcript:Array.from({length:8},(_,i)=>({id:'r'+i,base:'CAUG'[i%4] as 'C',templateId:'t'+(i+6)})),templateDirection:'3to5',codingDirection:'5to3',axis:{origin:[1,-2,3],direction:[1,.2,.1],normal:[0,1,.2]},radius:.75,pitch:.8,twistPerBase:.58,baseReach:.675,window:{halfWidth:4,separation:1.1},start:1,cycleDuration:.7,dockFraction:.6,opening:{start:0,duration:.8},exitDirection:[-.6,.2,1],rnaLinkLength:.65,incomingAngle:2.1});
 const adjacentTime=(value:number,up:boolean)=>{

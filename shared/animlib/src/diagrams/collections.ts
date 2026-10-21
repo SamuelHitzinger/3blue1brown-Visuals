@@ -1,5 +1,5 @@
 import type {SceneContext,Vec2} from '../types.js';
-import type {CollectionDiagram,CollectionItem,CollectionOptions,SwapOptions} from './collection-types.js';
+import type {CollectionDiagram,CollectionItem,CollectionOptions,SwapOptions} from './types.js';
 /** Ordinary groups and absolute-time position bindings; identity is never a slot. */
 export function createCollectionBuilders(s:SceneContext) {
   return {collection(id:string,input:readonly CollectionItem[],options:CollectionOptions={}):CollectionDiagram {

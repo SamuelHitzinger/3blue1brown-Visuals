@@ -19,7 +19,7 @@ export function freezeAsset<T>(value: T): T {
   return value;
 }
 /** Canonical JSON is shared by package tools and browser registry identity. */
-export function canonicalAssetJSON(value: unknown): string {
+function canonicalAssetJSON(value: unknown): string {
   if (value === null || typeof value === 'boolean' || typeof value === 'string') return JSON.stringify(value);
   if (typeof value === 'number') { assetCheck(Number.isFinite(value), 'nonfinite content'); return JSON.stringify(value); }
   if (Array.isArray(value)) return '[' + value.map(canonicalAssetJSON).join(',') + ']';

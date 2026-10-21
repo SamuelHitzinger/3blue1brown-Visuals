@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest';
 import {createNucleicProcessingBuilders} from '../src/nucleic-processing.js';
-import type {NucleicSpliceProps,NucleicThreadProps} from '../src/nucleic-processing-types.js';
+import type {NucleicSpliceProps,NucleicThreadProps} from '../src/nucleic-types.js';
 import type {Vec3} from '../src/types.js';
 const api=createNucleicProcessingBuilders();
 // Frozen proof inputs, kept hermetic so this review suite also runs without local media.
