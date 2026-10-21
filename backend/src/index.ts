@@ -17,11 +17,8 @@ const videos = new VideoService(process.env.VIDEO_DB_PATH ?? 'data/videos.sqlite
     { preview }) : undefined, generation,
   config ? createThumbnailGenerator(new PiAgentRunner(thumbnailAgentConfig())) : undefined);
 
-const localNarration = process.env.NODE_ENV !== "production" && process.env.NARRATION_ALLOW_LOCAL === "1";
-const hostname = process.env.HOST ?? (localNarration ? "127.0.0.1" : "0.0.0.0");
-if (localNarration && !["127.0.0.1", "localhost", "::1"].includes(hostname)) {
-  throw new Error("NARRATION_ALLOW_LOCAL requires a backend bound to loopback. Disable it when using a shared server.");
-}
+// Local runs stay private by default; Docker sets HOST=0.0.0.0.
+const hostname = process.env.HOST ?? (process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1");
 const handler = createHandler(process.env.FRONTEND_DIR || undefined, videos, narration);
 const server = Bun.serve({
   hostname,
