@@ -1,3 +1,4 @@
+import { modelMetadata } from '../model-assets.js';
 import type { RenderModelAssets } from '../model-assets.js';
 import { mkdir, readFile, rm } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -133,7 +134,7 @@ export async function reviewGeneratedScene(options: VisualGateInput): Promise<st
         try {
           await options.validate(state.source);
           const compiled = await compileSource(state.source, { previous: input.previousFrame,
-            models: Object.fromEntries(Object.entries(options.models?.assets ?? {}).map(([id, a]) => [id, a.metadata])) });
+            models: modelMetadata(options.models?.assets ?? {}) });
           validating = false;
           evidence = await (options.renderFrames ?? renderSceneFrames)({ source: state.source, previousFrame: input.previousFrame,
             models: options.models, times: sampleReviewTimes(compiled), directory: attemptDirectory, signal });

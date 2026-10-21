@@ -12,7 +12,7 @@ export type * from './nucleic-types.js';
 import type { PeptideSpec, PeptidePose } from './peptide-types.js';
 export type * from './peptide-types.js';
 export type * from './molecular-structure-types.js';
-import type { ModelAsset, ModelMetadata, ModelProps, ModelHandle, ModelReference } from './model-types.js';
+import type { AtomsAsset, ModelAsset, ModelMetadata, ModelProps, ModelHandle, ModelReference } from './model-types.js';
 export type * from './model-types.js';
 import type { ExplanatoryGeometry, ScalarColors } from './explanatory-types.js';
 import type { AssetGeometryRef, AssetGeometryResolver, AssetRegistry, AssetDescriptor, ModelAssetDescriptor, ImageProps, ImageTexture } from './asset-types.js';
@@ -684,7 +684,7 @@ export interface CompileInput {
   atomGenerators?: Record<string, number>;
 }
 
-export type Asset = { kind: "audio"; url: string } | ModelAsset;
+export type Asset = { kind: "audio"; url: string } | ModelAsset | AtomsAsset;
 export interface PlayerOptions {
   /** Host-owned static models; existing audio assets remain independent. */
   modelAssets?: AssetRegistry;
