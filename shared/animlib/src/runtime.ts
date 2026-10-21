@@ -182,7 +182,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
       if (used.size >= 2000) throw new Error("Scene element limit exceeded (2000)");
     }
     used.add(id);
-    const { position, rotation: r, scale, opacity, fill, stroke, strokeWidth, strokeProfile, strokeStart, strokeEnd, dashArray, dashOffset, space, castShadow, billboard, billboardOffset, viewportOffset, ...geometry } = props;
+    const { position, rotation: r, scale, opacity, fill, stroke, strokeWidth, strokeProfile, strokeStart, strokeEnd, dashArray, dashOffset, space, castShadow, billboard, billboardOffset, viewportOffset, thermal, ...geometry } = props;
     numericFormat(geometry.numberFormat);
     const element: ElementState = {
       id, geometry: { kind, ...clone(geometry) }, position: vector(position), rotation: rotation(r),
@@ -194,6 +194,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
       ...(dashArray !== undefined ? { dashArray: clone(dashArray) } : {}),
       ...(dashOffset !== undefined ? { dashOffset } : {}),
       ...(castShadow !== undefined ? { castShadow } : {}),
+      ...(thermal !== undefined ? { thermal: clone(thermal) } : {}),
       space: space ?? "world", ...(billboard !== undefined ? { billboard } : {}), ...(billboardOffset !== undefined ? { billboardOffset:vector(billboardOffset) } : {}), viewportOffset: viewportOffset !== undefined ? viewport(viewportOffset) : [0,0], ...(currentView ? { view: currentView } : {}), persistent: false,
     };
     states.set(id, element);
@@ -205,7 +206,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
   // ordinary mesh data and supported style properties cross the VM boundary.
   const generatedMesh = (id: string, geometry: Geometry, props: ElementStyle & Pick<Geometry, "texture" | "material" | "clipPlanes" | "outline">): ElementHandle => {
     const style: ElementStyle = {};
-    for (const key of ["position", "rotation", "scale", "opacity", "fill", "stroke", "strokeWidth", "strokeProfile", "space", "castShadow", "billboard", "billboardOffset", "viewportOffset"] as const) {
+    for (const key of ["position", "rotation", "scale", "opacity", "fill", "stroke", "strokeWidth", "strokeProfile", "space", "castShadow", "billboard", "billboardOffset", "viewportOffset", "thermal"] as const) {
       if (props[key] !== undefined) Object.assign(style, { [key]: props[key] });
     }
     const { kind: _kind, ...mesh } = geometry;
@@ -265,6 +266,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
         animate: properties => ({ type: "camera", ids: [], view: id, properties }),
         to3D: properties => ({ type: "camera", ids: [], view: id, properties: { perspective: 1, yaw: 0.55, pitch: 0.35, ...properties } }),
         to2D: properties => ({ type: "camera", ids: [], view: id, properties: { perspective: 0, yaw: 0, pitch: 0, ...properties } }),
+        path: (keys, pathOptions = {}) => ({ type: "camera", ids: [], view: id, path: clone(keys), ...(pathOptions.fromCurrent === false ? { fromCurrent: false } : {}) } as AnimationAction),
       };
       try {
         const result: unknown = build(scoped);
@@ -361,6 +363,41 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
       return add('group', id, {children: children.map(child => child.id), position: props.position, rotation: props.rotation,
         scale: props.scale, opacity: props.opacity, space: props.space, castShadow: props.castShadow, viewportOffset: props.viewportOffset});
     },
+    atoms: (id, props) => {
+      idCheck(id);
+      if (!props || typeof props !== 'object' || !props.source || typeof props.source !== 'object') throw new Error('s.atoms requires source: { asset } | { generator, params } | { atoms }');
+      const src = props.source as Record<string, unknown>;
+      let source: Geometry['source'];
+      if (typeof src.asset === 'string') {
+        const asset = input.assetCatalog?.find(a => a.kind === 'atoms' && a.id === src.asset) as import('./asset-types.js').AtomsAssetDescriptor | undefined;
+        if (!asset) throw new Error(`Missing atoms asset: ${src.asset}`);
+        if (src.chains !== undefined && (!Array.isArray(src.chains) || !src.chains.length || src.chains.length > 4096)) throw new Error('atoms chains must be a nonempty array of chain IDs');
+        const chains = src.chains === undefined ? undefined : (src.chains as string[]).map(c => { const chain = asset.chains.find(x => x.id === c); if (!chain) throw new Error(`Unknown chain ${c} in atoms asset ${asset.id}; chains: ${asset.chains.map(x => x.id).join(', ')}`); return chain; });
+        const bounds = chains ? { min: [0, 1, 2].map(i => Math.min(...chains.map(c => c.bounds.min[i]))), max: [0, 1, 2].map(i => Math.max(...chains.map(c => c.bounds.max[i]))) } : asset.bounds;
+        source = { type: 'asset', ref: { id: asset.id, hash: asset.hash }, ...(chains ? { chains: chains.map(c => c.id) } : {}), bounds: clone(bounds) as import('./types.js').Bounds3D };
+      } else if (typeof src.generator === 'string') {
+        const version = src.version ?? input.atomGenerators?.[src.generator];
+        if (version === undefined) throw new Error(`Unknown atom generator: ${src.generator}${input.atomGenerators ? `; registered: ${Object.keys(input.atomGenerators).join(', ') || 'none'}` : ''}`);
+        if (src.params !== undefined && (!src.params || typeof src.params !== 'object' || Array.isArray(src.params))) throw new Error('atoms generator params must be an object');
+        source = { type: 'generator', name: src.generator, version: version as number, params: clone((src.params ?? {}) as Record<string, unknown>) };
+      } else if (Array.isArray(src.atoms)) {
+        if (src.atoms.length < 1 || src.atoms.length > 2000) throw new Error('Inline atoms are a small fixture (1–2,000 atoms); use an asset or generator for real molecules');
+        source = { type: 'inline', atoms: clone(src.atoms as number[][]) };
+      } else throw new Error('s.atoms requires source: { asset } | { generator, params } | { atoms }');
+      const w = props.wiggle;
+      const atomScale = props.scale ?? 0.1;
+      if (!Number.isFinite(atomScale) || atomScale <= 0) throw new Error('atoms scale (world units per Å) must be positive');
+      const element = add('atoms', id, {
+        source, colorBy: props.colorBy ?? (source.type === 'asset' ? 'chain' : 'molecule'), valueJitter: props.valueJitter ?? 0.12,
+        ...(props.color !== undefined ? { color: props.color } : {}), ...(props.chainColors !== undefined ? { chainColors: clone(props.chainColors) } : {}),
+        ...(w ? { wiggle: { amplitude: w.amplitude ?? 0.3, frequency: w.frequency ?? 0.12, speed: w.speed ?? 1 } } : {}),
+        ...(props.instances !== undefined ? { instances: clone(props.instances) } : {}), ...(props.progress !== undefined ? { progress: clone(props.progress) } : {}),
+        position: props.position, rotation: props.rotation, opacity: props.opacity, thermal: props.thermal, viewportOffset: props.viewportOffset, castShadow: props.castShadow, stroke: 'none',
+      });
+      // Geometry scale is Å→world; the element scale stays separately animatable.
+      states.get(id)!.geometry.scale = atomScale; lifecycle.at(-1)!.elements![0].geometry.scale = atomScale;
+      return element;
+    },
     molecularBackbone: (id, props) => {
       idCheck(id);
       const children = molecular.molecularBackbone(props).meshes.map((geometry,i)=>generatedMesh(`${id}/batch-${i}`,geometry,{
@@ -436,6 +473,27 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
         return { ...rest, properties: { ...action.properties, rotation: target.map((v, i) => turn(v, current[i])) as Vec3 } };
       });
       const writes = new Set<string>();
+      for (const [index, action] of actions.entries()) if (action?.type === 'camera' && (action as { path?: unknown }).path) {
+        // Resolve omitted key fields and timing against the camera at this play() call.
+        const raw = action as AnimationAction & { fromCurrent?: boolean };
+        const now = raw.view ? viewCameras.get(raw.view) : cameraNow;
+        if (!now || !Array.isArray(raw.path) || raw.path.length < 1 || raw.path.length > 64) throw new Error('camera.path requires 1–64 keys');
+        const fields = ['target', 'yaw', 'pitch', 'distance', 'height', 'perspective'] as const;
+        let previous: Record<string, unknown> = Object.fromEntries(fields.map(f => [f, clone(now[f])]));
+        const keys = [...(raw.fromCurrent === false ? [] : [{ ...previous }]), ...raw.path].map(key => {
+          if (!key || typeof key !== 'object') throw new Error('camera.path keys must be objects');
+          const extra = Object.keys(key).filter(k => k !== 'at' && !(fields as readonly string[]).includes(k));
+          if (extra.length) throw new Error(`Unknown camera.path key field: ${extra[0]}`);
+          const { at, ...fieldsOnly } = clone(key) as import('./types.js').CameraPathKey;
+          previous = { ...previous, ...fieldsOnly }; if (key.target) previous.target = vector(key.target as number[]);
+          return { ...previous, ...(at !== undefined ? { at } : {}) } as import('./types.js').CameraPathKey;
+        });
+        if (keys.length < 2) throw new Error('camera.path needs at least two keys (including the current camera)');
+        keys.forEach((key, i) => { key.at = i === 0 ? 0 : i === keys.length - 1 ? 1 : key.at ?? i / (keys.length - 1); });
+        const last = keys.at(-1)!;
+        const { fromCurrent: _fromCurrent, ...resolved } = raw;
+        actions[index] = { ...resolved, path: keys, properties: Object.fromEntries(fields.map(f => [f, clone(last[f])])) as Partial<CameraState> };
+      }
       for (const action of actions) {
         if (action.type === "camera" && action.view !== undefined && !viewCameras.has(action.view)) throw new Error(`Unknown camera view: ${action.view}`);
         if(action.type==="morph")numericFormat(action.geometry?.numberFormat);
@@ -473,7 +531,14 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
             if (e.geometry.kind !== "latex" || !e.geometry.numbers) throw new Error("countTo requires LaTeX numeric slots");
             for (const key of Object.keys(action.values ?? {})) if (!Object.hasOwn(e.geometry.numbers,key)) throw new Error(`Unknown numeric slot: ${key}`);
             e.geometry.numbers = { ...e.geometry.numbers, ...clone(action.values ?? {}) };
-          } else Object.assign(e, clone(action.properties ?? {}));
+          } else {
+            const { progress, ...rest } = clone(action.properties ?? {}) as Partial<ElementState> & { progress?: Record<string, number> };
+            if (progress !== undefined) {
+              if (e.geometry.kind !== 'atoms' || !progress || typeof progress !== 'object') throw new Error('progress animations require an s.atoms element');
+              e.geometry = { ...e.geometry, progress: { ...e.geometry.progress, ...progress } };
+            }
+            Object.assign(e, rest);
+          }
         }
       }
       cursor += duration;
@@ -557,6 +622,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
       animate: properties => ({ type: "camera", ids: [], properties }),
       to3D: properties => ({ type: "camera", ids: [], properties: { perspective: 1, yaw: 0.55, pitch: 0.35, ...properties } }),
       to2D: properties => ({ type: "camera", ids: [], properties: { perspective: 0, yaw: 0, pitch: 0, ...properties } }),
+      path: (keys, pathOptions = {}) => ({ type: "camera", ids: [], path: clone(keys), ...(pathOptions.fromCurrent === false ? { fromCurrent: false } : {}) } as AnimationAction),
     },
   };
   // Retained callbacks may calculate property values, but cannot mutate the builder.
@@ -606,5 +672,5 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
   const reactiveBindings = callbacks.map((binding, i) => ({ target: binding.target, ...(binding.slot !== undefined ? { slot: binding.slot } : {}), controls: binding.controls, ...(binding.time ? { time: true as const } : {}), properties: initialUpdates[i].properties }));
   if (callbacks.length) installReactive?.(update);
   const lighting = options.lighting === undefined ? input.previous?.lighting : options.lighting;
-  return { options: { ...(lighting !== undefined ? { lighting: clone(lighting) } : {}), mode, end: options.end ?? "hold", orbit: options.orbit ?? mode === "3d", background: options.background === undefined ? input.palette?.background ?? "BLACK" : options.background, ...(options.audio ? { audio: options.audio } : {}) }, duration: cursor, controls, initial, camera, views: [...views.values()].filter(v => declaredViews.has(v.id) || [...initial, ...lifecycle.flatMap(event => event.elements ?? [])].some(e => e.view === v.id)), lifecycle, tracks, behaviors, bindings, ...(reactiveBindings.length ? { reactiveBindings } : {}), ...(callbacks.some(b => b.time) ? { reactiveTime: 0 } : {}) };
+  return { options: { ...(lighting !== undefined ? { lighting: clone(lighting) } : {}), ...(options.look !== undefined ? { look: clone(options.look) } : {}), mode, end: options.end ?? "hold", orbit: options.orbit ?? mode === "3d", background: options.background === undefined ? input.palette?.background ?? "BLACK" : options.background, ...(options.audio ? { audio: options.audio } : {}) }, duration: cursor, controls, initial, camera, views: [...views.values()].filter(v => declaredViews.has(v.id) || [...initial, ...lifecycle.flatMap(event => event.elements ?? [])].some(e => e.view === v.id)), lifecycle, tracks, behaviors, bindings, ...(reactiveBindings.length ? { reactiveBindings } : {}), ...(callbacks.some(b => b.time) ? { reactiveTime: 0 } : {}) };
 }

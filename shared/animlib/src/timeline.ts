@@ -4,6 +4,8 @@ import { applyBindings } from "./bindings.js";
 import { applyReactiveProperties } from "./reactive.js";
 import {normalizeFocus} from './depth-focus.js';
 import { applyControlHandles } from "./behaviors.js";
+import { evaluateCameraPath } from "./camera-path.js";
+import { applyThermal } from "./thermal.js";
 
 const smoother = (t: number) => t * t * t * (t * (6 * t - 15) + 10);
 const easings: Record<Track["ease"], (t: number) => number> = {
@@ -28,6 +30,13 @@ function interpolate(from: unknown, to: unknown, t: number): unknown {
 }
 
 type TimedEvent = { time: number; index: number; event: Lifecycle } | { time: number; index: number; track: Track };
+// Scenes whose shaders animate from time (atoms) carry it on the frame; others keep their exact frame shape.
+const shaderTime = new WeakMap<Lifecycle[], boolean>();
+function animatesInShader(scene: CompiledScene): boolean {
+  let value = shaderTime.get(scene.lifecycle);
+  if (value === undefined) { value = [...scene.initial, ...scene.lifecycle.flatMap(e => e.elements ?? [])].some(e => e.geometry.kind === 'atoms'); shaderTime.set(scene.lifecycle, value); }
+  return value;
+}
 // Compiled timelines are immutable; reactive updates replace bindings/controls only.
 const timelines = new WeakMap<Track[], { lifecycle: Lifecycle[]; count: number; events: TimedEvent[] }>();
 function timeline(scene: CompiledScene): TimedEvent[] {
@@ -71,6 +80,7 @@ export function evaluateScene(scene: CompiledScene, requestedTime: number, optio
       if (time < track.start + track.duration) {
         if (view) view.cameraAnimated = true; else cameraAnimated = true;
       }
+      if (track.action.path) { Object.assign(targetCamera, evaluateCameraPath(track.action.path, t)); continue; }
       for (const [key, target] of Object.entries(track.action.properties ?? {})) {
         const k = key as keyof CameraState;
         if(k==='focus'){
@@ -100,6 +110,11 @@ export function evaluateScene(scene: CompiledScene, requestedTime: number, optio
         }
         e.geometry = { ...e.geometry, numbers };
       } else for (const [key, target] of Object.entries(track.action.properties ?? {})) {
+        if (key === 'progress') {
+          const begin = from.geometry.progress ?? {}, end = target as Record<string, number>, progress = { ...e.geometry.progress };
+          for (const name of Object.keys(end)) progress[name] = interpolate(begin[name] ?? 0, end[name], t) as number;
+          e.geometry = { ...e.geometry, progress }; continue;
+        }
         const start=key==='viewportOffset'?from.viewportOffset??[0,0]:key==='strokeEnd'?from.strokeEnd??1:key==='strokeStart'||key==='dashOffset'?from[key]??0:from[key as keyof ElementState];
         const value = key === "fill" || key === "stroke" ? palette.interpolate(start as ColorValue, target as ColorValue, t)
           : interpolate(start, target, overshootable.has(key) ? eased : t);
@@ -114,7 +129,8 @@ export function evaluateScene(scene: CompiledScene, requestedTime: number, optio
   applyControlHandles(scene, elements);
   for (const e of elements.values()) {
     palette.validateFrame(e.fill); palette.validateFrame(e.stroke);
+    if (e.thermal) applyThermal(e, time);
   }
-  const frame = { ...(scene.options.lighting !== undefined ? { lighting: structuredClone(scene.options.lighting) } : {}), elements: [...elements.values()], camera, cameraAnimated, views: [...views.values()] };
+  const frame = { ...(scene.options.lighting !== undefined ? { lighting: structuredClone(scene.options.lighting) } : {}), ...(animatesInShader(scene) ? { time } : {}), elements: [...elements.values()], camera, cameraAnimated, views: [...views.values()] };
   return options.bindings === false ? frame : applyBindings(frame, scene.bindings);
 }

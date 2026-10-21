@@ -198,12 +198,18 @@ export function enforceScenePalette(scene: CompiledScene, resolver: PaletteResol
   };
   const element = (e: ElementState) => {
     explanatory(e.geometry);
+    if (e.geometry.color !== undefined) validate(e.geometry.color, `${e.id} atoms color`);
+    for (const [chain, color] of Object.entries(e.geometry.chainColors ?? {})) validate(color, `${e.id} chain ${chain} color`);
+    if (e.geometry.glow && typeof e.geometry.glow === 'object' && e.geometry.glow.color !== undefined) validate(e.geometry.glow.color, `${e.id} glow color`);
     validate(e.fill, `${e.id} fill`); validate(e.stroke, `${e.id} stroke`);
     if (e.geometry.material?.emissive !== undefined) validate(e.geometry.material.emissive, `${e.id} emissive color`);
     if (e.geometry.texture) validate(e.geometry.texture.color, `${e.id} texture color`);
   };
   scene.options.palette = resolver.palette;
   validate(scene.options.background, "Scene background");
+  const look = scene.options.look;
+  if (look && typeof look === 'object') for (const [label, color] of [['Look background', look.background], ['Look fog', look.fog ? look.fog.color : undefined]] as const)
+    if (typeof color === 'string' && !color.startsWith('#')) validate(color as ColorValue, label);
   if (scene.options.lighting && scene.options.lighting !== "studio" && scene.options.lighting.receiver) validate(scene.options.lighting.receiver.fill ?? "GREY_D", "Shadow receiver fill");
   if (typeof scene.options.background !== "string" || (scene.options.background as string) === "none") throw new Error("Scene background requires an opaque Color token");
   scene.initial.forEach(element);

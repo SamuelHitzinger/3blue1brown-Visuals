@@ -27,6 +27,12 @@ export type * from './molecular-backbone-types.js';
 export type * from './molecule-types.js';
 export type { Color, PaletteColor } from "./palette.js";
 export type { SurfaceProps, ParametricSurfaceProps } from "./surface-types.js";
+import type { AtomSourceDescriptor, AtomColorMode, AtomWiggle, AtomInstances } from './molecular-resources.js';
+export type { AtomBuffer, AtomGenerator, AtomSourceDescriptor, AtomColorMode, AtomWiggle, AtomInstances, AtomLevel } from './molecular-resources.js';
+import type { Thermal } from './thermal.js';
+export type { Thermal } from './thermal.js';
+import type { SceneLook } from './look.js';
+export type { SceneLook, LookOptions, LookColor } from './look.js';
 export type { BoxProps, CylinderProps, ConeProps, TorusProps, TubeProps } from "./solid-types.js";
 
 export type Vec2 = [number, number];
@@ -82,7 +88,7 @@ export interface Geometry extends ExplanatoryGeometry {
   asset?: AssetGeometryRef;
   /** Text/LaTeX: default depth tests glyphs; other modes act on the whole label anchor. */
   labelOcclusion?: "depth" | "overlay" | "hide" | "fade";
-  kind: "circle" | "sphere" | "rectangle" | "path" | "line" | "arrow" | "text" | "latex" | "mesh" | "group" | "model";
+  kind: "circle" | "sphere" | "rectangle" | "path" | "line" | "arrow" | "text" | "latex" | "mesh" | "group" | "model" | "atoms";
   model?: ModelReference;
   radius?: number;
   width?: number;
@@ -117,6 +123,30 @@ export interface Geometry extends ExplanatoryGeometry {
   /** Values rendered in fixed-width \\animnum{name} LaTeX slots. */
   numbers?: Record<string, number>;
   numberFormat?: { decimals?: number; digits?: number };
+  /** Text/LaTeX: soft dark halo behind the label (cinematic captions). */
+  glow?: boolean | TextGlow;
+  /** Atoms: prepared source descriptor (asset, registered generator, or small inline fixture). */
+  source?: AtomSourceDescriptor;
+  /** Atoms: world units per Å. */
+  scale?: number;
+  colorBy?: AtomColorMode;
+  /** Atoms: molecule color (colorBy molecule) or carbon color (colorBy element). */
+  color?: PaletteColor;
+  chainColors?: Record<string, PaletteColor>;
+  /** Atoms: 0–0.3 deterministic per-atom brightness variation. */
+  valueJitter?: number;
+  wiggle?: AtomWiggle;
+  instances?: AtomInstances;
+  /** Atoms: named generator controls, animated with element.animate({ progress: { name: value } }). */
+  progress?: Record<string, number>;
+}
+export interface TextGlow {
+  /** Halo color token, default BLACK. */
+  color?: PaletteColor;
+  /** Peak halo opacity 0–1, default 0.55. */
+  opacity?: number;
+  /** Soft falloff width in multiples of the font size, 0.05–2, default 0.6. */
+  radius?: number;
 }
 
 export interface PathStrokeStyle {
@@ -145,6 +175,8 @@ export interface ElementStyle extends PathStrokeStyle {
   billboardOffset?: Position;
   /** Camera-independent translation in fractions of the viewport width/height. */
   viewportOffset?: Vec2;
+  /** Deterministic smooth jitter of absolute scene time (seekable). Not animated. */
+  thermal?: Thermal;
 }
 
 export type ElementProps = Omit<Geometry, "kind"> & ElementStyle;
@@ -165,6 +197,7 @@ export interface ElementState extends PathStrokeStyle {
   billboard?: boolean;
   billboardOffset?: Vec3;
   viewportOffset?: Vec2;
+  thermal?: Thermal;
   /** Region owning this element; omitted for the main scene. */
   view?: string;
   persistent: boolean;
@@ -258,6 +291,8 @@ export interface SceneOptions {
   background?: PaletteColor;
   /** Omitted inherits across handoffs; "studio" resets to the original lighting. */
   lighting?: SceneLighting | "studio";
+  /** Cinematic post stack (SSAO, fog, depth of field, tone mapping, FXAA). Not inherited. */
+  look?: SceneLook;
 }
 
 export interface AnimationAction {
@@ -272,7 +307,11 @@ export interface AnimationAction {
   /** Builder-only: resolved into an equivalent target rotation before compilation. */
   shortest?: boolean;
   values?: Record<string, number>;
+  /** Camera spline keys (camera actions only). The first key is the camera at the track start. */
+  path?: CameraPathKey[];
 }
+/** Partial camera keyframe; omitted fields repeat the previous key. `at` is a 0–1 time fraction. */
+export interface CameraPathKey { target?: Vec3; yaw?: number; pitch?: number; distance?: number; height?: number; perspective?: number; at?: number }
 
 export interface Track {
   start: number;
@@ -331,7 +370,7 @@ export interface Lifecycle {
 }
 
 export interface CompiledScene {
-  options: Required<Omit<SceneOptions, "audio" | "lighting">> & { audio?: string; lighting?: SceneLighting | "studio"; palette?: ColorPalette };
+  options: Required<Omit<SceneOptions, "audio" | "lighting" | "look">> & { audio?: string; lighting?: SceneLighting | "studio"; look?: SceneLook; palette?: ColorPalette };
   duration: number;
   controls: ControlDefinition[];
   initial: ElementState[];
@@ -404,6 +443,8 @@ export type BehaviorFactory = (options: JsonValue | undefined) => Behavior;
 
 export interface Frame {
   lighting?: SceneLighting | "studio";
+  /** Scene-local time, present when shaders animate (atoms wiggle / per-instance thermal). */
+  time?: number;
   elements: ElementState[];
   camera: CameraState;
   cameraAnimated: boolean;
@@ -480,7 +521,7 @@ export interface SceneOverlapSample {
 
 export interface ElementHandle {
   readonly id: string;
-  animate(properties: Omit<ElementStyle, "space" | "billboard" | "billboardOffset" | "strokeProfile" | "castShadow" | "dashArray">): AnimationAction;
+  animate(properties: Omit<ElementStyle, "space" | "billboard" | "billboardOffset" | "strokeProfile" | "castShadow" | "dashArray" | "thermal"> & { progress?: Record<string, number> }): AnimationAction;
   moveTo(position: Position): AnimationAction;
   /** `shortest` turns each angle by its equivalent change within [-PI, PI]. */
   rotateTo(rotation: Position | number, options?: { shortest?: boolean }): AnimationAction;
@@ -518,6 +559,8 @@ export interface SceneContext {
   torus(id: string, props?: TorusProps): ElementHandle;
   tube(id: string, props: TubeProps): ElementHandle;
   molecule(id: string, props: MoleculeProps): ElementHandle;
+  /** Atomic spacefill molecule(s) from a prepared asset, registered generator or small inline fixture. */
+  atoms(id: string, props: AtomsProps): ElementHandle;
   molecularBackbone(id: string, props: MolecularBackboneProps): ElementHandle;
   nucleicDuplex(props: NucleicDuplexProps, opening: number): NucleicDuplexResult;
   nucleicTranscript(props: NucleicTranscriptProps, time: number): NucleicTranscriptResult;
@@ -562,7 +605,25 @@ export interface SceneContext {
     animate(properties: Partial<CameraState>): AnimationAction;
     to3D(properties?: Partial<CameraState>): AnimationAction;
     to2D(properties?: Partial<CameraState>): AnimationAction;
+    /** Smooth spline through keys from the current camera; distance/height interpolate in log space. */
+    path(keys: CameraPathKey[], options?: { fromCurrent?: boolean }): AnimationAction;
   };
+}
+export type AtomsSourceInput =
+  | { asset: string; chains?: string[] }
+  | { generator: string; params?: Record<string, unknown>; version?: number }
+  | { atoms: number[][] };
+export interface AtomsProps extends Pick<ElementStyle, 'position' | 'rotation' | 'opacity' | 'thermal' | 'viewportOffset' | 'castShadow'> {
+  source: AtomsSourceInput;
+  /** World units per Å; default 0.1 (1 world unit = 1 nm). Element scale (animatable) multiplies it. */
+  scale?: number;
+  colorBy?: AtomColorMode;
+  color?: PaletteColor;
+  chainColors?: Record<string, PaletteColor>;
+  valueJitter?: number;
+  wiggle?: Partial<AtomWiggle>;
+  instances?: AtomInstances;
+  progress?: Record<string, number>;
 }
 
 export type ViewContext = Omit<SceneContext, "view">;
@@ -619,6 +680,8 @@ export interface CompileInput {
   previous?: Frame;
   controls?: Record<string, ControlValue>;
   seed?: number;
+  /** Registered atom generator versions (filled by the compiler host from the registry). */
+  atomGenerators?: Record<string, number>;
 }
 
 export type Asset = { kind: "audio"; url: string } | ModelAsset;

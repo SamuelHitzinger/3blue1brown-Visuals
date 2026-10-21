@@ -14,6 +14,10 @@ import type { CameraState, CompileInput, CompiledScene, ControlValue, Diagnostic
 import { mergeReactiveUpdates, validateReactiveBindings } from './reactive.js';
 import {normalizeFocus} from './depth-focus.js';
 import { numberFormat } from './number-format.js';
+import { ATOM_ONLY_FIELDS, validateAtomsGeometry, validateCameraPath, validateProgress, validateTextGlow } from './atoms-validation.js';
+import { ATOM_LIMITS, atomGeneratorVersions } from './molecular-resources.js';
+import { validateThermal } from './thermal.js';
+import { validateLook } from './look.js';
 
 /** Source for a frozen object of self-contained factories, evaluated inside the sandbox. */
 const installed = (factories: Record<string, (...args: never[]) => unknown>): string =>
@@ -24,7 +28,9 @@ export class SceneCompileError extends Error {
 }
 
 const sides: readonly string[] = ['up', 'down', 'left', 'right', 'upLeft', 'upRight', 'downLeft', 'downRight'];
-const kinds = new Set(["circle", "sphere", "rectangle", "path", "line", "arrow", "text", "latex", "mesh", "group", "model"]);
+const kinds = new Set(["circle", "sphere", "rectangle", "path", "line", "arrow", "text", "latex", "mesh", "group", "model", "atoms"]);
+// Generator versions declared by the compiling host (a worker may not host generator modules).
+let declaredGenerators: Record<string, number> = {};
 function check(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
@@ -32,6 +38,9 @@ function number(value: unknown, label: string) { check(typeof value === "number"
 function vec(value: unknown, label: string, size = 3) { check(Array.isArray(value) && value.length === size, `Invalid ${label}`); value.forEach(n => number(n, label)); }
 function geometry(g: Geometry, catalog: AssetDescriptor[] = []) {
   check(g && kinds.has(g.kind), "Invalid geometry kind");
+  if (g.kind === 'atoms') { validateAtomsGeometry(g, catalog, declaredGenerators); return; }
+  check(ATOM_ONLY_FIELDS.every(key => g[key] === undefined), 'Atom properties require atoms geometry');
+  validateTextGlow(g);
   if(g.asset) {
     check(g.kind==='mesh'&&g.vertices===undefined&&g.triangles===undefined&&g.normals===undefined&&g.scalarColors===undefined&&g.uv0===undefined,'Referenced model assets cannot contain inline or deformed geometry');
     catalogPart(g.asset,catalog);
@@ -127,6 +136,8 @@ function element(e: ElementState, catalog: AssetDescriptor[] = []) {
   if (e.billboard !== undefined) check(typeof e.billboard === "boolean", "Invalid billboard flag");
   if (e.billboardOffset !== undefined) vec(e.billboardOffset,"billboard offset");
   if (e.viewportOffset !== undefined) vec(e.viewportOffset,"viewport offset",2);
+  if (e.thermal !== undefined) { validateThermal(e.thermal); check(e.space === "world", "thermal requires world space"); }
+  if (e.geometry.kind === 'atoms') check(e.space === "world" && !e.billboard, "atoms require world space without billboarding");
   check(typeof e.persistent === "boolean", "Invalid persistence flag");
   check(e.morph === undefined, "Active morphs are not valid in compiled starting states");
 }
@@ -139,7 +150,11 @@ function camera(c: CameraState) {
 }
 
 /** Validate the VM boundary: scene code may only return bounded plain animation data. */
-export function validateCompiledScene(scene: CompiledScene, catalog: AssetDescriptor[] = []): void {
+export function validateCompiledScene(scene: CompiledScene, catalog: AssetDescriptor[] = [], generators: Record<string, number> = {}): void {
+  declaredGenerators = generators;
+  try { validateScene(scene, catalog); } finally { declaredGenerators = {}; }
+}
+function validateScene(scene: CompiledScene, catalog: AssetDescriptor[]): void {
   validateAssetCatalog(catalog);
   check(scene && typeof scene === "object", "Source must default-export a scene() definition");
   number(scene.duration, "scene duration"); check(scene.duration >= 0 && scene.duration <= 86400, "Scene duration must be between 0 and 24 hours");
@@ -147,6 +162,7 @@ export function validateCompiledScene(scene: CompiledScene, catalog: AssetDescri
   check(typeof scene.options.orbit === "boolean" && typeof scene.options.background === "string" && scene.options.background.length <= 128, "Invalid scene display options");
   if (scene.options.audio !== undefined) check(typeof scene.options.audio === "string" && scene.options.audio.length <= 256, "Invalid audio asset ID");
   validateLighting(scene.options.lighting);
+  validateLook(scene.options.look);
   camera(scene.camera);
   check(scene.views === undefined || Array.isArray(scene.views) && scene.views.length <= 32, "Invalid or oversized views");
   const viewIds = new Set<string>();
@@ -161,10 +177,11 @@ export function validateCompiledScene(scene: CompiledScene, catalog: AssetDescri
     camera(view.camera);
   }
   const checkView = (e: ElementState) => check(e.view === undefined || typeof e.view === "string" && viewIds.has(e.view), "Element references unknown view");
-  check(Array.isArray(scene.initial) && scene.initial.length <= 2000, "Invalid initial elements"); scene.initial.forEach(e => { element(e,catalog); checkView(e); });
+  check(Array.isArray(scene.initial) && scene.initial.length <= 2000, "Invalid initial elements"); scene.initial.forEach(e => { element(e,catalog); checkView(e); if (e.geometry.kind === 'atoms') instances += (e.geometry.instances?.transforms.length ?? 8) / 8; });
   check(Array.isArray(scene.lifecycle) && scene.lifecycle.length <= 20000, "Invalid lifecycle");
-  let totalPoints = 0;
-  const examine = (e: ElementState) => { element(e,catalog); checkView(e); totalPoints += (e.geometry.kind === 'path' ? validatePath(e.geometry) : e.geometry.points?.length ?? 0) + (e.geometry.asset ? catalogPart(e.geometry.asset,catalog).vertexCount : e.geometry.vertices?.length ?? 0); check(totalPoints <= 100000, "Scene geometry budget exceeded"); };
+  let totalPoints = 0, instances = 0;
+  const examine = (e: ElementState) => { element(e,catalog); checkView(e);
+    if (e.geometry.kind === 'atoms') { instances += (e.geometry.instances?.transforms.length ?? 8) / 8; check(instances <= ATOM_LIMITS.instances, "Scene atoms instance budget exceeded (20,000)"); } totalPoints += (e.geometry.kind === 'path' ? validatePath(e.geometry) : e.geometry.points?.length ?? 0) + (e.geometry.asset ? catalogPart(e.geometry.asset,catalog).vertexCount : e.geometry.vertices?.length ?? 0); check(totalPoints <= 100000, "Scene geometry budget exceeded"); };
   const groupGraph = new Map<string, string[]>();
   for (const e of scene.initial) if (e.geometry.children) groupGraph.set(e.id, e.geometry.children);
   for (const event of scene.lifecycle) {
@@ -301,7 +318,7 @@ export function validateCompiledScene(scene: CompiledScene, catalog: AssetDescri
     checkGroups();
   }
   check(Array.isArray(scene.tracks) && scene.tracks.length <= 10000, "Invalid animation tracks");
-  const animatedKeys = new Set(["position", "rotation", "scale", "opacity", "fill", "stroke", "strokeWidth", "viewportOffset", "strokeStart", "strokeEnd", "dashOffset"]);
+  const animatedKeys = new Set(["position", "rotation", "scale", "opacity", "fill", "stroke", "strokeWidth", "viewportOffset", "strokeStart", "strokeEnd", "dashOffset", "progress"]);
   for (const track of scene.tracks) {
     number(track.start, "track start"); number(track.duration, "track duration");
     check(track.start >= 0 && track.duration >= 0 && track.start + track.duration <= scene.duration + 1e-6, "Track outside scene duration");
@@ -312,6 +329,7 @@ export function validateCompiledScene(scene: CompiledScene, catalog: AssetDescri
       check(a.view === undefined || typeof a.view === "string" && viewIds.has(a.view), "Camera references unknown view");
       camera(track.cameraFrom!);
       check(Object.keys(a.properties ?? {}).every(key => ["yaw", "pitch", "height", "distance", "perspective", "target", "focus"].includes(key)), "Unknown camera property");
+      if (a.path !== undefined) validateCameraPath(a.path, a.properties as Record<string, unknown>);
       camera({ ...track.cameraFrom!, ...a.properties });
       const before=normalizeFocus(track.cameraFrom?.focus),after=normalizeFocus((a.properties as Partial<CameraState>)?.focus);
       if(track.duration>0&&before&&after)check(before.samples===after.samples,'Focus samples cannot change during an animation; use a zero-duration camera change.');
@@ -333,7 +351,12 @@ export function validateCompiledScene(scene: CompiledScene, catalog: AssetDescri
           geometry({ ...from.geometry, numbers: { ...from.geometry.numbers, ...a.values } },catalog);
         } else {
           check(Object.keys(a.properties ?? {}).every(key => animatedKeys.has(key)), "Unknown animatable property");
-          element({ ...from, ...a.properties } as ElementState,catalog);
+          const { progress, ...properties } = (a.properties ?? {}) as Partial<ElementState> & { progress?: unknown };
+          if (progress !== undefined) {
+            check(from.geometry.kind === 'atoms', 'progress animations require atoms'); validateProgress(progress);
+            geometry({ ...from.geometry, progress: { ...from.geometry.progress, ...progress } }, catalog);
+          }
+          element({ ...from, ...properties } as ElementState,catalog);
         }
       }
     }
@@ -367,7 +390,9 @@ export async function createSceneProgram(source: string, input: CompileInput = {
     for (const m of Object.values(input.models ?? {})) validateModelMetadata(m);
     const resolver = paletteResolver(input.palette);
     validateAssetCatalog(input.assetCatalog);
-    input = { ...input, assetCatalog: structuredClone(input.assetCatalog ?? []), models: structuredClone(input.models ?? {}), palette: resolver.palette };
+    const generators = { ...(input.atomGenerators ?? {}), ...atomGeneratorVersions() };
+    check(Object.keys(generators).length <= 256 && Object.entries(generators).every(([name, version]) => /^[a-z][a-z0-9-]{0,63}$/.test(name) && Number.isInteger(version)), "Invalid atom generator declarations");
+    input = { ...input, assetCatalog: structuredClone(input.assetCatalog ?? []), models: structuredClone(input.models ?? {}), palette: resolver.palette, atomGenerators: generators };
     check(typeof source === "string" && source.length <= 256000, "Scene source limit exceeded (256 KB)");
     const ast = parse(source, { ecmaVersion: "latest", sourceType: "module", locations: true });
     const exports = ast.body.filter(node => node.type === "ExportDefaultDeclaration");
@@ -417,7 +442,7 @@ export async function createSceneProgram(source: string, input: CompileInput = {
     const json = execute("JSON.stringify(globalThis.__animlibResult)", "result.js");
     check(json && json.length <= 8 * 1024 * 1024, "Invalid or oversized compiled scene");
     const compiled = JSON.parse(json) as CompiledScene;
-    validateCompiledScene(compiled,input.assetCatalog);
+    validateCompiledScene(compiled,input.assetCatalog,input.atomGenerators);
     const verifyModel = (g: Geometry) => {
       if (g.kind !== 'model') return;
       const reference = g.model!, metadata = input.models?.[reference.asset];
