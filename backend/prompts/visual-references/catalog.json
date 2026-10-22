@@ -956,79 +956,69 @@
           "mimeType": "image/jpeg"
         },
         {
-          "id": "dna-repair-0044",
-          "file": "frames/dna-repair-0044.jpg",
-          "title": "DNA Break Repair by Homologous Recombination (2024) Drew Berry wehi.tv",
-          "creator": "Drew Berry / WEHI",
           "topics": [
-            "molecular biology",
-            "DNA repair",
-            "homologous recombination",
-            "molecular machines"
+            "molecular mechanism",
+            "DNA",
+            "protein",
+            "atomic structure",
+            "crowded cell"
           ],
-          "operation": "Focus hierarchy within complex environment",
           "dimension": "3d",
-          "sourceURL": "https://www.youtube.com/watch?v=Xe-83tBcxhs&t=44s",
-          "timestampSec": 44,
-          "purpose": "Use saturation, brightness and depth to isolate active participants without losing environment. Zoom to exact change; label action rather than presenting detached explanatory paragraph. Return to wider context after local operation so learner can locate consequence within system.",
-          "observed": "Bright orange DNA runs into blue molecular complex; background molecular material remains dark and subdued.",
+          "timestampSec": null,
+          "sourceType": "engine-render",
+          "creator": "animlib",
+          "id": "engine-dna-opening",
+          "file": "frames/engine-dna-opening.jpg",
+          "mimeType": "image/jpeg",
+          "operation": "strand separation in context",
+          "purpose": "Atom-resolved DNA colored by strand opens locally while a dim, fogged, defocused crowd frames it; the focal change stays sharp and saturated.",
           "limitations": [
-            "Do not equate visual realism with explanation. Establish each actor, interaction and consequence before adding detail.",
-            "Rich molecular detail is useful only when task needs it; scaffold each actor and simplify context for novices.",
-            "These samples establish visual operations, not correctness or comprehension of whole molecular sequence."
-          ],
-          "sourceType": "video-frame",
-          "mimeType": "image/jpeg"
+            "Idealized B-DNA geometry",
+            "Anonymous procedural crowd molecules"
+          ]
         },
         {
-          "id": "dna-repair-0151",
-          "file": "frames/dna-repair-0151.jpg",
-          "title": "DNA Break Repair by Homologous Recombination (2024) Drew Berry wehi.tv",
-          "creator": "Drew Berry / WEHI",
           "topics": [
-            "molecular biology",
-            "DNA repair",
-            "homologous recombination",
-            "molecular machines"
+            "molecular mechanism",
+            "DNA",
+            "protein",
+            "atomic structure",
+            "crowded cell"
           ],
-          "operation": "Local action close-up",
           "dimension": "3d",
-          "sourceURL": "https://www.youtube.com/watch?v=Xe-83tBcxhs&t=111s",
-          "timestampSec": 111,
-          "purpose": "Use saturation, brightness and depth to isolate active participants without losing environment. Zoom to exact change; label action rather than presenting detached explanatory paragraph. Return to wider context after local operation so learner can locate consequence within system.",
-          "observed": "Close DNA junction is shown with consistent colored substructures and brief action label describing unwinding.",
+          "timestampSec": null,
+          "sourceType": "engine-render",
+          "creator": "animlib",
+          "id": "engine-protein-docking",
+          "file": "frames/engine-protein-docking.jpg",
+          "mimeType": "image/jpeg",
+          "operation": "protein docking on DNA",
+          "purpose": "A protein settles onto a groove of atomic DNA; identity colors separate partners and contact shading shows the interface.",
           "limitations": [
-            "Do not equate visual realism with explanation. Establish each actor, interaction and consequence before adding detail.",
-            "Rich molecular detail is useful only when task needs it; scaffold each actor and simplify context for novices.",
-            "These samples establish visual operations, not correctness or comprehension of whole molecular sequence."
-          ],
-          "sourceType": "video-frame",
-          "mimeType": "image/jpeg"
+            "Placeholder protein shape, not a named structure"
+          ]
         },
         {
-          "id": "dna-repair-0236",
-          "file": "frames/dna-repair-0236.jpg",
-          "title": "DNA Break Repair by Homologous Recombination (2024) Drew Berry wehi.tv",
-          "creator": "Drew Berry / WEHI",
           "topics": [
-            "molecular biology",
-            "DNA repair",
-            "homologous recombination",
-            "molecular machines"
+            "molecular mechanism",
+            "DNA",
+            "protein",
+            "atomic structure",
+            "crowded cell"
           ],
-          "operation": "Return from detail to connected system",
           "dimension": "3d",
-          "sourceURL": "https://www.youtube.com/watch?v=Xe-83tBcxhs&t=156s",
-          "timestampSec": 156,
-          "purpose": "Use saturation, brightness and depth to isolate active participants without losing environment. Zoom to exact change; label action rather than presenting detached explanatory paragraph. Return to wider context after local operation so learner can locate consequence within system.",
-          "observed": "Two DNA strands and several distinctly colored complexes appear together; strand path connects regions.",
+          "timestampSec": null,
+          "sourceType": "engine-render",
+          "creator": "animlib",
+          "id": "engine-filament-assembly",
+          "file": "frames/engine-filament-assembly.jpg",
+          "mimeType": "image/jpeg",
+          "operation": "helical filament assembly",
+          "purpose": "Identical subunits join a helical filament one at a time along an axis, read as a continuous growing structure.",
           "limitations": [
-            "Do not equate visual realism with explanation. Establish each actor, interaction and consequence before adding detail.",
-            "Rich molecular detail is useful only when task needs it; scaffold each actor and simplify context for novices.",
-            "These samples establish visual operations, not correctness or comprehension of whole molecular sequence."
-          ],
-          "sourceType": "video-frame",
-          "mimeType": "image/jpeg"
+            "Placeholder subunit shape",
+            "Helical parameters illustrative"
+          ]
         }
       ]
     }

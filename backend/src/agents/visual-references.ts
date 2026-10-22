@@ -10,8 +10,9 @@ export type StyleFamilyId = typeof STYLE_FAMILIES[number];
 export interface VisualReference {
   id: string; file: string; mimeType: 'image/jpeg' | 'image/png'; topics: string[];
   operation: string; dimension: '2d' | '3d' | '4d-projection' | '4d-slice';
-  sourceURL: string; timestampSec: number | null; purpose: string; limitations: string[];
-  sourceType: 'video-frame' | 'official-lesson-image'; assetURL?: string; creator?: string;
+  sourceURL?: string; timestampSec: number | null; purpose: string; limitations: string[];
+  /** engine-render: an original frame rendered by animlib (scene source beside the catalog in engine/). */
+  sourceType: 'video-frame' | 'official-lesson-image' | 'engine-render'; assetURL?: string; creator?: string;
 }
 export interface StyleFamily {
   id: StyleFamilyId; label: string; summary: string; routingTerms: string[];
@@ -43,10 +44,10 @@ export function parseVisualReferenceCatalog(value: unknown): VisualReferenceCata
         || !['image/jpeg', 'image/png'].includes(ref.mimeType) || !strings(ref.topics)
         || !text(ref.operation) || !text(ref.purpose) || !strings(ref.limitations)
         || !['2d', '3d', '4d-projection', '4d-slice'].includes(ref.dimension)
-        || !['video-frame', 'official-lesson-image'].includes(ref.sourceType)
-        || !(ref.timestampSec === null && ref.sourceType === 'official-lesson-image'
+        || !['video-frame', 'official-lesson-image', 'engine-render'].includes(ref.sourceType)
+        || !(ref.timestampSec === null && ref.sourceType !== 'video-frame'
           || typeof ref.timestampSec === 'number' && Number.isFinite(ref.timestampSec) && ref.timestampSec >= 0)
-        || !/^https:\/\//.test(ref.sourceURL)) {
+        || !(ref.sourceType === 'engine-render' ? ref.sourceURL === undefined : /^https:\/\//.test(ref.sourceURL ?? ''))) {
         throw new Error('Invalid or duplicate visual reference metadata.');
       }
       ids.add(ref.id); files.add(ref.file);
@@ -177,7 +178,7 @@ export function styleInstructions(packet: StylePacket): string {
     '## Context-selected visual references',
     'These reference images demonstrate instructional visual operations, not source facts, scene frames, copied layouts, or proof of good pacing. Source problem images remain authoritative for subject facts. Preserve the understanding-first plan: explain each mental step before notation; duration follows necessary content. Choose spatial views when spatial relationships carry the inference; do not turn every topic into a graph. For 4D and higher dimensions explicitly label the projection or slice and what it hides or distorts. Never claim a literal view of 4D space.',
     packet.families.length ? packet.families.map(f => `### ${f.id}\n${f.instructions}`).join('\n\n') : 'No matching style family. Design from the learner and required observation; do not impose an unrelated default template.',
-    ...packet.references.map(ref => `Reference ${ref.id} (${ref.familyId}; ${ref.dimension}): ${ref.purpose}. Operation: ${ref.operation}. Limits: ${ref.limitations.join('; ')}. Source: ${ref.sourceURL}${ref.timestampSec === null ? ' (official lesson image; no video timestamp)' : ` at ${ref.timestampSec}s`}.`),
+    ...packet.references.map(ref => `Reference ${ref.id} (${ref.familyId}; ${ref.dimension}): ${ref.purpose}. Operation: ${ref.operation}. Limits: ${ref.limitations.join('; ')}. ${ref.sourceType === 'engine-render' ? 'Rendered by this engine.' : `Source: ${ref.sourceURL}${ref.timestampSec === null ? ' (official lesson image; no video timestamp)' : ` at ${ref.timestampSec}s`}.`}`),
   ].join('\n\n');
 }
 

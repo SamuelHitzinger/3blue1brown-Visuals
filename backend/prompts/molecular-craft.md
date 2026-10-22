@@ -1,10 +1,21 @@
 # Molecular scene craft
 
-For molecular geometry, use verified coordinates and topology or suitable published assets. Preserve identity, sequence, connectivity, stereochemistry, units, and scientifically justified conformation through motion. At atomic resolution preserve element colors: C gray, H white, N blue, O red, S yellow, P orange. Uniform material fills must not hide imported atom colors; mild identity tints must leave elements recognizable. A reaction changes the appropriate bonds or atom mapping, not just labels/colors. Never invent coordinates, provenance, or a substitute protein. Use publish_model for required preparation when available.
+Build molecular scenes as molecular cinema with `molecularStage` (reference §14.10) and atomic spacefill (§14.9). Avoid schematic ladders, thin traces and flat backdrops where the plan calls for real molecules.
 
-Implement the plan's molecular representation choice, preserving its evidence. Keep detailed whole-complex geometry when arrangement matters; focus or hide named parts when they obscure the current inference. Use same-source envelopes for outer shape, residue traces/beads for chain organization, and local atoms/sticks for supported chemistry. Do not substitute bundled crambin for another molecule or replace distinctive structure with a generic blob. Residue beads are not atoms; smoothed envelopes are schematic; traces cannot establish exact surface contact; sticks without encoded bond order cannot establish bond order.
+## Build
 
-Before an observation cue, check that the target itself is distinguishable at delivery size. If whole-complex detail hides it, reduce nonessential foreground opacity or open a linked close-up while preserving the relevant context and coordinates. Changing viewpoint repeatedly or adding a leader into an opaque mass does not establish visibility.
+- **Real structures:** prepare each named molecule with `publish_model` (`pdbId`, `representation: "atoms"`, `assembly`/`pdbChains` as needed) and place it with `st.structure(id, { asset })`, using the returned asset ID and chain IDs. Never substitute an unrelated protein. Anonymous `st.blob` molecules are background or placeholders only.
+- **DNA:** use `st.dna` along a smooth path. Express opening, single strands, strand invasion and junctions through `segments`, `invasion` and `topology`, and animate them with `dna.open`, `dna.invade` or `h.progress`. Use `representation: 'rope'` or `st.chromatin` for far views.
+- **Assemblies:** use `st.filament` and `filament.assemble(n)` so subunits arrive one by one, with no popping.
+- **Coloring:** color by identity (`colorBy: 'molecule'` or `'chain'`) with one saturated hue per participant, consistent with the plan's entity colors. Use `colorBy: 'element'` only where the plan makes chemistry the point.
 
-Map overview and focus through the same identities and coordinate frame. Prefer selecting parts of one published model; if separate assets have different origins, align their source frames before overlay. Keep enough context to show where a close-up came from and offer meaningful inspection without requiring interaction for the explanation. Use supplied molecular landmarks for attached labels or camera targets, applying model transforms once; these sites are not inferred active sites. A representation transition reveals different information about one structure, not measured folding or processive motion.
+## Stage
 
+- **Atmosphere:** keep the stage's default look (contact shading, fog, depth of field) and crowd unless the plan needs otherwise. The focal participants sit near the camera target, sharp and saturated; the crowd stays behind them, dim and defocused.
+- **Camera:** move it continuously and gently (`s.camera.path`, `st.camera.focus`). Establish location wide, push in to the focal event, and pull back to show the consequence. Cross scales with one continuous move, not cuts.
+- **Motion:** participants approach, orient, dock and settle (`h.approach`, `h.dock`), then release or carry on. Keep gentle thermal motion on. Stage one focal event at a time, and hold each result before the next.
+- **Labels:** a few words with `glow: true`, beside the referent, appearing as the narration names it and leaving afterwards. No disclaimers, accession codes, representation notes or gesture hints on screen.
+
+## Check
+
+Before an observation cue, make sure its target is visible at delivery size: frame it with the camera, thin the crowd (`crowd: { density }`) or open a close-up. Keep molecular coordinates unchanged. Keep `previousFrame` continuity: carried molecules keep their IDs, poses and colors across scenes.

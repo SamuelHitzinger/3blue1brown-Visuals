@@ -179,7 +179,8 @@ function validateLevel(level: AtomLevel, label: string): void {
   check(level.positions instanceof Float32Array && level.positions.length === 3 * n, `${label} positions must be a Float32Array of 3n`);
   check(level.radii instanceof Float32Array && level.radii.length === n, `${label} radii must be a Float32Array of n`);
   check(level.colors instanceof Uint8Array && level.colors.length === 4 * n, `${label} colors must be a Uint8Array of 4n`);
-  for (let i = 0; i < n; i++) check(level.radii[i] > 0 && level.radii[i] <= 50, `${label} radius ${i} is out of range`);
+  // Radius 0 hides an atom (e.g. a filament subunit not yet assembled); its impostor rasterizes nothing.
+  for (let i = 0; i < n; i++) check(level.radii[i] >= 0 && level.radii[i] <= 50, `${label} radius ${i} is out of range`);
 }
 /** Generator outputs are host code but still validated: renderers index these arrays directly. */
 export function validateAtomBuffer(buffer: AtomBuffer, label = 'atom buffer'): AtomBuffer {

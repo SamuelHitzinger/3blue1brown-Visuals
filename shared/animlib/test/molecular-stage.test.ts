@@ -38,7 +38,7 @@ describe('molecular stage facade', () => {
   it('emits contract atoms descriptors with good defaults', () => {
     const { m } = exampleScene(stage);
     const dna = m.atoms.find(a => a.id === 'dna')!;
-    expect(dna.props.source).toMatchObject({ type: 'generator', name: 'dna', version: 1 });
+    expect(dna.props.source).toMatchObject({ generator: 'dna', version: 1 });
     expect(() => validateDnaParams(dna.props.source.params)).not.toThrow();
     expect(dna.props).toMatchObject({ scale: 0.1, colorBy: 'molecule', valueJitter: 0, progress: { opening: 0 } });
     expect(dna.props.thermal).toMatchObject({ frequency: 0.3 });
@@ -66,7 +66,8 @@ describe('molecular stage facade', () => {
     for (const c of m.atoms.filter(a => a.id.startsWith('crowd-'))) {
       const t = c.props.instances.transforms, center = c.props.position;
       for (let i = 0; i < t.length; i += 8) {
-        const world = [center[0] + t[i] * st.scale, center[1] + t[i + 1] * st.scale, center[2] + t[i + 2] * st.scale];
+        // Instance translations are element-local world units.
+        const world = [center[0] + t[i], center[1] + t[i + 1], center[2] + t[i + 2]];
         // Distance to the DNA axis (straight along x through the origin at t = 0).
         if (Math.abs(world[0]) < dnaG.model.basePairs * 3.38 * 0.05) expect(Math.hypot(world[1], world[2])).toBeGreaterThan(1.6 + 2.5 - 1e-6);
       }
@@ -158,13 +159,13 @@ describe('molecular stage facade', () => {
     for (let t = 0; t <= 5; t += 0.05) expect(Math.hypot(...cb(t).position)).toBeGreaterThan((40 + 23) * 0.1 - 1e-6);
     expect(Math.hypot(...cb(5).position)).toBeCloseTo((40 + 23 + 10) * 0.1, 6);
     expect(m.atoms[0].props.thermal).toBeUndefined();
-    expect(m.atoms[0].props.source).toEqual({ type: 'asset', ref: 'atoms:example' });
+    expect(m.atoms[0].props.source).toEqual({ asset: 'atoms:example' });
   });
 
   it('fits the crowd around chromatin and junction protagonists', () => {
     const m = mockScene();
     const st = stage(m.s, { crowd: { density: 0.1, seed: 2 } });
-    expect(st.look).toMatchObject({ background: '#0a1430', fog: { color: '#0a1430' } });
+    expect(st.look).toMatchObject({ background: '#071226', fog: { color: '#071226' }, depthOfField: { maxBlur: 0.014 } });
     st.chromatin('fibre', { nucleosomes: 6, arrangement: 'string' });
     st.dna('hj', { topology: 'junction', junction: { arms: [[1, 0, 0], [0, 1, 0], [-1, 0, 0], [0, -1, 0]].map(d => ({ direction: d, basePairs: 20 })) }, position: [0, 60, 0] });
     st.wait(1);
@@ -173,7 +174,7 @@ describe('molecular stage facade', () => {
     for (const c of crowd) {
       const t = c.props.instances.transforms;
       for (let i = 0; i < t.length; i += 8) {
-        const w = [c.props.position[0] + t[i] * 0.1, c.props.position[1] + t[i + 1] * 0.1, c.props.position[2] + t[i + 2] * 0.1];
+        const w = [c.props.position[0] + t[i], c.props.position[1] + t[i + 1], c.props.position[2] + t[i + 2]];
         if (Math.abs(w[0]) < 30) expect(Math.hypot(w[1], w[2])).toBeGreaterThan(10);        // fibre radius ~10.5 nm
         expect(Math.hypot(w[0], w[1] - 60, w[2])).toBeGreaterThan(2.4 - 1e-6);            // junction centre
       }

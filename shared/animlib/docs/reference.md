@@ -1533,6 +1533,64 @@ export default scene({ mode: '3d', look: 'cinematic' }, s => {
 - Composition: one or two focused hero molecules near the camera target, a
   dense dim crowd behind (fog and blur do the dimming), continuous gentle camera
   motion (`s.camera.path`), labels with `glow`.
+
+### 14.10 Molecular stage (recommended for molecular scenes)
+
+`molecularStage(s, options)` builds whole molecular shots from a few calls: it
+sets the cinematic look, fills a crowded background behind the subject, adds
+gentle thermal motion, and choreographs approach, docking and assembly.
+
+```js scene
+export default scene({ mode: '3d' }, s => {
+  const st = molecularStage(s, { scale: 0.1, camera: { distance: 22, yaw: 0.3, pitch: 0.15 } });
+  const dna = st.dna('dna', { path: [[-140, 0, 0], [0, 12, -10], [140, 0, 0]], basePairs: 80,
+    segments: [{ from: 36, to: 48, state: 'open' }] });
+  const enzyme = st.blob('enzyme', { radius: 28, seed: 4, color: Color.PURPLE, position: [6, 9, 5] });
+  s.text('label', { text: 'Opening the helix', glow: true, position: [0, 4, 0], billboard: true, opacity: 0 });
+  st.play([enzyme.approach(dna, { gap: 6 })], { duration: 2 });
+  st.play([enzyme.dock(dna, { site: { basePair: 42, groove: 'major' } })], { duration: 1.5 });
+  st.play([dna.open(1)], { duration: 2 });
+  st.wait(1);
+});
+```
+
+- Units: positions and the camera are world units (1 = 1 nm at `scale` 0.1);
+  molecular sizes, paths and sites are Å.
+- `molecularStage(s, { scale, look ('navy' default, or a look object), crowd
+  ({ density 0.15, palette, seed, species, volume } | false), camera ({ target,
+  distance, yaw, pitch }), thermal })`. The crowd is created automatically
+  before time first advances and keeps clear of everything on stage and of the
+  space between the camera and the subject.
+- Helpers (each returns a handle):
+  - `st.structure(id, { asset, chains, colorBy, color, chainColors, position,
+    rotation, sites: { name: { position, normal, up } } })` — a real structure
+    prepared with `publish_model` (`representation: 'atoms'`); use the returned
+    id as `asset` and its chain IDs.
+  - `st.dna(id, { path, basePairs | length, sequence, segments: [{ from, to,
+    state: 'paired' | 'open' | 'single' }], invasion: { from, to, path },
+    topology: 'duplex' | 'junction', junction, representation: 'atoms' | 'rope',
+    colors, position, rotation })` — idealized atomic B-DNA along a curve with a
+    strand graph (opening, single strands, strand invasion, 4-way junctions).
+  - `st.chromatin(id, { nucleosomes, linker, arrangement: 'string' | 'zigzag' |
+    'solenoid', path, representation })` — nucleosomes on linker DNA, for far
+    shots.
+  - `st.filament(id, { subunit: { asset } | { blob: { radius } }, count, rise,
+    twist, radius, axis, assembled, palette })` — a helical assembly.
+  - `st.blob(id, { radius | atoms, seed, color })` — anonymous placeholder
+    molecules only, never a named protein.
+- Advance time only with `st.play([...], { duration, ease })` and `st.wait(sec)`
+  (they also accept ordinary engine actions).
+- Actions (one motion per element per `play`): `h.approach(target | [x, y, z],
+  { gap })`, `h.moveTo(p)`, `h.dock(partner, { site, ownSite, attach })`,
+  `h.attachTo(p)`, `h.detach()`, `h.release({ distance, direction })`,
+  `h.wander({ amplitude })`. Docked elements follow their partner.
+- Sites: `'name'` | `{ position, normal }` | `{ basePair, groove: 'major' |
+  'minor' }` | `{ subunit }`.
+- Progress: `dna.open(1)`, `dna.close()`, `dna.invade(1)`, `filament.assemble(n)`
+  (use `ease: 'linear'`), `h.progress({ key: v })`.
+- Queries: `h.pose(t)`, `h.site(spec)`, `dna.anchor(bp)`, `filament.subunit(i)`,
+  `st.camera.focus(h, { distance, yaw, pitch })`.
+- All motion is deterministic and seekable.
 <!-- /family -->
 
 ## 15. Audio

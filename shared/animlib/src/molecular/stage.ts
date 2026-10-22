@@ -316,7 +316,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const subunitRadius = o.subunitRadius ?? params.subunit?.blob?.radius ?? 22;
       const axis = params.axis?.map((p: any, i: number) => vec(p, `${id}.axis[${i}]`)) ?? [[-rise * (count - 1) / 2, 0, 0], [rise * (count - 1) / 2 + 1e-3, 0, 0]];
       const spec = { axis, curve: params.curve, count, rise, twist: params.twist ?? 60, radius: params.radius ?? 30, subunitRotation: params.subunitRotation, phase: params.phase };
-      const props: AnyRecord = { source: generator('helical-assembly', { seed: hashId(id) % 100000, ...params }), colorBy: 'molecule', valueJitter: 0, progress: { assembled: o.assembled ?? count }, wiggle: o.wiggle ?? { amplitude: 0.3, frequency: 0.1, speed: 0.5 } };
+      const props: AnyRecord = { source: generator('helical-assembly', { seed: hashId(id) % 100000, ...params, radius: spec.radius }), colorBy: 'molecule', valueJitter: 0, progress: { assembled: o.assembled ?? count }, wiggle: o.wiggle ?? { amplitude: 0.3, frequency: 0.1, speed: 0.5 } };
       const thermal = thermalFor(id, { rotation: 0.2 }, o.thermal); if (thermal) props.thermal = thermal;
       const el = createElement(id, 'filament', props, o, (spec.radius + subunitRadius) * 1.1, { filament: { spec, subunitRadius } });
       el.clearance = () => {
@@ -353,6 +353,19 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         const id = `crowd-${i}`;
         const size = sp.size ?? 28, radius = sp.asset ? (sp.radius ?? 35) : size * (CROWD_EXTENT[sp.shape ?? 'globular'] ?? 1.3);
         const placed = kit.placeCrowd({ halfExtents: kit.scale(half, 1 / scale), instanceRadius: radius, density: density * (sp.weight ?? 1) / totalWeight, clear: clearLocal, seed: crowdSeed * 31 + i, maxCount: cfg.maxPerSpecies ?? 1500 });
+        // Keep the space between the camera and the subject clear: the crowd frames the action, never blocks it.
+        if (options.camera) {
+          const c = options.camera, t = c.target ? cameraTarget(c.target) : [0, 0, 0] as KVec3, d = c.distance ?? 40, p = c.pitch ?? 0.2, y = c.yaw ?? 0.5;
+          const eye: KVec3 = [t[0] + d * Math.cos(p) * Math.sin(y), t[1] - d * Math.sin(p), t[2] + d * Math.cos(p) * Math.cos(y)];
+          const dir = kit.scale(kit.sub(t, eye), 1 / d), keepT: number[] = [], keepS: number[] = [];
+          for (let k = 0; k < placed.count; k++) {
+            const w = kit.add(center, kit.scale(placed.transforms.slice(8 * k, 8 * k + 3) as KVec3, scale));
+            const along = (w[0] - eye[0]) * dir[0] + (w[1] - eye[1]) * dir[1] + (w[2] - eye[2]) * dir[2];
+            if (along < 0.85 * d - radius * scale) continue;
+            keepT.push(...placed.transforms.slice(8 * k, 8 * k + 8)); keepS.push(placed.seeds[k]);
+          }
+          placed.transforms = keepT; placed.seeds = keepS; placed.count = keepS.length;
+        }
         if (!placed.count) return;
         const color = sp.color ?? palette[i % palette.length];
         const source = sp.asset ? { asset: sp.asset, ...(sp.chains ? { chains: sp.chains } : {}) } : generator('crowd-species', { shape: sp.shape ?? 'globular', size, seed: crowdSeed * 131 + i, color });
