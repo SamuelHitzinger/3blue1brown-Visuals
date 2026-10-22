@@ -149,18 +149,28 @@ export function decodeAtomsAsset(bytes: Uint8Array, identity?: string): DecodedA
 }
 /** Small header-derived descriptor for VM catalogs. Chain bounds let scenes size filtered sources. */
 export function atomsAssetChains(decoded: DecodedAtoms): { id: string; name?: string; kind: string; atomCount: number; bounds: Bounds3D }[] {
+  // One pass over the atoms accumulates every chain's count and sphere bounds (6 floats per chain).
+  const chains = decoded.chainIds.length, counts = new Uint32Array(chains), box = new Float64Array(6 * chains);
+  for (let c = 0; c < chains; c++) box.set([Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity], 6 * c);
+  const { positions, radii } = decoded;
+  for (let i = 0; i < decoded.count; i++) {
+    const c = decoded.chains[i], o = 6 * c, r = radii[i];
+    counts[c]++;
+    for (let a = 0; a < 3; a++) {
+      const v = positions[3 * i + a];
+      check(Number.isFinite(v) && Math.abs(v) <= 1e6, `atom ${i} position is not finite`);
+      if (v - r < box[o + a]) box[o + a] = v - r; if (v + r > box[o + 3 + a]) box[o + 3 + a] = v + r;
+    }
+  }
   return decoded.chainIds.map((id, index) => {
-    const mask = new Uint8Array(decoded.count); let count = 0;
-    for (let i = 0; i < decoded.count; i++) if (decoded.chains[i] === index) { mask[i] = 1; count++; }
-    const bounds = computeAtomBounds(decoded.positions, decoded.radii, decoded.count, mask);
+    const o = 6 * index, bounds: Bounds3D = counts[index] ? { min: [box[o], box[o + 1], box[o + 2]], max: [box[o + 3], box[o + 4], box[o + 5]] } : { min: [0, 0, 0], max: [0, 0, 0] };
     const info = decoded.header.chains[index];
-    return { id, ...(info.name ? { name: String(info.name).slice(0, 128) } : {}), kind: info.kind, atomCount: count, bounds };
+    return { id, ...(info.name ? { name: String(info.name).slice(0, 128) } : {}), kind: info.kind, atomCount: counts[index], bounds };
   });
 }
-export function computeAtomBounds(positions: Float32Array, radii: Float32Array, count: number, mask?: Uint8Array): Bounds3D {
+export function computeAtomBounds(positions: Float32Array, radii: Float32Array, count: number): Bounds3D {
   const min: Vec3 = [Infinity, Infinity, Infinity], max: Vec3 = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < count; i++) {
-    if (mask && !mask[i]) continue;
     const r = radii[i];
     for (let a = 0; a < 3; a++) {
       const v = positions[3 * i + a];

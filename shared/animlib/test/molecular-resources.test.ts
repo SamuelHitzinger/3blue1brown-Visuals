@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { clearAtomCaches, decodeAtomsAsset, prepareAtomSource, prepareAtomSourceSync, registerAtomGenerator, registerAtomTestFixtures, fixtureAtomBuffer,
-  validateAtomGenerator, atomGeneratorVersions, computeAtomBounds, quantizeProgress, progressNeighbours } from '../src/molecular-resources.js';
+  validateAtomGenerator, atomGeneratorVersions, computeAtomBounds, quantizeProgress, progressNeighbours, atomsAssetChains } from '../src/molecular-resources.js';
 import { AtomStore, collectAtomFrame, prepareSceneAtoms, INSTANCE_FLOATS } from '../src/atom-render.js';
 import { createAssetRegistry } from '../src/asset-registry.js';
 import { SceneAssets } from '../src/scene-assets.js';
@@ -20,6 +20,21 @@ describe('AATM decoding', () => {
     expect([...atoms.chains]).toEqual([0, 0, 1, 1]); expect([...atoms.elements]).toEqual([0, 1, 2, 3]); expect([...atoms.groups]).toEqual([1, 1, 2, 3]);
     expect(atoms.radii[1]).toBeCloseTo(1.74); expect(atoms.bounds.min[0]).toBeCloseTo(-1.9); expect(atoms.bounds.max[0]).toBeCloseTo(14.02);
     expect(atoms.header.provenance?.accession).toBe('TEST');
+  });
+  it('builds the chain catalog in one pass over the atoms', () => {
+    const chains = Array.from({ length: 40 }, (_, c) => ({ id: `C${c}`, name: `Chain ${c}`, entity: '1', kind: 'protein' as const }));
+    const decoded = decodeAtomsAsset(encodeAATM(Array.from({ length: 400 }, (_, i) => ({ position: [i % 7, Math.floor(i / 10), (i * 13) % 5] as [number, number, number], chain: Math.floor(i / 10), radius: 1 + (i % 3) * 0.3 })), chains));
+    let reads = 0;
+    const counted = new Proxy(decoded.chains, { get: (target, key) => { if (typeof key === 'string' && /^\d+$/.test(key)) reads++; const v = Reflect.get(target, key); return typeof v === 'function' ? v.bind(target) : v; } });
+    const summary = atomsAssetChains({ ...decoded, chains: counted });
+    expect(reads).toBeLessThanOrEqual(decoded.count);
+    summary.forEach((chain, c) => {
+      const members = Array.from({ length: decoded.count }, (_, i) => i).filter(i => decoded.chains[i] === c);
+      expect(chain.atomCount).toBe(members.length);
+      const min = [0, 1, 2].map(a => Math.min(...members.map(i => decoded.positions[3 * i + a] - decoded.radii[i])));
+      const max = [0, 1, 2].map(a => Math.max(...members.map(i => decoded.positions[3 * i + a] + decoded.radii[i])));
+      expect(chain.bounds).toEqual({ min, max });
+    });
   });
   it('rejects malformed files', () => {
     const good = twoChainAtoms();
