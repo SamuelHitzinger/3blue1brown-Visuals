@@ -701,7 +701,10 @@ export interface PlayerOptions {
   controlsRoot?: HTMLElement | false;
   /** Host-registered implementations for declarative custom behaviors. */
   behaviors?: Record<string, BehaviorFactory>;
+  /** Audio, GLB model and published atoms (AATM) assets; more can be added with `registerAssets`. */
   assets?: Record<string, Asset>;
+  /** Override for downloading atoms assets (defaults to `fetch(asset.url)`). */
+  atomsReader?: (asset: AtomsAsset, signal: AbortSignal) => Promise<Uint8Array<ArrayBuffer>>;
   seed?: number;
   executionLimitMs?: number;
 }

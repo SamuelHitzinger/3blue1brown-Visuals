@@ -1,4 +1,5 @@
 import { ModelStore } from './model-store.js';
+import { PlayerAtomsAssets } from './atoms-assets.js';
 import type { AssetGeometryResolver } from './asset-types.js';
 import { AudioClock, AudioPlaybackError } from "./audio.js";
 import { ControlOverlay } from "./controls.js";
@@ -15,6 +16,7 @@ import type { Asset, Bounds2D, Bounds3D, ColorPalette, CompiledScene, ControlVal
 
 export class Player {
   private readonly models:ModelStore;
+  private readonly atomsAssets: PlayerAtomsAssets;
   private readonly renderer: CanvasRenderer;
   private readonly audio: AudioClock;
   private readonly sequence: SceneSequence;
@@ -50,6 +52,9 @@ export class Player {
     const palette = paletteResolver(options.palette).palette;
     this.palette = palette;
     this.models = new ModelStore(options.assets);
+    // Published atoms assets (AATM) load in the background and join the host registry before compilation.
+    this.atomsAssets = new PlayerAtomsAssets(options.modelAssets, options.atomsReader);
+    this.atomsAssets.register(options.assets ?? {});
     const assetGeometry: AssetGeometryResolver = { resolve:ref=>this.sequence.assetGeometry.resolve(ref), resolveImage:ref=>this.sequence.assetGeometry.resolveImage(ref), resolveAtoms:ref=>this.sequence.assetGeometry.resolveAtoms(ref) };
     this.renderer = new CanvasRenderer(options.canvas, palette, assetGeometry, this.models);
     // Control handles write their slider through the same coalesced reactive path as the overlay.
@@ -58,7 +63,8 @@ export class Player {
     this.input = new CanvasInput(options.canvas, this.behaviors, view => this.renderer.interactionSnapshot(view), () => this.invalidateFrame(), { resolve:ref=>this.sequence.assetGeometry.resolve(ref) });
     this.audio = new AudioClock(Object.fromEntries(Object.entries(options.assets??{}).filter(([,a])=>a.kind==='audio')));
     this.sequence = new SceneSequence({
-      modelAssets: options.modelAssets,
+      modelAssets: this.atomsAssets.registry,
+      beforeCompile: () => this.atomsAssets.ready(),
       models: this.models.metadata,
       palette,
       seed: options.seed,
@@ -269,6 +275,10 @@ export class Player {
       const oldSources = this.sequence.sources.slice();
       const oldCompiled = this.sequence.compiled.slice();
       const result = await this.sequence.submit(change);
+      if (!result.ok) {
+        // A scene that misses an atoms asset whose download failed reports the download error too.
+        for (const d of result.diagnostics) { const id = /Missing atoms asset: ([A-Za-z0-9_.-]+)/.exec(d.message)?.[1], error = id && this.atomsAssets.error(id); if (error) d.message += ` (${error.message})`; }
+      }
       if (!result.ok || this.disposed) return result;
       // Appending preloaded scenes must not interrupt the active audio clock.
       if (change.type === 'insert' && oldSources.length > 0 && change.after === oldSources.at(-1)?.id) {
@@ -477,7 +487,8 @@ export class Player {
 
   setMuted(muted: boolean): void { this.assertAlive(); this.audio.setMuted(muted); }
 
-  registerAssets(assets: Record<string, Asset>): void { this.assertAlive(); this.models.register(assets); this.audio.register(Object.fromEntries(Object.entries(assets).filter(([,a])=>a.kind==='audio'))); }
+  /** Register audio, GLB model and atoms assets (atoms files start downloading; scenes compile once they settle). */
+  registerAssets(assets: Record<string, Asset>): void { this.assertAlive(); this.models.register(assets); this.atomsAssets.register(assets); this.audio.register(Object.fromEntries(Object.entries(assets).filter(([,a])=>a.kind==='audio'))); }
   unlockAudio(): Promise<void> { this.assertAlive(); return this.audio.unlock(); }
 
   getState(): PlayerState {
@@ -517,6 +528,7 @@ export class Player {
     this.overlay?.dispose();
     this.renderer.dispose();
     this.models.dispose();
+    this.atomsAssets.dispose();
     this.audio.dispose();
     this.sequence.dispose();
   }

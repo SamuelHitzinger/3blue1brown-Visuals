@@ -1708,7 +1708,7 @@ Full types: `src/types.ts`. Behavior:
   `end: 'advance'` (status `ended`, `play()` cannot restart; clearing does not
   resume).
 - `player.canvas` may be replaced after GPU recovery (`onCanvasChange`);
-  `backend` reports the active backend. `registerAssets` adds audio/model assets;
+  `backend` reports the active backend. `registerAssets` adds audio/model/atoms assets;
   `unlockAudio` during a user gesture. `setDisplayPalette` remaps existing slots
   (all original names required) without recompiling. `resetView` clears
   pan/orbit and behavior offsets.
@@ -1886,6 +1886,12 @@ text.
   commits and stay cached for backward seeks until dispose. Without bytes, bounds
   and picking use primitive boxes. Player residency: 1,000,000 imported vertices,
   32 MP decoded images. Convert FBX/OBJ/Blender to the static GLB profile first.
+- Published atoms: register `{ kind: 'atoms', url, sha256?, metadata }` (AATM
+  v1, `metadata.byteLength`/`count` checked) in `assets`/`registerAssets`. The
+  player downloads it at once (or via `atomsReader`), verifies SHA-256 when
+  SubtleCrypto exists (else trusts the host digest), and compiles scenes after
+  pending downloads settle; the atoms join `modelAssets` in the catalog and the
+  scene lease. Resident cap: 256 MiB decoded atoms per player.
 - Backend: `VideoScene.assets` reaches the client with source and audio.
   `POST /api/models` (raw GLB → `{ id, asset }`), `GET`/`HEAD
   /api/models/<sha256>.glb` (immutable, ETag). Storage `data/models` or

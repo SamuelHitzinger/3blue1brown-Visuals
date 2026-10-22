@@ -22,7 +22,7 @@ export async function createAssetRegistry(inputs:(PreparedModelInput|PreparedIma
       assetCheck(input.version===1&&input.bytes instanceof Uint8Array&&/^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$/.test(input.id),'invalid atoms input');
       // The decoder copies every array; later caller edits cannot alter the registry.
       const bytes=new Uint8Array(input.bytes),decoded=decodeAtomsAsset(bytes);decodedBytes+=decoded.count*24;
-      assetCheck(decodedBytes<=limit,'registry memory limit exceeded');return {atoms:true as const,id:input.id,bytes,decoded};
+      assetCheck(decodedBytes<=limit,'registry memory limit exceeded');assetCheck(input.sha256===undefined||/^[a-f0-9]{64}$/.test(input.sha256),'invalid atoms sha256');return {atoms:true as const,id:input.id,bytes,decoded,sha256:input.sha256};
     }
     if(input.kind==='image') {
       assetCheck(options.colorPolicy==='source','source image colors require host colorPolicy source');
@@ -35,7 +35,10 @@ export async function createAssetRegistry(inputs:(PreparedModelInput|PreparedIma
   const order=snapshots.map(entry=>'atoms' in entry?{id:entry.id,kind:'atoms' as const}:'pixels' in entry?{id:entry.id,kind:entry.kind}:{id:entry.model.id,kind:entry.model.kind});
   for(const entry of snapshots) {
     if('atoms' in entry) {
-      const hash=await hashAssetBytes(entry.bytes as Uint8Array<ArrayBuffer>),decoded={...entry.decoded,identity:`aatm:${hash}`};
+      // Content hash: SHA-256 of the bytes; without SubtleCrypto (insecure contexts) the host-supplied SHA-256 is trusted.
+      const hash=globalThis.crypto?.subtle?await hashAssetBytes(entry.bytes as Uint8Array<ArrayBuffer>):entry.sha256;
+      assetCheck(hash&&(entry.sha256===undefined||entry.sha256===hash),hash?'atoms asset hash mismatch: '+entry.id:'atoms assets need SubtleCrypto or a sha256: '+entry.id);
+      const decoded={...entry.decoded,identity:`aatm:${hash}`};
       const descriptor:AtomsAssetDescriptor={id:entry.id,kind:'atoms',hash,count:decoded.count,bounds:decoded.bounds,chains:atomsAssetChains(decoded)};
       atoms.set(entry.id,{decoded:Object.freeze(decoded),descriptor,bytes:decoded.count*24,pins:0});continue;
     }
