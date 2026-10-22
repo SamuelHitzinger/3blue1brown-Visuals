@@ -123,3 +123,11 @@ test('time-reactive atom opacity is judged by the live program, not frozen snaps
   const compiled = await compileSource(`export default scene({mode:'3d',orbit:false},s=>{const m=s.atoms('m',{source:{atoms:[[0,0,0]]}});s.bind(m,[s.time],t=>({opacity:Math.min(1,.5+.5*t)}));s.wait(3);});`);
   expect(() => validateSceneQuality(compiled)).not.toThrow();
 });
+
+test('hand-built instanced populations are steered to st.crowd', async () => {
+  const many = Array.from({ length: 120 }, (_, i) => `${i},0,0,0,0,0,1,1`).join(',');
+  const bad = await compileSource(`export default scene({mode:'3d',orbit:false},s=>{s.atoms('pop',{source:{atoms:[[0,0,0]]},instances:{transforms:[${many}]}});s.wait(1);});`);
+  expect(() => validateSceneQuality(bad)).toThrow(/st\.crowd/);
+  const ok = await compileSource(`export default scene({mode:'3d',orbit:false},s=>{s.atoms('pop',{source:{atoms:[[0,0,0]]},clearView:true,instances:{transforms:[${many}]}});s.wait(1);});`);
+  expect(() => validateSceneQuality(ok)).not.toThrow();
+});

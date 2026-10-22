@@ -111,6 +111,25 @@ describe('molecular stage facade', () => {
     expect(ids.some(id => id.startsWith('crowd-1-'))).toBe(true);
   });
 
+  it('fills a crowd inside an enclosing membrane, never in the bilayer, and keeps a small vesicle empty', () => {
+    const m = mockScene(), st = stage(m.s, { scale: 0.1, seed: 3, crowd: false });
+    st.membrane('cell', { radius: 2000 });
+    st.blob('protein', { radius: 30, position: [0, 0, 0] });
+    st.membrane('vesicle', { radius: 120, position: [45, 0, 0] });
+    st.crowd({ density: 0.2 });
+    let inside = 0;
+    for (const c of m.atoms.filter(a => a.id.startsWith('crowd-'))) {
+      const t = c.props.instances.transforms, o = c.props.position;
+      for (let i = 0; i < t.length; i += 8) {
+        const w = [o[0] + t[i], o[1] + t[i + 1], o[2] + t[i + 2]], rCell = Math.hypot(...w), rVes = Math.hypot(w[0] - 45, w[1], w[2]);
+        if (rCell < 200) inside++;
+        expect(Math.abs(rCell - 200)).toBeGreaterThan(2);
+        expect(rVes).toBeGreaterThan(12);
+      }
+    }
+    expect(inside).toBeGreaterThan(100);
+  });
+
   it('couples camera height to distance so a distance alone zooms', () => {
     const m = mockScene(), cams: any[] = [];
     m.s.camera.animate = (p: any) => { cams.push(p); return { type: 'camera', ids: [], properties: p }; };

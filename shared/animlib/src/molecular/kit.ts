@@ -25,7 +25,8 @@ export interface CrowdPlacementOptions {
   /** Fraction of the volume filled by instance bounding spheres, 0–0.45. */
   density?: number;
   /** Spheres to keep clear (focal region). */
-  clear?: { center: KVec3; radius: number }[];
+  /** Spheres to keep clear; with `shell`, only a band of that half-width around the sphere's surface (a membrane). */
+  clear?: { center: KVec3; radius: number; shell?: number }[];
   /** Extra gap between instances, as a fraction of instanceRadius. */
   separation?: number;
   scaleJitter?: number;
@@ -230,7 +231,8 @@ export function createMolecularKit() {
     const sphere = o.radius !== undefined && !o.halfExtents;
     const falloff = sphere ? 0 : Math.min(1, Math.max(0, o.falloff ?? 0));
     let volume = sphere ? 4 / 3 * Math.PI * (o.radius as number) ** 3 : 8 * half[0] * half[1] * half[2] * (o.falloff !== undefined ? Math.PI / 6 * (1 - 0.5 * falloff) : 1);
-    for (const c of o.clear ?? []) volume -= 4 / 3 * Math.PI * c.radius ** 3 * 0.8;
+    // Solid exclusions remove their volume; membrane shells remove only the thin band they occupy.
+    for (const c of o.clear ?? []) volume -= c.shell !== undefined ? 0 : 4 / 3 * Math.PI * c.radius ** 3 * 0.8;
     volume = Math.max(volume, 0);
     const maxCount = Math.min(o.maxCount ?? 2000, 20000);
     const target = Math.min(maxCount, Math.max(0, Math.round(o.count ?? (Math.min(0.45, Math.max(0, o.density ?? 0.12)) * volume / (4 / 3 * Math.PI * r ** 3)))));
@@ -258,7 +260,10 @@ export function createMolecularKit() {
       x += center[0]; y += center[1]; z += center[2];
       const s = 1 + jitter * (random() * 2 - 1);
       let ok = true;
-      for (const c of clear) { const dx = x - c.center[0], dy = y - c.center[1], dz = z - c.center[2], m = c.radius + r * s; if (dx * dx + dy * dy + dz * dz < m * m) { ok = false; break; } }
+      for (const c of clear) {
+        const dx = x - c.center[0], dy = y - c.center[1], dz = z - c.center[2], d2 = dx * dx + dy * dy + dz * dz;
+        if (c.shell !== undefined ? Math.abs(Math.sqrt(d2) - c.radius) < c.shell + r * s : d2 < (c.radius + r * s) ** 2) { ok = false; break; }
+      }
       if (!ok) continue;
       const cx = Math.floor(x / cell), cy = Math.floor(y / cell), cz = Math.floor(z / cell);
       for (let dx = -1; dx <= 1 && ok; dx++) for (let dy = -1; dy <= 1 && ok; dy++) for (let dz = -1; dz <= 1 && ok; dz++) {

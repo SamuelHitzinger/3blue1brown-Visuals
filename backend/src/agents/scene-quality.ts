@@ -10,6 +10,7 @@ export function validateSceneQuality(compiled: CompiledScene): void {
   }
   validateTextReplacements(compiled);
   validateHeldAtomOpacity(compiled);
+  validateAtomPopulations(compiled);
   // Include short transition interiors as well as a regular grid. Endpoints alone
   // miss labels crossing during camera moves and otherwise clean relocations.
   const times = new Set([0, compiled.duration, ...compiled.lifecycle.map(event => event.time)]);
@@ -85,5 +86,17 @@ function validateHeldAtomOpacity(scene: CompiledScene): void {
       if (t - run.start >= 1) throw new Error(`Atoms element ${JSON.stringify(element.id)} holds partial opacity ${opacity.toFixed(2)} from ${run.start.toFixed(2)} s; atoms fade by dithering, so a held partial opacity shows a stipple pattern. Use opacity only to fade fully in or out, and use recede (0–1, animatable) to push a molecule back into the haze.`);
     }
     for (const id of runs.keys()) if (!seen.has(id)) runs.delete(id);
+  }
+}
+
+/** Background populations belong to st.crowd (instanced, hazed, clear of the camera's sightline and protagonists).
+ * Hand-rolled instanced populations get none of that and are the usual cause of busy, flat backgrounds. */
+function validateAtomPopulations(scene: CompiledScene): void {
+  const reactive = new Set((scene.reactiveBindings ?? []).filter(b => Object.hasOwn(b.properties, 'instances')).map(b => b.target));
+  for (const element of [...scene.initial, ...scene.lifecycle.flatMap(event => event.elements ?? [])]) {
+    const g = element.geometry as { kind: string; instances?: { transforms: number[] }; clearView?: boolean; source?: { type: string; name?: string } };
+    if (g.kind !== 'atoms' || !g.instances || g.clearView || reactive.has(element.id)) continue;
+    if (g.instances.transforms.length / 8 < 100 || g.source?.type === 'generator' && g.source.name === 'subunit') continue;
+    throw new Error(`Atoms element ${JSON.stringify(element.id)} is a hand-built population of ${g.instances.transforms.length / 8} instances. Build background molecules with st.crowd({ center, volume, density, species }) (once per region): it hazes them back and keeps the camera's sightline and the protagonists clear. Instanced tracks use st.filament({ instanced: true }).`);
   }
 }

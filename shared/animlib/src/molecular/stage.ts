@@ -89,7 +89,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     interface Segment { start: number; duration: number; frame: Element | null; make: (from: Pose) => (u: number) => Pose; sampler?: (u: number) => Pose }
     interface Element {
       id: string; kind: string; handle: any; base: Pose; radius: number /* Å */; segments: Segment[]; bound: boolean;
-      progress: Record<string, number>; sites: Record<string, Site>; clearance: () => { center: KVec3; radius: number }[];
+      progress: Record<string, number>; sites: Record<string, Site>; clearance: () => { center: KVec3; radius: number; shell?: number }[];
       api: MolecularHandle; dna?: { points: KVec3[]; mode: 'catmull-rom' | 'polyline'; count: number; phase: number; up?: KVec3; frames?: any;
         /** Fill / trim ranges (rank j at bp start + step·j) and the played progress tracks, for `front`. */
         fills: { key: string; start: number; step: number; M: number }[]; log: { start: number; duration: number; ease: string; to: Record<string, number> }[] };
@@ -530,7 +530,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       // Crowd clearance: the shell (sphere) or a slab of spheres over the sheet, at most ~440 of them.
       el.clearance = () => {
         const p = evaluate(el, clock), out: { center: KVec3; radius: number }[] = [];
-        if (shape === 'sphere') return [{ center: p.position, radius: (R + 30) * scale }];
+        // A membrane bounds a compartment: the crowd may fill either side, never the bilayer itself.
+        if (shape === 'sphere') return [{ center: p.position, radius: R * scale, shell: ((params.thickness ?? 38) / 2 + 10) * scale }];
         const step = Math.max(60, Math.max(size[0], size[1]) / 20);
         for (let x = -size[0] / 2; x <= size[0] / 2 + 1e-6; x += step) for (let z = -size[1] / 2; z <= size[1] / 2 + 1e-6; z += step)
           out.push({ center: kit.add(p.position, kit.qRotate(p.rotation, kit.scale([x, 0, z], scale))), radius: step * 0.75 * scale });
@@ -594,18 +595,23 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const species = cfg.species ?? DEFAULT_SPECIES, palette = cfg.palette ?? DEFAULT_CROWD_PALETTE, crowdSeed = cfg.seed ?? seed;
       const density = Math.max(0, Math.min(0.45, cfg.density ?? 0.12));
       // Fit the crowd box around everything on stage (world units), unless given.
-      const clear: { center: KVec3; radius: number }[] = [];
+      const clear: { center: KVec3; radius: number; shell?: number }[] = [];
       for (const el of elements) for (const c of el.clearance()) clear.push(c);
+      const solid = clear.filter(c => c.shell === undefined);
       let center: KVec3 = cfg.center ?? [0, 0, 0], half: KVec3 = cfg.volume ?? [24, 14, 14];
-      if (!cfg.volume && clear.length) {
+      // Compartment membranes do not size the crowd: it fits around the molecules on stage.
+      if (!cfg.volume && solid.length) {
         const lo: KVec3 = [Infinity, Infinity, Infinity], hi: KVec3 = [-Infinity, -Infinity, -Infinity];
-        for (const c of clear) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], c.center[k] - c.radius); hi[k] = Math.max(hi[k], c.center[k] + c.radius); }
+        for (const c of solid) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], c.center[k] - c.radius); hi[k] = Math.max(hi[k], c.center[k] + c.radius); }
         if (!cfg.center) center = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2];
         // A deep, generous box: the background should read as a crowded cell, not a few floating props.
         half = [Math.max(40, (hi[0] - lo[0]) / 2 + 30), Math.max(26, (hi[1] - lo[1]) / 2 + 22), Math.max(40, (hi[2] - lo[2]) / 2 + 40)];
       }
       const margin = (cfg.clearance ?? 25) * scale;
-      const clearLocal = clear.map(c => ({ center: kit.scale(kit.sub(c.center, center), 1 / scale), radius: (c.radius + margin) / scale }));
+      // A membrane enclosing the crowd's centre keeps only its bilayer clear; a vesicle outside it stays solid.
+      const clearLocal = clear.map(c => c.shell !== undefined && kit.distance(c.center, center) < c.radius
+        ? { center: kit.scale(kit.sub(c.center, center), 1 / scale), radius: c.radius / scale, shell: (c.shell + margin) / scale }
+        : { center: kit.scale(kit.sub(c.center, center), 1 / scale), radius: (c.radius + (c.shell ?? 0) + margin) / scale });
       const totalWeight = species.reduce((sum, sp) => sum + (sp.weight ?? 1), 0) || 1;
       const handles: MolecularHandle[] = [];
       species.forEach((sp, i) => {
