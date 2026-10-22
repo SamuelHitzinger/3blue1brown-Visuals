@@ -162,12 +162,16 @@ export function createPiGenerator(runner: AgentRunner, narration: NarrationServi
       source = await readSaved(pendingPath);
       if (!source) {
         source = assemble(await logStage({ videoId, sceneIndex: index, stage: 'scene' }, () => runWithValidationRecovery(runner, task,
-          { diagnosticsPath: join(directory, `scene-${index}.author-retries.json`), prompt: scenePrompt })));
+          { diagnosticsPath: join(directory, `scene-${index}.author-retries.json`), prompt: scenePrompt, maxAttempts: 3, exhaustedCode: 'RECOVERY_EXHAUSTED' })));
         await atomicWrite(pendingPath, source);
       }
       context.onProgress?.({ stage: 'validating', ...progress });
       source = await (options.visualGate ?? reviewGeneratedScene)({ runner, source, input: { ...packet, visualReferences }, task: { ...task, prompt: scenePrompt() },
         stylePacket: styles, sourceImages: context.images, assemble, assetCatalog: await models.atomsCatalog(),
+        // The reviewer judges frames against narration, plan and science; it does not need the authoring manual.
+        reviewContract: [instructions, styleInstructions(styles), attached.roleMap].filter(Boolean).join('\n\n'),
+        freshAuthor: async notes => assemble(await logStage({ videoId, sceneIndex: index, stage: 'scene' }, () => runWithValidationRecovery(runner,
+          { ...task, prompt: `${scenePrompt()}\n\n${notes}` }, { diagnosticsPath: join(directory, `scene-${index}.fresh-retries.json`), prompt: () => `${scenePrompt()}\n\n${notes}`, maxAttempts: 2, exhaustedCode: 'RECOVERY_EXHAUSTED' }))),
         directory, index, videoId, signal, validate: validateSource, models: await models.forRendering() });
       const finalFrame = await validateSource(source);
       signal.throwIfAborted();

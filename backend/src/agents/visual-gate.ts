@@ -19,7 +19,9 @@ import { runWithValidationRecovery, waitForRecovery } from './recovery.js';
 
 /** Initial review plus four repairs. Self-repair gains plateau after a few rounds; exhaustion stops
  * the job with its published scenes intact rather than publishing a rejected candidate. */
-export const MAX_VISUAL_ROUNDS = 5;
+/** Reviews per candidate line: the first review plus two repairs. Repair effectiveness decays fast, so a scene that
+ * is still rejected gets one fresh author run (with the failure notes) and a final review instead of more patching. */
+export const MAX_VISUAL_ROUNDS = 3;
 import { styleImages, styleAudit, type StylePacket } from './visual-references.js';
 
 /** Bound image cost while sampling actual action interiors, holds and camera transitions. */
@@ -65,6 +67,10 @@ export interface VisualGateInput {
   renderFrames?: FrameRenderer;
   models?: RenderModelAssets;
   recoveryWait?: typeof waitForRecovery;
+  /** Reviewer system prompt (defaults to the author contract); the reviewer needs no authoring tutorial. */
+  reviewContract?: string;
+  /** One fresh author run from the plan plus failure notes, with the real author tools; returns assembled source. */
+  freshAuthor?: (notes: string) => Promise<string>;
   stylePacket?: StylePacket;
   sourceImages?: AgentTask['images'];
 }
@@ -77,6 +83,8 @@ interface VisualProgress {
   history: VisualVerification[];
   rewrite?: boolean;
   evidenceSheets?: string[];
+  /** The fresh author run has been used (its candidate gets one final review). */
+  fresh?: boolean;
 }
 
 /** Every candidate must pass validation, actual rendering and independent review.
@@ -114,9 +122,10 @@ export async function reviewGeneratedScene(options: VisualGateInput): Promise<st
       await atomicWrite(join(attemptDirectory, `${phase}.metrics.json`), JSON.stringify(metrics ?? { elapsedMs: performance.now() - started }, null, 2));
     }
   };
+  const rounds = () => MAX_VISUAL_ROUNDS + (state.fresh ? 1 : 0);
   for (;;) {
     signal.throwIfAborted();
-    if (state.attempt >= MAX_VISUAL_ROUNDS) throw new AgentError('RECOVERY_EXHAUSTED', `Visual review did not approve the scene after ${MAX_VISUAL_ROUNDS} rounds.`);
+    if (state.attempt >= rounds()) throw new AgentError('RECOVERY_EXHAUSTED', `Visual review did not approve the scene after ${state.attempt} reviews.`);
     const attemptDirectory = join(directory, `scene-${index}.visual`, String(state.attempt));
     await mkdir(attemptDirectory, { recursive: true });
     // A repaired candidate needs new evidence; old frames must never describe it.
@@ -158,7 +167,7 @@ export async function reviewGeneratedScene(options: VisualGateInput): Promise<st
         const offset = (options.sourceImages?.length ?? 0) + (options.stylePacket?.references.length ?? 0);
         const sampleMap = evidence.sheets.map((sheet, i) => ({ image: offset + i + 1, width: sheet.width, height: sheet.height, columns: sheet.columns, times: sheet.times }));
         const output = await run({
-          systemPrompt: `${authorContract}\n\n${guidance}`,
+          systemPrompt: `${options.reviewContract ?? authorContract}\n\n${guidance}`,
           prompt: `Verify these actual native WebGPU frames. Contact sheets read left-to-right, then top-to-bottom; each cell is one whole viewport. Sampling map: ${JSON.stringify(sampleMap)}. ${attached.roleMap}\nEarlier verification (preserve corrections): ${JSON.stringify(state.history)}\nAuthoritative request and narration:\n${options.task.prompt}\nCurrent candidate source (SHA-256 ${sourceHash(state.source)}):\n${state.source}`,
           images: attached.images, signal, outputMode: 'submit-only', logContext: { videoId, sceneIndex: index, stage: 'review' },
           validate: async output => { parseVisualVerification(output, input.scene.durationSec); },
@@ -185,6 +194,17 @@ export async function reviewGeneratedScene(options: VisualGateInput): Promise<st
       await save();
     }
     const review = state.history.at(-1)!;
+    // Never repair a candidate that will not be reviewed: after the last rejected review, either start one fresh
+    // author run from the plan plus the failure notes, or stop.
+    if (state.attempt + 1 >= rounds()) {
+      if (state.fresh || !options.freshAuthor) throw new AgentError('RECOVERY_EXHAUSTED', `Visual review did not approve the scene after ${state.attempt + 1} reviews.`);
+      logEvent('scene.fresh_author', { videoId, sceneIndex: index, attempt: state.attempt }, 'warn');
+      state.fresh = true;
+      state.source = await options.freshAuthor(`A previous implementation of this scene was rejected by visual review. Write a fresh implementation that avoids these problems (do not patch the old approach): ${JSON.stringify(state.history.flatMap(h => h.findings.map(f => ({ problem: f.problem, fix: f.fix }))))}`);
+      state.attempt++; state.phase = 'review'; state.evidenceSheets = []; state.rewrite = false; state.history = [];
+      await save();
+      continue;
+    }
     const originalSource = state.source;
     const validatedPatches = new Map<string, string>();
     const validatePatch = async (output: string) => {

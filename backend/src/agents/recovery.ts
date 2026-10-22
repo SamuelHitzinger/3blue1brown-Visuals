@@ -25,6 +25,9 @@ export function recoveryDelay(attempt: number, code?: string): number {
 export async function runWithValidationRecovery(runner: AgentRunner, task: AgentTask, options: {
   diagnosticsPath?: string;
   maxAttempts?: number;
+  /** Final outcome code (default: VALIDATION with maxAttempts, else RECOVERY_EXHAUSTED); stages that end a scene
+   * use RECOVERY_EXHAUSTED so the job fails instead of restarting the same work. */
+  exhaustedCode?: 'VALIDATION' | 'RECOVERY_EXHAUSTED';
   wait?: typeof waitForRecovery;
   /** Tools may publish assets during an attempt; retries need their current context. */
   prompt?: () => string;
@@ -70,7 +73,7 @@ export async function runWithValidationRecovery(runner: AgentRunner, task: Agent
       diagnostics.push({ attempt, code, detail: feedback });
       if (diagnostics.length > 20) diagnostics.shift();
       if (options.diagnosticsPath) await atomicWrite(options.diagnosticsPath, JSON.stringify(diagnostics.slice(-20), null, 2));
-      if (attempt >= (options.maxAttempts ?? MAX_OUTPUT_ATTEMPTS)) throw new AgentError(options.maxAttempts ? 'VALIDATION' : 'RECOVERY_EXHAUSTED', feedback);
+      if (attempt >= (options.maxAttempts ?? MAX_OUTPUT_ATTEMPTS)) throw new AgentError(options.exhaustedCode ?? (options.maxAttempts ? 'VALIDATION' : 'RECOVERY_EXHAUSTED'), feedback);
       logEvent('agent.validation_retrying', { ...task.logContext, attempt, code }, 'warn');
       await (options.wait ?? waitForRecovery)(Math.min(30_000, 1000 * attempt), signal);
     }

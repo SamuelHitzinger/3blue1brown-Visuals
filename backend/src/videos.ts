@@ -286,12 +286,16 @@ export class VideoService {
           const current = this.row(row.id)
           if (!current) return
           const persisted: VideoManifest = JSON.parse(current.manifest)
-          if (code === 'RECOVERY_EXHAUSTED' || code === 'INCOMPATIBLE') {
-            persisted.status = 'failed'; persisted.errorCode = code
-            persisted.error = videoFailureMessage(code, persisted.scenes.length > 0)
+          // Infrastructure failures retry indefinitely with backoff; model-output failures that escaped their stage's
+          // own budget get two more job attempts, then fail instead of re-spending the same work.
+          const semantic = ['VALIDATION', 'OUTPUT', 'TURN_LIMIT', 'RENDER_SOURCE'].includes(code)
+          if (code === 'RECOVERY_EXHAUSTED' || code === 'INCOMPATIBLE' || semantic && attempt > 2) {
+            const final = semantic ? 'RECOVERY_EXHAUSTED' : code
+            persisted.status = 'failed'; persisted.errorCode = final
+            persisted.error = videoFailureMessage(final, persisted.scenes.length > 0)
             delete persisted.recovery
             this.save(persisted); this.notify(persisted)
-            logEvent('video.recovery_exhausted', { videoId: row.id, code }, 'warn')
+            logEvent('video.recovery_exhausted', { videoId: row.id, code: semantic ? `${final}:${code}` : final }, 'warn')
             return
           }
           persisted.status = 'generating'

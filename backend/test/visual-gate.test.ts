@@ -64,11 +64,11 @@ test('visual review repairs until approval within its round budget',async()=>{
     if(task.logContext?.stage==='repair'){
       repairs++;return JSON.stringify({sourceSha256:sourceHash(current),edits:[{finding:0,before:`[${6-repairs},0]`,after:`[${5-repairs},0]`}]});
     }
-    return JSON.stringify(renders>=5?{approved:true,findings:[]}:{approved:false,findings:[{severity:'blocker',timeSec:4,objectIds:['label'],problem:'Unreadable',fix:'Move left'}]});
+    return JSON.stringify(renders>=MAX_VISUAL_ROUNDS?{approved:true,findings:[]}:{approved:false,findings:[{severity:'blocker',timeSec:4,objectIds:['label'],problem:'Unreadable',fix:'Move left'}]});
   }}});
-  expect(result).toBe(source.replace('[5,0]','[1,0]'));expect(renders).toBe(5);expect(repairs).toBe(4);
+  expect(result).toBe(source.replace('[5,0]',`[${5-(MAX_VISUAL_ROUNDS-1)},0]`));expect(renders).toBe(MAX_VISUAL_ROUNDS);expect(repairs).toBe(MAX_VISUAL_ROUNDS-1);
   const receipt=JSON.parse(await readFile(join(input.directory,'scene-0.visual-review.json'),'utf8'));
-  expect(receipt.approved).toBe(true);expect(receipt.attempt).toBe(4);
+  expect(receipt.approved).toBe(true);expect(receipt.attempt).toBe(MAX_VISUAL_ROUNDS-1);
 });
 test('visual review stops at its round cap without publishing a rejected candidate',async()=>{
   const input=await fixture();let renders=0,current=source,repairs=0;
@@ -169,9 +169,9 @@ test('visual cap survives restart without starting round 51',async()=>{
   expect(calls).toBe(0);
 });
 
-test('consecutive render failures clear stale evidence before bounded directory cleanup',async()=>{
-  const input=await fixture();let reviews=0,rewrites=0;
-  const result=await reviewGeneratedScene({...input,renderFrames:async args=>{
+test('consecutive render failures clear stale evidence, then one fresh author run replaces further patching',async()=>{
+  const input=await fixture();let reviews=0,rewrites=0,fresh=0;
+  const result=await reviewGeneratedScene({...input,freshAuthor:async notes=>{fresh++;expect(notes).toContain('fresh implementation');return repair;},renderFrames:async args=>{
     const attempt=Number(args.directory.split(/[\\/]/).at(-1));
     if(attempt===1||attempt===2)throw new AgentError('RENDER_SOURCE','Candidate cannot render');
     const path=join(args.directory,'frame.png');await writeFile(path,`candidate-${attempt}`);
@@ -186,7 +186,15 @@ test('consecutive render failures clear stale evidence before bounded directory 
     expect(task.systemPrompt).not.toContain('The last image is the default style reference');
     return JSON.stringify(reviews===1?{approved:false,findings:[{severity:'blocker',timeSec:0,objectIds:['label'],problem:'Clipped',fix:'Move'}]}:{approved:true,findings:[]});
   }}});
-  expect(result).toBe(repair);expect(reviews).toBe(2);expect(rewrites).toBe(2);
+  expect(result).toBe(repair);expect(reviews).toBe(2);expect(rewrites).toBe(1);expect(fresh).toBe(1);
+});
+test('without a fresh author the gate stops after its last rejected review instead of an unreviewed repair',async()=>{
+  const input=await fixture();let repairs=0,reviews=0,current=source;
+  await expect(reviewGeneratedScene({...input,renderFrames:async args=>{current=args.source;return {backend:'test',frames:[],sheets:[]};},runner:{async run(task){
+    if(task.logContext?.stage==='repair'){repairs++;return JSON.stringify({sourceSha256:sourceHash(current),edits:[{finding:0,before:`[${6-repairs},0]`,after:`[${5-repairs},0]`}]});}
+    reviews++;return JSON.stringify({approved:false,findings:[{severity:'blocker',timeSec:4,objectIds:['label'],problem:'Unreadable',fix:'Move left'}]});
+  }}})).rejects.toMatchObject({code:'RECOVERY_EXHAUSTED'});
+  expect(reviews).toBe(MAX_VISUAL_ROUNDS);expect(repairs).toBe(MAX_VISUAL_ROUNDS-1);
 });
 
 
