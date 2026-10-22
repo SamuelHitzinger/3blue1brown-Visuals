@@ -95,6 +95,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         fills: { key: string; start: number; step: number; M: number }[]; log: { start: number; duration: number; ease: string; to: Record<string, number> }[] };
       filament?: { poses?: Pose[]; spec: AnyRecord; subunitRadius: number };
       thermal?: { amplitude: number; rotation: number; frequency: number; seed: number };
+      /** Shares this element's rendered thermal jitter as one rigid body (domain parts of one structure). */
+      jitterOf?: Element;
       attachedTo?: Element | null;
     }
 
@@ -114,11 +116,24 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const local = seg.sampler(u);
       return seg.frame ? ch.compose(evaluate(seg.frame, t, depth + 1), local) : local;
     };
+    /** The pose the engine renders: choreography plus thermal jitter (the engine adds an Euler offset, then a
+     * translation), or the jitter of the rigid body this element belongs to. */
+    const rendered = (el: Element, t: number): Pose => {
+      const p = evaluate(el, t);
+      if (el.thermal) {
+        const j = kit.thermalOffset(el.thermal, t), e = kit.qToEuler(p.rotation);
+        return { position: kit.add(p.position, j.translation), rotation: kit.qFromEuler([e[0] + j.rotation[0], e[1] + j.rotation[1], e[2] + j.rotation[2]]) };
+      }
+      if (!el.jitterOf) return p;
+      const c = evaluate(el.jitterOf, t), r = rendered(el.jitterOf, t), d = kit.qMul(r.rotation, kit.qConj(c.rotation));
+      return { position: kit.add(r.position, kit.qRotate(d, kit.sub(p.position, c.position))), rotation: kit.qMul(d, p.rotation) };
+    };
     const ensureBound = (el: Element) => {
       if (el.bound) return;
       el.bound = true;
       if (typeof s.bind !== 'function' || !s.time) throw new Error('Molecular choreography needs s.bind and s.time');
-      s.bind(el.handle, [s.time], (t: number) => { const p = evaluate(el, t); return { position: p.position, rotation: kit.qToEuler(p.rotation) }; });
+      // Jitter-sharing parts have no engine thermal: their binding carries the shared rigid-body jitter itself.
+      s.bind(el.handle, [s.time], (t: number) => { const p = el.jitterOf ? rendered(el, t) : evaluate(el, t); return { position: p.position, rotation: kit.qToEuler(p.rotation) }; });
     };
     const addSegment = (el: Element, seg: Segment) => {
       const last = el.segments[el.segments.length - 1];
@@ -300,8 +315,10 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           const rank = r.M <= sp ? p * (r.M - 1) : Math.max(0, Math.min(r.M - 1, (p * r.M - sp / 2) * (r.M - 1) / (r.M - sp)));
           const bp = r.start + r.step * rank, f = d.frames, k0 = Math.floor(bp), k1 = Math.min(d.count - 1, k0 + 1), u = bp - k0;
           const local = kit.lerp([f.position[3 * k0], f.position[3 * k0 + 1], f.position[3 * k0 + 2]], [f.position[3 * k1], f.position[3 * k1 + 1], f.position[3 * k1 + 2]], u);
-          const site = dnaSite(el, Math.round(bp), 'major', 0), pose = evaluate(el, t ?? clock);
-          return { position: kit.add(pose.position, kit.qRotate(pose.rotation, kit.scale(local, scale))), normal: kit.qRotate(pose.rotation, site.normal), tangent: kit.qRotate(pose.rotation, kit.scale(site.up!, r.step)), basePair: bp };
+          // Groove normal and tangent interpolated at the fractional base pair, so riders never jump between pairs.
+          const a = dnaSite(el, k0, 'major', 0), b = dnaSite(el, k1, 'major', 0), pose = evaluate(el, t ?? clock);
+          const normal = kit.normalize(kit.lerp(a.normal, b.normal, u), a.normal), up = kit.normalize(kit.lerp(a.up!, b.up!, u), a.up!);
+          return { position: kit.add(pose.position, kit.qRotate(pose.rotation, kit.scale(local, scale))), normal: kit.qRotate(pose.rotation, normal), tangent: kit.qRotate(pose.rotation, kit.scale(up, r.step)), basePair: bp };
         };
         /** Motion: `mover` rides the front of `key` through this play (an initial offset eases away), `offset` Å along its major-groove normal. */
         api.carry = (target: any, o: AnyRecord = {}) => {
@@ -322,7 +339,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     }
 
     // ---------------- element constructors ----------------
-    const structureElement = (id: string, o: AnyRecord, thermal = thermalFor(id, {}, o.thermal)) => {
+    const structureElement = (id: string, o: AnyRecord, thermal: AnyRecord | null | undefined = thermalFor(id, {}, o.thermal)) => {
       if (!o.asset) throw new Error(`structure(${id}) needs { asset }: the id publish_model returned for representation "atoms"`);
       const props: AnyRecord = { source: { asset: o.asset, ...(o.chains ? { chains: o.chains } : {}), ...(o.residues ? { residues: o.residues } : {}) },
         colorBy: o.colorBy ?? (o.color ? 'molecule' : 'chain'), valueJitter: o.valueJitter ?? 0.1, wiggle: o.wiggle ?? { amplitude: 0.35, frequency: 0.1, speed: 0.5 } };
@@ -376,11 +393,12 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         if (outside) throw new Error(`domains(${id}).parts.${name}: chain ${outside.chain} is not in chains`);
         // A part is exactly its residue ranges (no chains list, so unnamed chains never come along whole).
         const { chains: _chains, ...partBase } = base;
-        const el = structureElement(`${id}-${name}`, { ...partBase, residues: list, ...(color ? { color, colorBy: 'molecule' } : {}) }, thermal);
+        const el = structureElement(`${id}-${name}`, { ...partBase, residues: list, ...(color ? { color, colorBy: 'molecule' } : {}) }, created.length ? null : thermal);
         created.push(el); out.parts[name] = el.api;
       }
       const core = created[0];
-      for (const el of created.slice(1)) { addSegment(el, { start: clock, duration: 0, frame: core, make: from => () => from }); el.attachedTo = core; }
+      // Parts ride the core and share its rendered jitter as one rigid body, so hinge pivots stay together.
+      for (const el of created.slice(1)) { el.jitterOf = core; addSegment(el, { start: clock, duration: 0, frame: core, make: from => () => from }); el.attachedTo = core; }
       return out;
     };
     const blob = (id: string, o: AnyRecord = {}) => {
@@ -475,6 +493,10 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         if (unknown) throw new Error(`filament(${id}) instanced does not take "${unknown}"`);
         const range = (v: any, lo: number, hi: number, name: string) => { if (v !== undefined && !(typeof v === 'number' && v >= lo && v <= hi)) throw new Error(`filament(${id}).${name} must be a number in [${lo}, ${hi}]`); };
         range(params.rise, 0.5, 200, 'rise'); range(params.twist, -360, 360, 'twist'); range(params.radius, 0, 500, 'radius'); range(params.phase, -36000, 36000, 'phase');
+        const finite = (v: any, lim: number) => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= lim;
+        if (params.curve !== undefined && params.curve !== 'catmull-rom' && params.curve !== 'polyline') throw new Error(`filament(${id}).curve must be 'catmull-rom' or 'polyline'`);
+        if (params.axis !== undefined && !(Array.isArray(params.axis) && params.axis.length >= 2 && params.axis.length <= 512 && params.axis.every((q: any) => Array.isArray(q) && q.length === 3 && q.every((v: any) => finite(v, 1e6))))) throw new Error(`filament(${id}).axis must be 2–512 [x, y, z] points in Å`);
+        if (params.subunitRotation !== undefined && !(Array.isArray(params.subunitRotation) && params.subunitRotation.length === 3 && params.subunitRotation.every((v: any) => finite(v, 3600)))) throw new Error(`filament(${id}).subunitRotation must be [x, y, z] degrees`);
         const transforms: number[] = [];
         for (const pose of kit.helicalPoses(spec as any)) transforms.push(pose.position[0] * scale, pose.position[1] * scale, pose.position[2] * scale, ...pose.rotation, 1);
         const sub: AnyRecord = { seed: params.seed ?? hashId(id) % 100000, ...(params.subunit ? { subunit: params.subunit } : {}) };
@@ -522,12 +544,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         if (Array.isArray(spec)) { const p = vec(spec, `${id}.${label}`); return () => p; }
         const el = resolve(spec && typeof spec === 'object' && spec.of ? spec.of : spec), site = spec && typeof spec === 'object' && spec.of && spec.site !== undefined ? siteOf(el, spec.site) : undefined;
         // The rendered transform: choreography pose plus the engine's thermal jitter (Euler offset, then translation).
-        return (t: number) => {
-          const p = evaluate(el, t), local = site ? site.position : [0, 0, 0] as KVec3;
-          if (!el.thermal) return kit.add(p.position, kit.qRotate(p.rotation, local));
-          const j = kit.thermalOffset(el.thermal, t), e = kit.qToEuler(p.rotation);
-          return kit.add(kit.add(p.position, j.translation), kit.qRotate(kit.qFromEuler([e[0] + j.rotation[0], e[1] + j.rotation[1], e[2] + j.rotation[2]]), local));
-        };
+        return (t: number) => { const r = rendered(el, t); return kit.add(r.position, kit.qRotate(r.rotation, site ? site.position : [0, 0, 0])); };
       };
       if (o.from === undefined || o.to === undefined) throw new Error(`tether(${id}) needs { from, to }: handles, { of: handle, site } or world points`);
       const from = endpoint(o.from, 'from'), to = endpoint(o.to, 'to');

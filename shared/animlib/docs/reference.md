@@ -1628,7 +1628,8 @@ export default scene({ mode: '3d' }, s => {
   - `st.tether(id, { from, to, beads (24), radius (Å, 4), length (Å), color })` —
     a flexible linker/stalk/tether: a bead chain whose ends follow `from`/`to`
     (a handle, `{ of: handle, site }`, or a world point) every frame, sagging
-    with its slack.
+    with its slack. Move connected handles with stage actions, not raw
+    `animate({ position })`.
   - `st.crowd({ center, volume, density, species, recede, falloff })` — a crowd
     region (instanced); call once per region (around the action, along a track,
     near a membrane). Never loop out individual background molecules.
@@ -1670,11 +1671,9 @@ export default scene({ mode: '3d' }, s => {
   st.wait(1);
 });
 ```
-- `recede` and `opacity` pass through every helper; animate `recede` with
-  `h.animate({ recede })`.
+- `recede`/`opacity` pass through every helper (`h.animate({ recede })`).
 - Handles work wherever the engine expects an element (`s.group`, `s.keep`,
-  `s.remove`, `attach`, `pin`, `nextTo`, `connect`, behaviors); pass the handle
-  itself, never a string.
+  `attach`, `pin`, behaviors …); pass the handle, never a string.
 - All motion is deterministic and seekable.
 <!-- /family -->
 

@@ -139,13 +139,15 @@ describe('hinge motion and domains', () => {
     expect(ch.hingeProgress(0.75, 'smooth')).toBeLessThan(1); expect(ch.hingeProgress(0.4, 'linear')).toBe(0.4);
   });
   it('splits a structure into a core and attached domains that follow the core while hinging', () => {
+    // Thermal jitter shares the core's rendered motion (checked on rendered frames below); here the geometry alone.
+    const jitter = mockScene(); stage(jitter.s, { crowd: false }).domains('j', { asset: 'motor', parts: { a: { residues: [{ chain: 'A', from: 10, to: 12 }] }, b: { residues: [{ chain: 'A', from: 13, to: 15 }] } } });
+    expect(jitter.atoms[0].props.thermal).toBeDefined(); expect(jitter.atoms[1].props.thermal).toBeUndefined();
     const m = mockScene();
-    const st = stage(m.s, { crowd: false, scale: 0.1 });
+    const st = stage(m.s, { crowd: false, scale: 0.1, thermal: false });
     const { whole, parts } = st.domains('kin', { asset: 'motor', position: [2, 0, 0], parts: { core: { residues: [{ chain: 'A', from: 10, to: 12 }] }, head: { residues: { chain: 'A', from: 13, to: 15 }, color: 'YELLOW' } } });
     expect(whole).toBeUndefined();
     expect(m.atoms.map(a => a.id)).toEqual(['kin-core', 'kin-head']);
     expect(m.atoms[1].props).toMatchObject({ source: { asset: 'motor', residues: [{ chain: 'A', from: 13, to: 15 }] }, color: 'YELLOW', colorBy: 'molecule', position: [2, 0, 0] });
-    expect(m.atoms[0].props.thermal).toEqual(m.atoms[1].props.thermal);
     st.play(parts.core.moveTo([12, 0, 0]), { duration: 2 });
     st.play([parts.head.hinge({ pivot: [24, 0, 0], axis: [0, 0, 1], angle: 90 }), parts.core.moveTo([12, 20, 0])], { duration: 2 });
     const core = m.binds.find(b => b.id === 'kin-core')!.cb, head = m.binds.find(b => b.id === 'kin-head')!.cb;
@@ -195,5 +197,39 @@ describe('hinge motion and domains', () => {
     const host = run(stage), vm = run(vmStage);
     expect(vm.atoms).toEqual(host.atoms);
     for (const t of [0.2, 0.75, 1.5]) expect(vm.binds[0].cb(t)).toEqual(host.binds[0].cb(t));
+  });
+});
+
+describe('round-2 review regressions', () => {
+  it('keeps a hinged domain on its pivot in rendered frames, with thermal jitter on', async () => {
+    const { withOfflineScene } = await import('../src/core.js');
+    const { rotate } = await import('../src/geometry.js');
+    const registry = await registryOf();
+    const source = `export default scene({ mode: '3d' }, s => { const st = molecularStage(s, { crowd: false, seed: 5, thermal: { rotation: 0.05 } });
+      const { parts } = st.domains('kin', { asset: 'motor', parts: { head: { residues: [{ chain: 'A', from: 13, to: 15 }] } }, rest: true, sites: { hinge: { position: [24, 0, 0], normal: [0, 0, 1] } } });
+      st.play(parts.head.hinge({ pivot: 'hinge', axis: [0, 0, 1], angle: -90 }), { duration: 2 }); st.wait(1); });`;
+    await withOfflineScene(source, {}, sampler => {
+      for (const t of [0.5, 1.4, 2, 2.7]) {
+        const f = sampler.sample(t), world = (id: string) => { const e = f.elements.find(x => x.id === id)!; return rotate([2.4, 0, 0], e.rotation).map((v, k) => v + e.position[k]); };
+        const a = world('kin-rest'), b = world('kin-head');
+        expect(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])).toBeLessThan(1e-3);
+      }
+    }, { modelAssets: registry });
+  });
+  it('carries an enzyme along the synthesis front without jumps, even with an offset', async () => {
+    const { withOfflineScene } = await import('../src/core.js');
+    const source = `export default scene({ mode: '3d' }, s => { const st = molecularStage(s, { crowd: false, thermal: false });
+      const dna = st.dna('dna', { basePairs: 30, segments: [{ from: 4, to: 26, state: 'single', fill: {} }] });
+      const pol = st.blob('pol', { radius: 20, position: [0, 4, 0] });
+      st.play([dna.fill(1), dna.carry(pol, { offset: 14 })], { duration: 3, ease: 'linear' }); });`;
+    await withOfflineScene(source, {}, sampler => {
+      let prev: number[] | undefined, worst = 0;
+      for (let t = 0.5; t <= 3; t += 0.004) {
+        const p = sampler.sample(t).elements.find(e => e.id === 'pol')!.position;
+        if (prev) worst = Math.max(worst, Math.hypot(p[0] - prev[0], p[1] - prev[1], p[2] - prev[2]));
+        prev = p;
+      }
+      expect(worst).toBeLessThan(0.05);
+    });
   });
 });
