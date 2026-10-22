@@ -1,5 +1,5 @@
 /** Backend-neutral atom draw lists: element/instance transforms, culling, LOD selection, progress blending. */
-import type { CameraState, ColorPalette, ElementState, Frame, Vec3 } from './types.js';
+import type { Bounds3D, CameraState, ColorPalette, ElementState, Frame, Vec3 } from './types.js';
 import { project, rotate } from './geometry.js';
 import { ATOM_LIMITS, atomDeformerFor, atomSourceFor, atomsGeometry, hash01, instanceCount, prepareAtomSourceSync, progressNeighbours, quatRotate, sourceIdentity, stableJSON,
   type AtomAssetResolver, type AtomBuffer, type AtomLevel, type PreparedAtomDeformer } from './molecular-resources.js';
@@ -8,7 +8,7 @@ import type { CompiledScene, Geometry } from './types.js';
 /** Six vec4 per instance: affine rows (local Å → world), wiggle, thermal/opacity, seed/viewport offset. */
 export const INSTANCE_FLOATS = 24;
 export interface AtomDraw {
-  /** GPU resource key: buffer identity, or a per-element slot for progress-driven (re-uploaded) buffers. */
+  /** GPU resource key: buffer identity, or a shared mutable-state slot for progress-driven (re-uploaded) buffers. */
   key: string;
   identity: string;
   /** Identity of the static attributes (colors, groups, count): unchanged means only positions/radii need uploading. */
@@ -20,83 +20,175 @@ export interface AtomDraw {
 }
 export interface AtomFrame { draws: AtomDraw[][]; instances: Float32Array<ArrayBuffer>; drawnAtoms: number }
 export interface ResolvedAtoms { buffer: AtomBuffer; key: string; staticIdentity: string }
+/** An element's atoms before any mutable state is materialized: bounds (for culling) are known up front. */
+export interface PendingAtoms { bounds: Bounds3D; resolve(): ResolvedAtoms }
+export interface AtomStoreOptions { /** Mutable per-frame array budget in bytes (default ATOM_LIMITS.mutableBytes). */ mutableBytes?: number }
 
 /** Deformer progress is cached at this resolution (per progress key). */
 export const DEFORM_STEPS = 1024;
 const fineProgress = (progress: Record<string, number>): Record<string, number> =>
   Object.fromEntries(Object.keys(progress).sort().map(k => [k, Math.round(progress[k] * DEFORM_STEPS) / DEFORM_STEPS]));
-interface DeformSlot { prepared: PreparedAtomDeformer; positions: Float32Array; radii: Float32Array; lods?: AtomLevel[]; previous?: Readonly<Record<string, number>>; key?: string; buffer?: AtomBuffer }
-interface BlendSlot { identity: string; buffer: AtomBuffer }
 const lerpInto = (out: Float32Array, a: Float32Array, b: Float32Array, t: number) => { for (let i = 0; i < out.length; i++) out[i] = a[i] + (b[i] - a[i]) * t; return out; };
 const reuse = (previous: Float32Array | undefined, length: number) => previous?.length === length ? previous : new Float32Array(length);
+/** Bytes of the mutable arrays (positions, radii, every LOD level) one deformed state of `buffer` holds. */
+export const mutableStateBytes = (buffer: AtomBuffer): number =>
+  buffer.positions.byteLength + buffer.radii.byteLength + (buffer.lods ?? []).reduce((n, l) => n + l.positions.byteLength + l.radii.byteLength, 0);
+/** Bytes a linear blend of two same-count quantized neighbours holds (LOD levels whose counts differ are not blended). */
+const blendBytes = (a: AtomBuffer, b: AtomBuffer): number =>
+  a.positions.byteLength + a.radii.byteLength + (a.lods ?? []).reduce((n, la, i) => n + (b.lods?.[i]?.count === la.count ? la.positions.byteLength + la.radii.byteLength : 0), 0);
+/** Deformers only drive sources whose LOD levels they can update. */
+const deformable = (prepared: PreparedAtomDeformer | undefined): prepared is PreparedAtomDeformer =>
+  Boolean(prepared && (!prepared.colored.lods?.length || prepared.deformer.lods));
+const mib = (bytes: number) => `${(bytes / 2 ** 20).toFixed(1)} MiB`;
 
-/** Resolves prepared buffers for compiled geometry. Synchronous: preparation (I/O) happened before playback. */
+/** One mutable (deformed or blended) atom state, shared by every element showing the same source at the same progress. */
+interface MutableState {
+  /** Stable GPU slot: a reused state keeps its key, so renderers rewrite positions/radii in place. */
+  id: number;
+  group: string;
+  /** State currently held (undefined while being written). */
+  key?: string;
+  bytes: number;
+  /** Element slots using this state in the current frame. */
+  claims: Set<string>;
+  buffer?: AtomBuffer;
+  staticIdentity?: string;
+  positions?: Float32Array; radii?: Float32Array; lods?: AtomLevel[]; previous?: Readonly<Record<string, number>>;
+}
+type Plan =
+  | { kind: 'static'; buffer: AtomBuffer }
+  | { kind: 'deform'; prepared: PreparedAtomDeformer; progress: Record<string, number> }
+  | { kind: 'blend'; a: AtomBuffer; b: AtomBuffer; t: number; group: string };
+
+/** Resolves prepared buffers for compiled geometry. Synchronous: preparation (I/O) happened before playback.
+ * Mutable progress state is pooled per (source + appearance, quantized progress), allocated lazily (only for
+ * elements that survive culling) and bounded in bytes before any allocation. */
 export class AtomStore {
-  private blends = new Map<string, BlendSlot>();
-  private deforms = new Map<string, DeformSlot>();
-  constructor(public assets?: AtomAssetResolver) {}
-  resolve(geometry: Geometry, palette: ColorPalette | undefined, slot: string): ResolvedAtoms {
+  private pools = new Map<string, MutableState[]>();
+  private byKey = new Map<string, MutableState>();
+  private affinity = new Map<string, MutableState>();
+  private nextId = 0;
+  private bytes = 0;
+  private readonly budget: number;
+  constructor(public assets?: AtomAssetResolver, options: AtomStoreOptions = {}) { this.budget = options.mutableBytes ?? ATOM_LIMITS.mutableBytes; }
+  /** Bytes currently held in mutable atom states. */
+  get mutableBytes(): number { return this.bytes; }
+  resolve(geometry: Geometry, palette: ColorPalette | undefined, slot: string): ResolvedAtoms { return this.lookup(geometry, palette, slot).resolve(); }
+  /** Bounds now; mutable state only when `resolve` is called. */
+  lookup(geometry: Geometry, palette: ColorPalette | undefined, slot: string): PendingAtoms {
+    const plan = this.plan(geometry, palette);
+    if (plan.kind === 'static') { const buffer = plan.buffer; return { bounds: buffer.bounds, resolve: () => ({ buffer, key: buffer.identity, staticIdentity: buffer.identity }) }; }
+    if (plan.kind === 'deform') return { bounds: plan.prepared.colored.bounds, resolve: () => this.deform(slot, plan.prepared, plan.progress) };
+    const { a, b } = plan;
+    // A blended sphere stays inside the union of its endpoint spheres' bounds.
+    const bounds = { min: a.bounds.min.map((v, i) => Math.min(v, b.bounds.min[i])) as Vec3, max: a.bounds.max.map((v, i) => Math.max(v, b.bounds.max[i])) as Vec3 };
+    return { bounds, resolve: () => this.blend(slot, plan, bounds) };
+  }
+  private plan(geometry: Geometry, palette: ColorPalette | undefined): Plan {
     const g = atomsGeometry(geometry);
-    if (g.source.type !== 'generator' || !g.progress) { const buffer = prepareAtomSourceSync(atomSourceFor(geometry, palette), this.assets); return { buffer, key: buffer.identity, staticIdentity: buffer.identity }; }
-    const { t } = progressNeighbours(g.progress);
+    if (g.source.type !== 'generator' || !g.progress) return { kind: 'static', buffer: prepareAtomSourceSync(atomSourceFor(geometry, palette), this.assets) };
+    const { lower, upper, t } = progressNeighbours(g.progress);
     // Deformers (prepared before playback) update positions/radii in place; between quantized steps one is
     // created on demand rather than regenerating two neighbours.
     const input = atomSourceFor(geometry, palette), prepared = atomDeformerFor(input, this.assets, t !== 0);
-    if (prepared && (!prepared.colored.lods?.length || prepared.deformer.lods)) return this.deform(slot, prepared, g.progress);
-    return this.blend(geometry, palette, slot);
+    if (deformable(prepared)) return { kind: 'deform', prepared, progress: g.progress };
+    const a = prepareAtomSourceSync(atomSourceFor(geometry, palette, lower), this.assets);
+    if (t === 0) return { kind: 'static', buffer: a };
+    const b = prepareAtomSourceSync(atomSourceFor(geometry, palette, upper), this.assets);
+    if (a.count !== b.count) return { kind: 'static', buffer: t < 0.5 ? a : b };
+    return { kind: 'blend', a, b, t, group: `blend:${sourceIdentity(g.source)}` };
   }
   private deform(slot: string, prepared: PreparedAtomDeformer, progress: Record<string, number>): ResolvedAtoms {
     const { deformer, colored } = prepared;
-    let s = this.deforms.get(slot);
-    if (s?.prepared !== prepared) {
-      s = { prepared, positions: colored.positions.slice(), radii: colored.radii.slice(), previous: deformer.baseProgress,
-        lods: colored.lods?.map(level => ({ ...level, positions: level.positions.slice(), radii: level.radii.slice() })) };
-      this.deforms.set(slot, s); this.blends.delete(slot);
-    }
-    const q = fineProgress(progress), key = stableJSON(q);
-    if (s.key !== key || !s.buffer) {
-      deformer.update(q, s.positions, s.radii, s.previous, s.lods);
-      s.previous = q; s.key = key;
+    const q = fineProgress(progress), key = `${colored.identity}@${stableJSON(q)}`;
+    const s = this.acquire(colored.identity, key, slot, mutableStateBytes(colored));
+    if (s.key !== key) {
+      try {
+        if (!s.positions) {
+          s.positions = colored.positions.slice(); s.radii = colored.radii.slice(); s.previous = deformer.baseProgress;
+          s.lods = colored.lods?.map(level => ({ ...level, positions: level.positions.slice(), radii: level.radii.slice() }));
+        }
+        deformer.update(q, s.positions, s.radii!, s.previous, s.lods);
+      } catch (error) { this.drop(s); throw error; }
+      s.previous = q; this.hold(s, key);
       // Colors, groups and topology stay those of the prepared buffer; base bounds enclose every state.
-      s.buffer = { ...colored, positions: s.positions, radii: s.radii, ...(s.lods ? { lods: s.lods } : {}), identity: `${colored.identity}@${key}` };
+      s.buffer = { ...colored, positions: s.positions, radii: s.radii!, ...(s.lods ? { lods: s.lods } : {}), identity: key };
+      s.staticIdentity = colored.identity;
     }
-    return { buffer: s.buffer, key: slot, staticIdentity: colored.identity };
+    return { buffer: s.buffer!, key: `atoms-state:${s.id}`, staticIdentity: s.staticIdentity! };
   }
-  private blend(geometry: Geometry, palette: ColorPalette | undefined, slot: string): ResolvedAtoms {
-    const { lower, upper, t } = progressNeighbours(atomsGeometry(geometry).progress);
-    const a = prepareAtomSourceSync(atomSourceFor(geometry, palette, lower), this.assets);
-    if (t === 0) return { buffer: a, key: slot, staticIdentity: a.identity };
-    const b = prepareAtomSourceSync(atomSourceFor(geometry, palette, upper), this.assets);
-    if (a.count !== b.count) { const near = t < 0.5 ? a : b; return { buffer: near, key: slot, staticIdentity: near.identity }; }
+  private blend(slot: string, plan: Extract<Plan, { kind: 'blend' }>, bounds: Bounds3D): ResolvedAtoms {
+    const { a, b, t } = plan;
     // Neighbouring quantized states blend linearly (positions, radii and every LOD level); colors stay the lower one's.
-    const identity = `${a.identity}~${b.identity}@${t.toFixed(4)}`, cached = this.blends.get(slot);
-    if (cached?.identity === identity) return { buffer: cached.buffer, key: slot, staticIdentity: a.identity };
-    const old = cached?.buffer;
-    const lods = a.lods?.map((la, i) => {
-      const lb = b.lods?.[i];
-      if (!lb || lb.count !== la.count) return t < 0.5 || !lb ? la : lb;
-      const prev = old?.lods?.[i];
-      return { ...la, positions: lerpInto(reuse(prev?.positions, la.positions.length), la.positions, lb.positions, t), radii: lerpInto(reuse(prev?.radii, la.count), la.radii, lb.radii, t) };
-    });
-    // A blended sphere stays inside the union of its endpoint spheres' bounds.
-    const bounds = { min: a.bounds.min.map((v, i) => Math.min(v, b.bounds.min[i])) as Vec3, max: a.bounds.max.map((v, i) => Math.max(v, b.bounds.max[i])) as Vec3 };
-    const buffer: AtomBuffer = { ...a, positions: lerpInto(reuse(old?.positions, a.positions.length), a.positions, b.positions, t), radii: lerpInto(reuse(old?.radii, a.count), a.radii, b.radii, t),
-      ...(lods ? { lods } : {}), bounds, identity };
-    this.blends.set(slot, { identity, buffer }); this.deforms.delete(slot);
-    return { buffer, key: slot, staticIdentity: a.identity };
+    const identity = `${a.identity}~${b.identity}@${t.toFixed(4)}`, bytes = blendBytes(a, b);
+    const s = this.acquire(plan.group, identity, slot, bytes);
+    if (s.key !== identity) {
+      // A reused state may change size between neighbours; the growth is budgeted before allocating.
+      if (bytes > s.bytes) this.reserve(bytes - s.bytes, 0);
+      this.bytes += bytes - s.bytes; s.bytes = bytes;
+      const old = s.buffer;
+      const lods = a.lods?.map((la, i) => {
+        const lb = b.lods?.[i];
+        if (!lb || lb.count !== la.count) return t < 0.5 || !lb ? la : lb;
+        const prev = old?.lods?.[i];
+        return { ...la, positions: lerpInto(reuse(prev?.positions, la.positions.length), la.positions, lb.positions, t), radii: lerpInto(reuse(prev?.radii, la.count), la.radii, lb.radii, t) };
+      });
+      s.buffer = { ...a, positions: lerpInto(reuse(old?.positions, a.positions.length), a.positions, b.positions, t), radii: lerpInto(reuse(old?.radii, a.count), a.radii, b.radii, t),
+        ...(lods ? { lods } : {}), bounds, identity };
+      s.staticIdentity = a.identity; this.hold(s, identity);
+    }
+    return { buffer: s.buffer!, key: `atoms-state:${s.id}`, staticIdentity: s.staticIdentity! };
   }
-  /** Keep only progress slots used by the latest frame. */
+  /** Shared state for `key`: an exact match, else this element's previous state (if no other element claimed it
+   * this frame), else any unclaimed state of the group, else a new one (budget-checked before allocation). */
+  private acquire(group: string, key: string, slot: string, bytes: number): MutableState {
+    const exact = this.byKey.get(key);
+    if (exact) return this.claim(exact, slot);
+    const pool = this.pools.get(group) ?? [];
+    const mine = this.affinity.get(slot);
+    let state = mine && pool.includes(mine) && [...mine.claims].every(c => c === slot) ? mine : pool.find(s => s.claims.size === 0);
+    if (state) { if (state.key !== undefined) this.byKey.delete(state.key); state.key = undefined; return this.claim(state, slot); }
+    this.reserve(bytes, 1);
+    state = { id: this.nextId++, group, bytes, claims: new Set() };
+    pool.push(state); this.pools.set(group, pool); this.bytes += bytes;
+    return this.claim(state, slot);
+  }
+  private claim(state: MutableState, slot: string): MutableState { state.claims.add(slot); this.affinity.set(slot, state); return state; }
+  private hold(state: MutableState, key: string): void { state.key = key; this.byKey.set(key, state); }
+  /** Make room for `bytes` more (evicting states unused this frame) or fail before anything is allocated. */
+  private reserve(bytes: number, adding: number): void {
+    if (this.bytes + bytes <= this.budget) return;
+    for (const pool of [...this.pools.values()]) for (const s of [...pool]) if (!s.claims.size && this.bytes + bytes > this.budget) this.drop(s);
+    if (this.bytes + bytes <= this.budget) return;
+    const states = [...this.pools.values()].reduce((n, p) => n + p.length, 0) + adding;
+    throw new Error(`Atoms: mutable atom buffer budget exceeded: this frame needs ${states.toLocaleString('en-US')} distinct animated atom states `
+      + `(${mib(this.bytes + bytes)}, limit ${mib(this.budget)}); give identical elements the same progress (one shared track) or animate fewer copies`);
+  }
+  private drop(state: MutableState): void {
+    const pool = this.pools.get(state.group); if (!pool?.includes(state)) return;
+    pool.splice(pool.indexOf(state), 1); if (!pool.length) this.pools.delete(state.group);
+    if (state.key !== undefined && this.byKey.get(state.key) === state) this.byKey.delete(state.key);
+    for (const c of state.claims) if (this.affinity.get(c) === state) this.affinity.delete(c);
+    this.bytes -= state.bytes;
+  }
+  /** End of frame: free states no element used, keep affinity only for slots still shown. */
   retain(slots: Set<string>): void {
-    for (const key of this.blends.keys()) if (!slots.has(key)) this.blends.delete(key);
-    for (const key of this.deforms.keys()) if (!slots.has(key)) this.deforms.delete(key);
+    for (const pool of [...this.pools.values()]) for (const s of [...pool]) if (!s.claims.size) this.drop(s);
+    for (const pool of this.pools.values()) for (const s of pool) s.claims.clear();
+    for (const slot of [...this.affinity.keys()]) if (!slots.has(slot)) this.affinity.delete(slot);
   }
 }
 
 const IDENTITY_Q = [0, 0, 0, 1, 1];
-/** Collect atoms for one view. Pixel ratio converts CSS projection scale into device pixels for LOD choice. */
-export function collectAtomDraws(frame: Frame, camera: CameraState, width: number, height: number, view: string | undefined, store: AtomStore,
-  palette: ColorPalette | undefined, pixelRatio: number, out: { instances: number[]; drawn: number; slots: Set<string> }): AtomDraw[] {
-  const draws: AtomDraw[] = [];
+/** One visible instance awaiting a frame-wide LOD decision. */
+interface Candidate { level: number; desired: number; priority: number; data: number[] }
+/** One element's visible instances in one view. */
+interface ElementBatch { view: number; hero: boolean; key: string; staticIdentity: string; buffer: AtomBuffer; levels: AtomLevel[]; candidates: Candidate[] }
+type Collector = { batches: ElementBatch[]; slots: Set<string> };
+
+/** Gather one view's visible atom instances. Pixel ratio converts CSS projection scale into device pixels for LOD choice. */
+function gatherAtoms(frame: Frame, camera: CameraState, width: number, height: number, view: string | undefined, viewIndex: number, store: AtomStore,
+  palette: ColorPalette | undefined, pixelRatio: number, out: Collector): void {
   const parents = new Map<string, ElementState>();
   for (const e of frame.elements) if (e.geometry.kind === 'group') for (const child of e.geometry.children ?? []) parents.set(child, e);
   for (const element of frame.elements) {
@@ -107,20 +199,17 @@ export function collectAtomDraws(frame: Frame, camera: CameraState, width: numbe
     if (opacity <= 0.002 || chain.some(e => e.scale === 0)) continue;
     const g = atomsGeometry(element.geometry);
     const slot = JSON.stringify([view ?? '', element.id]);
-    const { buffer, key, staticIdentity } = store.resolve(element.geometry, palette, slot);
-    if (key === slot) out.slots.add(slot);
+    const pending = store.lookup(element.geometry, palette, slot);
     const world = (p: Vec3): Vec3 => { for (const s of chain) p = rotate(p.map(v => v * s.scale) as Vec3, s.rotation).map((v, i) => v + s.position[i]) as Vec3; return p; };
     const origin = world([0, 0, 0]), basis = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map(a => world(a as Vec3).map((v, i) => v - origin[i]) as Vec3);
     const chainScale = chain.reduce((n, e) => n * e.scale, 1);
     const viewportOffset = [0, 1].map(axis => chain.reduce((sum, e) => sum + (e.viewportOffset?.[axis] ?? 0), 0));
-    const b = buffer.bounds, centerA = b.min.map((v, i) => (v + b.max[i]) / 2) as Vec3;
+    const b = pending.bounds, centerA = b.min.map((v, i) => (v + b.max[i]) / 2) as Vec3;
     const radiusA = Math.hypot(...b.max.map((v, i) => v - centerA[i])) + (g.wiggle?.amplitude ?? 0);
     const transforms = g.instances?.transforms, seeds = g.instances?.seeds, count = transforms ? transforms.length / 8 : 1;
     const thermal = transforms ? element.thermal : undefined;
-    const levels: AtomLevel[] = [buffer, ...(buffer.lods ?? [])];
-    const avgRadius = buffer.count ? buffer.radii.reduce((n, r) => n + r, 0) / buffer.count : 1.8;
-    // Per-level instance data, appended level by level so each level is one contiguous draw.
-    const perLevel: number[][] = levels.map(() => []), candidates: { level: number; data: number[] }[] = [];
+    // Cull first: mutable progress state is materialized only for elements with a visible instance.
+    const visible: { i: number; linear: Vec3[]; translation: Vec3; unit: number; scale: number; px: number }[] = [];
     for (let i = 0; i < count; i++) {
       const t = transforms ? transforms.slice(i * 8, i * 8 + 8) : [0, 0, 0, ...IDENTITY_Q];
       const qn = Math.hypot(t[3], t[4], t[5], t[6]) || 1, q = [t[3] / qn, t[4] / qn, t[5] / qn, t[6] / qn], s = t[7] * g.scale;
@@ -138,45 +227,78 @@ export function collectAtomDraws(frame: Frame, camera: CameraState, width: numbe
         const r = radius * p.scale, ox = viewportOffset[0] * width, oy = -viewportOffset[1] * height;
         if (p.x + ox + r < 0 || p.x + ox - r > width || p.y + oy + r < 0 || p.y + oy - r > height) continue;
       }
-      const atomPx = avgRadius * unit * (p.visible ? p.scale : height / camera.height) * pixelRatio;
-      let level = 0; while (level < levels.length - 1 && atomPx < 1.2 / 2 ** level) level++;
+      const scale = p.visible ? p.scale : height / camera.height;
+      visible.push({ i, linear, translation, unit, scale, px: radius * scale * pixelRatio });
+    }
+    if (!visible.length) continue;
+    const { buffer, key, staticIdentity } = pending.resolve();
+    if (key.startsWith('atoms-state:')) out.slots.add(slot);
+    const levels: AtomLevel[] = [buffer, ...(buffer.lods ?? [])];
+    const avgRadius = buffer.count ? buffer.radii.reduce((n, r) => n + r, 0) / buffer.count : 1.8;
+    const candidates: Candidate[] = visible.map(({ i, linear, translation, unit, scale, px }) => {
+      const atomPx = avgRadius * unit * scale * pixelRatio;
+      let desired = 0; while (desired < levels.length - 1 && atomPx < 1.2 / 2 ** desired) desired++;
       const row = (r: number) => [linear[0][r], linear[1][r], linear[2][r], translation[r]];
       // Small positive seeds keep the shaders' float hashes precise.
       const seed = (((seeds?.[i] ?? i) + (element.thermal?.seed ?? 0)) % 4096 + 4096) % 4096 + hash01(i, 3);
-      candidates.push({ level, data: [...row(0), ...row(1), ...row(2),
+      return { level: desired, desired, priority: px, data: [...row(0), ...row(1), ...row(2),
         g.wiggle?.amplitude ?? 0, g.wiggle?.frequency ?? 0, g.wiggle?.speed ?? 0, unit,
         thermal?.amplitude ?? 0, thermal?.rotation ?? 0, thermal?.frequency ?? 0, opacity,
-        seed, viewportOffset[0], viewportOffset[1], 0] });
-    }
-    // Per-frame draw budget: coarsen the finest instances level by level until the element fits what is left
-    // of the frame budget; draw only what fits at the coarsest level (preparation bounds coarsest × instances).
-    const remaining = ATOM_LIMITS.drawnAtoms - out.drawn;
-    let total = candidates.reduce((n, c) => n + levels[c.level].count, 0);
-    for (let finest = 0; total > remaining && finest < levels.length - 1; finest++)
-      for (const c of candidates) if (c.level === finest && total > remaining) { total += levels[finest + 1].count - levels[finest].count; c.level = finest + 1; }
-    for (const c of candidates) {
-      if (out.drawn + levels[c.level].count > ATOM_LIMITS.drawnAtoms) continue;
-      out.drawn += levels[c.level].count;
-      for (const v of c.data) perLevel[c.level].push(v);
-    }
-    levels.forEach((level, index) => {
-      const data = perLevel[index]; if (!data.length) return;
-      const first = out.instances.length / INSTANCE_FLOATS, n = data.length / INSTANCE_FLOATS;
-      for (const v of data) out.instances.push(v);
-      draws.push({ key: index === 0 ? key : `${key}#${index}`, identity: index === 0 ? buffer.identity : `${buffer.identity}#${index}`,
-        staticIdentity: index === 0 ? staticIdentity : `${staticIdentity}#${index}`, level: index === 0 ? { ...level, groups: buffer.groups } : level, first, count: n });
+        seed, viewportOffset[0], viewportOffset[1], 0] };
     });
+    out.batches.push({ view: viewIndex, hero: !transforms, key, staticIdentity, buffer, levels, candidates });
   }
-  return draws;
+}
+/**
+ * Frame-wide LOD allocation under the drawn-atom budget. Every visible instance first reserves its coarsest
+ * level; the rest of the budget refines heroes (non-instanced elements, largest projected first) to their
+ * desired level, then crowds one level per pass (largest projected first). Only when even the coarsest levels
+ * exceed the budget are instances dropped, crowd and smallest first, so a hero never vanishes while its
+ * coarsest level fits. Element order never matters.
+ */
+export function allocateAtomLevels(batches: readonly { hero: boolean; levels: readonly { count: number }[]; candidates: Candidate[] }[], budget: number): number {
+  const items = batches.flatMap(batch => batch.candidates.map(c => ({ c, levels: batch.levels, hero: batch.hero })));
+  let total = 0;
+  for (const it of items) { it.c.level = it.levels.length - 1; total += it.levels[it.c.level].count; }
+  const byPriority = [...items].sort((x, y) => Number(y.hero) - Number(x.hero) || y.c.priority - x.c.priority);
+  for (let k = byPriority.length - 1; k >= 0 && total > budget; k--) { const it = byPriority[k]; total -= it.levels[it.c.level].count; it.c.level = -1; }
+  const live = byPriority.filter(it => it.c.level >= 0);
+  for (const it of live) if (it.hero) {
+    for (let level = it.c.desired; level < it.c.level; level++) {
+      const delta = it.levels[level].count - it.levels[it.c.level].count;
+      if (total + delta <= budget) { total += delta; it.c.level = level; break; }
+    }
+  }
+  const crowd = live.filter(it => !it.hero);
+  for (let changed = true; changed;) {
+    changed = false;
+    for (const it of crowd) if (it.c.level > it.c.desired) {
+      const delta = it.levels[it.c.level - 1].count - it.levels[it.c.level].count;
+      if (total + delta <= budget) { total += delta; it.c.level--; changed = true; }
+    }
+  }
+  return total;
 }
 /** Pack every view's draws for one frame. */
 export function collectAtomFrame(frame: Frame, views: { camera: CameraState; width: number; height: number; id?: string; screen?: boolean }[], store: AtomStore,
   palette: ColorPalette | undefined, pixelRatio: number): AtomFrame | undefined {
   if (!frame.elements.some(e => e.geometry.kind === 'atoms')) { store.retain(new Set()); return; }
-  const out = { instances: [] as number[], drawn: 0, slots: new Set<string>() };
-  const draws = views.map(v => v.screen ? [] : collectAtomDraws(frame, v.camera, v.width, v.height, v.id || undefined, store, palette, pixelRatio, out));
-  store.retain(out.slots);
-  return { draws, instances: new Float32Array(out.instances), drawnAtoms: out.drawn };
+  const out: Collector = { batches: [], slots: new Set() };
+  try {
+    views.forEach((v, index) => { if (!v.screen) gatherAtoms(frame, v.camera, v.width, v.height, v.id || undefined, index, store, palette, pixelRatio, out); });
+  } finally { store.retain(out.slots); }
+  const drawnAtoms = allocateAtomLevels(out.batches, ATOM_LIMITS.drawnAtoms);
+  const instances: number[] = [], draws: AtomDraw[][] = views.map(() => []);
+  // Each element's instances are appended level by level so each level is one contiguous draw.
+  for (const batch of out.batches) batch.levels.forEach((level, index) => {
+    const chosen = batch.candidates.filter(c => c.level === index); if (!chosen.length) return;
+    const first = instances.length / INSTANCE_FLOATS;
+    for (const c of chosen) for (const v of c.data) instances.push(v);
+    const { key, buffer, staticIdentity } = batch;
+    draws[batch.view].push({ key: index === 0 ? key : `${key}#${index}`, identity: index === 0 ? buffer.identity : `${buffer.identity}#${index}`,
+      staticIdentity: index === 0 ? staticIdentity : `${staticIdentity}#${index}`, level: index === 0 ? { ...level, groups: buffer.groups } : level, first, count: chosen.length });
+  });
+  return { draws, instances: new Float32Array(instances), drawnAtoms };
 }
 /** Prepare (generate/decode/color) and budget-check every atom source a scene can show, before playback. */
 export async function prepareSceneAtoms(scenes: readonly CompiledScene[], palette: ColorPalette | undefined, assets?: AtomAssetResolver): Promise<void> {
@@ -186,23 +308,55 @@ export async function prepareSceneAtoms(scenes: readonly CompiledScene[], palett
     const visit = (geometry: Geometry, progress?: Record<string, number>, countInstances = false) => {
       const buffer = prepareAtomSourceSync(atomSourceFor(geometry, palette, progress), assets), source = sourceIdentity(atomsGeometry(geometry).source);
       seen.set(source, Math.max(seen.get(source) ?? 0, buffer.count));
-      if (!countInstances) return;
+      if (!countInstances) return buffer;
       instances += instanceCount(geometry);
       drawn += (buffer.lods?.at(-1)?.count ?? buffer.count) * instanceCount(geometry);
+      return buffer;
     };
     const counted = new Set<string>();
     for (const e of states) if (e.geometry.kind === 'atoms') { visit(e.geometry, undefined, !counted.has(e.id)); counted.add(e.id); }
-    for (const track of scene.tracks) {
+    // Progress tracks per element: [track, start progress, target], the signature of its progress over time.
+    const tracked = new Map<string, unknown[]>();
+    scene.tracks.forEach((track, index) => {
       const progress = (track.action.properties as { progress?: Record<string, number> } | undefined)?.progress;
-      if (progress) for (const from of Object.values(track.from)) if (from.geometry.kind === 'atoms') {
+      if (progress) for (const [id, from] of Object.entries(track.from)) if (from.geometry.kind === 'atoms') {
         visit(from.geometry, { ...from.geometry.progress, ...progress });
         // Animated progress plays through the generator's deformer (built here, never during a frame).
         atomDeformerFor(atomSourceFor(from.geometry, palette), assets);
+        const list = tracked.get(id) ?? []; list.push([index, from.geometry.progress ?? {}, progress]); tracked.set(id, list);
       }
-    }
+    });
     const total = [...seen.values()].reduce((a, b) => a + b, 0);
     if (total > ATOM_LIMITS.sceneAtoms) throw new Error(`Scene atom budget exceeded: ${total.toLocaleString('en-US')} prepared atoms (limit 4,000,000)`);
     if (instances > ATOM_LIMITS.instances) throw new Error('Scene atoms instance budget exceeded (20,000)');
     if (drawn > ATOM_LIMITS.drawnAtoms) throw new Error(`Scene drawn atom budget exceeded: ${drawn.toLocaleString('en-US')} coarsest-level atoms across instances (limit 24,000,000); add LOD levels or fewer instances`);
+    checkMutableAtoms(states, tracked, palette, assets);
   }
+}
+/**
+ * Mutable-array budget: elements with the same source + appearance and the same progress signature (static
+ * progress and progress tracks) always show the same state and share one; distinct signatures per source bound
+ * the states a frame can need. Checked before playback allocates anything.
+ */
+function checkMutableAtoms(states: readonly ElementState[], tracked: Map<string, unknown[]>, palette: ColorPalette | undefined, assets?: AtomAssetResolver): void {
+  const groups = new Map<string, { bytes: number; signatures: Set<string> }>();
+  for (const e of states) {
+    if (e.geometry.kind !== 'atoms') continue;
+    const g = atomsGeometry(e.geometry), tracks = tracked.get(e.id) ?? [];
+    if (g.source.type !== 'generator' || !g.progress && !tracks.length) continue;
+    const input = atomSourceFor(e.geometry, palette), prepared = atomDeformerFor(input, assets, false);
+    let group: string, bytes: number;
+    if (deformable(prepared)) { group = prepared.colored.identity; bytes = mutableStateBytes(prepared.colored); }
+    else {
+      // Without a deformer only progress between quantized steps (animated, or static off-step) blends.
+      if (!tracks.length && progressNeighbours(g.progress).t === 0) continue;
+      group = `blend:${sourceIdentity(g.source)}`; bytes = mutableStateBytes(prepareAtomSourceSync(input, assets));
+    }
+    const entry = groups.get(group) ?? { bytes, signatures: new Set<string>() };
+    entry.bytes = Math.max(entry.bytes, bytes); entry.signatures.add(stableJSON([fineProgress(g.progress ?? {}), tracks])); groups.set(group, entry);
+  }
+  let count = 0, bytes = 0;
+  for (const entry of groups.values()) { count += entry.signatures.size; bytes += entry.signatures.size * entry.bytes; }
+  if (bytes > ATOM_LIMITS.mutableBytes) throw new Error(`Scene mutable atom buffer budget exceeded: ${count.toLocaleString('en-US')} distinct animated atom states need ${mib(bytes)} of per-frame arrays `
+    + `(limit ${mib(ATOM_LIMITS.mutableBytes)}); animate identical elements with one shared track (same progress) or use fewer animated copies`);
 }
