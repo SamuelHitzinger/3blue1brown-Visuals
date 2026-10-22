@@ -385,3 +385,16 @@ describe('stage labels', () => {
     });
   });
 });
+
+describe('review round 1 regressions (efficiency)', () => {
+  it('retires an inherited entity named in the host contract, and labels a carried molecule', async () => {
+    const { compileSource, evaluateScene } = await import('../src/core.js');
+    const first = await compileSource(`export default scene({ mode: '3d', orbit: false }, s => { const a = s.circle('a'); const m = s.atoms('m', { source: { atoms: [[0,0,0],[3,0,0]] } }); s.keep(a); s.keep(m); s.wait(1); });`);
+    const previous = evaluateScene(first, 1);
+    const second = await compileSource(`globalThis.__sceneContract=Object.freeze({keep:[],remove:['a']});
+      export default scene({ mode: '3d', orbit: false }, s => { const st = molecularStage(s, { crowd: false });
+        st.label('Molecule', { for: s.previous.get('m') }); s.keep(s.previous.get('a')); st.wait(2); });`, { previous });
+    const end = evaluateScene(second, 2), ids = end.elements.map(e => e.id);
+    expect(ids).not.toContain('a'); expect(ids).toContain('label-1');
+  });
+});

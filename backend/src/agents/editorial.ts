@@ -3,7 +3,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import type { VideoRequest } from '../../../shared/video/contract.js';
 import { parseStoryline } from '../narration/markdown.js';
-import { atomicWrite } from '../files.js';
+import { atomicWrite, readSaved } from '../files.js';
 import { buildStorylineMessages } from '../storyline-prompt.js';
 import { AgentError } from './config.js';
 import { runWithValidationRecovery } from './recovery.js';
@@ -111,7 +111,7 @@ export async function authorReviewedLesson(runner: AgentRunner, request: VideoRe
       systemPrompt: `${sharedGuidance}\n\n${PLANNING_CONTRACT}${capabilities.publishModel ? '\n\nPrepare any model the plan needs with publish_model before finishing. Use the returned asset ID, node names, and scientific provenance as evidence; modelAssets and modelAssetContext list assets already prepared for this job.' : ''}`,
       prompt: draftPrompt(), cacheKey,
       signal, images: attached.images, publishModel: capabilities.publishModel, validate: async output => { parsePlannedLesson(output, request, references); },
-      logContext: { videoId, stage: 'draft' }, onMetrics: metricsSink(join(runDirectory, `lesson-draft-${attempt}.metrics.json`), atomicWrite),
+      logContext: { videoId, stage: 'draft' }, onMetrics: metricsSink(join(runDirectory, `lesson-draft-${attempt}.metrics.json`), atomicWrite, readSaved),
     };
     await record(`lesson-draft-${attempt}`, draftTask);
     const lesson = state.lesson ?? parsePlannedLesson(await logStage({ videoId, stage: 'draft', attempt: attempt + 1 }, () => runWithValidationRecovery(runner, draftTask,
@@ -124,7 +124,7 @@ export async function authorReviewedLesson(runner: AgentRunner, request: VideoRe
       systemPrompt: `${sharedGuidance}\n\n${reviewGuidance}`,
       prompt: `Review this complete lesson before speech synthesis. Source images are attached in the same order as for the author.\n${JSON.stringify({ request: promptRequest, draft: lesson, parsedScenes: parseStoryline(lesson.markdown).beats, ...modelContext() })}`,
       signal, images: attached.images, cacheKey, validate: async output => { parseEditorialReview(output, lesson); },
-      logContext: { videoId, stage: 'review' }, onMetrics: metricsSink(join(runDirectory, `lesson-review-${attempt}.metrics.json`), atomicWrite),
+      logContext: { videoId, stage: 'review' }, onMetrics: metricsSink(join(runDirectory, `lesson-review-${attempt}.metrics.json`), atomicWrite, readSaved),
     };
     await record(`lesson-review-${attempt}`, reviewTask);
     const review = parseEditorialReview(await logStage({ videoId, stage: 'review', attempt: attempt + 1 }, () => runWithValidationRecovery(runner, reviewTask,

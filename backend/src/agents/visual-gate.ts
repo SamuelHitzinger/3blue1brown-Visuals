@@ -69,6 +69,8 @@ export interface VisualGateInput {
   recoveryWait?: typeof waitForRecovery;
   /** Reviewer system prompt (defaults to the author contract); the reviewer needs no authoring tutorial. */
   reviewContract?: string;
+  /** Current compile catalog and render assets (re-read before each review: a fresh author run may publish assets). */
+  resources?: () => Promise<{ assetCatalog?: import('animlib/core').CompileInput['assetCatalog']; models?: RenderModelAssets }>;
   /** One fresh author run from the plan plus failure notes, with the real author tools; returns assembled source. */
   freshAuthor?: (notes: string) => Promise<string>;
   stylePacket?: StylePacket;
@@ -144,11 +146,12 @@ export async function reviewGeneratedScene(options: VisualGateInput): Promise<st
         let validating = true;
         try {
           await options.validate(state.source);
+          const current = options.resources ? await options.resources() : { assetCatalog: options.assetCatalog, models: options.models };
           const compiled = await compileSource(state.source, { previous: input.previousFrame,
-            models: modelMetadata(options.models?.assets ?? {}), ...(options.assetCatalog?.length ? { assetCatalog: options.assetCatalog } : {}) });
+            models: modelMetadata(current.models?.assets ?? {}), ...(current.assetCatalog?.length ? { assetCatalog: current.assetCatalog } : {}) });
           validating = false;
           evidence = await (options.renderFrames ?? renderSceneFrames)({ source: state.source, previousFrame: input.previousFrame,
-            models: options.models, times: sampleReviewTimes(compiled), directory: attemptDirectory, signal });
+            models: current.models, times: sampleReviewTimes(compiled), directory: attemptDirectory, signal });
           break;
         } catch (error) {
           signal.throwIfAborted();

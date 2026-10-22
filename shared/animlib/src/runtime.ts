@@ -704,7 +704,8 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
   const contractIds = (value: unknown) => Array.isArray(value) ? value.filter((id): id is string => typeof id === 'string') : [];
   if (contract) {
     for (const id of contractIds(contract.keep)) if (states.has(id) && !states.get(id)!.persistent) context.keep(handle(id));
-    for (const id of contractIds(contract.remove)) if (states.has(id) && !states.get(id)!.persistent) context.remove(handle(id));
+    // The plan retires these entities: remove them even if inherited or kept earlier in this scene.
+    for (const id of contractIds(contract.remove)) if (states.has(id)) context.remove(handle(id));
   }
   building = false;
   // A new object's first opacity animation declares its entrance. Hide it at

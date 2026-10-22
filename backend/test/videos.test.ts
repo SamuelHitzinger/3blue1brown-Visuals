@@ -645,3 +645,14 @@ test('published atoms assets compile in the production sequence, including asset
     await rm(dir, { recursive: true, force: true })
   }
 })
+
+test('semantic failures get their own bounded retry count; infrastructure retries do not consume it', async () => {
+  const codes = ['QUOTA', 'QUOTA', 'VALIDATION', 'VALIDATION', 'VALIDATION']
+  let calls = 0
+  const service = new VideoService(':memory:', async () => { throw new AgentError(codes[Math.min(calls++, codes.length - 1)], 'detail') }, 'pi', undefined,
+    { wait: async () => {}, delay: () => 0 }); services.push(service)
+  const video = service.create(SHARED_OWNER, 'semantic-budget', input)
+  await waitFor(() => service.get(video.id, SHARED_OWNER)?.status === 'failed')
+  expect(service.get(video.id, SHARED_OWNER)!.errorCode).toBe('RECOVERY_EXHAUSTED')
+  expect(calls).toBe(5)
+})

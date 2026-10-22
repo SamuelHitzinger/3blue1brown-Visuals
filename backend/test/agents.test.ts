@@ -569,3 +569,14 @@ test('existing Pi subscription credentials use their selected provider without f
 function createPiGenerator(...args: Parameters<typeof createProductionGenerator>) {
   return createProductionGenerator(args[0], args[1], args[2], { ...args[3], visualGate: async ({ source }) => source });
 }
+
+test('metrics sinks append to runs recorded before a resume', async () => {
+  const { metricsSink } = await import('../src/agents/runtime.js');
+  const files = new Map<string, string>(), write = async (p: string, t: string) => { files.set(p, t); }, read = async (p: string) => files.get(p);
+  const run = (n: number) => ({ elapsedMs: n, providerCalls: 1, turns: [], validations: [] });
+  const a = metricsSink('m.json', write, read); a(run(1)); a(run(2));
+  await new Promise(r => setTimeout(r, 10));
+  const b = metricsSink('m.json', write, read); b(run(3));
+  await new Promise(r => setTimeout(r, 10));
+  expect(JSON.parse(files.get('m.json')!).map((x: { elapsedMs: number }) => x.elapsedMs)).toEqual([1, 2, 3]);
+});

@@ -231,3 +231,13 @@ test('full-rewrite recovery assembles host-supplied source before validating and
   }}});
   expect(result).toBe(prelude+repair);
 });
+test('each review compiles and renders with the current asset resources (a fresh author may publish assets)',async()=>{
+  const input=await fixture();let version=0;const seen:number[]=[];
+  const result=await reviewGeneratedScene({...input,resources:async()=>({models:{assets:{},files:{},version:++version} as never}),
+    renderFrames:async args=>{seen.push((args.models as unknown as {version:number}).version);return {backend:'test',frames:[],sheets:[]};},
+    runner:{async run(task){
+      if(task.logContext?.stage==='repair')return JSON.stringify({sourceSha256:sourceHash(source),edits:[{finding:0,before:'[5,0]',after:'[4,0]'}]});
+      return JSON.stringify(seen.length>=2?{approved:true,findings:[]}:{approved:false,findings:[{severity:'blocker',timeSec:4,objectIds:['label'],problem:'Unreadable',fix:'Move left'}]});
+    }}});
+  expect(result).toContain('[4,0]');expect(seen).toEqual([1,2]);
+});

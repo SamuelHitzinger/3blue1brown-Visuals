@@ -154,7 +154,7 @@ export function createPiGenerator(runner: AgentRunner, narration: NarrationServi
         prompt: scenePrompt(), publishModel: models.publish, outputMode: 'validated-reference', cacheKey: `aha-${videoId}`,
         validate: async output => { await validateSource(assemble(output)); }, signal, images: attached.images,
         logContext: { videoId, sceneIndex: index, stage: 'scene' }, sceneTools,
-        onMetrics: metricsSink(join(directory, `scene-${index}.author.metrics.json`), atomicWrite),
+        onMetrics: metricsSink(join(directory, `scene-${index}.author.metrics.json`), atomicWrite, readSaved),
       };
       await atomicWrite(join(directory, `scene-${index}.instructions.json`), JSON.stringify(instructionSnapshot(task.systemPrompt)));
       await atomicWrite(join(directory, `scene-${index}.prompt.md`), `${task.systemPrompt}\n\n${task.prompt}`);
@@ -170,6 +170,7 @@ export function createPiGenerator(runner: AgentRunner, narration: NarrationServi
         stylePacket: styles, sourceImages: context.images, assemble, assetCatalog: await models.atomsCatalog(),
         // The reviewer judges frames against narration, plan and science; it does not need the authoring manual.
         reviewContract: [instructions, styleInstructions(styles), attached.roleMap].filter(Boolean).join('\n\n'),
+        resources: async () => ({ assetCatalog: await models.atomsCatalog(), models: await models.forRendering() }),
         freshAuthor: async notes => assemble(await logStage({ videoId, sceneIndex: index, stage: 'scene' }, () => runWithValidationRecovery(runner,
           { ...task, prompt: `${scenePrompt()}\n\n${notes}` }, { diagnosticsPath: join(directory, `scene-${index}.fresh-retries.json`), prompt: () => `${scenePrompt()}\n\n${notes}`, maxAttempts: 2, exhaustedCode: 'RECOVERY_EXHAUSTED' }))),
         directory, index, videoId, signal, validate: validateSource, models: await models.forRendering() });

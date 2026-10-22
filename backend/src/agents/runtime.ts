@@ -47,13 +47,11 @@ export interface AgentRunMetrics {
   validations: AgentValidationMetrics[];
 }
 /** Appends each run's metrics to a JSON array file (all runs of one stage), for cost and loop analysis. */
-export function metricsSink(path: string, write: (path: string, text: string) => Promise<void>): (metrics: AgentRunMetrics) => void {
-  const runs: AgentRunMetrics[] = [];
-  let queue = Promise.resolve();
+export function metricsSink(path: string, write: (path: string, text: string) => Promise<void>, read?: (path: string) => Promise<string | undefined>): (metrics: AgentRunMetrics) => void {
+  // Resumed generation appends to the runs already recorded instead of overwriting them.
+  let queue: Promise<AgentRunMetrics[]> = (read ? read(path).then(text => { const saved = text ? JSON.parse(text) : []; return Array.isArray(saved) ? saved : []; }) : Promise.resolve([])).catch(() => []);
   return metrics => {
-    runs.push(metrics);
-    const text = JSON.stringify(runs, null, 2);
-    queue = queue.then(() => write(path, text)).catch(() => undefined);
+    queue = queue.then(async runs => { runs.push(metrics); await write(path, JSON.stringify(runs, null, 2)).catch(() => undefined); return runs; });
   };
 }
 export interface AgentTask {

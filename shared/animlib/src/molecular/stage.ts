@@ -641,7 +641,11 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       if (typeof text !== 'string' || !text.trim() || text.length > 48) throw new Error('st.label(text, { for }) needs a few words (1–48 characters)');
       const side = o.side ?? 'up';
       if (!LABEL_SIDES[side]) throw new Error(`st.label side must be one of ${Object.keys(LABEL_SIDES).join(', ')}`);
-      const target = o.for !== undefined ? resolve(o.for) : undefined;
+      // A stage element, or any engine handle (e.g. a molecule carried in with s.previous.get).
+      const stageTarget = o.for !== undefined && o.for && typeof o.for === 'object' && typeof o.for.id === 'string' ? byId.get(o.for.id) : typeof o.for === 'string' ? byId.get(o.for) : undefined;
+      const engineTarget = stageTarget ? stageTarget.handle : o.for && typeof o.for === 'object' ? (o.for.element ?? o.for) : undefined;
+      if (o.for !== undefined && !engineTarget) throw new Error('st.label { for } must be a molecular handle or a scene element handle');
+      const target = stageTarget ?? (engineTarget ? { handle: engineTarget, radius: o.radius ?? 30 } : undefined);
       if (typeof s.text !== 'function' || typeof s.bind !== 'function' || !s.time) throw new Error('st.label needs s.text, s.bind and s.time');
       const previous = labels[labels.length - 1], start = previous && previous.end > clock - LABEL_FADE ? Math.max(clock, previous.start + LABEL_FADE) + LABEL_FADE : clock;
       // The previous label finishes fading out by the time this one starts fading in.
