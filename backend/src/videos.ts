@@ -2,7 +2,7 @@ import { emptyTokenUsage, TokenUsageTracker, withTokenUsage } from './token-usag
 import { Database } from 'bun:sqlite'
 import { mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
-import { SceneSequence } from 'animlib/core'
+import { SceneSequence, createAssetRegistry } from 'animlib/core'
 import type { Frame } from 'animlib/core'
 import type { VideoManifest, VideoProgress, VideoRequest, VideoScene } from '../../shared/video/contract'
 import { AgentError } from './agents/config.js'
@@ -18,6 +18,8 @@ import type { Upload } from './uploads.js'
 import { SHARED_OWNER } from './identity.js'
 import { logEvent, logStage } from './logging.js'
 import type { ThumbnailArtwork } from '../../shared/video/thumbnail.js'
+import { ModelAssets } from './model-assets.js'
+import type { HostAsset } from './model-assets.js'
 export { SHARED_OWNER } from './identity.js'
 
 type Row = { id: string; owner: string; request: string; manifest: string }
@@ -312,7 +314,21 @@ export class VideoService {
     const manifest: VideoManifest = JSON.parse(row.manifest)
     const models: import('animlib/core').CompileInput['models'] = Object.create(null)
     for (const scene of manifest.scenes) for (const [id, asset] of Object.entries(scene.assets ?? {})) if (asset.kind === 'model') models![id] = asset.metadata
-    const sequence = new SceneSequence({ models })
+    // Published atoms (AATM) are compiled against a registry built from their stored bytes. SceneSequence
+    // reads `modelAssets` from its options at compile time, so refreshing this object updates it.
+    const sequenceOptions: NonNullable<ConstructorParameters<typeof SceneSequence>[0]> = { models }
+    const atoms: Record<string, HostAsset> = {}
+    let atomsKey = ''
+    const syncAtoms = async (scenes: readonly VideoScene[]) => {
+      for (const scene of scenes) for (const [id, asset] of Object.entries(scene.assets ?? {})) if (asset.kind === 'atoms') atoms[id] = asset as HostAsset
+      const key = Object.keys(atoms).sort().join('|')
+      if (!key || key === atomsKey) return
+      const files = (await new ModelAssets().forRendering(atoms)).files
+      sequenceOptions.modelAssets = await createAssetRegistry(Object.entries(atoms).map(([id, asset]) =>
+        ({ id, kind: 'atoms' as const, version: 1 as const, bytes: new Uint8Array(Buffer.from(files[asset.url], 'base64')) })))
+      atomsKey = key
+    }
+    const sequence = new SceneSequence(sequenceOptions)
     const signal = AbortSignal.any([this.abort.signal, abort.signal])
     const onProgress = (update: GenerationProgressUpdate) => {
       if (this.stopped || signal.aborted || manifest.status !== 'generating' || !this.row(row.id)) return
@@ -343,6 +359,7 @@ export class VideoService {
         }
       }
       thumbnailWork = withTokenUsage(usage, () => this.thumbnail(manifest, input, { signal, images }))
+      await syncAtoms(manifest.scenes)
       const initial = await sequence.submit({ type: 'load', scenes: manifest.scenes })
       if (!initial.ok) throw new Error('Stored scenes could not be restored')
       while (!this.stopped) {
@@ -362,6 +379,7 @@ export class VideoService {
         const scene: VideoScene = { ...next.scene, audio: { id: next.scene.audio?.id ?? `audio-${next.scene.index}`, url: `/api/videos/${manifest.id}/audio/${next.scene.id}` } }
         if (scene.index !== manifest.scenes.length || !Number.isFinite(scene.duration) || scene.duration <= 0) throw new Error('Invalid generated scene order or duration')
         for (const [id, asset] of Object.entries(scene.assets ?? {})) if (asset.kind === 'model') models![id] = asset.metadata
+        await syncAtoms([scene])
         const result = await sequence.submit({ type: 'insert', after: manifest.scenes.at(-1)?.id ?? null, scenes: [scene] })
         if (!result.ok) throw new Error(result.diagnostics.map(d => d.message).join('; '))
         if (Math.abs(sequence.compiled.at(-1)!.duration - scene.duration) > 1e-6) throw new Error('Scene timing does not match its declared duration')

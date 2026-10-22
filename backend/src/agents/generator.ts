@@ -76,7 +76,7 @@ export function createPiGenerator(runner: AgentRunner, narration: NarrationServi
         if (plan) validateScenePlan(compiled, finalFrame, plan.scenes[index]);
         if (checkQuality) validateSceneQuality(compiled);
         if (verified.size >= 4) verified.delete(verified.keys().next().value!);
-        const result = { candidate: { source, compiled, previous: previousFrame, models: models.metadata() }, finalFrame };
+        const result = { candidate: { source, compiled, previous: previousFrame, models: models.metadata(), assetCatalog: await models.atomsCatalog() }, finalFrame };
         verified.set(key, result);
         return result;
       } catch (error) {
@@ -155,7 +155,7 @@ export function createPiGenerator(runner: AgentRunner, narration: NarrationServi
       }
       context.onProgress?.({ stage: 'validating', ...progress });
       source = await (options.visualGate ?? reviewGeneratedScene)({ runner, source, input: { ...packet, visualReferences }, task: { ...task, prompt: scenePrompt() },
-        stylePacket: styles, sourceImages: context.images, assemble,
+        stylePacket: styles, sourceImages: context.images, assemble, assetCatalog: await models.atomsCatalog(),
         directory, index, videoId, signal, validate: validateSource, models: await models.forRendering() });
       const finalFrame = await validateSource(source);
       signal.throwIfAborted();

@@ -58,6 +58,8 @@ export interface VisualGateInput {
   task: Pick<AgentTask,'systemPrompt'|'prompt'|'cacheKey'>;
   directory: string; index: number; videoId: string; signal: AbortSignal;
   validate: (source: string) => Promise<unknown>;
+  /** Compile catalog for published atoms assets (same as authoring validation). */
+  assetCatalog?: import('animlib/core').CompileInput['assetCatalog'];
   /** Turns raw model output into complete scene source (e.g. adds the host timing prelude). */
   assemble?: (output: string) => string;
   renderFrames?: FrameRenderer;
@@ -134,7 +136,7 @@ export async function reviewGeneratedScene(options: VisualGateInput): Promise<st
         try {
           await options.validate(state.source);
           const compiled = await compileSource(state.source, { previous: input.previousFrame,
-            models: modelMetadata(options.models?.assets ?? {}) });
+            models: modelMetadata(options.models?.assets ?? {}), ...(options.assetCatalog?.length ? { assetCatalog: options.assetCatalog } : {}) });
           validating = false;
           evidence = await (options.renderFrames ?? renderSceneFrames)({ source: state.source, previousFrame: input.previousFrame,
             models: options.models, times: sampleReviewTimes(compiled), directory: attemptDirectory, signal });
