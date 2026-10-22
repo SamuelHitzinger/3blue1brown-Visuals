@@ -1,10 +1,11 @@
 /** Test-only AATM v1 encoder (the production producer lives in the backend). */
 export interface FixtureAtom { position: [number, number, number]; radius?: number; chain?: number; element?: number; residue?: number }
-export function encodeAATM(atoms: FixtureAtom[], chains = [{ id: 'A', name: 'Alpha', entity: '1', kind: 'protein' as const }]): Uint8Array {
+/** Chains may override residueStart/residueCount and add residueNumbers. */
+export function encodeAATM(atoms: FixtureAtom[], chains: { id: string; name: string; entity?: string; kind: string; residueStart?: number; residueCount?: number; residueNumbers?: number[] }[] = [{ id: 'A', name: 'Alpha', entity: '1', kind: 'protein' }]): Uint8Array {
   const n = atoms.length;
   const counts = chains.map((_, c) => atoms.filter(a => (a.chain ?? 0) === c).length);
   const header = { count: n, units: 'angstrom', origin: [0, 0, 0], bounds: { min: [0, 0, 0], max: [0, 0, 0] },
-    chains: chains.map((c, i) => ({ ...c, atomStart: counts.slice(0, i).reduce((a, b) => a + b, 0), atomCount: counts[i], residueStart: 0, residueCount: 1 })),
+    chains: chains.map((c, i) => ({ residueStart: 0, residueCount: 1, ...c, atomStart: counts.slice(0, i).reduce((a, b) => a + b, 0), atomCount: counts[i] })),
     provenance: { source: 'test', accession: 'TEST', assembly: '1', model: 1, altloc: 'highest-occupancy', license: 'CC0 1.0' } };
   const json = new TextEncoder().encode(JSON.stringify(header)), align = (v: number) => (v + 3) & ~3;
   const p0 = align(12 + json.length), p1 = align(p0 + 19 * n), bytes = new Uint8Array(p1 + 4 * n), view = new DataView(bytes.buffer);

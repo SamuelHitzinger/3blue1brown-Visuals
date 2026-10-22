@@ -5,6 +5,8 @@ import type { AtomsChain, Bounds3D, Vec3 } from 'animlib/core';
  * 'AATM' · u32 version=1 · u32 headerBytes · header JSON (UTF-8, headerBytes long) · zero pad to 4 ·
  * f32 positions[3n] · f32 radii[n] · u16 chain[n] · u8 element[n] · zero pad to 4 · u32 residue[n].
  * chain[i] indexes header.chains; residue[i] is a file-global residue index.
+ * Optional per-chain `residueNumbers` (residueCount integers): author residue numbers (auth_seq_id, insertion codes
+ * ignored) of the chain's residues in chain-local order; files without it stay valid (no residue-range selection).
  */
 export const AATM_VERSION = 1;
 export const AATM_LIMITS = { atoms: 2_000_000, bytes: 64 * 1024 * 1024, headerBytes: 4 * 1024 * 1024, chains: 4096 } as const;
@@ -57,6 +59,12 @@ export function encodeAATM(header: AtomsHeader, arrays: AtomsArrays): Uint8Array
   return bytes;
 }
 
+/** [min, max] of author residue numbers (loop: chains may hold 100k+ residues). */
+export function residueRange(numbers: readonly number[]): [number, number] {
+  let min = Infinity, max = -Infinity;
+  for (const v of numbers) { if (v < min) min = v; if (v > max) max = v; }
+  return [min, max];
+}
 const vec3 = (value: unknown): value is Vec3 => Array.isArray(value) && value.length === 3 && value.every(v => typeof v === 'number' && Number.isFinite(v));
 
 /** Strict decoder: validates layout, padding, header consistency and every array value. */
@@ -94,6 +102,7 @@ export function decodeAATM(bytes: Uint8Array): DecodedAtoms {
     if (typeof c?.id !== 'string' || !c.id || ids.has(c.id) || typeof c.name !== 'string' || !['protein', 'dna', 'rna', 'ligand'].includes(c.kind)) throw new Error('Invalid AATM chain entry');
     ids.add(c.id);
     if (c.atomStart !== atomStart || !(c.atomCount > 0) || c.residueStart !== residueStart || !(c.residueCount > 0)) throw new Error('AATM chain ranges are not contiguous');
+    if (c.residueNumbers !== undefined && (!Array.isArray(c.residueNumbers) || c.residueNumbers.length !== c.residueCount || !c.residueNumbers.every(v => Number.isInteger(v) && Math.abs(v) <= 1e7))) throw new Error(`AATM chain ${c.id} residueNumbers must be ${c.residueCount} integers`);
     for (let i = c.atomStart; i < c.atomStart + c.atomCount; i++) {
       if (i >= n || chain[i] !== index || residue[i] < c.residueStart || residue[i] >= c.residueStart + c.residueCount) throw new Error('AATM atom chain/residue mismatch');
     }

@@ -21,6 +21,8 @@ export interface ModelAsset {
 export interface AtomsChain {
   id: string; name: string; entity?: string; kind: 'protein' | 'dna' | 'rna' | 'ligand';
   atomStart: number; atomCount: number; residueStart: number; residueCount: number;
+  /** Author residue numbers (auth_seq_id) of the chain's residues in chain-local order (length residueCount). */
+  residueNumbers?: number[];
 }
 /** Serializable inventory of a host-prepared AATM v1 file; atom arrays stay in the file. */
 export interface AtomsMetadata {

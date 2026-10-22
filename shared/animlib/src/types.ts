@@ -15,7 +15,7 @@ export type * from './molecular-structure-types.js';
 import type { AtomsAsset, ModelAsset, ModelMetadata, ModelProps, ModelHandle, ModelReference } from './model-types.js';
 export type * from './model-types.js';
 import type { ExplanatoryGeometry, ScalarColors } from './explanatory-types.js';
-import type { AssetGeometryRef, AssetGeometryResolver, AssetRegistry, AssetDescriptor, ModelAssetDescriptor, ImageProps, ImageTexture } from './asset-types.js';
+import type { AssetGeometryRef, AssetGeometryResolver, AssetRegistry, AssetDescriptor, ModelAssetDescriptor, AtomsAssetDescriptor, ImageProps, ImageTexture } from './asset-types.js';
 export type * from './asset-types.js';
 export type { ClipPlane, MeshOutline, ScalarRamp, ScalarColors, SurfaceScalar, ExplanatoryGeometry } from "./explanatory-types.js";
 import type { Color, PaletteColor } from './palette.js';
@@ -544,6 +544,8 @@ export interface SceneContext {
   /** Sets the scene's rendering look (same values as the `look` scene option). */
   look(value: NonNullable<SceneOptions['look']>): void;
   modelInfo(asset: string): ModelAssetDescriptor;
+  /** Atoms asset descriptor: count, bounds and chains (id, kind, atomCount, Å bounds, author residueRange). */
+  atomsInfo(asset: string): AtomsAssetDescriptor;
   image(id: string, props: ImageProps): ElementHandle;
   circle(id: string, props?: ElementProps): ElementHandle;
   sphere(id: string, props?: ElementProps): ElementHandle;
@@ -619,7 +621,8 @@ export interface SceneContext {
   };
 }
 export type AtomsSourceInput =
-  | { asset: string; chains?: string[] }
+  /** residues: inclusive author-numbered ranges (≤ 64) restricting the chains they name; with `chains`, listed chains without a range stay whole. */
+  | { asset: string; chains?: string[]; residues?: { chain: string; from: number; to: number }[] }
   | { generator: string; params?: Record<string, unknown>; version?: number }
   | { atoms: number[][] };
 export interface AtomsProps extends Pick<ElementStyle, 'position' | 'rotation' | 'opacity' | 'recede' | 'thermal' | 'viewportOffset' | 'castShadow'> {

@@ -52,6 +52,18 @@ export interface DockOptions {
   seed?: number;
 }
 export interface ReleaseOptions { direction?: KVec3; distance: number; spin?: number; drift?: number; seed?: number }
+export interface HingeOptions {
+  /** Pivot point in the element's local frame (world units). */
+  pivot: KVec3;
+  /** Rotation axis in the element's local frame. */
+  axis: KVec3;
+  /** Radians (right-handed about axis). */
+  angle: number;
+  /** 'settle' (default) swings past by `overshoot` and eases back; 'smooth' has no overshoot. */
+  ease?: 'settle' | 'smooth' | 'linear';
+  /** Peak overshoot as a fraction of the angle (default 0.08). */
+  overshoot?: number;
+}
 export type Sampler = (u: number) => Pose;
 
 export function createChoreography(kit: MolecularKit) {
@@ -167,6 +179,21 @@ export function createChoreography(kit: MolecularKit) {
     };
   };
 
+  /** Hinge progress 0 → 1. 'settle': rises to 1 + overshoot at u = 0.75, then eases back; C², at rest at both ends. */
+  const hingeProgress = (u: number, ease: HingeOptions['ease'] = 'settle', overshoot = 0.08): number => {
+    if (ease === 'linear') return clamp01(u);
+    if (ease === 'smooth' || overshoot <= 0) return smoother(u);
+    return u < 0.75 ? (1 + overshoot) * smoother(u / 0.75) : 1 + overshoot * (1 - smoother((u - 0.75) / 0.25));
+  };
+  /** Domain hinge: rotate the start pose about a local pivot and axis (pivot stays fixed); deterministic in u. */
+  const hinge = (from: Pose, o: HingeOptions): Sampler => {
+    const axis = normalize(o.axis, [0, 1, 0]);
+    return u => {
+      const r = qAxisAngle(axis, o.angle * hingeProgress(u, o.ease, o.overshoot));
+      return compose(from, { position: sub(o.pivot, qRotate(r, o.pivot)), rotation: r });
+    };
+  };
+
   /** Assembly progress value at u for `from → to` subunits (linear in u: each subunit eases itself). */
   const assemble = (from: number, to: number) => (u: number) => from + (to - from) * clamp01(u);
 
@@ -181,6 +208,6 @@ export function createChoreography(kit: MolecularKit) {
     return frames;
   };
 
-  return { approach, dock, dockedPose, release, wanderAround, assemble, keyframes, compose, relative };
+  return { approach, dock, dockedPose, release, wanderAround, hinge, hingeProgress, assemble, keyframes, compose, relative };
 }
 export type Choreography = ReturnType<typeof createChoreography>;

@@ -1506,6 +1506,16 @@ export default scene({ mode: '3d', look: 'cinematic' }, s => {
   `helical-assembly`; use only names the task provides), or `{ atoms: [[x, y, z,
   element?, group?], …] }` (≤ 2,000 inline atoms in Å for tiny fixtures; element
   0 C, 1 N, 2 O, 3 S, 4 P, 5 other). Never paste real coordinates into source.
+- Residue ranges: `{ asset, chains?, residues: [{ chain, from, to }, …] }` (≤ 64
+  ranges, author residue numbers as in the PDB entry and the literature,
+  inclusive; insertion codes ignored) keeps only those residues of the chains
+  they name; with `chains`, listed chains without a range stay whole. Use it to
+  split one structure into domains that share its frame (see `st.domains`).
+  `s.atomsInfo(asset)` returns the asset's chains with their Å `bounds` and
+  author `residueRange: [min, max]`; a chain without `residueRange` was
+  published before residue numbers were recorded: republish the structure.
+  A residue-filtered element's layout bounds are its chains' bounds
+  (conservative).
 - Units: coordinates are Å; `scale` = world units per Å (default 0.1, so 1 world
   unit = 1 nm). The element's own `scale` (animatable) multiplies it.
 - Color: one saturated palette hue per molecule. `colorBy: 'molecule'` (default
@@ -1606,6 +1616,15 @@ export default scene({ mode: '3d' }, s => {
     up to ~1000 Å spheres or ~1500 Å sheets and coarsen beyond, so pair a
     cell-scale membrane with a detailed sheet patch where the camera gets close.
     `cutaway` opens a cap to look inside.
+  - `st.domains(id, { asset, chains, colorBy, chainColors, position, rotation,
+    sites, parts: { name: { residues: [{ chain, from, to }], color } }, rest })`
+    → `{ whole, parts: { name: handle } }` — one structure split into rigid
+    domains by author residue ranges (from the literature or the structure
+    paper), all at the same pose with one shared thermal motion. `rest: true`
+    adds `whole` (every atom outside the parts) as the core; otherwise the first
+    part is the core. Every other part is attached to the core: it follows the
+    core's motion and can `hinge` relative to it. Element ids are `id-name`
+    (`id-rest`); `sites` apply to every part (they share one local frame).
   - `st.tether(id, { from, to, beads (24), radius (Å, 4), length (Å), color })` —
     a flexible connector (linker, stalk, cargo tether) as a bead chain whose
     ends follow `from`/`to` every frame (a handle, `{ of: handle, site }`, or a
@@ -1621,7 +1640,16 @@ export default scene({ mode: '3d' }, s => {
 - Actions (one motion per element per `play`): `h.approach(target | [x, y, z],
   { gap })`, `h.moveTo(p)`, `h.dock(partner, { site, ownSite, attach })`,
   `h.attachTo(p)`, `h.detach()`, `h.release({ distance, direction })`,
-  `h.wander({ amplitude })`. Docked elements follow their partner.
+  `h.wander({ amplitude })`, `h.hinge({ pivot, axis, angle, overshoot, ease })`.
+  Docked elements follow their partner.
+- `h.hinge`: rotates the element by `angle` degrees about `axis` (element-local
+  direction) through `pivot` (an element-local point in Å, or a site), over the
+  play duration; the default `ease: 'settle'` swings past by `overshoot`
+  (fraction of the angle, default 0.08, peak at 75 % of the motion) and settles
+  back; `'smooth'` and `'linear'` do not overshoot. An attached domain hinges
+  relative to its parent and keeps following it; a reverse hinge (`-angle`,
+  same pivot and axis) returns it. Take hinge residues, pivot and angle from the
+  structural literature (e.g. open vs. closed structures); never invent them.
 - Sites: `'name'` | `{ position, normal }` | `{ basePair, groove: 'major' |
   'minor' }` | `{ subunit }`.
 - Progress: `dna.open(1)`, `dna.close()`, `dna.invade(1)`, `filament.assemble(n)`

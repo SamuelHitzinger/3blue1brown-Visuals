@@ -44,13 +44,13 @@ export class ModelAssets {
     await this.record(asset,provenance);
     return {id:`model-${sha256}`,asset};
   }
-  /** Validate and store an AATM v1 file; its header becomes the serializable asset metadata. */
+  /** Validate and store an AATM v1 file; its header (minus per-residue numbers) becomes the serializable asset metadata. */
   async publishAtoms(bytes:Uint8Array,provenance:ModelProvenance={}):Promise<{id:string;asset:AtomsAsset}> {
     const {header}=decodeAATM(bytes);
     const sha256=createHash('sha256').update(bytes).digest('hex');
     await mkdir(this.directory,{recursive:true,mode:0o700});
     await atomicWrite(join(this.directory,`${sha256}.aatm`),bytes);
-    const metadata:AtomsMetadata={version:1,format:'AATM',count:header.count,units:header.units,origin:header.origin,bounds:header.bounds,chains:header.chains,byteLength:bytes.length};
+    const metadata:AtomsMetadata={version:1,format:'AATM',count:header.count,units:header.units,origin:header.origin,bounds:header.bounds,chains:header.chains.map(({residueNumbers:_numbers,...chain})=>chain),byteLength:bytes.length};
     const asset:AtomsAsset={kind:'atoms',url:`/api/models/${sha256}.aatm`,sha256,metadata};
     await this.record(asset,provenance);
     return {id:`atoms-${sha256}`,asset};
