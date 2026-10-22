@@ -613,3 +613,35 @@ test.each(['RECOVERY_EXHAUSTED', 'INCOMPATIBLE'])('%s stops a Pi job with a term
   if (code === 'INCOMPATIBLE') expect(manifest.error).toContain('Delete it and create it again')
   expect(calls).toBe(1)
 })
+
+test('published atoms assets compile in the production sequence, including assets added after construction', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'aha-video-atoms-'))
+  const prior = process.env.MODEL_ASSET_DIR; process.env.MODEL_ASSET_DIR = join(dir, 'assets')
+  let service: VideoService | undefined
+  try {
+    const { jobModels } = await import('../src/agents/model-publication')
+    const models = await jobModels(dir)
+    const published = await models.publish({ fixtureId: '1crn', representation: 'atoms' } as Parameters<typeof models.publish>[0], new AbortController().signal) as { id: string }
+    const asset = models.assets[published.id]
+    const atomsGenerator: Generator = async (request, index) => {
+      if (index > 1) return null
+      const scene = await fixture(request, index)
+      if (!scene) return null
+      // Only the second scene references the atoms asset: the registry must grow after the sequence exists.
+      if (index === 1) scene.scene = { ...scene.scene, assets: { [published.id]: asset } as never,
+        source: `export default scene({ mode: '3d', end: 'advance', audio: 'audio-1' }, s => { s.atoms('protein', { source: { asset: ${JSON.stringify(published.id)} } }); s.wait(${scene.scene.duration}); });` }
+      return scene
+    }
+    service = new VideoService(join(dir, 'db'), atomsGenerator, 'simulated')
+    const video = service.create(SHARED_OWNER, 'atoms', input)
+    await waitFor(() => ['complete', 'failed'].includes(service!.get(video.id, SHARED_OWNER)!.status))
+    const manifest = service!.get(video.id, SHARED_OWNER)!
+    expect(manifest.error).toBeUndefined()
+    expect(manifest.status).toBe('complete')
+    expect(manifest.scenes).toHaveLength(2)
+  } finally {
+    if (prior === undefined) delete process.env.MODEL_ASSET_DIR; else process.env.MODEL_ASSET_DIR = prior
+    await service?.close() // Windows cannot delete the folder while SQLite holds it open.
+    await rm(dir, { recursive: true, force: true })
+  }
+})

@@ -3,7 +3,7 @@ import { Database } from 'bun:sqlite'
 import { mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { SceneSequence, createAssetRegistry } from 'animlib/core'
-import type { Frame } from 'animlib/core'
+import type { AssetRegistry, Frame } from 'animlib/core'
 import type { VideoManifest, VideoProgress, VideoRequest, VideoScene } from '../../shared/video/contract'
 import { AgentError } from './agents/config.js'
 import { recoveryDelay, waitForRecovery } from './agents/recovery.js'
@@ -314,21 +314,25 @@ export class VideoService {
     const manifest: VideoManifest = JSON.parse(row.manifest)
     const models: import('animlib/core').CompileInput['models'] = Object.create(null)
     for (const scene of manifest.scenes) for (const [id, asset] of Object.entries(scene.assets ?? {})) if (asset.kind === 'model') models![id] = asset.metadata
-    // Published atoms (AATM) are compiled against a registry built from their stored bytes. SceneSequence
-    // reads `modelAssets` from its options at compile time, so refreshing this object updates it.
-    const sequenceOptions: NonNullable<ConstructorParameters<typeof SceneSequence>[0]> = { models }
+    // Published atoms (AATM) compile against a registry built from their stored bytes. SceneSequence captures
+    // its registry at construction, so it gets a stable facade whose backing grows as atoms assets arrive.
     const atoms: Record<string, HostAsset> = {}
-    let atomsKey = ''
+    let atomsKey = '', backing: AssetRegistry = await createAssetRegistry([]) as AssetRegistry
+    const atomsRegistry: AssetRegistry = {
+      get catalog() { return backing.catalog },
+      acquire: refs => backing.acquire(refs),
+      stats: () => backing.stats(),
+    }
     const syncAtoms = async (scenes: readonly VideoScene[]) => {
       for (const scene of scenes) for (const [id, asset] of Object.entries(scene.assets ?? {})) if (asset.kind === 'atoms') atoms[id] = asset as HostAsset
       const key = Object.keys(atoms).sort().join('|')
       if (!key || key === atomsKey) return
       const files = (await new ModelAssets().forRendering(atoms)).files
-      sequenceOptions.modelAssets = await createAssetRegistry(Object.entries(atoms).map(([id, asset]) =>
+      backing = await createAssetRegistry(Object.entries(atoms).map(([id, asset]) =>
         ({ id, kind: 'atoms' as const, version: 1 as const, bytes: new Uint8Array(Buffer.from(files[asset.url], 'base64')) })))
       atomsKey = key
     }
-    const sequence = new SceneSequence(sequenceOptions)
+    const sequence = new SceneSequence({ models, modelAssets: atomsRegistry })
     const signal = AbortSignal.any([this.abort.signal, abort.signal])
     const onProgress = (update: GenerationProgressUpdate) => {
       if (this.stopped || signal.aborted || manifest.status !== 'generating' || !this.row(row.id)) return
