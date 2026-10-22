@@ -12,6 +12,12 @@
  * exchanged strands; `topology: 'chromatin'` wraps DNA around histone-core-like
  * blobs (see chromatin.ts). `progress` scalars deform geometry smoothly.
  *
+ * Synthesis / resection: on a `single` segment, `fill` brings the removed strand in
+ * nucleotide by nucleotide as its progress goes 0 → 1 (`trim` takes it away), and
+ * `invasion.fill` extends the invader's 3' end along its template. Absent nucleotides
+ * keep their ids and atoms at radius 0; arriving ones grow from a small, drifted-out
+ * pose and settle (FILL_SPAN nucleotides in flight), departing ones shrink and drift off.
+ *
  * Persistent nucleotide ids (= AtomBuffer groups), duplex/chromatin topology:
  *   strand 1, bp k → k;   strand 2, bp k → N + k;   invader nucleotide q → 2N + q.
  * Junction: arms are numbered in order, each arm a with Nₐ bp contributes
@@ -24,6 +30,7 @@ import { createMolecularKit, type KQuat, type KVec3 } from './kit.js';
 import { BASES, COMPLEMENT, RISE, TEMPLATES, TWIST_DEG } from './nucleotide-templates.js';
 import { buildChromatinLayout, validateChromatinParams, type ChromatinParams } from './chromatin.js';
 import { checkAtomBudget, countBlobAtoms, fillBlob } from './blob.js';
+import { arrivalFraction } from './helical-assembly.js';
 
 export const DNA_VERSION = 1;
 const kit = createMolecularKit();
@@ -40,6 +47,17 @@ export interface DnaSegment {
   separation?: number;
   /** For `open`: progress key driving this segment (default 'opening'). */
   progress?: string;
+  /** For `single`: the removed strand reappears nucleotide by nucleotide as `fill.progress` goes 0 → 1 (synthesis). */
+  fill?: DnaFill;
+  /** For `single`: the removed strand is present at 0 and taken away nucleotide by nucleotide toward 1 (resection). */
+  trim?: DnaFill;
+}
+export interface DnaFill {
+  /** Progress key (default 'synthesis' for fill, 'resection' for trim). */
+  progress?: string;
+  /** Where the change begins: 'start' = bp `from`, moving toward `to`; 'end' = bp `to`, moving toward `from`.
+   * Default: the animated strand's 5' end (strand 1 → 'start', strand 2 → 'end'), i.e. 5'→3' polymerase / exonuclease. */
+  from?: 'start' | 'end';
 }
 export interface DnaInvasion {
   /** Inclusive base-pair range of the duplex that the invader pairs with (on strand 2). */
@@ -52,6 +70,9 @@ export interface DnaInvasion {
   rise?: number; twist?: number;
   /** D-loop height of the displaced strand, Å (default 12). */
   loop?: number;
+  /** The last `basePairs` paired invader nucleotides (its 3' end, toward `to`) are synthesized 5'→3' as `progress`
+   * (default 'synthesis') goes 0 → 1. Requires flank3 0. */
+  fill?: { progress?: string; basePairs: number };
 }
 export interface DnaJunctionArm { direction: Vec3Tuple; basePairs: number; sequence?: string }
 export interface DnaJunction { center?: Vec3Tuple; arms: DnaJunctionArm[]; gap?: number }
@@ -81,7 +102,7 @@ export interface DnaParams {
   invasion?: DnaInvasion;
   junction?: DnaJunction;
   chromatin?: ChromatinParams;
-  /** Named scalars: `opening` (open segments), `invasion` (0..1). Default 1 for each. */
+  /** Named scalars: `opening` (open segments), `invasion`, `synthesis` / `resection` (fill / trim) (0..1). Default 1 for each. */
   progress?: Record<string, number>;
   /** Attach rope-based coarse LODs (default true). */
   lods?: boolean;
@@ -92,6 +113,7 @@ export const DNA_LIMITS = { atomsBasePairs: 5000, ropeBasePairs: 60000 } as cons
 // Cinematic defaults: warm backbones, cool bases, an invading strand distinct from both.
 export const DEFAULT_DNA_COLORS = { strand1: '#f2b632', strand2: '#e8792b', invader: '#e8e2d0', A: '#7b5ccf', C: '#4f9fe0', G: '#c95fae', T: '#46b8b0', protein: '#c9a27e' } as const;
 
+const checkProgressKey = (v: unknown, label: string) => { if (v !== undefined && (typeof v !== 'string' || !/^[A-Za-z][A-Za-z0-9_]{0,31}$/.test(v))) throw new Error(`${label} must be an identifier`); };
 export function validateDnaParams(params: unknown): void {
   if (params === undefined) return;
   if (!isRecord(params)) throw new Error('dna params must be an object');
@@ -123,26 +145,42 @@ export function validateDnaParams(params: unknown): void {
     if (!Array.isArray(params.segments) || params.segments.length > 256) throw new Error('dna.segments must be an array of ≤ 256 segments');
     params.segments.forEach((s, i) => {
       if (!isRecord(s)) throw new Error(`dna.segments[${i}] must be an object`);
-      checkKeys(s, ['from', 'to', 'state', 'keep', 'separation', 'progress'], `dna.segments[${i}]`);
+      checkKeys(s, ['from', 'to', 'state', 'keep', 'separation', 'progress', 'fill', 'trim'], `dna.segments[${i}]`);
       checkNumber(s.from, `dna.segments[${i}].from`, 0, 1e6, true); checkNumber(s.to, `dna.segments[${i}].to`, 0, 1e6, true);
       if (s.from === undefined || s.to === undefined || (s.to as number) < (s.from as number)) throw new Error(`dna.segments[${i}] needs integer from ≤ to`);
       checkEnum(s.state, `dna.segments[${i}].state`, ['paired', 'open', 'single']);
       if (s.state === undefined) throw new Error(`dna.segments[${i}].state is required`);
       if (s.keep !== undefined && s.keep !== 1 && s.keep !== 2) throw new Error(`dna.segments[${i}].keep must be 1 or 2`);
       checkNumber(s.separation, `dna.segments[${i}].separation`, 0, 80);
-      if (s.progress !== undefined && (typeof s.progress !== 'string' || !/^[A-Za-z][A-Za-z0-9_]{0,31}$/.test(s.progress))) throw new Error(`dna.segments[${i}].progress must be an identifier`);
+      checkProgressKey(s.progress, `dna.segments[${i}].progress`);
+      if (s.fill !== undefined && s.trim !== undefined) throw new Error(`dna.segments[${i}] takes fill or trim, not both`);
+      for (const kind of ['fill', 'trim'] as const) {
+        const f = s[kind]; if (f === undefined) continue;
+        if (s.state !== 'single') throw new Error(`dna.segments[${i}].${kind} needs state "single": it animates the strand that keep removes`);
+        if (!isRecord(f)) throw new Error(`dna.segments[${i}].${kind} must be an object like { progress: '${kind === 'fill' ? 'synthesis' : 'resection'}', from: 'start' | 'end' }`);
+        checkKeys(f, ['progress', 'from'], `dna.segments[${i}].${kind}`);
+        checkProgressKey(f.progress, `dna.segments[${i}].${kind}.progress`); checkEnum(f.from, `dna.segments[${i}].${kind}.from`, ['start', 'end']);
+      }
     });
   }
   if (params.invasion !== undefined) {
     const v = params.invasion;
     if (!isRecord(v)) throw new Error('dna.invasion must be an object');
-    checkKeys(v, ['from', 'to', 'path', 'flank5', 'flank3', 'rise', 'twist', 'loop'], 'dna.invasion');
+    checkKeys(v, ['from', 'to', 'path', 'flank5', 'flank3', 'rise', 'twist', 'loop', 'fill'], 'dna.invasion');
     checkNumber(v.from, 'dna.invasion.from', 0, 1e6, true); checkNumber(v.to, 'dna.invasion.to', 0, 1e6, true);
     if (v.from === undefined || v.to === undefined || (v.to as number) < (v.from as number)) throw new Error('dna.invasion needs integer from ≤ to');
     checkPoints(v.path, 'dna.invasion.path', 2, 512);
     checkNumber(v.flank5, 'dna.invasion.flank5', 0, 400, true); checkNumber(v.flank3, 'dna.invasion.flank3', 0, 400, true);
     checkNumber(v.rise, 'dna.invasion.rise', 2, 8); checkNumber(v.twist, 'dna.invasion.twist', -60, 60); checkNumber(v.loop, 'dna.invasion.loop', 0, 60);
     if (params.topology && params.topology !== 'duplex') throw new Error('dna.invasion requires topology "duplex"');
+    if (v.fill !== undefined) {
+      const f = v.fill, M = (v.to as number) - (v.from as number) + 1;
+      if (!isRecord(f)) throw new Error("dna.invasion.fill must be an object like { basePairs: 10, progress: 'synthesis' }");
+      checkKeys(f, ['progress', 'basePairs'], 'dna.invasion.fill'); checkProgressKey(f.progress, 'dna.invasion.fill.progress');
+      checkNumber(f.basePairs, 'dna.invasion.fill.basePairs', 1, M, true);
+      if (f.basePairs === undefined) throw new Error(`dna.invasion.fill.basePairs is required (1–${M}: how many paired invader nucleotides at its 3' end are synthesized)`);
+      if (v.flank3) throw new Error("dna.invasion.fill extends the invader's 3' end, so flank3 must be 0");
+    }
   }
   if (params.topology === 'junction') {
     const j = params.junction;
@@ -211,6 +249,20 @@ export function dnaAtomCount(params: DnaParams): number {
 // Model: nucleotide poses + deformation descriptors (independent of representation).
 
 const MODE_NONE = 0, MODE_OPEN = 1, MODE_DISPLACED = 2, MODE_INVADER = 3;
+/** Nucleotides in flight at a synthesis / resection front, and how far (Å) an arriving one drifts in from outside. */
+export const FILL_SPAN = 3, FILL_DRIFT = 10;
+/** Arrival of fill rank j (of M) at progress p: 0 absent … 1 in place; FILL_SPAN ranks in flight, exact 0 / 1 at p = 0 / 1. */
+export function fillFraction(p: number, j: number, M: number): number { return arrivalFraction(p * M, j, M, FILL_SPAN); }
+/** Continuous rank (0 … M−1) of the front at progress p: where the nucleotide in flight is half in place. */
+export function fillFrontRank(p: number, M: number): number {
+  const s = Math.min(FILL_SPAN, M);
+  return M <= s ? p * (M - 1) : Math.max(0, Math.min(M - 1, (p * M - s / 2) * (M - 1) / (M - s)));
+}
+/** Radius scale of a nucleotide at presence f (grows over the first half); its geometry also contracts toward its centroid. */
+const fillRadius = (f: number) => f >= 1 ? 1 : kit.smooth(f / 0.5);
+const fillGeometry = (f: number) => 0.4 + 0.6 * fillRadius(f);
+/** One fill / trim range: rank j sits at base pair start + step·j. */
+export interface DnaFillRange { key: string; from: number; to: number; strand: 1 | 2 | 'invader'; start: number; step: 1 | -1; M: number; trim: boolean }
 export interface DnaModel {
   n: number;
   ids: Uint32Array; strand: Uint8Array; base: Uint8Array; side: Uint8Array;
@@ -219,11 +271,17 @@ export interface DnaModel {
   mode: Uint8Array; dir: Float64Array; amp: Float64Array; key: Uint8Array; j: Int32Array;
   /** Invader free poses (origin 3n, quaternion 4n) and paired quaternion (4n). */
   freeO: Float64Array; freeQ: Float64Array; pairQ: Float64Array;
+  /** Fill / trim: key index + 1 (0 = static), rank, range size, trim flag. */
+  fk: Uint16Array; fj: Int32Array; fm: Int32Array; ft: Uint8Array;
   keys: string[]; invasionM: number; invasionW: number;
+  fills: DnaFillRange[];
+  /** Main-duplex axis: base-pair frame origins (3·basePairs; duplex / chromatin). */
+  axis?: Float64Array;
   /** Static extra atoms (e.g. histone cores), already in final positions. */
   extra?: AtomBuilder;
   basePairs: number;
 }
+const keyIndex = (keys: string[], name: string) => { let ki = keys.indexOf(name); if (ki < 0) { ki = keys.length; keys.push(name); } return ki; };
 
 function sequenceCodes(sequence: string | undefined, n: number, seed: number): Uint8Array {
   const out = new Uint8Array(n), random = rng(seed * 31 + 7);
@@ -238,15 +296,18 @@ class ModelBuilder {
   n = 0; cap: number;
   ids!: Uint32Array; strand!: Uint8Array; base!: Uint8Array; side!: Uint8Array; o!: Float64Array; r!: Float64Array;
   mode!: Uint8Array; dir!: Float64Array; amp!: Float64Array; key!: Uint8Array; j!: Int32Array; freeO!: Float64Array; freeQ!: Float64Array; pairQ!: Float64Array;
+  fk!: Uint16Array; fj!: Int32Array; fm!: Int32Array; ft!: Uint8Array;
   constructor(cap: number) { this.cap = Math.max(4, cap); this.alloc(this.cap); }
   private alloc(cap: number) {
-    const grow = <T extends Float64Array | Uint8Array | Uint32Array | Int32Array>(src: T | undefined, C: new (n: number) => T, size: number): T => { const out = new C(size); if (src) out.set(src.subarray(0, Math.min(src.length, size))); return out; };
+    const grow = <T extends Float64Array | Uint8Array | Uint16Array | Uint32Array | Int32Array>(src: T | undefined, C: new (n: number) => T, size: number): T => { const out = new C(size); if (src) out.set(src.subarray(0, Math.min(src.length, size))); return out; };
     this.ids = grow(this.ids, Uint32Array, cap); this.strand = grow(this.strand, Uint8Array, cap); this.base = grow(this.base, Uint8Array, cap); this.side = grow(this.side, Uint8Array, cap);
     this.o = grow(this.o, Float64Array, 3 * cap); this.r = grow(this.r, Float64Array, 9 * cap); this.mode = grow(this.mode, Uint8Array, cap); this.dir = grow(this.dir, Float64Array, 3 * cap);
     this.amp = grow(this.amp, Float64Array, cap); this.key = grow(this.key, Uint8Array, cap); this.j = grow(this.j, Int32Array, cap);
     this.freeO = grow(this.freeO, Float64Array, 3 * cap); this.freeQ = grow(this.freeQ, Float64Array, 4 * cap); this.pairQ = grow(this.pairQ, Float64Array, 4 * cap);
+    this.fk = grow(this.fk, Uint16Array, cap); this.fj = grow(this.fj, Int32Array, cap); this.fm = grow(this.fm, Int32Array, cap); this.ft = grow(this.ft, Uint8Array, cap);
     this.cap = cap;
   }
+  setFill(i: number, ki: number, j: number, M: number, trim: boolean) { this.fk[i] = ki + 1; this.fj[i] = j; this.fm[i] = M; this.ft[i] = trim ? 1 : 0; }
   add(id: number, strand: number, base: number, side: number, o: ArrayLike<number>, r: ArrayLike<number>): number {
     if (this.n >= this.cap) this.alloc(this.cap * 2);
     const i = this.n++;
@@ -282,21 +343,27 @@ const matOf = (q: ArrayLike<number>, out: Float64Array | number[], oi = 0) => {
   out[oi + 6] = 2 * (x * z + y * w); out[oi + 7] = 2 * (y * z - x * w); out[oi + 8] = 1 - 2 * (x * x + y * y);
 };
 
-interface DuplexSpec { points: KVec3[]; mode: 'catmull-rom' | 'polyline'; count: number; phase: number; up?: KVec3; seq: Uint8Array; idBase: number; segments?: DnaSegment[]; keys: string[] }
+interface DuplexSpec { points: KVec3[]; mode: 'catmull-rom' | 'polyline'; count: number; phase: number; up?: KVec3; seq: Uint8Array; idBase: number; segments?: DnaSegment[]; keys: string[]; fills: DnaFillRange[] }
 /** Adds one duplex; returns per-bp nucleotide indices (−1 when absent). */
 function addDuplex(m: ModelBuilder, spec: DuplexSpec) {
   const N = spec.count, frames = basePairFrames(spec.points, spec.mode, N, spec.phase, spec.up);
   const present1 = new Uint8Array(N).fill(1), present2 = new Uint8Array(N).fill(1);
   const openAmp = new Float64Array(N), openKey = new Uint8Array(N);
+  // Fill / trim per strand and bp: [key index, rank, range size, trim] (undefined = static).
+  const fillOf: ([number, number, number, boolean] | undefined)[] = new Array(2 * N);
   for (const seg of spec.segments ?? []) {
     const a = Math.max(0, seg.from), b = Math.min(N - 1, seg.to);
     if (a > b) continue;
-    if (seg.state === 'single') for (let k = a; k <= b; k++) { if ((seg.keep ?? 1) === 1) present2[k] = 0; else present1[k] = 0; }
-    else if (seg.state === 'paired') for (let k = a; k <= b; k++) { present1[k] = 1; present2[k] = 1; openAmp[k] = 0; }
+    if (seg.state === 'single') {
+      // The removed strand (index g) is absent, or animated by fill / trim (its 5' end first by default).
+      const g = (seg.keep ?? 1) === 1 ? 1 : 0, gone = g ? present2 : present1, dyn = seg.fill ?? seg.trim, trim = !seg.fill;
+      const ki = dyn ? keyIndex(spec.keys, dyn.progress ?? (trim ? 'resection' : 'synthesis')) : -1, fromStart = (dyn?.from ?? (g ? 'end' : 'start')) === 'start';
+      if (dyn) spec.fills.push({ key: spec.keys[ki], from: a, to: b, strand: (g + 1) as 1 | 2, start: fromStart ? a : b, step: fromStart ? 1 : -1, M: b - a + 1, trim });
+      for (let k = a; k <= b; k++) { gone[k] = dyn ? 1 : 0; fillOf[g * N + k] = dyn ? [ki, fromStart ? k - a : b - k, b - a + 1, trim] : undefined; }
+    } else if (seg.state === 'paired') for (let k = a; k <= b; k++) { present1[k] = 1; present2[k] = 1; openAmp[k] = 0; fillOf[k] = fillOf[N + k] = undefined; }
     else {
       const len = b - a + 1, H = seg.separation ?? Math.min(30, 10 + 0.25 * len), taper = Math.max(1, Math.min(4, len / 2));
-      const keyName = seg.progress ?? 'opening';
-      let ki = spec.keys.indexOf(keyName); if (ki < 0) { ki = spec.keys.length; spec.keys.push(keyName); }
+      const ki = keyIndex(spec.keys, seg.progress ?? 'opening');
       for (let k = a; k <= b; k++) { openAmp[k] = H * kit.smooth((k - a + 1) / (taper + 1)) * kit.smooth((b - k + 1) / (taper + 1)); openKey[k] = ki; }
     }
   }
@@ -311,14 +378,15 @@ function addDuplex(m: ModelBuilder, spec: DuplexSpec) {
     const l = Math.hypot(tmp[0], tmp[1], tmp[2]) || 1;
     m.dir[3 * i] = tmp[0] / l; m.dir[3 * i + 1] = tmp[1] / l; m.dir[3 * i + 2] = tmp[2] / l;
     if (openAmp[k] > 0) { m.mode[i] = MODE_OPEN; m.amp[i] = openAmp[k]; m.key[i] = openKey[k]; }
+    const f = fillOf[s * N + k]; if (f) m.setFill(i, f[0], f[1], f[2], f[3]);
   }
   return { idx1, idx2, frames };
 }
 
 export function buildDnaModel(params: DnaParams): DnaModel {
   const seed = params.seed ?? 1, topology = params.topology ?? 'duplex', mode = params.curve ?? 'catmull-rom';
-  const keys: string[] = [];
-  let invasionM = 0, invasionW = 1, extra: AtomBuilder | undefined, basePairs = 0;
+  const keys: string[] = [], fills: DnaFillRange[] = [];
+  let invasionM = 0, invasionW = 1, extra: AtomBuilder | undefined, basePairs = 0, axis: Float64Array | undefined;
   let m: ModelBuilder;
   if (topology === 'junction') {
     const j = params.junction!, center = (j.center ?? [0, 0, 0]) as KVec3, gap = j.gap ?? 12;
@@ -332,7 +400,7 @@ export function buildDnaModel(params: DnaParams): DnaModel {
       const start = kit.add(center, kit.scale(dirs[a], gap));
       const seq = sequenceCodes(arm.sequence ?? params.sequence, arm.basePairs, seed + 101 * (a + 1));
       const pts: KVec3[] = [start, kit.add(start, kit.scale(dirs[a], Math.max(arm.basePairs - 1, 1) * RISE))];
-      const { idx1, idx2 } = addDuplex(m, { points: pts, mode: 'polyline', count: arm.basePairs, phase: (params.phase ?? 0) + a * 90, up: planeUp, seq, idBase: off, keys });
+      const { idx1, idx2 } = addDuplex(m, { points: pts, mode: 'polyline', count: arm.basePairs, phase: (params.phase ?? 0) + a * 90, up: planeUp, seq, idBase: off, keys, fills });
       ends.push({ s1: idx1[0], s2: idx2[0] });
       off += 2 * arm.basePairs;
     });
@@ -387,11 +455,15 @@ export function buildDnaModel(params: DnaParams): DnaModel {
     // Capacity from the clamped interval: an out-of-range invasion never sizes allocations.
     const range = inv ? invasionRange(inv, N) : undefined;
     m = new ModelBuilder(2 * N + (range?.total ?? 0));
-    const { idx1, frames } = addDuplex(m, { points, mode: curveMode, count: N, phase: params.phase ?? 0, up: params.up as KVec3 | undefined, seq, idBase: 0, segments: params.segments, keys });
+    const { idx1, frames } = addDuplex(m, { points, mode: curveMode, count: N, phase: params.phase ?? 0, up: params.up as KVec3 | undefined, seq, idBase: 0, segments: params.segments, keys, fills });
+    axis = frames.o;
     if (inv) {
       const { from, M } = range!;
       invasionM = M; invasionW = Math.max(1, Math.min(4, M));
-      let ki = keys.indexOf('invasion'); if (ki < 0) { ki = keys.length; keys.push('invasion'); }
+      const ki = keyIndex(keys, 'invasion');
+      // 3'-end extension: the last L paired invader nucleotides are synthesized 5'→3'.
+      const L = inv.fill ? Math.min(M, inv.fill.basePairs) : 0, fki = L ? keyIndex(keys, inv.fill!.progress ?? 'synthesis') : -1;
+      if (L) fills.push({ key: keys[fki], from: from + M - L, to: from + M - 1, strand: 'invader', start: from + M - L, step: 1, M: L, trim: false });
       const total = flank5 + M + flank3, rise = inv.rise ?? 5.1, twist = inv.twist ?? 20, H = inv.loop ?? 12;
       const F = frames.frames, a0 = 3 * from;
       const tFrom: KVec3 = [F.tangent[a0], F.tangent[a0 + 1], F.tangent[a0 + 2]], nFrom: KVec3 = [F.normal[a0], F.normal[a0 + 1], F.normal[a0 + 2]];
@@ -410,6 +482,12 @@ export function buildDnaModel(params: DnaParams): DnaModel {
         m.freeO.set(freeO, 3 * i); m.freeQ.set(quatOf(r9, 0), 4 * i);
         if (core) {
           m.mode[i] = MODE_INVADER; m.j[i] = jj; m.key[i] = ki; m.pairQ.set(quatOf(frames.r, 9 * (from + jj)), 4 * i);
+          if (jj >= M - L) {
+            // Arrival drift direction: outward through the paired backbone (strand-1 side).
+            const t = TEMPLATES[0][b].backboneCentroid, tmp = [0, 0, 0]; rotApply(frames.r, 9 * (from + jj), t[0], t[1], 0, tmp);
+            const l = Math.hypot(tmp[0], tmp[1], tmp[2]) || 1; m.dir[3 * i] = tmp[0] / l; m.dir[3 * i + 1] = tmp[1] / l; m.dir[3 * i + 2] = tmp[2] / l;
+            m.setFill(i, fki, jj - (M - L), L, false);
+          }
           const d = idx1[from + jj];
           if (d >= 0) { m.mode[d] = MODE_DISPLACED; m.j[d] = jj; m.key[d] = ki; m.amp[d] = H * kit.smooth((jj + 1) / 3) * kit.smooth((M - jj) / 3); }
         }
@@ -418,7 +496,8 @@ export function buildDnaModel(params: DnaParams): DnaModel {
   }
   return { n: m.n, ids: m.ids.slice(0, m.n), strand: m.strand.slice(0, m.n), base: m.base.slice(0, m.n), side: m.side.slice(0, m.n), o: m.o.slice(0, 3 * m.n), r: m.r.slice(0, 9 * m.n),
     mode: m.mode.slice(0, m.n), dir: m.dir.slice(0, 3 * m.n), amp: m.amp.slice(0, m.n), key: m.key.slice(0, m.n), j: m.j.slice(0, m.n),
-    freeO: m.freeO.slice(0, 3 * m.n), freeQ: m.freeQ.slice(0, 4 * m.n), pairQ: m.pairQ.slice(0, 4 * m.n), keys, invasionM, invasionW, extra, basePairs };
+    freeO: m.freeO.slice(0, 3 * m.n), freeQ: m.freeQ.slice(0, 4 * m.n), pairQ: m.pairQ.slice(0, 4 * m.n),
+    fk: m.fk.slice(0, m.n), fj: m.fj.slice(0, m.n), fm: m.fm.slice(0, m.n), ft: m.ft.slice(0, m.n), keys, invasionM, invasionW, fills, ...(axis ? { axis } : {}), extra, basePairs };
 }
 
 /** Pairing weight of invader nucleotide j at invasion progress p (soft zipper front, W nucleotides wide). */
@@ -426,30 +505,46 @@ export function invasionWeight(p: number, j: number, M: number, W: number): numb
   return kit.smoother((p * (M + W) - j) / W);
 }
 
-/** Current pose of every nucleotide: origins (3n) and rotation columns (9n). */
-export function poseDnaModel(model: DnaModel, progress: Readonly<Record<string, number>> | undefined, outO: Float64Array, outR: Float64Array): void {
-  const values = model.keys.map(k => { const v = progress?.[k]; return v === undefined ? 1 : Math.max(0, Math.min(1, v)); });
-  outO.set(model.o); outR.set(model.r);
-  const q: KQuat = [0, 0, 0, 1];
-  for (let i = 0; i < model.n; i++) {
-    const mode = model.mode[i];
-    if (mode === MODE_NONE) continue;
-    if (mode === MODE_OPEN || mode === MODE_DISPLACED) {
-      const w = mode === MODE_OPEN ? values[model.key[i]] : invasionWeight(values[model.key[i]], model.j[i], model.invasionM, model.invasionW);
-      const d = model.amp[i] * (mode === MODE_OPEN ? kit.smooth(w) : w);
-      outO[3 * i] += model.dir[3 * i] * d; outO[3 * i + 1] += model.dir[3 * i + 1] * d; outO[3 * i + 2] += model.dir[3 * i + 2] * d;
-    } else {
-      const a = invasionWeight(values[model.key[i]], model.j[i], model.invasionM, model.invasionW);
-      if (a >= 1) continue;
+/** Clamped progress value per model key (missing keys default to 1). */
+const progressValues = (model: DnaModel, progress: Readonly<Record<string, number>> | undefined) => model.keys.map(k => { const v = progress?.[k]; return v === undefined ? 1 : Math.max(0, Math.min(1, v)); });
+/** Presence of nucleotide i (1 when it is not filled / trimmed). */
+const presence = (model: DnaModel, values: number[], i: number) => {
+  const fk = model.fk[i]; if (!fk) return 1;
+  const g = fillFraction(values[fk - 1], model.fj[i], model.fm[i]);
+  return model.ft[i] ? 1 - g : g;
+};
+/** Pose of nucleotide i (origin, rotation columns) and its presence f; absent / arriving ones drift outward along dir. */
+function poseNucleotide(model: DnaModel, values: number[], i: number, outO: Float64Array, outR: Float64Array, outF: Float64Array): void {
+  for (let c = 0; c < 3; c++) outO[3 * i + c] = model.o[3 * i + c];
+  for (let c = 0; c < 9; c++) outR[9 * i + c] = model.r[9 * i + c];
+  const mode = model.mode[i];
+  if (mode === MODE_OPEN || mode === MODE_DISPLACED) {
+    const w = mode === MODE_OPEN ? values[model.key[i]] : invasionWeight(values[model.key[i]], model.j[i], model.invasionM, model.invasionW);
+    const d = model.amp[i] * (mode === MODE_OPEN ? kit.smooth(w) : w);
+    outO[3 * i] += model.dir[3 * i] * d; outO[3 * i + 1] += model.dir[3 * i + 1] * d; outO[3 * i + 2] += model.dir[3 * i + 2] * d;
+  } else if (mode === MODE_INVADER) {
+    const a = invasionWeight(values[model.key[i]], model.j[i], model.invasionM, model.invasionW);
+    if (a < 1) {
       const fx = model.freeO[3 * i], fy = model.freeO[3 * i + 1], fz = model.freeO[3 * i + 2], px = model.o[3 * i], py = model.o[3 * i + 1], pz = model.o[3 * i + 2];
       // Lift the transit away from the duplex axis so the strand arcs in rather than cutting through.
       const lift = Math.sin(Math.PI * a) * 0.35;
       outO[3 * i] = fx + (px - fx) * a + (fx - px) * lift * 0.5; outO[3 * i + 1] = fy + (py - fy) * a + (fy - py) * lift * 0.5; outO[3 * i + 2] = fz + (pz - fz) * a + (fz - pz) * lift * 0.5;
-      const s = kit.qSlerp([model.freeQ[4 * i], model.freeQ[4 * i + 1], model.freeQ[4 * i + 2], model.freeQ[4 * i + 3]], [model.pairQ[4 * i], model.pairQ[4 * i + 1], model.pairQ[4 * i + 2], model.pairQ[4 * i + 3]], a);
-      q[0] = s[0]; q[1] = s[1]; q[2] = s[2]; q[3] = s[3];
-      matOf(q, outR, 9 * i);
+      matOf(kit.qSlerp([model.freeQ[4 * i], model.freeQ[4 * i + 1], model.freeQ[4 * i + 2], model.freeQ[4 * i + 3]], [model.pairQ[4 * i], model.pairQ[4 * i + 1], model.pairQ[4 * i + 2], model.pairQ[4 * i + 3]], a), outR, 9 * i);
     }
   }
+  const f = outF[i] = presence(model, values, i);
+  if (f < 1) { const d = FILL_DRIFT * (1 - kit.smoother(f)); outO[3 * i] += model.dir[3 * i] * d; outO[3 * i + 1] += model.dir[3 * i + 1] * d; outO[3 * i + 2] += model.dir[3 * i + 2] * d; }
+}
+/** Current pose of every nucleotide: origins (3n), rotation columns (9n) and presence (n, 0 absent … 1 in place). */
+export function poseDnaModel(model: DnaModel, progress: Readonly<Record<string, number>> | undefined, outO: Float64Array, outR: Float64Array, outF = new Float64Array(model.n)): void {
+  const values = progressValues(model, progress);
+  for (let i = 0; i < model.n; i++) poseNucleotide(model, values, i, outO, outR, outF);
+}
+/** Continuous base pair and local axis point (Å) of the front of the first fill / trim range driven by `key`, at progress p. */
+export function dnaFillFront(model: DnaModel, key: string, p: number): { basePair: number; position: Vec3Tuple } | undefined {
+  const r = model.fills.find(f => f.key === key); if (!r || !model.axis) return undefined;
+  const bp = r.start + r.step * fillFrontRank(Math.max(0, Math.min(1, p)), r.M), k0 = Math.floor(bp), k1 = Math.min(model.basePairs - 1, k0 + 1), u = bp - k0, A = model.axis;
+  return { basePair: bp, position: [A[3 * k0] + (A[3 * k1] - A[3 * k0]) * u, A[3 * k0 + 1] + (A[3 * k1 + 1] - A[3 * k0 + 1]) * u, A[3 * k0 + 2] + (A[3 * k1 + 2] - A[3 * k0 + 2]) * u] };
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -463,25 +558,37 @@ function layoutFor(model: DnaModel, rope: boolean): Layout {
   for (let i = 0; i < model.n; i++) { start[i] = total; count[i] = rope ? 2 : TEMPLATES[model.side[i]][model.base[i]].count; total += count[i]; }
   return { start, count, total };
 }
-function writePositions(model: DnaModel, layout: Layout, rope: boolean, O: Float64Array, R: Float64Array, out: Float32Array, nucleotides?: ArrayLike<number>): void {
+/** Template centroid per side and base: partially present nucleotides contract toward it. */
+const CENTROIDS = TEMPLATES.map(side => side.map(t => { const c = [0, 0, 0]; for (let a = 0; a < t.count; a++) for (let d = 0; d < 3; d++) c[d] += t.xyz[3 * a + d] / t.count; return c; }));
+/** Atom positions of the listed nucleotides (all by default); F (presence) contracts partial ones toward their centroid. */
+function writePositions(model: DnaModel, layout: Layout, rope: boolean, O: Float64Array, R: Float64Array, out: Float32Array, nucleotides?: ArrayLike<number>, F?: Float64Array): void {
   const n = nucleotides ? nucleotides.length : model.n;
   for (let t = 0; t < n; t++) {
     const i = nucleotides ? nucleotides[t] : t;
     const tpl = TEMPLATES[model.side[i]][model.base[i]], ri = 9 * i;
     const X0 = R[ri], X1 = R[ri + 1], X2 = R[ri + 2], Y0 = R[ri + 3], Y1 = R[ri + 4], Y2 = R[ri + 5], Z0 = R[ri + 6], Z1 = R[ri + 7], Z2 = R[ri + 8];
+    const g = F && F[i] < 1 ? fillGeometry(F[i]) : 1, c = CENTROIDS[model.side[i]][model.base[i]], cx = c[0] * (1 - g), cy = c[1] * (1 - g), cz = c[2] * (1 - g);
     const ox = O[3 * i], oy = O[3 * i + 1], oz = O[3 * i + 2];
     let w = 3 * layout.start[i];
     if (rope) {
-      const b = tpl.backboneCentroid, s = tpl.baseCentroid;
-      out[w++] = ox + X0 * b[0] + Y0 * b[1] + Z0 * b[2]; out[w++] = oy + X1 * b[0] + Y1 * b[1] + Z1 * b[2]; out[w++] = oz + X2 * b[0] + Y2 * b[1] + Z2 * b[2];
-      out[w++] = ox + X0 * s[0] + Y0 * s[1] + Z0 * s[2]; out[w++] = oy + X1 * s[0] + Y1 * s[1] + Z1 * s[2]; out[w++] = oz + X2 * s[0] + Y2 * s[1] + Z2 * s[2];
+      for (const p of [tpl.backboneCentroid, tpl.baseCentroid]) {
+        const x = cx + g * p[0], y = cy + g * p[1], z = cz + g * p[2];
+        out[w++] = ox + X0 * x + Y0 * y + Z0 * z; out[w++] = oy + X1 * x + Y1 * y + Z1 * z; out[w++] = oz + X2 * x + Y2 * y + Z2 * z;
+      }
       continue;
     }
     const xyz = tpl.xyz;
     for (let a = 0; a < tpl.count; a++) {
-      const x = xyz[3 * a], y = xyz[3 * a + 1], z = xyz[3 * a + 2];
+      const x = cx + g * xyz[3 * a], y = cy + g * xyz[3 * a + 1], z = cz + g * xyz[3 * a + 2];
       out[w++] = ox + X0 * x + Y0 * y + Z0 * z; out[w++] = oy + X1 * x + Y1 * y + Z1 * z; out[w++] = oz + X2 * x + Y2 * y + Z2 * z;
     }
+  }
+}
+/** Radii of the listed nucleotides: rest radii scaled by presence (0 = absent). */
+function writeRadii(layout: Layout, F: Float64Array, rest: Float32Array, out: Float32Array, nucleotides: ArrayLike<number>): void {
+  for (let t = 0; t < nucleotides.length; t++) {
+    const i = nucleotides[t], k = fillRadius(F[i]), s = layout.start[i];
+    for (let a = 0; a < layout.count[i]; a++) out[s + a] = rest[s + a] * k;
   }
 }
 
@@ -514,14 +621,15 @@ function ropeBead(model: DnaModel, O: Float64Array, R: Float64Array, i: number, 
   const x = b[0] * k, y = b[1] * k, z = b[2] * k;
   out[w] = O[3 * i] + R[ri] * x + R[ri + 3] * y + R[ri + 6] * z; out[w + 1] = O[3 * i + 1] + R[ri + 1] * x + R[ri + 4] * y + R[ri + 7] * z; out[w + 2] = O[3 * i + 2] + R[ri + 2] * x + R[ri + 5] * y + R[ri + 8] * z;
 }
-function ropeLods(model: DnaModel, O: Float64Array, R: Float64Array, palette: Palette, extra: AtomBuilder | undefined): AtomLod[] {
+const ropeBeadRadius = (stride: number, f: number) => (stride === 1 ? 6.2 : 8.4) * fillRadius(f);
+function ropeLods(model: DnaModel, O: Float64Array, R: Float64Array, F: Float64Array, palette: Palette, extra: AtomBuilder | undefined): AtomLod[] {
   // Level 1: one bead per nucleotide at the backbone (≈5% of atoms); level 2: one bead per ~3 bp per strand.
   const levels: AtomLod[] = [];
   for (const stride of ROPE_LOD_STRIDES) {
     const pos: number[] = [], rad: number[] = [], col: number[] = [];
     for (let i = 0; i < model.n; i += stride) {
       ropeBead(model, O, R, i, stride, pos, pos.length);
-      rad.push(stride === 1 ? 6.2 : 8.4);
+      rad.push(ropeBeadRadius(stride, F[i]));
       const c = palette.strand[model.strand[i]]; col.push(c[0], c[1], c[2], 255);
     }
     if (extra) for (let i = 0; i < extra.count; i += stride === 1 ? 40 : 160) {
@@ -551,34 +659,49 @@ export function buildDna(params: DnaParams = {}): DnaGeometry {
     positions.set(e.positions.subarray(0, 3 * e.count), 3 * s); radii.set(e.radii.subarray(0, e.count), s);
     colors.set(e.colors.subarray(0, 4 * e.count), 4 * s); groups.set(e.groups.subarray(0, e.count), s);
   }
-  const O = new Float64Array(3 * model.n), R = new Float64Array(9 * model.n);
-  const deformable = Int32Array.from({ length: model.n }, (_, i) => i).filter(i => model.mode[i] !== MODE_NONE);
-  // Conservative bounds: union over progress 0 and 1 (+ invader transit lift).
+  const O = new Float64Array(3 * model.n), R = new Float64Array(9 * model.n), F = new Float64Array(model.n);
+  const deformable = Int32Array.from({ length: model.n }, (_, i) => i).filter(i => model.mode[i] !== MODE_NONE || model.fk[i] > 0);
+  const filled = deformable.filter(i => model.fk[i] > 0), rest = filled.length ? radii.slice() : radii;
+  // Conservative bounds: union over progress 0, ½ and 1 (+ invader transit lift; + arrival drift when filling).
   const allTo = (v: number) => Object.fromEntries(model.keys.map(k => [k, v]));
+  const pad = 4 + (filled.length ? FILL_DRIFT : 0);
   let bounds = { min: [Infinity, Infinity, Infinity] as Vec3Tuple, max: [-Infinity, -Infinity, -Infinity] as Vec3Tuple };
   if (model.keys.length) for (const v of [0, 0.5, 1]) {
-    poseDnaModel(model, allTo(v), O, R); writePositions(model, layout, rope, O, R, positions);
+    poseDnaModel(model, allTo(v), O, R, F); writePositions(model, layout, rope, O, R, positions, undefined, F);
     const b = computeBounds(positions, radii, total);
-    for (let c = 0; c < 3; c++) { bounds.min[c] = Math.min(bounds.min[c], b.min[c] - 4); bounds.max[c] = Math.max(bounds.max[c], b.max[c] + 4); }
+    for (let c = 0; c < 3; c++) { bounds.min[c] = Math.min(bounds.min[c], b.min[c] - pad); bounds.max[c] = Math.max(bounds.max[c], b.max[c] + pad); }
   }
-  poseDnaModel(model, params.progress, O, R); writePositions(model, layout, rope, O, R, positions);
+  poseDnaModel(model, params.progress, O, R, F); writePositions(model, layout, rope, O, R, positions, undefined, F);
+  if (filled.length) writeRadii(layout, F, rest, radii, filled);
   if (!model.keys.length) bounds = computeBounds(positions, radii, total);
-  const lods = params.lods === false ? undefined : rope ? undefined : ropeLods(model, O, R, palette, model.extra);
+  const lods = params.lods === false ? undefined : rope ? undefined : ropeLods(model, O, R, F, palette, model.extra);
   const buffer: AtomBuffer = { count: total, positions, radii, colors, groups, bounds, identity: generatorIdentity('dna', DNA_VERSION, params), ...(lods ? { lods } : {}) };
-  const scratchO = new Float64Array(3 * model.n), scratchR = new Float64Array(9 * model.n);
+  const scratchO = new Float64Array(3 * model.n), scratchR = new Float64Array(9 * model.n), scratchF = new Float64Array(model.n), changed = new Int32Array(deformable.length);
+  const baseValues = progressValues(model, params.progress);
+  let last = baseValues;
   const deformer: AtomDeformer = {
     base: buffer,
+    baseProgress: Object.fromEntries(model.keys.map((k, i) => [k, baseValues[i]])),
     lods: Boolean(lods),
-    // Stateless: callers initialise their arrays from base.positions/base.radii once; every call
-    // rewrites all atoms whose pose depends on progress (radii never change for DNA), plus the
-    // nucleotide beads of the rope LODs (histone-core beads are static).
-    update(progress, outPositions, _radii, _previous, outLods) {
+    // Arrays hold the state for `previous` (baseProgress for arrays copied from base; without it, the last
+    // state this deformer wrote). Only nucleotides whose pose or presence differs are rewritten: positions,
+    // radii of filled / trimmed ones, and their rope-LOD beads (histone-core beads are static).
+    update(progress, outPositions, outRadii, previous, outLods) {
       if (!deformable.length) return;
-      poseDnaModel(model, progress, scratchO, scratchR);
-      writePositions(model, layout, rope, scratchO, scratchR, outPositions, deformable);
+      const before = previous ? progressValues(model, previous) : last, next = progressValues(model, progress);
+      last = next;
+      let n = 0;
+      for (const i of deformable) {
+        const moved = model.mode[i] !== MODE_NONE && before[model.key[i]] !== next[model.key[i]];
+        if (moved || model.fk[i] && presence(model, before, i) !== presence(model, next, i)) { poseNucleotide(model, next, i, scratchO, scratchR, scratchF); changed[n++] = i; }
+      }
+      if (!n) return;
+      const list = changed.subarray(0, n);
+      writePositions(model, layout, rope, scratchO, scratchR, outPositions, list, scratchF);
+      if (filled.length) writeRadii(layout, scratchF, rest, outRadii, list);
       if (lods && outLods) ROPE_LOD_STRIDES.forEach((stride, level) => {
-        const target = outLods[level]?.positions; if (!target) return;
-        for (let i = 0, w = 0; i < model.n; i += stride, w += 3) if (model.mode[i] !== MODE_NONE) ropeBead(model, scratchO, scratchR, i, stride, target, w);
+        const target = outLods[level]; if (!target) return;
+        for (const i of list) if (i % stride === 0) { ropeBead(model, scratchO, scratchR, i, stride, target.positions, 3 * (i / stride)); target.radii[i / stride] = ropeBeadRadius(stride, scratchF[i]); }
       });
     },
   };

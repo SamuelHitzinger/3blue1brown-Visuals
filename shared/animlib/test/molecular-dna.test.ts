@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildDna, generateDna, invasionWeight, validateDnaParams, type DnaParams } from '../src/molecular/dna.js';
+import { buildDna, generateDna, invasionWeight, validateDnaParams, fillFraction, fillFrontRank, dnaFillFront, type DnaParams } from '../src/molecular/dna.js';
 import { TEMPLATES, RISE, TWIST_DEG, BASES } from '../src/molecular/nucleotide-templates.js';
 import type { AtomBuffer } from '../src/molecular/contract.js';
 
@@ -217,5 +217,135 @@ describe('dna generator', () => {
     const ms = (performance.now() - t0) / 10;
     console.log(`dna deform ${g.buffer.count} atoms: ${ms.toFixed(2)} ms/frame`);
     expect(ms).toBeLessThan(40);
+  });
+});
+
+describe('dna synthesis and resection (fill / trim)', () => {
+  const N = 40, seed = 3;
+  const gap: DnaParams = { basePairs: N, seed, segments: [{ from: 10, to: 29, state: 'single', keep: 1, fill: {} }] };
+  const duplex = generateDna({ basePairs: N, seed });
+  /** Summed radius of each nucleotide group (0 = absent). */
+  const groupRadius = (b: AtomBuffer) => { const out = new Map<number, number>(); for (let i = 0; i < b.count; i++) out.set(b.groups[i], (out.get(b.groups[i]) ?? 0) + b.radii[i]); return out; };
+  const maxDiff = (a: Float32Array, b: Float32Array) => { let m = 0; for (let i = 0; i < a.length; i++) m = Math.max(m, Math.abs(a[i] - b[i])); return m; };
+  const inSegment = (g: number) => g >= N + 10 && g <= N + 29;
+
+  it('keeps every nucleotide allocated; absent ones have zero radius at 0 and all are in place at 1', () => {
+    const at0 = generateDna({ ...gap, progress: { synthesis: 0 } }), at1 = generateDna({ ...gap, progress: { synthesis: 1 } });
+    expect(at0.count).toBe(duplex.count); expect(at1.count).toBe(duplex.count);
+    for (const [g, r] of groupRadius(at0)) expect(r === 0).toBe(inSegment(g));
+    // Complete synthesis is exactly the intact duplex (atoms and both rope LOD levels).
+    expect(maxShift(at1.positions, duplex.positions)).toBeLessThan(1e-4); expect(maxDiff(at1.radii, duplex.radii)).toBe(0);
+    at1.lods!.forEach((l, i) => { expect(maxShift(l.positions, duplex.lods![i].positions)).toBeLessThan(1e-4); expect(maxDiff(l.radii, duplex.lods![i].radii)).toBe(0); });
+    expect(at0.lods![0].radii.filter(r => r === 0).length).toBe(20);
+    expect(insideBounds(at0) && insideBounds(at1)).toBe(true);
+    // Missing keys default to complete, like every DNA progress scalar.
+    expect(maxShift(generateDna(gap).positions, duplex.positions)).toBeLessThan(1e-4);
+  });
+
+  it("adds nucleotides one by one from the 5' end, monotonically, without popping, leaving the rest untouched", () => {
+    let prevBuf = generateDna({ ...gap, progress: { synthesis: 0 } }), prev = groupRadius(prevBuf);
+    const order: number[] = [];
+    for (let p = 0.01; p <= 1.0001; p += 0.01) {
+      const b = generateDna({ ...gap, progress: { synthesis: Math.min(1, p) } }), next = groupRadius(b);
+      for (const [g, r] of next) {
+        expect(r).toBeGreaterThanOrEqual(prev.get(g)! - 1e-4);
+        if (r > 0 && prev.get(g) === 0) order.push(g);
+      }
+      // No popping: radii grow by small steps.
+      expect(maxDiff(b.radii, prevBuf.radii)).toBeLessThan(0.6);
+      for (let i = 0; i < b.count; i++) if (!inSegment(b.groups[i])) expect(b.positions[3 * i] === duplex.positions[3 * i] && b.radii[i] === duplex.radii[i]).toBe(true);
+      prev = next; prevBuf = b;
+    }
+    // Strand 2 runs 5'→3' toward lower base pairs: synthesis starts at bp 29.
+    expect(order).toEqual(Array.from({ length: 20 }, (_, j) => N + 29 - j));
+    const fwd = buildDna({ ...gap, segments: [{ ...gap.segments![0], fill: { from: 'start' } }], progress: { synthesis: 0.2 } });
+    expect(fwd.model.fills[0]).toMatchObject({ key: 'synthesis', strand: 2, start: 10, step: 1, M: 20, trim: false });
+  });
+
+  it("trims a strand away from its 5' end (resection), the exact reverse of a fill", () => {
+    const trim: DnaParams = { basePairs: N, seed, segments: [{ from: 25, to: 39, state: 'single', keep: 2, trim: { progress: 'resect' } }] };
+    const at0 = generateDna({ ...trim, progress: { resect: 0 } }), at1 = generateDna({ ...trim, progress: { resect: 1 } });
+    expect(maxShift(at0.positions, duplex.positions)).toBeLessThan(1e-4);
+    for (const [g, r] of groupRadius(at1)) expect(r === 0).toBe(g >= 25 && g <= 39);
+    // Strand 1's 5' end is the low end: bp 25 goes first.
+    const early = groupRadius(generateDna({ ...trim, progress: { resect: 0.12 } }));
+    expect(early.get(25)!).toBeLessThan(early.get(30)!);
+    expect(early.get(39)).toBe(groupRadius(at0).get(39));
+    // trim at p equals a fill from the opposite end at 1 − p.
+    const fill: DnaParams = { ...trim, segments: [{ from: 25, to: 39, state: 'single', keep: 2, fill: { progress: 'resect', from: 'end' } }] };
+    for (const p of [0.2, 0.5, 0.9]) {
+      const a = generateDna({ ...trim, progress: { resect: p } }), b = generateDna({ ...fill, progress: { resect: 1 - p } });
+      expect(maxDiff(a.radii, b.radii)).toBeLessThan(1e-5); expect(maxShift(a.positions, b.positions)).toBeLessThan(1e-3);
+    }
+    expect(fillFraction(0, 0, 15)).toBe(0); expect(fillFraction(1, 14, 15)).toBe(1);
+  });
+
+  it("extends the invader's 3' end along its template", () => {
+    const base: DnaParams = { basePairs: 50, seed: 8, invasion: { from: 15, to: 34, flank5: 4 }, lods: false };
+    const ext: DnaParams = { ...base, invasion: { ...base.invasion!, fill: { basePairs: 8 } } };
+    const at0 = buildDna({ ...ext, progress: { invasion: 1, synthesis: 0 } }), ref = generateDna({ ...base, progress: { invasion: 1 } });
+    const r0 = groupRadius(at0.buffer);
+    for (let q = 0; q < 24; q++) expect(r0.get(100 + q) === 0).toBe(q >= 16);
+    expect(at0.model.fills[0]).toMatchObject({ strand: 'invader', from: 27, to: 34, start: 27, step: 1, M: 8 });
+    expect(maxShift(generateDna({ ...ext, progress: { invasion: 1, synthesis: 1 } }).positions, ref.positions)).toBeLessThan(1e-4);
+    expect(() => validateDnaParams({ ...ext, invasion: { ...ext.invasion!, flank3: 2 } })).toThrow(/flank3 must be 0/);
+    expect(() => validateDnaParams({ ...base, invasion: { ...base.invasion!, fill: {} as never } })).toThrow(/basePairs is required/);
+    expect(() => validateDnaParams({ ...base, invasion: { ...base.invasion!, fill: { basePairs: 30 } } })).toThrow(/basePairs/);
+  });
+
+  it('deformer reproduces regenerated buffers (atoms, radii, LODs) forward, backward and with other progress keys', () => {
+    const params: DnaParams = { basePairs: 60, seed: 9, segments: [{ from: 5, to: 20, state: 'open' }, { from: 30, to: 50, state: 'single', fill: {} }], invasion: { from: 25, to: 28 } };
+    const g = buildDna({ ...params, progress: { opening: 0, synthesis: 0, invasion: 0 } });
+    expect(g.deformer.baseProgress).toEqual({ opening: 0, synthesis: 0, invasion: 0 });
+    const P = g.buffer.positions.slice(), Rr = g.buffer.radii.slice(), lods = g.buffer.lods!.map(l => ({ positions: l.positions.slice(), radii: l.radii.slice() }));
+    let previous = g.deformer.baseProgress!;
+    for (const p of [0.13, 0.4, 0.41, 1, 0.66, 0, 0.5]) {
+      const progress = { opening: p, synthesis: p, invasion: Math.min(1, p * 2) };
+      g.deformer.update(progress, P, Rr, previous, lods); previous = progress;
+      const direct = generateDna({ ...params, progress });
+      expect(maxShift(P, direct.positions)).toBeLessThan(1e-3); expect(maxDiff(Rr, direct.radii)).toBeLessThan(1e-5);
+      lods.forEach((l, i) => { expect(maxShift(l.positions, direct.lods![i].positions)).toBeLessThan(1e-3); expect(maxDiff(l.radii, direct.lods![i].radii)).toBeLessThan(1e-5); });
+    }
+  });
+
+  it('rewrites only nucleotides whose presence changed', () => {
+    const g = buildDna({ ...gap, lods: false, progress: { synthesis: 0.3 } });
+    const P = g.buffer.positions.slice(), Rr = g.buffer.radii.slice();
+    // Poison every atom: after an update only the nucleotides in flight between 0.3 and 0.35 are rewritten.
+    P.fill(NaN);
+    g.deformer.update({ synthesis: 0.35 }, P, Rr, { synthesis: 0.3 });
+    const touched = new Set<number>();
+    for (let i = 0; i < g.buffer.count; i++) if (!Number.isNaN(P[3 * i])) touched.add(g.buffer.groups[i]);
+    expect(touched.size).toBeGreaterThan(0); expect(touched.size).toBeLessThanOrEqual(5);
+    for (const gr of touched) expect(inSegment(gr)).toBe(true);
+    const direct = generateDna({ ...gap, lods: false, progress: { synthesis: 0.35 } });
+    for (let i = 0; i < g.buffer.count; i++) if (touched.has(g.buffer.groups[i])) expect(Math.abs(P[3 * i] - direct.positions[3 * i])).toBeLessThan(1e-3);
+  });
+
+  it('places the front where the nucleotide in flight is half in place, moving monotonically', () => {
+    const g = buildDna({ ...gap, progress: { synthesis: 0 } });
+    let last = Infinity;
+    for (let p = 0; p <= 1.0001; p += 0.05) {
+      const f = dnaFillFront(g.model, 'synthesis', p)!;
+      expect(f.basePair).toBeLessThanOrEqual(last + 1e-9); expect(f.basePair).toBeGreaterThanOrEqual(10); expect(f.basePair).toBeLessThanOrEqual(29);
+      last = f.basePair;
+    }
+    for (const p of [0.3, 0.55, 0.8]) {
+      const r = fillFrontRank(p, 20), j = Math.floor(r);
+      expect(fillFraction(p, j, 20)).toBeGreaterThanOrEqual(0.5 - 1e-9); expect(fillFraction(p, j + 1, 20)).toBeLessThanOrEqual(0.5 + 1e-9);
+    }
+    expect(dnaFillFront(g.model, 'synthesis', 0)!.basePair).toBe(29); expect(dnaFillFront(g.model, 'synthesis', 1)!.basePair).toBe(10);
+    expect(dnaFillFront(g.model, 'opening', 0.5)).toBeUndefined();
+  });
+
+  it('validates fill and trim with clear errors', () => {
+    const seg = (extra: Record<string, unknown>) => ({ basePairs: 20, segments: [{ from: 2, to: 9, state: 'single', ...extra }] });
+    expect(() => validateDnaParams(seg({ fill: { progress: 'copy', from: 'end' } }))).not.toThrow();
+    expect(() => validateDnaParams({ basePairs: 20, segments: [{ from: 2, to: 9, state: 'open', fill: {} }] })).toThrow(/fill needs state "single"/);
+    expect(() => validateDnaParams(seg({ fill: {}, trim: {} }))).toThrow(/fill or trim, not both/);
+    expect(() => validateDnaParams(seg({ trim: 'yes' }))).toThrow(/trim must be an object/);
+    expect(() => validateDnaParams(seg({ fill: { from: 'middle' } }))).toThrow(/fill.from/);
+    expect(() => validateDnaParams(seg({ fill: { progress: '9x' } }))).toThrow(/fill.progress must be an identifier/);
+    expect(() => validateDnaParams(seg({ fill: { speed: 2 } }))).toThrow(/unknown parameter/);
   });
 });

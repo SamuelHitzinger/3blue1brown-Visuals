@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { stage, molecularStageSource, molecularStageFactories, createMolecularKit, createChoreography, buildDna, validateDnaParams, validateHelicalAssemblyParams, validateCrowdSpeciesParams, validateBlobParams, generateBlob, createMolecularStage, BLOB_PARAM_KEYS, DNA_PARAM_KEYS, HELICAL_ASSEMBLY_PARAM_KEYS } from '../src/molecular/index.js';
+import { stage, molecularStageSource, molecularStageFactories, createMolecularKit, createChoreography, buildDna, dnaFillFront, validateDnaParams, validateHelicalAssemblyParams, validateCrowdSpeciesParams, validateBlobParams, generateBlob, createMolecularStage, BLOB_PARAM_KEYS, DNA_PARAM_KEYS, HELICAL_ASSEMBLY_PARAM_KEYS } from '../src/molecular/index.js';
 
 type Bind = { id: string; cb: (t: number) => { position: number[]; rotation: number[] } };
 function mockScene() {
@@ -252,6 +252,57 @@ describe('molecular stage facade', () => {
         expect(Math.hypot(w[0], w[1] - 60, w[2])).toBeGreaterThan(2.4 - 1e-6);            // junction centre
       }
     }
+  });
+
+  it('drives DNA synthesis / resection: progress keys, dna.fill / dna.trim, and a front that matches the generator', () => {
+    const m = mockScene();
+    const st = stage(m.s, { crowd: false, thermal: false });
+    const path: [number, number, number][] = [[0, 0, 0], [150, 60, 0], [300, 0, 40]];
+    const segments = [{ from: 20, to: 60, state: 'single', fill: {} }, { from: 70, to: 85, state: 'single', keep: 2, trim: { progress: 'resect' } }];
+    const dna = st.dna('dna', { path, basePairs: 90, segments, position: [1, 2, 3] });
+    expect(m.atoms[0].props.progress).toEqual({ synthesis: 0, resect: 0 });
+    expect(() => validateDnaParams(m.atoms[0].props.source.params)).not.toThrow();
+    const g = buildDna({ path, basePairs: 90, segments: segments as never });
+    // Front at any requested value equals the generator's boundary (world = position + 0.1 · local Å).
+    let last = Infinity;
+    for (let k = 0; k <= 10; k++) { const p = k / 10;
+      dna.fill(p);
+      const f = dna.front(), ref = dnaFillFront(g.model, 'synthesis', p)!;
+      expect(f.basePair).toBeCloseTo(ref.basePair, 9);
+      expect(dist(f.position, [1 + ref.position[0] * 0.1, 2 + ref.position[1] * 0.1, 3 + ref.position[2] * 0.1])).toBeLessThan(1e-9);
+      expect(f.basePair).toBeLessThanOrEqual(last + 1e-9); last = f.basePair;      // strand 2: 5'→3' runs toward bp 20
+      expect(Math.hypot(...f.normal)).toBeCloseTo(1, 9); expect(Math.hypot(...f.tangent)).toBeCloseTo(1, 9);
+    }
+    expect(dna.front('resect').basePair).toBe(70);
+    expect(dna.trim(1, 'resect')).toMatchObject({ ids: ['dna'], properties: { progress: { synthesis: 1, resect: 1 } } });
+    expect(dna.front('resect').basePair).toBe(85);
+    expect(() => dna.front('opening')).toThrow(/no segment fill \/ trim or invasion.fill driven by progress "opening"/);
+    expect(() => st.dna('plain', { basePairs: 12 }).fill()).toThrow(/plain.fill\(\): no segment fill \/ trim or invasion.fill is driven by progress "synthesis"/);
+    expect(() => dna.trim(1)).toThrow(/"resection"/);
+    expect(() => st.dna('c', { topology: 'chromatin', segments: [{ from: 1, to: 5, state: 'single', fill: {} }] }).front()).toThrow(/not a duplex/);
+    const inv = st.dna('inv', { basePairs: 50, invasion: { from: 10, to: 30, fill: { basePairs: 6, progress: 'extend' } } });
+    expect(m.atoms.find(a => a.id === 'inv')!.props.progress).toEqual({ invasion: 0, extend: 0 });
+    expect(inv.front('extend').basePair).toBe(25);
+  });
+
+  it('follows played fill tracks over time and carries an enzyme on the front', () => {
+    const m = mockScene();
+    const st = stage(m.s, { crowd: false, thermal: false });
+    const dna = st.dna('dna', { basePairs: 80, segments: [{ from: 10, to: 69, state: 'single', keep: 2, fill: {} }] });
+    const pol = st.blob('pol', { radius: 30, position: [0, 8, 0] });
+    st.play(pol.moveTo(dna.front().position), { duration: 1 });
+    st.play([dna.fill(0.5), dna.carry(pol, { offset: 12 })], { duration: 4, ease: 'linear' });
+    st.play([dna.fill(1), dna.carry(pol, { offset: 12 })], { duration: 2 });
+    const cb = bindOf(m, 'pol'), g = buildDna({ basePairs: 80, segments: [{ from: 10, to: 69, state: 'single', keep: 2, fill: {} }] });
+    // Time-sampled fronts follow the engine's interpolation (linear, then smooth).
+    expect(dna.front('synthesis', 3).basePair).toBeCloseTo(dnaFillFront(g.model, 'synthesis', 0.25)!.basePair, 9);
+    expect(dna.front('synthesis', 6).basePair).toBeCloseTo(dnaFillFront(g.model, 'synthesis', 0.75)!.basePair, 9);
+    expect(dna.front('synthesis', 0.5).basePair).toBe(10);
+    // The carried enzyme ends each play exactly on the front (offset along the normal), and moves forward monotonically.
+    for (const t of [5, 7]) { const f = dna.front('synthesis', t); expect(dist(cb(t).position, kit.add(f.position, kit.scale(f.normal, 1.2)))).toBeLessThan(1e-9); }
+    let x = -Infinity;
+    for (let t = 1; t <= 7; t += 0.05) { const px = dna.front('synthesis', t).position[0]; expect(px).toBeGreaterThanOrEqual(x - 1e-9); x = px; }
+    expect(() => dna.carry(pol, { key: 'nope' })).toThrow(/driven by progress "nope"/);
   });
 
   it('reports authoring mistakes clearly', () => {

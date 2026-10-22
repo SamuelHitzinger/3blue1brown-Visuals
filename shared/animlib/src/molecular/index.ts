@@ -11,7 +11,7 @@ export { buildAtomLods, unionVolume, DEFAULT_LOD_LEVELS } from './lod.js';
 export { generateBlob, validateBlobParams, BLOB_VERSION, BLOB_PARAM_KEYS, type BlobParams } from './blob.js';
 export { generateMembrane, validateMembraneParams, membraneLayout, MEMBRANE_VERSION, MEMBRANE_PARAM_KEYS, type MembraneParams } from './membrane.js';
 export { generateCrowdSpecies, validateCrowdSpeciesParams, CROWD_SPECIES_VERSION, type CrowdSpeciesParams } from './crowd.js';
-export { buildDna, generateDna, createDnaDeformer, validateDnaParams, dnaNucleotideId, DNA_VERSION, DNA_PARAM_KEYS, type DnaParams, type DnaSegment, type DnaInvasion, type DnaJunction } from './dna.js';
+export { buildDna, generateDna, createDnaDeformer, validateDnaParams, dnaNucleotideId, dnaFillFront, fillFraction, fillFrontRank, DNA_VERSION, DNA_PARAM_KEYS, type DnaParams, type DnaSegment, type DnaFill, type DnaInvasion, type DnaJunction } from './dna.js';
 export { type ChromatinParams } from './chromatin.js';
 export { buildHelicalAssembly, generateHelicalAssembly, createHelicalAssemblyDeformer, validateHelicalAssemblyParams, HELICAL_ASSEMBLY_VERSION, HELICAL_ASSEMBLY_PARAM_KEYS, type HelicalAssemblyParams, generateSubunit, validateSubunitParams, SUBUNIT_VERSION, SUBUNIT_PARAM_KEYS, type SubunitParams } from './helical-assembly.js';
 export { registerMolecularGenerators, MOLECULAR_GENERATORS, type MolecularGeneratorDefinition } from './generators.js';
