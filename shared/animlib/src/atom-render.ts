@@ -180,6 +180,10 @@ export class AtomStore {
 }
 
 const IDENTITY_Q = [0, 0, 0, 1, 1];
+/** clearView crowds: sightline disk radius (fraction of view height), its fade feather (fraction of the radius), and
+ * the near-lens band (fraction of camera distance). */
+export const CLEAR_VIEW = Object.freeze({ corridor: 0.2, feather: 0.6, lens: 0.12 });
+const smooth01 = (x: number) => { const t = Math.max(0, Math.min(1, x)); return t * t * (3 - 2 * t); };
 /** One visible instance awaiting a frame-wide LOD decision. */
 interface Candidate { level: number; desired: number; priority: number; data: number[] }
 /** One element's visible instances in one view. */
@@ -195,7 +199,7 @@ function gatherAtoms(frame: Frame, camera: CameraState, width: number, height: n
     if (element.geometry.kind !== 'atoms' || element.view !== view || element.space !== 'world') continue;
     const chain: ElementState[] = [element]; const seen = new Set([element.id]);
     for (let p = parents.get(element.id); p && !seen.has(p.id); p = parents.get(p.id)) { chain.push(p); seen.add(p.id); }
-    const opacity = chain.reduce((n, e) => n * e.opacity, 1);
+    const opacity = chain.reduce((n, e) => n * e.opacity, 1), recede = Math.max(...chain.map(e => e.recede ?? 0));
     if (opacity <= 0.002 || chain.some(e => e.scale === 0)) continue;
     const g = atomsGeometry(element.geometry);
     const slot = JSON.stringify([view ?? '', element.id]);
@@ -209,7 +213,9 @@ function gatherAtoms(frame: Frame, camera: CameraState, width: number, height: n
     const transforms = g.instances?.transforms, seeds = g.instances?.seeds, count = transforms ? transforms.length / 8 : 1;
     const thermal = transforms ? element.thermal : undefined;
     // Cull first: mutable progress state is materialized only for elements with a visible instance.
-    const visible: { i: number; linear: Vec3[]; translation: Vec3; unit: number; scale: number; px: number }[] = [];
+    const visible: { i: number; linear: Vec3[]; translation: Vec3; unit: number; scale: number; px: number; fade: number }[] = [];
+    // Sightline corridor: a cone from the eye to the camera target projects to a fixed disk around the frame center.
+    const corridor = g.clearView ? CLEAR_VIEW.corridor * height : 0;
     for (let i = 0; i < count; i++) {
       const t = transforms ? transforms.slice(i * 8, i * 8 + 8) : [0, 0, 0, ...IDENTITY_Q];
       const qn = Math.hypot(t[3], t[4], t[5], t[6]) || 1, q = [t[3] / qn, t[4] / qn, t[5] / qn, t[6] / qn], s = t[7] * g.scale;
@@ -228,14 +234,24 @@ function gatherAtoms(frame: Frame, camera: CameraState, width: number, height: n
         if (p.x + ox + r < 0 || p.x + ox - r > width || p.y + oy + r < 0 || p.y + oy - r > height) continue;
       }
       const scale = p.visible ? p.scale : height / camera.height;
-      visible.push({ i, linear, translation, unit, scale, px: radius * scale * pixelRatio });
+      let fade = 1;
+      if (g.clearView) {
+        // Crowd yields to the camera: instances wholly in front of the target that overlap the sightline, or that
+        // nearly touch the lens, fade out (they are far in front of the focal plane, so the fade reads as defocus).
+        const r = radius * scale, off = Math.hypot(p.x - width / 2, p.y - height / 2) - r - corridor;
+        const inFront = p.depth + radius < camera.distance;
+        if (inFront) fade = Math.min(fade, smooth01(off / (CLEAR_VIEW.feather * corridor) + 1));
+        fade = Math.min(fade, smooth01((p.depth - radius - CLEAR_VIEW.lens * camera.distance) / (CLEAR_VIEW.lens * camera.distance)));
+        if (fade <= 0.002) continue;
+      }
+      visible.push({ i, linear, translation, unit, scale, px: radius * scale * pixelRatio, fade });
     }
     if (!visible.length) continue;
     const { buffer, key, staticIdentity } = pending.resolve();
     if (key.startsWith('atoms-state:')) out.slots.add(slot);
     const levels: AtomLevel[] = [buffer, ...(buffer.lods ?? [])];
     const avgRadius = buffer.count ? buffer.radii.reduce((n, r) => n + r, 0) / buffer.count : 1.8;
-    const candidates: Candidate[] = visible.map(({ i, linear, translation, unit, scale, px }) => {
+    const candidates: Candidate[] = visible.map(({ i, linear, translation, unit, scale, px, fade }) => {
       const atomPx = avgRadius * unit * scale * pixelRatio;
       let desired = 0; while (desired < levels.length - 1 && atomPx < 1.2 / 2 ** desired) desired++;
       const row = (r: number) => [linear[0][r], linear[1][r], linear[2][r], translation[r]];
@@ -243,10 +259,11 @@ function gatherAtoms(frame: Frame, camera: CameraState, width: number, height: n
       const seed = (((seeds?.[i] ?? i) + (element.thermal?.seed ?? 0)) % 4096 + 4096) % 4096 + hash01(i, 3);
       return { level: desired, desired, priority: px, data: [...row(0), ...row(1), ...row(2),
         g.wiggle?.amplitude ?? 0, g.wiggle?.frequency ?? 0, g.wiggle?.speed ?? 0, unit,
-        thermal?.amplitude ?? 0, thermal?.rotation ?? 0, thermal?.frequency ?? 0, opacity,
-        seed, viewportOffset[0], viewportOffset[1], 0] };
+        thermal?.amplitude ?? 0, thermal?.rotation ?? 0, thermal?.frequency ?? 0, opacity * fade,
+        seed, viewportOffset[0], viewportOffset[1], recede] };
     });
-    out.batches.push({ view: viewIndex, hero: !transforms, key, staticIdentity, buffer, levels, candidates });
+    // Only background crowds yield detail first; instanced assemblies (filament lattices) keep hero priority.
+    out.batches.push({ view: viewIndex, hero: !g.clearView, key, staticIdentity, buffer, levels, candidates });
   }
 }
 /**

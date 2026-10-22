@@ -99,6 +99,7 @@ function blobFiller(params: BlobParams): { count: number; fill: (out: AtomBuilde
   }
   const domainColors = params.domainColors?.map((c, i) => toRgb(c, `domainColors[${i}]`));
   const build = (R: [number, number, number], target: AtomBuilder | null, groupBase = 0, place?: (p: [number, number, number]) => [number, number, number]): number => {
+    const grain = params.atoms === undefined ? blobGrain(R) : 1;
     const domains: Domain[] = layout.map((l, d) => {
       const [ax, ay, az] = l.angle, cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay), cz = Math.cos(az), sz = Math.sin(az);
       // Rows of R = Rz·Ry·Rx (inverse applied as transpose).
@@ -106,7 +107,7 @@ function blobFiller(params: BlobParams): { count: number; fill: (out: AtomBuilde
       const shade = domainColors ? domainColors[d % domainColors.length] : (() => { const f = d === 0 ? 1 : 0.9 + 0.2 * hash01(seed, d, 5); return [base[0] * f, base[1] * f, base[2] * f] as RGB; })();
       return { c: [l.c[0] * R[0], l.c[1] * R[1], l.c[2] * R[2]], inv: [1 / (l.a[0] * R[0]), 1 / (l.a[1] * R[1]), 1 / (l.a[2] * R[2])], rot, color: shade };
     });
-    const spacing = Math.cbrt(ATOM_VOLUME), extent = Math.max(R[0], R[1], R[2]) * 1.35 + 4;
+    const spacing = Math.cbrt(ATOM_VOLUME) * grain, extent = Math.max(R[0], R[1], R[2]) * 1.35 + 4;
     const steps = Math.ceil(extent / spacing);
     const groupIds = new Map<number, number>();
     const tmp: RGB = [0, 0, 0];
@@ -134,7 +135,7 @@ function blobFiller(params: BlobParams): { count: number; fill: (out: AtomBuilde
       const c = domains[which].color;
       jitterColor([c[0] * tint, c[1] * tint, c[2] * tint], jitterAmount, (i * 73856093) ^ (j * 19349663) ^ (k * 83492791), seed, tmp);
       const p: [number, number, number] = place ? place([x, y, z]) : [x, y, z];
-      target.push(p[0], p[1], p[2], radiusOf(element), tmp[0], tmp[1], tmp[2], groupBase + group);
+      target.push(p[0], p[1], p[2], radiusOf(element) * grain, tmp[0], tmp[1], tmp[2], groupBase + group);
     }
     return added;
   };
@@ -143,7 +144,12 @@ function blobFiller(params: BlobParams): { count: number; fill: (out: AtomBuilde
 }
 
 /** Host work/memory guards for one blob: the jittered fill lattice and the generated atom count. */
-export const BLOB_LIMITS = Object.freeze({ latticePoints: 8_000_000 });
+export const BLOB_LIMITS = Object.freeze({ latticePoints: 8_000_000, fineAtoms: 40_000 });
+/**
+ * Large anonymous blobs (sized by radius) coarsen into proportionally larger beads above ~40k atoms: the
+ * silhouette and surface texture are preserved at the distances where such blobs appear, at bounded cost.
+ */
+const blobGrain = (R: [number, number, number]) => Math.max(1, Math.cbrt(4 / 3 * Math.PI * R[0] * R[1] * R[2] / ATOM_VOLUME / BLOB_LIMITS.fineAtoms));
 const planCache = new Map<string, { R: [number, number, number]; count: number }>();
 /** Overall semi-axes and exact atom count, memoized by the shape-defining params (colors excluded). */
 function blobPlan(params: BlobParams, domainCount: number, shape: (r: number) => [number, number, number], count: (R: [number, number, number]) => number): { R: [number, number, number]; count: number } {
@@ -151,7 +157,7 @@ function blobPlan(params: BlobParams, domainCount: number, shape: (r: number) =>
   const cached = planCache.get(key);
   if (cached) { planCache.delete(key); planCache.set(key, cached); return cached; }
   const guarded = (R: [number, number, number]) => {
-    const steps = Math.ceil((Math.max(R[0], R[1], R[2]) * 1.35 + 4) / Math.cbrt(ATOM_VOLUME)), points = (2 * steps + 1) ** 3;
+    const steps = Math.ceil((Math.max(R[0], R[1], R[2]) * 1.35 + 4) / (Math.cbrt(ATOM_VOLUME) * (params.atoms === undefined ? blobGrain(R) : 1))), points = (2 * steps + 1) ** 3;
     if (points > BLOB_LIMITS.latticePoints) throw new Error(`blob: a ${Math.round(Math.max(...R))} Å semi-axis exceeds the fill budget; use a smaller radius, radii or elongation`);
     return count(R);
   };

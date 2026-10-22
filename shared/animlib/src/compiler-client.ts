@@ -73,7 +73,7 @@ export class SourceCompiler {
   private request(request: Exclude<CompilerRequest, { type: 'release' }>, kind: Pending['kind'], local: () => Promise<Result>): Promise<Result> {
     if (this.disposed) return Promise.reject(new Error('Source compiler is disposed'));
     return new Promise((resolve, reject) => {
-      const limit = request.limits.executionLimitMs ?? 200;
+      const limit = request.limits.executionLimitMs ?? 1000;
       const timeout = setTimeout(() => this.failWorker(new SceneCompileError({ severity: 'error', code: 'COMPILER_TIMEOUT', message: 'The scene compiler did not respond in time.' })), Number.isFinite(limit) ? Math.max(15000, limit + 5000) : 15000);
       this.pending.set(request.id, { kind, resolve, reject, timeout });
       if (typeof Worker === 'undefined') {

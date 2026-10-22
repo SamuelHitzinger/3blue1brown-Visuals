@@ -11,8 +11,9 @@
  * passed as the optional second argument (contract extension, see report).
  * Groups: subunit i, local group g → i·4096 + (g mod 4096).
  */
-import { MAX_GENERATED_ATOMS, type AtomBuffer, type AtomDeformer, type AtomValidationContext } from './contract.js';
-import { checkKeys, checkNumber, checkPoints, checkVec3, checkEnum, computeBounds, generatorIdentity, isRecord, toRgb, validateColor, type ColorInput } from './buffer.js';
+import { MAX_GENERATED_ATOMS, type AtomBuffer, type AtomDeformer, type AtomDependencies, type AtomValidationContext } from './contract.js';
+import { checkKeys, checkNumber, checkPoints, checkVec3, checkEnum, computeBounds, generatorIdentity, isRecord, jitterColor, toRgb, validateColor, type ColorInput } from './buffer.js';
+import { buildAtomLods, DEFAULT_LOD_LEVELS } from './lod.js';
 import { checkAtomBudget, countBlobAtoms, generateBlob, validateBlobParams, type BlobParams } from './blob.js';
 import { createMolecularKit, type KVec3, type Pose } from './kit.js';
 import type { Vec3Tuple } from './contract.js';
@@ -189,3 +190,54 @@ export function buildHelicalAssembly(params: HelicalAssemblyParams = {}, resolve
 
 export function generateHelicalAssembly(params: HelicalAssemblyParams = {}, resolved?: { subunit?: AtomBuffer }): AtomBuffer { return buildHelicalAssembly(params, resolved).buffer; }
 export function createHelicalAssemblyDeformer(params: HelicalAssemblyParams = {}, resolved?: { subunit?: AtomBuffer }): AtomDeformer { return buildHelicalAssembly(params, resolved).deformer; }
+
+/**
+ * `subunit`: one helical-assembly subunit on its own, centred exactly as the assembly centres it (on the
+ * centroid of the selected atoms), so instancing it at `kit.helicalPoses` reproduces an assembled filament.
+ * Long static tracks use this with instances; a short `helical-assembly` shows growth where it matters.
+ * `chainColors` tints an asset subunit per chain (e.g. α/β tubulin); `color` tints it whole.
+ */
+export const SUBUNIT_VERSION = 1;
+export const SUBUNIT_PARAM_KEYS = ['subunit', 'chainColors', 'color', 'valueJitter', 'seed', 'lods'] as const;
+export interface SubunitParams { subunit?: HelicalAssemblyParams['subunit']; chainColors?: Record<string, ColorInput>; color?: ColorInput; valueJitter?: number; seed?: number; lods?: number[] | false }
+const SUBUNIT_CHAIN_PALETTE = ['#4f9fe0', '#46b8b0', '#7b5ccf', '#e8792b', '#c95fae', '#f2b632'];
+
+export function validateSubunitParams(params: unknown, context?: AtomValidationContext): void {
+  if (params === undefined) return;
+  if (!isRecord(params)) throw new Error('subunit params must be an object');
+  checkKeys(params, SUBUNIT_PARAM_KEYS, 'subunit');
+  validateHelicalAssemblyParams({ ...(params.subunit !== undefined ? { subunit: params.subunit } : {}), ...(params.seed !== undefined ? { seed: params.seed } : {}), count: 1 }, context);
+  validateColor(params.color, 'subunit.color');
+  checkNumber(params.valueJitter, 'subunit.valueJitter', 0, 0.3);
+  if (params.chainColors !== undefined) {
+    if (!isRecord(params.chainColors) || (params.subunit as { asset?: string } | undefined)?.asset === undefined) throw new Error('subunit.chainColors maps chain IDs of an asset subunit to colors');
+    for (const [chain, c] of Object.entries(params.chainColors)) validateColor(c, `subunit.chainColors.${chain}`);
+  }
+  if (params.lods !== undefined && params.lods !== false && (!Array.isArray(params.lods) || params.lods.length > 6 || params.lods.some(f => typeof f !== 'number' || !(f > 0 && f < 1)))) throw new Error('subunit.lods must be false or ≤ 6 fractions in (0, 1)');
+}
+
+export function generateSubunit(params: SubunitParams = {}, deps?: AtomDependencies): AtomBuffer {
+  validateSubunitParams(params);
+  const asset = params.subunit?.asset;
+  if (asset !== undefined && !deps) throw new Error(`subunit asset ${asset} needs an engine-resolved atoms dependency`);
+  const sub = asset !== undefined ? deps!.atoms(asset, params.subunit?.chains) : generateBlob(subunitBlob(params as HelicalAssemblyParams));
+  const n = sub.count;
+  let cx = 0, cy = 0, cz = 0;
+  for (let i = 0; i < n; i++) { cx += sub.positions[3 * i]; cy += sub.positions[3 * i + 1]; cz += sub.positions[3 * i + 2]; }
+  cx /= n || 1; cy /= n || 1; cz /= n || 1;
+  const positions = new Float32Array(3 * n), colors = new Uint8Array(sub.colors), radii = new Float32Array(sub.radii), groups = new Uint32Array(sub.groups);
+  for (let i = 0; i < n; i++) { positions[3 * i] = sub.positions[3 * i] - cx; positions[3 * i + 1] = sub.positions[3 * i + 1] - cy; positions[3 * i + 2] = sub.positions[3 * i + 2] - cz; }
+  // Asset atoms arrive uncoloured: tint per chain (or whole), with a little per-atom value variation.
+  const chainOf = (sub as { chains?: Uint16Array }).chains, chainIds = (sub as { chainIds?: string[] }).chainIds;
+  if (asset !== undefined || params.color !== undefined) {
+    const jitter = params.valueJitter ?? 0.1, tmp: [number, number, number] = [0, 0, 0], whole = params.color !== undefined ? toRgb(params.color) : undefined;
+    const tints = (chainIds ?? []).map((id, k) => toRgb(params.chainColors?.[id] ?? SUBUNIT_CHAIN_PALETTE[k % SUBUNIT_CHAIN_PALETTE.length]));
+    for (let i = 0; i < n; i++) {
+      const base = whole ?? tints[chainOf?.[i] ?? 0] ?? toRgb(SUBUNIT_CHAIN_PALETTE[0]);
+      jitterColor(base, jitter, i * 2654435761, params.seed ?? 1, tmp);
+      colors[4 * i] = tmp[0]; colors[4 * i + 1] = tmp[1]; colors[4 * i + 2] = tmp[2]; colors[4 * i + 3] = 255;
+    }
+  }
+  const lods = params.lods === false ? undefined : buildAtomLods({ count: n, positions, radii, colors }, params.lods ?? DEFAULT_LOD_LEVELS);
+  return { count: n, positions, radii, colors, groups, bounds: computeBounds(positions, radii, n), identity: generatorIdentity('subunit', SUBUNIT_VERSION, { params, subunit: asset !== undefined ? sub.identity : undefined }), ...(lods?.length ? { lods } : {}) };
+}

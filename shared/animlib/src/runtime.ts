@@ -186,7 +186,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
       if (used.size >= 2000) throw new Error("Scene element limit exceeded (2000)");
     }
     used.add(id);
-    const { position, rotation: r, scale, opacity, fill, stroke, strokeWidth, strokeProfile, strokeStart, strokeEnd, dashArray, dashOffset, space, castShadow, billboard, billboardOffset, viewportOffset, thermal, ...geometry } = props;
+    const { position, rotation: r, scale, opacity, recede, fill, stroke, strokeWidth, strokeProfile, strokeStart, strokeEnd, dashArray, dashOffset, space, castShadow, billboard, billboardOffset, viewportOffset, thermal, ...geometry } = props;
     numericFormat(geometry.numberFormat);
     const element: ElementState = {
       id, geometry: { kind, ...clone(geometry) }, position: vector(position), rotation: rotation(r),
@@ -199,6 +199,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
       ...(dashOffset !== undefined ? { dashOffset } : {}),
       ...(castShadow !== undefined ? { castShadow } : {}),
       ...(thermal !== undefined ? { thermal: clone(thermal) } : {}),
+      ...(recede !== undefined ? { recede } : {}),
       space: space ?? "world", ...(billboard !== undefined ? { billboard } : {}), ...(billboardOffset !== undefined ? { billboardOffset:vector(billboardOffset) } : {}), viewportOffset: viewportOffset !== undefined ? viewport(viewportOffset) : [0,0], ...(currentView ? { view: currentView } : {}), persistent: false,
     };
     states.set(id, element);
@@ -415,7 +416,8 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
         ...(props.color !== undefined ? { color: props.color } : {}), ...(props.chainColors !== undefined ? { chainColors: clone(props.chainColors) } : {}),
         ...(w ? { wiggle: { amplitude: w.amplitude ?? 0.3, frequency: w.frequency ?? 0.12, speed: w.speed ?? 1 } } : {}),
         ...(props.instances !== undefined ? { instances: clone(props.instances) } : {}), ...(props.progress !== undefined ? { progress: clone(props.progress) } : {}),
-        position: props.position, rotation: props.rotation, opacity: props.opacity, thermal: props.thermal, viewportOffset: props.viewportOffset, castShadow: props.castShadow, stroke: 'none',
+        ...(props.clearView !== undefined ? { clearView: props.clearView } : {}),
+        position: props.position, rotation: props.rotation, opacity: props.opacity, recede: props.recede, thermal: props.thermal, viewportOffset: props.viewportOffset, castShadow: props.castShadow, stroke: 'none',
       });
       // Geometry scale is Å→world; the element scale stays separately animatable.
       states.get(id)!.geometry.scale = atomScale; lifecycle.at(-1)!.elements![0].geometry.scale = atomScale;

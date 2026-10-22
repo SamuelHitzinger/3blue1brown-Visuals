@@ -46,6 +46,7 @@ struct VOut {
   @location(2) @interpolate(flat) color: vec4f,
   @location(3) ndc: vec2f,
   @location(4) @interpolate(flat) seed: f32,
+  @location(5) @interpolate(flat) recede: f32,
 };
 ${shared('wgsl')}
 @vertex fn vertex(@builtin(vertex_index) vi: u32, @builtin(instance_index) ii: u32) -> VOut {
@@ -92,7 +93,7 @@ ${shared('wgsl')}
   switch corner { case 1u, 4u: { uv = vec2f(1., 0.); } case 2u, 3u: { uv = vec2f(0., 1.); } case 5u: { uv = vec2f(1., 1.); } default: {} }
   let ndc = mix(lo, hi, uv);
   out.position = select(vec4f(2., 2., 2., 1.), vec4f(ndc + inst.extra.yz * 2., 0.5, 1.), visible);
-  out.center = p; out.radius = r; out.color = vec4f(rgb, inst.thermal.w); out.ndc = ndc; out.seed = seed;
+  out.center = p; out.radius = r; out.color = vec4f(rgb, inst.thermal.w); out.ndc = ndc; out.seed = seed; out.recede = inst.extra.w;
   return out;
 }
 fn bayer4(p: vec2u) -> f32 {
@@ -119,12 +120,13 @@ fn shadeAtom(input: VOut) -> Shaded {
 struct DirectOut { @location(0) color: vec4f, @builtin(frag_depth) depth: f32 };
 @fragment fn fragmentDirect(input: VOut) -> DirectOut {
   let s = shadeAtom(input);
-  return DirectOut(vec4f(linearToSrgb(clamp(s.color * 0.9, vec3f(0.), vec3f(1.))), 1.), s.depth);
+  return DirectOut(vec4f(linearToSrgb(clamp(s.color * 0.9 * (1. - 0.6 * input.recede), vec3f(0.), vec3f(1.))), 1.), s.depth);
 }
 struct CinematicOut { @location(0) color: vec4f, @location(1) normal: vec4f, @builtin(frag_depth) depth: f32 };
 @fragment fn fragmentCinematic(input: VOut) -> CinematicOut {
   let s = shadeAtom(input);
-  return CinematicOut(vec4f(s.color, 1.), vec4f(s.normal * 0.5 + 0.5, 1.), s.depth);
+  // Alpha carries 1 - recede to compositing, which treats it as extra haze (after AO, tone mapping and fog).
+  return CinematicOut(vec4f(s.color, 1. - input.recede), vec4f(s.normal * 0.5 + 0.5, 1.), s.depth);
 }
 `;
 
@@ -135,7 +137,7 @@ precision highp float; precision highp int; precision highp sampler2D;
 uniform sampler2D atomData; uniform sampler2D atomColor; uniform sampler2D instanceData;
 uniform int instanceBase;
 uniform vec4 focus; uniform vec4 angles; uniform vec4 viewport; uniform vec4 lens;
-flat out vec3 vCenter; flat out float vRadius; flat out vec4 vColor; out vec2 vNdc; flat out float vSeed;
+flat out vec3 vCenter; flat out float vRadius; flat out vec4 vColor; out vec2 vNdc; flat out float vSeed; flat out float vRecede;
 ${shared('glsl')}
 vec4 instanceTexel(int i, int j) { return texelFetch(instanceData, ivec2(6 * (i % ${GL_INSTANCES_PER_ROW}) + j, i / ${GL_INSTANCES_PER_ROW}), 0); }
 void main() {
@@ -175,12 +177,12 @@ void main() {
   vec2 uv = corner == 1 || corner == 4 ? vec2(1., 0.) : corner == 2 || corner == 3 ? vec2(0., 1.) : corner == 5 ? vec2(1.) : vec2(0.);
   vec2 ndc = mix(lo, hi, uv);
   gl_Position = visible ? vec4(ndc + extra.yz * 2., 0., 1.) : vec4(2., 2., 2., 1.);
-  vCenter = p; vRadius = r; vColor = vec4(packed.rgb, th.w); vNdc = ndc; vSeed = seed;
+  vCenter = p; vRadius = r; vColor = vec4(packed.rgb, th.w); vNdc = ndc; vSeed = seed; vRecede = extra.w;
 }`;
 export const atomGLSLFragment = (cinematic: boolean) => `#version 300 es
 precision highp float; precision highp int;
 uniform vec4 angles; uniform vec4 viewport; uniform vec4 light; uniform vec4 ambient;
-flat in vec3 vCenter; flat in float vRadius; flat in vec4 vColor; in vec2 vNdc; flat in float vSeed;
+flat in vec3 vCenter; flat in float vRadius; flat in vec4 vColor; in vec2 vNdc; flat in float vSeed; flat in float vRecede;
 layout(location=0) out vec4 outColor;
 ${cinematic ? 'layout(location=1) out vec4 outNormal;' : ''}
 ${shared('glsl')}
@@ -202,5 +204,5 @@ void main() {
   vec3 n = (hit - vCenter) / r;
   vec3 lit = clay(srgbToLinear(vColor.rgb), n, -dir, light.xyz, light.w, ambient.x);
   gl_FragDepth = z;
-  ${cinematic ? 'outColor = vec4(lit, 1.); outNormal = vec4(n * 0.5 + 0.5, 1.);' : 'outColor = vec4(linearToSrgb(clamp(lit * 0.9, vec3(0.), vec3(1.))), 1.);'}
+  ${cinematic ? 'outColor = vec4(lit, 1. - vRecede); outNormal = vec4(n * 0.5 + 0.5, 1.);' : 'outColor = vec4(linearToSrgb(clamp(lit * 0.9 * (1. - 0.6 * vRecede), vec3(0.), vec3(1.))), 1.);'}
 }`;

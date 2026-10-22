@@ -51,7 +51,7 @@ async function main() {
     const manifest={backend:'native-webgpu',frames:[],sheets:[]};
     await mkdir(input.directory,{recursive:true});
     for(const [width,height] of [[1280,720],[960,720]]) {
-      const adapter=await gpu.requestAdapter();
+      const adapter=await gpu.requestAdapter({powerPreference:'high-performance'});
       if(!adapter)throw new Error('Automatic visual review requires a native WebGPU adapter.');
       const device=await adapter.requestDevice(),format=gpu.getPreferredCanvasFormat();
       const texture=device.createTexture({size:[width,height],format,usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.COPY_SRC});
@@ -89,4 +89,6 @@ async function main() {
   },{modelAssets});
   } finally { models.dispose(); }
 }
-main().then(()=>process.exit(0),error=>{console.error(JSON.stringify({code:error instanceof SceneCompileError?'SCENE_COMPILE':'RENDER',message:error instanceof Error?error.message:String(error)}));process.exit(1);});
+// Host budgets are properties of the scene source: the author can fix them, retrying the renderer cannot.
+const failureCode=error=>error instanceof SceneCompileError?'SCENE_COMPILE':/budget exceeded/i.test(error?.message??'')?'SCENE_BUDGET':'RENDER';
+main().then(()=>process.exit(0),error=>{console.error(JSON.stringify({code:failureCode(error),message:error instanceof Error?error.message:String(error)}));process.exit(1);});

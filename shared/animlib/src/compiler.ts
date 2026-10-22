@@ -140,6 +140,7 @@ function element(e: ElementState, catalog: AssetDescriptor[] = []) {
   if (e.viewportOffset !== undefined) vec(e.viewportOffset,"viewport offset",2);
   if (e.thermal !== undefined) { validateThermal(e.thermal); check(e.space === "world", "thermal requires world space"); }
   if (e.geometry.kind === 'atoms') check(e.space === "world" && !e.billboard, "atoms require world space without billboarding");
+  if (e.recede !== undefined) check(e.geometry.kind === 'atoms' && typeof e.recede === 'number' && e.recede >= 0 && e.recede <= 1, "recede must be 0–1 on an atoms element");
   check(typeof e.persistent === "boolean", "Invalid persistence flag");
   check(e.morph === undefined, "Active morphs are not valid in compiled starting states");
 }
@@ -326,7 +327,7 @@ function validateScene(scene: CompiledScene, catalog: AssetDescriptor[]): void {
     checkGroups();
   }
   check(Array.isArray(scene.tracks) && scene.tracks.length <= 10000, "Invalid animation tracks");
-  const animatedKeys = new Set(["position", "rotation", "scale", "opacity", "fill", "stroke", "strokeWidth", "viewportOffset", "strokeStart", "strokeEnd", "dashOffset", "progress"]);
+  const animatedKeys = new Set(["position", "rotation", "scale", "opacity", "recede", "fill", "stroke", "strokeWidth", "viewportOffset", "strokeStart", "strokeEnd", "dashOffset", "progress"]);
   for (const track of scene.tracks) {
     number(track.start, "track start"); number(track.duration, "track duration");
     check(track.start >= 0 && track.duration >= 0 && track.start + track.duration <= scene.duration + 1e-6, "Track outside scene duration");
@@ -445,7 +446,7 @@ export async function createSceneProgram(source: string, input: CompileInput = {
     // Install the trusted library before starting the authored-code budget.
     // Runtime parsing/setup grew with the domain helpers and can exceed a short
     // scene deadline under CPU contention without executing any authored code.
-    deadline = Date.now() + (limits.executionLimitMs ?? 200);
+    deadline = Date.now() + (limits.executionLimitMs ?? 1000);
     vm.runtime.setInterruptHandler(() => Date.now() > deadline);
     execute(rewritten, "scene.js");
     const json = execute("JSON.stringify(globalThis.__animlibResult)", "result.js");
@@ -475,7 +476,7 @@ export async function createSceneProgram(source: string, input: CompileInput = {
         // was compiled. Clamp against the authoritative duration sent by the host.
         check(Number.isFinite(duration) && duration >= 0 && duration <= 1e6, 'Invalid reactive duration');
         if (time !== undefined) { check(Number.isFinite(time), 'Reactive time must be finite'); time = Math.max(0, Math.min(duration, time)); }
-        deadline = Date.now() + (limits.executionLimitMs ?? 200);
+        deadline = Date.now() + (limits.executionLimitMs ?? 1000);
         const json = execute(`JSON.stringify(globalThis.__animlibUpdate(JSON.parse(${JSON.stringify(JSON.stringify(values))}), JSON.parse(${JSON.stringify(JSON.stringify(changed))}), ${time === undefined ? "undefined" : time}))`, 'bindings.js');
         check(json && json.length <= 1024 * 1024, 'Invalid or oversized reactive update');
         const updates = JSON.parse(json) as ReactiveUpdate[];

@@ -139,6 +139,8 @@ export interface Geometry extends ExplanatoryGeometry {
   instances?: AtomInstances;
   /** Atoms: named generator controls, animated with element.animate({ progress: { name: value } }). */
   progress?: Record<string, number>;
+  /** Atoms: background crowd that yields to the camera (instances in its sightline to the target fade away). */
+  clearView?: boolean;
 }
 export interface TextGlow {
   /** Halo color token, default BLACK. */
@@ -163,6 +165,8 @@ export interface ElementStyle extends PathStrokeStyle {
   rotation?: Position | number;
   scale?: number;
   opacity?: number;
+  /** Atoms: 0–1 push back into the haze (desaturate toward the fog/background); occlusion is kept. Animatable. */
+  recede?: number;
   fill?: ColorValue;
   stroke?: ColorValue;
   strokeWidth?: number;
@@ -187,6 +191,7 @@ export interface ElementState extends PathStrokeStyle {
   rotation: Vec3;
   scale: number;
   opacity: number;
+  recede?: number;
   fill: ColorValue;
   stroke: ColorValue;
   strokeWidth: number;
@@ -615,7 +620,7 @@ export type AtomsSourceInput =
   | { asset: string; chains?: string[] }
   | { generator: string; params?: Record<string, unknown>; version?: number }
   | { atoms: number[][] };
-export interface AtomsProps extends Pick<ElementStyle, 'position' | 'rotation' | 'opacity' | 'thermal' | 'viewportOffset' | 'castShadow'> {
+export interface AtomsProps extends Pick<ElementStyle, 'position' | 'rotation' | 'opacity' | 'recede' | 'thermal' | 'viewportOffset' | 'castShadow'> {
   source: AtomsSourceInput;
   /** World units per Å; default 0.1 (1 world unit = 1 nm). Element scale (animatable) multiplies it. */
   scale?: number;
@@ -626,6 +631,8 @@ export interface AtomsProps extends Pick<ElementStyle, 'position' | 'rotation' |
   wiggle?: Partial<AtomWiggle>;
   instances?: AtomInstances;
   progress?: Record<string, number>;
+  /** Background crowd: instances in the camera's sightline to its target fade away (any camera path). */
+  clearView?: boolean;
 }
 
 export type ViewContext = Omit<SceneContext, "view">;

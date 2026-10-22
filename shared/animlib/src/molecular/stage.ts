@@ -16,13 +16,13 @@ import type { KQuat, KVec3, MolecularKit, Pose } from './kit.js';
 type AnyRecord = Record<string, any>;
 export interface StageThermal { amplitude?: number /* Å */; rotation?: number /* rad */; frequency?: number /* Hz */ }
 export interface StageCrowdSpecies { shape?: 'globular' | 'elongated' | 'dimer' | 'ring' | 'fibrous'; size?: number /* Å */; color?: string; asset?: string; chains?: string[]; radius?: number /* Å, for assets */; weight?: number }
-export interface StageCrowdOptions { density?: number; palette?: string[]; seed?: number; species?: StageCrowdSpecies[]; /** Half extents of the crowd box in world units (default: fitted around the protagonists). */ volume?: KVec3; center?: KVec3; maxPerSpecies?: number; clearance?: number /* Å margin */ }
+export interface StageCrowdOptions { density?: number; palette?: string[]; seed?: number; species?: StageCrowdSpecies[]; /** 0–1 haze (default 0.35): the crowd reads as background. */ recede?: number; /** Outer fraction of the ellipsoidal volume over which the crowd thins out (default 0.45). */ falloff?: number; /** Half extents of the crowd box in world units (default: fitted around the protagonists). */ volume?: KVec3; center?: KVec3; maxPerSpecies?: number; clearance?: number /* Å margin */ }
 export interface StageOptions {
   /** World units per Å (default 0.1: 1 world unit = 1 nm). */
   scale?: number;
   look?: string | AnyRecord;
   crowd?: false | StageCrowdOptions;
-  camera?: { target?: KVec3 | MolecularHandle; distance?: number; yaw?: number; pitch?: number };
+  camera?: { target?: KVec3 | MolecularHandle; distance?: number; height?: number; yaw?: number; pitch?: number };
   thermal?: false | StageThermal;
   seed?: number;
   /** Override for s.atoms (testing, or engines that expose it elsewhere). */
@@ -40,6 +40,10 @@ export interface MolecularHandle {
 export function createMolecularStage(deps: { kit: MolecularKit; choreography: Choreography }) {
   const kit = deps.kit, ch = deps.choreography;
   const RISE = 3.38, TWIST = 34.3, DEG = Math.PI / 180;
+  /** Visible height per unit camera distance (~20° vertical field of view). */
+  const LENS = 0.36;
+  /** Anonymous blob shape variants chosen by id when no seed is given. */
+  const BLOB_VARIANTS = 6;
   // 'navy' is the default WEHI-style look (deep blue fog + AO, world-unit distances for scale 0.1);
   // 'cinematic' (or any other string) is passed through to the engine's look presets.
   const LOOKS: Record<string, AnyRecord> = {
@@ -59,11 +63,12 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
   // sizing). Every other option is a generator parameter and reaches the generator's validator
   // unchanged, so params that share a name with a style key (blob/filament `radius`, blob `color`,
   // blob/dna `valueJitter`) are preserved and misspelled options fail loudly.
-  const PLACEMENT = ['position', 'rotation', 'opacity', 'thermal', 'sites', 'wiggle', 'colorBy', 'chainColors'];
+  const PLACEMENT = ['position', 'rotation', 'opacity', 'recede', 'thermal', 'sites', 'wiggle', 'colorBy', 'chainColors'];
   const FACADE_KEYS = {
     blob: [...PLACEMENT, 'progress'],
     dna: [...PLACEMENT, 'color', 'radius', 'progress'],
-    filament: [...PLACEMENT, 'color', 'valueJitter', 'progress', 'assembled', 'subunitRadius'],
+    filament: [...PLACEMENT, 'color', 'valueJitter', 'progress', 'assembled', 'subunitRadius', 'instanced'],
+    membrane: [...PLACEMENT, 'progress'],
   };
 
   function stage(s: any, options: StageOptions = {}) {
@@ -130,6 +135,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const position = o.position === undefined ? [0, 0, 0] as KVec3 : vec(o.position, `${id}.position`), rotation = euler(o.rotation);
       const descriptor: AnyRecord = { ...props, scale, position, rotation };
       if (o.opacity !== undefined) descriptor.opacity = o.opacity;
+      if (o.recede !== undefined) descriptor.recede = o.recede;
       const handle = atomsFn(id, descriptor);
       const el: Element = { id, kind, handle, base: { position, rotation: kit.qFromEuler(rotation) }, radius, segments: [], bound: false, progress: { ...(props.progress ?? {}) }, sites: {}, clearance: () => [], api: null as any, ...extra };
       for (const [name, site] of Object.entries((o.sites ?? {}) as Record<string, any>)) el.sites[name] = { position: kit.scale(vec(site.position, `${id}.sites.${name}.position`), scale), normal: kit.normalize(vec(site.normal ?? [0, 1, 0], `${id}.sites.${name}.normal`)), ...(site.up ? { up: vec(site.up, `${id}.sites.${name}.up`) } : {}) };
@@ -269,7 +275,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     };
     const blob = (id: string, o: AnyRecord = {}) => {
       const params = generatorParams('blob', o);
-      const props: AnyRecord = { source: generator('blob', { seed: hashId(id) % 100000, ...params }), colorBy: 'molecule', valueJitter: 0, wiggle: o.wiggle ?? { amplitude: 0.3, frequency: 0.1, speed: 0.5 } };
+      // Default seeds come from a small bank of shape variants, so loops of anonymous blobs share geometry.
+      const props: AnyRecord = { source: generator('blob', { seed: 1 + hashId(id) % BLOB_VARIANTS, ...params }), colorBy: 'molecule', valueJitter: 0, wiggle: o.wiggle ?? { amplitude: 0.3, frequency: 0.1, speed: 0.5 } };
       const thermal = thermalFor(id, {}, o.thermal); if (thermal) props.thermal = thermal;
       // Collision radius mirrors the generator's precedence: radii, then atoms, then radius.
       const radius = (Array.isArray(o.radii) ? Math.max(...o.radii) : o.atoms ? Math.cbrt(3 * o.atoms * 17.2 / (4 * Math.PI)) : o.radius ?? 25) * 1.15;
@@ -329,8 +336,22 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const subunitRadius = o.subunitRadius ?? params.subunit?.blob?.radius ?? 22;
       const axis = params.axis?.map((p: any, i: number) => vec(p, `${id}.axis[${i}]`)) ?? [[-rise * (count - 1) / 2, 0, 0], [rise * (count - 1) / 2 + 1e-3, 0, 0]];
       const spec = { axis, curve: params.curve, count, rise, twist: params.twist ?? 60, radius: params.radius ?? 30, subunitRotation: params.subunitRotation, phase: params.phase };
-      const props: AnyRecord = { source: generator('helical-assembly', { seed: hashId(id) % 100000, ...params, radius: spec.radius }), colorBy: 'molecule', valueJitter: 0, progress: { assembled: o.assembled ?? count }, wiggle: o.wiggle ?? { amplitude: 0.3, frequency: 0.1, speed: 0.5 } };
-      const thermal = thermalFor(id, { rotation: 0.2 }, o.thermal); if (thermal) props.thermal = thermal;
+      let props: AnyRecord;
+      if (o.instanced) {
+        // Long static track: one centred subunit drawn at every helical pose (same placement as the assembly).
+        if (!(Number.isInteger(count) && count >= 1 && count <= 20000)) throw new Error(`filament(${id}) instanced count must be 1–20000`);
+        if (o.assembled !== undefined || params.palette !== undefined) throw new Error(`filament(${id}) instanced is static and single-source: drop assembled/palette (tint an asset subunit with chainColors)`);
+        const transforms: number[] = [];
+        for (const pose of kit.helicalPoses(spec as any)) transforms.push(pose.position[0] * scale, pose.position[1] * scale, pose.position[2] * scale, ...pose.rotation, 1);
+        const sub: AnyRecord = { seed: hashId(id) % 100000, ...(params.subunit ? { subunit: params.subunit } : {}) };
+        if (o.chainColors) sub.chainColors = o.chainColors;
+        if (o.color) sub.color = o.color;
+        props = { source: generator('subunit', sub), colorBy: 'molecule', valueJitter: 0, instances: { transforms }, wiggle: o.wiggle ?? { amplitude: 0.25, frequency: 0.1, speed: 0.5 } };
+      } else {
+        props = { source: generator('helical-assembly', { seed: hashId(id) % 100000, ...params, radius: spec.radius }), colorBy: 'molecule', valueJitter: 0, progress: { assembled: o.assembled ?? count }, wiggle: o.wiggle ?? { amplitude: 0.3, frequency: 0.1, speed: 0.5 } };
+      }
+      // A bonded lattice moves as one body: instanced subunits get no independent rigid-body jitter.
+      const thermal = thermalFor(id, { rotation: 0.2 }, o.instanced ? o.thermal ?? false : o.thermal); if (thermal) props.thermal = thermal;
       const el = createElement(id, 'filament', props, o, (spec.radius + subunitRadius) * 1.1, { filament: { spec, subunitRadius } });
       el.clearance = () => {
         const p = evaluate(el, clock), curve = kit.polyline(axis, spec.curve ?? 'catmull-rom'), out: { center: KVec3; radius: number }[] = [];
@@ -340,10 +361,30 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       };
       return el.api;
     };
+    const membrane = (id: string, o: AnyRecord = {}) => {
+      const params = generatorParams('membrane', o);
+      const shape = params.shape ?? 'sphere', R = params.radius ?? 400, size: number[] = params.size ?? [1200, 1200];
+      const props: AnyRecord = { source: generator('membrane', { seed: hashId(id) % 100000, ...params }), colorBy: 'molecule', valueJitter: 0, wiggle: o.wiggle ?? { amplitude: 0.5, frequency: 0.05, speed: 0.4 } };
+      // Large bodies do not drift; opt in with thermal.
+      const thermal = thermalFor(id, { amplitude: 0.3, rotation: 0 }, o.thermal ?? false); if (thermal) props.thermal = thermal;
+      const el = createElement(id, 'membrane', props, o, shape === 'sphere' ? R + 25 : Math.hypot(size[0], size[1]) / 2);
+      // Crowd clearance: the shell (sphere) or a slab of spheres over the sheet, at most ~440 of them.
+      el.clearance = () => {
+        const p = evaluate(el, clock), out: { center: KVec3; radius: number }[] = [];
+        if (shape === 'sphere') return [{ center: p.position, radius: (R + 30) * scale }];
+        const step = Math.max(60, Math.max(size[0], size[1]) / 20);
+        for (let x = -size[0] / 2; x <= size[0] / 2 + 1e-6; x += step) for (let z = -size[1] / 2; z <= size[1] / 2 + 1e-6; z += step)
+          out.push({ center: kit.add(p.position, kit.qRotate(p.rotation, kit.scale([x, 0, z], scale))), radius: step * 0.75 * scale });
+        return out;
+      };
+      return el.api;
+    };
     // Instance translations are element-local world units (the engine scales only atom geometry); placement is in Å.
     const toWorldInstances = (t: number[]) => t.map((v, i) => i % 8 < 3 ? v * scale : v);
+    let crowdCalls = 0;
     const crowd = (o: StageCrowdOptions = {}) => {
       crowdDone = true;
+      const call = crowdCalls++;
       const cfg = { ...(typeof options.crowd === 'object' ? options.crowd : {}), ...o };
       const species = cfg.species ?? DEFAULT_SPECIES, palette = cfg.palette ?? DEFAULT_CROWD_PALETTE, crowdSeed = cfg.seed ?? seed;
       const density = Math.max(0, Math.min(0.45, cfg.density ?? 0.15));
@@ -363,27 +404,14 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const totalWeight = species.reduce((sum, sp) => sum + (sp.weight ?? 1), 0) || 1;
       const handles: MolecularHandle[] = [];
       species.forEach((sp, i) => {
-        const id = `crowd-${i}`;
+        const id = call ? `crowd-${call}-${i}` : `crowd-${i}`;
         const size = sp.size ?? 28, radius = sp.asset ? (sp.radius ?? 35) : size * (CROWD_EXTENT[sp.shape ?? 'globular'] ?? 1.3);
-        const placed = kit.placeCrowd({ halfExtents: kit.scale(half, 1 / scale), instanceRadius: radius, density: density * (sp.weight ?? 1) / totalWeight, clear: clearLocal, seed: crowdSeed * 31 + i, maxCount: cfg.maxPerSpecies ?? 1500 });
-        // The crowd frames the action from behind and never blocks it.
-        if (options.camera) {
-          const c = options.camera, t = c.target ? cameraTarget(c.target) : [0, 0, 0] as KVec3, d = c.distance ?? 40, p = c.pitch ?? 0.2, y = c.yaw ?? 0.5;
-          const eye: KVec3 = [t[0] + d * Math.cos(p) * Math.sin(y), t[1] - d * Math.sin(p), t[2] + d * Math.cos(p) * Math.cos(y)];
-          const dir = kit.scale(kit.sub(t, eye), 1 / d), keepT: number[] = [], keepS: number[] = [];
-          for (let k = 0; k < placed.count; k++) {
-            const w = kit.add(center, kit.scale(placed.transforms.slice(8 * k, 8 * k + 3) as KVec3, scale));
-            const along = (w[0] - eye[0]) * dir[0] + (w[1] - eye[1]) * dir[1] + (w[2] - eye[2]) * dir[2];
-            // Only beyond the focal plane (and its sharp depth range): the crowd always reads soft and fogged.
-            if (along < 1.2 * d + radius * scale) continue;
-            keepT.push(...placed.transforms.slice(8 * k, 8 * k + 8)); keepS.push(placed.seeds[k]);
-          }
-          placed.transforms = keepT; placed.seeds = keepS; placed.count = keepS.length;
-        }
+        const placed = kit.placeCrowd({ halfExtents: kit.scale(half, 1 / scale), instanceRadius: radius, density: density * (sp.weight ?? 1) / totalWeight, clear: clearLocal, seed: crowdSeed * 31 + i, maxCount: cfg.maxPerSpecies ?? 1500, falloff: cfg.falloff ?? 0.45 });
         if (!placed.count) return;
         const color = sp.color ?? palette[i % palette.length];
         const source = sp.asset ? { asset: sp.asset, ...(sp.chains ? { chains: sp.chains } : {}) } : generator('crowd-species', { shape: sp.shape ?? 'globular', size, seed: crowdSeed * 131 + i, color });
-        const props: AnyRecord = { source, colorBy: 'molecule', valueJitter: sp.asset ? 0.1 : 0, instances: { transforms: toWorldInstances(placed.transforms), seeds: placed.seeds } };
+        // clearView: instances in the live camera's sightline to its target fade away, for any camera path.
+        const props: AnyRecord = { source, colorBy: 'molecule', valueJitter: sp.asset ? 0.1 : 0, clearView: true, recede: Math.max(0, Math.min(1, cfg.recede ?? 0.35)), instances: { transforms: toWorldInstances(placed.transforms), seeds: placed.seeds } };
         if (sp.asset) props.color = color;
         const thermal = thermalFor(id, { amplitude: 3, rotation: 2.5 }); if (thermal) props.thermal = thermal;
         handles.push(createElement(id, 'crowd', props, { position: center }, radius, { clearance: () => [] }).api);
@@ -408,18 +436,23 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
 
     // ---------------- camera ----------------
     const cameraTarget = (target: any): KVec3 => Array.isArray(target) ? vec(target, 'camera target') : evaluate(resolve(target), clock).position;
+    // The engine frames by visible height at the target; distance only sets perspective. The stage couples them
+    // through one ~20° lens so a distance alone zooms, and a height alone keeps natural perspective.
+    const lens = (o: AnyRecord): AnyRecord => o.distance !== undefined && o.height === undefined ? { distance: o.distance, height: o.distance * LENS }
+      : o.height !== undefined && o.distance === undefined ? { distance: o.height / LENS, height: o.height }
+      : { ...(o.distance !== undefined ? { distance: o.distance } : {}), ...(o.height !== undefined ? { height: o.height } : {}) };
     const camera = {
       /** Engine camera action framing a handle or point. */
-      focus: (target: any, o: AnyRecord = {}) => s.camera.animate({ target: cameraTarget(target), ...(o.distance !== undefined ? { distance: o.distance } : {}), ...(o.yaw !== undefined ? { yaw: o.yaw } : {}), ...(o.pitch !== undefined ? { pitch: o.pitch } : {}), perspective: 1 }),
+      focus: (target: any, o: AnyRecord = {}) => s.camera.animate({ target: cameraTarget(target), ...lens(o), ...(o.yaw !== undefined ? { yaw: o.yaw } : {}), ...(o.pitch !== undefined ? { pitch: o.pitch } : {}), perspective: 1 }),
     };
     if (options.camera) {
       const c = options.camera;
-      s.play(s.camera.animate({ target: c.target ? cameraTarget(c.target) : [0, 0, 0], distance: c.distance ?? 40, yaw: c.yaw ?? 0.5, pitch: c.pitch ?? 0.2, perspective: 1 }), { duration: 0 });
+      s.play(s.camera.animate({ target: c.target ? cameraTarget(c.target) : [0, 0, 0], ...lens(c.distance === undefined && c.height === undefined ? { distance: 40 } : c), yaw: c.yaw ?? 0.5, pitch: c.pitch ?? 0.2, perspective: 1 }), { duration: 0 });
     }
 
     return {
       scale, look, seed,
-      structure, blob, dna, chromatin, filament, crowd, play, wait, camera,
+      structure, blob, dna, chromatin, filament, membrane, crowd, play, wait, camera,
       /** Stage clock in scene seconds (advanced by st.play / st.wait). */
       now: () => clock,
       /** Re-align the stage clock if the scene cursor was advanced outside the stage. */

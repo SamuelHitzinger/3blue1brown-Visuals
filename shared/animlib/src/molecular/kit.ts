@@ -31,6 +31,9 @@ export interface CrowdPlacementOptions {
   scaleJitter?: number;
   seed?: number;
   maxCount?: number;
+  /** Box only: fill the inscribed ellipsoid, thinning out over this outer fraction of its radius (0–1), so the
+   * crowd has no visible edges. */
+  falloff?: number;
 }
 export interface CrowdPlacement { transforms: number[]; seeds: number[]; count: number }
 export interface HelicalSpec {
@@ -225,33 +228,45 @@ export function createMolecularKit() {
     if (!(r > 0)) throw new Error('placeCrowd needs a positive instanceRadius');
     const half: KVec3 = o.halfExtents ?? (o.radius !== undefined ? [o.radius, o.radius, o.radius] : [10 * r, 10 * r, 10 * r]);
     const sphere = o.radius !== undefined && !o.halfExtents;
-    let volume = sphere ? 4 / 3 * Math.PI * (o.radius as number) ** 3 : 8 * half[0] * half[1] * half[2];
+    const falloff = sphere ? 0 : Math.min(1, Math.max(0, o.falloff ?? 0));
+    let volume = sphere ? 4 / 3 * Math.PI * (o.radius as number) ** 3 : 8 * half[0] * half[1] * half[2] * (o.falloff !== undefined ? Math.PI / 6 * (1 - 0.5 * falloff) : 1);
     for (const c of o.clear ?? []) volume -= 4 / 3 * Math.PI * c.radius ** 3 * 0.8;
     volume = Math.max(volume, 0);
     const maxCount = Math.min(o.maxCount ?? 2000, 20000);
     const target = Math.min(maxCount, Math.max(0, Math.round(o.count ?? (Math.min(0.45, Math.max(0, o.density ?? 0.12)) * volume / (4 / 3 * Math.PI * r ** 3)))));
     const random = rng((o.seed ?? 1) * 2654435761);
-    const gap = r * 2 * (1 + (o.separation ?? 0.05)), cell = gap, grid = new Map<string, number[]>();
+    const gap = r * 2 * (1 + (o.separation ?? 0.05)), cell = gap, grid = new Map<number, number[]>();
     const placed: number[] = [], transforms: number[] = [], seeds: number[] = [];
-    const key = (x: number, y: number, z: number) => `${Math.floor(x / cell)},${Math.floor(y / cell)},${Math.floor(z / cell)}`;
+    // Numeric cell keys (string keys are slow in the scene VM); cells wrap every 2^20, far beyond any crowd.
+    const cellKey = (cx: number, cy: number, cz: number) => ((cx & 1023) * 1024 + (cy & 1023)) * 1024 + (cz & 1023);
+    // Only clearance spheres that can touch the box matter for this crowd.
+    const reach = r * (1 + Math.min(0.5, Math.max(0, o.scaleJitter ?? 0.15)));
+    const clear = (o.clear ?? []).filter(c => [0, 1, 2].every(k => Math.abs(c.center[k] - center[k]) <= half[k] + c.radius + reach));
     const jitter = Math.min(0.5, Math.max(0, o.scaleJitter ?? 0.15));
     let attempts = 0;
     while (placed.length / 3 < target && attempts < target * 40 + 200) {
       attempts++;
       let x: number, y: number, z: number;
       if (sphere) { do { x = random() * 2 - 1; y = random() * 2 - 1; z = random() * 2 - 1; } while (x * x + y * y + z * z > 1); x *= half[0]; y *= half[1]; z *= half[2]; }
-      else { x = (random() * 2 - 1) * half[0]; y = (random() * 2 - 1) * half[1]; z = (random() * 2 - 1) * half[2]; }
+      else {
+        x = (random() * 2 - 1) * half[0]; y = (random() * 2 - 1) * half[1]; z = (random() * 2 - 1) * half[2];
+        if (o.falloff !== undefined) {
+          const rho = Math.sqrt((x / half[0]) ** 2 + (y / half[1]) ** 2 + (z / half[2]) ** 2);
+          if (rho > 1 || (falloff > 0 && rho > 1 - falloff && random() > (1 - rho) / falloff)) continue;
+        }
+      }
       x += center[0]; y += center[1]; z += center[2];
       const s = 1 + jitter * (random() * 2 - 1);
       let ok = true;
-      for (const c of o.clear ?? []) if (Math.hypot(x - c.center[0], y - c.center[1], z - c.center[2]) < c.radius + r * s) { ok = false; break; }
+      for (const c of clear) { const dx = x - c.center[0], dy = y - c.center[1], dz = z - c.center[2], m = c.radius + r * s; if (dx * dx + dy * dy + dz * dz < m * m) { ok = false; break; } }
       if (!ok) continue;
       const cx = Math.floor(x / cell), cy = Math.floor(y / cell), cz = Math.floor(z / cell);
       for (let dx = -1; dx <= 1 && ok; dx++) for (let dy = -1; dy <= 1 && ok; dy++) for (let dz = -1; dz <= 1 && ok; dz++) {
-        for (const j of grid.get(`${cx + dx},${cy + dy},${cz + dz}`) ?? []) if (Math.hypot(x - placed[3 * j], y - placed[3 * j + 1], z - placed[3 * j + 2]) < gap * 0.5 * (s + transforms[8 * j + 7])) { ok = false; break; }
+        const near = grid.get(cellKey(cx + dx, cy + dy, cz + dz));
+        if (near) for (const j of near) { const ex = x - placed[3 * j], ey = y - placed[3 * j + 1], ez = z - placed[3 * j + 2], m = gap * 0.5 * (s + transforms[8 * j + 7]); if (ex * ex + ey * ey + ez * ez < m * m) { ok = false; break; } }
       }
       if (!ok) continue;
-      const index = placed.length / 3, k = key(x, y, z);
+      const index = placed.length / 3, k = cellKey(cx, cy, cz);
       placed.push(x, y, z);
       // Uniform random rotation (Shoemake).
       const u1 = random(), u2 = random() * 2 * Math.PI, u3 = random() * 2 * Math.PI, a = Math.sqrt(1 - u1), b = Math.sqrt(u1);

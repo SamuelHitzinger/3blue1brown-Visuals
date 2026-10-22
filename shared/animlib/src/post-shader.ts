@@ -111,7 +111,9 @@ export const postWGSL = {
 @fragment fn fragment(@builtin(position) pos: vec4f) -> @location(0) vec4f {
   let p = vec2i(pos.xy); let z = textureLoad(depthTex, p, 0);
   if (z >= 1.) { return vec4f(post.bg.rgb, select(0.5, 1., post.dof.w > 0.)); }
-  var lin = textureLoad(colorTex, p, 0).rgb; let depth = linearDepth(z);
+  let texelColor = textureLoad(colorTex, p, 0); var lin = texelColor.rgb; let depth = linearDepth(z);
+  // Atoms write 1 - recede into alpha: recede acts as extra haze toward the fog (or background) color.
+  let recede = clamp(1. - texelColor.a, 0., 1.);
   if (post.ao.z > 0.) {
     let hp = pos.xy * 0.5 - 0.5; let base = vec2i(floor(hp)); let f = fract(hp);
     var sum = vec4f(0.); var weight = 0.;
@@ -126,10 +128,11 @@ export const postWGSL = {
   }
   lin *= post.tone.x;
   var col = linearToSrgb(select(clamp(lin, vec3f(0.), vec3f(1.)), aces(lin), post.tone.y > 0.));
-  if (post.fogColor.w > 0.) {
-    let f = clamp((depth - post.fog.x) / max(post.fog.y - post.fog.x, 1e-4), 0., 1.);
-    col = mix(col, vec3f(dot(col, vec3f(0.2126, 0.7152, 0.0722))), f * post.fog.z);
-    col = mix(col, post.fogColor.rgb, f * (2. - f));
+  if (post.fogColor.w > 0. || recede > 0.) {
+    let haze = select(0., clamp((depth - post.fog.x) / max(post.fog.y - post.fog.x, 1e-4), 0., 1.), post.fogColor.w > 0.);
+    let f = 1. - (1. - haze) * (1. - 0.85 * recede);
+    col = mix(col, vec3f(dot(col, vec3f(0.2126, 0.7152, 0.0722))), f * select(0.7, post.fog.z, post.fogColor.w > 0.));
+    col = mix(col, select(post.bg.rgb, post.fogColor.rgb, post.fogColor.w > 0.), f * (2. - f));
   }
   var coc = 0.;
   if (post.dof.w > 0.) { let dz = depth - post.dof.x; coc = sign(dz) * clamp((abs(dz) - post.dof.y) / max(post.dof.y * 2., post.dof.x * 0.05), 0., 1.); }
@@ -245,7 +248,8 @@ uniform sampler2D depthTex; uniform sampler2D colorTex; uniform sampler2D aoTex;
 void main() {
   vec2 px = pixel(); ivec2 p = ivec2(px); float z = texelFetch(depthTex, texel(p), 0).r;
   if (z >= 1.) { outColor = vec4(bg.rgb, dof.w > 0. ? 1. : 0.5); return; }
-  vec3 lin = texelFetch(colorTex, texel(p), 0).rgb; float depth = linearDepth(z);
+  vec4 texelColor = texelFetch(colorTex, texel(p), 0); vec3 lin = texelColor.rgb; float depth = linearDepth(z);
+  float recede = clamp(1. - texelColor.a, 0., 1.);
   if (ao.z > 0.) {
     vec2 hp = px * 0.5 - 0.5; ivec2 base = ivec2(floor(hp)); vec2 f = fract(hp); float weight = 0.; vec4 sum = vec4(0.);
     for (int j = 0; j < 2; j++) for (int i = 0; i < 2; i++) {
@@ -258,10 +262,11 @@ void main() {
   }
   lin *= tone.x;
   vec3 col = linearToSrgb(tone.y > 0. ? aces(lin) : clamp(lin, 0., 1.));
-  if (fogColor.w > 0.) {
-    float f = clamp((depth - fog.x) / max(fog.y - fog.x, 1e-4), 0., 1.);
-    col = mix(col, vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), f * fog.z);
-    col = mix(col, fogColor.rgb, f * (2. - f));
+  if (fogColor.w > 0. || recede > 0.) {
+    float haze = fogColor.w > 0. ? clamp((depth - fog.x) / max(fog.y - fog.x, 1e-4), 0., 1.) : 0.;
+    float f = 1. - (1. - haze) * (1. - 0.85 * recede);
+    col = mix(col, vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), f * (fogColor.w > 0. ? fog.z : 0.7));
+    col = mix(col, fogColor.w > 0. ? fogColor.rgb : bg.rgb, f * (2. - f));
   }
   float coc = 0.;
   if (dof.w > 0.) { float dz = depth - dof.x; coc = sign(dz) * clamp((abs(dz) - dof.y) / max(dof.y * 2., dof.x * 0.05), 0., 1.); }

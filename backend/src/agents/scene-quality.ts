@@ -9,6 +9,7 @@ export function validateSceneQuality(compiled: CompiledScene): void {
     if (view.orbit && view.orbitHitTest !== 'geometry') throw new Error(`Orbitable view ${JSON.stringify(view.id)} must use orbitHitTest:"geometry" so text and empty space cannot rotate the model.`);
   }
   validateTextReplacements(compiled);
+  validateHeldAtomOpacity(compiled);
   // Include short transition interiors as well as a regular grid. Endpoints alone
   // miss labels crossing during camera moves and otherwise clean relocations.
   const times = new Set([0, compiled.duration, ...compiled.lifecycle.map(event => event.time)]);
@@ -57,5 +58,29 @@ function validateTextReplacements(scene: CompiledScene): void {
         if (opacity >= .01) throw new Error(`Visible whole-expression replacement on ${JSON.stringify(id)} at ${time.toFixed(3)} seconds. Fade out completely, change content at zero opacity, then reveal within the same narration cue. Use nonempty named-part mapping only for meaningful conserved terms.`);
       }
     }
+  }
+}
+
+/** Atoms fade by ordered dithering: a held partial opacity shows as a stipple pattern. Fades are fine; holds
+ * longer than a second must use `recede` (haze) instead. Inherited group opacity counts. */
+function validateHeldAtomOpacity(scene: CompiledScene): void {
+  if (![...scene.initial, ...scene.lifecycle.flatMap(event => event.elements ?? [])].some(element => element.geometry.kind === 'atoms')) return;
+  const step = .25, runs = new Map<string, { start: number; value: number }>();
+  for (let t = 0; t <= scene.duration + 1e-9; t += step) {
+    const frame = evaluateScene(scene, Math.min(t, scene.duration));
+    const elements = new Map(frame.elements.map(element => [element.id, element])), parents = new Map<string, string>();
+    for (const element of frame.elements) for (const child of element.geometry.children ?? []) parents.set(child, element.id);
+    const seen = new Set<string>();
+    for (const element of frame.elements) {
+      if (element.geometry.kind !== 'atoms') continue;
+      seen.add(element.id);
+      let opacity = element.opacity, parent = parents.get(element.id);
+      for (const visited = new Set([element.id]); parent && !visited.has(parent); parent = parents.get(parent)) { visited.add(parent); opacity *= elements.get(parent)?.opacity ?? 1; }
+      const run = runs.get(element.id);
+      if (opacity <= .05 || opacity >= .95) { runs.delete(element.id); continue; }
+      if (!run || Math.abs(run.value - opacity) > .02) { runs.set(element.id, { start: t, value: opacity }); continue; }
+      if (t - run.start >= 1) throw new Error(`Atoms element ${JSON.stringify(element.id)} holds partial opacity ${opacity.toFixed(2)} from ${run.start.toFixed(2)} s; atoms fade by dithering, so a held partial opacity shows a stipple pattern. Use opacity only to fade fully in or out, and use recede (0–1, animatable) to push a molecule back into the haze.`);
+    }
+    for (const id of runs.keys()) if (!seen.has(id)) runs.delete(id);
   }
 }

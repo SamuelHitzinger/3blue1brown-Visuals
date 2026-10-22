@@ -1,21 +1,24 @@
 # Molecular scene craft
 
-Build molecular scenes as molecular cinema with `molecularStage` (reference §14.10) and atomic spacefill (§14.9). Avoid schematic ladders, thin traces and flat backdrops where the plan calls for real molecules.
+Build molecular scenes as molecular cinema with `molecularStage` (reference §14.10) and atomic spacefill (§14.9). Where the plan calls for real molecules or cellular bodies, smooth schematic stand-ins (ladders, thin traces, plain spheres, tubes or surfaces) are wrong.
 
 ## Build
 
 - **Real structures:** prepare each named molecule with `publish_model` (`pdbId`, `representation: "atoms"`, `assembly`/`pdbChains` as needed) and place it with `st.structure(id, { asset })`, using the returned asset ID and chain IDs. Never substitute an unrelated protein. Anonymous `st.blob` molecules are background or placeholders only.
 - **DNA:** use `st.dna` along a smooth path. Express opening, single strands, strand invasion and junctions through `segments`, `invasion` and `topology`, and animate them with `dna.open`, `dna.invade` or `h.progress`. Use `representation: 'rope'` or `st.chromatin` for far views.
-- **Assemblies:** use `st.filament` and `filament.assemble(n)` so subunits arrive one by one, with no popping.
+- **Assemblies:** use `st.filament` with `filament.assemble(n)` where growth is shown. For long static tracks (microtubules, actin, collagen), use `st.filament(id, { instanced: true, count, rise, twist, radius, subunit })`: thousands of subunits cost little. Use an asset subunit tinted per chain with `chainColors` (for example α/β), and put a short assembling filament beside it where growth matters.
+- **Membranes and compartments:** `st.membrane` builds lipid bilayers as beads. Use `shape: 'sphere'` for vesicles and organelles (add `cutaway` to look inside) and `shape: 'sheet'` for patches of plasma membrane. Detail scales with size: a vesicle under about 1000 Å or a sheet patch up to about 1500 Å keeps lipid-scale beads. Pair a cell-scale membrane with a detailed patch where the camera gets close.
+- **Populations:** never loop out dozens of individual molecules. Use the stage crowd, or `st.crowd({ center, volume, density, species })` once per region (around the action, along a track, near a membrane). Crowds are instanced, so they stay cheap.
 - **Coloring:** color by identity (`colorBy: 'molecule'` or `'chain'`) with one saturated hue per participant, consistent with the plan's entity colors. Use `colorBy: 'element'` only where the plan makes chemistry the point.
 
 ## Stage
 
-- **Atmosphere:** keep the stage's default look (contact shading, fog, depth of field) and crowd unless the plan needs otherwise. The focal participants sit near the camera target, sharp and saturated; the crowd stays behind them, dim and defocused.
-- **Camera:** move it continuously and gently (`s.camera.path`, `st.camera.focus`). Establish location wide, push in to the focal event, and pull back to show the consequence. Cross scales with one continuous move, not cuts.
+- **Atmosphere:** keep the stage's default look (contact shading, camera-relative fog, depth of field) and crowd. Crowds fill a soft-edged volume, recede into the haze, and fade out of the camera's sightline automatically for any camera path, so molecules may surround the action, including in front of the camera at the frame edges.
+- **Pushing things back:** to de-emphasize a molecule, animate `recede` (0–1). Atoms fade by dithering, so use `opacity` only to fade fully in or out; a held partial opacity is rejected.
+- **Camera:** frame by distance (`st.camera.focus(h, { distance })`; the stage derives the visible height through one lens) or by `height`. With raw `s.camera.path` keys, set `height` with `distance` (height ≈ 0.36 × distance). Move continuously and gently: establish location wide, push in to the focal event, and pull back to show the consequence. Cross scales with one continuous move, not cuts. At every scale, put something real in view: a membrane, track or compartment wide; molecules close.
 - **Motion:** participants approach, orient, dock and settle (`h.approach`, `h.dock`), then release or carry on. Keep gentle thermal motion on. Stage one focal event at a time, and hold each result before the next.
 - **Labels:** a few words with `glow: true`, beside the referent, appearing as the narration names it and leaving afterwards. No disclaimers, accession codes, representation notes or gesture hints on screen.
 
 ## Check
 
-Before an observation cue, make sure its target is visible at delivery size: frame it with the camera, thin the crowd (`crowd: { density }`) or open a close-up. Keep molecular coordinates unchanged. Keep `previousFrame` continuity: carried molecules keep their IDs, poses and colors across scenes.
+Before an observation cue, make sure its target is visible at delivery size: frame it with the camera, thin the crowd (`density`) or open a close-up. Keep molecular coordinates unchanged. Keep `previousFrame` continuity: carried molecules keep their IDs, poses and colors across scenes.

@@ -228,8 +228,9 @@ function validateLevel(level: AtomLevel, label: string): void {
   check(level.positions instanceof Float32Array && level.positions.length === 3 * n, `${label} positions must be a Float32Array of 3n`);
   check(level.radii instanceof Float32Array && level.radii.length === n, `${label} radii must be a Float32Array of n`);
   check(level.colors instanceof Uint8Array && level.colors.length === 4 * n, `${label} colors must be a Uint8Array of 4n`);
-  // Radius 0 hides an atom (e.g. a filament subunit not yet assembled); its impostor rasterizes nothing.
-  for (let i = 0; i < n; i++) check(level.radii[i] >= 0 && level.radii[i] <= 50, `${label} radius ${i} is out of range`);
+  // Radius 0 hides an atom (e.g. a filament subunit not yet assembled); its impostor rasterizes nothing. Coarse
+  // beads (cell-scale membranes, far LOD clusters) may be large; the bound only rejects corrupt values.
+  for (let i = 0; i < n; i++) check(level.radii[i] >= 0 && level.radii[i] <= 20000, `${label} atom ${i} has an out-of-range radius (0–20000 Å)`);
 }
 /** Generator outputs are host code but still validated: renderers index these arrays directly. */
 export function validateAtomBuffer(buffer: AtomBuffer, label = 'atom buffer'): AtomBuffer {
@@ -439,7 +440,7 @@ export function quantizeProgress(progress?: Record<string, number>): Record<stri
 
 // ---------------------------------------------------------------- compiled geometry helpers
 export interface AtomsGeometry { kind: 'atoms'; source: AtomSourceDescriptor; scale: number; colorBy: AtomColorMode; color?: PaletteColor; chainColors?: Record<string, PaletteColor>;
-  valueJitter: number; wiggle?: AtomWiggle; instances?: AtomInstances; progress?: Record<string, number> }
+  valueJitter: number; wiggle?: AtomWiggle; instances?: AtomInstances; progress?: Record<string, number>; clearView?: boolean }
 export const atomsGeometry = (g: Geometry): AtomsGeometry => g as unknown as AtomsGeometry;
 export function atomSourceFor(g: Geometry, palette?: ColorPalette, progress?: Record<string, number>): AtomSource {
   const a = atomsGeometry(g);

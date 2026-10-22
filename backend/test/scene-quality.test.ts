@@ -108,3 +108,13 @@ test('hidden parent replacements and meaningful named-term transforms remain val
   expect(() => validateSceneQuality(hidden)).not.toThrow();
   expect(() => validateSceneQuality(mapped)).not.toThrow();
 });
+
+test('atoms may fade but not hold a partial (dithered) opacity; recede pushes them back instead', async () => {
+  const make = (body: string) => compileSource(`export default scene({mode:'3d',orbit:false},s=>{const m=s.atoms('track',{source:{atoms:[[0,0,0],[4,0,0]]}});${body}});`);
+  const held = await make(`s.play(m.animate({opacity:.32}),{duration:1});s.wait(3);`);
+  expect(() => validateSceneQuality(held)).toThrow(/holds partial opacity 0\.32.*recede/s);
+  const fade = await make(`s.play(m.animate({opacity:0}),{duration:2});s.wait(2);`);
+  expect(() => validateSceneQuality(fade)).not.toThrow();
+  const receded = await make(`s.play(m.animate({recede:.7}),{duration:1});s.wait(3);`);
+  expect(() => validateSceneQuality(receded)).not.toThrow();
+});

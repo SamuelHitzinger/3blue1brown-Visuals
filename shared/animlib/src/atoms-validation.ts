@@ -11,7 +11,7 @@ const plain = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 
 const keys = (v: Record<string, unknown>, allowed: string[], label: string) => check(Object.keys(v).every(k => allowed.includes(k)), `Unsupported ${label} property: ${Object.keys(v).find(k => !allowed.includes(k))}`);
 const token = (v: unknown, label: string) => { check(typeof v === 'string' && v !== 'none', `${label} requires a Color token`); validateColor(v); };
 
-export const ATOM_ONLY_FIELDS = ['source', 'scale', 'colorBy', 'color', 'chainColors', 'valueJitter', 'wiggle', 'instances', 'progress'] as const;
+export const ATOM_ONLY_FIELDS = ['source', 'scale', 'colorBy', 'color', 'chainColors', 'valueJitter', 'wiggle', 'instances', 'progress', 'clearView'] as const;
 export function validateProgress(progress: unknown): asserts progress is Record<string, number> {
   check(plain(progress) && Object.keys(progress).length <= 16, 'atoms progress must be an object with at most 16 named values');
   for (const [key, value] of Object.entries(progress)) check(/^[A-Za-z][A-Za-z0-9_]{0,31}$/.test(key) && num(value, -1e3, 1e3), `Invalid atoms progress ${key}`);
@@ -83,6 +83,7 @@ export function validateAtomsGeometry(g: Geometry, catalog: AssetDescriptor[] = 
     if (inst.seeds !== undefined) check(Array.isArray(inst.seeds) && inst.seeds.length === t.length / 8 && inst.seeds.every(v => Number.isInteger(v) && Math.abs(v) <= 2 ** 31), 'atoms instances.seeds must be one integer per instance');
   }
   if (g.progress !== undefined) validateProgress(g.progress);
+  if (g.clearView !== undefined) check(typeof g.clearView === 'boolean', 'atoms clearView must be a boolean');
 }
 export function validateTextGlow(g: Geometry): void {
   if (g.glow === undefined) return;

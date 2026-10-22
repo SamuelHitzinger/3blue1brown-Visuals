@@ -3,10 +3,11 @@ import { registerAtomGenerator as localRegister, type AtomDependencies, type Ato
 import { BLOB_VERSION, generateBlob, validateBlobParams } from './blob.js';
 import { CROWD_SPECIES_VERSION, generateCrowdSpecies, validateCrowdSpeciesParams } from './crowd.js';
 import { createDnaDeformer, DNA_VERSION, generateDna, validateDnaParams } from './dna.js';
-import { createHelicalAssemblyDeformer, generateHelicalAssembly, HELICAL_ASSEMBLY_VERSION, validateHelicalAssemblyParams, type HelicalAssemblyParams } from './helical-assembly.js';
+import { generateMembrane, MEMBRANE_VERSION, validateMembraneParams } from './membrane.js';
+import { createHelicalAssemblyDeformer, generateHelicalAssembly, generateSubunit, HELICAL_ASSEMBLY_VERSION, SUBUNIT_VERSION, validateHelicalAssemblyParams, validateSubunitParams, type HelicalAssemblyParams } from './helical-assembly.js';
 
 export interface MolecularGeneratorDefinition {
-  name: 'dna' | 'blob' | 'crowd-species' | 'helical-assembly';
+  name: 'dna' | 'blob' | 'crowd-species' | 'helical-assembly' | 'membrane' | 'subunit';
   version: number;
   generate: AtomGenerator;
   validate: AtomParamValidator;
@@ -30,6 +31,8 @@ export const MOLECULAR_GENERATORS: readonly MolecularGeneratorDefinition[] = Obj
   { name: 'crowd-species', version: CROWD_SPECIES_VERSION, generate: params => generateCrowdSpecies(params), validate: params => validateCrowdSpeciesParams(params), progress: [] },
   { name: 'helical-assembly', version: HELICAL_ASSEMBLY_VERSION, generate: (params, _progress, deps) => generateHelicalAssembly(params, subunitOf(params, deps)),
     validate: (params, context) => validateHelicalAssemblyParams(params, context), progress: ['assembled'], deformer: (params, deps) => createHelicalAssemblyDeformer(params, subunitOf(params, deps)) },
+  { name: 'subunit', version: SUBUNIT_VERSION, generate: (params, _progress, deps) => generateSubunit(params, deps), validate: (params, context) => validateSubunitParams(params, context), progress: [] },
+  { name: 'membrane', version: MEMBRANE_VERSION, generate: params => generateMembrane(params), validate: params => validateMembraneParams(params), progress: [] },
 ]);
 
 /**

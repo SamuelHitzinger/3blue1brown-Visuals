@@ -35,9 +35,10 @@ export const renderSceneFrames: FrameRenderer = async input => {
       if(code!==0){
         let diagnostic: { code?: string; message?: string } | undefined;
         try { diagnostic = JSON.parse(stderr.trim().split('\n').at(-1)!); } catch { /* Older or crashed workers may have plain stderr. */ }
-        const sourceFailure = diagnostic?.code === 'SCENE_COMPILE' || stderr.trim() === 'interrupted';
+        const sourceFailure = diagnostic?.code === 'SCENE_COMPILE' || diagnostic?.code === 'SCENE_BUDGET' || stderr.trim() === 'interrupted';
         reject(new AgentError(sourceFailure ? 'RENDER_SOURCE' : 'RENDER', sourceFailure
-          ? `Scene rendering could not compile the candidate: ${diagnostic?.message ?? 'execution limit exceeded'}`
+          ? diagnostic?.code === 'SCENE_BUDGET' ? `Scene rendering rejected the candidate: ${diagnostic.message}. Reuse one source with instances instead of many distinct molecules, or use fewer or smaller ones.`
+            : `Scene rendering could not compile the candidate: ${diagnostic?.message ?? 'execution limit exceeded'}`
           : 'The scene renderer is temporarily unavailable.'));return;
       }
       try {const result=JSON.parse(stdout) as FrameEvidence;if(!result.frames?.length||!result.sheets?.length)throw new Error('No rendered evidence.');resolve(result);}catch(error){reject(error);}

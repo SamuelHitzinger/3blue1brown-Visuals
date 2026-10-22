@@ -98,20 +98,50 @@ describe('molecular stage facade', () => {
     }
   });
 
-  it('keeps the crowd behind the focal plane so it never blocks or competes with the subject', () => {
+  it('marks crowds to yield to the live camera and allows one crowd per region', () => {
     const { m } = exampleScene(stage);
-    const d = 60, p = 0.2, y = 0.5, eye = [d * Math.cos(p) * Math.sin(y), -d * Math.sin(p), d * Math.cos(p) * Math.cos(y)];
-    const dir = eye.map(v => -v / d);
-    let count = 0;
-    for (const c of m.atoms.filter(a => a.id.startsWith('crowd-'))) {
-      const t = c.props.instances.transforms, center = c.props.position;
-      for (let i = 0; i < t.length; i += 8, count++) {
-        const w = [center[0] + t[i] - eye[0], center[1] + t[i + 1] - eye[1], center[2] + t[i + 2] - eye[2]];
-        expect(w[0] * dir[0] + w[1] * dir[1] + w[2] * dir[2]).toBeGreaterThan(1.2 * d);
-      }
-    }
-    expect(count).toBeGreaterThan(50);
+    const crowds = m.atoms.filter(a => a.id.startsWith('crowd-'));
+    expect(crowds.length).toBeGreaterThan(0);
+    for (const c of crowds) expect(c.props.clearView).toBe(true);
+    const m2 = mockScene(), st = stage(m2.s, { scale: 0.1, seed: 2, crowd: false });
+    st.blob('a', { radius: 20 });
+    st.crowd({ center: [0, 0, 0], volume: [20, 10, 10] }); st.crowd({ center: [60, 0, 0], volume: [20, 10, 10] });
+    const ids = m2.atoms.map(a => a.id).filter(id => id.startsWith('crowd-'));
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.some(id => id.startsWith('crowd-1-'))).toBe(true);
   });
+
+  it('couples camera height to distance so a distance alone zooms', () => {
+    const m = mockScene(), cams: any[] = [];
+    m.s.camera.animate = (p: any) => { cams.push(p); return { type: 'camera', ids: [], properties: p }; };
+    const st = stage(m.s, { scale: 0.1, crowd: false, camera: { distance: 100 } });
+    expect(cams[0]).toMatchObject({ distance: 100, height: 36 });
+    st.camera.focus([0, 0, 0], { height: 9 });
+    expect(cams[1]).toMatchObject({ distance: 25, height: 9 });
+    st.camera.focus([0, 0, 0], { distance: 10, height: 2 });
+    expect(cams[2]).toMatchObject({ distance: 10, height: 2 });
+  });
+
+  it('reuses a small bank of blob shapes for anonymous molecules', () => {
+    const m = mockScene(), st = stage(m.s, { crowd: false });
+    for (let i = 0; i < 40; i++) st.blob(`b${i}`, { radius: 20 });
+    const seeds = new Set(m.atoms.map(a => a.props.source.params.seed));
+    expect(seeds.size).toBeLessThanOrEqual(6);
+  });
+
+  it('instances a static filament at exactly the assembled subunit poses', () => {
+    const m = mockScene(), st = stage(m.s, { scale: 0.1, crowd: false, thermal: false });
+    st.filament('track', { instanced: true, count: 30, rise: 9.2, twist: 27.7, radius: 100, subunit: { blob: { radius: 20 } } });
+    const props = m.atoms.find(a => a.id === 'track')!.props;
+    expect(props.source).toMatchObject({ generator: 'subunit', params: { subunit: { blob: { radius: 20 } } } });
+    expect(props.thermal).toBeUndefined();
+    const poses = kit.helicalPoses({ axis: [[-9.2 * 29 / 2, 0, 0], [9.2 * 29 / 2 + 1e-3, 0, 0]], count: 30, rise: 9.2, twist: 27.7, radius: 100 });
+    const t = props.instances.transforms;
+    expect(t.length).toBe(30 * 8);
+    for (let u = 0; u < 30; u++) for (let k = 0; k < 3; k++) expect(t[8 * u + k]).toBeCloseTo(poses[u].position[k] * 0.1, 6);
+    expect(() => st.filament('bad', { instanced: true, assembled: 2 })).toThrow(/static/);
+  });
+
   it('docks continuously onto a DNA site, rides along, and releases', () => {
     const { m, dna, protein } = exampleScene(stage);
     const cb = bindOf(m, 'protein');

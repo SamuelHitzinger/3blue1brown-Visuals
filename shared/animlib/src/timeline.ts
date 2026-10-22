@@ -115,7 +115,7 @@ export function evaluateScene(scene: CompiledScene, requestedTime: number, optio
           for (const name of Object.keys(end)) progress[name] = interpolate(begin[name] ?? 0, end[name], t) as number;
           e.geometry = { ...e.geometry, progress }; continue;
         }
-        const start=key==='viewportOffset'?from.viewportOffset??[0,0]:key==='strokeEnd'?from.strokeEnd??1:key==='strokeStart'||key==='dashOffset'?from[key]??0:from[key as keyof ElementState];
+        const start=key==='viewportOffset'?from.viewportOffset??[0,0]:key==='strokeEnd'?from.strokeEnd??1:key==='strokeStart'||key==='dashOffset'||key==='recede'?from[key]??0:from[key as keyof ElementState];
         const value = key === "fill" || key === "stroke" ? palette.interpolate(start as ColorValue, target as ColorValue, t)
           : interpolate(start, target, overshootable.has(key) ? eased : t);
         (e as unknown as Record<string, unknown>)[key] = key === "scale" ? Math.max(0, value as number) : value;

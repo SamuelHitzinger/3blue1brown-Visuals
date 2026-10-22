@@ -205,3 +205,61 @@ describe('scene integration', () => {
     expect(glow.max[0] - glow.min[0]).toBeCloseTo(plain.max[0] - plain.min[0], 6);
   });
 });
+
+describe('multiscale molecular cinema', () => {
+  it('animates recede and carries it to the atom instances', async () => {
+    const scene = await compile(`const m = s.atoms('m', { source: { atoms: [[0,0,0],[4,0,0]] } });
+      s.play(m.animate({ recede: 0.8 }), { duration: 2 });`);
+    const store = new AtomStore();
+    const at = (t: number) => { const frame = evaluateScene(scene, t); return collectAtomFrame(frame, [{ camera: frame.camera, width: 800, height: 450 }], store, undefined, 1)!; };
+    expect(at(0).instances[23]).toBeCloseTo(0); expect(at(1).instances[23]).toBeGreaterThan(0.05); expect(at(2).instances[23]).toBeCloseTo(0.8);
+    await expect(compile(`s.circle('c', { recede: 0.5 });`)).rejects.toThrow(/recede/);
+    await expect(compile(`const m = s.atoms('m', { source: { atoms: [[0,0,0]] } }); s.play(m.animate({ recede: 2 }), { duration: 1 });`)).rejects.toThrow(/recede|range/);
+  });
+  it('fades clearView crowd instances in the camera sightline, for any camera pose', async () => {
+    // Camera looks down -z at the origin from distance 20; one instance sits on the sightline, one off to the side.
+    const scene = await compile(`s.atoms('crowd', { source: { atoms: [[0,0,0]] }, scale: 0.2, clearView: true, instances: { transforms: [0,0,10, 0,0,0,1, 1, 1.5,0,10, 0,0,0,1, 1, 0,0,-10, 0,0,0,1, 1] } });
+      s.play(s.camera.animate({ yaw: 0, pitch: 0, target: [0, 0, 0], distance: 20, height: 8, perspective: 1 }), { duration: 0 });`);
+    const frame = evaluateScene(scene, 0);
+    const out = collectAtomFrame(frame, [{ camera: frame.camera, width: 800, height: 800 }], new AtomStore(), undefined, 1)!;
+    const xs = Array.from({ length: out.instances.length / INSTANCE_FLOATS }, (_, i) => out.instances[i * INSTANCE_FLOATS + 3]);
+    expect(xs.sort()).toEqual([0, 1.5]); // the sightline blocker is gone; the side and background instances remain
+    const plain = await compile(`s.atoms('crowd', { source: { atoms: [[0,0,0]] }, scale: 0.5, instances: { transforms: [0,0,10, 0,0,0,1, 1] } });
+      s.play(s.camera.animate({ yaw: 0, pitch: 0, target: [0, 0, 0], distance: 20, height: 8, perspective: 1 }), { duration: 0 });`);
+    const f2 = evaluateScene(plain, 0);
+    expect(collectAtomFrame(f2, [{ camera: f2.camera, width: 800, height: 800 }], new AtomStore(), undefined, 1)!.instances.length).toBe(INSTANCE_FLOATS);
+  });
+  it('builds bounded lipid membranes at any size, with cutaways', async () => {
+    const { generateMembrane, membraneLayout } = await import('../src/molecular/index.js');
+    const vesicle = generateMembrane({ radius: 400, seed: 2, lods: false });
+    expect(membraneLayout({ radius: 400 }).leaflets).toHaveLength(2);
+    expect(vesicle.count).toBeGreaterThan(50000);
+    const cell = membraneLayout({ radius: 40000 });
+    expect(cell.beads).toBeLessThanOrEqual(210000); expect(cell.leaflets).toHaveLength(1);
+    const cut = generateMembrane({ radius: 400, seed: 2, lods: false, cutaway: { direction: [0, 1, 0], angle: 60 } });
+    expect(cut.count).toBeLessThan(vesicle.count * 0.8);
+    for (let i = 0; i < cut.count; i++) expect(cut.positions[3 * i + 1] / Math.hypot(cut.positions[3 * i], cut.positions[3 * i + 1], cut.positions[3 * i + 2])).toBeLessThan(Math.cos(Math.PI / 3) + 0.05);
+    const sheet = generateMembrane({ shape: 'sheet', size: [600, 400], seed: 1, lods: false });
+    expect(Math.abs(sheet.bounds.max[1] - sheet.bounds.min[1])).toBeLessThan(80);
+    expect(() => generateMembrane({ shape: 'sheet', cutaway: { direction: [0, 1, 0], angle: 30 } })).toThrow(/sphere/);
+  });
+  it('centres a subunit exactly as the helical assembly places it', async () => {
+    const { generateSubunit, generateHelicalAssembly } = await import('../src/molecular/index.js');
+    const { createMolecularKit } = await import('../src/molecular/kit.js');
+    const kit = createMolecularKit();
+    const params = { subunit: { blob: { radius: 14 } }, seed: 3 };
+    const sub = generateSubunit({ ...params, lods: false }), asm = generateHelicalAssembly({ ...params, count: 4, rise: 30, twist: 40, radius: 25 });
+    const poses = kit.helicalPoses({ axis: [[-45, 0, 0], [45 + 1e-3, 0, 0]], count: 4, rise: 30, twist: 40, radius: 25 });
+    for (const u of [0, 3]) for (const i of [0, sub.count - 1]) {
+      const p = kit.add(poses[u].position, kit.qRotate(poses[u].rotation, [sub.positions[3 * i], sub.positions[3 * i + 1], sub.positions[3 * i + 2]]));
+      for (let k = 0; k < 3; k++) expect(asm.positions[3 * (u * sub.count + i) + k]).toBeCloseTo(p[k], 3);
+    }
+  });
+  it('coarsens large radius-sized blobs into bounded beads', async () => {
+    const { generateBlob } = await import('../src/molecular/index.js');
+    const small = generateBlob({ radius: 25, seed: 3, lods: false }), big = generateBlob({ radius: 150, seed: 3, lods: false });
+    expect(big.count).toBeLessThan(80000);
+    expect(big.radii[0]).toBeGreaterThan(small.radii[0] * 1.5);
+    expect(generateBlob({ atoms: 60000, seed: 3, lods: false }).count).toBeGreaterThan(55000);
+  });
+});

@@ -1493,12 +1493,13 @@ export default scene({ mode: '3d', look: 'cinematic' }, s => {
     thermal: { amplitude: 0.05, rotation: 0.05, frequency: 0.3, seed: 2 } });
   const label = s.text('label', { text: 'Ring complex', glow: true, position: [0, 1.2, 0], billboard: true });
   s.play(s.camera.path([{ yaw: 0.3, distance: 6 }, { yaw: 0.6, distance: 4 }]), { duration: 6 });
-  s.play([hero.animate({ opacity: 0.4 }), label.fadeOut()], { duration: 1 });
+  s.play([hero.animate({ recede: 0.6 }), label.fadeOut()], { duration: 1 });
 });
 ```
 
 - `s.atoms(id, { source, scale?, colorBy?, color?, chainColors?, valueJitter?,
-  wiggle?, instances?, progress?, position?, rotation?, opacity?, thermal? })`.
+  wiggle?, instances?, progress?, position?, rotation?, opacity?, recede?,
+  clearView?, thermal? })`.
   `source`: `{ asset: id, chains?: [...] }` (a prepared atoms asset from the
   task catalog; chain IDs as listed there), `{ generator: name, params? }` (a
   host-registered builder such as `dna`, `blob`, `crowd-species`,
@@ -1520,7 +1521,13 @@ export default scene({ mode: '3d', look: 'cinematic' }, s => {
 - `progress: { name: value }` feeds named controls to a generator (e.g. an
   opening fraction); animate with `el.animate({ progress: { opening: 1 } })`.
 - Fades (`opacity`) dither instead of blending; atoms are opaque, world space,
-  never billboarded.
+  never billboarded. Use `opacity` only to fade fully in or out: a held partial
+  opacity shows a stipple pattern (and is rejected). To push a molecule back,
+  animate `recede` (0–1): it hazes toward the fog or background color and
+  desaturates, and still hides what is behind it.
+- `clearView: true` (background crowds): instances in the camera's sightline to
+  its target, or nearly touching the lens, fade away each frame, for any camera
+  path. Peripheral foreground molecules stay.
 - `look: 'cinematic'` (or an object overriding `background` (token or `#rrggbb`,
   default `#050b16`), `ambientOcclusion: { radius (world, 0.5), strength (0.9) }`,
   `fog: { color, near, far, desaturate (0.7) }` (eye distances; defaults camera
@@ -1557,11 +1564,17 @@ export default scene({ mode: '3d' }, s => {
 - Units: positions and the camera are world units (1 = 1 nm at `scale` 0.1);
   molecular sizes, paths and sites are Å.
 - `molecularStage(s, { scale, look ('navy' default, or a look object), crowd
-  ({ density 0.15, palette, seed, species, volume } | false), camera ({ target,
-  distance, yaw, pitch }), thermal })`. The crowd is created automatically
-  before time first advances, keeps clear of everything on stage, and sits
-  behind the focal plane so it always reads soft and fogged. Fog and depth of
-  field follow the live camera distance.
+  ({ density 0.15, palette, seed, species, volume, recede 0.35, falloff 0.45 } |
+  false), camera ({ target, distance | height, yaw, pitch }), thermal })`. The
+  crowd is created automatically before time first advances (unless you call
+  `st.crowd` first), fills a soft-edged ellipsoid around everything on stage
+  while keeping clear of it, recedes into the haze, and fades out of the
+  camera's sightline for any camera path. Fog and depth of field follow the
+  live camera distance.
+- Camera: the engine frames by `height` (visible world height at the target);
+  the stage couples it to `distance` through one ~20° lens (height = 0.36 ×
+  distance), so a distance alone zooms. With raw `s.camera.path` keys, give
+  both.
 - Helpers (each returns a handle):
   - `st.structure(id, { asset, chains, colorBy, color, chainColors, position,
     rotation, sites: { name: { position, normal, up } } })` — a real structure
@@ -1581,8 +1594,24 @@ export default scene({ mode: '3d' }, s => {
     rise, twist, radius, axis, assembled, palette, subunitRadius })` — a helical
     assembly; an `asset` subunit is a catalog atoms asset (give `subunitRadius`
     in Å for clearance and sites).
+  - `st.filament(id, { instanced: true, count (≤ 20000), rise, twist, radius,
+    axis, subunit, chainColors | color })` — a long static track (microtubule,
+    actin, collagen): one centred subunit drawn at every helical pose (the same
+    placement as the assembled filament), cheap at any length; no `assembled`
+    or `palette`; `chainColors` tints an asset subunit per chain.
+  - `st.membrane(id, { shape: 'sphere' | 'sheet', radius | size: [w, d],
+    thickness, color, accentColor, accent, undulation, cutaway: { direction,
+    angle }, position, rotation })` — a lipid bilayer of headgroup beads for
+    vesicles, organelles and cell membranes (sheet normal +Y). Beads stay ~8.5 Å
+    up to ~1000 Å spheres or ~1500 Å sheets and coarsen beyond, so pair a
+    cell-scale membrane with a detailed sheet patch where the camera gets close.
+    `cutaway` opens a cap to look inside.
+  - `st.crowd({ center, volume, density, species, recede, falloff })` — a crowd
+    region (instanced); call once per region (around the action, along a track,
+    near a membrane). Never loop out individual background molecules.
   - `st.blob(id, { radius | atoms, seed, color })` — anonymous placeholder
-    molecules only, never a named protein.
+    molecules only, never a named protein. Without `seed`, blobs share a small
+    bank of shapes; large radii coarsen into bigger beads.
 - Advance time only with `st.play([...], { duration, ease })` and `st.wait(sec)`
   (they also accept ordinary engine actions).
 - Actions (one motion per element per `play`): `h.approach(target | [x, y, z],
@@ -1595,6 +1624,8 @@ export default scene({ mode: '3d' }, s => {
   (use `ease: 'linear'`), `h.progress({ key: v })`.
 - Queries: `h.pose(t)`, `h.site(spec)`, `dna.anchor(bp)`, `filament.subunit(i)`,
   `st.camera.focus(h, { distance, yaw, pitch })`.
+- `recede` and `opacity` pass through every helper; animate `recede` with
+  `h.animate({ recede })`.
 - Handles work wherever the engine expects an element (`s.group`, `s.keep`,
   `s.remove`, `attach`, `pin`, `nextTo`, `connect`, behaviors); pass the handle
   itself, never a string.
@@ -1613,7 +1644,7 @@ longer of timeline and audio; with longer audio the last state holds while
 | Resource | Limit |
 | --- | --- |
 | Source | 256,000 string units; one scene per source |
-| VM | 200 ms execution, 32 MiB memory (host may change the time limit) |
+| VM | 1,000 ms execution, 32 MiB memory (host may change the time limit) |
 | Compiled scene / reactive update | 8 MiB / 1 MiB JSON |
 | Elements, controls, views, tracks | 2,000 IDs; 100 controls; 32 views; 10,000 tracks |
 | Duration | 24 h per scene; 100 scenes per sequence |

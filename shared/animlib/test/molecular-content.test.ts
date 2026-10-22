@@ -248,8 +248,9 @@ describe('host allocation budgets', () => {
     expect(dnaAtomCount(params)).toBeGreaterThanOrEqual(atoms);
   });
   it('rejects every generator configuration that would exceed the atom budget before allocating', () => {
-    expect(() => validateBlobParams({ radius: 150 })).toThrow(/budget/);
-    expect(() => validateBlobParams({ radii: [200, 200, 200] })).toThrow(/budget/);
+    // Large radius-sized blobs coarsen into bigger beads instead of exceeding the budget.
+    expect(() => validateBlobParams({ radius: 150 })).not.toThrow();
+    expect(() => validateBlobParams({ radii: [200, 200, 200] })).not.toThrow();
     expect(() => validateBlobParams({ radius: 60, elongation: 4 })).not.toThrow();
     expect(() => validateHelicalAssemblyParams({ count: 2000, subunit: { blob: { radius: 30 } } })).toThrow(/budget/);
     expect(() => validateHelicalAssemblyParams({ count: 2000, subunit: { asset: 'actin' } }, { atomsCount: () => 3000 })).toThrow(/budget/);
@@ -268,9 +269,9 @@ describe('generator registry', () => {
   it('registers all content generators with validators', () => {
     const seen: string[] = [];
     registerMolecularGenerators((name, version, generate, validate) => { seen.push(`${name}@${version}`); expect(typeof generate).toBe('function'); expect(() => validate({ nonsense: 1 })).toThrow(); });
-    expect(seen).toEqual(['dna@1', 'blob@1', 'crowd-species@1', 'helical-assembly@1']);
+    expect(seen).toEqual(['dna@1', 'blob@1', 'crowd-species@1', 'helical-assembly@1', 'subunit@1', 'membrane@1']);
     registerMolecularGenerators();
     expect(getAtomGenerator('dna')?.deformer).toBeTypeOf('function');
-    expect(MOLECULAR_GENERATORS.map(g => g.name)).toEqual(['dna', 'blob', 'crowd-species', 'helical-assembly']);
+    expect(MOLECULAR_GENERATORS.map(g => g.name)).toEqual(['dna', 'blob', 'crowd-species', 'helical-assembly', 'subunit', 'membrane']);
   });
 });
