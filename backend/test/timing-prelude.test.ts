@@ -48,3 +48,14 @@ test('sample-derived floating-point rounding at the final word preserves its exa
   boundary.scene.utterances[0].words[0].endSec = 0.31;
   expect(() => attachTimingPrelude('source', boundary)).toThrow('Invalid narration word timing');
 });
+
+test('the plan handoff contract rides on the prelude line and survives re-attachment', async () => {
+  const body = `export default scene({},s=>{s.circle('carry');s.circle('old');s.wait(1);});`;
+  const once = attachTimingPrelude(body, packet, { keep: ['carry'], remove: ['old'] });
+  expect(once.split('\n')[0]).toContain('__sceneContract');
+  const twice = attachTimingPrelude(once, packet, { keep: ['carry'], remove: ['old'] });
+  expect(twice).toBe(once);
+  const end = evaluateScene(await compileSource(twice), 1);
+  expect(end.elements.find(e => e.id === 'carry')?.persistent).toBe(true);
+  expect(end.elements.some(e => e.id === 'old')).toBe(false);
+});

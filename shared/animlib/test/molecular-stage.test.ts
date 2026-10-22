@@ -349,3 +349,20 @@ describe('molecular stage facade', () => {
     expect(frames[20].time).toBe(2);
   });
 });
+
+describe('host scene contract and handle collections', () => {
+  it('keeps carried entities and retires cleaned-up ones declared by the host prelude', async () => {
+    const { compileSource, evaluateScene } = await import('../src/core.js');
+    const scene = await compileSource(`globalThis.__sceneContract=Object.freeze({keep:['a'],remove:['b']});
+      export default scene({}, s => { s.circle('a'); s.circle('b'); s.circle('c'); s.wait(1); });`);
+    const end = evaluateScene(scene, 1), ids = end.elements.map(e => e.id);
+    expect(end.elements.find(e => e.id === 'a')!.persistent).toBe(true);
+    expect(ids).not.toContain('b'); expect(ids).toContain('c');
+  });
+  it('accepts arrays of handles in s.group, s.keep and s.remove', async () => {
+    const { compileSource, evaluateScene } = await import('../src/core.js');
+    const scene = await compileSource(`export default scene({}, s => { const xs = [s.circle('a'), [s.circle('b')]]; s.group('g', xs); s.keep(xs); const ys = [s.circle('c'), s.circle('d')]; s.wait(1); s.remove(ys); });`);
+    const end = evaluateScene(scene, 1), ids = end.elements.map(e => e.id);
+    expect(ids).toEqual(expect.arrayContaining(['a', 'b', 'g'])); expect(ids).not.toContain('c');
+  });
+});

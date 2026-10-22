@@ -142,7 +142,9 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     if (used.size + planned.size > 2000) throw new Error("Scene element limit exceeded (2000)");
   };
   const validateGroup = (children: readonly ElementHandle[], newIds: readonly string[] = []): string[] => {
-    const childIds = Array.from(children, raw => {
+    // Nested arrays of handles (e.g. the handles st.crowd returns) are flattened.
+    if (!Array.isArray(children)) throw new Error("Groups require an array of handles from this scene");
+    const childIds = Array.from((children as readonly unknown[]).flat(4) as ElementHandle[], raw => {
       const child = asHandle(raw);
       if (!child || elementHandles.get(child) !== child.id) throw new Error("Groups require handles from this scene");
       return child.id;
@@ -591,12 +593,14 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     },
     wait: seconds => { finite(seconds, "wait"); if (seconds < 0) throw new Error("Wait must be nonnegative"); cursor += seconds; if (cursor > 86400) throw new Error("Scene duration limit exceeded (24 hours)"); },
     keep: element => {
+      if (Array.isArray(element)) { for (const item of (element as unknown[]).flat(4)) context.keep(item as ElementHandle); return; }
       element = asHandle(element);
       const ids = descendants(element.id);
       for (const id of ids) { states.get(id)!.persistent = true; delete states.get(id)!.transient; }
       lifecycle.push({ time: cursor, type: "keep", ids });
     },
     remove: element => {
+      if (Array.isArray(element)) { for (const item of (element as unknown[]).flat(4)) context.remove(item as ElementHandle); return; }
       element = asHandle(element);
       const ids = descendants(element.id);
       for (const id of ids) states.delete(id);
@@ -686,6 +690,14 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
   }
   const returned: unknown = builder(context);
   if (returned && typeof (returned as { then?: unknown }).then === "function") throw new Error("Scene builders must be synchronous");
+  // Host-declared scene contract (set by the source's host prelude, so every compiler applies it): entities the next
+  // scene inherits are kept, and entities the plan retires leave at the end, whether or not the author did it.
+  const contract = (globalThis as { __sceneContract?: { keep?: unknown; remove?: unknown } }).__sceneContract;
+  const contractIds = (value: unknown) => Array.isArray(value) ? value.filter((id): id is string => typeof id === 'string') : [];
+  if (contract) {
+    for (const id of contractIds(contract.keep)) if (states.has(id) && !states.get(id)!.persistent) context.keep(handle(id));
+    for (const id of contractIds(contract.remove)) if (states.has(id) && !states.get(id)!.persistent) context.remove(handle(id));
+  }
   building = false;
   // A new object's first opacity animation declares its entrance. Hide it at
   // creation, not just when fadeIn starts, including during earlier waits or

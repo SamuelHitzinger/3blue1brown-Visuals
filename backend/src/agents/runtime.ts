@@ -46,6 +46,16 @@ export interface AgentRunMetrics {
   turns: AgentTurnMetrics[];
   validations: AgentValidationMetrics[];
 }
+/** Appends each run's metrics to a JSON array file (all runs of one stage), for cost and loop analysis. */
+export function metricsSink(path: string, write: (path: string, text: string) => Promise<void>): (metrics: AgentRunMetrics) => void {
+  const runs: AgentRunMetrics[] = [];
+  let queue = Promise.resolve();
+  return metrics => {
+    runs.push(metrics);
+    const text = JSON.stringify(runs, null, 2);
+    queue = queue.then(() => write(path, text)).catch(() => undefined);
+  };
+}
 export interface AgentTask {
   /** Host-owned asset publication, scoped to this generation job. */
   publishModel?: (input: { fixtureId?: string; url?: string; generated?: string; pdbId?: string; pdbChains?: string[]; representation?: 'atoms' | 'model'; assembly?: string; ligands?: boolean; license?: string; attribution?: string }, signal: AbortSignal) => Promise<unknown>;

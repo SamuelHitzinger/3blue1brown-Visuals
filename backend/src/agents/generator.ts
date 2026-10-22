@@ -12,7 +12,7 @@ import { AgentError } from './config.js';
 import { prepareLesson, prepareNarration } from './generation-input.js';
 import { jobModels } from './model-publication.js';
 import { attachTimingPrelude } from './timing-prelude.js';
-import { validationMessage } from './runtime.js';
+import { metricsSink, validationMessage } from './runtime.js';
 import type { AgentRunner, AgentTask } from './runtime.js';
 import { scenePlanningContext } from './planning.js';
 import { validateSceneQuality } from './scene-quality.js';
@@ -61,7 +61,8 @@ export function createPiGenerator(runner: AgentRunner, narration: NarrationServi
     const { instructions, ...input } = buildSceneAgentInput(pkg, scene.id, previousFrame);
     const planning = scenePlanningContext(story, index, plan);
     const packet = { ...input, planning, request: { title: request.title, topic: request.topic } };
-    const assemble = (output: string) => attachTimingPrelude(sceneSource(output), input);
+    const contract = plan?.scenes[index] ? { keep: plan.scenes[index].carry, remove: plan.scenes[index].cleanup } : undefined;
+    const assemble = (output: string) => attachTimingPrelude(sceneSource(output), input, contract);
     const diagnostics: string[] = [];
     // Scoped to this immutable narration/previous-frame context; failures are never cached.
     const verified = new Map<string, { candidate: SceneCandidate; finalFrame: Frame }>();
@@ -145,6 +146,7 @@ export function createPiGenerator(runner: AgentRunner, narration: NarrationServi
         prompt: scenePrompt(), publishModel: models.publish, outputMode: 'validated-reference', cacheKey: `aha-${videoId}`,
         validate: async output => { await validateSource(assemble(output)); }, signal, images: attached.images,
         logContext: { videoId, sceneIndex: index, stage: 'scene' }, sceneTools,
+        onMetrics: metricsSink(join(directory, `scene-${index}.author.metrics.json`), atomicWrite),
       };
       await atomicWrite(join(directory, `scene-${index}.instructions.json`), JSON.stringify(instructionSnapshot(task.systemPrompt)));
       await atomicWrite(join(directory, `scene-${index}.prompt.md`), `${task.systemPrompt}\n\n${task.prompt}`);
