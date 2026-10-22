@@ -19,6 +19,7 @@ import { ATOM_LIMITS, atomGeneratorVersions } from './molecular-resources.js';
 import { validateThermal } from './thermal.js';
 import { validateLook } from './look.js';
 import './molecular-generators.js';
+import { molecularStageSource } from './molecular/index.js';
 
 /** Source for a frozen object of self-contained factories, evaluated inside the sandbox. */
 const installed = (factories: Record<string, (...args: never[]) => unknown>): string =>
@@ -428,6 +429,7 @@ export async function createSceneProgram(source: string, input: CompileInput = {
       const __buildScene = ${buildScene.toString()};
       const __meshBuilders = Object.freeze(Object.assign({}, ...Object.values(${installed(meshFactories)}).map(create => create())));
       const __domainFactories = ${installed(domainFactories)};
+      ${molecularStageSource()}
       const scene = (options, builder) => __buildScene(options, builder, __input, update => { globalThis.__animlibUpdate = update; }, __meshBuilders, __domainFactories);
       let __seed = ${JSON.stringify(input.seed ?? 1)} >>> 0;
       Math.random = () => { __seed = (__seed * 1664525 + 1013904223) >>> 0; return __seed / 4294967296; };

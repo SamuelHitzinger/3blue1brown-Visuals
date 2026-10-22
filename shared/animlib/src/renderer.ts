@@ -409,7 +409,9 @@ export class CanvasRenderer {
       this.gpuAtoms=gpuAtoms;this.gpuPost=gpuPost;
     }
     if(this.gl&&(atoms||look))this.gl.prepareMolecular(look);
-    for(const ref of sceneAssetRefs(scenes))if(!('part' in ref)) {
+    // Atom asset refs share the {id, hash} shape with images; they were prepared above, so skip them here.
+    const atomRefs=new Set(scenes.flatMap(scene=>[...scene.initial,...scene.lifecycle.flatMap(e=>e.elements??[])]).flatMap(e=>{const source=(e.geometry as {source?:{type:string;ref?:{id:string}}}).source;return e.geometry.kind==='atoms'&&source?.type==='asset'&&source.ref?[source.ref.id]:[];}));
+    for(const ref of sceneAssetRefs(scenes))if(!('part' in ref)&&!atomRefs.has(ref.id)) {
       const image=assetGeometry!.resolveImage!(ref),limit=this.device?.limits.maxTextureDimension2D??this.gl!.gl.getParameter(this.gl!.gl.MAX_TEXTURE_SIZE);
       if(image.width>limit||image.height>limit)throw new Error('Image exceeds device texture dimension limit');
     }

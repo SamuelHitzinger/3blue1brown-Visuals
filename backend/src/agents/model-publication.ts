@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { createModelGLB } from 'animlib/core';
-import type { AtomsMetadata, GeneratedModel } from 'animlib/core';
+import { createAssetRegistry, createModelGLB } from 'animlib/core';
+import type { AssetDescriptor, AtomsMetadata, GeneratedModel } from 'animlib/core';
 import { ModelAssets, modelMetadata } from '../model-assets.js';
 import type { HostAsset } from '../model-assets.js';
 import { describeBundledModel, prepareBundledModel } from '../bundled-models.js';
@@ -82,6 +82,7 @@ export async function jobModels(directory: string, options: { atomBudget?: numbe
     return { id: published.id, ...summary };
   }
 
+  let catalog: { key: string; descriptors: AssetDescriptor[] } | undefined;
   return {
     assets,
     publish,
@@ -90,5 +91,16 @@ export async function jobModels(directory: string, options: { atomBudget?: numbe
     atoms: (): Record<string, AtomsMetadata> => Object.fromEntries(Object.entries(assets).flatMap(([id, asset]) => asset.kind === 'atoms' ? [[id, asset.metadata]] : [])),
     context: () => Object.fromEntries(Object.entries(provenance).flatMap(([id, p]): [string, unknown][] => p.scientific ? [[id, describeBundledModel(p.scientific)]] : p.atoms ? [[id, p.atoms]] : [])),
     forRendering: () => store.forRendering(assets),
+    /** Compiler catalog for published atoms assets, derived from the exact stored bytes by animlib's registry. */
+    atomsCatalog: async (): Promise<AssetDescriptor[]> => {
+      const atoms = Object.entries(assets).filter(([, asset]) => asset.kind === 'atoms');
+      if (!atoms.length) return [];
+      const key = atoms.map(([id, asset]) => `${id}:${asset.sha256}`).join('|');
+      if (catalog?.key === key) return catalog.descriptors;
+      const files = (await store.forRendering(Object.fromEntries(atoms))).files;
+      const registry = await createAssetRegistry(atoms.map(([id, asset]) => ({ id, kind: 'atoms' as const, version: 1 as const, bytes: new Uint8Array(Buffer.from(files[asset.url], 'base64')) })));
+      catalog = { key, descriptors: structuredClone(registry.catalog) };
+      return catalog.descriptors;
+    },
   };
 }

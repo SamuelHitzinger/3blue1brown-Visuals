@@ -32,7 +32,12 @@ async function readPixels(device, texture, format) {
 async function main() {
   const input=JSON.parse(await readFile(process.argv[2],'utf8'));
   if(!Array.isArray(input.times)||!input.times.length||input.times.length>16)throw new Error('Expected 1–16 sample times.');
-  const modelAssets=input.modelAssets?await loadAssetRegistry(input.modelAssets.map(path=>resolve(dirname(process.argv[2]),path)),{colorPolicy:input.colorPolicy}):undefined;
+  // Host-published atoms (AATM) arrive embedded in the trusted model payload, keyed by URL.
+  const embeddedAtoms=Object.entries(input.models?.assets??{}).filter(([,asset])=>asset.kind==='atoms').map(([id,asset])=>{
+    const encoded=input.models.files?.[asset.url];if(typeof encoded!=='string')throw new Error(`Missing embedded atoms file: ${asset.url}`);
+    return {id,kind:'atoms',version:1,bytes:new Uint8Array(Buffer.from(encoded,'base64'))};
+  });
+  const modelAssets=input.modelAssets||embeddedAtoms.length?await loadAssetRegistry((input.modelAssets??[]).map(path=>resolve(dirname(process.argv[2]),path)),{colorPolicy:input.colorPolicy},embeddedAtoms):undefined;
   const models=createOfflineModelStore(input.models);
   try {
   await withOfflineScene(input.source,{previous:input.previousFrame,palette:input.palette,models:models.metadata},async sampler=>{

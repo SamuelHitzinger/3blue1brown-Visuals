@@ -39,7 +39,8 @@ export async function loadAtomsAsset(path) {
   if(!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$/.test(id))throw new Error('Invalid atoms asset file name');
   return {id,kind:'atoms',version:1,bytes:new Uint8Array(await boundedRead(file,128*1024*1024))};
 }
-export async function loadAssetRegistry(manifestPaths,options={}) {
+/** `embedded` are already-read inputs (e.g. host AATM bytes) registered alongside the packages. */
+export async function loadAssetRegistry(manifestPaths,options={},embedded=[]) {
   if(!Array.isArray(manifestPaths)||manifestPaths.length>128) throw new Error('Asset package count limit exceeded');
   const packages=[],atoms=[];let bytes=0;
   // Read bounded manifests first; reject aggregate decoded memory before any blob.
@@ -47,5 +48,5 @@ export async function loadAssetRegistry(manifestPaths,options={}) {
     if(/\.aatm$/i.test(path)){const input=await loadAtomsAsset(path);bytes+=input.bytes.byteLength;if(bytes>256*1024*1024)throw new Error('Asset aggregate decoded memory limit exceeded');atoms.push(input);continue;}const pkg=await packageInput(path);if(pkg.manifest.kind==='image'&&options.colorPolicy!=='source')throw new Error('Source image colors require host colorPolicy source');bytes+=assetPackageDecodedBytes(pkg.manifest);if(bytes>256*1024*1024)throw new Error('Asset aggregate decoded memory limit exceeded');packages.push(pkg);}
   const models=[];
   for(const {manifest,read} of packages)models.push(await (manifest.kind==='image'?decodeImagePackage:decodeModelPackage)(manifest,read));
-  return createAssetRegistry([...models,...atoms],options);
+  return createAssetRegistry([...models,...atoms,...embedded],options);
 }

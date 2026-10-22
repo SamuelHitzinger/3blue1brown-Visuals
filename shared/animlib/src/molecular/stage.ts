@@ -43,7 +43,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
   // 'navy' is the default WEHI-style look (deep blue fog + AO, world-unit distances for scale 0.1);
   // 'cinematic' (or any other string) is passed through to the engine's look presets.
   const LOOKS: Record<string, AnyRecord> = {
-    navy: { background: '#0a1430', ambientOcclusion: { radius: 1.5, strength: 0.9 }, fog: { color: '#0a1430', near: 25, far: 220, desaturate: 0.45 }, depthOfField: false, exposure: 1.05, toneMap: 'aces' },
+    navy: { background: '#071226', ambientOcclusion: { radius: 1.5, strength: 0.95 }, fog: { color: '#071226', near: 20, far: 140, desaturate: 0.55 }, depthOfField: { maxBlur: 0.014 }, exposure: 1.05, toneMap: 'aces' },
   };
   const CROWD_EXTENT: Record<string, number> = { globular: 1.25, elongated: 1.6, dimer: 1.6, ring: 1.15, fibrous: 1.9 };
   const DEFAULT_SPECIES: StageCrowdSpecies[] = [{ shape: 'globular', size: 30 }, { shape: 'elongated', size: 24 }, { shape: 'ring', size: 26 }, { shape: 'dimer', size: 22 }];
@@ -127,7 +127,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       elements.push(el); byId.set(id, el);
       return el;
     };
-    const generator = (name: string, params: AnyRecord) => ({ type: 'generator', name, version: 1, params });
+    const generator = (name: string, params: AnyRecord) => ({ generator: name, version: 1, params });
     const strip = (o: AnyRecord, keys: string[]) => { const out: AnyRecord = {}; for (const k of Object.keys(o)) if (!keys.includes(k) && o[k] !== undefined) out[k] = o[k]; return out; };
     const STYLE_KEYS = ['position', 'rotation', 'opacity', 'thermal', 'sites', 'progress', 'radius', 'wiggle', 'colorBy', 'color', 'chainColors', 'valueJitter'];
 
@@ -248,8 +248,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
 
     // ---------------- element constructors ----------------
     const structure = (id: string, o: AnyRecord = {}) => {
-      if (!o.asset && !o.pdb) throw new Error(`structure(${id}) needs { asset } (an atoms asset id) or { pdb }`);
-      const props: AnyRecord = { source: { type: 'asset', ref: o.asset ?? `pdb:${String(o.pdb).toUpperCase()}`, ...(o.chains ? { chains: o.chains } : {}) },
+      if (!o.asset) throw new Error(`structure(${id}) needs { asset }: the id publish_model returned for representation "atoms"`);
+      const props: AnyRecord = { source: { asset: o.asset, ...(o.chains ? { chains: o.chains } : {}) },
         colorBy: o.colorBy ?? (o.color ? 'molecule' : 'chain'), valueJitter: o.valueJitter ?? 0.1, wiggle: o.wiggle ?? { amplitude: 0.35, frequency: 0.1, speed: 0.5 } };
       if (o.color) props.color = o.color; if (o.chainColors) props.chainColors = o.chainColors;
       const thermal = thermalFor(id, {}, o.thermal); if (thermal) props.thermal = thermal;
@@ -257,7 +257,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     };
     const blob = (id: string, o: AnyRecord = {}) => {
       const params = strip(o, STYLE_KEYS);
-      const props: AnyRecord = { source: generator('blob', { seed: hashId(id) % 100000, ...params }), colorBy: 'molecule', valueJitter: 0, wiggle: o.wiggle ?? { amplitude: 0.3, frequency: 0.1, speed: 0.5 } };
+      const props: AnyRecord = { source: generator('blob', { seed: hashId(id) % 100000, ...params, ...(o.color !== undefined ? { color: o.color } : {}) }), colorBy: 'molecule', valueJitter: 0, wiggle: o.wiggle ?? { amplitude: 0.3, frequency: 0.1, speed: 0.5 } };
       const thermal = thermalFor(id, {}, o.thermal); if (thermal) props.thermal = thermal;
       const radius = (o.radius ?? (o.atoms ? Math.cbrt(3 * o.atoms * 17.2 / (4 * Math.PI)) : 25)) * 1.15;
       return createElement(id, 'blob', props, o, radius).api;
@@ -327,11 +327,13 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       };
       return el.api;
     };
+    // Instance translations are element-local world units (the engine scales only atom geometry); placement is in Å.
+    const toWorldInstances = (t: number[]) => t.map((v, i) => i % 8 < 3 ? v * scale : v);
     const crowd = (o: StageCrowdOptions = {}) => {
       crowdDone = true;
       const cfg = { ...(typeof options.crowd === 'object' ? options.crowd : {}), ...o };
       const species = cfg.species ?? DEFAULT_SPECIES, palette = cfg.palette ?? DEFAULT_CROWD_PALETTE, crowdSeed = cfg.seed ?? seed;
-      const density = Math.max(0, Math.min(0.45, cfg.density ?? 0.05));
+      const density = Math.max(0, Math.min(0.45, cfg.density ?? 0.15));
       // Fit the crowd box around everything on stage (world units), unless given.
       const clear: { center: KVec3; radius: number }[] = [];
       for (const el of elements) for (const c of el.clearance()) clear.push(c);
@@ -340,7 +342,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         const lo: KVec3 = [Infinity, Infinity, Infinity], hi: KVec3 = [-Infinity, -Infinity, -Infinity];
         for (const c of clear) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], c.center[k] - c.radius); hi[k] = Math.max(hi[k], c.center[k] + c.radius); }
         if (!cfg.center) center = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2];
-        half = [Math.max(24, (hi[0] - lo[0]) / 2 + 12), Math.max(14, (hi[1] - lo[1]) / 2 + 10), Math.max(14, (hi[2] - lo[2]) / 2 + 10)];
+        // A deep, generous box: the background should read as a crowded cell, not a few floating props.
+        half = [Math.max(40, (hi[0] - lo[0]) / 2 + 30), Math.max(26, (hi[1] - lo[1]) / 2 + 22), Math.max(40, (hi[2] - lo[2]) / 2 + 40)];
       }
       const margin = (cfg.clearance ?? 25) * scale;
       const clearLocal = clear.map(c => ({ center: kit.scale(kit.sub(c.center, center), 1 / scale), radius: (c.radius + margin) / scale }));
@@ -349,11 +352,11 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       species.forEach((sp, i) => {
         const id = `crowd-${i}`;
         const size = sp.size ?? 28, radius = sp.asset ? (sp.radius ?? 35) : size * (CROWD_EXTENT[sp.shape ?? 'globular'] ?? 1.3);
-        const placed = kit.placeCrowd({ halfExtents: kit.scale(half, 1 / scale), instanceRadius: radius, density: density * (sp.weight ?? 1) / totalWeight, clear: clearLocal, seed: crowdSeed * 31 + i, maxCount: cfg.maxPerSpecies ?? 400 });
+        const placed = kit.placeCrowd({ halfExtents: kit.scale(half, 1 / scale), instanceRadius: radius, density: density * (sp.weight ?? 1) / totalWeight, clear: clearLocal, seed: crowdSeed * 31 + i, maxCount: cfg.maxPerSpecies ?? 1500 });
         if (!placed.count) return;
         const color = sp.color ?? palette[i % palette.length];
-        const source = sp.asset ? { type: 'asset', ref: sp.asset, ...(sp.chains ? { chains: sp.chains } : {}) } : generator('crowd-species', { shape: sp.shape ?? 'globular', size, seed: crowdSeed * 131 + i, color });
-        const props: AnyRecord = { source, colorBy: 'molecule', valueJitter: sp.asset ? 0.1 : 0, instances: { transforms: placed.transforms, seeds: placed.seeds } };
+        const source = sp.asset ? { asset: sp.asset, ...(sp.chains ? { chains: sp.chains } : {}) } : generator('crowd-species', { shape: sp.shape ?? 'globular', size, seed: crowdSeed * 131 + i, color });
+        const props: AnyRecord = { source, colorBy: 'molecule', valueJitter: sp.asset ? 0.1 : 0, instances: { transforms: toWorldInstances(placed.transforms), seeds: placed.seeds } };
         if (sp.asset) props.color = color;
         const thermal = thermalFor(id, { amplitude: 3, rotation: 2.5 }); if (thermal) props.thermal = thermal;
         handles.push(createElement(id, 'crowd', props, { position: center }, radius, { clearance: () => [] }).api);

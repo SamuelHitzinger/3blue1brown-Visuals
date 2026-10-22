@@ -89,7 +89,8 @@ export interface DnaParams {
 
 const KEYS = ['topology', 'path', 'curve', 'up', 'basePairs', 'length', 'sequence', 'seed', 'phase', 'representation', 'colors', 'baseColoring', 'valueJitter', 'segments', 'invasion', 'junction', 'chromatin', 'progress', 'lods'] as const;
 export const DNA_LIMITS = { atomsBasePairs: 5000, ropeBasePairs: 60000 } as const;
-export const DEFAULT_DNA_COLORS = { strand1: '#3d7fd9', strand2: '#8a63d2', invader: '#e9853b', A: '#e05a5a', C: '#4fb9d6', G: '#52c07f', T: '#e8c547', protein: '#c9a27e' } as const;
+// Cinematic defaults: warm backbones, cool bases, an invading strand distinct from both.
+export const DEFAULT_DNA_COLORS = { strand1: '#f2b632', strand2: '#e8792b', invader: '#e8e2d0', A: '#7b5ccf', C: '#4f9fe0', G: '#c95fae', T: '#46b8b0', protein: '#c9a27e' } as const;
 
 export function validateDnaParams(params: unknown): void {
   if (params === undefined) return;

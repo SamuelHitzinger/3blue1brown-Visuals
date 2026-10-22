@@ -2,6 +2,9 @@ import { ModelStore } from '../../../shared/animlib/dist/model-store.js';
 import type { RenderModelAssets } from '../model-assets.js';
 // Trusted browser entry: receives only QuickJS-evaluated data, never generated JavaScript.
 import { CanvasRenderer } from '../../../shared/animlib/dist/renderer.js';
+import { createAssetRegistry } from '../../../shared/animlib/dist/asset-registry.js';
+import { sceneAssetRefs } from '../../../shared/animlib/dist/asset-geometry.js';
+import type { AssetLease } from 'animlib/core';
 import type { CompiledScene } from 'animlib/core';
 import type { FrameSample } from './scene-inspection.js';
 
@@ -15,6 +18,7 @@ const models=new ModelStore({}, {read:async asset=>Uint8Array.from(atob(files[as
 const renderer = new CanvasRenderer(canvas,undefined,models);
 let options: CompiledScene['options'];
 let renderError: Error | undefined;
+let atomsLease: AssetLease | undefined;
 renderer.onError = error => { renderError = error; };
 const api = {
   async prepare(compiled: CompiledScene, payload?: RenderModelAssets) {
@@ -24,7 +28,15 @@ const api = {
     models.register(Object.fromEntries(Object.entries(payload?.assets??{}).map(([id,a])=>[id,{...a,sha256:undefined}])));
     await models.prepare([compiled]);
     options = compiled.options;
-    await renderer.prepare([compiled]);
+    // Host-published atoms (AATM) arrive as trusted embedded bytes; lease the ones this scene references.
+    atomsLease?.dispose(); atomsLease = undefined;
+    const atoms = Object.entries(payload?.assets ?? {}).filter(([, a]) => (a as { kind: string }).kind === 'atoms')
+      .map(([id, a]) => ({ id, kind: 'atoms' as const, version: 1 as const, bytes: Uint8Array.from(atob(files[(a as { url: string }).url] ?? ''), c => c.charCodeAt(0)) }));
+    if (atoms.length) {
+      const registry = await createAssetRegistry(atoms), held = new Set(atoms.map(a => a.id));
+      atomsLease = registry.acquire(sceneAssetRefs([compiled]).filter(ref => !('part' in ref) && held.has(ref.id)));
+    }
+    await renderer.prepare([compiled], atomsLease);
     if (renderer.backend !== 'webgl2') throw new Error('Preview requires the production WebGL2 renderer.');
   },
   render(sample: FrameSample) {

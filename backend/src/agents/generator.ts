@@ -71,7 +71,7 @@ export function createPiGenerator(runner: AgentRunner, narration: NarrationServi
       const cached = verified.get(key);
       if (cached) return cached;
       try {
-        const { compiled, finalFrame } = await validateSceneAgainstNarration(source, pkg, scene.id, previousFrame, models.metadata());
+        const { compiled, finalFrame } = await validateSceneAgainstNarration(source, pkg, scene.id, previousFrame, models.metadata(), await models.atomsCatalog());
         if (Math.abs(compiled.duration - scene.durationSec) > 1e-6) throw new Error(`The scene must last ${scene.durationSec} seconds; it currently lasts ${compiled.duration}. Add the remaining time with a final s.wait().`);
         if (plan) validateScenePlan(compiled, finalFrame, plan.scenes[index]);
         if (checkQuality) validateSceneQuality(compiled);

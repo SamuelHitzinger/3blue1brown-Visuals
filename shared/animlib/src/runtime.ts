@@ -234,7 +234,9 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     return value;
   };
 
+  let sceneLook = options.look;
   const context: SceneContext = {
+    look(value) { sceneLook = value; },
     view: (id, spec, build) => {
       idCheck(id);
       if (currentView !== undefined) throw new Error("Views cannot be nested");
@@ -672,5 +674,5 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
   const reactiveBindings = callbacks.map((binding, i) => ({ target: binding.target, ...(binding.slot !== undefined ? { slot: binding.slot } : {}), controls: binding.controls, ...(binding.time ? { time: true as const } : {}), properties: initialUpdates[i].properties }));
   if (callbacks.length) installReactive?.(update);
   const lighting = options.lighting === undefined ? input.previous?.lighting : options.lighting;
-  return { options: { ...(lighting !== undefined ? { lighting: clone(lighting) } : {}), ...(options.look !== undefined ? { look: clone(options.look) } : {}), mode, end: options.end ?? "hold", orbit: options.orbit ?? mode === "3d", background: options.background === undefined ? input.palette?.background ?? "BLACK" : options.background, ...(options.audio ? { audio: options.audio } : {}) }, duration: cursor, controls, initial, camera, views: [...views.values()].filter(v => declaredViews.has(v.id) || [...initial, ...lifecycle.flatMap(event => event.elements ?? [])].some(e => e.view === v.id)), lifecycle, tracks, behaviors, bindings, ...(reactiveBindings.length ? { reactiveBindings } : {}), ...(callbacks.some(b => b.time) ? { reactiveTime: 0 } : {}) };
+  return { options: { ...(lighting !== undefined ? { lighting: clone(lighting) } : {}), ...(sceneLook !== undefined ? { look: clone(sceneLook) } : {}), mode, end: options.end ?? "hold", orbit: options.orbit ?? mode === "3d", background: options.background === undefined ? input.palette?.background ?? "BLACK" : options.background, ...(options.audio ? { audio: options.audio } : {}) }, duration: cursor, controls, initial, camera, views: [...views.values()].filter(v => declaredViews.has(v.id) || [...initial, ...lifecycle.flatMap(event => event.elements ?? [])].some(e => e.view === v.id)), lifecycle, tracks, behaviors, bindings, ...(reactiveBindings.length ? { reactiveBindings } : {}), ...(callbacks.some(b => b.time) ? { reactiveTime: 0 } : {}) };
 }

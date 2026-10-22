@@ -534,6 +534,8 @@ export interface ElementHandle {
 }
 
 export interface SceneContext {
+  /** Sets the scene's rendering look (same values as the `look` scene option). */
+  look(value: NonNullable<SceneOptions['look']>): void;
   modelInfo(asset: string): ModelAssetDescriptor;
   image(id: string, props: ImageProps): ElementHandle;
   circle(id: string, props?: ElementProps): ElementHandle;
