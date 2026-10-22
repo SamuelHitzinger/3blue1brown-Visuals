@@ -287,3 +287,20 @@ test('exhausted provider retries report every failed call in one metrics result'
   expect(reports[0].providerCalls).toBe(3);
   expect(reports[0].turns).toHaveLength(3);
 });
+
+test('an invalid draft is repaired by edit_output on its revision and the repaired revision is selected', async () => {
+  const { runner, contexts } = await harness([
+    sceneCall('validate_output', { output: 'scene with a bad call' }),
+    sceneCall('edit_output', { revision: 'candidate-1', edits: [{ find: 'bad', replace: 'good' }] } as never),
+    reply('{"candidateId":"candidate-2"}'),
+  ]);
+  const checked: string[] = [];
+  expect(await runner.run({ ...base, outputMode: 'validated-reference', validate: async source => { checked.push(source); if (source.includes('bad')) throw new Error('bad call'); } }))
+    .toBe('scene with a good call');
+  expect(checked).toEqual(['scene with a bad call', 'scene with a good call', 'scene with a good call']);
+  const failed = contexts[1].messages.find(m => m.role === 'toolResult' && m.toolName === 'validate_output');
+  expect(JSON.stringify(failed)).toContain('edit_output');
+  const edited = contexts[2].messages.find(m => m.role === 'toolResult' && m.toolName === 'edit_output');
+  expect(JSON.stringify(edited)).toContain('candidate-2');
+  expect(JSON.stringify(edited)).not.toContain('scene with a good call');
+});

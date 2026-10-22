@@ -162,13 +162,32 @@ export class PiAgentRunner implements AgentRunner {
       const webExtensions = resourceLoader.getExtensions();
       if (webExtensions.errors.length) throw new AgentError('CONFIG', 'Could not load pi-web-access. Check the installed package and web-search.json configuration.');
       const webTools = webExtensions.extensions.flatMap(extension => [...extension.tools.keys()]);
-      const candidates = new Map<string, string>();
+      // Every validated proposal becomes an immutable revision (valid or not), so failing drafts can be repaired by
+      // edit_output instead of being regenerated; only valid revisions are candidates for selection.
+      const candidates = new Map<string, string>(), revisions = new Map<string, string>();
       const remember = (output: string) => {
-        for (const [id, source] of candidates) if (source === output) return id;
-        if (candidates.size >= 12) throw new Error('Candidate limit reached. Select or inspect an existing candidate.');
-        const id = `candidate-${candidates.size + 1}`;
-        candidates.set(id, output);
+        for (const [id, source] of revisions) if (source === output) return id;
+        if (revisions.size >= 24) throw new Error('Revision limit reached. Select or inspect an existing candidate.');
+        const id = `candidate-${revisions.size + 1}`;
+        revisions.set(id, output);
         return id;
+      };
+      const editable = mode === 'validated-reference' || !!task.sceneTools;
+      const check = async (output: string) => {
+        const revision = editable ? remember(output) : undefined;
+        try {
+          if (mode !== 'text' && !output.trim()) throw new Error('Output must not be empty.');
+          await validate(output, 'tool');
+          if (editable) {
+            signal.throwIfAborted();
+            candidates.set(revision!, output);
+            return { content: [{ type: 'text' as const, text: JSON.stringify({ valid: true, candidateId: revision }) }], details: {} };
+          }
+          return { content: [{ type: "text" as const, text: "Valid." }], details: {} };
+        } catch (error) {
+          const text = revision ? `Revision ${revision} is invalid: ${validationMessage(error)}\nRepair it with edit_output({ revision: "${revision}", edits }) rather than resending the whole output.` : validationMessage(error);
+          return { content: [{ type: "text" as const, text }], details: {}, ...(mode === 'text' ? {} : { isError: true }) };
+        }
       };
       const submissions = new Map<string, string>();
       let currentAssistant: AssistantMessage | undefined;
@@ -176,18 +195,29 @@ export class PiAgentRunner implements AgentRunner {
         description: mode === 'text' ? "Validate your complete proposed output. Fix any reported errors before returning it as your final answer."
           : 'Validate your complete proposed output. This check does not finish the task; you may revise the output afterward.',
         parameters: Type.Object({ output: Type.String({ maxLength: 256000 }) }),
-        async execute(_id, { output }) {
+        async execute(_id, { output }) { return check(output); },
+      });
+      const editTool = defineTool({ name: 'edit_output', label: 'Edit a revision',
+        description: 'Repair a revision returned by validate_output or edit_output (valid or invalid) with exact find/replace edits, then validate the result as a new revision. Each `find` must occur exactly once in that revision; edits must not overlap. Prefer this to resending the whole output.',
+        parameters: Type.Object({ revision: Type.String({ maxLength: 64 }),
+          edits: Type.Array(Type.Object({ find: Type.String({ minLength: 1, maxLength: 20000 }), replace: Type.String({ maxLength: 40000 }) }), { minItems: 1, maxItems: 24 }) }),
+        async execute(_id, { revision, edits }) {
           try {
-            if (mode !== 'text' && !output.trim()) throw new Error('Output must not be empty.');
-            await validate(output, 'tool');
-            if (mode === 'validated-reference' || task.sceneTools) {
-              signal.throwIfAborted();
-              const candidateId = remember(output);
-              return { content: [{ type: 'text', text: JSON.stringify({ valid: true, candidateId }) }], details: {} };
-            }
-            return { content: [{ type: "text", text: "Valid." }], details: {} };
-          }
-          catch (error) { return { content: [{ type: "text", text: validationMessage(error) }], details: {}, ...(mode === 'text' ? {} : { isError: true }) }; }
+            const base = revisions.get(revision);
+            if (base === undefined) throw new Error(`Unknown revision ${revision}. Use an id returned by validate_output or edit_output.`);
+            const spans = edits.map(({ find, replace }) => {
+              const at = base.indexOf(find);
+              if (at < 0) throw new Error(`Edit text not found in ${revision}: ${JSON.stringify(find.slice(0, 120))}`);
+              if (base.indexOf(find, at + 1) >= 0) throw new Error(`Edit text occurs more than once in ${revision}; include more context: ${JSON.stringify(find.slice(0, 120))}`);
+              return { at, end: at + find.length, replace };
+            }).sort((a, b) => a.at - b.at);
+            for (let i = 1; i < spans.length; i++) if (spans[i].at < spans[i - 1].end) throw new Error('Edits overlap; merge them into one edit.');
+            let output = '', cursor = 0;
+            for (const span of spans) { output += base.slice(cursor, span.at) + span.replace; cursor = span.end; }
+            output += base.slice(cursor);
+            if (output.length > 256000) throw new Error('Edited output exceeds 256,000 characters.');
+            return check(output);
+          } catch (error) { return { content: [{ type: 'text' as const, text: validationMessage(error) }], details: {}, isError: true }; }
         },
       });
       const submissionTool = defineTool({ name: 'submit_output', label: 'Submit final output',
@@ -215,7 +245,7 @@ export class PiAgentRunner implements AgentRunner {
         },
       })] : [];
       const customTools: ToolDefinition[] =
-        [...modelTools, ...(task.validate ? [isSubmission ? submissionTool : validationTool] : [])];
+        [...modelTools, ...(task.validate ? [isSubmission ? submissionTool : validationTool] : []), ...(task.validate && editable && !isSubmission ? [editTool] : [])];
       if (task.sceneTools) {
         if (!task.validate) throw new AgentError('CONFIG', 'Scene inspection requires a host validator.');
         const select = async ({ output, candidateId }: { output?: string; candidateId?: string }) => {
@@ -228,7 +258,8 @@ export class PiAgentRunner implements AgentRunner {
           }
           if (!output?.trim()) throw new Error('Output must not be empty.');
           await validate(output, 'tool');
-          return { output, candidateId: remember(output) };
+          const id = remember(output); candidates.set(id, output);
+          return { output, candidateId: id };
         };
         const selector = {
           candidateId: Type.Optional(Type.String({ maxLength: 64 })),
