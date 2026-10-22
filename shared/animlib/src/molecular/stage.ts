@@ -97,6 +97,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       thermal?: { amplitude: number; rotation: number; frequency: number; seed: number };
       /** Shares this element's rendered thermal jitter as one rigid body (domain parts of one structure). */
       jitterOf?: Element;
+      /** Euler angles as authored: what the engine jitters until a binding takes over the rotation. */
+      euler?: KVec3;
       attachedTo?: Element | null;
     }
 
@@ -121,7 +123,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     const rendered = (el: Element, t: number): Pose => {
       const p = evaluate(el, t);
       if (el.thermal) {
-        const j = kit.thermalOffset(el.thermal, t), e = kit.qToEuler(p.rotation);
+        // The engine adds the offset to the Euler angles it holds: the binding's output, or the authored angles.
+        const j = kit.thermalOffset(el.thermal, t), e = el.bound ? kit.qToEuler(p.rotation) : el.euler ?? kit.qToEuler(p.rotation);
         return { position: kit.add(p.position, j.translation), rotation: kit.qFromEuler([e[0] + j.rotation[0], e[1] + j.rotation[1], e[2] + j.rotation[2]]) };
       }
       if (!el.jitterOf) return p;
@@ -155,7 +158,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       if (o.opacity !== undefined) descriptor.opacity = o.opacity;
       if (o.recede !== undefined) descriptor.recede = o.recede;
       const handle = atomsFn(id, descriptor);
-      const el: Element = { id, kind, handle, base: { position, rotation: kit.qFromEuler(rotation) }, radius, segments: [], bound: false, progress: { ...(props.progress ?? {}) }, sites: {}, clearance: () => [], api: null as any, ...(props.thermal && !props.instances ? { thermal: props.thermal } : {}), ...extra };
+      const el: Element = { id, kind, handle, euler: rotation, base: { position, rotation: kit.qFromEuler(rotation) }, radius, segments: [], bound: false, progress: { ...(props.progress ?? {}) }, sites: {}, clearance: () => [], api: null as any, ...(props.thermal && !props.instances ? { thermal: props.thermal } : {}), ...extra };
       for (const [name, site] of Object.entries((o.sites ?? {}) as Record<string, any>)) el.sites[name] = { position: kit.scale(vec(site.position, `${id}.sites.${name}.position`), scale), normal: kit.normalize(vec(site.normal ?? [0, 1, 0], `${id}.sites.${name}.normal`)), ...(site.up ? { up: vec(site.up, `${id}.sites.${name}.up`) } : {}) };
       if (!extra.clearance) el.clearance = () => { const p = evaluate(el, clock).position; return [{ center: p, radius: radius * scale }]; };
       el.api = makeApi(el);

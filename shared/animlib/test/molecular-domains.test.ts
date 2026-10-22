@@ -216,6 +216,21 @@ describe('round-2 review regressions', () => {
       }
     }, { modelAssets: registry });
   });
+  it('keeps the pivot with an unanimated, rotated core (authored Euler angles)', async () => {
+    const { withOfflineScene } = await import('../src/core.js');
+    const { rotate } = await import('../src/geometry.js');
+    const registry = await registryOf();
+    const source = `export default scene({ mode: '3d' }, s => { const st = molecularStage(s, { crowd: false, seed: 5, thermal: { rotation: 0.05 } });
+      const { parts } = st.domains('kin', { asset: 'motor', rotation: [0, 2, 0], parts: { head: { residues: [{ chain: 'A', from: 13, to: 15 }] } }, rest: true });
+      st.play(parts.head.hinge({ pivot: [24, 0, 0], axis: [0, 0, 1], angle: -60 }), { duration: 2 }); st.wait(1); });`;
+    await withOfflineScene(source, {}, sampler => {
+      for (const t of [0.5, 1.4, 2.6]) {
+        const f = sampler.sample(t), world = (id: string) => { const e = f.elements.find(x => x.id === id)!; return rotate([2.4, 0, 0], e.rotation).map((v, k) => v + e.position[k]); };
+        const a = world('kin-rest'), b = world('kin-head');
+        expect(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])).toBeLessThan(1e-3);
+      }
+    }, { modelAssets: registry });
+  });
   it('carries an enzyme along the synthesis front without jumps, even with an offset', async () => {
     const { withOfflineScene } = await import('../src/core.js');
     const source = `export default scene({ mode: '3d' }, s => { const st = molecularStage(s, { crowd: false, thermal: false });
