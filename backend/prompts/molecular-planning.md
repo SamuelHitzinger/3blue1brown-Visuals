@@ -20,6 +20,7 @@ Name real structures by subject and research their PDB accessions; prepare them 
 - **Motion that reads molecular:** gentle constant thermal jitter; participants approach along curving paths, orient, dock and settle; filaments grow subunit by subunit; DNA opens, separates, pairs and exchanges strands as continuous changes. Compress timescales openly rather than inventing mechanisms.
 - **One focal event at a time**, framed by a continuous camera move; hold each result long enough to see.
 - **Plan each camera interval:** for every shot, state the subject and its physical size, how large it should appear, what fills near, mid and far space (crowd, membrane, track, compartment), and which representation changes happen during the move and what stays continuous across them.
+- **Information lives in the molecules:** sequence copying, pairing and matching are shown as molecular events (a polymerase riding the growing strand, strands pairing and separating), never as rows of letters, sequence bands or diagram overlays on top of the molecules.
 - **Labels are sparse:** a few words naming the participant or event as it appears, placed beside it. Provenance, accession codes and representation notes stay in metadata or a brief closing credit, never as on-screen disclaimers.
 
 ## Interaction
