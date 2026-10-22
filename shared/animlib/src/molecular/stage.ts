@@ -90,7 +90,9 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     interface Element {
       id: string; kind: string; handle: any; base: Pose; radius: number /* Å */; segments: Segment[]; bound: boolean;
       progress: Record<string, number>; sites: Record<string, Site>; clearance: () => { center: KVec3; radius: number }[];
-      api: MolecularHandle; dna?: { points: KVec3[]; mode: 'catmull-rom' | 'polyline'; count: number; phase: number; up?: KVec3; frames?: any };
+      api: MolecularHandle; dna?: { points: KVec3[]; mode: 'catmull-rom' | 'polyline'; count: number; phase: number; up?: KVec3; frames?: any;
+        /** Fill / trim ranges (rank j at bp start + step·j) and the played progress tracks, for `front`. */
+        fills: { key: string; start: number; step: number; M: number }[]; log: { start: number; duration: number; ease: string; to: Record<string, number> }[] };
       filament?: { poses?: Pose[]; spec: AnyRecord; subunitRadius: number };
       attachedTo?: Element | null;
     }
@@ -256,6 +258,49 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         api.close = (key = 'opening') => api.progress({ [key]: 0 });
         api.invade = (value = 1) => api.progress({ invasion: value });
         api.anchor = (bp: number, groove: 'major' | 'minor' = 'major', t?: number) => worldSite(el, dnaSite(el, bp, groove, 0), t ?? clock).position;
+        // Progress actions played through st.play are logged (start, duration, ease), so the front is known at any time.
+        const initial = { ...el.progress }, progressAction = api.progress;
+        const drive = (kind: string, value: number, key: string) => {
+          if (!(key in initial)) throw new Error(`${el.id}.${kind}(): no segment fill / trim or invasion.fill is driven by progress "${key}" (e.g. segments: [{ from, to, state: 'single', ${kind}: {} }])`);
+          return api.progress({ [key]: value });
+        };
+        api.fill = (value = 1, key = 'synthesis') => drive('fill', value, key);
+        api.trim = (value = 1, key = 'resection') => drive('trim', value, key);
+        api.progress = (values: Record<string, number>) => {
+          const action = progressAction(values), to = { ...el.progress };
+          if (action && typeof action === 'object') progressLog.set(action, (start, timing) => el.dna?.log.push({ start, duration: timing.duration, ease: timing.ease ?? 'smooth', to }));
+          return action;
+        };
+        const progressAt = (key: string, t: number) => {
+          let v = initial[key] ?? 0;
+          for (const e of el.dna!.log) {
+            if (e.start > t) break;
+            if (key in e.to) v += (e.to[key] - v) * Math.min(1, (EASES[e.ease] ?? EASES.smooth)(e.duration > 0 ? Math.max(0, Math.min(1, (t - e.start) / e.duration)) : 1));
+          }
+          return v;
+        };
+        /** Synthesis / resection front of the fill / trim range driven by `key`: at the latest requested progress, or at scene time t. */
+        api.front = (key = 'synthesis', t?: number) => {
+          dnaFrames(el);
+          const d = el.dna!, r = d.fills.find(f => f.key === key);
+          if (!r) throw new Error(`${el.id} has no segment fill / trim or invasion.fill driven by progress "${key}"`);
+          const p = Math.max(0, Math.min(1, t === undefined ? el.progress[key] ?? 0 : progressAt(key, t))), sp = Math.min(FILL_SPAN, r.M);
+          const rank = r.M <= sp ? p * (r.M - 1) : Math.max(0, Math.min(r.M - 1, (p * r.M - sp / 2) * (r.M - 1) / (r.M - sp)));
+          const bp = r.start + r.step * rank, f = d.frames, k0 = Math.floor(bp), k1 = Math.min(d.count - 1, k0 + 1), u = bp - k0;
+          const local = kit.lerp([f.position[3 * k0], f.position[3 * k0 + 1], f.position[3 * k0 + 2]], [f.position[3 * k1], f.position[3 * k1 + 1], f.position[3 * k1 + 2]], u);
+          const site = dnaSite(el, Math.round(bp), 'major', 0), pose = evaluate(el, t ?? clock);
+          return { position: kit.add(pose.position, kit.qRotate(pose.rotation, kit.scale(local, scale))), normal: kit.qRotate(pose.rotation, site.normal), tangent: kit.qRotate(pose.rotation, kit.scale(site.up!, r.step)), basePair: bp };
+        };
+        /** Motion: `mover` rides the front of `key` through this play (an initial offset eases away), `offset` Å along its major-groove normal. */
+        api.carry = (target: any, o: AnyRecord = {}) => {
+          const mover = resolve(target), key = o.key ?? 'synthesis';
+          api.front(key);
+          const at = (t: number) => { const f = api.front(key, t); return o.offset ? kit.add(f.position, kit.scale(f.normal, o.offset * scale)) : f.position; };
+          return motion(mover, (start, duration) => addSegment(mover, { start, duration, frame: null, make: from => {
+            const lag = kit.sub(from.position, at(start));
+            return u => ({ position: kit.add(at(start + u * duration), kit.scale(lag, 1 - kit.smooth(u))), rotation: from.rotation });
+          } }));
+        };
       }
       if (el.kind === 'filament') {
         api.assemble = (to?: number) => api.progress({ assembled: to ?? el.filament!.spec.count });
@@ -282,6 +327,12 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const radius = (Array.isArray(o.radii) ? Math.max(...o.radii) : o.atoms ? Math.cbrt(3 * o.atoms * 17.2 / (4 * Math.PI)) : o.radius ?? 25) * 1.15;
       return createElement(id, 'blob', props, o, radius).api;
     };
+    // DNA synthesis / resection fronts: nucleotides in flight (the generator's FILL_SPAN) and the engine's easings.
+    const FILL_SPAN = 3;
+    const EASES: Record<string, (u: number) => number> = { linear: u => u, smooth: kit.smooth, in: u => u * u, out: u => 1 - (1 - u) ** 2, smoother: kit.smoother,
+      rushInto: u => 2 * kit.smoother(u / 2), rushFrom: u => 2 * kit.smoother(u / 2 + 0.5) - 1, overshoot: u => u <= 0 ? 0 : 1 + 2.70158 * (u - 1) ** 3 + 1.70158 * (u - 1) ** 2 };
+    /** Progress actions awaiting st.play, which reports their start and timing. */
+    const progressLog = new Map<any, (start: number, timing: { duration: number; ease?: string }) => void>();
     const dna = (id: string, o: AnyRecord = {}) => {
       const params = generatorParams('dna', o);
       const topology = params.topology ?? 'duplex';
@@ -294,15 +345,28 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         if (count === undefined) count = points ? Math.max(1, Math.floor(kit.polyline(points, mode).length / RISE) + 1) : 24;
         if (!points) points = [[-(count - 1) * RISE / 2, 0, 0], [(count - 1) * RISE / 2, 0, 0]];
       }
-      const keys: string[] = [];
-      for (const seg of params.segments ?? []) if (seg.state === 'open') keys.push(seg.progress ?? 'opening');
+      const keys: string[] = [], fills: { key: string; start: number; step: number; M: number }[] = [];
+      for (const seg of params.segments ?? []) {
+        if (seg.state === 'open') keys.push(seg.progress ?? 'opening');
+        const dyn = seg.state === 'single' ? seg.fill ?? seg.trim : undefined;
+        if (!dyn) continue;
+        // Mirrors the generator: the removed strand changes from its 5' end unless `from` says otherwise.
+        const key = dyn.progress ?? (seg.fill ? 'synthesis' : 'resection'), a = Math.max(0, seg.from), b = Math.min((count ?? 1) - 1, seg.to);
+        const fromStart = (dyn.from ?? ((seg.keep ?? 1) === 1 ? 'end' : 'start')) === 'start';
+        keys.push(key); if (a <= b) fills.push({ key, start: fromStart ? a : b, step: fromStart ? 1 : -1, M: b - a + 1 });
+      }
       if (params.invasion) keys.push('invasion');
+      const invFill = params.invasion?.fill;
+      if (invFill) {
+        const N = count ?? 1, from = Math.max(0, Math.min(N - 1, params.invasion.from)), to = Math.max(from, Math.min(N - 1, params.invasion.to)), L = Math.min(to - from + 1, invFill.basePairs ?? 1), key = invFill.progress ?? 'synthesis';
+        keys.push(key); fills.push({ key, start: to - L + 1, step: 1, M: L });
+      }
       const progress: Record<string, number> = {};
       for (const k of keys) progress[k] = o.progress?.[k] ?? 0;
       const props: AnyRecord = { source: generator('dna', { seed: hashId(id) % 100000, ...params }), colorBy: 'molecule', valueJitter: 0, wiggle: o.wiggle ?? { amplitude: rope ? 0.8 : 0.4, frequency: 0.12, speed: 0.6 } };
       if (keys.length) props.progress = progress;
       const thermal = thermalFor(id, { rotation: 0.15 }, o.thermal); if (thermal) props.thermal = thermal;
-      const el = createElement(id, 'dna', props, o, 10, topology === 'duplex' ? { dna: { points: points!, mode, count: count!, phase: params.phase ?? 0, up: params.up } } : {});
+      const el = createElement(id, 'dna', props, o, 10, topology === 'duplex' ? { dna: { points: points!, mode, count: count!, phase: params.phase ?? 0, up: params.up, fills, log: [] } } : {});
       if (topology === 'duplex') el.clearance = () => {
         const f = dnaFrames(el), out: { center: KVec3; radius: number }[] = [], step = Math.max(1, Math.round(30 / RISE)), p = evaluate(el, clock);
         for (let k = 0; k < count!; k += step) out.push({ center: kit.add(p.position, kit.qRotate(p.rotation, kit.scale([f.position[3 * k], f.position[3 * k + 1], f.position[3 * k + 2]], scale))), radius: 16 * scale });
@@ -472,6 +536,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const list = Array.isArray(items) ? items : [items];
       const engine: any[] = [], motions: any[] = [];
       for (const item of list) (item && item.__molecularMotion ? motions : engine).push(item);
+      for (const item of engine) { progressLog.get(item)?.(clock, timing); progressLog.delete(item); }
       const seen = new Set<string>();
       for (const m of motions) { if (seen.has(m.element)) throw new Error(`${m.element} has two motions in one play()`); seen.add(m.element); m.register(clock, timing.duration); }
       if (engine.length) s.play(engine, timing); else s.wait(timing.duration);

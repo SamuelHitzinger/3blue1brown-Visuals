@@ -26,7 +26,7 @@ const subunitOf = (params: HelicalAssemblyParams, deps?: AtomDependencies) => {
 };
 
 export const MOLECULAR_GENERATORS: readonly MolecularGeneratorDefinition[] = Object.freeze([
-  { name: 'dna', version: DNA_VERSION, generate: params => generateDna(params), validate: params => validateDnaParams(params), progress: ['opening', 'invasion', '<segment.progress>'], deformer: params => createDnaDeformer(params) },
+  { name: 'dna', version: DNA_VERSION, generate: params => generateDna(params), validate: params => validateDnaParams(params), progress: ['opening', 'invasion', 'synthesis', 'resection', '<segment.progress>', '<fill|trim.progress>'], deformer: params => createDnaDeformer(params) },
   { name: 'blob', version: BLOB_VERSION, generate: params => generateBlob(params), validate: params => validateBlobParams(params), progress: [] },
   { name: 'crowd-species', version: CROWD_SPECIES_VERSION, generate: params => generateCrowdSpecies(params), validate: params => validateCrowdSpeciesParams(params), progress: [] },
   { name: 'helical-assembly', version: HELICAL_ASSEMBLY_VERSION, generate: (params, _progress, deps) => generateHelicalAssembly(params, subunitOf(params, deps)),

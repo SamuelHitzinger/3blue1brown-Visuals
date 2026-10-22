@@ -55,6 +55,29 @@ describe('mutable atom state budgets and sharing', () => {
     collectAtomFrame(frameOf([element('e0', geometry('counted-dna', dnaParams(60), { opening: 0.3 })), element('e1', geometry('counted-dna', dnaParams(60), { opening: 0.6 }), [5000, 0, 0])]), views, store, undefined, 1);
     expect(updates).toBe(1);
   });
+  it('plays DNA synthesis through the deformer within budgets, matching quantized generator output', async () => {
+    clearAtomCaches();
+    const params = { basePairs: 4000, segments: [{ from: 500, to: 3500, state: 'single', fill: {} }] };
+    const elements = Array.from({ length: 200 }, (_, i) => element(`e${i}`, geometry('dna', params, { synthesis: 0 })));
+    const scene = { initial: [], lifecycle: [{ time: 0, type: 'add', ids: elements.map(e => e.id), elements }],
+      tracks: [{ start: 0, duration: 4, ease: 'linear', action: { type: 'animate', ids: elements.map(e => e.id), properties: { progress: { synthesis: 1 } } }, from: Object.fromEntries(elements.map(e => [e.id, e])) }] } as unknown as CompiledScene;
+    await expect(prepareSceneAtoms([scene], undefined)).resolves.toBeUndefined();
+    const prepared = atomDeformerFor(atomSourceFor(geometry('dna', params, { synthesis: 0 })))!;
+    expect(prepared).toBeDefined();
+    const store = new AtomStore();
+    for (const synthesis of [0.25, 0.5, 0.375]) {
+      const frame = collectAtomFrame(frameOf(elements.map(e => element(e.id, geometry('dna', params, { synthesis }), e.position))), views, store, undefined, 1)!;
+      // One shared mutable state for all 200 elements; its radii equal the generator's at that (quantized) progress.
+      expect(store.mutableBytes).toBe(stateBytes(prepared.colored));
+      const direct = buildDna({ ...params, progress: { synthesis } } as never).buffer, levels = [direct, ...direct.lods!];
+      expect(frame.draws[0].length).toBeGreaterThan(0);
+      for (const draw of frame.draws[0]) {
+        const ref = levels.find(l => l.count === draw.level.count)!;
+        let diff = 0; for (let i = 0; i < ref.count; i++) diff = Math.max(diff, Math.abs(draw.level.radii[i] - ref.radii[i]));
+        expect(diff).toBeLessThan(1e-5);
+      }
+    }
+  });
   it('rejects scenes whose distinct animated states exceed the mutable-buffer budget at preparation', async () => {
     clearAtomCaches();
     // 1,000 identical 4,000-bp DNA elements: staggered tracks need one state each; one shared track needs one in total.

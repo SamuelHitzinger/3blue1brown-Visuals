@@ -1587,6 +1587,17 @@ export default scene({ mode: '3d' }, s => {
     strand graph (opening, single strands, strand invasion, 4-way junctions).
     `colors` keys: `strand1`, `strand2`, `invader`, `A`, `C`, `G`, `T`,
     `protein`.
+  - Copying and trimming (duplex): on a `single` segment, `fill: { progress
+    ('synthesis'), from }` brings the strand that `keep` removed back nucleotide
+    by nucleotide as its progress goes 0 → 1 (polymerase); `trim: { progress
+    ('resection'), from }` takes it away (exonuclease). `from: 'start'` begins at
+    base pair `from` and moves toward `to`; `'end'` begins at `to`. The default
+    is the changing strand's 5' end (strand 1 → `'start'`, strand 2 → `'end'`),
+    i.e. 5'→3' synthesis and resection. Arriving nucleotides grow in from just
+    outside the helix and settle (about 3 in flight); departing ones shrink and
+    drift off. `invasion: { …, fill: { basePairs, progress } }` extends the
+    invader's 3' end along its template (needs `flank3` 0). The stage starts
+    these keys at 0 (gap open / strand intact).
   - `st.chromatin(id, { nucleosomes, linker, arrangement: 'string' | 'zigzag' |
     'solenoid', path, representation })` — nucleosomes on linker DNA, for far
     shots.
@@ -1624,10 +1635,30 @@ export default scene({ mode: '3d' }, s => {
   `h.wander({ amplitude })`. Docked elements follow their partner.
 - Sites: `'name'` | `{ position, normal }` | `{ basePair, groove: 'major' |
   'minor' }` | `{ subunit }`.
-- Progress: `dna.open(1)`, `dna.close()`, `dna.invade(1)`, `filament.assemble(n)`
-  (use `ease: 'linear'`), `h.progress({ key: v })`.
-- Queries: `h.pose(t)`, `h.site(spec)`, `dna.anchor(bp)`, `filament.subunit(i)`,
-  `st.camera.focus(h, { distance, yaw, pitch })`.
+- Progress: `dna.open(1)`, `dna.close()`, `dna.invade(1)`, `dna.fill(value = 1,
+  key = 'synthesis')`, `dna.trim(value = 1, key = 'resection')`,
+  `filament.assemble(n)` (use `ease: 'linear'`), `h.progress({ key: v })`.
+- Enzymes on a front: `dna.carry(enzyme, { key ('synthesis'), offset (Å) })` is
+  the enzyme's motion for a `play` that also animates that key: it rides the
+  synthesis / resection front exactly, `offset` Å out along the major-groove
+  normal (any starting offset eases away).
+- Queries: `h.pose(t)`, `h.site(spec)`, `dna.anchor(bp)`, `dna.front(key =
+  'synthesis', t?)` → `{ position, normal, tangent, basePair }` of the front
+  (without `t`: at the latest requested value, so `pol.moveTo(dna.front().position)`
+  places an enzyme; with `t`: at scene time `t` along the played tracks),
+  `filament.subunit(i)`, `st.camera.focus(h, { distance, yaw, pitch })`.
+
+```js scene
+export default scene({ mode: '3d' }, s => {
+  const st = molecularStage(s, { scale: 0.1, camera: { distance: 26, yaw: 0.4, pitch: 0.2 } });
+  // A gapped duplex: strand 2 is missing over bp 12–68 and is copied 5'→3' (from bp 68 down).
+  const dna = st.dna('dna', { basePairs: 80, segments: [{ from: 12, to: 68, state: 'single', fill: {} }] });
+  const pol = st.blob('enzyme', { radius: 26, seed: 3, color: Color.TEAL, position: [0, 6, 0] });
+  st.play(pol.moveTo(dna.front().position), { duration: 1.5 });
+  st.play([dna.fill(1), dna.carry(pol, { offset: 14 })], { duration: 6, ease: 'linear' });
+  st.wait(1);
+});
+```
 - `recede` and `opacity` pass through every helper; animate `recede` with
   `h.animate({ recede })`.
 - Handles work wherever the engine expects an element (`s.group`, `s.keep`,
