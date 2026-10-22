@@ -35,9 +35,9 @@ export async function createAssetRegistry(inputs:(PreparedModelInput|PreparedIma
   const order=snapshots.map(entry=>'atoms' in entry?{id:entry.id,kind:'atoms' as const}:'pixels' in entry?{id:entry.id,kind:entry.kind}:{id:entry.model.id,kind:entry.model.kind});
   for(const entry of snapshots) {
     if('atoms' in entry) {
-      // Content hash: SHA-256 of the bytes; without SubtleCrypto (insecure contexts) the host-supplied SHA-256 is trusted.
-      const hash=globalThis.crypto?.subtle?await hashAssetBytes(entry.bytes as Uint8Array<ArrayBuffer>):entry.sha256;
-      assetCheck(hash&&(entry.sha256===undefined||entry.sha256===hash),hash?'atoms asset hash mismatch: '+entry.id:'atoms assets need SubtleCrypto or a sha256: '+entry.id);
+      // Content hash: SHA-256 of the bytes (pure-JS fallback without SubtleCrypto); a host-supplied SHA-256 is verified, never trusted.
+      const hash=await hashAssetBytes(entry.bytes as Uint8Array<ArrayBuffer>);
+      assetCheck(entry.sha256===undefined||entry.sha256===hash,'atoms asset hash mismatch: '+entry.id);
       const decoded={...entry.decoded,identity:`aatm:${hash}`};
       const descriptor:AtomsAssetDescriptor={id:entry.id,kind:'atoms',hash,count:decoded.count,bounds:decoded.bounds,chains:atomsAssetChains(decoded)};
       atoms.set(entry.id,{decoded:Object.freeze(decoded),descriptor,bytes:decoded.count*24,pins:0});continue;
