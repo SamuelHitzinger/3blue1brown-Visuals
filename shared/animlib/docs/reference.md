@@ -1469,7 +1469,7 @@ subunit separation; elongation alone is not a complete translation.
 | Processing helpers | 2–128 sites; thread path 2–512 points |
 | Translation | 6–192 bases, schedule ≤ 86,400 s |
 
-| `s.atoms` | ≤ 4,000,000 prepared atoms, 20,000 instances, 24,000,000 coarsest-LOD atoms × instances per scene; inline fixture ≤ 2,000 atoms. Atoms do not count toward geometry points |
+| `s.atoms` | ≤ 4,000,000 prepared atoms, 20,000 instances, 24,000,000 coarsest-LOD atoms × instances per scene (also enforced per frame by coarser LODs); ≤ 400,000 atoms per generated structure (a filament is subunit atoms × count); inline fixture ≤ 2,000 atoms. Atoms do not count toward geometry points |
 
 Keep mesh count, triangle indices and vertex ownership fixed in retained
 deformation and supply new normals with changed vertices. Sample setup, interior,
@@ -1574,8 +1574,10 @@ export default scene({ mode: '3d' }, s => {
   - `st.chromatin(id, { nucleosomes, linker, arrangement: 'string' | 'zigzag' |
     'solenoid', path, representation })` — nucleosomes on linker DNA, for far
     shots.
-  - `st.filament(id, { subunit: { asset } | { blob: { radius } }, count, rise,
-    twist, radius, axis, assembled, palette })` — a helical assembly.
+  - `st.filament(id, { subunit: { asset, chains? } | { blob: { radius } }, count,
+    rise, twist, radius, axis, assembled, palette, subunitRadius })` — a helical
+    assembly; an `asset` subunit is a catalog atoms asset (give `subunitRadius`
+    in Å for clearance and sites).
   - `st.blob(id, { radius | atoms, seed, color })` — anonymous placeholder
     molecules only, never a named protein.
 - Advance time only with `st.play([...], { duration, ease })` and `st.wait(sec)`
