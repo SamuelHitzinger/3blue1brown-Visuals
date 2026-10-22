@@ -54,9 +54,18 @@ export const MAX_GENERATED_ATOMS = 400_000;
  * (params, progress) and must not change `count`.
  */
 export interface AtomDeformer {
+  /** `base.bounds` must enclose every progress state. */
   readonly base: AtomBuffer;
-  /** Writes deformed positions (3n) and radii (n) into the provided arrays. */
-  update(progress: Readonly<Record<string, number>>, positions: Float32Array, radii: Float32Array): void;
+  /** Progress state that `base` reflects (the `previous` of arrays freshly copied from `base`). */
+  readonly baseProgress?: Readonly<Record<string, number>>;
+  /** True when `update` also writes the coarse LOD levels passed in `lods`. */
+  readonly lods?: boolean;
+  /**
+   * Writes deformed positions (3n) and radii (n) for `progress` into arrays that currently hold the
+   * state for `previous`; with `previous` omitted, the arrays hold this deformer's last written state
+   * (or `base`). Passing `previous` lets one deformer serve many array sets.
+   */
+  update(progress: Readonly<Record<string, number>>, positions: Float32Array, radii: Float32Array, previous?: Readonly<Record<string, number>>, lods?: { positions: Float32Array; radii: Float32Array }[]): void;
 }
 export type AtomDeformerFactory = (params: any, deps?: AtomDependencies) => AtomDeformer;
 

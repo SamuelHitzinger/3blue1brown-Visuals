@@ -4,16 +4,24 @@ import { atomWGSL } from './atom-shader.js';
 import type { AtomDraw, AtomFrame } from './atom-render.js';
 import type { AtomLevel } from './molecular-resources.js';
 
-interface Resident { atoms: GPUBuffer; colors: GPUBuffer; count: number; identity: string; group: GPUBindGroup; bytes: number; used: number }
-/** Interleave positions/radii and pack sRGB color with an 8-bit group phase (wiggle seed). */
-export function packAtomLevel(level: AtomLevel & { groups?: Uint32Array }): { atoms: Float32Array<ArrayBuffer>; colors: Uint32Array<ArrayBuffer> } {
-  const n = level.count, atoms = new Float32Array(4 * n), colors = new Uint32Array(n);
+interface Resident { atoms: GPUBuffer; colors: GPUBuffer; count: number; identity: string; staticIdentity?: string; group: GPUBindGroup; bytes: number; used: number }
+/** Interleave positions/radii (the per-frame part of a progress-driven buffer). */
+export function packAtomPositions(level: AtomLevel, out = new Float32Array(4 * level.count)): Float32Array<ArrayBuffer> {
+  const n = level.count, p = level.positions, r = level.radii;
+  for (let i = 0; i < n; i++) { out[4 * i] = p[3 * i]; out[4 * i + 1] = p[3 * i + 1]; out[4 * i + 2] = p[3 * i + 2]; out[4 * i + 3] = r[i]; }
+  return out as Float32Array<ArrayBuffer>;
+}
+/** Pack sRGB color with an 8-bit group phase (wiggle seed): static across progress. */
+export function packAtomColors(level: AtomLevel & { groups?: Uint32Array }): Uint32Array<ArrayBuffer> {
+  const n = level.count, colors = new Uint32Array(n);
   for (let i = 0; i < n; i++) {
-    atoms[4 * i] = level.positions[3 * i]; atoms[4 * i + 1] = level.positions[3 * i + 1]; atoms[4 * i + 2] = level.positions[3 * i + 2]; atoms[4 * i + 3] = level.radii[i];
     const group = level.groups ? level.groups[i] : i >> 3, phase = Math.imul(group + 1, 2654435761) >>> 24;
     colors[i] = (level.colors[4 * i] | level.colors[4 * i + 1] << 8 | level.colors[4 * i + 2] << 16 | phase << 24) >>> 0;
   }
-  return { atoms, colors };
+  return colors;
+}
+export function packAtomLevel(level: AtomLevel & { groups?: Uint32Array }): { atoms: Float32Array<ArrayBuffer>; colors: Uint32Array<ArrayBuffer> } {
+  return { atoms: packAtomPositions(level), colors: packAtomColors(level) };
 }
 
 export class GPUAtoms {
@@ -61,12 +69,13 @@ export class GPUAtoms {
   private upload(draw: AtomDraw): void {
     const existing = this.resident.get(draw.key);
     if (existing?.identity === draw.identity) { existing.used = this.frameIndex; return; }
-    const packed = packAtomLevel(draw.level);
     if (existing && existing.count === draw.level.count) {
-      // Progress-driven slot: same layout, new contents.
-      this.device.queue.writeBuffer(existing.atoms, 0, packed.atoms); this.device.queue.writeBuffer(existing.colors, 0, packed.colors);
-      existing.identity = draw.identity; existing.used = this.frameIndex; return;
+      // Progress-driven slot: same layout, new positions/radii; colors only when the static attributes changed.
+      this.device.queue.writeBuffer(existing.atoms, 0, packAtomPositions(draw.level));
+      if (existing.staticIdentity !== draw.staticIdentity) this.device.queue.writeBuffer(existing.colors, 0, packAtomColors(draw.level));
+      existing.identity = draw.identity; existing.staticIdentity = draw.staticIdentity; existing.used = this.frameIndex; return;
     }
+    const packed = packAtomLevel(draw.level);
     if (existing) this.release(draw.key);
     const limit = this.device.limits.maxStorageBufferBindingSize;
     if (packed.atoms.byteLength > limit) throw new Error(`Atom buffer (${draw.level.count} atoms) exceeds the device storage buffer limit`);
@@ -76,7 +85,7 @@ export class GPUAtoms {
     };
     const atoms = buffer(packed.atoms), colors = buffer(packed.colors);
     const group = this.device.createBindGroup({ layout: this.layout1, entries: [{ binding: 0, resource: { buffer: atoms } }, { binding: 1, resource: { buffer: colors } }] });
-    this.resident.set(draw.key, { atoms, colors, count: draw.level.count, identity: draw.identity, group, bytes: packed.atoms.byteLength + packed.colors.byteLength, used: this.frameIndex });
+    this.resident.set(draw.key, { atoms, colors, count: draw.level.count, identity: draw.identity, staticIdentity: draw.staticIdentity, group, bytes: packed.atoms.byteLength + packed.colors.byteLength, used: this.frameIndex });
   }
   hasDraws(batch: number): boolean { return Boolean(this.frame?.draws[batch]?.length); }
   /** Encode one view's atoms into an open pass. `camera` is the view's 96-byte camera uniform. */

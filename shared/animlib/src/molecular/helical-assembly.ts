@@ -171,13 +171,16 @@ export function buildHelicalAssembly(params: HelicalAssemblyParams = {}, resolve
   const bounds = { min: [rb.min[0] - pad, rb.min[1] - pad, rb.min[2] - pad] as Vec3Tuple, max: [rb.max[0] + pad, rb.max[1] + pad, rb.max[2] + pad] as Vec3Tuple };
   const buffer: AtomBuffer = { count: total, positions, radii, colors, groups, bounds, identity: generatorIdentity('helical-assembly', HELICAL_ASSEMBLY_VERSION, { params, subunit: resolved?.subunit?.identity }) };
   let last = current;
+  const clampAssembled = (progress: Readonly<Record<string, number>>) => Math.max(0, Math.min(N, progress.assembled ?? N));
   const deformer: AtomDeformer = {
     base: buffer,
-    // Callers initialise their arrays from base once; only subunits whose arrival changed are rewritten.
-    update(progress, outP, outR) {
-      const a = Math.max(0, Math.min(N, progress.assembled ?? N));
-      const next = fractions(a);
-      for (let u = 0; u < N; u++) if (next[u] !== last[u]) writeSubunit(u, next[u], outP, outR);
+    baseProgress: { assembled },
+    // Arrays hold the state for `previous` (base when undefined); only subunits whose arrival differs
+    // are rewritten. Without `previous`, the deformer tracks the last state it wrote itself.
+    update(progress, outP, outR, previous) {
+      const before = previous ? fractions(clampAssembled(previous)) : last;
+      const next = fractions(clampAssembled(progress));
+      for (let u = 0; u < N; u++) if (next[u] !== before[u]) writeSubunit(u, next[u], outP, outR);
       last = next;
     },
   };

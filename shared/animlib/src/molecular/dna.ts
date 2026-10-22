@@ -507,16 +507,20 @@ function writeStatic(model: DnaModel, layout: Layout, rope: boolean, palette: Pa
   }
 }
 
+const ROPE_LOD_STRIDES = [1, 3] as const;
+/** Bead position of nucleotide i in a rope LOD level (pulled toward the axis so it also covers the bases). */
+function ropeBead(model: DnaModel, O: Float64Array, R: Float64Array, i: number, stride: number, out: Float32Array | number[], w: number): void {
+  const b = TEMPLATES[model.side[i]][model.base[i]].backboneCentroid, ri = 9 * i, k = stride === 1 ? 0.55 : 0.35;
+  const x = b[0] * k, y = b[1] * k, z = b[2] * k;
+  out[w] = O[3 * i] + R[ri] * x + R[ri + 3] * y + R[ri + 6] * z; out[w + 1] = O[3 * i + 1] + R[ri + 1] * x + R[ri + 4] * y + R[ri + 7] * z; out[w + 2] = O[3 * i + 2] + R[ri + 2] * x + R[ri + 5] * y + R[ri + 8] * z;
+}
 function ropeLods(model: DnaModel, O: Float64Array, R: Float64Array, palette: Palette, extra: AtomBuilder | undefined): AtomLod[] {
   // Level 1: one bead per nucleotide at the backbone (≈5% of atoms); level 2: one bead per ~3 bp per strand.
   const levels: AtomLod[] = [];
-  for (const stride of [1, 3]) {
+  for (const stride of ROPE_LOD_STRIDES) {
     const pos: number[] = [], rad: number[] = [], col: number[] = [];
     for (let i = 0; i < model.n; i += stride) {
-      const tpl = TEMPLATES[model.side[i]][model.base[i]], b = tpl.backboneCentroid, ri = 9 * i;
-      const k = stride === 1 ? 0.55 : 0.35; // pull the bead toward the axis so it also covers the bases
-      const x = b[0] * k, y = b[1] * k, z = b[2] * k;
-      pos.push(O[3 * i] + R[ri] * x + R[ri + 3] * y + R[ri + 6] * z, O[3 * i + 1] + R[ri + 1] * x + R[ri + 4] * y + R[ri + 7] * z, O[3 * i + 2] + R[ri + 2] * x + R[ri + 5] * y + R[ri + 8] * z);
+      ropeBead(model, O, R, i, stride, pos, pos.length);
       rad.push(stride === 1 ? 6.2 : 8.4);
       const c = palette.strand[model.strand[i]]; col.push(c[0], c[1], c[2], 255);
     }
@@ -564,12 +568,18 @@ export function buildDna(params: DnaParams = {}): DnaGeometry {
   const scratchO = new Float64Array(3 * model.n), scratchR = new Float64Array(9 * model.n);
   const deformer: AtomDeformer = {
     base: buffer,
-    // Callers initialise their arrays from base.positions/base.radii once; only atoms whose
-    // pose depends on progress are rewritten (radii never change for DNA).
-    update(progress, outPositions) {
+    lods: Boolean(lods),
+    // Stateless: callers initialise their arrays from base.positions/base.radii once; every call
+    // rewrites all atoms whose pose depends on progress (radii never change for DNA), plus the
+    // nucleotide beads of the rope LODs (histone-core beads are static).
+    update(progress, outPositions, _radii, _previous, outLods) {
       if (!deformable.length) return;
       poseDnaModel(model, progress, scratchO, scratchR);
       writePositions(model, layout, rope, scratchO, scratchR, outPositions, deformable);
+      if (lods && outLods) ROPE_LOD_STRIDES.forEach((stride, level) => {
+        const target = outLods[level]?.positions; if (!target) return;
+        for (let i = 0, w = 0; i < model.n; i += stride, w += 3) if (model.mode[i] !== MODE_NONE) ropeBead(model, scratchO, scratchR, i, stride, target, w);
+      });
     },
   };
   return { buffer, model, deformer };
