@@ -1553,9 +1553,8 @@ export default scene({ mode: '3d', look: 'cinematic' }, s => {
 
 ### 14.10 Molecular stage (recommended for molecular scenes)
 
-`molecularStage(s, options)` builds whole molecular shots from a few calls: it
-sets the cinematic look, fills a crowded background behind the subject, adds
-gentle thermal motion, and choreographs approach, docking and assembly.
+`molecularStage(s, options)` builds molecular shots: cinematic look, crowded
+surroundings, thermal motion, and choreographed approach, docking and assembly.
 
 ```js scene
 export default scene({ mode: '3d' }, s => {
@@ -1581,10 +1580,9 @@ export default scene({ mode: '3d' }, s => {
   while keeping clear of it, recedes into the haze, and fades out of the
   camera's sightline for any camera path. Fog and depth of field follow the
   live camera distance.
-- Camera: the engine frames by `height` (visible world height at the target);
-  the stage couples it to `distance` through one ~20° lens (height = 0.36 ×
-  distance), so a distance alone zooms. With raw `s.camera.path` keys, give
-  both.
+- Camera: the engine frames by `height` (visible height at the target); the
+  stage sets height = 0.36 × distance, so distance zooms. Raw `s.camera.path`
+  keys need both.
 - Helpers (each returns a handle):
   - `st.structure(id, { asset, chains, colorBy, color, chainColors, position,
     rotation, sites: { name: { position, normal, up } } })` — a real structure
@@ -1598,16 +1596,11 @@ export default scene({ mode: '3d' }, s => {
     `colors` keys: `strand1`, `strand2`, `invader`, `A`, `C`, `G`, `T`,
     `protein`.
   - Copying and trimming (duplex): on a `single` segment, `fill: { progress
-    ('synthesis'), from }` brings the strand that `keep` removed back nucleotide
-    by nucleotide as its progress goes 0 → 1 (polymerase); `trim: { progress
-    ('resection'), from }` takes it away (exonuclease). `from: 'start'` begins at
-    base pair `from` and moves toward `to`; `'end'` begins at `to`. The default
-    is the changing strand's 5' end (strand 1 → `'start'`, strand 2 → `'end'`),
-    i.e. 5'→3' synthesis and resection. Arriving nucleotides grow in from just
-    outside the helix and settle (about 3 in flight); departing ones shrink and
-    drift off. `invasion: { …, fill: { basePairs, progress } }` extends the
-    invader's 3' end along its template (needs `flank3` 0). The stage starts
-    these keys at 0 (gap open / strand intact).
+    ('synthesis'), from }` rebuilds the strand `keep` removed nucleotide by
+    nucleotide as progress goes 0 → 1; `trim: { progress ('resection'), from }`
+    removes it. `from: 'start' | 'end'` (default: the changing strand's 5' end,
+    so 5'→3'). `invasion: { …, fill: { basePairs, progress } }` extends the
+    invader's 3' end (needs `flank3` 0). Keys start at 0.
   - `st.chromatin(id, { nucleosomes, linker, arrangement: 'string' | 'zigzag' |
     'solenoid', path, representation })` — nucleosomes on linker DNA, for far
     shots.
@@ -1624,28 +1617,23 @@ export default scene({ mode: '3d' }, s => {
     thickness, color, accentColor, accent, undulation, cutaway: { direction,
     angle }, position, rotation })` — a lipid bilayer of headgroup beads for
     vesicles, organelles and cell membranes (sheet normal +Y). Beads stay ~8.5 Å
-    up to ~1000 Å spheres or ~1500 Å sheets and coarsen beyond, so pair a
-    cell-scale membrane with a detailed sheet patch where the camera gets close.
-    `cutaway` opens a cap to look inside.
+    up to ~1000 Å spheres / ~1500 Å sheets, then coarsen: add a detailed sheet
+    patch where the camera gets close. `cutaway` opens a cap.
   - `st.domains(id, { asset, chains, colorBy, chainColors, position, rotation,
     sites, parts: { name: { residues: [{ chain, from, to }], color } }, rest })`
-    → `{ whole, parts: { name: handle } }` — one structure split into rigid
-    domains by author residue ranges (from the literature or the structure
-    paper), all at the same pose with one shared thermal motion. `rest: true`
-    adds `whole` (every atom outside the parts) as the core; otherwise the first
-    part is the core. Every other part is attached to the core: it follows the
-    core's motion and can `hinge` relative to it. Element ids are `id-name`
-    (`id-rest`); `sites` apply to every part (they share one local frame).
+    → `{ whole, parts }` — one structure split into rigid domains by author
+    residue ranges, same pose and thermal motion. `rest: true` adds `whole`
+    (the remaining atoms) as the core, else the first part is; other parts are
+    attached to the core and can `hinge` relative to it. Ids `id-name`/`id-rest`.
   - `st.tether(id, { from, to, beads (24), radius (Å, 4), length (Å), color })` —
-    a flexible connector (linker, stalk, cargo tether) as a bead chain whose
-    ends follow `from`/`to` every frame (a handle, `{ of: handle, site }`, or a
-    world point); it sags with its slack and undulates gently. Seekable.
+    a flexible linker/stalk/tether: a bead chain whose ends follow `from`/`to`
+    (a handle, `{ of: handle, site }`, or a world point) every frame, sagging
+    with its slack.
   - `st.crowd({ center, volume, density, species, recede, falloff })` — a crowd
     region (instanced); call once per region (around the action, along a track,
     near a membrane). Never loop out individual background molecules.
-  - `st.blob(id, { radius | atoms, seed, color })` — anonymous placeholder
-    molecules only, never a named protein. Without `seed`, blobs share a small
-    bank of shapes; large radii coarsen into bigger beads.
+  - `st.blob(id, { radius | atoms, seed, color })` — anonymous placeholders
+    only, never a named protein; unseeded blobs share a few shapes.
 - Advance time only with `st.play([...], { duration, ease })` and `st.wait(sec)`
   (they also accept ordinary engine actions).
 - Actions (one motion per element per `play`): `h.approach(target | [x, y, z],
@@ -1653,27 +1641,22 @@ export default scene({ mode: '3d' }, s => {
   `h.attachTo(p)`, `h.detach()`, `h.release({ distance, direction })`,
   `h.wander({ amplitude })`, `h.hinge({ pivot, axis, angle, overshoot, ease })`.
   Docked elements follow their partner.
-- `h.hinge`: rotates the element by `angle` degrees about `axis` (element-local
-  direction) through `pivot` (an element-local point in Å, or a site), over the
-  play duration; the default `ease: 'settle'` swings past by `overshoot`
-  (fraction of the angle, default 0.08, peak at 75 % of the motion) and settles
-  back; `'smooth'` and `'linear'` do not overshoot. An attached domain hinges
-  relative to its parent and keeps following it; a reverse hinge (`-angle`,
-  same pivot and axis) returns it. Take hinge residues, pivot and angle from the
-  structural literature (e.g. open vs. closed structures); never invent them.
+- `h.hinge`: rotates by `angle` degrees about local `axis` through `pivot` (local
+  Å point or site); `ease: 'settle'` (default) overshoots by `overshoot` (0.08)
+  then settles; `'smooth'`/`'linear'` do not. Attached domains hinge relative to
+  their parent; `-angle` returns. Take residues, pivot and angle from the
+  structural literature; never invent them.
 - Sites: `'name'` | `{ position, normal }` | `{ basePair, groove: 'major' |
   'minor' }` | `{ subunit }`.
 - Progress: `dna.open(1)`, `dna.close()`, `dna.invade(1)`, `dna.fill(value = 1,
   key = 'synthesis')`, `dna.trim(value = 1, key = 'resection')`,
   `filament.assemble(n)` (use `ease: 'linear'`), `h.progress({ key: v })`.
-- Enzymes on a front: `dna.carry(enzyme, { key ('synthesis'), offset (Å) })` is
-  the enzyme's motion for a `play` that also animates that key: it rides the
-  synthesis / resection front exactly, `offset` Å out along the major-groove
-  normal (any starting offset eases away).
+- `dna.carry(enzyme, { key ('synthesis'), offset (Å) })`: the enzyme's motion in
+  a `play` that animates that key; it rides the front, `offset` Å out along the
+  major-groove normal.
 - Queries: `h.pose(t)`, `h.site(spec)`, `dna.anchor(bp)`, `dna.front(key =
   'synthesis', t?)` → `{ position, normal, tangent, basePair }` of the front
-  (without `t`: at the latest requested value, so `pol.moveTo(dna.front().position)`
-  places an enzyme; with `t`: at scene time `t` along the played tracks),
+  (latest requested value, or at scene time `t`),
   `filament.subunit(i)`, `st.camera.focus(h, { distance, yaw, pitch })`.
 
 ```js scene
