@@ -33,10 +33,10 @@ test('selects first-model heavy atoms, highest-occupancy alternates, polymer and
   const { header, bytes, summary } = buildAtomsAsset(parsed, source);
   expect(header.count).toBe(10);
   expect(header.chains).toEqual([
-    { id: 'A', name: 'Test kinase', entity: '1', kind: 'protein', atomStart: 0, atomCount: 5, residueStart: 0, residueCount: 2 },
-    { id: 'C', name: "DNA (5'-D(*CP*G)-3')", entity: '2', kind: 'dna', atomStart: 5, atomCount: 3, residueStart: 2, residueCount: 2 },
-    { id: 'A:ATP', name: "ADENOSINE-5'-TRIPHOSPHATE", entity: '3', kind: 'ligand', atomStart: 8, atomCount: 1, residueStart: 4, residueCount: 1 },
-    { id: 'A:MG', name: 'MAGNESIUM ION', entity: '4', kind: 'ligand', atomStart: 9, atomCount: 1, residueStart: 5, residueCount: 1 },
+    { id: 'A', name: 'Test kinase', entity: '1', kind: 'protein', atomStart: 0, atomCount: 5, residueStart: 0, residueCount: 2, residueNumbers: [1, 2] },
+    { id: 'C', name: "DNA (5'-D(*CP*G)-3')", entity: '2', kind: 'dna', atomStart: 5, atomCount: 3, residueStart: 2, residueCount: 2, residueNumbers: [1, 2] },
+    { id: 'A:ATP', name: "ADENOSINE-5'-TRIPHOSPHATE", entity: '3', kind: 'ligand', atomStart: 8, atomCount: 1, residueStart: 4, residueCount: 1, residueNumbers: [401] },
+    { id: 'A:MG', name: 'MAGNESIUM ION', entity: '4', kind: 'ligand', atomStart: 9, atomCount: 1, residueStart: 5, residueCount: 1, residueNumbers: [402] },
   ]);
   expect(header.origin).toEqual([2, 2.5, 2.5]);
   const decoded = decodeAATM(bytes);
@@ -55,6 +55,8 @@ test('selects first-model heavy atoms, highest-occupancy alternates, polymer and
   expect(header.provenance.selection).toContain('2 atoms dropped');
   expect(summary).toMatchObject({ kind: 'atoms', count: 10, units: 'angstrom', bounds: header.bounds });
   expect(summary.chains.map(c => c.id)).toEqual(['A', 'C', 'A:ATP', 'A:MG']);
+  // Author residue ranges guide residue-range selection; ligands carry numbers but no summary range.
+  expect(summary.chains.map(c => c.residueRange)).toEqual([[1, 2], [1, 2], undefined, undefined]);
 });
 
 test('chain and ligand selection, CRLF input and deterministic bytes', async () => {
@@ -161,11 +163,22 @@ test('decoder rejects corrupt or inconsistent files and the encoder enforces lim
   expect(() => decodeAATM(new Uint8Array(AATM_LIMITS.bytes + 1))).toThrow('exceeds 64 MB');
 });
 
+test('round-trips optional per-chain author residue numbers and rejects inconsistent ones', () => {
+  const chain = (residueNumbers: unknown) => header(3, { chains: [{ id: 'A', name: 'x', kind: 'protein', atomStart: 0, atomCount: 3, residueStart: 0, residueCount: 1, residueNumbers: residueNumbers as number[] }] });
+  const decoded = decodeAATM(encodeAATM(chain([-3]), arrays(3)));
+  expect(decoded.header.chains[0].residueNumbers).toEqual([-3]);
+  expect(decodeAATM(encodeAATM(header(3), arrays(3))).header.chains[0].residueNumbers).toBeUndefined();
+  for (const bad of [[], [1, 2], [1.5], ['1'], 7]) expect(() => decodeAATM(encodeAATM(chain(bad), arrays(3)))).toThrow('residueNumbers');
+});
+
 test('bundled fixtures prepare offline through the legacy PDB and mmCIF paths', async () => {
   const crambin = await prepareBundledAtoms('1crn'), alias = await prepareBundledAtoms('1crn-surface');
   expect(alias.bytes).toEqual(crambin.bytes);
   expect(crambin.header.count).toBe(327);
-  expect(crambin.header.chains).toEqual([{ id: 'A', name: 'CRAMBIN', kind: 'protein', atomStart: 0, atomCount: 327, residueStart: 0, residueCount: 46 }]);
+  // Author residue numbers (auth_seq_id) per residue, in chain order: crambin is numbered 1–46.
+  expect(crambin.header.chains).toEqual([{ id: 'A', name: 'CRAMBIN', kind: 'protein', atomStart: 0, atomCount: 327, residueStart: 0, residueCount: 46, residueNumbers: Array.from({ length: 46 }, (_, i) => i + 1) }]);
+  expect(decodeAATM(crambin.bytes).header.chains[0].residueNumbers).toHaveLength(46);
+  expect(crambin.summary.chains[0].residueRange).toEqual([1, 46]);
   expect(crambin.header.provenance).toMatchObject({ accession: '1CRN', format: 'PDB', bundled: 'fixture:1crn', license: 'CC0 1.0', url: 'https://files.rcsb.org/download/1CRN.pdb' });
   const pdbText = (await readFile(new URL('../../shared/animlib/fixtures/biological/1crn/source/1CRN.pdb', import.meta.url), 'utf8')).replace(/\r\n/g, '\n');
   expect(crambin.header.provenance.sourceSha256).toBe(createHash('sha256').update(pdbText).digest('hex'));

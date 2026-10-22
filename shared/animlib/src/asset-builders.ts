@@ -1,4 +1,4 @@
-import type { AssetDescriptor, ImageProps, ModelAssetDescriptor, PreparedModelProps } from './asset-types.js';
+import type { AssetDescriptor, AtomsAssetDescriptor, ImageProps, ModelAssetDescriptor, PreparedModelProps } from './asset-types.js';
 import type { Geometry } from './types.js';
 
 /** Self-contained descriptor-only factory installed verbatim in QuickJS. */
@@ -7,6 +7,11 @@ export function createAssetBuilders(catalog: AssetDescriptor[] = []) {
     modelInfo(id: string): ModelAssetDescriptor {
       const asset=catalog.find(asset=>asset.id===id);
       if(!asset||asset.kind!=='model') throw new Error(`Missing model asset: ${id}`);
+      return JSON.parse(JSON.stringify(asset));
+    },
+    atomsInfo(id: string): AtomsAssetDescriptor {
+      const asset=catalog.find(asset=>asset.id===id);
+      if(!asset||asset.kind!=='atoms') throw new Error(`Missing atoms asset: ${id}`);
       return JSON.parse(JSON.stringify(asset));
     },
     model(props: PreparedModelProps): {id:string; geometry:Geometry}[] {

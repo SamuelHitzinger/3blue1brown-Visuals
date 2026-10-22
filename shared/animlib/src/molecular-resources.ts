@@ -68,9 +68,13 @@ export type AtomDeformerFactory = (params: any, deps?: AtomDependencies) => Atom
 export type JsonObject = { [key: string]: unknown };
 /** Catalog identity of a nested atoms asset a generator depends on. */
 export interface AtomsDependencyRef { id: string; hash: string }
-/** Compiled source descriptors. `inline` is a small test/example fixture only. */
+/** Inclusive author-numbered residue range of one chain (AATM `residueNumbers`). */
+export interface AtomResidueRange { chain: string; from: number; to: number }
+/** Compiled source descriptors. `inline` is a small test/example fixture only. Asset `residues` restrict the chains they
+ * name to atoms whose author residue number lies in one of their ranges; without `chains` only named chains are kept, with
+ * `chains` the listed chains without a range stay whole. `bounds` are the (conservative) bounds of the kept chains. */
 export type AtomSourceDescriptor =
-  | { type: 'asset'; ref: AssetImageRef; chains?: string[]; bounds: Bounds3D }
+  | { type: 'asset'; ref: AssetImageRef; chains?: string[]; residues?: AtomResidueRange[]; bounds: Bounds3D }
   | { type: 'generator'; name: string; version: number; params: JsonObject; assets?: AtomsDependencyRef[] }
   | { type: 'inline'; atoms: number[][] };
 export type AtomColorMode = 'molecule' | 'chain' | 'element';
@@ -143,7 +147,7 @@ export function nestedAtomsAssets(params: unknown): { asset: string; chains?: st
 }
 
 // ---------------------------------------------------------------- AATM v1 decoding
-export interface AtomsAssetChain { id: string; name?: string; entity?: string; kind: 'protein' | 'dna' | 'rna' | 'ligand'; atomStart: number; atomCount: number; residueStart: number; residueCount: number }
+export interface AtomsAssetChain { id: string; name?: string; entity?: string; kind: 'protein' | 'dna' | 'rna' | 'ligand'; atomStart: number; atomCount: number; residueStart: number; residueCount: number; residueNumbers?: number[] }
 export interface AtomsAssetHeader { count: number; units: 'angstrom'; origin: Vec3; bounds: Bounds3D; chains: AtomsAssetChain[]; provenance?: Record<string, unknown> }
 export interface DecodedAtoms extends AtomBuffer { header: AtomsAssetHeader; chains: Uint16Array; elements: Uint8Array; chainIds: string[] }
 const align4 = (n: number) => (n + 3) & ~3;
@@ -175,9 +179,12 @@ export function decodeAtomsAsset(bytes: Uint8Array, identity?: string): DecodedA
     check(['protein', 'dna', 'rna', 'ligand'].includes(c.kind), `invalid chain kind for ${c.id}`);
     for (const key of ['atomStart', 'atomCount', 'residueStart', 'residueCount'] as const) check(Number.isInteger(c[key]) && c[key] >= 0, `invalid chain ${key}`);
     check(c.atomStart + c.atomCount <= n, `chain ${c.id} atoms exceed count`);
+    check(c.residueNumbers === undefined || Array.isArray(c.residueNumbers) && c.residueNumbers.length === c.residueCount && c.residueNumbers.every(v => Number.isInteger(v) && Math.abs(v) <= 1e7), `chain ${c.id} residueNumbers must be ${c.residueCount} integers`);
   });
   for (let i = 0; i < n; i++) {
     check(chains[i] < header.chains.length && elements[i] <= 5, `atom ${i} has an invalid chain or element`);
+    const c = header.chains[chains[i]];
+    check(!c.residueNumbers || groups[i] >= c.residueStart && groups[i] < c.residueStart + c.residueCount, `atom ${i} residue lies outside chain ${c.id}`);
     const r = radii[i];
     check(r > 0 && r <= 10, `atom ${i} radius must be in (0, 10] Å`);
   }
@@ -187,7 +194,7 @@ export function decodeAtomsAsset(bytes: Uint8Array, identity?: string): DecodedA
   return decoded;
 }
 /** Small header-derived descriptor for VM catalogs. Chain bounds let scenes size filtered sources. */
-export function atomsAssetChains(decoded: DecodedAtoms): { id: string; name?: string; kind: string; atomCount: number; bounds: Bounds3D }[] {
+export function atomsAssetChains(decoded: DecodedAtoms): { id: string; name?: string; kind: string; atomCount: number; bounds: Bounds3D; residueRange?: [number, number] }[] {
   // One pass over the atoms accumulates every chain's count and sphere bounds (6 floats per chain).
   const chains = decoded.chainIds.length, counts = new Uint32Array(chains), box = new Float64Array(6 * chains);
   for (let c = 0; c < chains; c++) box.set([Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity], 6 * c);
@@ -204,7 +211,9 @@ export function atomsAssetChains(decoded: DecodedAtoms): { id: string; name?: st
   return decoded.chainIds.map((id, index) => {
     const o = 6 * index, bounds: Bounds3D = counts[index] ? { min: [box[o], box[o + 1], box[o + 2]], max: [box[o + 3], box[o + 4], box[o + 5]] } : { min: [0, 0, 0], max: [0, 0, 0] };
     const info = decoded.header.chains[index];
-    return { id, ...(info.name ? { name: String(info.name).slice(0, 128) } : {}), kind: info.kind, atomCount: counts[index], bounds };
+    let lo = Infinity, hi = -Infinity;
+    for (const v of info.residueNumbers ?? []) { if (v < lo) lo = v; if (v > hi) hi = v; }
+    return { id, ...(info.name ? { name: String(info.name).slice(0, 128) } : {}), kind: info.kind, atomCount: counts[index], bounds, ...(hi >= lo ? { residueRange: [lo, hi] as [number, number] } : {}) };
   });
 }
 export function computeAtomBounds(positions: Float32Array, radii: Float32Array, count: number): Bounds3D {
@@ -311,7 +320,7 @@ const baseCache = new LRU<AtomBuffer>(12_000_000), coloredCache = new LRU<AtomBu
 export function clearAtomCaches(): void { baseCache.clear(); coloredCache.clear(); deformerCache.clear(); pickCache = new WeakMap(); }
 
 export function sourceIdentity(source: AtomSourceDescriptor, progress?: Record<string, number>): string {
-  if (source.type === 'asset') return `asset:${source.ref.id}:${source.ref.hash}:${(source.chains ?? []).join(',')}`;
+  if (source.type === 'asset') return `asset:${source.ref.id}:${source.ref.hash}:${(source.chains ?? []).join(',')}${source.residues?.length ? `:residues=${stableJSON(source.residues)}` : ''}`;
   if (source.type === 'inline') return `inline:${hashBytes(JSON.stringify(source.atoms))}`;
   // Nested asset dependencies are identified by content hash, so a re-published subunit never reuses stale output.
   return `gen:${source.name}@${source.version}:${stableJSON(source.params)}:${stableJSON(progress ?? {})}${source.assets?.length ? `:${stableJSON(source.assets)}` : ''}`;
@@ -333,19 +342,40 @@ export function atomAssetRefs(geometry: Geometry): AssetImageRef[] {
   const source = atomsGeometry(geometry).source;
   return source?.type === 'asset' ? [source.ref] : source?.type === 'generator' ? (source.assets ?? []).map(r => ({ id: r.id, hash: r.hash })) : [];
 }
-function filterChains(buffer: AtomBuffer, chains: string[]): AtomBuffer {
+/** Chain and/or author-residue selection of a decoded asset; keeps chain indices, chain IDs, elements and groups. */
+function filterAtoms(buffer: AtomBuffer, chains: string[] | undefined, residues: AtomResidueRange[] | undefined): AtomBuffer {
   check(buffer.chains && buffer.chainIds, 'chain filtering requires chain information');
-  const wanted = new Set(chains.map(id => { const index = buffer.chainIds!.indexOf(id); check(index >= 0, `unknown chain ${id}`); return index; }));
-  let n = 0; for (let i = 0; i < buffer.count; i++) if (wanted.has(buffer.chains[i])) n++;
-  check(n > 0, 'chain selection contains no atoms');
+  const chainOf = buffer.chains, index = (id: string) => { const k = buffer.chainIds!.indexOf(id); check(k >= 0, `unknown chain ${id}`); return k; };
+  const wanted = chains?.length ? new Set(chains.map(index)) : undefined;
+  let keep = (i: number) => !wanted || wanted.has(chainOf[i]);
+  if (residues?.length) {
+    // groups are file-global residue indices; the header maps them to author numbers chain by chain.
+    const header = (buffer as Partial<DecodedAtoms>).header, ranges = new Map<number, AtomResidueRange[]>();
+    for (const r of residues) {
+      const k = index(r.chain);
+      check(header?.chains[k]?.residueNumbers, `chain ${r.chain} has no author residue numbers (republish the structure)`);
+      ranges.set(k, [...ranges.get(k) ?? [], r]);
+    }
+    const inChains = keep, whole = !!wanted;
+    keep = i => {
+      if (!inChains(i)) return false;
+      const list = ranges.get(chainOf[i]);
+      if (!list) return whole;
+      const info = header!.chains[chainOf[i]], number = info.residueNumbers![buffer.groups[i] - info.residueStart];
+      return list.some(r => number >= r.from && number <= r.to);
+    };
+  }
+  let n = 0; for (let i = 0; i < buffer.count; i++) if (keep(i)) n++;
+  check(n > 0, residues?.length ? 'residue selection contains no atoms' : 'chain selection contains no atoms');
   const positions = new Float32Array(3 * n), radii = new Float32Array(n), colors = new Uint8Array(4 * n), groups = new Uint32Array(n), chainIndex = new Uint16Array(n);
   const elements = buffer.elements ? new Uint8Array(n) : undefined;
   for (let i = 0, j = 0; i < buffer.count; i++) {
-    if (!wanted.has(buffer.chains[i])) continue;
+    if (!keep(i)) continue;
     positions.set(buffer.positions.subarray(3 * i, 3 * i + 3), 3 * j); radii[j] = buffer.radii[i]; colors.set(buffer.colors.subarray(4 * i, 4 * i + 4), 4 * j);
-    groups[j] = buffer.groups[i]; chainIndex[j] = buffer.chains[i]; if (elements) elements[j] = buffer.elements![i]; j++;
+    groups[j] = buffer.groups[i]; chainIndex[j] = chainOf[i]; if (elements) elements[j] = buffer.elements![i]; j++;
   }
-  return { count: n, positions, radii, colors, groups, chains: chainIndex, chainIds: buffer.chainIds, ...(elements ? { elements } : {}), bounds: computeAtomBounds(positions, radii, n), identity: `${buffer.identity}:${chains.join(',')}` };
+  return { count: n, positions, radii, colors, groups, chains: chainIndex, chainIds: buffer.chainIds, ...(elements ? { elements } : {}), bounds: computeAtomBounds(positions, radii, n),
+    identity: `${buffer.identity}:${(chains ?? []).join(',')}${residues?.length ? `:residues=${stableJSON(residues)}` : ''}` };
 }
 /** Uncolored source at an exact (already quantized) progress state. */
 function baseBuffer(source: AtomSourceDescriptor, progress: Record<string, number> | undefined, assets?: AtomAssetResolver): AtomBuffer {
@@ -355,7 +385,7 @@ function baseBuffer(source: AtomSourceDescriptor, progress: Record<string, numbe
   if (source.type === 'asset') {
     check(assets?.resolveAtoms, `atoms asset ${source.ref.id} requires a held asset lease`);
     buffer = assets.resolveAtoms(source.ref);
-    if (source.chains?.length) buffer = filterChains(buffer, source.chains);
+    if (source.chains?.length || source.residues?.length) buffer = filterAtoms(buffer, source.chains, source.residues);
   } else if (source.type === 'inline') buffer = inlineAtomBuffer(source.atoms);
   else {
     const entry = generators.get(source.name);

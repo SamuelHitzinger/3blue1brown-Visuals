@@ -37,7 +37,7 @@ test('publishes, serves and renders immutable AATM assets with metadata and prov
   expect(a).toEqual(b);
   expect(a.id).toBe(`atoms-${a.asset.sha256}`);
   expect(a.asset).toEqual({ kind: 'atoms', url: `/api/models/${a.asset.sha256}.aatm`, sha256: a.asset.sha256,
-    metadata: { version: 1, format: 'AATM', count: 327, units: 'angstrom', origin: prepared.header.origin, bounds: prepared.header.bounds, chains: prepared.header.chains, byteLength: prepared.bytes.length } });
+    metadata: { version: 1, format: 'AATM', count: 327, units: 'angstrom', origin: prepared.header.origin, bounds: prepared.header.bounds, chains: prepared.header.chains.map(({ residueNumbers: _numbers, ...chain }) => chain), byteLength: prepared.bytes.length } });
   const handler = createHandler(undefined, undefined, undefined, store), response = await handler(new Request(`http://localhost${a.asset.url}`));
   expect(response.status).toBe(200);
   expect(response.headers.get('content-type')).toBe('application/vnd.aha.aatm');
@@ -107,8 +107,8 @@ test('publish_model serves bundled atoms fixtures, validates options and enforce
     [{ fixtureId: 'nope', representation: 'atoms' }, 'Unknown bundled atoms fixtureId'],
   ];
   for (const [input, message] of invalid) await expect(models.publish(input, signal)).rejects.toThrow(message);
-  const dna = await (await jobModels(join(job, '..', 'other'))).publish({ fixtureId: '1bna', representation: 'atoms', pdbChains: ['A'] }, signal) as { count: number; chains: { id: string; name: string; kind: string; atomCount: number }[] };
-  expect(dna.count).toBe(243); expect(dna.chains).toEqual([{ id: 'A', name: expect.stringContaining('DNA'), kind: 'dna', atomCount: 243 }]);
+  const dna = await (await jobModels(join(job, '..', 'other'))).publish({ fixtureId: '1bna', representation: 'atoms', pdbChains: ['A'] }, signal) as { count: number; chains: { id: string; name: string; kind: string; atomCount: number; residueRange?: number[] }[] };
+  expect(dna.count).toBe(243); expect(dna.chains).toEqual([{ id: 'A', name: expect.stringContaining('DNA'), kind: 'dna', atomCount: 243, residueRange: [1, 12] }]);
   // Default representation is unchanged: bundled GLB fixtures still publish models.
   const model = await models.publish({ fixtureId: '1crn-beads' }, signal) as { id: string };
   expect(model.id).toMatch(/^model-/);

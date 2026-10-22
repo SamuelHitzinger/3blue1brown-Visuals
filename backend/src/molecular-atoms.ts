@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import type { AtomsChain, Bounds3D, Vec3 } from 'animlib/core';
 import { atomicWrite } from './files.js';
 import { column, readCif } from './mmcif.js';
-import { AATM_LIMITS, AATM_RADII, encodeAATM } from './aatm.js';
+import { AATM_LIMITS, AATM_RADII, encodeAATM, residueRange } from './aatm.js';
 import type { AtomsHeader, AtomsProvenanceHeader } from './aatm.js';
 
 /**
@@ -176,7 +176,8 @@ export interface AtomsSource {
 export interface AtomsSelection { ligands?: boolean; chains?: string[] }
 export interface AtomsSummary {
   kind: 'atoms'; count: number; units: 'angstrom';
-  chains: { id: string; name: string; kind: AtomsKind; atomCount: number }[];
+  /** residueRange: [min, max] author residue numbers (select domains with s.atoms source residues). */
+  chains: { id: string; name: string; kind: AtomsKind; atomCount: number; residueRange?: [number, number] }[];
   chainsOmitted?: number;
   bounds: Bounds3D; origin: Vec3;
   provenance: { source: string; accession: string; assembly?: string; model: number; url: string; sourceSha256: string; license: string; altloc: string; selection: string; title?: string };
@@ -281,8 +282,9 @@ export function buildAtomsAsset(parsed: ParsedStructure, source: AtomsSource, se
     // Keep each residue contiguous, ordered by first appearance; atom order within a residue follows the file.
     const residues = new Map<string, number[]>();
     for (const i of group.atoms) { const key = residueKey(i), list = residues.get(key); if (list) list.push(i); else residues.set(key, [i]); }
-    const atomStart = atom, residueStart = residueIndex;
+    const atomStart = atom, residueStart = residueIndex, numbers: number[] = [];
     for (const list of residues.values()) {
+      const seq = s[t.authSeq[list[0]]]; numbers.push(/^-?\d{1,7}$/.test(seq) ? Number(seq) : NaN);
       for (const i of list) {
         const code = ELEMENT_CODES[s[t.element[i]]] ?? 5, r = AATM_RADII[code];
         const p = [t.x[i] - origin[0], t.y[i] - origin[1], t.z[i] - origin[2]];
@@ -298,7 +300,9 @@ export function buildAtomsAsset(parsed: ParsedStructure, source: AtomsSource, se
     const info = parsed.entities.get(group.entity), first = group.comps[0] ?? '';
     const name = info?.description?.trim() || (group.kind === 'ligand' ? parsed.componentNames.get(first) || first : `${group.kind === 'protein' ? 'Protein' : group.kind.toUpperCase()} chain ${group.id}`);
     chains.push({ id: group.id!, name, ...(group.entity && !group.entity.includes(':') ? { entity: group.entity } : {}), kind: group.kind,
-      atomStart, atomCount: atom - atomStart, residueStart, residueCount: residueIndex - residueStart });
+      atomStart, atomCount: atom - atomStart, residueStart, residueCount: residueIndex - residueStart,
+      // Author residue numbers (insertion codes ignored), only when every residue of the chain has one.
+      ...(numbers.every(Number.isInteger) ? { residueNumbers: numbers } : {}) });
   });
   const round = (v: number) => Math.round(v * 1000) / 1000;
   const bounds: Bounds3D = { min: lower.map(v => round(v - 0.0005)) as Vec3, max: upper.map(v => round(v + 0.0005)) as Vec3 };
@@ -325,7 +329,8 @@ export function summarizeAtoms(header: AtomsHeader, limit = 96): AtomsSummary {
   const ordered = [...header.chains.filter(c => c.kind !== 'ligand'), ...header.chains.filter(c => c.kind === 'ligand')];
   const p = header.provenance;
   return { kind: 'atoms', count: header.count, units: 'angstrom',
-    chains: ordered.slice(0, limit).map(({ id, name, kind, atomCount }) => ({ id, name, kind, atomCount })),
+    chains: ordered.slice(0, limit).map(({ id, name, kind, atomCount, residueNumbers }) => ({ id, name, kind, atomCount,
+      ...(kind !== 'ligand' && residueNumbers?.length ? { residueRange: residueRange(residueNumbers) } : {}) })),
     ...(ordered.length > limit ? { chainsOmitted: ordered.length - limit } : {}),
     bounds: header.bounds, origin: header.origin,
     provenance: { source: p.source, accession: p.accession, ...(p.assembly ? { assembly: p.assembly } : {}), model: p.model, url: String(p.url ?? ''), sourceSha256: String(p.sourceSha256 ?? ''),

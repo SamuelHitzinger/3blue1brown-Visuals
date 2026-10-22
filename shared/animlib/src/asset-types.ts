@@ -22,7 +22,8 @@ export interface ImageDescriptor {
 /** Decoded AATM atoms asset; arrays stay host-side, scenes see this descriptor only. */
 export interface AtomsAssetDescriptor {
   id: string; kind: 'atoms'; hash: string; count: number; bounds: Bounds3D;
-  chains: { id: string; name?: string; kind: string; atomCount: number; bounds: Bounds3D }[];
+  /** residueRange: [min, max] author residue numbers, present when the AATM chain records them (residue-range sources). */
+  chains: { id: string; name?: string; kind: string; atomCount: number; bounds: Bounds3D; residueRange?: [number, number] }[];
 }
 /** Host input: raw 'AATM' v1 bytes (decoded and hashed by the registry). */
 /** `sha256` (optional) is verified against the SHA-256 of `bytes` (SubtleCrypto or the built-in fallback). */

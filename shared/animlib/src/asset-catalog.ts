@@ -18,7 +18,8 @@ export function validateAssetCatalog(catalog: AssetDescriptor[] = []): void {
       assetCheck(Array.isArray(asset.chains)&&asset.chains.length>0&&asset.chains.length<=4096,'catalog chain limit exceeded');
       const chains=new Set<string>();validBounds(asset.bounds);
       for(const chain of asset.chains) {
-        assetKeys(chain,['id','name','kind','atomCount','bounds']);
+        assetKeys(chain,['id','name','kind','atomCount','bounds','residueRange']);
+        assetCheck(chain.residueRange===undefined||Array.isArray(chain.residueRange)&&chain.residueRange.length===2&&chain.residueRange.every(v=>Number.isInteger(v)&&Math.abs(v)<=1e7)&&chain.residueRange[0]<=chain.residueRange[1],'invalid chain residue range');
         assetCheck(typeof chain.id==='string'&&chain.id.length>0&&chain.id.length<=64&&!chains.has(chain.id),'invalid or duplicate catalog chain');chains.add(chain.id);
         assetCheck(chain.name===undefined||typeof chain.name==='string'&&chain.name.length<=128,'invalid chain name');
         assetCheck(['protein','dna','rna','ligand'].includes(chain.kind)&&Number.isInteger(chain.atomCount)&&chain.atomCount>=0,'invalid catalog chain');

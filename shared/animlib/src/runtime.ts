@@ -293,6 +293,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     mesh: (id, props) => add("mesh", id, props),
     image: (id,props) => generatedMesh(id,assets.image(props),props),
     modelInfo: id => assets.modelInfo(id),
+    atomsInfo: id => assets.atomsInfo(id),
     model: (id, props) => {
       idCheck(id);
       if (!props || typeof props.asset !== 'string') throw new Error('Model requires an asset ID');
@@ -380,8 +381,23 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
         if (!asset) throw new Error(`Missing atoms asset: ${src.asset}`);
         if (src.chains !== undefined && (!Array.isArray(src.chains) || !src.chains.length || src.chains.length > 4096)) throw new Error('atoms chains must be a nonempty array of chain IDs');
         const chains = src.chains === undefined ? undefined : (src.chains as string[]).map(c => { const chain = asset.chains.find(x => x.id === c); if (!chain) throw new Error(`Unknown chain ${c} in atoms asset ${asset.id}; chains: ${asset.chains.map(x => x.id).join(', ')}`); return chain; });
-        const bounds = chains ? { min: [0, 1, 2].map(i => Math.min(...chains.map(c => c.bounds.min[i]))), max: [0, 1, 2].map(i => Math.max(...chains.map(c => c.bounds.max[i]))) } : asset.bounds;
-        source = { type: 'asset', ref: { id: asset.id, hash: asset.hash }, ...(chains ? { chains: chains.map(c => c.id) } : {}), bounds: clone(bounds) as import('./types.js').Bounds3D };
+        // Residue ranges (author numbering, inclusive) restrict the chains they name; bounds stay those of the kept chains.
+        let residues: { chain: string; from: number; to: number }[] | undefined, used = chains;
+        if (src.residues !== undefined) {
+          if (!Array.isArray(src.residues) || !src.residues.length || src.residues.length > 64) throw new Error('atoms residues must list 1–64 { chain, from, to } ranges (author residue numbers, inclusive)');
+          const pool = chains ?? asset.chains;
+          residues = (src.residues as Record<string, unknown>[]).map(r => {
+            if (!r || typeof r !== 'object' || Object.keys(r).some(k => !['chain', 'from', 'to'].includes(k))) throw new Error('atoms residues entries are { chain, from, to }');
+            const chain = pool.find(x => x.id === r.chain);
+            if (!chain) throw new Error(`Unknown chain ${String(r.chain)} in atoms residues of ${asset.id}${chains ? ' (it must be one of source.chains)' : ''}; chains: ${pool.map(x => x.id).join(', ')}`);
+            if (!Number.isInteger(r.from) || !Number.isInteger(r.to) || (r.from as number) > (r.to as number) || Math.abs(r.from as number) > 1e7 || Math.abs(r.to as number) > 1e7) throw new Error(`atoms residues ${chain.id}: from and to must be integer author residue numbers with from <= to`);
+            if (!chain.residueRange) throw new Error(`Atoms asset ${asset.id} chain ${chain.id} has no author residue numbers; republish the structure (publish_model representation "atoms") to select residues`);
+            return { chain: chain.id, from: r.from as number, to: r.to as number };
+          });
+          if (!chains) used = pool.filter(c => residues!.some(r => r.chain === c.id));
+        }
+        const bounds = used ? { min: [0, 1, 2].map(i => Math.min(...used.map(c => c.bounds.min[i]))), max: [0, 1, 2].map(i => Math.max(...used.map(c => c.bounds.max[i]))) } : asset.bounds;
+        source = { type: 'asset', ref: { id: asset.id, hash: asset.hash }, ...(chains ? { chains: chains.map(c => c.id) } : {}), ...(residues ? { residues } : {}), bounds: clone(bounds) as import('./types.js').Bounds3D };
       } else if (typeof src.generator === 'string') {
         const version = src.version ?? input.atomGenerators?.[src.generator];
         if (version === undefined) throw new Error(`Unknown atom generator: ${src.generator}${input.atomGenerators ? `; registered: ${Object.keys(input.atomGenerators).join(', ') || 'none'}` : ''}`);

@@ -16,20 +16,37 @@ export function validateProgress(progress: unknown): asserts progress is Record<
   check(plain(progress) && Object.keys(progress).length <= 16, 'atoms progress must be an object with at most 16 named values');
   for (const [key, value] of Object.entries(progress)) check(/^[A-Za-z][A-Za-z0-9_]{0,31}$/.test(key) && num(value, -1e3, 1e3), `Invalid atoms progress ${key}`);
 }
+export const ATOM_RESIDUE_RANGES = 64;
+/** Residue ranges of an atoms asset source against the selectable catalog chains; returns the chains they name (catalog order). */
+export function validateResidueRanges(residues: unknown, chains: AtomsAssetDescriptor['chains']): AtomsAssetDescriptor['chains'] {
+  check(Array.isArray(residues) && residues.length > 0 && residues.length <= ATOM_RESIDUE_RANGES, `atoms residues must list 1–${ATOM_RESIDUE_RANGES} { chain, from, to } ranges`);
+  const used = new Set<string>();
+  for (const r of residues) {
+    check(plain(r), 'atoms residues entries are { chain, from, to }'); keys(r, ['chain', 'from', 'to'], 'atoms residue range');
+    const c = chains.find(x => x.id === r.chain);
+    check(c, `Unknown chain ${String(r.chain)} in atoms residues (selectable: ${chains.map(x => x.id).slice(0, 24).join(', ')})`);
+    check(Number.isInteger(r.from) && Number.isInteger(r.to) && Math.abs(r.from as number) <= 1e7 && Math.abs(r.to as number) <= 1e7 && (r.from as number) <= (r.to as number), `atoms residues ${c.id}: from and to must be integers with from <= to`);
+    check(c.residueRange, `Atoms asset chain ${c.id} has no author residue numbers; republish the structure to select residues`);
+    used.add(c.id);
+  }
+  return chains.filter(c => used.has(c.id));
+}
 /** Validate one compiled atoms geometry against the descriptor catalog and generator registry. */
 export function validateAtomsGeometry(g: Geometry, catalog: AssetDescriptor[] = [], declared: Record<string, number> = {}): void {
   keys(g as unknown as Record<string, unknown>, ['kind', ...ATOM_ONLY_FIELDS], 'atoms geometry');
   const s = g.source as unknown;
   check(plain(s), 'atoms require a source');
   if (s.type === 'asset') {
-    keys(s, ['type', 'ref', 'chains', 'bounds'], 'atoms asset source');
+    keys(s, ['type', 'ref', 'chains', 'residues', 'bounds'], 'atoms asset source');
     const asset = catalogAtoms(s.ref as { id: string; hash: string }, catalog);
     let selected = asset.chains;
     if (s.chains !== undefined) {
       check(Array.isArray(s.chains) && s.chains.length > 0 && new Set(s.chains).size === s.chains.length, 'atoms chains must be distinct chain IDs');
       selected = s.chains.map(id => { const c = asset.chains.find(x => x.id === id); check(c, `Unknown atoms chain ${String(id)}`); return c; });
     }
-    const b = s.bounds as { min: number[]; max: number[] }, expected = s.chains === undefined ? asset.bounds
+    // Residue ranges: the expected bounds are the (conservative) bounds of the kept chains.
+    if (s.residues !== undefined) { const named = validateResidueRanges(s.residues, selected); if (s.chains === undefined) selected = named; }
+    const b = s.bounds as { min: number[]; max: number[] }, expected = s.chains === undefined && s.residues === undefined ? asset.bounds
       : { min: [0, 1, 2].map(i => Math.min(...selected.map(c => c.bounds.min[i]))), max: [0, 1, 2].map(i => Math.max(...selected.map(c => c.bounds.max[i]))) };
     check(plain(b) && [0, 1, 2].every(i => Math.abs(b.min[i] - expected.min[i]) < 1e-6 && Math.abs(b.max[i] - expected.max[i]) < 1e-6), 'atoms source bounds do not match the asset catalog');
   } else if (s.type === 'generator') {
