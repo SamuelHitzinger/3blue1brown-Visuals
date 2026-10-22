@@ -8,6 +8,8 @@ import { ModelAssets, modelMetadata } from '../src/model-assets.js';
 import { prepareBundledAtoms } from '../src/molecular-atoms.js';
 import { createHandler } from '../src/server.js';
 import { jobModels } from '../src/agents/model-publication.js';
+import { inspectInWorker } from '../src/agents/scene-inspection-client.js';
+import { compileSource } from 'animlib/core';
 import type { AgentTask } from '../src/agents/runtime.js';
 import { STRUCTURE_CIF } from './helpers/atoms.js';
 
@@ -112,4 +114,22 @@ test('publish_model serves bundled atoms fixtures, validates options and enforce
   expect(model.id).toMatch(/^model-/);
   expect(Object.keys(models.metadata())).toEqual([model.id]);
   expect(Object.keys(models.atoms())).toEqual([crambin.id]);
+});
+
+test('scene inspection receives only the referenced atoms assets from the job models', async () => {
+  const { job } = await environment();
+  const models = await jobModels(job), signal = new AbortController().signal;
+  const crambin = await models.publish({ fixtureId: '1crn', representation: 'atoms' }, signal) as { id: string };
+  const dna = await models.publish({ fixtureId: '1bna', representation: 'atoms' }, signal) as { id: string };
+  const assetCatalog = await models.atomsCatalog();
+  const source = `export default scene({mode:'3d'},s=>{const st=molecularStage(s,{crowd:false,thermal:false});
+    st.filament('fil',{count:3,subunit:{asset:'${crambin.id}'},subunitRadius:8,assembled:1});
+    st.play(st.get('fil').assemble(),{duration:1,ease:'linear'});s.wait(1);});`;
+  const compiled = await compileSource(source, { assetCatalog });
+  const atoms = await models.sceneAtoms(compiled);
+  expect(atoms.map(a => a.id)).toEqual([crambin.id]);
+  expect(atoms.map(a => a.id)).not.toContain(dna.id);
+  expect(await models.sceneAtoms(await compileSource('export default scene({},s=>{s.wait(1);});'))).toEqual([]);
+  const report = await inspectInWorker({ source, compiled, assetCatalog, atoms }, { times: [2], objectIds: ['fil'] });
+  expect(report.bounds[0].bounds).not.toBeNull();
 });

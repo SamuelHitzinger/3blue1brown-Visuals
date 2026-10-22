@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { createAssetRegistry, createModelGLB } from 'animlib/core';
-import type { AssetDescriptor, AtomsMetadata, GeneratedModel } from 'animlib/core';
+import { createAssetRegistry, createModelGLB, sceneAssetRefs } from 'animlib/core';
+import type { AssetDescriptor, AtomsMetadata, CompiledScene, GeneratedModel } from 'animlib/core';
+import type { CandidateAtoms } from './scene-inspection.js';
 import { ModelAssets, modelMetadata } from '../model-assets.js';
 import type { HostAsset } from '../model-assets.js';
 import { describeBundledModel, prepareBundledModel } from '../bundled-models.js';
@@ -91,6 +92,14 @@ export async function jobModels(directory: string, options: { atomBudget?: numbe
     atoms: (): Record<string, AtomsMetadata> => Object.fromEntries(Object.entries(assets).flatMap(([id, asset]) => asset.kind === 'atoms' ? [[id, asset.metadata]] : [])),
     context: () => Object.fromEntries(Object.entries(provenance).flatMap(([id, p]): [string, unknown][] => p.scientific ? [[id, describeBundledModel(p.scientific)]] : p.atoms ? [[id, p.atoms]] : [])),
     forRendering: () => store.forRendering(assets),
+    /** Hash-verified bytes of only the atoms assets a compiled scene references (scene inspection leases them). */
+    sceneAtoms: async (scene: CompiledScene): Promise<CandidateAtoms[]> => {
+      const ids = new Set(sceneAssetRefs([scene]).filter(ref => !('part' in ref)).map(ref => ref.id));
+      const atoms = Object.entries(assets).filter(([id, asset]) => asset.kind === 'atoms' && ids.has(id));
+      if (!atoms.length) return [];
+      const files = (await store.forRendering(Object.fromEntries(atoms))).files;
+      return atoms.map(([id, asset]) => ({ id, sha256: asset.sha256, bytes: new Uint8Array(Buffer.from(files[asset.url], 'base64')) }));
+    },
     /** Compiler catalog for published atoms assets, derived from the exact stored bytes by animlib's registry. */
     atomsCatalog: async (): Promise<AssetDescriptor[]> => {
       const atoms = Object.entries(assets).filter(([, asset]) => asset.kind === 'atoms');

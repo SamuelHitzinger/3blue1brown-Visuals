@@ -1,10 +1,14 @@
-import { compileSource, detectSceneOverlaps, evaluateScene, getScreenBounds } from 'animlib/core';
-import type { Bounds2D, CompiledScene, Frame, CompileInput } from 'animlib/core';
+import { compileSource, createAssetRegistry, detectSceneOverlaps, evaluateScene, getScreenBounds, sceneAssetRefs } from 'animlib/core';
+import type { AssetLease, Bounds2D, CompiledScene, Frame, CompileInput } from 'animlib/core';
 
 export const SCENE_VIEWPORT = { width: 960, height: 540 };
 export interface InspectionOptions { times?: number[]; objectIds?: string[]; includeAnimating?: boolean }
 export interface PreviewOptions { times?: number[]; focusObjectId?: string }
-export interface SceneCandidate { source: string; compiled: CompiledScene; previous?: Frame; models?: CompileInput['models']; assetCatalog?: CompileInput['assetCatalog'] }
+/** Exact published bytes of an atoms asset the candidate references (its catalog hash is their SHA-256). */
+export interface CandidateAtoms { id: string; bytes: Uint8Array; sha256?: string }
+export interface SceneCandidate { source: string; compiled: CompiledScene; previous?: Frame; models?: CompileInput['models']; assetCatalog?: CompileInput['assetCatalog'];
+  /** Referenced atoms assets (`{ asset }` sources and nested generator subunits), leased for bounds and sampling. */
+  atoms?: CandidateAtoms[] }
 export interface FrameSample { time: number; frame: Frame; focus?: Bounds2D }
 export interface InspectionReport {
   viewport: typeof SCENE_VIEWPORT;
@@ -32,6 +36,16 @@ export function sceneSampleTimes(scene: CompiledScene, requested: number[] | und
   return Array.from({ length: limit }, (_, i) => candidates[Math.round(i * (candidates.length - 1) / (limit - 1))]);
 }
 
+/** Lease the candidate's referenced atoms assets for the duration of `run` (bounds of atoms elements need their bytes). */
+async function withAtomsLease<T>(candidate: SceneCandidate, run: (assets?: AssetLease) => Promise<T>): Promise<T> {
+  const refs = sceneAssetRefs([candidate.compiled]).filter(ref => !('part' in ref)), ids = new Set(refs.map(ref => ref.id));
+  const atoms = (candidate.atoms ?? []).filter(asset => ids.has(asset.id));
+  if (!atoms.length) return run();
+  const registry = await createAssetRegistry(atoms.map(asset => ({ id: asset.id, kind: 'atoms' as const, version: 1 as const, bytes: asset.bytes, ...(asset.sha256 ? { sha256: asset.sha256 } : {}) })));
+  const lease = registry.acquire(refs.filter(ref => atoms.some(asset => asset.id === ref.id)));
+  try { return await run(lease); } finally { lease.dispose(); }
+}
+
 async function sampled(candidate: SceneCandidate, time: number): Promise<CompiledScene> {
   // Time callbacks must be evaluated at each requested time, not frozen at validation's end frame.
   return candidate.compiled.reactiveBindings?.some(b => b.time)
@@ -39,11 +53,14 @@ async function sampled(candidate: SceneCandidate, time: number): Promise<Compile
 }
 
 export async function sampleScene(candidate: SceneCandidate, options: PreviewOptions = {}): Promise<FrameSample[]> {
+  return withAtomsLease(candidate, assetGeometry => sampleWith(candidate, options, assetGeometry));
+}
+async function sampleWith(candidate: SceneCandidate, options: PreviewOptions, assetGeometry?: AssetLease): Promise<FrameSample[]> {
   const result: FrameSample[] = [];
   for (const time of sceneSampleTimes(candidate.compiled, options.times, 6)) {
     const frame = evaluateScene(await sampled(candidate, time), time);
     const focus = options.focusObjectId ? getScreenBounds(frame, options.focusObjectId,
-      { ...SCENE_VIEWPORT, palette: candidate.compiled.options.palette }) : undefined;
+      { ...SCENE_VIEWPORT, palette: candidate.compiled.options.palette, assetGeometry }) : undefined;
     if (options.focusObjectId && !focus) throw new Error(`Object ${options.focusObjectId} has no visible bounds at ${time}s. Choose another time or omit focusObjectId.`);
     result.push({ time, frame, focus });
   }
@@ -55,6 +72,9 @@ export async function inspectScene(candidate: SceneCandidate, options: Inspectio
     throw new Error('Query at most 20 object IDs of up to 256 characters.');
   }
   const times = sceneSampleTimes(candidate.compiled, options.times, 24);
+  return withAtomsLease(candidate, assetGeometry => inspectWith(candidate, options, times, assetGeometry));
+}
+async function inspectWith(candidate: SceneCandidate, options: InspectionOptions, times: number[], assetGeometry?: AssetLease): Promise<InspectionReport> {
   const report: InspectionReport = { viewport: SCENE_VIEWPORT, times, warnings: [], bounds: [], truncated: false,
     note: 'Warnings are advisory. Samples can miss brief defects; bounds do not prove visibility or account for occlusion. Text size is a heuristic. Default controls and authored cameras only; no playback or audio review.' };
   const warn = (warning: InspectionReport['warnings'][number]) => {
@@ -62,7 +82,7 @@ export async function inspectScene(candidate: SceneCandidate, options: Inspectio
   };
   for (const time of times) {
     const compiled = await sampled(candidate, time), frame = evaluateScene(compiled, time);
-    const viewport = { ...SCENE_VIEWPORT, palette: compiled.options.palette };
+    const viewport = { ...SCENE_VIEWPORT, palette: compiled.options.palette, assetGeometry };
     for (const sample of detectSceneOverlaps(compiled, { ...viewport, times: [time], includeAnimating: options.includeAnimating })) {
       for (const overlap of sample.overlaps) warn({ time, kind: 'text-overlap', elements: overlap.elements, bounds: overlap.bounds });
     }

@@ -2,7 +2,8 @@ import { expect, test } from 'bun:test';
 import { compileSource, evaluateScene } from 'animlib/core';
 import { inspectScene, sampleScene, sceneSampleTimes } from '../src/agents/scene-inspection.js';
 import { inspectInWorker, sampleInWorker } from '../src/agents/scene-inspection-client.js';
-import { createModelGLB, parseModelGLB } from 'animlib/core';
+import { createAssetRegistry, createModelGLB, parseModelGLB } from 'animlib/core';
+import { prepareBundledAtoms } from '../src/molecular-atoms.js';
 
 test('worker inspection retains model inventories when resampling time callbacks',async()=>{
   const {metadata}=await parseModelGLB(await createModelGLB({parts:[{name:'Panel',vertices:[[0,0,0],[1,0,0],[0,1,0]],triangles:[[0,1,2]]}]}));
@@ -99,4 +100,24 @@ test('crops reject absent objects and cancelled inspections terminate without a 
   const pending = inspectInWorker(scene, {}, controller.signal);
   controller.abort(new Error('Cancelled by test'));
   await expect(pending).rejects.toThrow('Cancelled by test');
+});
+
+test('asset-backed filament inspection and focused sampling lease nested subunit atoms in the worker', async () => {
+  const crambin = (await prepareBundledAtoms('1crn')).bytes;
+  const registry = await createAssetRegistry([{ id: 'crambin', kind: 'atoms', version: 1, bytes: crambin }]);
+  const source = `export default scene({mode:'3d'},s=>{const st=molecularStage(s,{crowd:false,thermal:false});
+    st.filament('fil',{count:3,subunit:{asset:'crambin'},subunitRadius:8,assembled:1});
+    st.play(st.get('fil').assemble(),{duration:1,ease:'linear'});s.wait(1);});`;
+  const assetCatalog = registry.catalog, compiled = await compileSource(source, { assetCatalog });
+  const candidate = { source, compiled, assetCatalog, atoms: [{ id: 'crambin', bytes: crambin }] };
+  const report = await inspectInWorker(candidate, { times: [0.5, 2], objectIds: ['fil'] });
+  expect(report.bounds.map(b => b.bounds)).not.toContain(null);
+  const focused = await sampleInWorker(candidate, { times: [2], focusObjectId: 'fil' });
+  expect(focused[0].focus!.right).toBeGreaterThan(focused[0].focus!.left);
+  expect(focused[0].focus!.bottom).toBeGreaterThan(focused[0].focus!.top);
+  // Without the referenced bytes there is nothing to lease.
+  await expect(inspectInWorker({ source, compiled, assetCatalog }, { times: [2], objectIds: ['fil'] })).rejects.toThrow(/held asset lease/);
+  // Mismatched bytes for a referenced asset fail the lease instead of measuring the wrong atoms.
+  const other = (await prepareBundledAtoms('1bna')).bytes;
+  await expect(inspectScene({ ...candidate, atoms: [{ id: 'crambin', bytes: other }] }, { times: [2] })).rejects.toThrow(/stale atoms crambin/);
 });
