@@ -687,7 +687,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     const output = binding.callback(...binding.dependencies.map(dep => dep === timeHandle ? time ?? 0 : values[(dep as SliderHandle).id] as number));
     if (!output || typeof output !== 'object' || Array.isArray(output)) throw new Error('Reactive bindings must return property objects');
     const keys = Object.keys(output).sort();
-    if (!keys.length || keys.some(key => !['radius','position','rotation','scale','opacity','fill','vertices','normals','material','texture','scalarColors','points','strokeStart','strokeEnd','dashOffset'].includes(key))) throw new Error('Unsupported reactive property');
+    if (!keys.length || keys.some(key => !['radius','position','rotation','scale','opacity','fill','vertices','normals','material','texture','scalarColors','points','strokeStart','strokeEnd','dashOffset','instances'].includes(key))) throw new Error('Unsupported reactive property');
     if (binding.keys && JSON.stringify(keys) !== JSON.stringify(binding.keys)) throw new Error('Reactive bindings must return the same property keys on every update');
     binding.keys ??= keys;
     const properties = { ...output };

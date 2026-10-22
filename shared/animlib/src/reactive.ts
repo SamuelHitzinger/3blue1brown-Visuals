@@ -2,7 +2,7 @@ import { validateSurfaceAppearance } from './appearance-validation.js';
 import { paletteResolver } from './palette.js';
 import type { CompiledScene, ElementState, ReactiveProperties, ReactiveUpdate, Vec3 } from './types.js';
 
-const keys = new Set(['radius', 'position', 'rotation', 'scale', 'opacity', 'fill', 'vertices', 'normals', 'material', 'texture', 'scalarColors', 'points', 'strokeStart', 'strokeEnd', 'dashOffset']);
+const keys = new Set(['radius', 'position', 'rotation', 'scale', 'opacity', 'fill', 'vertices', 'normals', 'material', 'texture', 'scalarColors', 'points', 'strokeStart', 'strokeEnd', 'dashOffset', 'instances']);
 function check(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
 const finite = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && Math.abs(value) <= 1e6;
 
@@ -18,6 +18,19 @@ function validateReactiveProperties(properties: ReactiveProperties, target: Elem
       check(!scene.bindings?.some(b=>b.type==='connect' && b.target===target.id), 'Reactive points conflicts with connected endpoints');
       check(Array.isArray(value) && value.length === target.geometry.points?.length && value.length <= 20000, 'Reactive points must preserve point count and topology');
       for (const point of value) check(Array.isArray(point) && (point.length===2 || point.length===3) && point.every(finite), 'Invalid reactive points');
+    }
+    else if (key === 'instances') {
+      // Atoms instances may move per frame (flexible tethers, swarms) but keep their count and seeds.
+      const base = target.geometry.kind === 'atoms' ? (target.geometry as { instances?: { transforms: number[]; seeds?: number[] } }).instances : undefined;
+      check(base, 'Reactive instances require an atoms element created with instances');
+      const v = value as { transforms?: unknown; seeds?: unknown };
+      check(v && typeof v === 'object' && Object.keys(v).every(k => k === 'transforms' || k === 'seeds'), 'Invalid reactive instances');
+      const t = v.transforms;
+      check(Array.isArray(t) && t.length === base.transforms.length, 'Reactive instances must keep the instance count');
+      for (let i = 0; i < t.length; i += 8) {
+        check(t[i] !== undefined && [0, 1, 2, 3, 4, 5, 6, 7].every(k => finite(t[i + k])) && (t[i + 7] as number) > 0 && Math.abs(Math.hypot(t[i + 3], t[i + 4], t[i + 5], t[i + 6]) - 1) < 1e-3, `Invalid reactive instance ${i / 8}`);
+      }
+      check(v.seeds === undefined || JSON.stringify(v.seeds) === JSON.stringify(base.seeds), 'Reactive instances must keep their seeds');
     }
     else if (key === 'strokeStart' || key === 'strokeEnd' || key === 'dashOffset') {
       check(['path','line','arrow'].includes(target.geometry.kind), `Reactive ${key} requires a path, line, or arrow`);
@@ -117,7 +130,7 @@ export function applyReactiveProperties(element: ElementState, properties: React
   // Moving vertices invalidates authored normals unless this patch replaces them.
   if (properties.vertices !== undefined) delete element.geometry.normals;
   for (const [key, value] of Object.entries(properties)) {
-    if (['vertices', 'normals', 'material', 'texture', 'scalarColors', 'points'].includes(key)) {
+    if (['vertices', 'normals', 'material', 'texture', 'scalarColors', 'points', 'instances'].includes(key)) {
       if (value === null) delete (element.geometry as unknown as Record<string, unknown>)[key];
       else Object.assign(element.geometry, { [key]: structuredClone(value) });
     }

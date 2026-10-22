@@ -1606,6 +1606,10 @@ export default scene({ mode: '3d' }, s => {
     up to ~1000 Å spheres or ~1500 Å sheets and coarsen beyond, so pair a
     cell-scale membrane with a detailed sheet patch where the camera gets close.
     `cutaway` opens a cap to look inside.
+  - `st.tether(id, { from, to, beads (24), radius (Å, 4), length (Å), color })` —
+    a flexible connector (linker, stalk, cargo tether) as a bead chain whose
+    ends follow `from`/`to` every frame (a handle, `{ of: handle, site }`, or a
+    world point); it sags with its slack and undulates gently. Seekable.
   - `st.crowd({ center, volume, density, species, recede, falloff })` — a crowd
     region (instanced); call once per region (around the action, along a track,
     near a membrane). Never loop out individual background molecules.

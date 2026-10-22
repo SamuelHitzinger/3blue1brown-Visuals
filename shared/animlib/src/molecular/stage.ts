@@ -379,6 +379,51 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       };
       return el.api;
     };
+    /**
+     * Flexible connector (linker, stalk, tether) as a bead chain whose ends follow two endpoints every frame:
+     * a handle, `{ of: handle, site }`, or a world point. It sags with its slack and undulates gently.
+     */
+    const tether = (id: string, o: AnyRecord = {}) => {
+      const endpoint = (spec: any, label: string) => {
+        if (Array.isArray(spec)) { const p = vec(spec, `${id}.${label}`); return () => p; }
+        const el = resolve(spec && typeof spec === 'object' && spec.of ? spec.of : spec), site = spec && typeof spec === 'object' && spec.of && spec.site !== undefined ? siteOf(el, spec.site) : undefined;
+        return (t: number) => site ? worldSite(el, site, t).position : evaluate(el, t).position;
+      };
+      if (o.from === undefined || o.to === undefined) throw new Error(`tether(${id}) needs { from, to }: handles, { of: handle, site } or world points`);
+      const from = endpoint(o.from, 'from'), to = endpoint(o.to, 'to');
+      const beadRadius = o.radius ?? 4;
+      const rest = kit.distance(from(clock), to(clock)) / scale, lengthA = o.length ?? rest * 1.25, length = lengthA * scale;
+      // Default bead count keeps neighbouring beads touching along the slack length: a continuous chain.
+      const beads = o.beads ?? Math.max(8, Math.min(400, Math.round(lengthA / (1.1 * beadRadius))));
+      if (!(Number.isInteger(beads) && beads >= 2 && beads <= 400)) throw new Error(`tether(${id}) beads must be an integer in [2, 400]`);
+      const h = hashId(id), sway = [Math.sin(h), Math.cos(h * 1.7), Math.sin(h * 2.3)] as KVec3;
+      const quats = Array.from({ length: beads }, (_, i) => kit.qFromEuler([(h % 97 + i * 1.3) % 6.28, (i * 2.1) % 6.28, (h % 13 + i * 0.7) % 6.28]));
+      const seeds = Array.from({ length: beads }, (_, i) => (h + i * 7919) % 100000);
+      const pose = (t: number): number[] => {
+        const a = from(t), b = to(t), ab = kit.sub(b, a), d = Math.max(1e-6, kit.distance(a, b));
+        // Sag of a parabola with the remaining slack (arc ≈ d + 8h²/3d), on a slowly turning side.
+        const sag = d < length ? Math.sqrt(3 * d * (length - d) / 8) : 0;
+        const axis = kit.scale(ab, 1 / d), turn = 0.35 * Math.sin(0.4 * t + h);
+        let side = kit.normalize(kit.sub(sway, kit.scale(axis, kit.dot(sway, axis))), [0, 1, 0]);
+        side = kit.qRotate(kit.qAxisAngle(axis, turn), side);
+        const c = kit.add(kit.scale(kit.add(a, b), 0.5), kit.scale(side, 2 * sag)), out: number[] = [];
+        for (let i = 0; i < beads; i++) {
+          const u = i / (beads - 1), w = Math.sin(Math.PI * u) * (0.18 * sag + 0.6 * beadRadius * scale);
+          const p = [0, 1, 2].map(k => (1 - u) ** 2 * a[k] + 2 * u * (1 - u) * c[k] + u * u * b[k]
+            + w * Math.sin((0.9 + 0.2 * k) * t + i * (1.7 + k) + h));
+          out.push(p[0], p[1], p[2], ...quats[i], 1);
+        }
+        return out;
+      };
+      // Residue-sized beads (< 6 Å) are a small inline atom cluster; larger ones are blobs.
+      const r = beadRadius * 0.45, source = beadRadius < 6 ? { atoms: [[r, r, r, 0], [-r, -r, r, 1], [-r, r, -r, 0], [r, -r, -r, 2], [0, 0, 0, 0]] }
+        : generator('blob', { radius: beadRadius, seed: 1 + h % BLOB_VARIANTS, domains: 1, lumpiness: 0.25, elongation: 1, lods: false });
+      const props: AnyRecord = { source, colorBy: 'molecule', valueJitter: 0.1, ...(o.color ? { color: o.color } : {}), instances: { transforms: pose(clock), seeds } };
+      const el = createElement(id, 'tether', props, { ...o, position: [0, 0, 0], rotation: [0, 0, 0] }, beadRadius);
+      if (typeof s.bind !== 'function' || !s.time) throw new Error('st.tether needs s.bind and s.time');
+      s.bind(el.handle, [s.time], (t: number) => ({ instances: { transforms: pose(t), seeds } }));
+      return el.api;
+    };
     // Instance translations are element-local world units (the engine scales only atom geometry); placement is in Å.
     const toWorldInstances = (t: number[]) => t.map((v, i) => i % 8 < 3 ? v * scale : v);
     let crowdCalls = 0;
@@ -452,7 +497,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
 
     return {
       scale, look, seed,
-      structure, blob, dna, chromatin, filament, membrane, crowd, play, wait, camera,
+      structure, blob, dna, chromatin, filament, membrane, tether, crowd, play, wait, camera,
       /** Stage clock in scene seconds (advanced by st.play / st.wait). */
       now: () => clock,
       /** Re-align the stage clock if the scene cursor was advanced outside the stage. */

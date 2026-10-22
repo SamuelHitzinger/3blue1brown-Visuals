@@ -263,3 +263,29 @@ describe('multiscale molecular cinema', () => {
     expect(generateBlob({ atoms: 60000, seed: 3, lods: false }).count).toBeGreaterThan(55000);
   });
 });
+
+describe('flexible tethers', () => {
+  it('keeps a bead chain attached to two moving molecules at every seek time', async () => {
+    const { withOfflineScene } = await import('../src/core.js');
+    const source = `export default scene({ mode: '3d' }, s => { const st = molecularStage(s, { crowd: false, thermal: false });
+      const a = st.blob('a', { radius: 20, position: [0, 0, 0] }), b = st.blob('b', { radius: 20, position: [10, 0, 0] });
+      st.tether('link', { from: a, to: { of: b, site: { position: [0, 30, 0] } }, beads: 12 });
+      st.play(b.moveTo([25, 5, 0]), { duration: 2 }); });`;
+    const frames = await withOfflineScene(source, {}, sampler => Object.fromEntries([0, 0.5, 1, 2].map(t => [t, sampler.sample(t)])));
+    const ends = (t: number) => {
+      const frame = frames[t], link = frame.elements.find(e => e.id === 'link')!;
+      const tr = (link.geometry as { instances: { transforms: number[] } }).instances.transforms, n = tr.length / 8;
+      return { first: tr.slice(0, 3), last: tr.slice(8 * (n - 1), 8 * (n - 1) + 3), b: frame.elements.find(e => e.id === 'b')!.position };
+    };
+    for (const t of [0, 1, 2, 0.5]) {
+      const e = ends(t);
+      expect(Math.hypot(...e.first.map((v, k) => v - [0, 0, 0][k]))).toBeLessThan(1e-6);
+      expect(Math.hypot(...e.last.map((v, k) => v - (e.b[k] + [0, 3, 0][k])))).toBeLessThan(1e-6);
+    }
+    expect(ends(2).last[0]).toBeGreaterThan(ends(0).last[0] + 10);
+  });
+  it('rejects reactive instances that change count', async () => {
+    await expect(compile(`const m = s.atoms('m', { source: { atoms: [[0,0,0]] }, instances: { transforms: [0,0,0, 0,0,0,1, 1] } });
+      s.bind(m, [s.time], t => ({ instances: { transforms: [0,0,0, 0,0,0,1, 1, 1,0,0, 0,0,0,1, 1] } })); s.wait(1);`)).rejects.toThrow(/instance count/);
+  });
+});

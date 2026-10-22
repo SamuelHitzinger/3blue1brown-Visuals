@@ -356,6 +356,8 @@ export type ReactiveProperties = Pick<ElementStyle, 'position' | 'rotation' | 's
   material?: Material | null;
   texture?: ProceduralTexture | null;
   scalarColors?: ScalarColors | null;
+  /** Atoms: per-frame instance transforms (same count and seeds as created). */
+  instances?: AtomInstances;
 };
 export interface ReactiveBinding {
   target: string;
