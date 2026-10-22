@@ -1564,7 +1564,7 @@ export default scene({ mode: '3d' }, s => {
 - Units: positions and the camera are world units (1 = 1 nm at `scale` 0.1);
   molecular sizes, paths and sites are Å.
 - `molecularStage(s, { scale, look ('navy' default, or a look object), crowd
-  ({ density 0.15, palette, seed, species, volume, recede 0.35, falloff 0.45 } |
+  ({ density 0.12, palette, seed, species, volume, recede 0.5, falloff 0.45 } |
   false), camera ({ target, distance | height, yaw, pitch }), thermal })`. The
   crowd is created automatically before time first advances (unless you call
   `st.crowd` first), fills a soft-edged ellipsoid around everything on stage

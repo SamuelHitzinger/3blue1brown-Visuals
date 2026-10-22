@@ -600,7 +600,11 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     time: timeHandle,
     bind: (target, dependencies, callback) => {
       descendants(target.id);
-      if (!Array.isArray(dependencies) || !dependencies.length || dependencies.length > 100 || dependencies.some(c => c !== timeHandle && !reactiveHandles.has(c as SliderHandle))) throw new Error('s.bind requires reactive slider handles or s.time from this scene');
+      if (!Array.isArray(dependencies) || !dependencies.length || dependencies.length > 100) throw new Error('s.bind requires an array of 1–100 dependencies: s.time and/or reactive slider handles');
+      const bad = dependencies.findIndex(c => c !== timeHandle && !reactiveHandles.has(c as SliderHandle));
+      if (bad >= 0) throw new Error(typeof dependencies[bad] === 'number'
+        ? `s.bind dependency ${bad} is a plain number: a slider used in s.bind must be created with s.slider(id, { reactive: true, ... }); for animation over time use s.time`
+        : `s.bind dependency ${bad} is not s.time or a reactive slider handle from this scene`);
       if (typeof callback !== 'function' || callbacks.length >= 2000) throw new Error('Invalid or oversized reactive bindings');
       const siblings = callbacks.filter(c => c.target === target.id);
       for (const sibling of siblings) sibling.slot ??= callbacks.indexOf(sibling);

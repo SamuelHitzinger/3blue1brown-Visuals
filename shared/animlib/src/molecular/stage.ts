@@ -16,7 +16,7 @@ import type { KQuat, KVec3, MolecularKit, Pose } from './kit.js';
 type AnyRecord = Record<string, any>;
 export interface StageThermal { amplitude?: number /* Å */; rotation?: number /* rad */; frequency?: number /* Hz */ }
 export interface StageCrowdSpecies { shape?: 'globular' | 'elongated' | 'dimer' | 'ring' | 'fibrous'; size?: number /* Å */; color?: string; asset?: string; chains?: string[]; radius?: number /* Å, for assets */; weight?: number }
-export interface StageCrowdOptions { density?: number; palette?: string[]; seed?: number; species?: StageCrowdSpecies[]; /** 0–1 haze (default 0.35): the crowd reads as background. */ recede?: number; /** Outer fraction of the ellipsoidal volume over which the crowd thins out (default 0.45). */ falloff?: number; /** Half extents of the crowd box in world units (default: fitted around the protagonists). */ volume?: KVec3; center?: KVec3; maxPerSpecies?: number; clearance?: number /* Å margin */ }
+export interface StageCrowdOptions { density?: number; palette?: string[]; seed?: number; species?: StageCrowdSpecies[]; /** 0–1 haze (default 0.5): the crowd reads as background. */ recede?: number; /** Outer fraction of the ellipsoidal volume over which the crowd thins out (default 0.45). */ falloff?: number; /** Half extents of the crowd box in world units (default: fitted around the protagonists). */ volume?: KVec3; center?: KVec3; maxPerSpecies?: number; clearance?: number /* Å margin */ }
 export interface StageOptions {
   /** World units per Å (default 0.1: 1 world unit = 1 nm). */
   scale?: number;
@@ -432,7 +432,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const call = crowdCalls++;
       const cfg = { ...(typeof options.crowd === 'object' ? options.crowd : {}), ...o };
       const species = cfg.species ?? DEFAULT_SPECIES, palette = cfg.palette ?? DEFAULT_CROWD_PALETTE, crowdSeed = cfg.seed ?? seed;
-      const density = Math.max(0, Math.min(0.45, cfg.density ?? 0.15));
+      const density = Math.max(0, Math.min(0.45, cfg.density ?? 0.12));
       // Fit the crowd box around everything on stage (world units), unless given.
       const clear: { center: KVec3; radius: number }[] = [];
       for (const el of elements) for (const c of el.clearance()) clear.push(c);
@@ -456,7 +456,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         const color = sp.color ?? palette[i % palette.length];
         const source = sp.asset ? { asset: sp.asset, ...(sp.chains ? { chains: sp.chains } : {}) } : generator('crowd-species', { shape: sp.shape ?? 'globular', size, seed: crowdSeed * 131 + i, color });
         // clearView: instances in the live camera's sightline to its target fade away, for any camera path.
-        const props: AnyRecord = { source, colorBy: 'molecule', valueJitter: sp.asset ? 0.1 : 0, clearView: true, recede: Math.max(0, Math.min(1, cfg.recede ?? 0.35)), instances: { transforms: toWorldInstances(placed.transforms), seeds: placed.seeds } };
+        const props: AnyRecord = { source, colorBy: 'molecule', valueJitter: sp.asset ? 0.1 : 0, clearView: true, recede: Math.max(0, Math.min(1, cfg.recede ?? 0.5)), instances: { transforms: toWorldInstances(placed.transforms), seeds: placed.seeds } };
         if (sp.asset) props.color = color;
         const thermal = thermalFor(id, { amplitude: 3, rotation: 2.5 }); if (thermal) props.thermal = thermal;
         handles.push(createElement(id, 'crowd', props, { position: center }, radius, { clearance: () => [] }).api);

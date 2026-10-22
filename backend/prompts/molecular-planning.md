@@ -22,6 +22,10 @@ Name real structures by subject and research their PDB accessions; prepare them 
 - **Plan each camera interval:** for every shot, state the subject and its physical size, how large it should appear, what fills near, mid and far space (crowd, membrane, track, compartment), and which representation changes happen during the move and what stays continuous across them.
 - **Labels are sparse:** a few words naming the participant or event as it appears, placed beside it. Provenance, accession codes and representation notes stay in metadata or a brief closing credit, never as on-screen disclaimers.
 
+## Interaction
+
+In molecular cinema the narrated animation is the experience. The usual interaction is orbiting the molecular view; add direct manipulation only where moving one participant reveals the point (for example dragging a ligand toward its site), and keep it to one simple gesture unless the user asked for more.
+
 ## Accuracy
 
 Molecular claims must match the named structure, connectivity, conformation and source data. Do not invent atomic geometry for named molecules; idealized DNA and anonymous crowd molecules are acceptable and must not be presented as specific structures. Distinguish illustration (timescale compression, idealized paths) from measured trajectories. Describe representations in learner vocabulary, and teach a representation's meaning before relying on it.
