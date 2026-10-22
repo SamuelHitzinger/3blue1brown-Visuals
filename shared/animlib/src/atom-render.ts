@@ -199,6 +199,20 @@ function gatherAtoms(frame: Frame, camera: CameraState, width: number, height: n
   const clears = (e: ElementState) => !!atomsGeometry(e.geometry).clearView;
   const ordered = [...frame.elements.filter(e => e.geometry.kind === 'atoms' && !clears(e)), ...frame.elements.filter(e => e.geometry.kind === 'atoms' && clears(e))];
   const heroes: { x: number; y: number; r: number; depth: number }[] = [];
+  // Screen grid of protagonist disks (with their fade reach), built once all protagonists of this view are known.
+  const cell = Math.max(32, height / 8);
+  let heroGrid: Map<number, number[]> | undefined, heroStamp = new Int32Array(0), stamp = 0;
+  const heroCells = (): Map<number, number[]> => {
+    if (heroGrid) return heroGrid;
+    heroGrid = new Map(); heroStamp = new Int32Array(heroes.length);
+    heroes.forEach((h, k) => {
+      const reach = h.r * (0.85 + CLEAR_VIEW.feather);
+      for (let cx = Math.floor((h.x - reach) / cell); cx <= Math.floor((h.x + reach) / cell); cx++) for (let cy = Math.floor((h.y - reach) / cell); cy <= Math.floor((h.y + reach) / cell); cy++) {
+        const key = (cx & 0xffff) * 65536 + (cy & 0xffff), list = heroGrid!.get(key); if (list) list.push(k); else heroGrid!.set(key, [k]);
+      }
+    });
+    return heroGrid;
+  };
   for (const element of ordered) {
     if (element.geometry.kind !== 'atoms' || element.view !== view || element.space !== 'world') continue;
     const chain: ElementState[] = [element]; const seen = new Set([element.id]);
@@ -242,14 +256,22 @@ function gatherAtoms(frame: Frame, camera: CameraState, width: number, height: n
       if (g.clearView) {
         // Crowd yields to the camera: instances wholly in front of the target that overlap the sightline, or that
         // nearly touch the lens, fade out (they are far in front of the focal plane, so the fade reads as defocus).
+        // Every condition is feathered (screen distance and depth), so continuous camera moves never pop instances.
         const r = radius * scale, off = Math.hypot(p.x - width / 2, p.y - height / 2) - r - corridor;
-        const inFront = p.depth + radius < camera.distance;
-        if (inFront) fade = Math.min(fade, smooth01(off / (CLEAR_VIEW.feather * corridor) + 1));
-        for (const hero of heroes) if (p.depth < hero.depth) {
-          const gap = Math.hypot(p.x - hero.x, p.y - hero.y) - r - hero.r * 0.85;
-          fade = Math.min(fade, smooth01(gap / (CLEAR_VIEW.feather * hero.r) + 1));
+        const inFront = (depth: number) => smooth01((depth - p.depth) / Math.max(radius, 1e-6));
+        fade = smooth01((p.depth - radius - CLEAR_VIEW.lens * camera.distance) / (CLEAR_VIEW.lens * camera.distance));
+        fade = Math.min(fade, 1 - inFront(camera.distance) * (1 - smooth01(off / (CLEAR_VIEW.feather * corridor) + 1)));
+        if (fade > 0.002 && heroes.length) {
+          const grid = heroCells(); stamp++;
+          for (let cx = Math.floor((p.x - r) / cell); cx <= Math.floor((p.x + r) / cell) && fade > 0.002; cx++) for (let cy = Math.floor((p.y - r) / cell); cy <= Math.floor((p.y + r) / cell) && fade > 0.002; cy++) {
+            for (const k of grid.get((cx & 0xffff) * 65536 + (cy & 0xffff)) ?? []) {
+              if (heroStamp[k] === stamp) continue; heroStamp[k] = stamp;
+              const hero = heroes[k], gate = inFront(hero.depth); if (gate <= 0) continue;
+              const gap = Math.hypot(p.x - hero.x, p.y - hero.y) - r - hero.r * 0.85;
+              fade = Math.min(fade, 1 - gate * (1 - smooth01(gap / (CLEAR_VIEW.feather * hero.r) + 1)));
+            }
+          }
         }
-        fade = Math.min(fade, smooth01((p.depth - radius - CLEAR_VIEW.lens * camera.distance) / (CLEAR_VIEW.lens * camera.distance)));
         if (fade <= 0.002) continue;
       }
       // A single molecule of modest screen size is a protagonist the crowd must not cover (large bodies are scenery).

@@ -289,3 +289,40 @@ describe('flexible tethers', () => {
       s.bind(m, [s.time], t => ({ instances: { transforms: [0,0,0, 0,0,0,1, 1, 1,0,0, 0,0,0,1, 1] } })); s.wait(1);`)).rejects.toThrow(/instance count/);
   });
 });
+
+describe('round-1 review regressions', () => {
+  it('tether ends follow the rendered transform, including thermal jitter', async () => {
+    const { withOfflineScene } = await import('../src/core.js');
+    const { rotate } = await import('../src/geometry.js');
+    const source = `export default scene({ mode: '3d' }, s => { const st = molecularStage(s, { crowd: false, seed: 3 });
+      const a = st.blob('a', { radius: 20 }), b = st.blob('b', { radius: 20, position: [10, 0, 0] });
+      st.tether('link', { from: a, to: { of: b, site: { position: [0, 30, 0] } }, beads: 10 });
+      st.play(b.moveTo([25, 5, 0]), { duration: 2 }); });`;
+    await withOfflineScene(source, {}, sampler => {
+      for (const t of [0.3, 1.1, 1.9]) {
+        const f = sampler.sample(t), get = (id: string) => f.elements.find(e => e.id === id)!;
+        const tr = (get('link').geometry as { instances: { transforms: number[] } }).instances.transforms, n = tr.length / 8;
+        const a = get('a'), b = get('b'), site = rotate([0, 3, 0], b.rotation).map((v, k) => v + b.position[k]);
+        expect(Math.hypot(...[0, 1, 2].map(k => tr[k] - a.position[k]))).toBeLessThan(1e-4);
+        expect(Math.hypot(...[0, 1, 2].map(k => tr[8 * (n - 1) + k] - site[k]))).toBeLessThan(1e-4);
+      }
+    });
+  });
+  it('fades crowd instances continuously across the target depth (no popping)', async () => {
+    const at = async (z: number) => {
+      const scene = await compile(`s.atoms('crowd', { source: { atoms: [[0,0,0]] }, scale: 0.2, clearView: true, instances: { transforms: [0,0,${z}, 0,0,0,1, 1] } });
+        s.play(s.camera.animate({ yaw: 0, pitch: 0, target: [0, 0, 0], distance: 20, height: 8, perspective: 1 }), { duration: 0 });`);
+      const f = evaluateScene(scene, 0), out = collectAtomFrame(f, [{ camera: f.camera, width: 800, height: 800 }], new AtomStore(), undefined, 1)!;
+      return out.instances.length ? out.instances[15] : 0; // wiggle.w = instance scale after fading
+    };
+    const near = await at(0.37909), nearer = await at(0.37911);
+    expect(Math.abs(near - nearer)).toBeLessThan(0.01);
+  });
+  it('keeps instance seeds when a reactive update omits them', async () => {
+    const { withOfflineScene } = await import('../src/core.js');
+    await withOfflineScene(`export default scene({ mode: '3d' }, s => { const m = s.atoms('m', { source: { atoms: [[0,0,0]] }, instances: { transforms: [0,0,0, 0,0,0,1, 1], seeds: [123] } });
+      s.bind(m, [s.time], t => ({ instances: { transforms: [t,0,0, 0,0,0,1, 1] } })); s.wait(1); });`, {}, sampler => {
+      expect((sampler.sample(0.5).elements[0].geometry as { instances: { seeds?: number[] } }).instances.seeds).toEqual([123]);
+    });
+  });
+});

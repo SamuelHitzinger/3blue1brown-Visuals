@@ -92,6 +92,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       progress: Record<string, number>; sites: Record<string, Site>; clearance: () => { center: KVec3; radius: number }[];
       api: MolecularHandle; dna?: { points: KVec3[]; mode: 'catmull-rom' | 'polyline'; count: number; phase: number; up?: KVec3; frames?: any };
       filament?: { poses?: Pose[]; spec: AnyRecord; subunitRadius: number };
+      thermal?: { amplitude: number; rotation: number; frequency: number; seed: number };
       attachedTo?: Element | null;
     }
 
@@ -137,7 +138,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       if (o.opacity !== undefined) descriptor.opacity = o.opacity;
       if (o.recede !== undefined) descriptor.recede = o.recede;
       const handle = atomsFn(id, descriptor);
-      const el: Element = { id, kind, handle, base: { position, rotation: kit.qFromEuler(rotation) }, radius, segments: [], bound: false, progress: { ...(props.progress ?? {}) }, sites: {}, clearance: () => [], api: null as any, ...extra };
+      const el: Element = { id, kind, handle, base: { position, rotation: kit.qFromEuler(rotation) }, radius, segments: [], bound: false, progress: { ...(props.progress ?? {}) }, sites: {}, clearance: () => [], api: null as any, ...(props.thermal && !props.instances ? { thermal: props.thermal } : {}), ...extra };
       for (const [name, site] of Object.entries((o.sites ?? {}) as Record<string, any>)) el.sites[name] = { position: kit.scale(vec(site.position, `${id}.sites.${name}.position`), scale), normal: kit.normalize(vec(site.normal ?? [0, 1, 0], `${id}.sites.${name}.normal`)), ...(site.up ? { up: vec(site.up, `${id}.sites.${name}.up`) } : {}) };
       if (!extra.clearance) el.clearance = () => { const p = evaluate(el, clock).position; return [{ center: p, radius: radius * scale }]; };
       el.api = makeApi(el);
@@ -405,9 +406,14 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         // Long static track: one centred subunit drawn at every helical pose (same placement as the assembly).
         if (!(Number.isInteger(count) && count >= 1 && count <= 20000)) throw new Error(`filament(${id}) instanced count must be 1–20000`);
         if (o.assembled !== undefined || params.palette !== undefined) throw new Error(`filament(${id}) instanced is static and single-source: drop assembled/palette (tint an asset subunit with chainColors)`);
+        // The subunit is validated by its generator; the helix options are checked here (no generator sees them).
+        const unknown = Object.keys(params).find(k => !['subunit', 'count', 'rise', 'twist', 'radius', 'axis', 'curve', 'subunitRotation', 'phase', 'seed'].includes(k));
+        if (unknown) throw new Error(`filament(${id}) instanced does not take "${unknown}"`);
+        const range = (v: any, lo: number, hi: number, name: string) => { if (v !== undefined && !(typeof v === 'number' && v >= lo && v <= hi)) throw new Error(`filament(${id}).${name} must be a number in [${lo}, ${hi}]`); };
+        range(params.rise, 0.5, 200, 'rise'); range(params.twist, -360, 360, 'twist'); range(params.radius, 0, 500, 'radius'); range(params.phase, -36000, 36000, 'phase');
         const transforms: number[] = [];
         for (const pose of kit.helicalPoses(spec as any)) transforms.push(pose.position[0] * scale, pose.position[1] * scale, pose.position[2] * scale, ...pose.rotation, 1);
-        const sub: AnyRecord = { seed: hashId(id) % 100000, ...(params.subunit ? { subunit: params.subunit } : {}) };
+        const sub: AnyRecord = { seed: params.seed ?? hashId(id) % 100000, ...(params.subunit ? { subunit: params.subunit } : {}) };
         if (o.chainColors) sub.chainColors = o.chainColors;
         if (o.color) sub.color = o.color;
         props = { source: generator('subunit', sub), colorBy: 'molecule', valueJitter: 0, instances: { transforms }, wiggle: o.wiggle ?? { amplitude: 0.25, frequency: 0.1, speed: 0.5 } };
@@ -451,7 +457,13 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const endpoint = (spec: any, label: string) => {
         if (Array.isArray(spec)) { const p = vec(spec, `${id}.${label}`); return () => p; }
         const el = resolve(spec && typeof spec === 'object' && spec.of ? spec.of : spec), site = spec && typeof spec === 'object' && spec.of && spec.site !== undefined ? siteOf(el, spec.site) : undefined;
-        return (t: number) => site ? worldSite(el, site, t).position : evaluate(el, t).position;
+        // The rendered transform: choreography pose plus the engine's thermal jitter (Euler offset, then translation).
+        return (t: number) => {
+          const p = evaluate(el, t), local = site ? site.position : [0, 0, 0] as KVec3;
+          if (!el.thermal) return kit.add(p.position, kit.qRotate(p.rotation, local));
+          const j = kit.thermalOffset(el.thermal, t), e = kit.qToEuler(p.rotation);
+          return kit.add(kit.add(p.position, j.translation), kit.qRotate(kit.qFromEuler([e[0] + j.rotation[0], e[1] + j.rotation[1], e[2] + j.rotation[2]]), local));
+        };
       };
       if (o.from === undefined || o.to === undefined) throw new Error(`tether(${id}) needs { from, to }: handles, { of: handle, site } or world points`);
       const from = endpoint(o.from, 'from'), to = endpoint(o.to, 'to');

@@ -140,6 +140,11 @@ describe('molecular stage facade', () => {
     expect(t.length).toBe(30 * 8);
     for (let u = 0; u < 30; u++) for (let k = 0; k < 3; k++) expect(t[8 * u + k]).toBeCloseTo(poses[u].position[k] * 0.1, 6);
     expect(() => st.filament('bad', { instanced: true, assembled: 2 })).toThrow(/static/);
+    expect(() => st.filament('typo', { instanced: true, riise: 3 })).toThrow(/riise/);
+    expect(() => st.filament('neg', { instanced: true, rise: -1 })).toThrow(/rise/);
+    st.filament('s1', { instanced: true, seed: 1 }); st.filament('s2', { instanced: true, seed: 2 });
+    const seedOf = (id: string) => m.atoms.find(a => a.id === id)!.props.source.params.seed;
+    expect([seedOf('s1'), seedOf('s2')]).toEqual([1, 2]);
   });
 
   it('docks continuously onto a DNA site, rides along, and releases', () => {

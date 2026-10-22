@@ -314,8 +314,21 @@ export function createMolecularKit() {
     const spin = qAxisAngle(normalize([hash01(seed, 21) - 0.5, hash01(seed, 22) - 0.5, hash01(seed, 23) - 0.5], [0, 1, 0]), (0.9 + hash01(seed, 24)) * (1 - smoother(clamp01(f / 0.85))));
     return { position: p, rotation: qMul(spin, rest.rotation) };
   };
+  // Mirror of the engine's thermal.ts (same hashes and octaves), so the facade can follow rendered poses exactly.
+  const thermalPhase = (seed: number, channel: number, octave: number) => {
+    let h = Math.imul((seed | 0) ^ 0x27d4eb2d, 0x165667b1) ^ Math.imul(channel + 1, 0x9e3779b1) ^ Math.imul(octave + 7, 0x85ebca77);
+    h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d); h = Math.imul(h ^ (h >>> 12), 0x297a2d39);
+    return ((h ^ (h >>> 15)) >>> 0) / 4294967296;
+  };
+  const thermalNoise = (time: number, frequency: number, seed: number, channel: number) => {
+    const fr = (x: number) => x - Math.floor(x), x = time * frequency * (0.8 + 0.4 * thermalPhase(seed, channel, 9));
+    return 0.5 * Math.sin(2 * Math.PI * fr(x + thermalPhase(seed, channel, 0))) + 0.3 * Math.sin(2 * Math.PI * fr(2.13 * x + thermalPhase(seed, channel, 1))) + 0.2 * Math.sin(2 * Math.PI * fr(4.37 * x + thermalPhase(seed, channel, 2)));
+  };
+  const thermalOffset = (t: { amplitude: number; rotation: number; frequency: number; seed: number }, time: number) => ({
+    translation: [0, 1, 2].map(c => t.amplitude * thermalNoise(time, t.frequency, t.seed, c)) as KVec3,
+    rotation: [3, 4, 5].map(c => t.rotation * thermalNoise(time, t.frequency, t.seed, c)) as KVec3 });
   return {
-    DEG, add, sub, scale, dot, cross, length, normalize, lerp, distance, perpendicular,
+    DEG, add, sub, scale, dot, cross, length, normalize, lerp, distance, perpendicular, thermalOffset,
     qIdentity, qAxisAngle, qMul, qConj, qNormalize, qRotate, qSlerp, qFromBasis, qFromEuler, qToEuler, eulerNear,
     rng, hash01, clamp01, smooth, smoother, drift,
     polyline, pointAt, frames, placeCrowd, helicalPoses, arrivalPose,

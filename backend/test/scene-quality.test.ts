@@ -118,3 +118,8 @@ test('atoms may fade but not hold a partial (dithered) opacity; recede pushes th
   const receded = await make(`s.play(m.animate({recede:.7}),{duration:1});s.wait(3);`);
   expect(() => validateSceneQuality(receded)).not.toThrow();
 });
+
+test('time-reactive atom opacity is judged by the live program, not frozen snapshots', async () => {
+  const compiled = await compileSource(`export default scene({mode:'3d',orbit:false},s=>{const m=s.atoms('m',{source:{atoms:[[0,0,0]]}});s.bind(m,[s.time],t=>({opacity:Math.min(1,.5+.5*t)}));s.wait(3);});`);
+  expect(() => validateSceneQuality(compiled)).not.toThrow();
+});

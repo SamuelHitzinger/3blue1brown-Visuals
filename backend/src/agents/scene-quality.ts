@@ -65,6 +65,8 @@ function validateTextReplacements(scene: CompiledScene): void {
  * longer than a second must use `recede` (haze) instead. Inherited group opacity counts. */
 function validateHeldAtomOpacity(scene: CompiledScene): void {
   if (![...scene.initial, ...scene.lifecycle.flatMap(event => event.elements ?? [])].some(element => element.geometry.kind === 'atoms')) return;
+  // Reactive-owned opacity is frozen in compiled frames (callbacks run in the live program), so it is not judged here.
+  const reactive = new Set((scene.reactiveBindings ?? []).filter(b => Object.hasOwn(b.properties, 'opacity')).map(b => b.target));
   const step = .25, runs = new Map<string, { start: number; value: number }>();
   for (let t = 0; t <= scene.duration + 1e-9; t += step) {
     const frame = evaluateScene(scene, Math.min(t, scene.duration));
@@ -74,8 +76,9 @@ function validateHeldAtomOpacity(scene: CompiledScene): void {
     for (const element of frame.elements) {
       if (element.geometry.kind !== 'atoms') continue;
       seen.add(element.id);
-      let opacity = element.opacity, parent = parents.get(element.id);
-      for (const visited = new Set([element.id]); parent && !visited.has(parent); parent = parents.get(parent)) { visited.add(parent); opacity *= elements.get(parent)?.opacity ?? 1; }
+      let opacity = element.opacity, parent = parents.get(element.id), dynamic = reactive.has(element.id);
+      for (const visited = new Set([element.id]); parent && !visited.has(parent); parent = parents.get(parent)) { visited.add(parent); dynamic ||= reactive.has(parent); opacity *= elements.get(parent)?.opacity ?? 1; }
+      if (dynamic) continue;
       const run = runs.get(element.id);
       if (opacity <= .05 || opacity >= .95) { runs.delete(element.id); continue; }
       if (!run || Math.abs(run.value - opacity) > .02) { runs.set(element.id, { start: t, value: opacity }); continue; }

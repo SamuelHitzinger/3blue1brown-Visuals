@@ -130,7 +130,12 @@ export function applyReactiveProperties(element: ElementState, properties: React
   // Moving vertices invalidates authored normals unless this patch replaces them.
   if (properties.vertices !== undefined) delete element.geometry.normals;
   for (const [key, value] of Object.entries(properties)) {
-    if (['vertices', 'normals', 'material', 'texture', 'scalarColors', 'points', 'instances'].includes(key)) {
+    if (key === 'instances') {
+      // Seeds are identity (thermal/wiggle phase): a transforms-only update keeps them.
+      const seeds = (element.geometry as { instances?: { seeds?: number[] } }).instances?.seeds, next = structuredClone(value) as { transforms: number[]; seeds?: number[] };
+      Object.assign(element.geometry, { instances: { ...next, ...(next.seeds === undefined && seeds ? { seeds } : {}) } });
+    }
+    else if (['vertices', 'normals', 'material', 'texture', 'scalarColors', 'points'].includes(key)) {
       if (value === null) delete (element.geometry as unknown as Record<string, unknown>)[key];
       else Object.assign(element.geometry, { [key]: structuredClone(value) });
     }
