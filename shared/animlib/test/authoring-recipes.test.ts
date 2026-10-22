@@ -1,6 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { withOfflineScene } from '../src/offline-sampling.js';
+import { createAssetRegistry } from '../src/asset-registry.js';
+import { encodeAATM } from './atoms-fixture.js';
+
+// Stand-in for the documented `example-protein` atoms asset.
+const exampleAtoms = createAssetRegistry([{ id: 'example-protein', kind: 'atoms', version: 1,
+  bytes: encodeAATM(Array.from({ length: 120 }, (_, i) => ({ position: [Math.cos(i) * 12, (i % 12) - 6, Math.sin(i) * 12] as [number, number, number] }))) }]);
 
 // Only these explicitly marked examples promise standalone scene execution.
 // Host preparation examples have separate inputs and must not enter the sandbox.
@@ -35,6 +41,6 @@ describe('standalone reference recipes', () => {
       for (let index = times.length - 1; index >= 0; index--) {
         expect(sampler.sample(times[index])).toEqual(frames[index]);
       }
-    });
+    }, { modelAssets: await exampleAtoms });
   }, 20_000);
 });

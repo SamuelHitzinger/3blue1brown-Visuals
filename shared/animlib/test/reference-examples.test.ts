@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { compileSource, evaluateScene } from '../src/core.js';
 import type { CompiledScene, Frame, ModelMetadata } from '../src/types.js';
+import { createAssetRegistry } from '../src/asset-registry.js';
+import { encodeAATM } from './atoms-fixture.js';
 
 // The reference must not drift from the engine:
 // - every complete example (`export default scene(`) compiles; it is a `js scene`
@@ -57,9 +59,15 @@ const models: Record<string, ModelMetadata> = { 'published-model-id': { version:
     { id: 'node-1', name: 'Panel', parent: 'node-0', position: [0, 0, 0], primitives: [1] }],
   primitives: [{ bounds: box, triangles: 12 }, { bounds: box, triangles: 12 }] } };
 
+// Stand-in atoms asset for the documented `example-protein` (a small globular chain A).
+const atoms = createAssetRegistry([{ id: 'example-protein', kind: 'atoms', version: 1, bytes: encodeAATM(Array.from({ length: 240 }, (_, i) => {
+  const z = 1 - 2 * (i + 0.5) / 240, r = 18 * Math.cbrt((i % 7 + 1) / 7), a = i * 2.39996;
+  return { position: [r * Math.sqrt(1 - z * z) * Math.cos(a), r * z, r * Math.sqrt(1 - z * z) * Math.sin(a)] as [number, number, number], element: i % 3 };
+})) }]);
 async function compile(name: string, source: string, previous?: Frame): Promise<CompiledScene> {
   try {
-    return await compileSource(source, previous ? { previous, models } : { models });
+    const assetCatalog = (await atoms).catalog;
+    return await compileSource(source, previous ? { previous, models, assetCatalog } : { models, assetCatalog });
   } catch (error) {
     throw new Error(`${name} failed to compile: ${(error as Error).message}`);
   }

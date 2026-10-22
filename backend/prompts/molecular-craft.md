@@ -1,6 +1,14 @@
 # Molecular scene craft
 
-Build molecular scenes as molecular cinema with `molecularStage` (reference §14.10) and atomic spacefill (§14.9). Where the plan calls for real molecules or cellular bodies, smooth schematic stand-ins (ladders, thin traces, plain spheres, tubes or surfaces) are wrong.
+Build molecular scenes as molecular cinema with `molecularStage` (reference §14.10) and atomic spacefill (§14.9). Where the plan calls for real molecules or cellular bodies, smooth schematic stand-ins (ladders, thin traces, plain spheres, tubes or surfaces) are wrong. Start from the §14.10 example's structure.
+
+## Rules (each one prevents a common rejection)
+
+1. `scene({ mode: '3d', orbit: false, audio, end }, s => …)` with everything built on `s`: no `s.view`, unless the plan asks the viewer to explore.
+2. One stage clock: advance time only with `st.play` and `st.wait`, start each action at its narration word (`st.wait(__narration.start(id) - st.now())`), and finish with `st.wait(__narration.durationSec - st.now())`.
+3. Keep the stage defaults: crowd, thermal motion and look. Populations are `st.crowd`, never hand-placed molecules.
+4. All on-screen words are `st.label(text, { for: handle })`: one at a time, a few words each. No titles, sequence letters, rulers or diagram overlays.
+5. Only planned interactions (usually none). Carried entities come from `s.previous.get(id)`; the host keeps and retires plan entities at the end.
 
 ## Build
 
@@ -19,7 +27,7 @@ Build molecular scenes as molecular cinema with `molecularStage` (reference §14
 - **Pushing things back:** to de-emphasize a molecule, animate `recede` (0–1). Atoms fade by dithering, so use `opacity` only to fade fully in or out; a held partial opacity is rejected.
 - **Camera:** frame by distance (`st.camera.focus(h, { distance })`; the stage derives the visible height through one lens) or by `height`. With raw `s.camera.path` keys, set `height` with `distance` (height ≈ 0.36 × distance). Move continuously and gently: establish location wide, push in to the focal event, and pull back to show the consequence. Cross scales with one continuous move, not cuts. At every scale, put something real in view: a membrane, track or compartment wide; molecules close.
 - **Motion:** participants approach, orient, dock and settle (`h.approach`, `h.dock`), then release or carry on. Keep the stage's gentle thermal motion on: tethers and domains follow it exactly. Stage one focal event at a time, and hold each result before the next.
-- **Labels:** a few words with `glow: true`, beside the referent, appearing as the narration names it and leaving afterwards. No disclaimers, accession codes, representation notes or gesture hints on screen.
+- **Labels:** `st.label` as the narration names the referent (it fades out when the next label starts or after `hold`). No disclaimers, accession codes, representation notes or gesture hints on screen.
 
 ## Check
 

@@ -630,6 +630,36 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       return handles;
     };
 
+    // ---------------- labels ----------------
+    // One stage label at a time: each is a constant-size screen caption attached beside its referent. A new label
+    // starts only after the previous one has faded out, so stage labels never overlap. Opacity is a pure function
+    // of time (a binding), so fades never stretch or split the choreography.
+    const LABEL_FADE = 0.4, LABEL_SIDES: Record<string, [number, number]> = { up: [0, 1], down: [0, -1], left: [-1, 0], right: [1, 0] };
+    const labels: { start: number; end: number }[] = [];
+    let labelCount = 0;
+    const label = (text: string, o: AnyRecord = {}) => {
+      if (typeof text !== 'string' || !text.trim() || text.length > 48) throw new Error('st.label(text, { for }) needs a few words (1–48 characters)');
+      const side = o.side ?? 'up';
+      if (!LABEL_SIDES[side]) throw new Error(`st.label side must be one of ${Object.keys(LABEL_SIDES).join(', ')}`);
+      const target = o.for !== undefined ? resolve(o.for) : undefined;
+      if (typeof s.text !== 'function' || typeof s.bind !== 'function' || !s.time) throw new Error('st.label needs s.text, s.bind and s.time');
+      const previous = labels[labels.length - 1], start = previous && previous.end > clock - LABEL_FADE ? Math.max(clock, previous.start + LABEL_FADE) + LABEL_FADE : clock;
+      // The previous label finishes fading out by the time this one starts fading in.
+      if (previous && previous.end > start - LABEL_FADE) previous.end = Math.max(previous.start + LABEL_FADE, start - LABEL_FADE);
+      const entry = { start, end: start + LABEL_FADE + (o.hold ?? 3) };
+      labels.push(entry);
+      const id = o.id ?? `label-${++labelCount}`;
+      // World billboard drawn over the molecules, sized for the framing the stage knows (≈ 3% of the visible height),
+      // else for its referent; it rides beside the referent through an engine attachment.
+      const r = (target?.radius ?? 30) * scale, size = o.fontSize ?? Math.max(0.05, cameraHeight !== undefined ? cameraHeight * 0.032 : r * 0.45);
+      const handle = s.text(id, { text: text.trim(), fontSize: size, billboard: true, labelOcclusion: 'overlay', glow: true, opacity: 0, ...(o.color ? { fill: o.color } : {}) });
+      const [dx, dy] = LABEL_SIDES[side], gap = r * 1.15 + size;
+      if (target) s.attach(handle, target.handle, { offset: [dx * gap * 1.6, dy * gap, 0] });
+      const ramp = (x: number) => Math.max(0, Math.min(1, x / LABEL_FADE));
+      s.bind(handle, [s.time], (t: number) => ({ opacity: Math.min(ramp(t - entry.start), ramp(entry.end + LABEL_FADE - t)) }));
+      return { id, element: handle, __stageLabel: true, hide: () => { entry.end = Math.max(entry.start + LABEL_FADE, Math.min(entry.end, clock)); } };
+    };
+
     // ---------------- time ----------------
     const advanceGuard = () => { if (!crowdDone) crowd(); };
     const play = (items: any, timing: { duration: number; ease?: string }) => {
@@ -637,7 +667,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       advanceGuard();
       const list = Array.isArray(items) ? items : [items];
       const engine: any[] = [], motions: any[] = [];
-      for (const item of list) (item && item.__molecularMotion ? motions : engine).push(item);
+      for (const item of list) if (!(item && item.__stageLabel)) (item && item.__molecularMotion ? motions : engine).push(item);
       for (const item of engine) { progressLog.get(item)?.(clock, timing); progressLog.delete(item); }
       const seen = new Set<string>();
       for (const m of motions) { if (seen.has(m.element)) throw new Error(`${m.element} has two motions in one play()`); seen.add(m.element); m.register(clock, timing.duration); }
@@ -650,21 +680,24 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     const cameraTarget = (target: any): KVec3 => Array.isArray(target) ? vec(target, 'camera target') : evaluate(resolve(target), clock).position;
     // The engine frames by visible height at the target; distance only sets perspective. The stage couples them
     // through one ~20° lens so a distance alone zooms, and a height alone keeps natural perspective.
+    // Framing the stage knows (initial camera, st.camera.focus); labels size themselves from it.
+    let cameraHeight: number | undefined;
+    const trackHeight = (o: AnyRecord): AnyRecord => { if (typeof o.height === 'number') cameraHeight = o.height; return o; };
     const lens = (o: AnyRecord): AnyRecord => o.distance !== undefined && o.height === undefined ? { distance: o.distance, height: o.distance * LENS }
       : o.height !== undefined && o.distance === undefined ? { distance: o.height / LENS, height: o.height }
       : { ...(o.distance !== undefined ? { distance: o.distance } : {}), ...(o.height !== undefined ? { height: o.height } : {}) };
     const camera = {
       /** Engine camera action framing a handle or point. */
-      focus: (target: any, o: AnyRecord = {}) => s.camera.animate({ target: cameraTarget(target), ...lens(o), ...(o.yaw !== undefined ? { yaw: o.yaw } : {}), ...(o.pitch !== undefined ? { pitch: o.pitch } : {}), perspective: 1 }),
+      focus: (target: any, o: AnyRecord = {}) => s.camera.animate({ target: cameraTarget(target), ...trackHeight(lens(o)), ...(o.yaw !== undefined ? { yaw: o.yaw } : {}), ...(o.pitch !== undefined ? { pitch: o.pitch } : {}), perspective: 1 }),
     };
     if (options.camera) {
       const c = options.camera;
-      s.play(s.camera.animate({ target: c.target ? cameraTarget(c.target) : [0, 0, 0], ...lens(c.distance === undefined && c.height === undefined ? { distance: 40 } : c), yaw: c.yaw ?? 0.5, pitch: c.pitch ?? 0.2, perspective: 1 }), { duration: 0 });
+      s.play(s.camera.animate({ target: c.target ? cameraTarget(c.target) : [0, 0, 0], ...trackHeight(lens(c.distance === undefined && c.height === undefined ? { distance: 40 } : c)), yaw: c.yaw ?? 0.5, pitch: c.pitch ?? 0.2, perspective: 1 }), { duration: 0 });
     }
 
     return {
       scale, look, seed,
-      structure, domains, blob, dna, chromatin, filament, membrane, tether, crowd, play, wait, camera,
+      structure, domains, blob, dna, chromatin, filament, membrane, tether, crowd, label, play, wait, camera,
       /** Stage clock in scene seconds (advanced by st.play / st.wait). */
       now: () => clock,
       /** Re-align the stage clock if the scene cursor was advanced outside the stage. */

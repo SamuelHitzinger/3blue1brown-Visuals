@@ -28,8 +28,14 @@ import type { ScenePreviewRenderer } from './scene-preview.js';
 
 const referencePath = new URL('../../../shared/animlib/docs/reference.md', import.meta.url);
 let referenceSource: Promise<string> | undefined;
-const reference = (familyIds: readonly string[]) =>
-  (referenceSource ??= readFile(referencePath, 'utf8')).then(source => buildAuthoringReference(source, { familyIds }));
+const reference = (familyIds: readonly string[], omitSections: readonly string[] = []) =>
+  (referenceSource ??= readFile(referencePath, 'utf8')).then(source => buildAuthoringReference(source, { familyIds, omitSections }));
+/** Cinematic molecular scenes: no legacy schematic molecule APIs, mesh/material recipes or domain recipes; controls,
+ * dragging, behaviors and independent views only when the scene plans an interaction. */
+export function molecularReferenceOmissions(interactive: boolean): string[] {
+  return ['11.1', '11.2', '11.3', '11.4', '11.5', '11.6', '12', '14.1', '14.2', '14.3', '14.4', '14.5', '14.6',
+    ...(interactive ? [] : ['9.1', '9.4', '10', '11.9'])];
+}
 
 export function sceneSource(output: string): string {
   const fenced = /^```(?:js|javascript)?\s*\n([\s\S]*?)\n```$/.exec(output.trim());
@@ -106,7 +112,8 @@ export function createPiGenerator(runner: AgentRunner, narration: NarrationServi
       // The prompt carries a compact inherited frame; the exact frame stays host-side (validation, rendering, s.previous).
       const sceneInput = () => ({ ...packet, previousFrame: compactFrame(previousFrame), visualReferences, modelAssets: models.metadata(), modelAssetContext: models.context(), modelCatalog });
       const scenePrompt = () => `Implement this scene from the authoritative narration packet and lesson plan:\n${JSON.stringify(sceneInput())}`;
-      const [apiReference, craft, molecularCraft] = await Promise.all([reference(visualReferences.familyIds),
+      const omitted = molecular ? molecularReferenceOmissions(!!planning.current?.interactions?.length) : [];
+      const [apiReference, craft, molecularCraft] = await Promise.all([reference(visualReferences.familyIds, omitted),
         loadPrompt('scene-craft'), molecular ? loadPrompt('molecular-craft') : '']);
       const reviewDirectory = join(directory, 'scene-inspection', `${index}-${crypto.randomUUID()}`);
       let inspectionNumber = 0;

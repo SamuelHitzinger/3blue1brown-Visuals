@@ -1557,16 +1557,16 @@ export default scene({ mode: '3d', look: 'cinematic' }, s => {
 surroundings, thermal motion, and choreographed approach, docking and assembly.
 
 ```js scene
-export default scene({ mode: '3d' }, s => {
-  const st = molecularStage(s, { scale: 0.1, camera: { distance: 22, yaw: 0.3, pitch: 0.15 } });
-  const dna = st.dna('dna', { path: [[-140, 0, 0], [0, 12, -10], [140, 0, 0]], basePairs: 80,
-    segments: [{ from: 36, to: 48, state: 'open' }] });
-  const enzyme = st.blob('enzyme', { radius: 28, seed: 4, color: Color.PURPLE, position: [6, 9, 5] });
-  s.text('label', { text: 'Opening the helix', glow: true, position: [0, 4, 0], billboard: true, opacity: 0 });
-  st.play([enzyme.approach(dna, { gap: 6 })], { duration: 2 });
-  st.play([enzyme.dock(dna, { site: { basePair: 42, groove: 'major' } })], { duration: 1.5 });
-  st.play([dna.open(1)], { duration: 2 });
-  st.wait(1);
+export default scene({ mode: '3d', orbit: false }, s => {
+  // Stage: cinematic look, crowd and thermal motion are defaults; keep them.
+  const st = molecularStage(s, { camera: { target: [0, 2, 0], distance: 60, yaw: 0.35, pitch: 0.15 } });
+  // Real molecules: the asset id publish_model returned (representation "atoms").
+  const pol = st.structure('polymerase', { asset: 'example-protein', color: Color.TEAL, position: [-14, 8, 0] });
+  const dna = st.dna('dna', { basePairs: 60, segments: [{ from: 10, to: 50, state: 'single', fill: {} }] });
+  st.label('DNA polymerase', { for: pol });              // one label at a time, beside its referent
+  st.play([pol.moveTo(dna.front().position), st.camera.focus(dna.front().position, { distance: 30 })], { duration: 2 });
+  st.play([dna.fill(1), dna.carry(pol, { offset: 18 })], { duration: 6, ease: 'linear' });
+  st.wait(10 - st.now());                                // real scenes: __narration.durationSec - st.now()
 });
 ```
 
@@ -1630,6 +1630,10 @@ export default scene({ mode: '3d' }, s => {
     (a handle, `{ of: handle, site }`, or a world point) every frame, sagging
     with its slack. Move connected handles with stage actions, not raw
     `animate({ position })`.
+  - `st.label(text, { for: handle, side ('up' | 'down' | 'left' | 'right'), hold
+    (s, 3) })` — the labeling path for molecular scenes: a few glowing words beside
+    the referent from now on; one label at a time (the previous one fades out
+    first); `label.hide()` ends it early.
   - `st.crowd({ center, volume, density, species, recede, falloff })` — a crowd
     region (instanced); call once per region (around the action, along a track,
     near a membrane). Never loop out individual background molecules.
@@ -1660,17 +1664,6 @@ export default scene({ mode: '3d' }, s => {
   (latest requested value, or at scene time `t`),
   `filament.subunit(i)`, `st.camera.focus(h, { distance, yaw, pitch })`.
 
-```js scene
-export default scene({ mode: '3d' }, s => {
-  const st = molecularStage(s, { scale: 0.1, camera: { distance: 26, yaw: 0.4, pitch: 0.2 } });
-  // A gapped duplex: strand 2 is missing over bp 12–68 and is copied 5'→3' (from bp 68 down).
-  const dna = st.dna('dna', { basePairs: 80, segments: [{ from: 12, to: 68, state: 'single', fill: {} }] });
-  const pol = st.blob('enzyme', { radius: 26, seed: 3, color: Color.TEAL, position: [0, 6, 0] });
-  st.play(pol.moveTo(dna.front().position), { duration: 1.5 });
-  st.play([dna.fill(1), dna.carry(pol, { offset: 14 })], { duration: 6, ease: 'linear' });
-  st.wait(1);
-});
-```
 - `recede`/`opacity` pass through every helper (`h.animate({ recede })`).
 - Handles work wherever the engine expects an element (`s.group`, `s.keep`,
   `attach`, `pin`, behaviors …); pass the handle, never a string.

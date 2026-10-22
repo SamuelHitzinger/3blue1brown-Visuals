@@ -366,3 +366,22 @@ describe('host scene contract and handle collections', () => {
     expect(ids).toEqual(expect.arrayContaining(['a', 'b', 'g'])); expect(ids).not.toContain('c');
   });
 });
+
+describe('stage labels', () => {
+  it('shows one label at a time, fading out before the next fades in', async () => {
+    const { withOfflineScene } = await import('../src/core.js');
+    const source = `export default scene({ mode: '3d', orbit: false }, s => { const st = molecularStage(s, { crowd: false, thermal: false });
+      const a = st.blob('a', { radius: 20 }), b = st.blob('b', { radius: 20, position: [8, 0, 0] });
+      st.label('First', { for: a }); st.wait(1); st.label('Second', { for: b, side: 'right' }); st.play(b.moveTo([10, 2, 0]), { duration: 2 }); st.wait(4); });`;
+    await withOfflineScene(source, {}, sampler => {
+      let sawFirst = false, sawSecond = false;
+      for (let t = 0; t <= 7; t += 0.05) {
+        const f = sampler.sample(t), op = (id: string) => f.elements.find(e => e.id === id)?.opacity ?? 0;
+        expect(Math.min(op('label-1'), op('label-2'))).toBeLessThan(1e-6);
+        sawFirst ||= op('label-1') > 0.99; sawSecond ||= op('label-2') > 0.99;
+      }
+      expect(sawFirst && sawSecond).toBe(true);
+      expect(sampler.sample(7).elements.find(e => e.id === 'label-2')!.opacity).toBe(0);
+    });
+  });
+});

@@ -25,7 +25,7 @@ Name real structures by subject and research their PDB accessions; prepare them 
 
 ## Interaction
 
-In molecular cinema the narrated animation is the experience. The usual interaction is orbiting the molecular view; add direct manipulation only where moving one participant reveals the point (for example dragging a ligand toward its site), and keep it to one simple gesture unless the user asked for more.
+Molecular cinema is a narrated film: plan no controls, drags or orbit views unless the user asked to explore. If they did, plan one simple gesture on one participant (for example dragging a ligand toward its site).
 
 ## Accuracy
 

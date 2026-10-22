@@ -141,10 +141,18 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     }
     if (used.size + planned.size > 2000) throw new Error("Scene element limit exceeded (2000)");
   };
+  /** Handles in a possibly nested array (e.g. the handles st.crowd returns); holes are rejected, never skipped. */
+  const handleList = (items: unknown, message: string, depth = 0): ElementHandle[] => {
+    if (!Array.isArray(items) || depth > 4) throw new Error(message);
+    const out: ElementHandle[] = [];
+    for (let i = 0; i < items.length; i++) {
+      if (!(i in items)) throw new Error(message);
+      if (Array.isArray(items[i])) out.push(...handleList(items[i], message, depth + 1)); else out.push(items[i] as ElementHandle);
+    }
+    return out;
+  };
   const validateGroup = (children: readonly ElementHandle[], newIds: readonly string[] = []): string[] => {
-    // Nested arrays of handles (e.g. the handles st.crowd returns) are flattened.
-    if (!Array.isArray(children)) throw new Error("Groups require an array of handles from this scene");
-    const childIds = Array.from((children as readonly unknown[]).flat(4) as ElementHandle[], raw => {
+    const childIds = Array.from(handleList(children, "Groups require handles from this scene"), raw => {
       const child = asHandle(raw);
       if (!child || elementHandles.get(child) !== child.id) throw new Error("Groups require handles from this scene");
       return child.id;
@@ -593,14 +601,14 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     },
     wait: seconds => { finite(seconds, "wait"); if (seconds < 0) throw new Error("Wait must be nonnegative"); cursor += seconds; if (cursor > 86400) throw new Error("Scene duration limit exceeded (24 hours)"); },
     keep: element => {
-      if (Array.isArray(element)) { for (const item of (element as unknown[]).flat(4)) context.keep(item as ElementHandle); return; }
+      if (Array.isArray(element)) { for (const item of handleList(element, "s.keep requires handles from this scene")) context.keep(item); return; }
       element = asHandle(element);
       const ids = descendants(element.id);
       for (const id of ids) { states.get(id)!.persistent = true; delete states.get(id)!.transient; }
       lifecycle.push({ time: cursor, type: "keep", ids });
     },
     remove: element => {
-      if (Array.isArray(element)) { for (const item of (element as unknown[]).flat(4)) context.remove(item as ElementHandle); return; }
+      if (Array.isArray(element)) { for (const item of handleList(element, "s.remove requires handles from this scene")) context.remove(item); return; }
       element = asHandle(element);
       const ids = descendants(element.id);
       for (const id of ids) states.delete(id);

@@ -870,7 +870,7 @@
           "dimension": "3d",
           "sourceURL": "https://www.youtube.com/watch?v=yZ2aY5lxEGE&t=15s",
           "timestampSec": 15,
-          "purpose": "Remove environment when tracing one object is central; use sequence color continuity. Highlight local interaction candidates while retaining whole-chain identity. Keep colors and object identity stable across unfolding/folding states.",
+          "purpose": "Thin and recede the surroundings (lower crowd density, recede) when tracing one object is central, never remove them; use sequence color continuity. Highlight local interaction candidates while retaining whole-chain identity. Keep colors and object identity stable across unfolding/folding states.",
           "observed": "Extended multicolored molecular chain arranged against empty black background.",
           "limitations": [
             "Do not equate visual realism with explanation. Establish each actor, interaction and consequence before adding detail.",
@@ -895,7 +895,7 @@
           "dimension": "3d",
           "sourceURL": "https://www.youtube.com/watch?v=yZ2aY5lxEGE&t=60s",
           "timestampSec": 60,
-          "purpose": "Remove environment when tracing one object is central; use sequence color continuity. Highlight local interaction candidates while retaining whole-chain identity. Keep colors and object identity stable across unfolding/folding states.",
+          "purpose": "Thin and recede the surroundings (lower crowd density, recede) when tracing one object is central, never remove them; use sequence color continuity. Highlight local interaction candidates while retaining whole-chain identity. Keep colors and object identity stable across unfolding/folding states.",
           "observed": "Chain becomes more compact and three-dimensional; rainbow progression still identifies corresponding sections.",
           "limitations": [
             "Do not equate visual realism with explanation. Establish each actor, interaction and consequence before adding detail.",

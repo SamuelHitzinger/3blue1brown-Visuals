@@ -131,3 +131,15 @@ test('hand-built instanced populations are steered to st.crowd', async () => {
   const ok = await compileSource(`export default scene({mode:'3d',orbit:false},s=>{s.atoms('pop',{source:{atoms:[[0,0,0]]},clearView:true,instances:{transforms:[${many}]}});s.wait(1);});`);
   expect(() => validateSceneQuality(ok)).not.toThrow();
 });
+
+test('the canonical molecular reference example passes application quality checks', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { createAssetRegistry } = await import('animlib/core');
+  const { prepareBundledAtoms } = await import('../src/molecular-atoms.js');
+  const reference = readFileSync(new URL('../../shared/animlib/docs/reference.md', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+  const section = reference.slice(reference.indexOf('### 14.10'));
+  const source = /```js scene\n([\s\S]*?)\n```/.exec(section)![1];
+  const registry = await createAssetRegistry([{ id: 'example-protein', kind: 'atoms', version: 1, bytes: (await prepareBundledAtoms('1crn')).bytes }]);
+  const compiled = await compileSource(source, { assetCatalog: registry.catalog });
+  expect(() => validateSceneQuality(compiled)).not.toThrow();
+});

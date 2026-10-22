@@ -73,12 +73,24 @@ function scan(reference: string, visit: (line: string, marker: ReturnType<typeof
  * strips markers, normalizes line endings, and replaces the document's H1 with the
  * authoring title. Without options every family is kept.
  */
-export function buildAuthoringReference(reference: string, options?: { familyIds: readonly string[] }): string {
+export function buildAuthoringReference(reference: string, options?: { familyIds: readonly string[]; omitSections?: readonly string[] }): string {
   const kept: string[] = [];
+  // Profile trimming: a heading whose number is listed (e.g. "11.2", "12") drops its section up to the next heading
+  // at the same or a higher level. Headings inside code fences are never matched (scan reports them as fenced).
+  const omit = new Set(options?.omitSections ?? []);
+  let skipLevel = 0, fenced = false;
   scan(reference, (line, marker, block) => {
     if (marker) return;
     if (block?.kind === 'host-only') return;
     if (block?.kind === 'family' && options && !block.ids.some(id => options.familyIds.includes(id))) return;
+    if (/^ {0,3}(`{3,}|~{3,})/.test(line)) fenced = !fenced;
+    const heading = fenced ? null : /^(#{2,4}) (\d+(?:\.\d+)?)\.? /.exec(line);
+    if (heading) {
+      const level = heading[1].length;
+      if (skipLevel && level <= skipLevel) skipLevel = 0;
+      if (!skipLevel && omit.has(heading[2])) skipLevel = level;
+    }
+    if (skipLevel) return;
     kept.push(line);
   });
   const body = kept.join('\n').replace(/\n{3,}/g, '\n\n').trim().replace(/^# [^\n]*\n*/, '');
