@@ -11,9 +11,9 @@
  * passed as the optional second argument (contract extension, see report).
  * Groups: subunit i, local group g → i·4096 + (g mod 4096).
  */
-import { MAX_GENERATED_ATOMS, type AtomBuffer, type AtomDeformer } from './contract.js';
+import { MAX_GENERATED_ATOMS, type AtomBuffer, type AtomDeformer, type AtomValidationContext } from './contract.js';
 import { checkKeys, checkNumber, checkPoints, checkVec3, checkEnum, computeBounds, generatorIdentity, isRecord, toRgb, validateColor, type ColorInput } from './buffer.js';
-import { generateBlob, validateBlobParams, type BlobParams } from './blob.js';
+import { checkAtomBudget, countBlobAtoms, generateBlob, validateBlobParams, type BlobParams } from './blob.js';
 import { createMolecularKit, type KVec3, type Pose } from './kit.js';
 import type { Vec3Tuple } from './contract.js';
 
@@ -50,7 +50,7 @@ export interface HelicalAssemblyParams {
 }
 export const HELICAL_ASSEMBLY_PARAM_KEYS = ['subunit', 'count', 'rise', 'twist', 'radius', 'axis', 'curve', 'subunitRotation', 'phase', 'approachDistance', 'overshoot', 'arrivalSpan', 'palette', 'seed', 'progress'] as const;
 
-export function validateHelicalAssemblyParams(params: unknown): void {
+export function validateHelicalAssemblyParams(params: unknown, context?: AtomValidationContext): void {
   if (params === undefined) return;
   if (!isRecord(params)) throw new Error('helical-assembly params must be an object');
   checkKeys(params, HELICAL_ASSEMBLY_PARAM_KEYS, 'helical-assembly');
@@ -75,16 +75,23 @@ export function validateHelicalAssemblyParams(params: unknown): void {
     if (!isRecord(s)) throw new Error('helical-assembly.subunit must be an object');
     checkKeys(s, ['blob', 'asset', 'chains'], 'helical-assembly.subunit');
     if (s.blob !== undefined && s.asset !== undefined) throw new Error('helical-assembly.subunit takes either blob or asset');
-    validateBlobParams(s.blob, 'helical-assembly.subunit.blob');
+    validateBlobParams(s.blob, 'helical-assembly.subunit.blob', false);
     if (s.asset !== undefined && (typeof s.asset !== 'string' || !s.asset)) throw new Error('helical-assembly.subunit.asset must be an asset id');
-    if (s.chains !== undefined && (!Array.isArray(s.chains) || s.chains.some(c => typeof c !== 'string'))) throw new Error('helical-assembly.subunit.chains must be strings');
+    if (s.chains !== undefined && (s.asset === undefined || !Array.isArray(s.chains) || !s.chains.length || s.chains.length > 4096 || s.chains.some(c => typeof c !== 'string'))) throw new Error('helical-assembly.subunit.chains must be 1–4096 chain IDs of an asset subunit');
   }
   if (params.progress !== undefined) {
     if (!isRecord(params.progress)) throw new Error('helical-assembly.progress must be an object');
     checkKeys(params.progress, ['assembled'], 'helical-assembly.progress');
     checkNumber(params.progress.assembled, 'helical-assembly.progress.assembled', 0, (params.count as number | undefined) ?? 24);
   }
+  // Host budget: subunit atoms × sites, before the subunit or the assembly is allocated.
+  const p = params as HelicalAssemblyParams, count = p.count ?? 24;
+  if (p.subunit?.asset !== undefined) {
+    const atoms = context?.atomsCount?.(p.subunit.asset, p.subunit.chains);
+    if (atoms !== undefined) checkAtomBudget(atoms * count, 'helical-assembly');
+  } else checkAtomBudget(countBlobAtoms(subunitBlob(p)) * count, 'helical-assembly');
 }
+const subunitBlob = (params: HelicalAssemblyParams): BlobParams => ({ radius: 22, seed: params.seed ?? 1, ...(params.subunit?.blob ?? {}), lods: false });
 
 /** Arrival fraction of subunit i at assembled value a (count N, span s). */
 export function arrivalFraction(a: number, i: number, N: number, span: number): number {
@@ -103,7 +110,7 @@ export function buildHelicalAssembly(params: HelicalAssemblyParams = {}, resolve
   if (params.subunit?.asset) {
     if (!resolved?.subunit) throw new Error('helical-assembly with an asset subunit needs the engine to resolve it (second argument)');
     sub = resolved.subunit;
-  } else sub = generateBlob({ radius: 22, seed, ...(params.subunit?.blob ?? {}), lods: false });
+  } else sub = generateBlob(subunitBlob(params));
   const s = sub.count;
   if (s * N > MAX_GENERATED_ATOMS) throw new Error(`helical-assembly: ${s * N} atoms exceeds the ${MAX_GENERATED_ATOMS} limit`);
   // Centre the subunit on its centroid; measure its bounding radius.

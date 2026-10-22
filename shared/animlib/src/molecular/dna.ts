@@ -23,7 +23,7 @@ import { AtomBuilder, checkEnum, checkKeys, checkNumber, checkPoints, checkVec3,
 import { createMolecularKit, type KQuat, type KVec3 } from './kit.js';
 import { BASES, COMPLEMENT, RISE, TEMPLATES, TWIST_DEG } from './nucleotide-templates.js';
 import { buildChromatinLayout, validateChromatinParams, type ChromatinParams } from './chromatin.js';
-import { fillBlob } from './blob.js';
+import { checkAtomBudget, countBlobAtoms, fillBlob } from './blob.js';
 
 export const DNA_VERSION = 1;
 const kit = createMolecularKit();
@@ -162,6 +162,49 @@ export function validateDnaParams(params: unknown): void {
   } else if (params.junction !== undefined) throw new Error('dna.junction requires topology "junction"');
   if (params.topology === 'chromatin') validateChromatinParams(params.chromatin);
   else if (params.chromatin !== undefined) throw new Error('dna.chromatin requires topology "chromatin"');
+  // Host budget from clamped intervals and counts, before any generator allocation.
+  checkAtomBudget(dnaAtomCount(params as DnaParams), 'dna');
+}
+
+const MAX_TEMPLATE_ATOMS = Math.max(...TEMPLATES.flat().map(t => t.count));
+const basePairLimit = (params: DnaParams) => params.representation === 'rope' ? DNA_LIMITS.ropeBasePairs : params.topology === 'chromatin' ? DNA_LIMITS.atomsBasePairs * 2 : DNA_LIMITS.atomsBasePairs;
+/** Main-duplex base pairs (duplex / chromatin), checked against the representation limit. */
+function duplexBasePairs(params: DnaParams, chromatinLength?: number): number {
+  let N: number;
+  if (chromatinLength !== undefined) N = Math.max(1, Math.floor(chromatinLength / RISE) + 1);
+  else if (params.basePairs !== undefined) N = params.basePairs;
+  else if (params.length !== undefined) N = Math.floor(params.length / RISE) + 1;
+  else if (params.path) N = Math.max(1, Math.floor(kit.polyline(params.path as KVec3[], params.curve ?? 'catmull-rom').length / RISE) + 1);
+  else N = 24;
+  if (chromatinLength !== undefined && params.representation !== 'rope' && N > DNA_LIMITS.atomsBasePairs * 2) throw new Error('chromatin DNA exceeds 10000 bp in atoms representation; use representation "rope"');
+  const maxBp = basePairLimit(params);
+  if (N > maxBp) throw new Error(`dna: ${N} base pairs exceeds the ${maxBp} limit for this representation`);
+  return N;
+}
+/** Invasion interval clamped to the duplex; allocation and geometry both use this range. */
+function invasionRange(inv: DnaInvasion, N: number): { from: number; to: number; M: number; total: number } {
+  const from = Math.max(0, Math.min(N - 1, inv.from)), to = Math.max(from, Math.min(N - 1, inv.to)), M = to - from + 1;
+  return { from, to, M, total: (inv.flank5 ?? 0) + M + (inv.flank3 ?? 0) };
+}
+const coreBlob = (seed: number, ci: number, radii: [number, number, number]) => ({ seed: seed * 17 + ci, radii, domains: 4, lumpiness: 0.55 });
+/** Upper bound on generated atoms (nucleotides × largest template, exact histone cores) without allocating. */
+export function dnaAtomCount(params: DnaParams): number {
+  const rope = params.representation === 'rope', perNucleotide = rope ? 2 : MAX_TEMPLATE_ATOMS, topology = params.topology ?? 'duplex';
+  if (topology === 'junction') {
+    const arms = params.junction!.arms, bp = arms.reduce((s, a) => s + a.basePairs, 0);
+    return (2 * bp + 2 * arms.length) * perNucleotide;
+  }
+  let extra = 0, N: number;
+  if (topology === 'chromatin') {
+    const layout = buildChromatinLayout(params.chromatin ?? {}, params.path as KVec3[] | undefined, params.seed ?? 1);
+    N = duplexBasePairs(params, layout.length);
+    const nucleotides = 2 * N * perNucleotide;
+    for (let ci = 0; ci < layout.cores.length; ci++) {
+      extra += rope ? 10 : countBlobAtoms(coreBlob(params.seed ?? 1, ci, layout.cores[ci].radii));
+      if (nucleotides + extra > MAX_GENERATED_ATOMS) break;
+    }
+  } else N = duplexBasePairs(params);
+  return (2 * N + (params.invasion ? invasionRange(params.invasion, N).total : 0)) * perNucleotide + extra;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -315,16 +358,13 @@ export function buildDnaModel(params: DnaParams): DnaModel {
     if (topology === 'chromatin') {
       const layout = buildChromatinLayout(params.chromatin ?? {}, params.path as KVec3[] | undefined, seed);
       points = layout.centerline; curveMode = 'catmull-rom';
-      N = Math.max(1, Math.floor(layout.length / RISE) + 1);
-      if (params.representation !== 'rope') {
-        if (N > DNA_LIMITS.atomsBasePairs * 2) throw new Error('chromatin DNA exceeds 10000 bp in atoms representation; use representation "rope"');
-      }
+      N = duplexBasePairs(params, layout.length);
       // Histone-core-like blobs (static), grouped after all nucleotide ids.
       extra = new AtomBuilder(layout.cores.length * 4000);
       const proteinRgb = toRgb(params.colors?.protein ?? DEFAULT_DNA_COLORS.protein);
       const coarse = params.representation === 'rope';
       layout.cores.forEach((core, ci) => {
-        const blob = { seed: seed * 17 + ci, radii: core.radii, domains: 4, lumpiness: 0.55, color: proteinRgb, valueJitter: params.valueJitter ?? 0.1 };
+        const blob = { ...coreBlob(seed, ci, core.radii), color: proteinRgb, valueJitter: params.valueJitter ?? 0.1 };
         const q = core.rotation, groupBase = 2 * N + 1 + ci * 8192;
         if (coarse) {
           // Coarse core: a ring of 8 large spheres + 2 caps, enough for far shots.
@@ -338,21 +378,18 @@ export function buildDnaModel(params: DnaParams): DnaModel {
     } else {
       const fallbackLength = ((params.basePairs ?? (params.length !== undefined ? Math.floor(params.length / RISE) + 1 : 24)) - 1) * RISE;
       points = (params.path as KVec3[] | undefined) ?? [[-fallbackLength / 2, 0, 0], [fallbackLength / 2, 0, 0]];
-      if (params.basePairs !== undefined) N = params.basePairs;
-      else if (params.length !== undefined) N = Math.floor(params.length / RISE) + 1;
-      else if (params.path) N = Math.max(1, Math.floor(kit.polyline(points, curveMode).length / RISE) + 1);
-      else N = 24;
+      N = duplexBasePairs(params);
     }
-    const maxBp = params.representation === 'rope' ? DNA_LIMITS.ropeBasePairs : topology === 'chromatin' ? DNA_LIMITS.atomsBasePairs * 2 : DNA_LIMITS.atomsBasePairs;
-    if (N > maxBp) throw new Error(`dna: ${N} base pairs exceeds the ${maxBp} limit for this representation`);
     basePairs = N;
     const seq = sequenceCodes(params.sequence, N, seed);
     const inv = params.invasion;
     const flank5 = inv?.flank5 ?? 0, flank3 = inv?.flank3 ?? 0;
-    m = new ModelBuilder(2 * N + (inv ? inv.to - inv.from + 1 + flank5 + flank3 : 0));
+    // Capacity from the clamped interval: an out-of-range invasion never sizes allocations.
+    const range = inv ? invasionRange(inv, N) : undefined;
+    m = new ModelBuilder(2 * N + (range?.total ?? 0));
     const { idx1, frames } = addDuplex(m, { points, mode: curveMode, count: N, phase: params.phase ?? 0, up: params.up as KVec3 | undefined, seq, idBase: 0, segments: params.segments, keys });
     if (inv) {
-      const from = Math.max(0, Math.min(N - 1, inv.from)), to = Math.max(from, Math.min(N - 1, inv.to)), M = to - from + 1;
+      const { from, M } = range!;
       invasionM = M; invasionW = Math.max(1, Math.min(4, M));
       let ki = keys.indexOf('invasion'); if (ki < 0) { ki = keys.length; keys.push('invasion'); }
       const total = flank5 + M + flank3, rise = inv.rise ?? 5.1, twist = inv.twist ?? 20, H = inv.loop ?? 12;

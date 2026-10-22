@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { generateBlob, validateBlobParams, ATOM_VOLUME } from '../src/molecular/blob.js';
+import { generateBlob, validateBlobParams, countBlobAtoms, ATOM_VOLUME } from '../src/molecular/blob.js';
 import { buildAtomLods, unionVolume, autoVoxel } from '../src/molecular/lod.js';
-import { generateCrowdSpecies, CROWD_SHAPES, CROWD_SHAPE_EXTENT } from '../src/molecular/crowd.js';
+import { generateCrowdSpecies, validateCrowdSpeciesParams, CROWD_SHAPES, CROWD_SHAPE_EXTENT } from '../src/molecular/crowd.js';
 import { buildHelicalAssembly, arrivalFraction, validateHelicalAssemblyParams } from '../src/molecular/helical-assembly.js';
-import { buildDna, generateDna } from '../src/molecular/dna.js';
+import { buildDna, generateDna, validateDnaParams, dnaAtomCount } from '../src/molecular/dna.js';
 import { createMolecularKit } from '../src/molecular/kit.js';
 import { buildChromatinLayout } from '../src/molecular/chromatin.js';
 import { registerMolecularGenerators, MOLECULAR_GENERATORS } from '../src/molecular/generators.js';
@@ -227,6 +227,40 @@ describe('kit curves and frames', () => {
       const back = kit.qToEuler(kit.qFromEuler(e));
       back.forEach((v, i) => expect(v).toBeCloseTo(e[i], 6));
     }
+  });
+});
+
+describe('host allocation budgets', () => {
+  /** Largest typed-array length requested while running `work`. */
+  const largestAllocation = (work: () => void) => {
+    let largest = 0;
+    const originals = { Float64Array, Float32Array, Uint32Array, Uint8Array, Int32Array };
+    for (const [name, Ctor] of Object.entries(originals)) (globalThis as Record<string, unknown>)[name] = new Proxy(Ctor, { construct(target, args) { if (typeof args[0] === 'number') largest = Math.max(largest, args[0]); return Reflect.construct(target, args); } });
+    try { work(); } finally { Object.assign(globalThis, originals); }
+    return largest;
+  };
+  it('sizes DNA allocations from clamped invasion intervals', () => {
+    const params = { basePairs: 2, invasion: { from: 0, to: 1000000 } };
+    expect(() => validateDnaParams(params)).not.toThrow();
+    let atoms = 0;
+    expect(largestAllocation(() => { atoms = generateDna(params).count; })).toBeLessThan(10_000);
+    expect(atoms).toBeGreaterThan(0);
+    expect(dnaAtomCount(params)).toBeGreaterThanOrEqual(atoms);
+  });
+  it('rejects every generator configuration that would exceed the atom budget before allocating', () => {
+    expect(() => validateBlobParams({ radius: 150 })).toThrow(/budget/);
+    expect(() => validateBlobParams({ radii: [200, 200, 200] })).toThrow(/budget/);
+    expect(() => validateBlobParams({ radius: 60, elongation: 4 })).not.toThrow();
+    expect(() => validateHelicalAssemblyParams({ count: 2000, subunit: { blob: { radius: 30 } } })).toThrow(/budget/);
+    expect(() => validateHelicalAssemblyParams({ count: 2000, subunit: { asset: 'actin' } }, { atomsCount: () => 3000 })).toThrow(/budget/);
+    expect(() => validateHelicalAssemblyParams({ count: 100, subunit: { asset: 'actin' } }, { atomsCount: () => 3000 })).not.toThrow();
+    expect(() => validateDnaParams({ topology: 'chromatin', chromatin: { nucleosomes: 64, linker: 120, coreRadii: [60, 60, 60] } })).toThrow(/budget|10000 bp/);
+    expect(() => validateDnaParams({ topology: 'chromatin', chromatin: { nucleosomes: 64, coreRadii: [60, 60, 60] }, representation: 'rope' })).not.toThrow();
+    expect(() => validateDnaParams({ path: [[0, 0, 0], [1e6, 0, 0]] })).toThrow(/base pairs/);
+    for (const shape of CROWD_SHAPES) expect(() => validateCrowdSpeciesParams({ shape, size: 80 })).not.toThrow();
+    // The exact counts used by validators match generation.
+    const blob = { radius: 30, seed: 7 };
+    expect(countBlobAtoms(blob)).toBe(generateBlob(blob).count);
   });
 });
 
