@@ -314,3 +314,18 @@ test("ambiguous scripts fail before provider calls, and failed retry parsing can
   expect((await service.get("alice", job.id)).status).toBe("failed");
   expect(inputs).toHaveLength(1);
 });
+
+test("author prompts carry a compact inherited frame: identity and poses kept, bulk arrays summarized", async () => {
+  const { compactFrame } = await import("../src/narration/handoff.js");
+  const big = Array.from({ length: 5000 }, (_, i) => [i, -i, 0.5]);
+  const frame = { time: 3, camera: { yaw: 0.1234567, pitch: 0, target: [0, 0, 0], height: 8, distance: 12, perspective: 1 }, elements: [
+    { id: "mesh", geometry: { kind: "mesh", vertices: big }, position: [1.23456789, 0, 0], rotation: [0, 0, 0], scale: 1, opacity: 1, fill: "BLUE", stroke: "none", strokeWidth: 0, space: "world", persistent: true },
+    { id: "label", geometry: { kind: "text", text: "RAD51" }, position: [0, 1, 0], rotation: [0, 0, 0], scale: 1, opacity: 1, fill: "WHITE", stroke: "none", strokeWidth: 0, space: "world", persistent: false },
+  ] } as unknown as import("animlib/core").Frame;
+  const compact = compactFrame(frame) as { elements: { id: string; position: number[]; geometry: { vertices?: unknown; text?: string } }[]; camera: { yaw: number } };
+  expect(compact.elements.map(e => e.id)).toEqual(["mesh", "label"]);
+  expect(compact.elements[0].geometry.vertices).toEqual({ omitted: "array", length: 5000, range: { min: -4999, max: 4999 } });
+  expect(compact.elements[0].position[0]).toBe(1.2346);
+  expect(compact.elements[1].geometry.text).toBe("RAD51");
+  expect(JSON.stringify(compact).length).toBeLessThan(JSON.stringify(frame).length / 50);
+});

@@ -16,6 +16,32 @@ const SUBTITLE_AGENT_INSTRUCTIONS = `# Scene timing contract
 Subtitle timing is immutable data in LOCAL seconds; it estimates reading time and the assigned audio is a silent clock. The player shows the subtitles: never repeat their text in the animation, and keep essential content clear of the bottom subtitle band. Align each visual operation with its cue and word IDs, keep explicit pauses free of new information, and preserve reveal order.
 ${OUTPUT_CONTRACT}`;
 
+/**
+ * Author-facing view of an inherited frame: identity, hierarchy, poses, appearance and semantic geometry parameters,
+ * with bulk arrays (mesh vertices, instance transforms, long point lists) reduced to their length and bounds. The
+ * exact frame stays with the host (compilation, s.previous); prompts only need what to keep, move or retire.
+ */
+export function compactFrame(frame: Frame | undefined): unknown {
+  if (!frame) return undefined;
+  const round = (v: number) => Math.abs(v) >= 1e4 ? Math.round(v) : Math.round(v * 1e4) / 1e4;
+  const summarize = (value: unknown, depth = 0): unknown => {
+    if (typeof value === 'number') return round(value);
+    if (typeof value === 'string') return value.length > 400 ? `${value.slice(0, 400)}…` : value;
+    if (Array.isArray(value)) {
+      if (value.length <= 24 && depth < 6) return value.map(v => summarize(v, depth + 1));
+      const flat = value.flat(2).filter((v): v is number => typeof v === 'number');
+      const bounds = flat.length ? { min: round(Math.min(...flat)), max: round(Math.max(...flat)) } : undefined;
+      return { omitted: 'array', length: value.length, ...(bounds ? { range: bounds } : {}) };
+    }
+    if (value && typeof value === 'object') {
+      if (depth >= 6) return { omitted: 'object' };
+      return Object.fromEntries(Object.entries(value as Record<string, unknown>).map(([k, v]) => [k, summarize(v, depth + 1)]));
+    }
+    return value;
+  };
+  return { note: 'Inherited state at the end of the previous scene; bulk geometry arrays are summarized (the host applies the exact state through s.previous).',
+    ...summarize({ ...frame, elements: undefined }) as object, elements: frame.elements.map(e => summarize(e)) };
+}
 export function buildSceneAgentInput(pkg: NarrationScenePackage, sceneId: string, previousFrame?: Frame) {
   const index = pkg.scenes.findIndex(scene => scene.id === sceneId);
   if (index < 0) throw new NarrationError("SCENE_NOT_FOUND", "Scene is not part of this narration.", 404);

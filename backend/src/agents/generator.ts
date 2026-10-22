@@ -2,7 +2,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { Frame } from 'animlib/core';
 import type { Generator, GenerationContext } from '../videos.js';
-import { buildSceneAgentInput, validateSceneAgainstNarration } from '../narration/handoff.js';
+import { buildSceneAgentInput, compactFrame, validateSceneAgainstNarration } from '../narration/handoff.js';
 import type { NarrationService } from '../narration/service.js';
 import { silence, wav } from '../narration/audio.js';
 import { atomicWrite, readSaved } from '../files.js';
@@ -103,7 +103,8 @@ export function createPiGenerator(runner: AgentRunner, narration: NarrationServi
       const visualReferences = styleAudit(styles), attached = styleImages(styles, context.images);
       const molecular = visualReferences.familyIds.includes('molecular-mechanisms');
       const modelCatalog = molecular ? await bundledModelCatalog() : [];
-      const sceneInput = () => ({ ...packet, visualReferences, modelAssets: models.metadata(), modelAssetContext: models.context(), modelCatalog });
+      // The prompt carries a compact inherited frame; the exact frame stays host-side (validation, rendering, s.previous).
+      const sceneInput = () => ({ ...packet, previousFrame: compactFrame(previousFrame), visualReferences, modelAssets: models.metadata(), modelAssetContext: models.context(), modelCatalog });
       const scenePrompt = () => `Implement this scene from the authoritative narration packet and lesson plan:\n${JSON.stringify(sceneInput())}`;
       const [apiReference, craft, molecularCraft] = await Promise.all([reference(visualReferences.familyIds),
         loadPrompt('scene-craft'), molecular ? loadPrompt('molecular-craft') : '']);
