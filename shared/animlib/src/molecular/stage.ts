@@ -242,6 +242,17 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           addSegment(el, { start, duration, frame, make: from => ch.release(from, { direction: o.direction ? vec(o.direction, 'release direction') : undefined, distance, spin: o.spin, drift: o.drift !== undefined ? o.drift * scale : undefined, seed: seed + hashId(el.id) + start * 1000 }) });
           holdWorld(el, start + duration); el.attachedTo = null;
         }),
+        /** Rotate about a local pivot (Å point or site) and axis by `angle` degrees, settling with a slight overshoot;
+         *  relative to the parent when attached (domain motion). */
+        hinge: (o: AnyRecord = {}) => {
+          if (o.pivot === undefined || o.axis === undefined || typeof o.angle !== 'number' || !Number.isFinite(o.angle)) throw new Error(`${el.id}.hinge needs { pivot, axis, angle (degrees) }`);
+          if (o.ease !== undefined && !['settle', 'smooth', 'linear'].includes(o.ease)) throw new Error(`${el.id}.hinge ease must be 'settle', 'smooth' or 'linear'`);
+          if (o.overshoot !== undefined && !(o.overshoot >= 0 && o.overshoot <= 0.5)) throw new Error(`${el.id}.hinge overshoot must be 0–0.5 (fraction of the angle)`);
+          const pivot = Array.isArray(o.pivot) ? kit.scale(vec(o.pivot, `${el.id}.hinge pivot`), scale) : siteOf(el, o.pivot).position;
+          const axis = vec(o.axis, `${el.id}.hinge axis`);
+          if (kit.length(axis) < 1e-9) throw new Error(`${el.id}.hinge axis must be nonzero`);
+          return motion(el, (start, duration) => addSegment(el, { start, duration, frame: el.attachedTo ?? null, make: from => ch.hinge(from, { pivot, axis, angle: o.angle * DEG, ease: o.ease, overshoot: o.overshoot }) }));
+        },
         wander: (o: AnyRecord = {}) => motion(el, (start, duration) => {
           addSegment(el, { start, duration, frame: el.attachedTo ?? null, make: from => ch.wanderAround(from, { amplitude: (o.amplitude ?? 4) * scale, turn: o.turn, seed: seed + hashId(el.id) + start * 1000 }) });
         }),
@@ -265,13 +276,66 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     }
 
     // ---------------- element constructors ----------------
-    const structure = (id: string, o: AnyRecord = {}) => {
+    const structureElement = (id: string, o: AnyRecord, thermal = thermalFor(id, {}, o.thermal)) => {
       if (!o.asset) throw new Error(`structure(${id}) needs { asset }: the id publish_model returned for representation "atoms"`);
-      const props: AnyRecord = { source: { asset: o.asset, ...(o.chains ? { chains: o.chains } : {}) },
+      const props: AnyRecord = { source: { asset: o.asset, ...(o.chains ? { chains: o.chains } : {}), ...(o.residues ? { residues: o.residues } : {}) },
         colorBy: o.colorBy ?? (o.color ? 'molecule' : 'chain'), valueJitter: o.valueJitter ?? 0.1, wiggle: o.wiggle ?? { amplitude: 0.35, frequency: 0.1, speed: 0.5 } };
       if (o.color) props.color = o.color; if (o.chainColors) props.chainColors = o.chainColors;
-      const thermal = thermalFor(id, {}, o.thermal); if (thermal) props.thermal = thermal;
-      return createElement(id, 'structure', props, o, o.radius ?? 35).api;
+      if (thermal) props.thermal = thermal;
+      return createElement(id, 'structure', props, o, o.radius ?? 35);
+    };
+    const structure = (id: string, o: AnyRecord = {}) => structureElement(id, o).api;
+    /**
+     * One structure split into rigid domains by author residue ranges, all at the same pose and sharing one thermal
+     * motion. `rest: true` adds `whole` (every atom outside the parts) as the core; otherwise the first part is the core.
+     * Every other part is attached to the core, so it follows the core and can `hinge` relative to it.
+     */
+    const domains = (id: string, o: AnyRecord = {}) => {
+      const { parts, rest, residues: topResidues, ...base } = o;
+      const names = parts && typeof parts === 'object' && !Array.isArray(parts) ? Object.keys(parts) : [];
+      if (!names.length || names.length > 16) throw new Error(`domains(${id}) needs parts: { name: { residues: [{ chain, from, to }], color? } } (1–16 parts)`);
+      if (topResidues !== undefined) throw new Error(`domains(${id}) takes residues per part, not at the top level`);
+      const ranges = (name: string): AnyRecord[] => {
+        const part = parts[name], list = Array.isArray(part?.residues) ? part.residues : part?.residues ? [part.residues] : [];
+        if (!/^[A-Za-z][A-Za-z0-9_]{0,31}$/.test(name) || !list.length) throw new Error(`domains(${id}).parts.${name} needs residues: [{ chain, from, to }] (author numbering) and an identifier name`);
+        return list;
+      };
+      const thermal = thermalFor(id, {}, base.thermal);
+      const out: { whole?: MolecularHandle; parts: Record<string, MolecularHandle> } = { parts: {} };
+      const created: Element[] = [];
+      if (rest) {
+        if (typeof s.atomsInfo !== 'function') throw new Error('domains rest needs s.atomsInfo');
+        const info = s.atomsInfo(base.asset), scope: string[] = base.chains ?? info.chains.map((c: AnyRecord) => c.id);
+        // Complement of the parts per chain, clipped to the chain's author numbering; chains without parts stay whole.
+        const taken = new Map<string, [number, number][]>();
+        for (const name of names) for (const r of ranges(name)) taken.set(r.chain, [...(taken.get(r.chain) ?? []), [r.from, r.to]]);
+        const restResidues: AnyRecord[] = [], restChains: string[] = [];
+        for (const chain of scope) {
+          const cut = taken.get(chain);
+          if (!cut) { restChains.push(chain); continue; }
+          const range = info.chains.find((c: AnyRecord) => c.id === chain)?.residueRange;
+          if (!range) throw new Error(`domains(${id}): chain ${chain} has no author residue numbers; republish the structure`);
+          let next = range[0];
+          for (const [from, to] of [...cut].sort((a, b) => a[0] - b[0])) { if (from > next && next <= range[1]) restResidues.push({ chain, from: next, to: Math.min(from - 1, range[1]) }); next = Math.max(next, to + 1); }
+          if (next <= range[1]) restResidues.push({ chain, from: next, to: range[1] });
+          if (restResidues.some(r => r.chain === chain)) restChains.push(chain);
+        }
+        if (!restChains.length) throw new Error(`domains(${id}): the parts cover every residue; drop rest`);
+        const el = structureElement(`${id}-rest`, { ...base, chains: restChains, ...(restResidues.length ? { residues: restResidues } : {}) }, thermal);
+        created.push(el); out.whole = el.api;
+      }
+      for (const name of names) {
+        const color = parts[name].color;
+        const list = ranges(name), outside = base.chains ? list.find(r => !base.chains.includes(r.chain)) : undefined;
+        if (outside) throw new Error(`domains(${id}).parts.${name}: chain ${outside.chain} is not in chains`);
+        // A part is exactly its residue ranges (no chains list, so unnamed chains never come along whole).
+        const { chains: _chains, ...partBase } = base;
+        const el = structureElement(`${id}-${name}`, { ...partBase, residues: list, ...(color ? { color, colorBy: 'molecule' } : {}) }, thermal);
+        created.push(el); out.parts[name] = el.api;
+      }
+      const core = created[0];
+      for (const el of created.slice(1)) { addSegment(el, { start: clock, duration: 0, frame: core, make: from => () => from }); el.attachedTo = core; }
+      return out;
     };
     const blob = (id: string, o: AnyRecord = {}) => {
       const params = generatorParams('blob', o);
@@ -497,7 +561,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
 
     return {
       scale, look, seed,
-      structure, blob, dna, chromatin, filament, membrane, tether, crowd, play, wait, camera,
+      structure, domains, blob, dna, chromatin, filament, membrane, tether, crowd, play, wait, camera,
       /** Stage clock in scene seconds (advanced by st.play / st.wait). */
       now: () => clock,
       /** Re-align the stage clock if the scene cursor was advanced outside the stage. */
