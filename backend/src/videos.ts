@@ -261,7 +261,6 @@ export class VideoService {
     const signal = AbortSignal.any([this.abort.signal, abort.signal])
     const wait = this.recoveryOptions.wait ?? waitForRecovery
     let attempt = (JSON.parse(row.manifest) as VideoManifest).recovery?.attempt ?? 0
-    let semanticAttempts = (JSON.parse(row.manifest) as VideoManifest).recovery?.semantic ?? 0
     for (;;) {
       if (signal.aborted) return
       try {
@@ -290,8 +289,9 @@ export class VideoService {
           // Infrastructure failures retry indefinitely with backoff; model-output failures that escaped their stage's
           // own budget get two more job attempts, then fail instead of re-spending the same work.
           const semantic = ['VALIDATION', 'OUTPUT', 'TURN_LIMIT', 'RENDER_SOURCE'].includes(code)
-          if (semantic) semanticAttempts++
-          if (code === 'RECOVERY_EXHAUSTED' || code === 'INCOMPATIBLE' || semantic && semanticAttempts > 2) {
+          // Persisted on the manifest itself (not the retry-wait state, which each attempt clears), so restarts keep it.
+          if (semantic) persisted.semanticFailures = (persisted.semanticFailures ?? 0) + 1
+          if (code === 'RECOVERY_EXHAUSTED' || code === 'INCOMPATIBLE' || semantic && persisted.semanticFailures! > 2) {
             const final = semantic ? 'RECOVERY_EXHAUSTED' : code
             persisted.status = 'failed'; persisted.errorCode = final
             persisted.error = videoFailureMessage(final, persisted.scenes.length > 0)
@@ -302,7 +302,7 @@ export class VideoService {
           }
           persisted.status = 'generating'
           delete persisted.error; delete persisted.errorCode
-          persisted.recovery = { attempt, code, ...(semanticAttempts ? { semantic: semanticAttempts } : {}), nextRetryAt: new Date(Date.now() + retryDelayMs).toISOString(),
+          persisted.recovery = { attempt, code, nextRetryAt: new Date(Date.now() + retryDelayMs).toISOString(),
             message: ['QUOTA', 'ALIGNMENT_INVALID', 'NARRATION', 'PROVIDER_AUTH', 'NOT_CONFIGURED'].includes(code)
               ? 'Waiting for narration to recover. Retrying automatically; your progress is saved.'
               : 'Generation will retry automatically. Your completed scenes are saved.' }

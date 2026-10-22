@@ -656,3 +656,27 @@ test('semantic failures get their own bounded retry count; infrastructure retrie
   expect(service.get(video.id, SHARED_OWNER)!.errorCode).toBe('RECOVERY_EXHAUSTED')
   expect(calls).toBe(5)
 })
+
+test('the semantic failure budget survives a restart during a later attempt', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'aha-semantic-restart-'))
+  let calls = 0
+  try {
+    // Two semantic failures, then the process stops while the third attempt is still generating.
+    let release!: () => void
+    const hang = new Promise<never>((_, reject) => { release = () => reject(new AgentError('ABORTED', 'stopped')) })
+    const first = new VideoService(join(dir, 'db'), async () => { if (++calls <= 2) throw new AgentError('VALIDATION', 'bad'); return hang }, 'pi', undefined,
+      { wait: async () => {}, delay: () => 0 }); services.push(first)
+    const video = first.create(SHARED_OWNER, 'semantic-restart', input)
+    await waitFor(() => calls === 3)
+    expect(first.get(video.id, SHARED_OWNER)?.semanticFailures).toBe(2)
+    const closing = first.close(); release(); await closing; services.splice(services.indexOf(first), 1)
+    let later = 0
+    const reopened = new VideoService(join(dir, 'db'), async () => { later++; throw new AgentError('VALIDATION', 'bad') }, 'pi', undefined,
+      { wait: async () => {}, delay: () => 0 }); services.push(reopened)
+    await waitFor(() => reopened.get(video.id, SHARED_OWNER)?.status === 'failed')
+    expect(later).toBe(1); expect(reopened.get(video.id, SHARED_OWNER)!.errorCode).toBe('RECOVERY_EXHAUSTED')
+  } finally {
+    await Promise.all(services.splice(0).map(service => service.close()))
+    await rm(dir, { recursive: true, force: true })
+  }
+})
