@@ -15,6 +15,9 @@ export const ATOM_LIMITS = Object.freeze({
   inlineAtoms: 2_000,
   /** Coarsest-level atoms × instances per scene; finer levels are selected per frame. */
   drawnAtoms: 24_000_000,
+  /** Bytes of per-frame mutable atom arrays (deformed/blended positions, radii and LODs). Elements with the same
+   * source, appearance and progress share one state, so this bounds distinct animated states, not elements. */
+  mutableBytes: 256 * 1024 * 1024,
   chains: 4096,
   paramsBytes: 16_000,
 });

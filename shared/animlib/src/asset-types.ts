@@ -25,7 +25,7 @@ export interface AtomsAssetDescriptor {
   chains: { id: string; name?: string; kind: string; atomCount: number; bounds: Bounds3D }[];
 }
 /** Host input: raw 'AATM' v1 bytes (decoded and hashed by the registry). */
-/** `sha256` (optional) is verified when SubtleCrypto exists and used as the content hash where it does not. */
+/** `sha256` (optional) is verified against the SHA-256 of `bytes` (SubtleCrypto or the built-in fallback). */
 export interface PreparedAtomsInput { id: string; kind: 'atoms'; version: 1; bytes: Uint8Array; sha256?: string }
 export type AssetDescriptor = ModelAssetDescriptor | ImageDescriptor | AtomsAssetDescriptor;
 export interface ResolvedImage extends ImageDescriptor { copyPixels(): Uint8Array<ArrayBuffer> }

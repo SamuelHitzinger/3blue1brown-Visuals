@@ -115,10 +115,12 @@ export function createPiGenerator(runner: AgentRunner, narration: NarrationServi
         await atomicWrite(`${prefix}.json`, JSON.stringify(report, null, 2));
         return prefix;
       };
+      // Atoms bytes join the candidate only for the worker call (only referenced assets), never the validation cache.
+      const withAtoms = async (candidate: SceneCandidate): Promise<SceneCandidate> => ({ ...candidate, atoms: await models.sceneAtoms(candidate.compiled) });
       const sceneTools: NonNullable<AgentTask['sceneTools']> = {
         inspect: async (output, inspection, toolSignal) => {
           const start = performance.now(), { candidate } = await validateCandidate(assemble(output));
-          const report = await inspectInWorker(candidate, inspection, toolSignal);
+          const report = await inspectInWorker(await withAtoms(candidate), inspection, toolSignal);
           const elapsedMs = performance.now() - start;
           await record('inspect', candidate, { ...report, elapsedMs });
           logEvent('scene.inspected', { videoId, sceneIndex: index, elapsedMs, warnings: report.warnings.length });
@@ -126,7 +128,7 @@ export function createPiGenerator(runner: AgentRunner, narration: NarrationServi
         },
         ...(options.preview ? { preview: (async (output, preview, toolSignal) => {
           const start = performance.now(), { candidate } = await validateCandidate(assemble(output));
-          const samples = await sampleInWorker(candidate, preview, toolSignal);
+          const samples = await sampleInWorker(await withAtoms(candidate), preview, toolSignal);
           const frames = await options.preview!.render(candidate.compiled, samples, toolSignal, await models.forRendering());
           const elapsedMs = performance.now() - start;
           const prefix = await record('preview', candidate, { times: frames.map(f => f.time), focusObjectId: preview.focusObjectId, elapsedMs });

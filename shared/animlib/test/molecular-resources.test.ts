@@ -67,6 +67,18 @@ describe('preparation, coloring and caches', () => {
     lease.dispose();
     expect(() => lease.resolveAtoms!(source.ref)).toThrow(/disposed/);
   });
+  it('hashes atoms assets without SubtleCrypto (pure-JS SHA-256) and verifies caller sha256s', async () => {
+    const reference = (await createAssetRegistry([{ id: 'pair', kind: 'atoms', version: 1, bytes: twoChainAtoms() }])).catalog[0] as { hash: string };
+    const crypto = Object.getOwnPropertyDescriptor(globalThis, 'crypto');
+    Object.defineProperty(globalThis, 'crypto', { value: undefined, configurable: true, writable: true });
+    try {
+      const registry = await createAssetRegistry([{ id: 'pair', kind: 'atoms', version: 1, bytes: twoChainAtoms() }]);
+      expect((registry.catalog[0] as { hash: string }).hash).toBe(reference.hash);
+      await expect(createAssetRegistry([{ id: 'pair', kind: 'atoms', version: 1, bytes: twoChainAtoms(), sha256: reference.hash }])).resolves.toBeDefined();
+      await expect(createAssetRegistry([{ id: 'pair', kind: 'atoms', version: 1, bytes: twoChainAtoms(), sha256: '0'.repeat(64) }])).rejects.toThrow(/hash mismatch/);
+    } finally { if (crypto) Object.defineProperty(globalThis, 'crypto', crypto); }
+    await expect(createAssetRegistry([{ id: 'pair', kind: 'atoms', version: 1, bytes: twoChainAtoms(), sha256: '0'.repeat(64) }])).rejects.toThrow(/hash mismatch/);
+  });
   it('runs registered generators once per quantized progress and validates their output', () => {
     clearAtomCaches();
     let calls = 0;
