@@ -115,6 +115,9 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
   const callbacks: { target: string; slot?: number; controls: string[]; dependencies: ReactiveDependency[]; time?: true; callback: (...values: number[]) => ReactiveProperties; keys?: string[] }[] = [];
   const reactiveHandles = new Set<SliderHandle>();
   const elementHandles = new WeakMap<ElementHandle, string>();
+  // molecularStage handles wrap an engine handle in `.element`; accept them wherever a handle is expected.
+  const asHandle = <T,>(x: T): T => { const w = x as unknown as { element?: ElementHandle } | undefined;
+    return w && typeof w === 'object' && !elementHandles.has(w as unknown as ElementHandle) && w.element && elementHandles.has(w.element) ? w.element as unknown as T : x; };
   const timeHandle = Object.freeze({ time: true as const, [Symbol.toPrimitive]() { throw new Error("Read s.time through a binding"); } });
   let building = true;
   let cursor = 0;
@@ -139,7 +142,8 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     if (used.size + planned.size > 2000) throw new Error("Scene element limit exceeded (2000)");
   };
   const validateGroup = (children: readonly ElementHandle[], newIds: readonly string[] = []): string[] => {
-    const childIds = Array.from(children, child => {
+    const childIds = Array.from(children, raw => {
+      const child = asHandle(raw);
       if (!child || elementHandles.get(child) !== child.id) throw new Error("Groups require handles from this scene");
       return child.id;
     });
@@ -441,6 +445,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     compactQueue: (id,items,options) => factories.createCompactQueueBuilders(context).compactQueue(id,items,options),
     dijkstra: (data,source) => algorithms.dijkstra(data,source),
     behavior: (target, behavior) => {
+      target = asHandle(target);
       descendants(target.id);
       const spec = clone(behavior);
       if (behavior && behavior.type === 'drag' && (behavior.control !== undefined || behavior.along !== undefined)) {
@@ -456,19 +461,22 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
       behaviors.push({ target: target.id, behavior: spec });
     },
     attach: (target, source, spec = {}) => {
+      target = asHandle(target); source = asHandle(source);
       descendants(target.id); descendants(source.id);
       if (spec.side !== undefined && !sides.includes(spec.side)) throw new Error(`side must be one of ${sides.join(', ')}`);
       bindings.push({ type: "attach", target: target.id, source: source.id, ...(spec.anchor !== undefined ? {anchor:spec.anchor} : {}), ...(spec.offset ? { offset: vector(spec.offset) } : {}),
         ...(spec.side !== undefined ? { side: spec.side } : {}), ...(spec.buffer !== undefined ? { buffer: finite(spec.buffer, 'buffer') } : {}) });
     },
-    nextTo: (target, source, side = 'right', spec = {}) => context.attach(target, source, { ...spec, side }),
+    nextTo: (target, source, side = 'right', spec = {}) => context.attach(asHandle(target), asHandle(source), { ...spec, side }),
     pin: (target, to, spec = {}) => {
+      target = asHandle(target);
       descendants(target.id);
       if (to !== 'center' && !sides.includes(to as never)) throw new Error(`pin anchor must be center or one of ${sides.join(', ')}`);
       if (states.get(target.id)!.space !== 'screen') throw new Error("pin requires a space: 'screen' element; use nextTo or attach for world labels");
       bindings.push({ type: 'pin', target: target.id, to, ...(spec.margin !== undefined ? { margin: finite(spec.margin, 'margin') } : {}) });
     },
     connect: (target, from, to, spec = {}) => {
+      target = asHandle(target); from = asHandle(from); to = asHandle(to);
       descendants(target.id); descendants(from.id); descendants(to.id);
       bindings.push({ type: "connect", target: target.id, from: from.id, to: to.id, ...clone(spec) });
     },
@@ -565,11 +573,13 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     },
     wait: seconds => { finite(seconds, "wait"); if (seconds < 0) throw new Error("Wait must be nonnegative"); cursor += seconds; if (cursor > 86400) throw new Error("Scene duration limit exceeded (24 hours)"); },
     keep: element => {
+      element = asHandle(element);
       const ids = descendants(element.id);
       for (const id of ids) { states.get(id)!.persistent = true; delete states.get(id)!.transient; }
       lifecycle.push({ time: cursor, type: "keep", ids });
     },
     remove: element => {
+      element = asHandle(element);
       const ids = descendants(element.id);
       for (const id of ids) states.delete(id);
       for (const e of states.values()) if (e.geometry.children) e.geometry.children = e.geometry.children.filter(id => !ids.includes(id));

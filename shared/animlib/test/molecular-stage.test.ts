@@ -98,6 +98,20 @@ describe('molecular stage facade', () => {
     }
   });
 
+  it('keeps the crowd behind the focal plane so it never blocks or competes with the subject', () => {
+    const { m } = exampleScene(stage);
+    const d = 60, p = 0.2, y = 0.5, eye = [d * Math.cos(p) * Math.sin(y), -d * Math.sin(p), d * Math.cos(p) * Math.cos(y)];
+    const dir = eye.map(v => -v / d);
+    let count = 0;
+    for (const c of m.atoms.filter(a => a.id.startsWith('crowd-'))) {
+      const t = c.props.instances.transforms, center = c.props.position;
+      for (let i = 0; i < t.length; i += 8, count++) {
+        const w = [center[0] + t[i] - eye[0], center[1] + t[i + 1] - eye[1], center[2] + t[i + 2] - eye[2]];
+        expect(w[0] * dir[0] + w[1] * dir[1] + w[2] * dir[2]).toBeGreaterThan(1.2 * d);
+      }
+    }
+    expect(count).toBeGreaterThan(50);
+  });
   it('docks continuously onto a DNA site, rides along, and releases', () => {
     const { m, dna, protein } = exampleScene(stage);
     const cb = bindOf(m, 'protein');

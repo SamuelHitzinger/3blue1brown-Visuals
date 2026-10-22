@@ -135,6 +135,17 @@ describe('scene integration', () => {
     expect(atomFrame.instances.length).toBe(INSTANCE_FLOATS);
     assets.dispose(); expect(registry.stats().leases).toBe(0);
   });
+  it('accepts molecular stage handles wherever the engine expects an element', async () => {
+    const scene = await compile(`const st = molecularStage(s, { crowd: false, thermal: false });
+      const a = st.blob('a', { radius: 10, seed: 1 }), b = st.blob('b', { radius: 10, seed: 2, position: [40, 0, 0] });
+      const label = s.text('label', { text: 'A', fontSize: 0.4 });
+      s.nextTo(label, a, 'up');
+      s.group('pair', [a, b]);
+      s.keep(a);
+      st.wait(1);`);
+    const ids = scene.lifecycle.flatMap(e => e.elements ?? []).map(e => e.id);
+    expect(ids).toEqual(expect.arrayContaining(['a', 'b', 'label', 'pair']));
+  });
   it('resolves nested atoms-asset dependencies (filament subunits) through the scene lease', async () => {
     clearAtomCaches();
     const registry = await createAssetRegistry([{ id: 'pair', kind: 'atoms', version: 1, bytes: twoChainAtoms() }, { id: 'other', kind: 'atoms', version: 1, bytes: encodeAATM([{ position: [0, 0, 0] }]) }]);

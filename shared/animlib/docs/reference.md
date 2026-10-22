@@ -1559,8 +1559,9 @@ export default scene({ mode: '3d' }, s => {
 - `molecularStage(s, { scale, look ('navy' default, or a look object), crowd
   ({ density 0.15, palette, seed, species, volume } | false), camera ({ target,
   distance, yaw, pitch }), thermal })`. The crowd is created automatically
-  before time first advances and keeps clear of everything on stage and of the
-  space between the camera and the subject.
+  before time first advances, keeps clear of everything on stage, and sits
+  behind the focal plane so it always reads soft and fogged. Fog and depth of
+  field follow the live camera distance.
 - Helpers (each returns a handle):
   - `st.structure(id, { asset, chains, colorBy, color, chainColors, position,
     rotation, sites: { name: { position, normal, up } } })` — a real structure
@@ -1571,6 +1572,8 @@ export default scene({ mode: '3d' }, s => {
     topology: 'duplex' | 'junction', junction, representation: 'atoms' | 'rope',
     colors, position, rotation })` — idealized atomic B-DNA along a curve with a
     strand graph (opening, single strands, strand invasion, 4-way junctions).
+    `colors` keys: `strand1`, `strand2`, `invader`, `A`, `C`, `G`, `T`,
+    `protein`.
   - `st.chromatin(id, { nucleosomes, linker, arrangement: 'string' | 'zigzag' |
     'solenoid', path, representation })` — nucleosomes on linker DNA, for far
     shots.
@@ -1592,6 +1595,9 @@ export default scene({ mode: '3d' }, s => {
   (use `ease: 'linear'`), `h.progress({ key: v })`.
 - Queries: `h.pose(t)`, `h.site(spec)`, `dna.anchor(bp)`, `filament.subunit(i)`,
   `st.camera.focus(h, { distance, yaw, pitch })`.
+- Handles work wherever the engine expects an element (`s.group`, `s.keep`,
+  `s.remove`, `attach`, `pin`, `nextTo`, `connect`, behaviors); pass the handle
+  itself, never a string.
 - All motion is deterministic and seekable.
 <!-- /family -->
 

@@ -43,7 +43,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
   // 'navy' is the default WEHI-style look (deep blue fog + AO, world-unit distances for scale 0.1);
   // 'cinematic' (or any other string) is passed through to the engine's look presets.
   const LOOKS: Record<string, AnyRecord> = {
-    navy: { background: '#071226', ambientOcclusion: { radius: 1.5, strength: 0.95 }, fog: { color: '#071226', near: 20, far: 140, desaturate: 0.55 }, depthOfField: { maxBlur: 0.014 }, exposure: 1.05, toneMap: 'aces' },
+    // Fog and focus follow the live camera distance (engine defaults), so zooms across scales stay legible.
+    navy: { background: '#071226', ambientOcclusion: { radius: 1.5, strength: 0.95 }, fog: { color: '#071226', desaturate: 0.55 }, depthOfField: { maxBlur: 0.014 }, exposure: 1.05, toneMap: 'aces' },
   };
   const CROWD_EXTENT: Record<string, number> = { globular: 1.25, elongated: 1.6, dimer: 1.6, ring: 1.15, fibrous: 1.9 };
   const DEFAULT_SPECIES: StageCrowdSpecies[] = [{ shape: 'globular', size: 30 }, { shape: 'elongated', size: 24 }, { shape: 'ring', size: 26 }, { shape: 'dimer', size: 22 }];
@@ -365,7 +366,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         const id = `crowd-${i}`;
         const size = sp.size ?? 28, radius = sp.asset ? (sp.radius ?? 35) : size * (CROWD_EXTENT[sp.shape ?? 'globular'] ?? 1.3);
         const placed = kit.placeCrowd({ halfExtents: kit.scale(half, 1 / scale), instanceRadius: radius, density: density * (sp.weight ?? 1) / totalWeight, clear: clearLocal, seed: crowdSeed * 31 + i, maxCount: cfg.maxPerSpecies ?? 1500 });
-        // Keep the space between the camera and the subject clear: the crowd frames the action, never blocks it.
+        // The crowd frames the action from behind and never blocks it.
         if (options.camera) {
           const c = options.camera, t = c.target ? cameraTarget(c.target) : [0, 0, 0] as KVec3, d = c.distance ?? 40, p = c.pitch ?? 0.2, y = c.yaw ?? 0.5;
           const eye: KVec3 = [t[0] + d * Math.cos(p) * Math.sin(y), t[1] - d * Math.sin(p), t[2] + d * Math.cos(p) * Math.cos(y)];
@@ -373,7 +374,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           for (let k = 0; k < placed.count; k++) {
             const w = kit.add(center, kit.scale(placed.transforms.slice(8 * k, 8 * k + 3) as KVec3, scale));
             const along = (w[0] - eye[0]) * dir[0] + (w[1] - eye[1]) * dir[1] + (w[2] - eye[2]) * dir[2];
-            if (along < 0.85 * d - radius * scale) continue;
+            // Only beyond the focal plane (and its sharp depth range): the crowd always reads soft and fogged.
+            if (along < 1.2 * d + radius * scale) continue;
             keepT.push(...placed.transforms.slice(8 * k, 8 * k + 8)); keepS.push(placed.seeds[k]);
           }
           placed.transforms = keepT; placed.seeds = keepS; placed.count = keepS.length;
