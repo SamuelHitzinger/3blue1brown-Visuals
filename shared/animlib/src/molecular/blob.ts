@@ -36,12 +36,12 @@ export interface BlobParams {
   /** LOD fractions, or false for none (default [0.15, 0.05, 0.005]). */
   lods?: number[] | false;
 }
-const KEYS = ['seed', 'radius', 'atoms', 'radii', 'domains', 'elongation', 'lumpiness', 'color', 'domainColors', 'valueJitter', 'lods'] as const;
+export const BLOB_PARAM_KEYS = ['seed', 'radius', 'atoms', 'radii', 'domains', 'elongation', 'lumpiness', 'color', 'domainColors', 'valueJitter', 'lods'] as const;
 
 export function validateBlobParams(params: unknown, label = 'blob'): void {
   if (params === undefined) return;
   if (!isRecord(params)) throw new Error(`${label} params must be an object`);
-  checkKeys(params, KEYS, label);
+  checkKeys(params, BLOB_PARAM_KEYS, label);
   checkNumber(params.seed, `${label}.seed`, 0, 2 ** 32 - 1, true);
   checkNumber(params.radius, `${label}.radius`, 6, 150);
   checkNumber(params.atoms, `${label}.atoms`, 40, 120000, true);

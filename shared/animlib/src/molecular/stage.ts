@@ -54,6 +54,16 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     return [v[0], v[1], v[2]];
   };
   const euler = (r: any): KVec3 => r === undefined ? [0, 0, 0] : typeof r === 'number' ? [0, 0, r] : vec(r, 'rotation');
+  // Options each constructor consumes itself (placement, motion, engine appearance, facade-only
+  // sizing). Every other option is a generator parameter and reaches the generator's validator
+  // unchanged, so params that share a name with a style key (blob/filament `radius`, blob `color`,
+  // blob/dna `valueJitter`) are preserved and misspelled options fail loudly.
+  const PLACEMENT = ['position', 'rotation', 'opacity', 'thermal', 'sites', 'wiggle', 'colorBy', 'chainColors'];
+  const FACADE_KEYS = {
+    blob: [...PLACEMENT, 'progress'],
+    dna: [...PLACEMENT, 'color', 'radius', 'progress'],
+    filament: [...PLACEMENT, 'color', 'valueJitter', 'progress', 'assembled', 'subunitRadius'],
+  };
 
   function stage(s: any, options: StageOptions = {}) {
     if (!s || typeof s.play !== 'function' || typeof s.wait !== 'function') throw new Error('stage(s, options) needs the scene context `s`');
@@ -128,8 +138,9 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       return el;
     };
     const generator = (name: string, params: AnyRecord) => ({ generator: name, version: 1, params });
-    const strip = (o: AnyRecord, keys: string[]) => { const out: AnyRecord = {}; for (const k of Object.keys(o)) if (!keys.includes(k) && o[k] !== undefined) out[k] = o[k]; return out; };
-    const STYLE_KEYS = ['position', 'rotation', 'opacity', 'thermal', 'sites', 'progress', 'radius', 'wiggle', 'colorBy', 'color', 'chainColors', 'valueJitter'];
+    const strip = (o: AnyRecord, keys: readonly string[]) => { const out: AnyRecord = {}; for (const k of Object.keys(o)) if (!keys.includes(k) && o[k] !== undefined) out[k] = o[k]; return out; };
+    /** Generator params of one constructor: every option except the keys that constructor consumes itself. */
+    const generatorParams = (ctor: keyof typeof FACADE_KEYS, o: AnyRecord) => strip(o, FACADE_KEYS[ctor]);
 
     // ---------------- handle API ----------------
     const resolve = (target: any): Element => {
@@ -256,14 +267,15 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       return createElement(id, 'structure', props, o, o.radius ?? 35).api;
     };
     const blob = (id: string, o: AnyRecord = {}) => {
-      const params = strip(o, STYLE_KEYS);
-      const props: AnyRecord = { source: generator('blob', { seed: hashId(id) % 100000, ...params, ...(o.color !== undefined ? { color: o.color } : {}) }), colorBy: 'molecule', valueJitter: 0, wiggle: o.wiggle ?? { amplitude: 0.3, frequency: 0.1, speed: 0.5 } };
+      const params = generatorParams('blob', o);
+      const props: AnyRecord = { source: generator('blob', { seed: hashId(id) % 100000, ...params }), colorBy: 'molecule', valueJitter: 0, wiggle: o.wiggle ?? { amplitude: 0.3, frequency: 0.1, speed: 0.5 } };
       const thermal = thermalFor(id, {}, o.thermal); if (thermal) props.thermal = thermal;
-      const radius = (o.radius ?? (o.atoms ? Math.cbrt(3 * o.atoms * 17.2 / (4 * Math.PI)) : 25)) * 1.15;
+      // Collision radius mirrors the generator's precedence: radii, then atoms, then radius.
+      const radius = (Array.isArray(o.radii) ? Math.max(...o.radii) : o.atoms ? Math.cbrt(3 * o.atoms * 17.2 / (4 * Math.PI)) : o.radius ?? 25) * 1.15;
       return createElement(id, 'blob', props, o, radius).api;
     };
     const dna = (id: string, o: AnyRecord = {}) => {
-      const params = strip(o, STYLE_KEYS);
+      const params = generatorParams('dna', o);
       const topology = params.topology ?? 'duplex';
       const rope = params.representation === 'rope';
       // Mirror the generator's default path so anchors match the geometry.
@@ -311,7 +323,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       return dna(id, { ...rest, topology: 'chromatin', chromatin: strip({ nucleosomes, linker, wrap, arrangement, spacing, superhelixRadius, pitch, coreRadii }, []) });
     };
     const filament = (id: string, o: AnyRecord = {}) => {
-      const params = strip(o, [...STYLE_KEYS, 'assembled']);
+      const params = generatorParams('filament', o);
       const count = params.count ?? 24, rise = params.rise ?? 25;
       const subunitRadius = o.subunitRadius ?? params.subunit?.blob?.radius ?? 22;
       const axis = params.axis?.map((p: any, i: number) => vec(p, `${id}.axis[${i}]`)) ?? [[-rise * (count - 1) / 2, 0, 0], [rise * (count - 1) / 2 + 1e-3, 0, 0]];
@@ -416,7 +428,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     };
   }
   (stage as any).looks = LOOKS;
-  return { stage, looks: LOOKS };
+  return { stage, looks: LOOKS, facadeKeys: FACADE_KEYS };
 }
 export type MolecularStageFactory = ReturnType<typeof createMolecularStage>;
 export type MolecularStage = ReturnType<MolecularStageFactory['stage']>;

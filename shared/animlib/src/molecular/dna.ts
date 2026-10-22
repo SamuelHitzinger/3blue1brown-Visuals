@@ -87,7 +87,7 @@ export interface DnaParams {
   lods?: boolean;
 }
 
-const KEYS = ['topology', 'path', 'curve', 'up', 'basePairs', 'length', 'sequence', 'seed', 'phase', 'representation', 'colors', 'baseColoring', 'valueJitter', 'segments', 'invasion', 'junction', 'chromatin', 'progress', 'lods'] as const;
+export const DNA_PARAM_KEYS = ['topology', 'path', 'curve', 'up', 'basePairs', 'length', 'sequence', 'seed', 'phase', 'representation', 'colors', 'baseColoring', 'valueJitter', 'segments', 'invasion', 'junction', 'chromatin', 'progress', 'lods'] as const;
 export const DNA_LIMITS = { atomsBasePairs: 5000, ropeBasePairs: 60000 } as const;
 // Cinematic defaults: warm backbones, cool bases, an invading strand distinct from both.
 export const DEFAULT_DNA_COLORS = { strand1: '#f2b632', strand2: '#e8792b', invader: '#e8e2d0', A: '#7b5ccf', C: '#4f9fe0', G: '#c95fae', T: '#46b8b0', protein: '#c9a27e' } as const;
@@ -95,7 +95,7 @@ export const DEFAULT_DNA_COLORS = { strand1: '#f2b632', strand2: '#e8792b', inva
 export function validateDnaParams(params: unknown): void {
   if (params === undefined) return;
   if (!isRecord(params)) throw new Error('dna params must be an object');
-  checkKeys(params, KEYS, 'dna');
+  checkKeys(params, DNA_PARAM_KEYS, 'dna');
   checkEnum(params.topology, 'dna.topology', ['duplex', 'junction', 'chromatin']);
   checkPoints(params.path, 'dna.path', 1, 2048);
   checkEnum(params.curve, 'dna.curve', ['catmull-rom', 'polyline']);

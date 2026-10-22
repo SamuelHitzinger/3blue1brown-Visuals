@@ -48,12 +48,12 @@ export interface HelicalAssemblyParams {
   seed?: number;
   progress?: { assembled?: number };
 }
-const KEYS = ['subunit', 'count', 'rise', 'twist', 'radius', 'axis', 'curve', 'subunitRotation', 'phase', 'approachDistance', 'overshoot', 'arrivalSpan', 'palette', 'seed', 'progress'] as const;
+export const HELICAL_ASSEMBLY_PARAM_KEYS = ['subunit', 'count', 'rise', 'twist', 'radius', 'axis', 'curve', 'subunitRotation', 'phase', 'approachDistance', 'overshoot', 'arrivalSpan', 'palette', 'seed', 'progress'] as const;
 
 export function validateHelicalAssemblyParams(params: unknown): void {
   if (params === undefined) return;
   if (!isRecord(params)) throw new Error('helical-assembly params must be an object');
-  checkKeys(params, KEYS, 'helical-assembly');
+  checkKeys(params, HELICAL_ASSEMBLY_PARAM_KEYS, 'helical-assembly');
   checkNumber(params.count, 'helical-assembly.count', 1, 2000, true);
   checkNumber(params.rise, 'helical-assembly.rise', 0.5, 200);
   checkNumber(params.twist, 'helical-assembly.twist', -360, 360);
