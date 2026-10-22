@@ -27,9 +27,17 @@ export interface AtomBuffer {
   lods?: AtomLod[];
 }
 
-export type AtomGenerator = (params: any) => AtomBuffer;
-export type AtomParamValidator = (params: unknown) => void;
-export type RegisterAtomGenerator = (name: string, version: number, generator: AtomGenerator, validate: AtomParamValidator) => void;
+/**
+ * Nested atoms-asset dependencies resolved by the engine. A generator param object of the form
+ * `{ asset: '<catalog id>', chains?: [...] }` (e.g. a filament `subunit`) names a prepared AATM
+ * asset; the engine leases it like an `{ asset }` source and hands the decoded buffer here.
+ */
+export interface AtomDependencies { atoms(asset: string, chains?: readonly string[]): AtomBuffer }
+/** Host facts available to validators: atom counts of nested assets (compile-time catalog or leased buffers). */
+export interface AtomValidationContext { atomsCount?(asset: string, chains?: readonly string[]): number }
+export type AtomGenerator = (params: any, progress?: Record<string, number>, deps?: AtomDependencies) => AtomBuffer;
+export type AtomParamValidator = (params: unknown, context?: AtomValidationContext) => void;
+export type RegisterAtomGenerator = (name: string, version: number, generator: AtomGenerator, validate: AtomParamValidator, extensions?: { deformer?: AtomDeformerFactory }) => void;
 
 /** Element codes shared with the AATM asset format. */
 export const ELEMENT = { C: 0, N: 1, O: 2, S: 3, P: 4, OTHER: 5 } as const;
@@ -46,11 +54,20 @@ export const MAX_GENERATED_ATOMS = 400_000;
  * (params, progress) and must not change `count`.
  */
 export interface AtomDeformer {
+  /** `base.bounds` must enclose every progress state. */
   readonly base: AtomBuffer;
-  /** Writes deformed positions (3n) and radii (n) into the provided arrays. */
-  update(progress: Readonly<Record<string, number>>, positions: Float32Array, radii: Float32Array): void;
+  /** Progress state that `base` reflects (the `previous` of arrays freshly copied from `base`). */
+  readonly baseProgress?: Readonly<Record<string, number>>;
+  /** True when `update` also writes the coarse LOD levels passed in `lods`. */
+  readonly lods?: boolean;
+  /**
+   * Writes deformed positions (3n) and radii (n) for `progress` into arrays that currently hold the
+   * state for `previous`; with `previous` omitted, the arrays hold this deformer's last written state
+   * (or `base`). Passing `previous` lets one deformer serve many array sets.
+   */
+  update(progress: Readonly<Record<string, number>>, positions: Float32Array, radii: Float32Array, previous?: Readonly<Record<string, number>>, lods?: { positions: Float32Array; radii: Float32Array }[]): void;
 }
-export type AtomDeformerFactory = (params: any) => AtomDeformer;
+export type AtomDeformerFactory = (params: any, deps?: AtomDependencies) => AtomDeformer;
 
 /**
  * Minimal in-module registry used by tests and by hosts before the engine
@@ -58,10 +75,10 @@ export type AtomDeformerFactory = (params: any) => AtomDeformer;
  */
 export interface AtomGeneratorEntry { name: string; version: number; generate: AtomGenerator; validate: AtomParamValidator; deformer?: AtomDeformerFactory }
 const localRegistry = new Map<string, AtomGeneratorEntry>();
-export const registerAtomGenerator: RegisterAtomGenerator = (name, version, generate, validate) => {
+export const registerAtomGenerator: RegisterAtomGenerator = (name, version, generate, validate, extensions) => {
   if (!/^[a-z][a-z0-9-]{0,63}$/.test(name)) throw new Error(`Invalid atom generator name: ${name}`);
   if (!Number.isInteger(version) || version < 1) throw new Error(`Atom generator ${name} needs a positive integer version`);
-  localRegistry.set(name, { name, version, generate, validate });
+  localRegistry.set(name, { name, version, generate, validate, ...(extensions?.deformer ? { deformer: extensions.deformer } : {}) });
 };
 export function getAtomGenerator(name: string): AtomGeneratorEntry | undefined { return localRegistry.get(name); }
 export function attachAtomDeformer(name: string, deformer: AtomDeformerFactory): void {

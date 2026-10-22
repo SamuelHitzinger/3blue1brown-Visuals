@@ -23,7 +23,7 @@ import { AtomBuilder, checkEnum, checkKeys, checkNumber, checkPoints, checkVec3,
 import { createMolecularKit, type KQuat, type KVec3 } from './kit.js';
 import { BASES, COMPLEMENT, RISE, TEMPLATES, TWIST_DEG } from './nucleotide-templates.js';
 import { buildChromatinLayout, validateChromatinParams, type ChromatinParams } from './chromatin.js';
-import { fillBlob } from './blob.js';
+import { checkAtomBudget, countBlobAtoms, fillBlob } from './blob.js';
 
 export const DNA_VERSION = 1;
 const kit = createMolecularKit();
@@ -87,7 +87,7 @@ export interface DnaParams {
   lods?: boolean;
 }
 
-const KEYS = ['topology', 'path', 'curve', 'up', 'basePairs', 'length', 'sequence', 'seed', 'phase', 'representation', 'colors', 'baseColoring', 'valueJitter', 'segments', 'invasion', 'junction', 'chromatin', 'progress', 'lods'] as const;
+export const DNA_PARAM_KEYS = ['topology', 'path', 'curve', 'up', 'basePairs', 'length', 'sequence', 'seed', 'phase', 'representation', 'colors', 'baseColoring', 'valueJitter', 'segments', 'invasion', 'junction', 'chromatin', 'progress', 'lods'] as const;
 export const DNA_LIMITS = { atomsBasePairs: 5000, ropeBasePairs: 60000 } as const;
 // Cinematic defaults: warm backbones, cool bases, an invading strand distinct from both.
 export const DEFAULT_DNA_COLORS = { strand1: '#f2b632', strand2: '#e8792b', invader: '#e8e2d0', A: '#7b5ccf', C: '#4f9fe0', G: '#c95fae', T: '#46b8b0', protein: '#c9a27e' } as const;
@@ -95,7 +95,7 @@ export const DEFAULT_DNA_COLORS = { strand1: '#f2b632', strand2: '#e8792b', inva
 export function validateDnaParams(params: unknown): void {
   if (params === undefined) return;
   if (!isRecord(params)) throw new Error('dna params must be an object');
-  checkKeys(params, KEYS, 'dna');
+  checkKeys(params, DNA_PARAM_KEYS, 'dna');
   checkEnum(params.topology, 'dna.topology', ['duplex', 'junction', 'chromatin']);
   checkPoints(params.path, 'dna.path', 1, 2048);
   checkEnum(params.curve, 'dna.curve', ['catmull-rom', 'polyline']);
@@ -162,6 +162,49 @@ export function validateDnaParams(params: unknown): void {
   } else if (params.junction !== undefined) throw new Error('dna.junction requires topology "junction"');
   if (params.topology === 'chromatin') validateChromatinParams(params.chromatin);
   else if (params.chromatin !== undefined) throw new Error('dna.chromatin requires topology "chromatin"');
+  // Host budget from clamped intervals and counts, before any generator allocation.
+  checkAtomBudget(dnaAtomCount(params as DnaParams), 'dna');
+}
+
+const MAX_TEMPLATE_ATOMS = Math.max(...TEMPLATES.flat().map(t => t.count));
+const basePairLimit = (params: DnaParams) => params.representation === 'rope' ? DNA_LIMITS.ropeBasePairs : params.topology === 'chromatin' ? DNA_LIMITS.atomsBasePairs * 2 : DNA_LIMITS.atomsBasePairs;
+/** Main-duplex base pairs (duplex / chromatin), checked against the representation limit. */
+function duplexBasePairs(params: DnaParams, chromatinLength?: number): number {
+  let N: number;
+  if (chromatinLength !== undefined) N = Math.max(1, Math.floor(chromatinLength / RISE) + 1);
+  else if (params.basePairs !== undefined) N = params.basePairs;
+  else if (params.length !== undefined) N = Math.floor(params.length / RISE) + 1;
+  else if (params.path) N = Math.max(1, Math.floor(kit.polyline(params.path as KVec3[], params.curve ?? 'catmull-rom').length / RISE) + 1);
+  else N = 24;
+  if (chromatinLength !== undefined && params.representation !== 'rope' && N > DNA_LIMITS.atomsBasePairs * 2) throw new Error('chromatin DNA exceeds 10000 bp in atoms representation; use representation "rope"');
+  const maxBp = basePairLimit(params);
+  if (N > maxBp) throw new Error(`dna: ${N} base pairs exceeds the ${maxBp} limit for this representation`);
+  return N;
+}
+/** Invasion interval clamped to the duplex; allocation and geometry both use this range. */
+function invasionRange(inv: DnaInvasion, N: number): { from: number; to: number; M: number; total: number } {
+  const from = Math.max(0, Math.min(N - 1, inv.from)), to = Math.max(from, Math.min(N - 1, inv.to)), M = to - from + 1;
+  return { from, to, M, total: (inv.flank5 ?? 0) + M + (inv.flank3 ?? 0) };
+}
+const coreBlob = (seed: number, ci: number, radii: [number, number, number]) => ({ seed: seed * 17 + ci, radii, domains: 4, lumpiness: 0.55 });
+/** Upper bound on generated atoms (nucleotides × largest template, exact histone cores) without allocating. */
+export function dnaAtomCount(params: DnaParams): number {
+  const rope = params.representation === 'rope', perNucleotide = rope ? 2 : MAX_TEMPLATE_ATOMS, topology = params.topology ?? 'duplex';
+  if (topology === 'junction') {
+    const arms = params.junction!.arms, bp = arms.reduce((s, a) => s + a.basePairs, 0);
+    return (2 * bp + 2 * arms.length) * perNucleotide;
+  }
+  let extra = 0, N: number;
+  if (topology === 'chromatin') {
+    const layout = buildChromatinLayout(params.chromatin ?? {}, params.path as KVec3[] | undefined, params.seed ?? 1);
+    N = duplexBasePairs(params, layout.length);
+    const nucleotides = 2 * N * perNucleotide;
+    for (let ci = 0; ci < layout.cores.length; ci++) {
+      extra += rope ? 10 : countBlobAtoms(coreBlob(params.seed ?? 1, ci, layout.cores[ci].radii));
+      if (nucleotides + extra > MAX_GENERATED_ATOMS) break;
+    }
+  } else N = duplexBasePairs(params);
+  return (2 * N + (params.invasion ? invasionRange(params.invasion, N).total : 0)) * perNucleotide + extra;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -315,16 +358,13 @@ export function buildDnaModel(params: DnaParams): DnaModel {
     if (topology === 'chromatin') {
       const layout = buildChromatinLayout(params.chromatin ?? {}, params.path as KVec3[] | undefined, seed);
       points = layout.centerline; curveMode = 'catmull-rom';
-      N = Math.max(1, Math.floor(layout.length / RISE) + 1);
-      if (params.representation !== 'rope') {
-        if (N > DNA_LIMITS.atomsBasePairs * 2) throw new Error('chromatin DNA exceeds 10000 bp in atoms representation; use representation "rope"');
-      }
+      N = duplexBasePairs(params, layout.length);
       // Histone-core-like blobs (static), grouped after all nucleotide ids.
       extra = new AtomBuilder(layout.cores.length * 4000);
       const proteinRgb = toRgb(params.colors?.protein ?? DEFAULT_DNA_COLORS.protein);
       const coarse = params.representation === 'rope';
       layout.cores.forEach((core, ci) => {
-        const blob = { seed: seed * 17 + ci, radii: core.radii, domains: 4, lumpiness: 0.55, color: proteinRgb, valueJitter: params.valueJitter ?? 0.1 };
+        const blob = { ...coreBlob(seed, ci, core.radii), color: proteinRgb, valueJitter: params.valueJitter ?? 0.1 };
         const q = core.rotation, groupBase = 2 * N + 1 + ci * 8192;
         if (coarse) {
           // Coarse core: a ring of 8 large spheres + 2 caps, enough for far shots.
@@ -338,21 +378,18 @@ export function buildDnaModel(params: DnaParams): DnaModel {
     } else {
       const fallbackLength = ((params.basePairs ?? (params.length !== undefined ? Math.floor(params.length / RISE) + 1 : 24)) - 1) * RISE;
       points = (params.path as KVec3[] | undefined) ?? [[-fallbackLength / 2, 0, 0], [fallbackLength / 2, 0, 0]];
-      if (params.basePairs !== undefined) N = params.basePairs;
-      else if (params.length !== undefined) N = Math.floor(params.length / RISE) + 1;
-      else if (params.path) N = Math.max(1, Math.floor(kit.polyline(points, curveMode).length / RISE) + 1);
-      else N = 24;
+      N = duplexBasePairs(params);
     }
-    const maxBp = params.representation === 'rope' ? DNA_LIMITS.ropeBasePairs : topology === 'chromatin' ? DNA_LIMITS.atomsBasePairs * 2 : DNA_LIMITS.atomsBasePairs;
-    if (N > maxBp) throw new Error(`dna: ${N} base pairs exceeds the ${maxBp} limit for this representation`);
     basePairs = N;
     const seq = sequenceCodes(params.sequence, N, seed);
     const inv = params.invasion;
     const flank5 = inv?.flank5 ?? 0, flank3 = inv?.flank3 ?? 0;
-    m = new ModelBuilder(2 * N + (inv ? inv.to - inv.from + 1 + flank5 + flank3 : 0));
+    // Capacity from the clamped interval: an out-of-range invasion never sizes allocations.
+    const range = inv ? invasionRange(inv, N) : undefined;
+    m = new ModelBuilder(2 * N + (range?.total ?? 0));
     const { idx1, frames } = addDuplex(m, { points, mode: curveMode, count: N, phase: params.phase ?? 0, up: params.up as KVec3 | undefined, seq, idBase: 0, segments: params.segments, keys });
     if (inv) {
-      const from = Math.max(0, Math.min(N - 1, inv.from)), to = Math.max(from, Math.min(N - 1, inv.to)), M = to - from + 1;
+      const { from, M } = range!;
       invasionM = M; invasionW = Math.max(1, Math.min(4, M));
       let ki = keys.indexOf('invasion'); if (ki < 0) { ki = keys.length; keys.push('invasion'); }
       const total = flank5 + M + flank3, rise = inv.rise ?? 5.1, twist = inv.twist ?? 20, H = inv.loop ?? 12;
@@ -470,16 +507,20 @@ function writeStatic(model: DnaModel, layout: Layout, rope: boolean, palette: Pa
   }
 }
 
+const ROPE_LOD_STRIDES = [1, 3] as const;
+/** Bead position of nucleotide i in a rope LOD level (pulled toward the axis so it also covers the bases). */
+function ropeBead(model: DnaModel, O: Float64Array, R: Float64Array, i: number, stride: number, out: Float32Array | number[], w: number): void {
+  const b = TEMPLATES[model.side[i]][model.base[i]].backboneCentroid, ri = 9 * i, k = stride === 1 ? 0.55 : 0.35;
+  const x = b[0] * k, y = b[1] * k, z = b[2] * k;
+  out[w] = O[3 * i] + R[ri] * x + R[ri + 3] * y + R[ri + 6] * z; out[w + 1] = O[3 * i + 1] + R[ri + 1] * x + R[ri + 4] * y + R[ri + 7] * z; out[w + 2] = O[3 * i + 2] + R[ri + 2] * x + R[ri + 5] * y + R[ri + 8] * z;
+}
 function ropeLods(model: DnaModel, O: Float64Array, R: Float64Array, palette: Palette, extra: AtomBuilder | undefined): AtomLod[] {
   // Level 1: one bead per nucleotide at the backbone (≈5% of atoms); level 2: one bead per ~3 bp per strand.
   const levels: AtomLod[] = [];
-  for (const stride of [1, 3]) {
+  for (const stride of ROPE_LOD_STRIDES) {
     const pos: number[] = [], rad: number[] = [], col: number[] = [];
     for (let i = 0; i < model.n; i += stride) {
-      const tpl = TEMPLATES[model.side[i]][model.base[i]], b = tpl.backboneCentroid, ri = 9 * i;
-      const k = stride === 1 ? 0.55 : 0.35; // pull the bead toward the axis so it also covers the bases
-      const x = b[0] * k, y = b[1] * k, z = b[2] * k;
-      pos.push(O[3 * i] + R[ri] * x + R[ri + 3] * y + R[ri + 6] * z, O[3 * i + 1] + R[ri + 1] * x + R[ri + 4] * y + R[ri + 7] * z, O[3 * i + 2] + R[ri + 2] * x + R[ri + 5] * y + R[ri + 8] * z);
+      ropeBead(model, O, R, i, stride, pos, pos.length);
       rad.push(stride === 1 ? 6.2 : 8.4);
       const c = palette.strand[model.strand[i]]; col.push(c[0], c[1], c[2], 255);
     }
@@ -527,12 +568,18 @@ export function buildDna(params: DnaParams = {}): DnaGeometry {
   const scratchO = new Float64Array(3 * model.n), scratchR = new Float64Array(9 * model.n);
   const deformer: AtomDeformer = {
     base: buffer,
-    // Callers initialise their arrays from base.positions/base.radii once; only atoms whose
-    // pose depends on progress are rewritten (radii never change for DNA).
-    update(progress, outPositions) {
+    lods: Boolean(lods),
+    // Stateless: callers initialise their arrays from base.positions/base.radii once; every call
+    // rewrites all atoms whose pose depends on progress (radii never change for DNA), plus the
+    // nucleotide beads of the rope LODs (histone-core beads are static).
+    update(progress, outPositions, _radii, _previous, outLods) {
       if (!deformable.length) return;
       poseDnaModel(model, progress, scratchO, scratchR);
       writePositions(model, layout, rope, scratchO, scratchR, outPositions, deformable);
+      if (lods && outLods) ROPE_LOD_STRIDES.forEach((stride, level) => {
+        const target = outLods[level]?.positions; if (!target) return;
+        for (let i = 0, w = 0; i < model.n; i += stride, w += 3) if (model.mode[i] !== MODE_NONE) ropeBead(model, scratchO, scratchR, i, stride, target, w);
+      });
     },
   };
   return { buffer, model, deformer };

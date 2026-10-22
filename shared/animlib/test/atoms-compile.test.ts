@@ -32,6 +32,14 @@ describe('s.atoms authoring and validation', () => {
     await expect(compile(``, "{ mode: '3d', look: { exposure: 100 } }")).rejects.toThrow(/exposure/);
     await expect(compile(``, "{ mode: '3d', look: { background: 'rgb(1,2,3)' } }")).rejects.toThrow(/look background/);
   });
+  it('validates atoms kept into the next scene and counts their instances', async () => {
+    const first = await compile(`const a = s.atoms('a', { source: { atoms: [[0,0,0]] } }); s.wait(1); s.keep(a);`);
+    const next = await compileSource(`export default scene({ mode: '3d' }, s => { s.keep(s.previous.get('a')); s.wait(1); });`, { previous: evaluateScene(first, 1) }, { executionLimitMs: 5000 });
+    expect(next.initial.map(e => e.id)).toEqual(['a']);
+    // Carried instances share the scene budget with newly added atoms.
+    const many = await compile(`const c = s.atoms('crowd', { source: { atoms: [[0,0,0]] }, instances: { transforms: Array.from({length: 20000}, () => [0,0,0, 0,0,0,1, 1]).flat() } }); s.wait(1); s.keep(c);`);
+    await expect(compileSource(`export default scene({ mode: '3d' }, s => { s.keep(s.previous.get('crowd')); s.atoms('b', { source: { atoms: [[0,0,0]] } }); s.wait(1); });`, { previous: evaluateScene(many, 1) }, { executionLimitMs: 5000 })).rejects.toThrow(/20,000/);
+  });
   it('animates progress with typed scalar interpolation, copy-on-write', async () => {
     const scene = await compile(`const a = s.atoms('a', { source: { generator: 'fixture' }, progress: { opening: 0, twist: 2 } });
       s.play(a.animate({ progress: { opening: 1 } }), { duration: 2, ease: 'linear' });`);

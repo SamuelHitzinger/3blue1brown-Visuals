@@ -1469,7 +1469,7 @@ subunit separation; elongation alone is not a complete translation.
 | Processing helpers | 2–128 sites; thread path 2–512 points |
 | Translation | 6–192 bases, schedule ≤ 86,400 s |
 
-| `s.atoms` | ≤ 4,000,000 prepared atoms, 20,000 instances, 24,000,000 coarsest-LOD atoms × instances per scene; inline fixture ≤ 2,000 atoms. Atoms do not count toward geometry points |
+| `s.atoms` | ≤ 4,000,000 prepared atoms, 20,000 instances, 24,000,000 coarsest-LOD atoms × instances per scene (also enforced per frame by coarser LODs); ≤ 400,000 atoms per generated structure (a filament is subunit atoms × count); inline fixture ≤ 2,000 atoms. Atoms do not count toward geometry points |
 
 Keep mesh count, triangle indices and vertex ownership fixed in retained
 deformation and supply new normals with changed vertices. Sample setup, interior,
@@ -1574,8 +1574,10 @@ export default scene({ mode: '3d' }, s => {
   - `st.chromatin(id, { nucleosomes, linker, arrangement: 'string' | 'zigzag' |
     'solenoid', path, representation })` — nucleosomes on linker DNA, for far
     shots.
-  - `st.filament(id, { subunit: { asset } | { blob: { radius } }, count, rise,
-    twist, radius, axis, assembled, palette })` — a helical assembly.
+  - `st.filament(id, { subunit: { asset, chains? } | { blob: { radius } }, count,
+    rise, twist, radius, axis, assembled, palette, subunitRadius })` — a helical
+    assembly; an `asset` subunit is a catalog atoms asset (give `subunitRadius`
+    in Å for clearance and sites).
   - `st.blob(id, { radius | atoms, seed, color })` — anonymous placeholder
     molecules only, never a named protein.
 - Advance time only with `st.play([...], { duration, ease })` and `st.wait(sec)`
@@ -1706,7 +1708,7 @@ Full types: `src/types.ts`. Behavior:
   `end: 'advance'` (status `ended`, `play()` cannot restart; clearing does not
   resume).
 - `player.canvas` may be replaced after GPU recovery (`onCanvasChange`);
-  `backend` reports the active backend. `registerAssets` adds audio/model assets;
+  `backend` reports the active backend. `registerAssets` adds audio/model/atoms assets;
   `unlockAudio` during a user gesture. `setDisplayPalette` remaps existing slots
   (all original names required) without recompiling. `resetView` clears
   pan/orbit and behavior offsets.
@@ -1884,6 +1886,12 @@ text.
   commits and stay cached for backward seeks until dispose. Without bytes, bounds
   and picking use primitive boxes. Player residency: 1,000,000 imported vertices,
   32 MP decoded images. Convert FBX/OBJ/Blender to the static GLB profile first.
+- Published atoms: register `{ kind: 'atoms', url, sha256?, metadata }` (AATM
+  v1, `metadata.byteLength`/`count` checked) in `assets`/`registerAssets`. The
+  player downloads it at once (or via `atomsReader`), verifies SHA-256 when
+  SubtleCrypto exists (else trusts the host digest), and compiles scenes after
+  pending downloads settle; the atoms join `modelAssets` in the catalog and the
+  scene lease. Resident cap: 256 MiB decoded atoms per player.
 - Backend: `VideoScene.assets` reaches the client with source and audio.
   `POST /api/models` (raw GLB → `{ id, asset }`), `GET`/`HEAD
   /api/models/<sha256>.glb` (immutable, ETag). Storage `data/models` or

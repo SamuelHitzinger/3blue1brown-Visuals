@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { stage, molecularStageSource, molecularStageFactories, createMolecularKit, createChoreography, buildDna, validateDnaParams, validateHelicalAssemblyParams, validateCrowdSpeciesParams, validateBlobParams } from '../src/molecular/index.js';
+import { stage, molecularStageSource, molecularStageFactories, createMolecularKit, createChoreography, buildDna, validateDnaParams, validateHelicalAssemblyParams, validateCrowdSpeciesParams, validateBlobParams, generateBlob, createMolecularStage, BLOB_PARAM_KEYS, DNA_PARAM_KEYS, HELICAL_ASSEMBLY_PARAM_KEYS } from '../src/molecular/index.js';
 
 type Bind = { id: string; cb: (t: number) => { position: number[]; rotation: number[] } };
 function mockScene() {
@@ -60,6 +60,30 @@ describe('molecular stage facade', () => {
     expect(m.plays[0]).toMatchObject({ timing: { duration: 0 }, actions: [{ type: 'camera' }] });
   });
 
+  it('preserves every constructor generator parameter that shares a name with a style key', () => {
+    const m = mockScene(), st = stage(m.s, { crowd: false, thermal: false });
+    st.blob('small', { radius: 10, seed: 3, valueJitter: 0.2, color: '#808080', position: [1, 0, 0] });
+    st.blob('large', { radius: 60, seed: 3, position: [9, 0, 0] });
+    st.filament('fil', { count: 4, radius: 45, subunitRadius: 18, assembled: 2 });
+    st.dna('dna', { basePairs: 12, valueJitter: 0.1, color: 'RED', progress: { opening: 0 } });
+    const params = (id: string) => m.atoms.find(a => a.id === id)!.props.source.params;
+    expect(params('small')).toEqual({ seed: 3, radius: 10, valueJitter: 0.2, color: '#808080' });
+    expect(params('large')).toMatchObject({ radius: 60 });
+    expect(params('fil')).toMatchObject({ count: 4, radius: 45 });
+    expect(params('fil')).not.toHaveProperty('subunitRadius');
+    expect(params('dna')).toMatchObject({ basePairs: 12, valueJitter: 0.1 });
+    expect(() => validateBlobParams(params('small'))).not.toThrow();
+    expect(() => validateHelicalAssemblyParams(params('fil'))).not.toThrow();
+    expect(() => validateDnaParams(params('dna'))).not.toThrow();
+    // Collision radii follow the generated geometry.
+    const extent = (id: string) => { const b = generateBlob(params(id)).bounds; return Math.max(...b.max.map((v, i) => v - b.min[i])) / 2; };
+    expect(extent('large') / extent('small')).toBeGreaterThan(4);
+    // Every generator key that is facade-owned is so deliberately (progress is driven via props.progress).
+    const { facadeKeys } = createMolecularStage({ kit, choreography: createChoreography(kit) });
+    expect(BLOB_PARAM_KEYS.filter(k => facadeKeys.blob.includes(k))).toEqual([]);
+    expect(DNA_PARAM_KEYS.filter(k => facadeKeys.dna.includes(k))).toEqual(['progress']);
+    expect(HELICAL_ASSEMBLY_PARAM_KEYS.filter(k => facadeKeys.filament.includes(k))).toEqual(['progress']);
+  });
   it('keeps the crowd clear of the protagonists', () => {
     const { m, st } = exampleScene(stage);
     const dnaG = buildDna({ basePairs: 120 });

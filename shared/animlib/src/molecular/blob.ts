@@ -7,8 +7,8 @@
  * (~17 Å³ per atom), filled solid (no hollow interior). Element mix follows
  * typical protein heavy-atom composition (C 62%, N 17%, O 20%, S 1%).
  */
-import { ELEMENT, type AtomBuffer } from './contract.js';
-import { AtomBuilder, checkKeys, checkNumber, checkVec3, generatorIdentity, hash01, isRecord, jitterColor, radiusOf, rng, toRgb, validateColor, valueNoise, type ColorInput, type RGB } from './buffer.js';
+import { ELEMENT, MAX_GENERATED_ATOMS, type AtomBuffer } from './contract.js';
+import { AtomBuilder, canonicalJson, checkKeys, checkNumber, checkVec3, generatorIdentity, hash01, isRecord, jitterColor, radiusOf, rng, toRgb, validateColor, valueNoise, type ColorInput, type RGB } from './buffer.js';
 import { buildAtomLods, DEFAULT_LOD_LEVELS } from './lod.js';
 
 export const BLOB_VERSION = 1;
@@ -36,12 +36,12 @@ export interface BlobParams {
   /** LOD fractions, or false for none (default [0.15, 0.05, 0.005]). */
   lods?: number[] | false;
 }
-const KEYS = ['seed', 'radius', 'atoms', 'radii', 'domains', 'elongation', 'lumpiness', 'color', 'domainColors', 'valueJitter', 'lods'] as const;
+export const BLOB_PARAM_KEYS = ['seed', 'radius', 'atoms', 'radii', 'domains', 'elongation', 'lumpiness', 'color', 'domainColors', 'valueJitter', 'lods'] as const;
 
-export function validateBlobParams(params: unknown, label = 'blob'): void {
+export function validateBlobParams(params: unknown, label = 'blob', budget = true): void {
   if (params === undefined) return;
   if (!isRecord(params)) throw new Error(`${label} params must be an object`);
-  checkKeys(params, KEYS, label);
+  checkKeys(params, BLOB_PARAM_KEYS, label);
   checkNumber(params.seed, `${label}.seed`, 0, 2 ** 32 - 1, true);
   checkNumber(params.radius, `${label}.radius`, 6, 150);
   checkNumber(params.atoms, `${label}.atoms`, 40, 120000, true);
@@ -59,12 +59,28 @@ export function validateBlobParams(params: unknown, label = 'blob'): void {
   if (params.lods !== undefined && params.lods !== false) {
     if (!Array.isArray(params.lods) || params.lods.length > 6 || params.lods.some(f => typeof f !== 'number' || !(f > 0 && f < 1))) throw new Error(`${label}.lods must be false or ≤ 6 fractions in (0, 1)`);
   }
+  // Exact host atom budget (memoized count pass, nothing allocated). Callers that merge
+  // defaults into these params (filament subunits) check the merged blob themselves.
+  if (budget) checkAtomBudget(countBlobAtoms(params as BlobParams), label);
+}
+/** Reject a generated structure whose atom count exceeds the per-buffer host budget. */
+export function checkAtomBudget(atoms: number, label: string): void {
+  if (atoms > MAX_GENERATED_ATOMS) throw new Error(`${label}: ${atoms.toLocaleString('en-US')} atoms exceeds the ${MAX_GENERATED_ATOMS.toLocaleString('en-US')} atom budget; use a smaller size or fewer parts`);
 }
 
 interface Domain { c: [number, number, number]; inv: [number, number, number]; rot: number[]; color: RGB }
 
 /** Fill a blob into `out`, transformed by an optional placement callback. Returns the atom count added. */
 export function fillBlob(out: AtomBuilder, params: BlobParams, groupBase = 0, place?: (p: [number, number, number]) => [number, number, number]): number {
+  const blob = blobFiller(params);
+  // Reserve the exact count first: AtomBuilder rejects over-budget blobs before allocating.
+  out.reserve(blob.count);
+  return blob.fill(out, groupBase, place);
+}
+/** Exact atom count of a blob without allocating atoms (memoized). Throws when the fill lattice exceeds its budget. */
+export function countBlobAtoms(params: BlobParams): number { return blobFiller(params).count; }
+
+function blobFiller(params: BlobParams): { count: number; fill: (out: AtomBuilder, groupBase: number, place?: (p: [number, number, number]) => [number, number, number]) => number } {
   const seed = params.seed ?? 1;
   const random = rng(seed * 7919 + 13);
   const lump = params.lumpiness ?? 0.5, jitterAmount = params.valueJitter ?? 0.1;
@@ -82,7 +98,7 @@ export function fillBlob(out: AtomBuilder, params: BlobParams, groupBase = 0, pl
     layout.push({ c: [Math.sin(ph) * Math.cos(th) * dist, Math.sin(ph) * Math.sin(th) * dist, Math.cos(ph) * dist], a: [size * (1 + random() * 0.3), size, size * (0.85 + random() * 0.2)], angle: [random() * 6.28, random() * 6.28, random() * 6.28] });
   }
   const domainColors = params.domainColors?.map((c, i) => toRgb(c, `domainColors[${i}]`));
-  const build = (R: [number, number, number], target: AtomBuilder | null): number => {
+  const build = (R: [number, number, number], target: AtomBuilder | null, groupBase = 0, place?: (p: [number, number, number]) => [number, number, number]): number => {
     const domains: Domain[] = layout.map((l, d) => {
       const [ax, ay, az] = l.angle, cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay), cz = Math.cos(az), sz = Math.sin(az);
       // Rows of R = Rz·Ry·Rx (inverse applied as transpose).
@@ -122,20 +138,39 @@ export function fillBlob(out: AtomBuilder, params: BlobParams, groupBase = 0, pl
     }
     return added;
   };
+  const plan = blobPlan(params, domainCount, shape, R => build(R, null));
+  return { count: plan.count, fill: (out, groupBase, place) => build(plan.R, out, groupBase, place) };
+}
+
+/** Host work/memory guards for one blob: the jittered fill lattice and the generated atom count. */
+export const BLOB_LIMITS = Object.freeze({ latticePoints: 8_000_000 });
+const planCache = new Map<string, { R: [number, number, number]; count: number }>();
+/** Overall semi-axes and exact atom count, memoized by the shape-defining params (colors excluded). */
+function blobPlan(params: BlobParams, domainCount: number, shape: (r: number) => [number, number, number], count: (R: [number, number, number]) => number): { R: [number, number, number]; count: number } {
+  const key = canonicalJson({ seed: params.seed ?? 1, radius: params.radius, atoms: params.atoms, radii: params.radii, domains: params.domains, elongation: params.elongation, lumpiness: params.lumpiness });
+  const cached = planCache.get(key);
+  if (cached) { planCache.delete(key); planCache.set(key, cached); return cached; }
+  const guarded = (R: [number, number, number]) => {
+    const steps = Math.ceil((Math.max(R[0], R[1], R[2]) * 1.35 + 4) / Math.cbrt(ATOM_VOLUME)), points = (2 * steps + 1) ** 3;
+    if (points > BLOB_LIMITS.latticePoints) throw new Error(`blob: a ${Math.round(Math.max(...R))} Å semi-axis exceeds the fill budget; use a smaller radius, radii or elongation`);
+    return count(R);
+  };
   let R = shape(params.radius ?? 25);
   if (params.atoms !== undefined && !params.radii) {
     // Two secant refinements of the radius toward the requested atom count.
     let r = Math.cbrt(3 * params.atoms * ATOM_VOLUME / (4 * Math.PI) / (domainCount > 1 ? 0.8 : 0.95));
     for (let iteration = 0; iteration < 3; iteration++) {
-      R = shape(r); const got = build(R, null);
+      R = shape(r); const got = guarded(R);
       if (!got) { r *= 1.5; continue; }
       const ratio = params.atoms / got; if (Math.abs(ratio - 1) < 0.03) break;
       r *= Math.cbrt(ratio);
     }
     R = shape(r);
   }
-  out.reserve(Math.ceil(build(R, null) * 1.01));
-  return build(R, out);
+  const plan = { R, count: guarded(R) };
+  planCache.set(key, plan);
+  if (planCache.size > 512) planCache.delete(planCache.keys().next().value!);
+  return plan;
 }
 
 export function generateBlob(params: BlobParams = {}): AtomBuffer {

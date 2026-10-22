@@ -43,12 +43,32 @@ export interface AtomBuffer {
   elements?: Uint8Array;
   chainIds?: string[];
 }
-export type AtomGenerator = (params: any, progress: Record<string, number>) => AtomBuffer; // eslint-disable-line @typescript-eslint/no-explicit-any
+/** Engine-resolved nested atoms assets (`{ asset, chains? }` objects in generator params), leased like `{ asset }` sources. */
+export interface AtomDependencies { atoms(asset: string, chains?: readonly string[]): AtomBuffer }
+/** Host facts for generator validators: atom counts of nested assets (catalog at compile time, leased buffers later). */
+export interface AtomValidationContext { atomsCount?(asset: string, chains?: readonly string[]): number }
+export type AtomGenerator = (params: any, progress: Record<string, number>, deps?: AtomDependencies) => AtomBuffer; // eslint-disable-line @typescript-eslint/no-explicit-any
+export type AtomParamValidator = (params: unknown, context?: AtomValidationContext) => void;
+/**
+ * Per-frame deformation for progress-driven generators. `update` writes positions (3n) and radii (n) for
+ * `progress` into arrays that currently hold the state for `previous` (`baseProgress` for arrays copied from
+ * `base`), and coarse LOD positions/radii when `lods` is true. Count, colors and groups never change;
+ * `base.bounds` must enclose every progress state.
+ */
+export interface AtomDeformer {
+  readonly base: AtomBuffer;
+  readonly baseProgress?: Readonly<Record<string, number>>;
+  readonly lods?: boolean;
+  update(progress: Readonly<Record<string, number>>, positions: Float32Array, radii: Float32Array, previous?: Readonly<Record<string, number>>, lods?: { positions: Float32Array; radii: Float32Array }[]): void;
+}
+export type AtomDeformerFactory = (params: any, deps?: AtomDependencies) => AtomDeformer; // eslint-disable-line @typescript-eslint/no-explicit-any
 export type JsonObject = { [key: string]: unknown };
+/** Catalog identity of a nested atoms asset a generator depends on. */
+export interface AtomsDependencyRef { id: string; hash: string }
 /** Compiled source descriptors. `inline` is a small test/example fixture only. */
 export type AtomSourceDescriptor =
   | { type: 'asset'; ref: AssetImageRef; chains?: string[]; bounds: Bounds3D }
-  | { type: 'generator'; name: string; version: number; params: JsonObject }
+  | { type: 'generator'; name: string; version: number; params: JsonObject; assets?: AtomsDependencyRef[] }
   | { type: 'inline'; atoms: number[][] };
 export type AtomColorMode = 'molecule' | 'chain' | 'element';
 export interface AtomWiggle { amplitude: number; frequency: number; speed: number }
@@ -83,24 +103,40 @@ export function hash01(a: number, b = 0): number {
 }
 
 // ---------------------------------------------------------------- generator registry
-interface Registered { version: number; generator: AtomGenerator; validate: (params: unknown) => void }
+interface Registered { version: number; generator: AtomGenerator; validate: AtomParamValidator; deformer?: AtomDeformerFactory }
 const generators = new Map<string, Registered>();
-/** Register a pure, deterministic, versioned generator. Re-registering a name replaces it (cached outputs are keyed by version). */
-export function registerAtomGenerator(name: string, version: number, generator: AtomGenerator, validate: (params: unknown) => void): void {
+/** Register a pure, deterministic, versioned generator (optionally with a per-frame deformer for its progress
+ * scalars). Re-registering a name replaces it (cached outputs are keyed by version). */
+export function registerAtomGenerator(name: string, version: number, generator: AtomGenerator, validate: AtomParamValidator, extensions?: { deformer?: AtomDeformerFactory }): void {
   check(typeof name === 'string' && /^[a-z][a-z0-9-]{0,63}$/.test(name), 'generator names are lowercase identifiers');
   check(Number.isInteger(version) && version >= 1 && version <= 1e6, 'generator version must be a positive integer');
   check(typeof generator === 'function' && typeof validate === 'function', 'generator and validate must be functions');
-  generators.set(name, { version, generator, validate });
+  check(extensions?.deformer === undefined || typeof extensions.deformer === 'function', 'deformer must be a function');
+  generators.set(name, { version, generator, validate, ...(extensions?.deformer ? { deformer: extensions.deformer } : {}) });
+  deformerCache.clear();
 }
 export function atomGeneratorVersions(): Record<string, number> { return Object.fromEntries([...generators].map(([name, g]) => [name, g.version])); }
-/** Compile-time check for a generator descriptor; runs the generator's own validator. */
-export function validateAtomGenerator(name: string, version: number, params: unknown): void {
+/** Compile-time check for a generator descriptor; runs the generator's own validator (with nested asset counts when known). */
+export function validateAtomGenerator(name: string, version: number, params: unknown, context?: AtomValidationContext): void {
   const entry = generators.get(name);
   check(entry, `unknown atom generator "${name}"${generators.size ? ` (registered: ${[...generators.keys()].join(', ')})` : ''}`);
   check(entry.version === version, `generator ${name} is version ${entry.version}, not ${version}`);
   check(params && typeof params === 'object' && !Array.isArray(params), 'generator params must be an object');
   check(JSON.stringify(params).length <= ATOM_LIMITS.paramsBytes, 'generator params exceed 16 KB');
-  entry.validate(params);
+  entry.validate(params, context);
+}
+/** Nested atoms-asset dependencies of generator params: every `{ asset: string, chains?: string[] }` object (depth ≤ 8). */
+export function nestedAtomsAssets(params: unknown): { asset: string; chains?: string[] }[] {
+  const found: { asset: string; chains?: string[] }[] = [];
+  const visit = (value: unknown, depth: number) => {
+    if (depth > 8 || !value || typeof value !== 'object') return;
+    if (Array.isArray(value)) { for (const v of value) visit(v, depth + 1); return; }
+    const o = value as JsonObject;
+    if (typeof o.asset === 'string') found.push({ asset: o.asset, ...(Array.isArray(o.chains) ? { chains: o.chains as string[] } : {}) });
+    for (const v of Object.values(o)) visit(v, depth + 1);
+  };
+  visit(params, 0);
+  return found;
 }
 
 // ---------------------------------------------------------------- AATM v1 decoding
@@ -149,18 +185,28 @@ export function decodeAtomsAsset(bytes: Uint8Array, identity?: string): DecodedA
 }
 /** Small header-derived descriptor for VM catalogs. Chain bounds let scenes size filtered sources. */
 export function atomsAssetChains(decoded: DecodedAtoms): { id: string; name?: string; kind: string; atomCount: number; bounds: Bounds3D }[] {
+  // One pass over the atoms accumulates every chain's count and sphere bounds (6 floats per chain).
+  const chains = decoded.chainIds.length, counts = new Uint32Array(chains), box = new Float64Array(6 * chains);
+  for (let c = 0; c < chains; c++) box.set([Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity], 6 * c);
+  const { positions, radii } = decoded;
+  for (let i = 0; i < decoded.count; i++) {
+    const c = decoded.chains[i], o = 6 * c, r = radii[i];
+    counts[c]++;
+    for (let a = 0; a < 3; a++) {
+      const v = positions[3 * i + a];
+      check(Number.isFinite(v) && Math.abs(v) <= 1e6, `atom ${i} position is not finite`);
+      if (v - r < box[o + a]) box[o + a] = v - r; if (v + r > box[o + 3 + a]) box[o + 3 + a] = v + r;
+    }
+  }
   return decoded.chainIds.map((id, index) => {
-    const mask = new Uint8Array(decoded.count); let count = 0;
-    for (let i = 0; i < decoded.count; i++) if (decoded.chains[i] === index) { mask[i] = 1; count++; }
-    const bounds = computeAtomBounds(decoded.positions, decoded.radii, decoded.count, mask);
+    const o = 6 * index, bounds: Bounds3D = counts[index] ? { min: [box[o], box[o + 1], box[o + 2]], max: [box[o + 3], box[o + 4], box[o + 5]] } : { min: [0, 0, 0], max: [0, 0, 0] };
     const info = decoded.header.chains[index];
-    return { id, ...(info.name ? { name: String(info.name).slice(0, 128) } : {}), kind: info.kind, atomCount: count, bounds };
+    return { id, ...(info.name ? { name: String(info.name).slice(0, 128) } : {}), kind: info.kind, atomCount: counts[index], bounds };
   });
 }
-export function computeAtomBounds(positions: Float32Array, radii: Float32Array, count: number, mask?: Uint8Array): Bounds3D {
+export function computeAtomBounds(positions: Float32Array, radii: Float32Array, count: number): Bounds3D {
   const min: Vec3 = [Infinity, Infinity, Infinity], max: Vec3 = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < count; i++) {
-    if (mask && !mask[i]) continue;
     const r = radii[i];
     for (let a = 0; a < 3; a++) {
       const v = positions[3 * i + a];
@@ -258,12 +304,30 @@ class LRU<T> {
 }
 const baseCache = new LRU<AtomBuffer>(12_000_000), coloredCache = new LRU<AtomBuffer>(12_000_000);
 /** Drop cached generator outputs and colored buffers (tests, memory pressure). */
-export function clearAtomCaches(): void { baseCache.clear(); coloredCache.clear(); pickCache = new WeakMap(); }
+export function clearAtomCaches(): void { baseCache.clear(); coloredCache.clear(); deformerCache.clear(); pickCache = new WeakMap(); }
 
 export function sourceIdentity(source: AtomSourceDescriptor, progress?: Record<string, number>): string {
   if (source.type === 'asset') return `asset:${source.ref.id}:${source.ref.hash}:${(source.chains ?? []).join(',')}`;
   if (source.type === 'inline') return `inline:${hashBytes(JSON.stringify(source.atoms))}`;
-  return `gen:${source.name}@${source.version}:${stableJSON(source.params)}:${stableJSON(progress ?? {})}`;
+  // Nested asset dependencies are identified by content hash, so a re-published subunit never reuses stale output.
+  return `gen:${source.name}@${source.version}:${stableJSON(source.params)}:${stableJSON(progress ?? {})}${source.assets?.length ? `:${stableJSON(source.assets)}` : ''}`;
+}
+const NO_BOUNDS: Bounds3D = { min: [0, 0, 0], max: [0, 0, 0] };
+/** Nested atoms assets of a generator source, resolved through the same lease (and cache) as `{ asset }` sources. */
+function dependencies(source: Extract<AtomSourceDescriptor, { type: 'generator' }>, assets?: AtomAssetResolver): AtomDependencies {
+  return {
+    atoms(asset, chains) {
+      const ref = source.assets?.find(r => r.id === asset);
+      check(ref, `generator ${source.name} uses atoms asset ${asset} without a resolved dependency`);
+      return baseBuffer({ type: 'asset', ref, ...(chains?.length ? { chains: [...chains] } : {}), bounds: NO_BOUNDS }, undefined, assets);
+    },
+  };
+}
+/** Atom references a geometry needs leased: its `{ asset }` source or a generator's nested assets. */
+export function atomAssetRefs(geometry: Geometry): AssetImageRef[] {
+  if (geometry.kind !== 'atoms') return [];
+  const source = atomsGeometry(geometry).source;
+  return source?.type === 'asset' ? [source.ref] : source?.type === 'generator' ? (source.assets ?? []).map(r => ({ id: r.id, hash: r.hash })) : [];
 }
 function filterChains(buffer: AtomBuffer, chains: string[]): AtomBuffer {
   check(buffer.chains && buffer.chainIds, 'chain filtering requires chain information');
@@ -292,10 +356,37 @@ function baseBuffer(source: AtomSourceDescriptor, progress: Record<string, numbe
   else {
     const entry = generators.get(source.name);
     check(entry && entry.version === source.version, `atom generator ${source.name}@${source.version} is not registered`);
-    entry.validate(source.params);
-    buffer = validateAtomBuffer(entry.generator(progress && Object.keys(progress).length ? { ...source.params, progress } : source.params, progress ?? {}), `generator ${source.name}`);
+    const deps = dependencies(source, assets);
+    entry.validate(source.params, { atomsCount: (asset, chains) => deps.atoms(asset, chains).count });
+    buffer = validateAtomBuffer(entry.generator(progress && Object.keys(progress).length ? { ...source.params, progress } : source.params, progress ?? {}, deps), `generator ${source.name}`);
   }
   return baseCache.set(identity, { ...buffer, identity }, buffer.count + (buffer.lods ?? []).reduce((n, l) => n + l.count, 0));
+}
+
+/** Deformer of a progress-driven generator source plus its static colored attributes. Built before playback. */
+export interface PreparedAtomDeformer { deformer: AtomDeformer; colored: AtomBuffer }
+const deformerCache = new LRU<PreparedAtomDeformer | null>(12_000_000);
+/** Deformer for a generator source (undefined when the generator has none or it does not match the generator's
+ * layout). Cached by source + appearance; the first call generates once, so call it during preparation. */
+export function atomDeformerFor(input: AtomSource, assets?: AtomAssetResolver, create = true): PreparedAtomDeformer | undefined {
+  const source = input.source;
+  if (source.type !== 'generator') return;
+  const entry = generators.get(source.name);
+  if (!entry?.deformer || entry.version !== source.version) return;
+  const key = `${sourceIdentity(source)}|${hashBytes(appearanceKey(input.appearance, input.palette))}`;
+  const cached = deformerCache.get(key); if (cached !== undefined || !create) return cached ?? undefined;
+  const deps = dependencies(source, assets);
+  entry.validate(source.params, { atomsCount: (asset, chains) => deps.atoms(asset, chains).count });
+  const deformer = entry.deformer(source.params, deps);
+  const base = validateAtomBuffer(deformer.base, `deformer ${source.name}`);
+  // Count, colors and LOD layout are static; the generator's own output defines the layout.
+  const reference = baseBuffer(source, quantizeProgress(input.progress), assets);
+  const levels = (b: AtomBuffer) => (b.lods ?? []).map(l => l.count).join(',');
+  const usable = base.count === reference.count && levels(base) === levels(reference);
+  if (!usable) return deformerCache.set(key, null, 1) ?? undefined;
+  const { colors, lods } = recolor({ ...base, identity: key }, input.appearance ?? {}, input.palette, 'generator');
+  const colored = Object.freeze({ ...base, bounds: deformer.base.bounds, colors, ...(lods ? { lods } : {}), identity: `deform:${hashBytes(key)}` });
+  return deformerCache.set(key, { deformer, colored }, base.count + (base.lods ?? []).reduce((n, l) => n + l.count, 0)) ?? undefined;
 }
 
 const chainCycle: PaletteColor[] = ['BLUE', 'TEAL', 'GOLD', 'RED', 'PURPLE', 'GREEN', 'MAROON', 'ORANGE', 'PINK', 'YELLOW_D'];

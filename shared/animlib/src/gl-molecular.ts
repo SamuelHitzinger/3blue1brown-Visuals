@@ -4,7 +4,7 @@
 import { GL_ATOM_WIDTH, GL_INSTANCES_PER_ROW, atomGLSLFragment, atomGLSLVertex } from './atom-shader.js';
 import type { AtomDraw, AtomFrame } from './atom-render.js';
 import { INSTANCE_FLOATS } from './atom-render.js';
-import { packAtomLevel } from './gpu-atoms.js';
+import { packAtomColors, packAtomPositions } from './gpu-atoms.js';
 import { postGLSL, postGLSLVertex } from './post-shader.js';
 import { postUniform } from './gpu-post.js';
 import type { ResolvedLook } from './look.js';
@@ -35,7 +35,7 @@ function dataTexture(gl: WebGL2RenderingContext, unit: number, texture: WebGLTex
 }
 export interface GLCameraUniforms { focus: number[]; angles: number[]; viewport: number[]; lens: number[]; light: number[]; ambient: number[] }
 
-interface Resident { atoms: WebGLTexture; colors: WebGLTexture; count: number; identity: string; used: number }
+interface Resident { atoms: WebGLTexture; colors: WebGLTexture; count: number; identity: string; staticIdentity?: string; used: number }
 export class GLAtoms {
   private programs: Partial<Record<'direct' | 'cinematic', { program: WebGLProgram; uniforms: Record<string, WebGLUniformLocation | null> }>> = {};
   private resident = new Map<string, Resident>();
@@ -71,14 +71,17 @@ export class GLAtoms {
   private upload(draw: AtomDraw): void {
     const existing = this.resident.get(draw.key);
     if (existing?.identity === draw.identity) { existing.used = this.frameIndex; return; }
-    const gl = this.gl, packed = packAtomLevel(draw.level), n = draw.level.count, rows = Math.ceil(n / GL_ATOM_WIDTH);
+    const gl = this.gl, n = draw.level.count, rows = Math.ceil(n / GL_ATOM_WIDTH);
     if (rows > gl.getParameter(gl.MAX_TEXTURE_SIZE)) throw new Error(`Atom buffer (${n} atoms) exceeds the WebGL2 texture size limit`);
-    const atoms = new Float32Array(GL_ATOM_WIDTH * rows * 4); atoms.set(packed.atoms);
-    const colors = new Uint8Array(GL_ATOM_WIDTH * rows * 4); colors.set(new Uint8Array(packed.colors.buffer));
+    const atoms = packAtomPositions(draw.level, new Float32Array(GL_ATOM_WIDTH * rows * 4));
     const resident = existing ?? { atoms: gl.createTexture()!, colors: gl.createTexture()!, count: n, identity: draw.identity, used: this.frameIndex };
     dataTexture(gl, UNIT.atoms, resident.atoms, gl.RGBA32F, gl.RGBA, gl.FLOAT, GL_ATOM_WIDTH, rows, atoms);
-    dataTexture(gl, UNIT.colors, resident.colors, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, GL_ATOM_WIDTH, rows, colors);
-    Object.assign(resident, { count: n, identity: draw.identity, used: this.frameIndex });
+    // Progress-driven slots keep their color texture while the static attributes are unchanged.
+    if (!existing || existing.count !== n || existing.staticIdentity !== draw.staticIdentity) {
+      const colors = new Uint8Array(GL_ATOM_WIDTH * rows * 4); colors.set(new Uint8Array(packAtomColors(draw.level).buffer));
+      dataTexture(gl, UNIT.colors, resident.colors, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, GL_ATOM_WIDTH, rows, colors);
+    }
+    Object.assign(resident, { count: n, identity: draw.identity, staticIdentity: draw.staticIdentity, used: this.frameIndex });
     this.resident.set(draw.key, resident);
   }
   hasDraws(batch: number): boolean { return Boolean(this.frame?.draws[batch]?.length); }

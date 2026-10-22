@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { clearAtomCaches, decodeAtomsAsset, prepareAtomSource, prepareAtomSourceSync, registerAtomGenerator, registerAtomTestFixtures, fixtureAtomBuffer,
-  validateAtomGenerator, atomGeneratorVersions, computeAtomBounds, quantizeProgress, progressNeighbours } from '../src/molecular-resources.js';
+  validateAtomGenerator, atomGeneratorVersions, computeAtomBounds, quantizeProgress, progressNeighbours, atomsAssetChains } from '../src/molecular-resources.js';
 import { AtomStore, collectAtomFrame, prepareSceneAtoms, INSTANCE_FLOATS } from '../src/atom-render.js';
 import { createAssetRegistry } from '../src/asset-registry.js';
 import { SceneAssets } from '../src/scene-assets.js';
@@ -20,6 +20,21 @@ describe('AATM decoding', () => {
     expect([...atoms.chains]).toEqual([0, 0, 1, 1]); expect([...atoms.elements]).toEqual([0, 1, 2, 3]); expect([...atoms.groups]).toEqual([1, 1, 2, 3]);
     expect(atoms.radii[1]).toBeCloseTo(1.74); expect(atoms.bounds.min[0]).toBeCloseTo(-1.9); expect(atoms.bounds.max[0]).toBeCloseTo(14.02);
     expect(atoms.header.provenance?.accession).toBe('TEST');
+  });
+  it('builds the chain catalog in one pass over the atoms', () => {
+    const chains = Array.from({ length: 40 }, (_, c) => ({ id: `C${c}`, name: `Chain ${c}`, entity: '1', kind: 'protein' as const }));
+    const decoded = decodeAtomsAsset(encodeAATM(Array.from({ length: 400 }, (_, i) => ({ position: [i % 7, Math.floor(i / 10), (i * 13) % 5] as [number, number, number], chain: Math.floor(i / 10), radius: 1 + (i % 3) * 0.3 })), chains));
+    let reads = 0;
+    const counted = new Proxy(decoded.chains, { get: (target, key) => { if (typeof key === 'string' && /^\d+$/.test(key)) reads++; const v = Reflect.get(target, key); return typeof v === 'function' ? v.bind(target) : v; } });
+    const summary = atomsAssetChains({ ...decoded, chains: counted });
+    expect(reads).toBeLessThanOrEqual(decoded.count);
+    summary.forEach((chain, c) => {
+      const members = Array.from({ length: decoded.count }, (_, i) => i).filter(i => decoded.chains[i] === c);
+      expect(chain.atomCount).toBe(members.length);
+      const min = [0, 1, 2].map(a => Math.min(...members.map(i => decoded.positions[3 * i + a] - decoded.radii[i])));
+      const max = [0, 1, 2].map(a => Math.max(...members.map(i => decoded.positions[3 * i + a] + decoded.radii[i])));
+      expect(chain.bounds).toEqual({ min, max });
+    });
   });
   it('rejects malformed files', () => {
     const good = twoChainAtoms();
@@ -107,6 +122,37 @@ describe('scene integration', () => {
     expect(atomFrame.draws[0]).toHaveLength(1); expect(atomFrame.draws[0][0].level.count).toBe(2);
     expect(atomFrame.instances.length).toBe(INSTANCE_FLOATS);
     assets.dispose(); expect(registry.stats().leases).toBe(0);
+  });
+  it('resolves nested atoms-asset dependencies (filament subunits) through the scene lease', async () => {
+    clearAtomCaches();
+    const registry = await createAssetRegistry([{ id: 'pair', kind: 'atoms', version: 1, bytes: twoChainAtoms() }, { id: 'other', kind: 'atoms', version: 1, bytes: encodeAATM([{ position: [0, 0, 0] }]) }]);
+    const scene = await compile(`const st = molecularStage(s, { crowd: false, thermal: false });
+      st.filament('fil', { count: 5, subunit: { asset: 'pair', chains: ['B'] }, subunitRadius: 8, assembled: 2 });
+      st.play(st.get('fil').assemble(), { duration: 1, ease: 'linear' });`, { assetCatalog: registry.catalog });
+    const g = scene.lifecycle.flatMap(e => e.elements ?? []).find(e => e.id === 'fil')!.geometry;
+    const pair = registry.catalog.find(a => a.id === 'pair')!;
+    expect(g.source).toMatchObject({ type: 'generator', name: 'helical-assembly', params: { subunit: { asset: 'pair', chains: ['B'] } }, assets: [{ id: 'pair', hash: pair.hash }] });
+    await expect(compile(`s.atoms('f', { source: { generator: 'helical-assembly', params: { subunit: { asset: 'missing' } } } });`, { assetCatalog: registry.catalog })).rejects.toThrow(/Missing atoms asset: missing/);
+    await expect(compile(`s.atoms('f', { source: { generator: 'helical-assembly', params: { subunit: { asset: 'pair', chains: ['Z'] } } } });`, { assetCatalog: registry.catalog })).rejects.toThrow(/Unknown chain Z/);
+    await expect(compile(`s.atoms('f', { source: { generator: 'helical-assembly', params: { count: 2000, subunit: { asset: 'pair' } } } });`, { assetCatalog: registry.catalog })).resolves.toBeDefined();
+    // A forged descriptor that drops or swaps the dependency fails host validation.
+    const forged = (source: unknown) => ({ ...scene, lifecycle: scene.lifecycle.map(e => ({ ...e, elements: e.elements?.map(x => x.id === 'fil' ? { ...x, geometry: { ...x.geometry, source } } : x) })) }) as typeof scene;
+    expect(() => new SceneAssets(registry).prepare(forged({ ...g.source, assets: undefined }))).toThrow(/dependency/);
+    const other = registry.catalog.find(a => a.id === 'other')!;
+    expect(() => new SceneAssets(registry).prepare(forged({ ...g.source, assets: [{ id: 'other', hash: other.hash }] }))).toThrow(/dependency|match/);
+    // The engine leases the subunit with the scene, passes the chain-filtered buffer, and keys caches by its hash.
+    const assets = new SceneAssets(registry); assets.prepare(scene);
+    await prepareSceneAtoms([scene], undefined, assets);
+    const buffer = prepareAtomSourceSync({ source: g.source!, progress: { assembled: 5 } }, assets);
+    expect(buffer.count).toBe(5 * 2);
+    expect(buffer.identity).toContain(pair.hash);
+    const store = new AtomStore(assets), frame = evaluateScene(scene, 0.5);
+    const atomFrame = collectAtomFrame(frame, [{ camera: frame.camera, width: 800, height: 450 }], store, undefined, 1)!;
+    expect(atomFrame.draws[0][0].level.count).toBe(10);
+    assets.dispose(); expect(registry.stats().leases).toBe(0);
+    // Without a lease the dependency cannot be resolved.
+    clearAtomCaches();
+    expect(() => prepareAtomSourceSync({ source: g.source!, progress: { assembled: 5 } })).toThrow(/lease/);
   });
   it('derives world/screen bounds and sphere picks for atoms, including instances', async () => {
     const scene = await compile(`s.atoms('m', { source: { atoms: [[0,0,0],[10,0,0]] }, scale: 0.1, position: [1, 0, 0] });

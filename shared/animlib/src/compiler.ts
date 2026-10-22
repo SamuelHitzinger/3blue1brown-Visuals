@@ -179,11 +179,17 @@ function validateScene(scene: CompiledScene, catalog: AssetDescriptor[]): void {
     camera(view.camera);
   }
   const checkView = (e: ElementState) => check(e.view === undefined || typeof e.view === "string" && viewIds.has(e.view), "Element references unknown view");
-  check(Array.isArray(scene.initial) && scene.initial.length <= 2000, "Invalid initial elements"); scene.initial.forEach(e => { element(e,catalog); checkView(e); if (e.geometry.kind === 'atoms') instances += (e.geometry.instances?.transforms.length ?? 8) / 8; });
-  check(Array.isArray(scene.lifecycle) && scene.lifecycle.length <= 20000, "Invalid lifecycle");
+  // Aggregate budgets span carried-over initial elements and every added element.
   let totalPoints = 0, instances = 0;
+  const countInstances = (e: ElementState) => {
+    if (e.geometry.kind !== 'atoms') return;
+    instances += (e.geometry.instances?.transforms.length ?? 8) / 8;
+    check(instances <= ATOM_LIMITS.instances, "Scene atoms instance budget exceeded (20,000)");
+  };
+  check(Array.isArray(scene.initial) && scene.initial.length <= 2000, "Invalid initial elements"); scene.initial.forEach(e => { element(e,catalog); checkView(e); countInstances(e); });
+  check(Array.isArray(scene.lifecycle) && scene.lifecycle.length <= 20000, "Invalid lifecycle");
   const examine = (e: ElementState) => { element(e,catalog); checkView(e);
-    if (e.geometry.kind === 'atoms') { instances += (e.geometry.instances?.transforms.length ?? 8) / 8; check(instances <= ATOM_LIMITS.instances, "Scene atoms instance budget exceeded (20,000)"); } totalPoints += (e.geometry.kind === 'path' ? validatePath(e.geometry) : e.geometry.points?.length ?? 0) + (e.geometry.asset ? catalogPart(e.geometry.asset,catalog).vertexCount : e.geometry.vertices?.length ?? 0); check(totalPoints <= 100000, "Scene geometry budget exceeded"); };
+    countInstances(e); totalPoints += (e.geometry.kind === 'path' ? validatePath(e.geometry) : e.geometry.points?.length ?? 0) + (e.geometry.asset ? catalogPart(e.geometry.asset,catalog).vertexCount : e.geometry.vertices?.length ?? 0); check(totalPoints <= 100000, "Scene geometry budget exceeded"); };
   const groupGraph = new Map<string, string[]>();
   for (const e of scene.initial) if (e.geometry.children) groupGraph.set(e.id, e.geometry.children);
   for (const event of scene.lifecycle) {

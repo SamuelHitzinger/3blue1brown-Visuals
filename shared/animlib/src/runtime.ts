@@ -381,7 +381,24 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
         const version = src.version ?? input.atomGenerators?.[src.generator];
         if (version === undefined) throw new Error(`Unknown atom generator: ${src.generator}${input.atomGenerators ? `; registered: ${Object.keys(input.atomGenerators).join(', ') || 'none'}` : ''}`);
         if (src.params !== undefined && (!src.params || typeof src.params !== 'object' || Array.isArray(src.params))) throw new Error('atoms generator params must be an object');
-        source = { type: 'generator', name: src.generator, version: version as number, params: clone((src.params ?? {}) as Record<string, unknown>) };
+        const params = clone((src.params ?? {}) as Record<string, unknown>);
+        // Nested `{ asset, chains? }` objects (e.g. a filament subunit) are atoms-asset dependencies: resolve
+        // them against the catalog now so the host leases them with the scene and keys caches by content hash.
+        const dependencies: { id: string; hash: string }[] = [];
+        const visit = (value: unknown, depth: number) => {
+          if (depth > 8 || !value || typeof value !== 'object') return;
+          if (Array.isArray(value)) { for (const v of value) visit(v, depth + 1); return; }
+          const o = value as Record<string, unknown>;
+          if (typeof o.asset === 'string') {
+            const asset = input.assetCatalog?.find(a => a.kind === 'atoms' && a.id === o.asset) as import('./asset-types.js').AtomsAssetDescriptor | undefined;
+            if (!asset) throw new Error(`Missing atoms asset: ${o.asset} (generator ${src.generator} params)`);
+            for (const c of Array.isArray(o.chains) ? o.chains : []) if (!asset.chains.some(x => x.id === c)) throw new Error(`Unknown chain ${c} in atoms asset ${asset.id}; chains: ${asset.chains.map(x => x.id).join(', ')}`);
+            if (!dependencies.some(d => d.id === asset.id)) dependencies.push({ id: asset.id, hash: asset.hash });
+          }
+          for (const v of Object.values(o)) visit(v, depth + 1);
+        };
+        visit(params, 0);
+        source = { type: 'generator', name: src.generator, version: version as number, params, ...(dependencies.length ? { assets: dependencies } : {}) };
       } else if (Array.isArray(src.atoms)) {
         if (src.atoms.length < 1 || src.atoms.length > 2000) throw new Error('Inline atoms are a small fixture (1–2,000 atoms); use an asset or generator for real molecules');
         source = { type: 'inline', atoms: clone(src.atoms as number[][]) };

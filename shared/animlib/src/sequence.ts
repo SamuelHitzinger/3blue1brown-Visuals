@@ -19,6 +19,8 @@ export interface SequenceOptions {
    * scenes are already prepared and are not passed again.
    */
   prepare?: (scenes: CompiledScene[]) => Promise<void>;
+  /** Awaited before each scene compiles, after which `modelAssets.catalog` is read. */
+  beforeCompile?: () => Promise<void>;
 }
 
 /** Headless source/state coordinator. All candidate scenes are validated before commit. */
@@ -113,6 +115,8 @@ export class SceneSequence {
           previous = index < 0 ? undefined : outgoing && index === prefix.length - 1 ? outgoing
             : evaluateScene(await this.sampleScene(compiled[index], compiled[index].duration), compiled[index].duration);
         }
+        // Host assets still downloading (e.g. atoms files) must reach the catalog before compilation.
+        await this.options.beforeCompile?.();
         const scene = await this.compiler.compile(source.source, { models: this.options.models, assetCatalog: this.options.modelAssets?.catalog, previous, controls: values.get(source.id), seed: this.options.seed ?? 1, palette: this.options.palette, atomGenerators: atomGeneratorVersions() }, this.options);
         if (source.audioId !== undefined) scene.options.audio = source.audioId;
         this.assetGeometry.prepare(scene);

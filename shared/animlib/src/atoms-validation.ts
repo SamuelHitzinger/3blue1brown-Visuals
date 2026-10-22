@@ -1,9 +1,9 @@
 /** VM-boundary validation for compiled `atoms` geometry, thermal, text glow and camera paths. */
-import type { AssetDescriptor } from './asset-types.js';
+import type { AssetDescriptor, AtomsAssetDescriptor } from './asset-types.js';
 import type { CameraPathKey, Geometry } from './types.js';
 import { catalogAtoms } from './asset-catalog.js';
 import { validateColor } from './palette.js';
-import { ATOM_LIMITS, atomGeneratorVersions, inlineAtomBuffer, validateAtomGenerator } from './molecular-resources.js';
+import { ATOM_LIMITS, atomGeneratorVersions, inlineAtomBuffer, nestedAtomsAssets, validateAtomGenerator } from './molecular-resources.js';
 
 function check(condition: unknown, message: string): asserts condition { if (!condition) throw new Error(message); }
 const num = (v: unknown, min: number, max: number): v is number => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
@@ -33,11 +33,24 @@ export function validateAtomsGeometry(g: Geometry, catalog: AssetDescriptor[] = 
       : { min: [0, 1, 2].map(i => Math.min(...selected.map(c => c.bounds.min[i]))), max: [0, 1, 2].map(i => Math.max(...selected.map(c => c.bounds.max[i]))) };
     check(plain(b) && [0, 1, 2].every(i => Math.abs(b.min[i] - expected.min[i]) < 1e-6 && Math.abs(b.max[i] - expected.max[i]) < 1e-6), 'atoms source bounds do not match the asset catalog');
   } else if (s.type === 'generator') {
-    keys(s, ['type', 'name', 'version', 'params'], 'atoms generator source');
+    keys(s, ['type', 'name', 'version', 'params', 'assets'], 'atoms generator source');
     check(typeof s.name === 'string' && /^[a-z][a-z0-9-]{0,63}$/.test(s.name) && Number.isInteger(s.version), 'Invalid atoms generator name or version');
     check(plain(s.params) && JSON.stringify(s.params).length <= ATOM_LIMITS.paramsBytes, 'atoms generator params must be an object under 16 KB');
+    // Nested atoms assets: exactly the params' `{ asset }` objects, each a current catalog entry with known chains.
+    const nested = nestedAtomsAssets(s.params), refs = s.assets === undefined ? [] : s.assets;
+    check(Array.isArray(refs) && refs.length <= 16, 'atoms generator assets must list at most 16 dependencies');
+    const resolved = new Map<string, AtomsAssetDescriptor>();
+    for (const ref of refs) { check(plain(ref), 'Invalid atoms generator dependency'); keys(ref, ['id', 'hash'], 'atoms generator dependency'); check(!resolved.has(ref.id as string), 'Duplicate atoms generator dependency'); resolved.set(ref.id as string, catalogAtoms(ref as { id: string; hash: string }, catalog)); }
+    check(s.assets === undefined || refs.length > 0, 'atoms generator assets must not be empty');
+    for (const dep of nested) {
+      const asset = resolved.get(dep.asset);
+      check(asset, `Missing atoms asset dependency ${dep.asset} for generator ${s.name}`);
+      check(dep.chains === undefined || Array.isArray(dep.chains) && dep.chains.every(c => asset.chains.some(x => x.id === c)), `Unknown chain in atoms asset ${dep.asset}`);
+    }
+    check(resolved.size === new Set(nested.map(d => d.asset)).size, 'atoms generator assets must match the nested { asset } params');
+    const atomsCount = (id: string, chains?: readonly string[]) => { const asset = resolved.get(id)!; return chains?.length ? asset.chains.filter(c => chains.includes(c.id)).reduce((n, c) => n + c.atomCount, 0) : asset.count; };
     const local = atomGeneratorVersions();
-    if (Object.hasOwn(local, s.name)) validateAtomGenerator(s.name, s.version as number, s.params);
+    if (Object.hasOwn(local, s.name)) validateAtomGenerator(s.name, s.version as number, s.params, { atomsCount });
     // A compiler worker may not host the generator modules: the host declares versions and validates at preparation.
     else check(declared[s.name] === s.version, `Unknown atom generator ${s.name}@${String(s.version)}`);
   } else if (s.type === 'inline') {
