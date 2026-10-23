@@ -1,45 +1,64 @@
-# Molecular film
+# Explanatory film generator
 
-Cinematic molecular animation in the style of Drew Berry's WEHI films, authored as scene scripts with the
-animlib engine and rendered offline to video. The current target is a shot-for-shot reconstruction of
-[DNA Break Repair by Homologous Recombination](https://www.youtube.com/watch?v=Xe-83tBcxhs) (WEHI, 2024),
-judged first on visuals and mechanics (systems moving together), then on cosmetics.
+Topic in, film out: an LLM agent plans, writes, checks, reviews and renders short, labels-only explanatory
+animation films for any field — molecular and cell biology, mathematics, physics. The quality bar is the
+WEHI / Drew Berry style of molecular film applied everywhere: whole systems moving together, continuously and
+plausibly, with purposeful camera work and short labels beside what they name.
 
-## Pipeline
+```sh
+npm ci && npm run build
+node director/src/cli.ts make "Why a shear transformation preserves area" --seconds 40 --size 1920x1080
+node director/src/cli.ts resume films/why-a-shear-transformation-preserves-area   # continue a run
+node director/src/cli.ts check                                                    # verify the model login
+```
 
-1. **Structures:** `npm run structure -- <PDB id> --out film/assets/<name>.aatm [--chains A,B] [--assembly 1]`
-   downloads an RCSB mmCIF and writes an AATM atoms asset (every heavy atom; `structures/`).
-2. **Shots:** each shot is a scene script (`export default scene(...)`) using `molecularStage` — structures,
-   dynamic DNA ropes, filaments, crowds, labels, camera ([API](shared/animlib/docs/reference.md) §14.9–14.10).
-3. **Render:** `node shared/animlib/tools/render-film.mjs shot.js --out shot.mp4 --assets film/assets [--size 1920x1080] [--sheet sheet.png]`
-   renders through the production renderer on native WebGPU and streams frames into ffmpeg
-   (`--ffmpeg path` or `$FFMPEG`).
-4. **Check:** `node shared/animlib/tools/check-rope.mjs shot.js --assets film/assets` reports, per dynamic rope and
-   every frame, the largest one-frame jump, local stretch, contour and seek determinism.
-5. **Film:** `bun film/fetch-structures.ts` (once), then `node film/render-film.mjs [--size 1920x1080] [--reuse]`
-   renders every shot in `film/film.json` and joins them with crossfades into `film/out/film.mp4`.
+Requirements: a Pi login (`~/.pi/agent`, provider `openai-codex`; model `gpt-6-astra`, override with
+`FILM_PROVIDER` / `FILM_MODEL` / `FILM_THINKING`), ffmpeg (`$FFMPEG` or on `PATH`), a native WebGPU adapter.
 
-## Motion model
+## How a film is made (`director/`)
 
-- **Dynamic DNA** (`st.dna(id, { …, dynamic: {…} })`): atoms are built once along a straight rest axis; every
-  frame a seekable rope solve (target shape + standing-mode writhe → holds/routes, contour length, bend limit,
-  exclusion) produces a centreline and the engine bends every atom with its material frame. Proteins hold DNA
-  (`dna.hold(bp, handle)`), ride it (`dock` with a `{ basePair }` site, `carry` along a resection/synthesis front),
-  lay it along surfaces (`dna.route`) and let go (`dna.free`); filaments can ride it (`st.filament(id, { on: dna, from, to })`).
-- **Proteins:** real structures as atom spacefill, thermal jitter, choreographed approach/dock/release.
-- **Background:** instanced crowds that stay behind the action (`crowd: { behind }`), fog, AO and depth of field.
+1. **Plan** (`planner.ts`, `plan.ts`): a typed plan — question and visible answer, sourced claims, and scenes.
+   A scene is one continuously evaluated system (camera cuts inside it keep state) with entities, overlapping
+   events (what changes, what causes it, what keeps moving), camera shots, labels with reading time, continuity,
+   and **assertions** checked at every frame. Molecular scenes choose real PDB structures before committing.
+2. **Author** (`author.ts`): a model session writes the scene against the animlib API with host tools on
+   immutable candidates — `compile`, `edit`, `check` (assertions), `look` (event-aligned frames + motion strips),
+   `docs`, `dispute`, `submit`. Submission is gated: it must compile, create every planned entity, hit the
+   duration and pass every undisputed assertion.
+3. **Review** (`critic.ts`): a separate session judges the rendered frames and evidence (causality, concurrency,
+   motion, camera, labels, completeness); up to two repair rounds; the best gate-passing candidate is kept.
+4. **Render and assemble** (`film.ts`): content-hashed renders on native WebGPU, crossfades or cuts between
+   scenes, `film.mp4` plus `report.json`. Every stage is resumable from the run directory.
+
+SDK: `import { makeFilm } from './director/src/film.ts'` — `makeFilm({ topic, seconds }, { out, onEvent })`.
+
+## The animation library (`shared/animlib`)
+
+Scenes are sandboxed JavaScript (`export default scene(options, s => …)`) describing a finite, seekable
+timeline: every frame is a pure function of time. [API reference](shared/animlib/docs/reference.md).
+
+- **Concurrency:** `s.parallel(...)` lanes, `s.at(time | mark, …)`, `s.mark`, `s.stagger` — processes overlap
+  freely; each animation starts from the state the timeline has at its start.
+- **Math:** planes and maps (one transformation drives every dependent visual), LaTeX with part morphs and
+  counters, graphs, surfaces.
+- **Physics:** `s.bind(…, [s.time], …)` state functions driving bodies, springs, traces and readouts; meshes,
+  solids, tubes, lighting.
+- **Molecular:** `molecularStage` — real structures as atom spacefill, flexible dynamic DNA (holds, routes,
+  slides, stretch, resection/synthesis fronts), filaments, membranes, crowds, cinematic look.
+- **Offline rendering:** `animlib/offline` (`openGpu`, `renderScene` → frames, stills, contact sheets, MP4).
+- **Tools:** `tools/render-film.mjs` (scene → MP4), `tools/bench-frame.mjs` (where frame time goes),
+  `tools/check-rope.mjs` (rope continuity), `director/tools/sheet.ts` (contact sheet).
 
 ## Repository
 
 | Path | Contents |
 |---|---|
-| `shared/animlib` | Engine: sandboxed scene compiler, timeline, WebGPU/WebGL2 atom impostor renderer, molecular stage, ropes |
+| `director` | The generation pipeline: plan, author, check, review, render, assemble; CLI and SDK |
+| `shared/animlib` | Engine: sandboxed scene compiler, scheduler, timeline, WebGPU/WebGL2 renderer, kits |
 | `structures` | wwPDB download and AATM preparation |
-| `film` | Shot scripts (`shots/`), shot order (`film.json`), structure manifest, film assembly |
+| `film` | The hand-made WEHI reconstruction (8 shots) used as a molecular reference and fixture set |
 | `docs` | Reference analysis, research notes, development goals |
 
 ```sh
-npm ci
-npm run build       # build animlib (tools import dist/)
-npm run check       # build, typecheck, tests
+npm run check       # build, typecheck, tests (animlib, structures, director)
 ```
