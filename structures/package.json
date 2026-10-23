@@ -1,0 +1,22 @@
+{
+  "name": "@molfilm/structures",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "wwPDB structures (RCSB mmCIF/PDB) → AATM atoms assets for the molecular film.",
+  "engines": {
+    "bun": ">=1.4.2"
+  },
+  "scripts": {
+    "fetch": "bun scripts/fetch-atoms.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "animlib": "file:../shared/animlib"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "typescript": "^5.9.3"
+  }
+}

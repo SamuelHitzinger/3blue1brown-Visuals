@@ -17,8 +17,6 @@ import {join} from 'node:path';
 import colorString from 'color-string';
 import {Color,paletteResolver} from '../src/palette.js';
 import type {PaletteColor} from '../src/types.js';
-import {lessonScenes} from '../../../frontend/app/src/lessonScenes';
-import {lessons} from '../../../frontend/app/tests/fixtures/lessons';
 import {compositionCases} from './composition-cases.js';
 import {waveSource} from './dynamic-surface-cases.js';
 import {reactiveCases} from './reactive-cases.js';
@@ -417,25 +415,6 @@ describe('native WebGPU rendering',()=> {
     expect(observations.every(count=>count>1000)).toBe(true);
     expect(errors).toEqual([]);
     console.log('Native Vulkan rendered demo foreground pixels:',observations);
-  });
-  it('renders every Aha lesson in light and dark mode with deterministic seeking',async()=> {
-    for(const lesson of lessons) for(const dark of [false,true]) {
-      const background=dark?Color.BLACK:Color.WHITE;
-      const result=await sequence.submit({type:'load',scenes:lessonScenes(lesson,{background,ink:dark?Color.WHITE:Color.GREY_E,accent:dark?Color.BLUE:Color.BLUE_E})});
-      expect(result.ok).toBe(true);
-      const scene=sequence.compiled[0];
-      renderer.render(sequence.frame(0,scene.duration/2),scene.options);
-      const middle=await pixels();
-      expect(changedPixels(middle,background)).toBeGreaterThan(500);
-      renderer.render(sequence.frame(0,scene.duration),scene.options);
-      await pixels();
-      renderer.render(sequence.frame(0,scene.duration/2),scene.options);
-      expect(Buffer.from(await pixels()).equals(Buffer.from(middle))).toBe(true);
-      await artifact('aha-'+lesson.id+(dark?'-dark':'-light'),middle);
-    }
-    expect(errors).toEqual([]);
-    // Restore the library demo used by the following tests.
-    expect((await sequence.submit({type:'load',scenes:initialSources})).ok).toBe(true);
   });
   it('clips independent view regions and renders scene screen overlays above them',async()=> {
     const result=await sequence.submit({type:'load',scenes:[{id:'regions',source:`export default scene({},s=>{

@@ -1,40 +1,42 @@
-# Aha!
+# Molecular film
 
-Turn course material into short, narrated, interactive visual lessons in the spirit of 3Blue1Brown. Upload notes, slides, documents, or photos. Aha plans the explanation, reviews it, narrates it with ElevenLabs, and animates every scene with its own engine. Scenes stream into the player as they finish, and you can pause anywhere to ask a follow-up question that becomes a new scene.
+Cinematic molecular animation in the style of Drew Berry's WEHI films, authored as scene scripts with the
+animlib engine and rendered offline to video. The current target is a shot-for-shot reconstruction of
+[DNA Break Repair by Homologous Recombination](https://www.youtube.com/watch?v=Xe-83tBcxhs) (WEHI, 2024),
+judged first on visuals and mechanics (systems moving together), then on cosmetics.
 
-- **Learn from your material:** PDF, DOCX, Markdown, text, and images, or pasted notes.
-- **Organize your studies:** course material becomes topics and short lessons.
-- **Watch and explore:** narrated animations with draggable objects, sliders, and orbitable 3D views.
-- **Keep a library:** search, bookmark, replay, and archive lessons, in light or dark themes.
+## Pipeline
 
-## Run locally
+1. **Structures:** `npm run structure -- <PDB id> --out film/assets/<name>.aatm [--chains A,B] [--assembly 1]`
+   downloads an RCSB mmCIF and writes an AATM atoms asset (every heavy atom; `structures/`).
+2. **Shots:** each shot is a scene script (`export default scene(...)`) using `molecularStage` — structures,
+   dynamic DNA ropes, filaments, crowds, labels, camera ([API](shared/animlib/docs/reference.md) §14.9–14.10).
+3. **Render:** `node shared/animlib/tools/render-film.mjs shot.js --out shot.mp4 --assets film/assets [--size 1920x1080] [--sheet sheet.png]`
+   renders through the production renderer on native WebGPU and streams frames into ffmpeg
+   (`--ffmpeg path` or `$FFMPEG`).
+4. **Check:** `node shared/animlib/tools/check-rope.mjs shot.js --assets film/assets` reports rope contour, hold
+   error and seek determinism.
 
-Requires **Node.js 22.19+**; `npm ci` installs the pinned Bun.
+## Motion model
 
-```sh
-npm ci
-npm run dev        # builds everything and serves http://localhost:8080
-```
-
-- **Without AI credentials:** `VIDEO_GENERATOR=simulated npm run dev` generates fixture lessons with a test tone.
-- **Network:** the server listens on `127.0.0.1` by default; set `HOST=0.0.0.0` to reach it from other devices.
-- **To enable real generation:** copy `backend/.env.example` to `backend/.env.local`, add an ElevenLabs key, and run `npm run agents:login`. See [model and narration setup](docs/agents.md).
-- **To develop the frontend:** keep `npm run dev` running and start `npm run app:dev` for hot reload.
-
-Run `npm run check` before pushing; it runs the same build, typecheck, and tests as CI.
+- **Dynamic DNA** (`st.dna(id, { …, dynamic: {…} })`): atoms are built once along a straight rest axis; every
+  frame a seekable rope solve (target shape + standing-mode writhe → holds/routes, contour length, bend limit,
+  exclusion) produces a centreline and the engine bends every atom with its material frame. Proteins hold DNA
+  (`dna.hold(bp, handle)`), ride it (`dock` with a `{ basePair }` site, `carry` along a resection/synthesis front),
+  lay it along surfaces (`dna.route`) and let go (`dna.free`); filaments can ride it (`st.filament(id, { on: dna, from, to })`).
+- **Proteins:** real structures as atom spacefill, thermal jitter, choreographed approach/dock/release.
+- **Background:** instanced crowds that stay behind the action (`crowd: { behind }`), fog, AO and depth of field.
 
 ## Repository
 
 | Path | Contents |
 |---|---|
-| `shared/animlib` | Animation engine: sandboxed scene compiler, timeline, WebGPU/WebGL2 renderer, LaTeX, 3D, molecules, interaction ([reference](shared/animlib/docs/reference.md)) |
-| `backend` | Bun server, generation pipeline (`src/agents`), narration (`src/narration`), prompts (`prompts/`) |
-| `frontend/app` | React app; its build is served from `frontend/site` |
-| `shared/video` | Request and manifest types shared by backend and frontend |
-| `scripts` | Release packaging, container smoke tests, and deployment |
+| `shared/animlib` | Engine: sandboxed scene compiler, timeline, WebGPU/WebGL2 atom impostor renderer, molecular stage, ropes |
+| `structures` | wwPDB download and AATM preparation |
+| `docs` | Reference analysis, research notes, development goals |
 
-## Documentation
-
-- [Architecture](docs/architecture.md): how a lesson is generated, narrated, delivered, and played
-- [Model and narration setup](docs/agents.md): credentials, configuration, server login
-- [Deployment](docs/deployment.md): CI, Docker release, runtime storage, identity proxy
+```sh
+npm ci
+npm run build       # build animlib (tools import dist/)
+npm run check       # build, typecheck, tests
+```

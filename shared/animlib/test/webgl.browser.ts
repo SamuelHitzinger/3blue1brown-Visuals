@@ -21,8 +21,6 @@ import { Color, paletteResolver, parseColor } from '../src/palette.js';
 import { initialSources } from '../demo/scenes.js';
 import { interactionSource } from '../demo/interaction.js';
 import { plantSource } from '../demo/plant.js';
-import { lessonScenes } from '../../../frontend/app/src/lessonScenes.js';
-import { lessons } from '../../../frontend/app/tests/fixtures/lessons.js';
 import type { ColorValue, SceneSource } from '../src/types.js';
 
 // Deliberately runs in a real browser, independently of the mocked Vitest suite.
@@ -406,17 +404,6 @@ export async function runWebGLTests() {
         for (const fraction of [0, 0.25, 0.5, 0.999]) draw(scene.duration * fraction, i);
         assert(!different(middle, draw(time, i)), `Seek changed demo ${i}`);
       }
-    });
-    await test('all six lessons in light/dark themes', async () => {
-      for (const lesson of lessons) for (const dark of [false, true]) {
-        const background = dark ? Color.BLACK : Color.WHITE;
-        const result = await sequence.submit({ type: 'load', scenes: lessonScenes(lesson, { background, ink: dark ? Color.WHITE : Color.GREY_E, accent: dark ? Color.BLUE : Color.BLUE_E }) });
-        assert(result.ok, JSON.stringify(result));
-        const time = sequence.compiled[0].duration / 2;
-        const middle = draw(time); assert(foreground(middle, background) > 1000, `Empty lesson ${lesson.title}`);
-        draw(0); assert(!different(middle, draw(time)), 'Lesson seeking was nondeterministic');
-      }
-      artifact(canvas, 'Aha lesson');
     });
     await test('3D depth occlusion and lighting', async () => {
       await load(`export default scene({mode:'3d'},s=>{
