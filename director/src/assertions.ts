@@ -47,9 +47,10 @@ export type Assertion =
   | { kind: 'textClear'; during: Interval; why?: string }
   | { kind: 'contact'; a: string; b: string; during: Interval; maxGap: number; why?: string }
   | { kind: 'ropeIntegrity'; id: string; during: Interval; maxStretch?: number; maxContour?: number; why?: string }
-  | { kind: 'cutHolds'; ids: string[]; during: Interval; why?: string };
+  | { kind: 'cutHolds'; ids: string[]; during: Interval; why?: string }
+  | { kind: 'legible'; during: Interval; minHeight?: number; why?: string };
 
-export const ASSERTION_KINDS = ['exists', 'onScreen', 'moves', 'still', 'near', 'apart', 'smooth', 'follows', 'areaRatio', 'textClear', 'contact', 'ropeIntegrity', 'cutHolds'] as const;
+export const ASSERTION_KINDS = ['exists', 'onScreen', 'moves', 'still', 'near', 'apart', 'smooth', 'follows', 'areaRatio', 'textClear', 'contact', 'ropeIntegrity', 'cutHolds', 'legible'] as const;
 
 /** Prompt-facing description (planner and author see the same contract). */
 export const ASSERTION_DOC = `Assertions (scene-local seconds; ids are scene element ids; world units unless noted):
@@ -63,6 +64,7 @@ export const ASSERTION_DOC = `Assertions (scene-local seconds; ids are scene ele
 - {"kind":"follows","id","during","axis":"x"|"y"|"z","expr","tolerance"} — bounds-centre coordinate stays within tolerance of expr(t); expr uses t (scene seconds), + - * / ^, sin cos exp sqrt abs min max clamp, pi.
 - {"kind":"areaRatio","id","during","expr","tolerance"} — area of a closed path (its points, local units) divided by its area at during[0] stays within tolerance (relative) of expr(t).
 - {"kind":"textClear","during"} — no two text/LaTeX labels overlap on screen.
+- {"kind":"legible","during","minHeight"?:0.018} — every visible label is at least minHeight of the frame tall (host adds this for the whole scene).
 - {"kind":"contact","a","b","during","maxGap"} — molecular (atoms) elements: the closest atom surfaces of a and b stay within maxGap world units (molecular scenes: 1 unit = 1 nm, so 0.3 = 3 Å) — real contact, not bounding boxes; only atoms still present count. a / b may select atoms of an element: "dna@bp:40-70" (both strands), "dna@strand1:40-70", "dna@strand2:40-70", "rpa@chain:A", "x@group:a-b". Sampled 10 times per second.
 - {"kind":"ropeIntegrity","id","during","maxStretch"?:1.2,"maxContour"?:1.08} — a dynamic DNA / flexible strand keeps its material: no segment stretched beyond maxStretch × its rest length and total contour within maxContour of rest (no gaps, no rubber).`;
 
@@ -98,6 +100,7 @@ export function validateAssertion(a: unknown, path: string): Assertion {
     case 'areaRatio': str('id'); str('expr'); num('tolerance'); compileExpression(x.expr as string, ['t']); break;
     case 'textClear': break;
     case 'contact': str('a'); str('b'); num('maxGap'); parseTarget(x.a as string); parseTarget(x.b as string); break;
+    case 'legible': if (x.minHeight !== undefined) num('minHeight'); break;
     case 'cutHolds': if (!Array.isArray(x.ids) || !x.ids.length) throw new Error(`${path}.ids must list element ids.`); break;
     case 'ropeIntegrity': str('id'); parseTarget(x.id as string); if (x.maxStretch !== undefined) num('maxStretch', 1); if (x.maxContour !== undefined) num('maxContour', 1); break;
   }
@@ -262,6 +265,24 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
             if (jump > worst) { worst = jump; who = id; }
           }
           return { ...base, status: worst <= 0.05 ? 'pass' : 'fail', measured: worst, limit: 0.05, unit: 'jump / element size across the cut', worstAt: c, coverage, detail: worst <= 0.05 ? `State holds across the cut at ${c.toFixed(2)} s.` : `${who} jumps ${(worst * 100).toFixed(0)}% of its size across the cut at ${c.toFixed(2)} s.` };
+        }
+        case 'legible': {
+          // Every visible label (text / LaTeX at opacity ≥ 0.5) is at least minHeight of the frame tall on screen.
+          const min = a.minHeight ?? 0.018, small = new Map<string, number>();
+          let worst = Infinity, worstAt = ts[0];
+          for (const t of times(a.during, sampler.duration, 2)) {
+            const f = frameAt(t);
+            for (const e of f.elements) {
+              if ((e.geometry.kind !== 'text' && e.geometry.kind !== 'latex') || e.opacity < 0.5) continue;
+              let b; try { b = getScreenBounds(f, e.id, { ...opts, clip: true }); } catch { continue; }
+              if (!b || !(b.bottom > b.top)) continue;
+              const h = (b.bottom - b.top) / viewport.height;
+              if (h < worst) { worst = h; worstAt = t; }
+              if (h < min && !small.has(e.id)) small.set(e.id, t);
+            }
+          }
+          if (!small.size) return { ...base, status: 'pass', measured: Number.isFinite(worst) ? worst : undefined, limit: min, unit: 'label height / frame height', coverage, detail: 'Every visible label is readable at delivery size.' };
+          return { ...base, status: 'fail', measured: worst, limit: min, unit: 'label height / frame height', worstAt, coverage, detail: `Too small to read at delivery size (under ${(min * 100).toFixed(1)}% of the frame height): ${[...small].slice(0, 8).map(([id, t]) => `${id} at ${t.toFixed(1)} s`).join(', ')}${small.size > 8 ? ', …' : ''}.` };
         }
         case 'textClear': {
           for (const t of times(a.during, sampler.duration, 4)) {

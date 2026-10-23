@@ -79,7 +79,9 @@ export async function makeFilm(request: FilmRequest, options: FilmOptions): Prom
     for (const planned of plan.scenes) {
       // Host template assertions: every planned camera cut inside a scene must preserve the system's state.
       const cuts = planned.shots.filter(s => s.start > 0.05 && s.start < planned.duration - 0.05);
-      const scene: ScenePlan = { ...planned, assertions: [...planned.assertions, ...cuts.map(s => ({ kind: 'cutHolds' as const, ids: planned.entities.map(e => e.id), during: [s.start, s.start] as [number, number], why: `host: state is preserved across the cut at ${s.start} s` }))] };
+      const scene: ScenePlan = { ...planned, assertions: [...planned.assertions,
+        { kind: 'legible' as const, during: [0, planned.duration] as [number, number], why: 'host: every label is readable at delivery size' },
+        ...cuts.map(s => ({ kind: 'cutHolds' as const, ids: planned.entities.map(e => e.id), during: [s.start, s.start] as [number, number], why: `host: state is preserved across the cut at ${s.start} s` }))] };
       const sceneDir = join(dir, 'scenes', scene.id);
       const done = await readJson<SceneOutcome>(join(sceneDir, 'outcome.json'));
       const contract = await evaluationContract(scene, { plan, previous: previous?.source, assets: structures.filter(s => scene.structures?.some(x => x.id === s.id)).map(s => s.path), policy });

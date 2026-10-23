@@ -171,3 +171,12 @@ describe('atom selections in contact targets', () => {
     expect(() => validateAssertion({ kind: 'contact', a: 'p', b: 'dna@nonsense', during: [0, 1], maxGap: 1 }, 'x')).toThrow(/atom selection/);
   });
 });
+
+describe('legibility', () => {
+  it('fails labels too small to read at delivery size', async () => {
+    const scene = (size: number) => `export default scene({ mode: '2d' }, s => { s.text('t', { text: 'Energy', position: [0, 0], fontSize: ${size} }); s.wait(1); });`;
+    const check: Assertion = { kind: 'legible', during: [0, 1] };
+    expect((await run(scene(0.5), [check]))[0].status).toBe('pass');
+    expect((await run(scene(0.08), [check]))[0].status).toBe('fail');
+  });
+});
