@@ -61,7 +61,8 @@ describe('makeFilm (scripted model)', () => {
     expect(llm.log.filter(l => l === 'submit:error')).toHaveLength(2);
     expect(await readFile(join(out, 'scenes', 'scene-0', 'accepted.js'), 'utf8')).toContain('[2.7, 0]');
     expect((await stat(result.film!)).size).toBeGreaterThan(1000);
-    expect(result.duration).toBeCloseTo(8 - 0.6, 1);
+    // Title card (3.6 s) fades into scene 0 (0.6 s), which fades into scene 1 (0.6 s).
+    expect(result.duration).toBeCloseTo(3.6 + 8 - 1.2, 1);
     // Resume: nothing is re-authored or re-rendered.
     const again = new ScriptedLlm();
     const renders = await readdir(join(out, 'renders'));
