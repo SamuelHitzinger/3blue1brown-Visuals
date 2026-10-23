@@ -11,7 +11,7 @@ import type { Llm } from './llm.ts';
 import { pngImage } from './llm.ts';
 import type { FilmPlan, ScenePlan } from './plan.ts';
 import type { AssertionResult } from './assertions.ts';
-import { Workbench, compositionText, eventTimes } from './workbench.ts';
+import { Workbench, compositionText, continuityText, eventTimes } from './workbench.ts';
 
 export const DIMENSIONS = ['causal', 'concurrency', 'motion', 'camera', 'labels', 'completeness'] as const;
 export interface Finding { time: number; severity: 'blocker' | 'major' | 'minor'; problem: string; fix: string }
@@ -60,7 +60,7 @@ export function witnessTimes(scene: ScenePlan, checks: AssertionResult[], disput
   return out.sort((a, b) => a - b);
 }
 
-export async function reviewScene(input: { llm: Llm; bench: Workbench; plan: FilmPlan; scene: ScenePlan; source: string; checks: AssertionResult[]; disputes: Dispute[]; dir: string; round: number; signal?: AbortSignal }): Promise<Review> {
+export async function reviewScene(input: { llm: Llm; bench: Workbench; plan: FilmPlan; scene: ScenePlan; source: string; checks: AssertionResult[]; disputes: Dispute[]; dir: string; round: number; signal?: AbortSignal; previous?: { scene: ScenePlan; source: string } }): Promise<Review> {
   const { scene, disputes } = input;
   const times = witnessTimes(scene, input.checks, disputes);
   // Motion strips around the two longest events' middles: where concurrency and continuity show.
@@ -97,12 +97,14 @@ export async function reviewScene(input: { llm: Llm; bench: Workbench; plan: Fil
       review = args; return { text: 'Review recorded.', terminate: true };
     },
   };
+  const continuity = input.previous ? await input.bench.continuity(input.previous.source, input.source).then(x => continuityText(x, scene.transition), () => '') : '';
   const composition = await input.bench.composition(input.source, scene.entities.map(e => e.id), times).then(compositionText, () => '');
   const prompt = [
     `Film: "${input.plan.title}" — question: ${input.plan.question}`,
     `Scene plan:\n${JSON.stringify(scene, null, 1)}`,
     `Host assertion evidence (each assertion sampled about 30 times per second over its interval; textClear 4 per second; geometric proxies, not proof of molecular contact or identity):\n${evidenceText(input.checks, disputes)}`,
     composition ? `Measured composition of the planned entities at the sheet times (frame fractions):\n${composition}` : '',
+    continuity ? `Previous scene "${input.previous!.scene.id}" ended: ${input.previous!.scene.endState}\nMeasured continuity at the boundary (${scene.transition}; ids shared with the previous scene's last frame):\n${continuity}\nJudge continuity against the plan's continuity statement: ${scene.continuity}` : '',
     disputes.length ? `Author disputes — rule on each in "rulings" ("upheld" only if the assertion is inappropriate as written AND its purpose is visibly met on screen):\n${disputes.map(d => `#${d.index}: ${d.reason}`).join('\n')}` : '',
     `Image 1: contact sheet, 3 columns, frames at t = ${look.times.map(t => t.toFixed(2)).join(', ')} s (left→right, top→bottom); failing, uncertain or disputed assertions are covered first.`,
     ...look.strips.map((s, i) => `Image ${i + 2}: motion strip, 6 frames spaced 1/6 s at t = ${s.times.join(', ')} s.`),

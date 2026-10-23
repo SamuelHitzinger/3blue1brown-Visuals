@@ -20,6 +20,14 @@ export function compositionText(samples: CompositionSample[]): string {
   return `${lines.join('\n')}${hints.length ? `\nHints: ${hints.join('; ')}.` : ''}`;
 }
 
+export interface ContinuitySample { id: string; jump: number; sizeRatio: number; fillChanged: boolean }
+export function continuityText(samples: ContinuitySample[], transition: 'fade' | 'cut'): string {
+  if (!samples.length) return 'No element ids are shared with the previous scene.';
+  const lines = samples.map(c => `${c.id}: screen jump ${Math.round(c.jump * 100)}% of the frame, size ×${c.sizeRatio}${c.fillChanged ? ', colour changed' : ''}`);
+  const abrupt = samples.filter(c => c.jump > 0.15 || c.sizeRatio > 1.6 || c.sizeRatio < 0.6 || c.fillChanged);
+  return `${lines.join('\n')}${abrupt.length && transition === 'cut' ? `\nNote: a cut with ${abrupt.map(c => c.id).join(', ')} changing this much is a match-cut only if intended (new framing of the same state); otherwise keep position, size and colour.` : ''}`;
+}
+
 export interface CompileReport { ok: boolean; duration?: number; ids?: string[]; error?: string; warnings: string[] }
 
 export function diagnostic(error: unknown): string {
@@ -96,6 +104,29 @@ export class Workbench {
           offset: [r(((left + right) / 2 - width / 2) / width), r(((top + bottom) / 2 - height / 2) / height)] as [number, number], offscreen, edge };
       });
     }, { modelAssets: this.modelAssets, executionLimitMs: 10_000 });
+  }
+
+  /**
+   * Continuity across a scene boundary (advisory): for every element id present at the end of `previous` and the
+   * start of `next`, the screen-centre jump and size ratio (frame fractions) and whether its fill changed.
+   */
+  async continuity(previous: string, next: string): Promise<ContinuitySample[]> {
+    const { width, height } = this.viewport;
+    const snapshot = (source: string, end: boolean) => withOfflineScene(source, this.input(), sampler => {
+      const frame = sampler.sample(end ? sampler.scene.duration : 0), out = new Map<string, { cx: number; cy: number; size: number; fill: string }>();
+      for (const e of frame.elements) {
+        if (e.opacity < 0.05 || e.id.includes('/') || e.id.startsWith('crowd-')) continue;
+        try {
+          const b = getScreenBounds(frame, e.id, { width, height, clip: false, assetGeometry: sampler.assetGeometry });
+          if (b) out.set(e.id, { cx: (b.left + b.right) / 2 / width, cy: (b.top + b.bottom) / 2 / height, size: Math.max(b.right - b.left, b.bottom - b.top) / width, fill: JSON.stringify(e.fill) });
+        } catch { /* elements without screen bounds are skipped */ }
+      }
+      return out;
+    }, { modelAssets: this.modelAssets, executionLimitMs: 10_000 });
+    const [a, b] = [await snapshot(previous, true), await snapshot(next, false)];
+    const r = (v: number) => Math.round(v * 100) / 100;
+    return [...a].filter(([id]) => b.has(id)).map(([id, x]) => { const y = b.get(id)!;
+      return { id, jump: r(Math.hypot(y.cx - x.cx, y.cy - x.cy)), sizeRatio: r(x.size > 0 ? y.size / x.size : 1), fillChanged: x.fill !== y.fill }; });
   }
 
   private device() { return this.gpu ??= openGpu(); }

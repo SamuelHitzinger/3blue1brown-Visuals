@@ -12,7 +12,7 @@ import type { FilmPlan, ScenePlan, Kit } from './plan.ts';
 import type { AssertionResult } from './assertions.ts';
 import { ASSERTION_DOC } from './assertions.ts';
 import { authoringReference, lookupReference } from './reference.ts';
-import { Workbench, compositionText, eventTimes, hash } from './workbench.ts';
+import { Workbench, compositionText, continuityText, eventTimes, hash } from './workbench.ts';
 
 const PROMPTS = new URL('../prompts/', import.meta.url), EXEMPLARS = new URL('../exemplars/', import.meta.url);
 const EXEMPLAR: Record<Kit, string[]> = {
@@ -113,7 +113,8 @@ export async function authorScene(input: AuthorInput): Promise<AuthorResult> {
         if (!(await compileCandidate(c)).ok) return { text: `${c.id} does not compile.`, error: true };
         const results = await checkCandidate(c);
         const composition = await bench.composition(c.source, scene.entities.map(e => e.id), eventTimes(scene, 8)).then(compositionText, () => '');
-        return { text: `${c.id} assertions:\n${results.map(describe).join('\n')}${passing(c, disputed()) ? '\nAll required checks pass.' : ''}${composition ? `\n\nComposition (advisory, measured on the planned entities):\n${composition}` : ''}` };
+        const continuity = input.previous ? await bench.continuity(input.previous.source, c.source).then(x => continuityText(x, scene.transition), () => '') : '';
+        return { text: `${c.id} assertions:\n${results.map(describe).join('\n')}${passing(c, disputed()) ? '\nAll required checks pass.' : ''}${composition ? `\n\nComposition (advisory, measured on the planned entities):\n${composition}` : ''}${continuity ? `\n\nContinuity with the end of the previous scene (advisory, ${scene.transition}):\n${continuity}` : ''}` };
       } },
     { name: 'look', description: 'Render a contact sheet of the candidate at event-aligned times (default: the plan\'s event starts/middles/ends and cuts; or give up to 12 times), plus optional motion strips (6 frames over 1 s) centred on up to 2 times. Returns images in time order (left→right, top→bottom).',
       parameters: Type.Object({ candidateId: Type.Optional(Type.String()), times: Type.Optional(Type.Array(Type.Number({ minimum: 0 }), { maxItems: 12 })), motionAt: Type.Optional(Type.Array(Type.Number({ minimum: 0 }), { maxItems: 2 })) }),

@@ -132,7 +132,7 @@ async function produceScene(input: { llm: Llm; bench: Workbench; plan: FilmPlan;
     if (!input.review) { if (accepted(attempt)) break; repair = { source: candidate.source, findings: 'The candidate does not pass the host checks without disputes; make every assertion pass.' }; continue; }
     emit({ type: 'review', scene: scene.id, round });
     try {
-      attempt.review = await reviewScene({ llm: input.llm, bench: input.bench, plan: input.plan, scene, source: candidate.source, checks: candidate.checks ?? [], disputes: authored.disputes, dir, round, signal: input.signal });
+      attempt.review = await reviewScene({ llm: input.llm, bench: input.bench, plan: input.plan, scene, source: candidate.source, checks: candidate.checks ?? [], disputes: authored.disputes, dir, round, signal: input.signal, previous: input.previous });
     } catch (error) { emit({ type: 'review-failed', scene: scene.id, round, message: (error as Error).message }); }
     emit({ type: 'reviewed', scene: scene.id, round, verdict: attempt.review?.verdict, scores: attempt.review?.scores });
     if (accepted(attempt)) break;
