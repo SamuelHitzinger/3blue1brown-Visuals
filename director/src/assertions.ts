@@ -99,7 +99,7 @@ export function validateAssertion(a: unknown, path: string): Assertion {
     case 'textClear': break;
     case 'contact': str('a'); str('b'); num('maxGap'); parseTarget(x.a as string); parseTarget(x.b as string); break;
     case 'cutHolds': if (!Array.isArray(x.ids) || !x.ids.length) throw new Error(`${path}.ids must list element ids.`); break;
-    case 'ropeIntegrity': str('id'); if (x.maxStretch !== undefined) num('maxStretch', 1); if (x.maxContour !== undefined) num('maxContour', 1); break;
+    case 'ropeIntegrity': str('id'); parseTarget(x.id as string); if (x.maxStretch !== undefined) num('maxStretch', 1); if (x.maxContour !== undefined) num('maxContour', 1); break;
   }
   return x as unknown as Assertion;
 }
@@ -233,7 +233,8 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
           const maxStretch = a.maxStretch ?? 1.2, maxContour = a.maxContour ?? 1.08;
           let worstStretch = 0, worstContour = 1, worstAt = ts[0];
           for (const t of ts) {
-            const e = visibleIn(frameAt(t), a.id) as ElementState | undefined;
+            // A selection names part of a molecule; the rope is the whole molecule's material.
+            const e = visibleIn(frameAt(t), parseTarget(a.id).id) as ElementState | undefined;
             const g = e?.geometry as unknown as { centerline?: number[]; axis?: number[] } | undefined;
             if (!g?.centerline || !g.axis || g.centerline.length !== g.axis.length || g.axis.length < 6) return { ...base, status: 'unknown', worstAt: t, coverage, detail: `${a.id} is not a dynamic rope (no centreline) at ${t.toFixed(2)} s; build it with st.dna(..., { dynamic }) so its material can be checked.` };
             const c = g.centerline, x = g.axis, n = x.length / 3;
