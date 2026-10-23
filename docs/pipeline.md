@@ -1,0 +1,71 @@
+# Topic → film pipeline
+
+Status 2026-10-23. Branch `film-pipeline`. Generation model: `openai-codex/gpt-6-astra` through pi-coding-agent
+(existing Pi login), labels-only output, CLI + TypeScript SDK.
+
+## Architecture
+
+```
+topic ──► planner (LLM) ──► plan.json ──► for each scene:
+                                          author (LLM + host tools) ──► gate ──► critic (LLM, separate) ─┐
+                                          ▲                                                           │
+                                          └──────────── repair (≤ 2 rounds, findings + evidence) ◄────┘
+          ──► render (native WebGPU → ffmpeg, content-keyed) ──► title card + transitions ──► film.mp4 / film.draft.mp4
+```
+
+| Part | Where | What it does |
+|---|---|---|
+| Plan | `director/src/plan.ts`, `planner.ts` | Typed plan: question, visible answer, sourced claims; scenes = one continuously evaluated system (camera cuts inside keep state) with entities, overlapping events (what / cause / what continues), shots, labels with reading time, continuity, assertions. Molecular scenes pick and fetch PDB structures before committing. |
+| Author | `author.ts` | One model session per scene with host tools on immutable, hash-identified candidates: `compile`, `edit`, `check`, `look`, `docs`, `dispute`, `submit`. Exemplars per kit (`director/exemplars`) and the API reference sections for the kit. |
+| Gate | `author.ts`, `assertions.ts` | Submit only if it compiles, creates every planned entity, hits the duration and passes every undisputed assertion. Host adds a `cutHolds` assertion at every planned cut. |
+| Evidence | `assertions.ts`, `workbench.ts` | Interval assertions on the production sampler (~30 samples/s): exists, onScreen, moves, still, near, apart, smooth, follows (expression), areaRatio, textClear, **contact** (closest atom surfaces), **ropeIntegrity** (strand material), **cutHolds**. pass / fail / unknown with measured value, limit, worst time and coverage. Advisory measured composition (span, centring, off-screen, edge, legibility) and scene-boundary continuity. |
+| Critic | `critic.ts` | Separate session: plan, film claims, structured evidence, witness frames (failing / uncertain / disputed first), motion strips, ≤ 2 extra looks, read-only source. Six 0–4 scores, timestamped findings, rulings on every author dispute. |
+| Accept | `film.ts` | Accepted = gate passes AND explicit accept, nothing "insufficient", no blocker/major, all scores ≥ 3, every dispute upheld. Best attempt chosen lexicographically. A film with any non-accepted scene is written as `film.draft.mp4`. |
+| Resume | `film.ts` | Every artifact reused only under the same evaluation contract (engine build tree, director code/prompts/exemplars, scene plan, film claims, predecessor scene, structure bytes, review policy); atomic writes; renders keyed by contract + size + fps. |
+
+## Library additions (shared/animlib)
+
+- **One scheduler:** `s.parallel`, `s.at`, `s.mark`, `s.stagger`, `s.now`; chronological normalization for every
+  scene (start states from the timeline, hierarchical channel ownership, time-aware lifetimes); the molecular stage
+  runs on the same cursor (parents, ramps, progress and labels resolved in time order).
+- **Native rope kernel:** rope solve + material frames run natively behind a validated, budgeted data boundary
+  (`molecular/rope-host.ts`); orchestration stays in the QuickJS sandbox.
+- **`s.simulate`:** baked fixed-step RK4 trajectories with Hermite interpolation for physics without closed forms.
+- **`s.camera.follow`:** auto-framing that keeps chosen elements in frame every frame (pure; blends in and out).
+- **`worldAtoms` / `atomGap`:** world-space atoms through the renderer's atom store, for contact evidence.
+- **Offline rendering library** (`animlib/offline`): frames, stills, contact sheets, MP4.
+- Irregular polymer writhe (no visible standing waveforms).
+
+## Measurements
+
+Per-frame sandbox update (median, 960×540, 45 frames from t=6 s; Astra-reproduced): shot 05 11.6 → 3.5 ms (3.3×),
+09 25.6 → 1.7 ms (15×), 16 567 → 19 ms (30×). Native vs sandbox solver: max centreline difference 4.7×10⁻¹⁰ Å
+over all film shots at the sampled times (tolerance 10⁻⁶). Single-lane scenes evaluate bit-identically before and
+after the scheduler changes (snapshot fingerprints, max diff 0).
+
+## Review history (Astra, gpt-6-astra)
+
+1. Design critique → phase order: thin end-to-end slice first; systems contract; one scheduler; typed evidence.
+2. Design review → rejected general call replay; chose a native rope kernel; found scheduler and gate holes (fixed).
+3. Film + code review → FAIL for "Phase 1 + 2–3 complete": gate/resume/scheduler/resource holes (fixed in
+   0819cbb, 8fc8e33), biology contact evidence (added: contact, ropeIntegrity), verified cuts (added: cutHolds).
+
+## Generated films so far
+
+| Run | Topic | Outcome under the current gate |
+|---|---|---|
+| pilot-math | shear preserves area (40 s) | accepted under the earlier gate; Astra 4/4/3/3/3/3 |
+| pilot-physics | coupled pendulums (40 s) | accepted under the earlier gate; Astra 3/4/3/3/3/3 |
+| pilot-bio | resection + RPA (40 s) | accepted under the earlier gate; Astra 2/3/2/2/2/2 (binding not mechanical) |
+| q-physics-kepler | Kepler's second law (90 s) | draft — critic kept causal/labels at 2 |
+| q-math-fourier | square wave from circles (90 s) | draft — camera/labels at 2 |
+| q-bio-kinesin | kinesin walking (90 s) | running |
+| r2-* | pilot topics, rerun under the corrected pipeline | running |
+
+## Known limits
+
+- Planners prefer one continuous scene per film; multi-scene handoffs beyond camera cuts are not yet exercised.
+- Camera framing and label legibility are the most frequent reasons scenes stay drafts.
+- Molecular authors can still hand-build strands; contact / ropeIntegrity make that fail or stay unknown rather
+  than pass.
+- No human-audience evaluation yet; the critic is the same model family as the author.
