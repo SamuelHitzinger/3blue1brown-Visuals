@@ -5,8 +5,8 @@
  *   const result = await makeFilm({ topic: 'How a transistor switches', seconds: 40 }, { out: 'films/transistor' });
  */
 import { execFile } from 'node:child_process';
-import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { mkdir, readdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { authorScene, passing } from './author.ts';
 import type { Candidate } from './author.ts';
@@ -38,7 +38,23 @@ export interface SceneOutcome {
 }
 export interface FilmResult { dir: string; plan: FilmPlan; scenes: SceneOutcome[]; film?: string; duration?: number; draft: boolean }
 
-const exists = (p: string) => stat(p).then(() => true, () => false);
+const exists = (p: string) => stat(p).then(s => s.size > 0, () => false);
+/** Write to a temporary file and rename: a crash never leaves a half-written artifact under its final name. */
+async function atomicWrite(path: string, data: string | Uint8Array) {
+  await mkdir(dirname(path), { recursive: true });
+  const tmp = `${path}.${process.pid}.tmp`;
+  await writeFile(tmp, data);
+  await rename(tmp, path);
+}
+/** Produce `path` through a temporary file that is renamed only after `make` succeeds. */
+async function atomically<T>(path: string, make: (tmp: string) => Promise<T>): Promise<T> {
+  await mkdir(dirname(path), { recursive: true });
+  const tmp = path.replace(/(\.[a-z0-9]+)$/i, `.partial-${process.pid}$1`);
+  const result = await make(tmp);
+  if (!await exists(tmp)) throw new Error(`${tmp} was not produced`);
+  await rename(tmp, path);
+  return result;
+}
 const readJson = async <T>(p: string): Promise<T | undefined> => (await exists(p)) ? JSON.parse(await readFile(p, 'utf8')) as T : undefined;
 
 export async function makeFilm(request: FilmRequest, options: FilmOptions): Promise<FilmResult> {
@@ -58,20 +74,25 @@ export async function makeFilm(request: FilmRequest, options: FilmOptions): Prom
   const outcomes: SceneOutcome[] = [];
   try {
     let previous: { scene: ScenePlan; source: string } | undefined;
+    const policy = { review: options.review ?? true, repairRounds: options.repairRounds ?? 2 };
+    const contracts: string[] = [];
     for (const scene of plan.scenes) {
       const sceneDir = join(dir, 'scenes', scene.id);
       const done = await readJson<SceneOutcome>(join(sceneDir, 'outcome.json'));
-      const contract = await evaluationContract(scene);
+      const contract = await evaluationContract(scene, { plan, previous: previous?.source, assets: structures.filter(s => scene.structures?.some(x => x.id === s.id)).map(s => s.path), policy });
+      contracts.push(contract);
       if (done && await exists(join(sceneDir, 'accepted.js'))) {
         const source = await readFile(join(sceneDir, 'accepted.js'), 'utf8');
-        if (done.contract === contract && done.candidate === hash(source)) {
+        // Reuse only evidence produced under this exact contract, and re-check the acceptance rule it claims.
+        const gateHolds = done.status !== 'accepted' || !policy.review || Boolean(done.review && reviewPasses(done.review, done.disputes));
+        if (done.contract === contract && done.candidate === hash(source) && gateHolds) {
           outcomes.push(done); previous = { scene, source };
           emit({ type: 'scene-reused', scene: scene.id, status: done.status }); continue;
         }
-        emit({ type: 'scene-stale', scene: scene.id, reason: done.contract !== contract ? 'plan, engine or director changed' : 'accepted source changed' });
+        emit({ type: 'scene-stale', scene: scene.id, reason: done.contract !== contract ? 'plan, predecessor, assets, policy, engine or director changed' : !gateHolds ? 'stored outcome does not satisfy the current gate' : 'accepted source changed' });
       }
       const sceneStructures = scene.structures?.length ? catalog(structures.filter(s => scene.structures!.some(x => x.id === s.id)), 60) : undefined;
-      const outcome = await produceScene({ llm, bench, plan, scene, dir: sceneDir, previous, structures: sceneStructures, rounds: options.repairRounds ?? 2, review: options.review ?? true, signal: options.signal, emit, contract });
+      const outcome = await produceScene({ llm, bench, plan, scene, dir: sceneDir, previous, structures: sceneStructures, rounds: policy.repairRounds, review: policy.review, signal: options.signal, emit, contract });
       outcomes.push(outcome.outcome);
       if (outcome.source) previous = { scene, source: outcome.source };
     }
@@ -85,27 +106,31 @@ export async function makeFilm(request: FilmRequest, options: FilmOptions): Prom
         const source = titleCard(plan), compiled = await bench.compile(source);
         if (compiled.ok) {
           const path = join(dir, 'renders', `title-${hash(source)}-${width}x${height}@${fps}.mp4`);
-          if (!await exists(path)) await bench.render(source, path, { width, height, fps, ffmpeg: options.ffmpeg ?? process.env.FFMPEG });
+          if (!await exists(path)) await atomically(path, tmp => bench.render(source, tmp, { width, height, fps, ffmpeg: options.ffmpeg ?? process.env.FFMPEG }));
           clips.push({ path, duration: compiled.duration!, transition: 'cut' });
           if (usable[0]) usable[0] = { ...usable[0], scene: { ...usable[0].scene, transition: 'fade' } };
         } else emit({ type: 'title-skipped', reason: compiled.error });
       }
       for (const { scene } of usable) {
         const source = await readFile(join(dir, 'scenes', scene.id, 'accepted.js'), 'utf8');
-        const path = join(dir, 'renders', `${scene.id}-${hash(source + await evaluationContract(scene))}-${width}x${height}@${fps}.mp4`);
+        const path = join(dir, 'renders', `${scene.id}-${hash(`${source}\0${contracts[plan.scenes.indexOf(scene)]}`)}-${width}x${height}@${fps}.mp4`);
         if (!await exists(path)) {
           emit({ type: 'render', scene: scene.id });
-          await bench.render(source, path, { width, height, fps, ffmpeg: options.ffmpeg ?? process.env.FFMPEG, onProgress: (i, n) => { if (i % (fps * 5) === 0) emit({ type: 'render-progress', scene: scene.id, done: i, total: n }); } });
+          await atomically(path, tmp => bench.render(source, tmp, { width, height, fps, ffmpeg: options.ffmpeg ?? process.env.FFMPEG, onProgress: (i, n) => { if (i % (fps * 5) === 0) emit({ type: 'render-progress', scene: scene.id, done: i, total: n }); } }));
         }
         clips.push({ path, duration: (await bench.compile(source)).duration!, transition: scene.transition });
       }
       // Only a film whose every scene is accepted is the film; anything else is an explicitly labelled draft.
       film = join(dir, draft ? 'film.draft.mp4' : 'film.mp4');
-      duration = await assemble(clips, film, options.ffmpeg ?? process.env.FFMPEG ?? 'ffmpeg');
+      // The other kind of export from an earlier run is superseded (kept, renamed), never left looking current.
+      const other = join(dir, draft ? 'film.mp4' : 'film.draft.mp4');
+      if (await exists(other)) await rename(other, join(dir, `${draft ? 'film' : 'film.draft'}.superseded-${Date.now()}.mp4`));
+      const target = film;
+      duration = await atomically(target, tmp => assemble(clips, tmp, options.ffmpeg ?? process.env.FFMPEG ?? 'ffmpeg'));
       emit({ type: 'film', path: film, duration, draft });
     }
     const result: FilmResult = { dir, plan, scenes: outcomes, film, duration, draft };
-    await writeFile(join(dir, 'report.json'), JSON.stringify({ ...result, plan: undefined, model: llm.label, finished: new Date().toISOString() }, null, 2));
+    await atomicWrite(join(dir, 'report.json'), JSON.stringify({ ...result, plan: undefined, model: llm.label, policy, contracts, finished: new Date().toISOString() }, null, 2));
     return result;
   } finally { await bench.dispose(); }
 }
@@ -145,21 +170,34 @@ async function produceScene(input: { llm: Llm; bench: Workbench; plan: FilmPlan;
     ? { id: scene.id, status: accepted(best) ? 'accepted' : 'best-effort', candidate: best.candidate.hash, review: best.review,
         failing: (best.candidate.checks ?? []).filter(r => r.status !== 'pass').map(r => r.index), disputes: best.disputes, rounds: attempts.length, contract: input.contract }
     : { id: scene.id, status: 'failed', failing: [], disputes: [], rounds: attempts.length, contract: input.contract };
-  if (best) await writeFile(join(dir, 'accepted.js'), best.candidate.source);
-  await writeFile(join(dir, 'outcome.json'), JSON.stringify(outcome, null, 2));
+  if (best) await atomicWrite(join(dir, 'accepted.js'), best.candidate.source);
+  await atomicWrite(join(dir, 'outcome.json'), JSON.stringify(outcome, null, 2));
   emit({ type: 'scene', scene: scene.id, status: outcome.status });
   return { outcome, source: best?.candidate.source };
 }
 
-/** Identifies what scene evidence depends on: the scene plan, the engine build and the director code. */
+/** Hash of every file under the given directories (sorted, recursive): the engine build and the director. */
+async function treeHash(dirs: URL[]): Promise<string> {
+  const files: string[] = [];
+  const walk = async (d: string) => { for (const e of await readdir(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isDirectory()) { if (e.name !== 'node_modules' && e.name !== 'out') await walk(p); } else files.push(p); } };
+  for (const d of dirs) await walk(resolve(new URL(d).pathname.replace(/^\/([A-Za-z]:)/, '$1')));
+  files.sort();
+  const parts: string[] = [];
+  for (const f of files) parts.push(`${f.replace(/\\/g, '/').split('/3yellow3white/').pop()}\0${hash(await readFile(f, 'latin1'))}`);
+  return hash(parts.join('\n'));
+}
 let engineHash: Promise<string> | undefined;
-export async function evaluationContract(scene: ScenePlan): Promise<string> {
-  engineHash ??= (async () => {
-    const files = ['../../shared/animlib/dist/compiler.js', '../../shared/animlib/dist/runtime.js', '../../shared/animlib/dist/timeline.js', '../../shared/animlib/dist/molecular/stage.js', '../../shared/animlib/dist/molecular/rope.js', './assertions.ts', './workbench.ts', './author.ts', './critic.ts'];
-    const parts = await Promise.all(files.map(f => readFile(new URL(f, import.meta.url), 'utf8').catch(() => f)));
-    return hash(parts.join('\0'));
-  })();
-  return hash(`${await engineHash}\0${JSON.stringify(scene)}`);
+const assetHashes = new Map<string, Promise<string>>();
+/**
+ * Identifies everything scene evidence depends on: the scene plan, the film-level claims, the predecessor
+ * scene's accepted source, the bytes of the structures it uses, the acceptance policy, and the engine build
+ * plus director code and prompts. Any change re-validates the scene; renders are keyed by it too.
+ */
+export async function evaluationContract(scene: ScenePlan, context: { plan: FilmPlan; previous?: string; assets: string[]; policy: { review: boolean; repairRounds: number } }): Promise<string> {
+  engineHash ??= treeHash([new URL('../../shared/animlib/dist/', import.meta.url), new URL('../../shared/animlib/tools/', import.meta.url), new URL('./', import.meta.url), new URL('../prompts/', import.meta.url), new URL('../exemplars/', import.meta.url)]);
+  const assets = await Promise.all([...context.assets].sort().map(p => { let h = assetHashes.get(p); if (!h) { h = readFile(p).then(b => hash(b.toString('latin1'))); assetHashes.set(p, h); } return h; }));
+  const film = { title: context.plan.title, question: context.plan.question, answer: context.plan.answer, claims: context.plan.claims };
+  return hash(JSON.stringify({ engine: await engineHash, scene, film, previous: context.previous ? hash(context.previous) : null, assets, policy: context.policy }));
 }
 
 /** Host-made opening title: the film title, and the question if it fits on one line. */

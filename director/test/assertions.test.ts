@@ -101,3 +101,13 @@ describe('evidence coverage', () => {
     expect(absent.status).toBe('fail');
   });
 });
+
+describe('observation semantics (review round 3)', () => {
+  it('fully covers a point observation and fails smoothness across a disappearance', async () => {
+    const [point] = await run(oscillator(1), [{ kind: 'exists', ids: ['mass'], during: [0.5, 0.5] }]);
+    expect(point.status).toBe('pass');
+    const vanish = `export default scene({ mode: '2d' }, s => { const a = s.circle('a', {}); s.wait(0.5); s.remove(a); s.wait(0.5); });`;
+    const [smooth] = await run(vanish, [{ kind: 'smooth', ids: ['a'], during: [0, 1], maxSpeed: 100 }]);
+    expect(smooth.status).toBe('fail');
+  });
+});

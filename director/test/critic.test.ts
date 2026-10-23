@@ -28,3 +28,11 @@ describe('review gate', () => {
     expect(times.length).toBeLessThanOrEqual(4);
   });
 });
+
+describe('dispute rulings (review round 3)', () => {
+  it('rejects contradictory or duplicate rulings', () => {
+    const disputes = [{ index: 0, reason: 'r' }];
+    expect(reviewPasses(review({ rulings: [{ assertion: 0, ruling: 'upheld', reason: 'a' }, { assertion: 0, ruling: 'rejected', reason: 'b' }] }), disputes)).toBe(false);
+    expect(reviewPasses(review({ rulings: [{ assertion: 0, ruling: 'upheld', reason: 'a' }, { assertion: 0, ruling: 'upheld', reason: 'b' }] }), disputes)).toBe(false);
+  });
+});

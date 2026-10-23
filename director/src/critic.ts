@@ -27,8 +27,9 @@ const majors = (r: Review) => r.findings.filter(f => f.severity === 'major').len
 /** Acceptance requires an explicit accept, nothing left unjudged, no blocker/major, every score ≥ 3, and every
  * author dispute upheld by the reviewer. */
 export function reviewPasses(r: Review, disputes: Dispute[] = []): boolean {
+  const rulings = r.rulings ?? [];
   return r.verdict === 'accept' && !r.insufficient.length && !blockers(r) && !majors(r) && DIMENSIONS.every(d => r.scores[d] >= 3)
-    && disputes.every(d => r.rulings?.some(x => x.assertion === d.index && x.ruling === 'upheld'));
+    && disputes.every(d => { const mine = rulings.filter(x => x.assertion === d.index); return mine.length === 1 && mine[0].ruling === 'upheld'; });
 }
 /** Lexicographic key, larger is better: blockers, majors, unjudged items, then the score total. */
 export function reviewKey(r: Review | undefined): number[] {
@@ -99,7 +100,11 @@ export async function reviewScene(input: { llm: Llm; bench: Workbench; plan: Fil
       rulings: Type.Array(Type.Object({ assertion: Type.Integer({ minimum: 0 }), ruling: Type.Union([Type.Literal('upheld'), Type.Literal('rejected')]), reason: Type.String({ maxLength: 600 }) }), { maxItems: 6 }),
     }),
     async execute(args: Review) {
-      const missing = disputes.filter(d => !args.rulings?.some(x => x.assertion === d.index));
+      const rulings = args.rulings ?? [];
+      const duplicate = rulings.find((x, i) => rulings.findIndex(y => y.assertion === x.assertion) !== i), unrelated = rulings.find(x => !disputes.some(d => d.index === x.assertion));
+      if (duplicate) return { text: `Exactly one ruling per disputed assertion (#${duplicate.assertion} has several).`, error: true };
+      if (unrelated) return { text: `Assertion #${unrelated.assertion} is not disputed; rule only on disputed assertions.`, error: true };
+      const missing = disputes.filter(d => !rulings.some(x => x.assertion === d.index));
       if (missing.length) return { text: `Rule on every disputed assertion (missing: ${missing.map(d => `#${d.index}`).join(', ')}): "upheld" if the assertion is inappropriate as written AND its purpose is visibly met on screen, else "rejected".`, error: true };
       if (args.verdict === 'accept' && !reviewPasses(args, disputes)) return { text: 'Inconsistent: "accept" requires no blocker/major findings, nothing under "insufficient", every score ≥ 3, and every dispute upheld. Fix the verdict or the review.', error: true };
       review = args; return { text: 'Review recorded.', terminate: true };
@@ -108,7 +113,8 @@ export async function reviewScene(input: { llm: Llm; bench: Workbench; plan: Fil
   const continuity = input.previous ? await input.bench.continuity(input.previous.source, input.source).then(x => continuityText(x, scene.transition), () => '') : '';
   const composition = await input.bench.composition(input.source, scene.entities.map(e => e.id), times).then(compositionText, () => '');
   const prompt = [
-    `Film: "${input.plan.title}" — question: ${input.plan.question}`,
+    `Film: "${input.plan.title}" — question: ${input.plan.question} Answer shown on screen: ${input.plan.answer}`,
+    `Claims the film makes (with their basis; judge whether the scene shows them correctly):\n${input.plan.claims.map(c => `- ${c.id}: ${c.text} (basis: ${c.basis})`).join('\n')}`,
     `Scene plan:\n${JSON.stringify(scene, null, 1)}`,
     `Host assertion evidence (each assertion sampled about 30 times per second over its interval; textClear 4 per second; geometric proxies, not proof of molecular contact or identity):\n${evidenceText(input.checks, disputes)}`,
     composition ? `Measured composition of the planned entities at the sheet times (frame fractions):\n${composition}` : '',

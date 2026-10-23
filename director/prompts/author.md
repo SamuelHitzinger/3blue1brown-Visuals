@@ -8,7 +8,7 @@ describes a finite timeline; every frame is a pure function of time.
 - Create every planned entity with **exactly** its id (helpers may add children `id/part`).
 - Hit the planned duration (end with `s.wait(...)` to fill the remaining time).
 - Implement the planned events at the planned times, overlapping where the plan overlaps them.
-- The planned assertions are checked at every frame by the host; `check` runs them. You cannot submit a
+- The planned assertions are sampled by the host about 30 times per second over their intervals; `check` runs them. You cannot submit a
   candidate with failing assertions. If an assertion is impossible as written (wrong id, impossible
   tolerance), use `dispute` with the reason, then satisfy the rest; the reviewer decides.
 

@@ -106,7 +106,7 @@ export async function authorScene(input: AuthorInput): Promise<AuthorResult> {
         if (!r.ok) return { text: `${c.id}: compile error — ${r.error}`, error: true };
         return { text: `${c.id}: compiled. duration ${r.duration!.toFixed(2)} s.${r.warnings.length ? `\nWARNINGS:\n- ${r.warnings.join('\n- ')}` : ''}` };
       } },
-    { name: 'check', description: 'Run the planned assertions on a compiled candidate at every frame (production sampler). Returns pass/fail/unknown with measured values and worst times.',
+    { name: 'check', description: 'Run the planned assertions on a compiled candidate, sampled about 30 times per second over each interval (production sampler). Returns pass/fail/unknown with measured values and worst times.',
       parameters: Type.Object({ candidateId: Type.Optional(Type.String()) }),
       async execute({ candidateId }: { candidateId?: string }) {
         const c = pick(candidateId);

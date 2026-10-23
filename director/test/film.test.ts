@@ -70,4 +70,16 @@ describe('makeFilm (scripted model)', () => {
     expect(again.log).toEqual([]);
     expect(await readdir(join(out, 'renders'))).toEqual(renders);
   }, 120_000);
+
+  it('re-validates instead of reusing when the review policy becomes stricter', async () => {
+    const out = await mkdtemp(join(tmpdir(), 'film-policy-'));
+    const first = new ScriptedLlm();
+    await makeFilm({ topic: 'rolling', seconds: 8 }, { out, llm: first, size: [160, 90], fps: 10, ffmpeg: FFMPEG, review: false, title: false });
+    expect(first.log.some(l => l.startsWith('submit_review'))).toBe(false);
+    const second = new ScriptedLlm(), events: string[] = [];
+    await makeFilm({ topic: 'rolling', seconds: 8 }, { out, llm: second, size: [160, 90], fps: 10, ffmpeg: FFMPEG, review: true, title: false, onEvent: e => events.push(e.type) });
+    expect(events).toContain('scene-stale');
+    expect(second.log.some(l => l.startsWith('submit_review'))).toBe(true);
+  }, 120_000);
 });
+

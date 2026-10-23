@@ -97,7 +97,9 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
   function evaluateOne(a: Assertion, index: number): AssertionResult {
     const base = { index, kind: a.kind, ...(a.why ? { why: a.why } : {}) };
     const ts = times(a.during, sampler.duration);
-    const coverage = sampler.duration <= 0 ? 0 : Math.min(1, (Math.min(a.during[1], sampler.duration) - Math.min(a.during[0], sampler.duration)) / Math.max(1e-9, a.during[1] - a.during[0]));
+    // Fraction of the interval the scene actually covers; a point observation inside the scene is fully covered.
+    const coverage = a.during[1] - a.during[0] < 1e-9 ? (a.during[0] <= sampler.duration + 1e-9 ? 1 : 0)
+      : sampler.duration <= 0 ? 0 : Math.min(1, (Math.min(a.during[1], sampler.duration) - Math.min(a.during[0], sampler.duration)) / (a.during[1] - a.during[0]));
     if (a.during[0] > sampler.duration + 1e-6) return { ...base, status: 'unknown', coverage: 0, detail: `Interval starts after the scene ends (${sampler.duration.toFixed(2)} s).` };
     try {
       switch (a.kind) {
@@ -147,7 +149,9 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
           for (const t of times(a.during, sampler.duration, FPS)) {
             const f = frameAt(t);
             for (const id of a.ids) {
-              const b = world(f, id); if (!b) { prev.delete(id); continue; }
+              const b = world(f, id);
+              // Smoothness is claimed over the whole interval: an element that disappears is a discontinuity.
+              if (!b) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${id} is absent at ${t.toFixed(2)} s (smoothness is claimed over the whole interval).` };
               seen.add(id);
               const c = center(b), p = prev.get(id);
               if (p && t > p.t) { const v = Math.hypot(c[0] - p.c[0], c[1] - p.c[1], c[2] - p.c[2]) / (t - p.t); if (v > worst) { worst = v; worstAt = t; who = id; } }
