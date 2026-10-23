@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { atomGap } from '../src/atoms-world.js';
 
-const set = (points: number[][], r = 1) => ({ count: points.length, positions: Float32Array.from(points.flat()), radii: Float32Array.from(points.map(() => r)) });
+const set = (points: number[][], r = 1) => ({ count: points.length, positions: Float32Array.from(points.flat()), radii: Float32Array.from(points.map(() => r)), groups: new Uint32Array(points.length) });
 
 describe('atomGap (exact within the decision radius)', () => {
   it('finds the globally closest positive gap, not just a nearby cell candidate', () => {

@@ -83,3 +83,19 @@ describe('makeFilm (scripted model)', () => {
   }, 120_000);
 });
 
+
+describe('publication (review round 4)', () => {
+  it('a run with no usable scene supersedes the earlier film and records a failed manifest', async () => {
+    const out = await mkdtemp(join(tmpdir(), 'film-fail-'));
+    await makeFilm({ topic: 'rolling', seconds: 8 }, { out, llm: new ScriptedLlm(), size: [160, 90], fps: 10, ffmpeg: FFMPEG, review: false, title: false });
+    expect((await readdir(out)).includes('film.mp4')).toBe(true);
+    // Every author now fails to compile anything: no usable scene.
+    const broken: Llm = { label: 'broken', run: async task => { const t = task.tools?.find(x => x.name === 'compile'); if (t) await t.execute({ source: 'not a scene' }, new AbortController().signal); return { text: '', turns: [] }; } };
+    const result = await makeFilm({ topic: 'rolling', seconds: 8 }, { out, llm: broken, size: [160, 90], fps: 10, ffmpeg: FFMPEG, review: true, title: false });
+    expect(result.film).toBeUndefined();
+    const files = await readdir(out);
+    expect(files.includes('film.mp4')).toBe(false);
+    expect(files.some(f => f.startsWith('film.superseded-'))).toBe(true);
+    expect(JSON.parse(await readFile(join(out, 'manifest.json'), 'utf8')).status).toBe('failed');
+  }, 120_000);
+});

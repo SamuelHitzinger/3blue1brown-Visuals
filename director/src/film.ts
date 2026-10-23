@@ -8,6 +8,7 @@ import { execFile } from 'node:child_process';
 import { mkdir, readdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
+import { createHash } from 'node:crypto';
 import { authorScene, passing } from './author.ts';
 import type { Candidate } from './author.ts';
 import { compareKeys, findingsText, reviewKey, reviewPasses, reviewScene } from './critic.ts';
@@ -39,6 +40,10 @@ export interface SceneOutcome {
 export interface FilmResult { dir: string; plan: FilmPlan; scenes: SceneOutcome[]; film?: string; duration?: number; draft: boolean }
 
 const exists = (p: string) => stat(p).then(s => s.size > 0, () => false);
+/** Earlier exports are kept but renamed out of the current names. */
+async function supersede(dir: string, names: string[]) {
+  for (const name of names) if (await exists(join(dir, name))) await rename(join(dir, name), join(dir, `${name.replace(/\.mp4$/, '')}.superseded-${Date.now()}.mp4`));
+}
 /** Write to a temporary file and rename: a crash never leaves a half-written artifact under its final name. */
 async function atomicWrite(path: string, data: string | Uint8Array) {
   await mkdir(dirname(path), { recursive: true });
@@ -59,6 +64,7 @@ const readJson = async <T>(p: string): Promise<T | undefined> => (await exists(p
 
 export async function makeFilm(request: FilmRequest, options: FilmOptions): Promise<FilmResult> {
   const dir = resolve(options.out), llm = options.llm ?? new PiLlm(), library = options.library ?? defaultLibrary();
+  engineHash = undefined; // recomputed per run: the engine or director may have changed since the last one
   const emit = (e: FilmEvent) => options.onEvent?.(e);
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, 'request.json'), JSON.stringify(request, null, 2));
@@ -101,7 +107,7 @@ export async function makeFilm(request: FilmRequest, options: FilmOptions): Prom
       outcomes.push(outcome.outcome);
       if (outcome.source) previous = { scene, source: outcome.source };
     }
-    const usable = plan.scenes.map((s, i) => ({ scene: s, outcome: outcomes[i] })).filter(x => x.outcome.status !== 'failed');
+    const usable = plan.scenes.map((s, i) => ({ scene: s, outcome: outcomes[i], index: i })).filter(x => x.outcome.status !== 'failed');
     const draft = outcomes.some(o => o.status !== 'accepted');
     let film: string | undefined, duration: number | undefined;
     if (usable.length) {
@@ -110,15 +116,15 @@ export async function makeFilm(request: FilmRequest, options: FilmOptions): Prom
       if (options.title !== false) {
         const source = titleCard(plan), compiled = await bench.compile(source);
         if (compiled.ok) {
-          const path = join(dir, 'renders', `title-${hash(source)}-${width}x${height}@${fps}.mp4`);
+          const path = join(dir, 'renders', `title-${hash(`${source}\0${await engineIdentity()}`)}-${width}x${height}@${fps}.mp4`);
           if (!await exists(path)) await atomically(path, tmp => bench.render(source, tmp, { width, height, fps, ffmpeg: options.ffmpeg ?? process.env.FFMPEG }));
           clips.push({ path, duration: compiled.duration!, transition: 'cut' });
           if (usable[0]) usable[0] = { ...usable[0], scene: { ...usable[0].scene, transition: 'fade' } };
         } else emit({ type: 'title-skipped', reason: compiled.error });
       }
-      for (const { scene } of usable) {
+      for (const { scene, index } of usable) {
         const source = await readFile(join(dir, 'scenes', scene.id, 'accepted.js'), 'utf8');
-        const path = join(dir, 'renders', `${scene.id}-${hash(`${source}\0${contracts[plan.scenes.indexOf(scene)]}`)}-${width}x${height}@${fps}.mp4`);
+        const path = join(dir, 'renders', `${scene.id}-${hash(`${source}\0${contracts[index]}`)}-${width}x${height}@${fps}.mp4`);
         if (!await exists(path)) {
           emit({ type: 'render', scene: scene.id });
           await atomically(path, tmp => bench.render(source, tmp, { width, height, fps, ffmpeg: options.ffmpeg ?? process.env.FFMPEG, onProgress: (i, n) => { if (i % (fps * 5) === 0) emit({ type: 'render-progress', scene: scene.id, done: i, total: n }); } }));
@@ -127,14 +133,18 @@ export async function makeFilm(request: FilmRequest, options: FilmOptions): Prom
       }
       // Only a film whose every scene is accepted is the film; anything else is an explicitly labelled draft.
       film = join(dir, draft ? 'film.draft.mp4' : 'film.mp4');
-      // The other kind of export from an earlier run is superseded (kept, renamed), never left looking current.
-      const other = join(dir, draft ? 'film.mp4' : 'film.draft.mp4');
-      if (await exists(other)) await rename(other, join(dir, `${draft ? 'film' : 'film.draft'}.superseded-${Date.now()}.mp4`));
+      await supersede(dir, [draft ? 'film.mp4' : 'film.draft.mp4']);
       const target = film;
       duration = await atomically(target, tmp => assemble(clips, tmp, options.ffmpeg ?? process.env.FFMPEG ?? 'ffmpeg'));
       emit({ type: 'film', path: film, duration, draft });
     }
+    // An all-failed run must not leave an earlier export looking current.
+    if (!film) await supersede(dir, ['film.mp4', 'film.draft.mp4']);
     const result: FilmResult = { dir, plan, scenes: outcomes, film, duration, draft };
+    // The current revision, in one file: what the export is, what it was made from, and how it was judged.
+    const media = film ? await readFile(film).then(b => ({ file: film!.split(/[\\/]/).pop(), sha256: createHash('sha256').update(b).digest('hex'), bytes: b.length })) : undefined;
+    await atomicWrite(join(dir, 'manifest.json'), JSON.stringify({ status: !film ? 'failed' : draft ? 'draft' : 'accepted', media, duration, size: options.size ?? [1920, 1080], fps: options.fps ?? 30,
+      engine: await engineIdentity(), policy, scenes: outcomes.map((o, i) => ({ id: o.id, status: o.status, candidate: o.candidate, contract: contracts[i] })), model: llm.label, written: new Date().toISOString() }, null, 2));
     await atomicWrite(join(dir, 'report.json'), JSON.stringify({ ...result, plan: undefined, model: llm.label, policy, contracts, finished: new Date().toISOString() }, null, 2));
     return result;
   } finally { await bench.dispose(); }
@@ -193,16 +203,20 @@ async function treeHash(dirs: URL[]): Promise<string> {
 }
 let engineHash: Promise<string> | undefined;
 const assetHashes = new Map<string, Promise<string>>();
+/** Engine build + director code identity for this run. */
+export function engineIdentity(): Promise<string> {
+  return engineHash ??= treeHash([new URL('../../shared/animlib/dist/', import.meta.url), new URL('../../shared/animlib/tools/', import.meta.url), new URL('./', import.meta.url), new URL('../prompts/', import.meta.url), new URL('../exemplars/', import.meta.url)]);
+}
 /**
  * Identifies everything scene evidence depends on: the scene plan, the film-level claims, the predecessor
  * scene's accepted source, the bytes of the structures it uses, the acceptance policy, and the engine build
  * plus director code and prompts. Any change re-validates the scene; renders are keyed by it too.
  */
 export async function evaluationContract(scene: ScenePlan, context: { plan: FilmPlan; previous?: string; assets: string[]; policy: { review: boolean; repairRounds: number } }): Promise<string> {
-  engineHash ??= treeHash([new URL('../../shared/animlib/dist/', import.meta.url), new URL('../../shared/animlib/tools/', import.meta.url), new URL('./', import.meta.url), new URL('../prompts/', import.meta.url), new URL('../exemplars/', import.meta.url)]);
-  const assets = await Promise.all([...context.assets].sort().map(p => { let h = assetHashes.get(p); if (!h) { h = readFile(p).then(b => hash(b.toString('latin1'))); assetHashes.set(p, h); } return h; }));
+  // Asset hashes are memoized by path, size and modification time, so replaced bytes are re-read.
+  const assets = await Promise.all([...context.assets].sort().map(async p => { const st = await stat(p); const k = `${p}|${st.size}|${st.mtimeMs}`; let h = assetHashes.get(k); if (!h) { h = readFile(p).then(b => hash(b.toString('latin1'))); assetHashes.set(k, h); } return h; }));
   const film = { title: context.plan.title, question: context.plan.question, answer: context.plan.answer, claims: context.plan.claims };
-  return hash(JSON.stringify({ engine: await engineHash, scene, film, previous: context.previous ? hash(context.previous) : null, assets, policy: context.policy }));
+  return hash(JSON.stringify({ engine: await engineIdentity(), scene, film, previous: context.previous ? hash(context.previous) : null, assets, policy: context.policy }));
 }
 
 /** Host-made opening title: the film title, and the question if it fits on one line. */

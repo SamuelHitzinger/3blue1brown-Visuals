@@ -4,11 +4,12 @@
  * pass. Assertions come from the plan (planner session) and host templates, not from the shot author.
  */
 import { AtomStore, atomGap, getScreenBounds, getWorldBounds, detectOverlaps, worldAtoms } from 'animlib/core';
-import type { AssetGeometryResolver, AtomSelect, Bounds3D, Frame, ElementState } from 'animlib/core';
+import type { AssetGeometryResolver, AtomSelect, Bounds3D, CompiledScene, Frame, ElementState } from 'animlib/core';
 
 /**
- * Atom selections for contact targets: `id`, `id@bp:a-b` (both DNA strands over base pairs a–b),
- * `id@strand1:a-b`, `id@strand2:a-b`, `id@chain:X` (structure chain) or `id@group:a-b` (raw group ids).
+ * Atom selections: `id`, `id@bp:a-b` (both DNA strands over base pairs a–b), `id@strand1:a-b`, `id@strand2:a-b`,
+ * `id@chain:X` (structure chain) or `id@group:a-b` (raw group ids). Base pairs are 0-based (the stage's
+ * basePair numbering, 0 … N−1); a range outside the molecule is reported, never clamped onto the other strand.
  */
 const SELECTION = /^(bp|strand1|strand2|group):(\d+)-(\d+)$|^chain:([A-Za-z0-9]{1,4})$/;
 export function parseTarget(target: string): { id: string; spec?: string } {
@@ -18,7 +19,7 @@ export function parseTarget(target: string): { id: string; spec?: string } {
   if (!SELECTION.test(spec)) throw new Error(`Unknown atom selection "@${spec}" (use @bp:a-b, @strand1:a-b, @strand2:a-b, @chain:X or @group:a-b).`);
   return { id: target.slice(0, at), spec };
 }
-function selector(frame: Frame, target: string): { id: string; select?: AtomSelect } {
+function selector(frame: Frame, target: string): { id: string; select?: AtomSelect; groups?: number[]; error?: string } {
   const { id, spec } = parseTarget(target);
   if (!spec) return { id };
   const m = SELECTION.exec(spec)!;
@@ -26,10 +27,12 @@ function selector(frame: Frame, target: string): { id: string; select?: AtomSele
   const a = Number(m[2]), b = Number(m[3]), lo = Math.min(a, b), hi = Math.max(a, b);
   if (m[1] === 'group') return { id, select: g => g >= lo && g <= hi };
   const e = frame.elements.find(x => x.id === id), n = (e?.geometry as unknown as { source?: { params?: { basePairs?: number } } } | undefined)?.source?.params?.basePairs;
-  if (!n) return { id, select: () => false };
-  if (m[1] === 'strand1') return { id, select: g => g >= lo && g <= hi };
-  if (m[1] === 'strand2') return { id, select: g => g >= n + lo && g <= n + hi };
-  return { id, select: g => (g >= lo && g <= hi) || (g >= n + lo && g <= n + hi) };
+  if (!n) return { id, error: `${id} is not a DNA molecule with known base pairs` };
+  if (hi >= n) return { id, error: `${target} is outside the molecule (base pairs are 0-based: 0–${n - 1})` };
+  const range = (offset: number) => Array.from({ length: hi - lo + 1 }, (_, k) => offset + lo + k);
+  if (m[1] === 'strand1') return { id, select: g => g >= lo && g <= hi, groups: range(0) };
+  if (m[1] === 'strand2') return { id, select: g => g >= n + lo && g <= n + hi, groups: range(n) };
+  return { id, select: g => (g >= lo && g <= hi) || (g >= n + lo && g <= n + hi), groups: [...range(0), ...range(n)] };
 }
 import { compileExpression } from './expr.ts';
 
@@ -73,7 +76,7 @@ export interface AssertionResult {
   measured?: number; limit?: number; unit?: string; worstAt?: number; coverage: number; detail: string; why?: string;
 }
 
-export interface Sampler { sample(time: number): Frame; duration: number; assetGeometry?: AssetGeometryResolver }
+export interface Sampler { sample(time: number): Frame; duration: number; assetGeometry?: AssetGeometryResolver; /** The compiled scene, for structural checks (cut writes, lifecycle). */ scene?: CompiledScene }
 
 const FPS = 30;
 const center = (b: Bounds3D) => b.min.map((v, i) => (v + b.max[i]) / 2);
@@ -126,7 +129,8 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
   const opts = { assetGeometry: sampler.assetGeometry, width: viewport.width, height: viewport.height };
   const world = (f: Frame, id: string) => { try { return getWorldBounds(f, id, opts); } catch { return undefined; } };
   let store: AtomStore | undefined;
-  const atoms = (f: Frame, target: string) => { const s = selector(f, target); return worldAtoms(f, s.id, store ??= new AtomStore(sampler.assetGeometry as never), 3000, s.select); };
+  // All present atoms (no subsampling: a minimum is not conservative under striding).
+  const atoms = (f: Frame, target: string) => { const s = selector(f, target); if (s.error) throw new Error(s.error); return worldAtoms(f, s.id, store ??= new AtomStore(sampler.assetGeometry as never), Infinity, s.select); };
   return assertions.map((a, index) => {
     const result = evaluateOne(a, index);
     // A pass only counts for the interval actually observed: a scene shorter than the interval is not evidence.
@@ -228,15 +232,39 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
             const f = frameAt(t), A = atoms(f, a.a), B = atoms(f, a.b);
             const missing = !A || !A.count ? a.a : !B || !B.count ? a.b : undefined;
             if (missing) return { ...base, status: !visibleIn(f, parseTarget(missing).id) ? 'fail' : 'unknown', worstAt: t, coverage, detail: `${missing} has no present atoms at ${t.toFixed(2)} s (contact needs atoms; a selection may be empty or already removed).` };
-            const g = atomGap(A!, B!); if (g > worst) { worst = g; worstAt = t; } if (g < deepest) { deepest = g; deepestAt = t; }
+            // Exact for every pair within the decision radius; Infinity = no atoms that close at this time.
+            const g = atomGap(A!, B!, Math.max(0, a.maxGap) + 1e-6); if (g > worst) { worst = g; worstAt = t; } if (g < deepest) { deepest = g; deepestAt = t; }
           }
           // Negative gaps are interpenetration (atom spheres overlapping); minGap bounds it when the plan says so.
           const overlapOk = a.minGap === undefined || deepest >= a.minGap;
           return { ...base, status: worst <= a.maxGap && overlapOk ? 'pass' : 'fail', measured: overlapOk ? worst : deepest, limit: overlapOk ? a.maxGap : a.minGap, unit: 'world units between atom surfaces', worstAt: overlapOk ? worstAt : deepestAt, coverage,
-            detail: `Closest-atom gap ranges ${deepest.toFixed(3)} (at ${deepestAt.toFixed(2)} s; negative = atoms interpenetrate) to ${worst.toFixed(3)} (at ${worstAt.toFixed(2)} s).` };
+            detail: `Closest-atom gap ranges ${deepest.toFixed(3)} (at ${deepestAt.toFixed(2)} s; negative = atoms interpenetrate) to ${Number.isFinite(worst) ? worst.toFixed(3) : `more than ${a.maxGap}`} (at ${worstAt.toFixed(2)} s; all present atoms, exact).` };
         }
         case 'ropeIntegrity': {
           const maxStretch = a.maxStretch ?? 1.2, maxContour = a.maxContour ?? 1.08;
+          if (parseTarget(a.id).spec) {
+            // A strand selection: every selected nucleotide is present and consecutive nucleotides stay connected
+            // (centroids within 0.9 nm), at every sample — the material itself, not the shared rope axis.
+            let worstLink = 0, linkAt = ts[0];
+            for (const t of ts) {
+              const f = frameAt(t), sel = selector(f, a.id);
+              if (sel.error || !sel.groups) return { ...base, status: 'unknown', worstAt: t, coverage, detail: sel.error ?? `${a.id}: material integrity needs a strand or base-pair selection.` };
+              const W = worldAtoms(f, sel.id, store ??= new AtomStore(sampler.assetGeometry as never), Infinity, sel.select);
+              if (!W) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${sel.id} is not visible at ${t.toFixed(2)} s.` };
+              const sum = new Map<number, number[]>();
+              for (let i = 0; i < W.count; i++) { const c = sum.get(W.groups[i]) ?? [0, 0, 0, 0]; c[0] += W.positions[3 * i]; c[1] += W.positions[3 * i + 1]; c[2] += W.positions[3 * i + 2]; c[3]++; sum.set(W.groups[i], c); }
+              const missing = sel.groups.filter(g => !sum.has(g));
+              if (missing.length) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${missing.length} selected nucleotide(s) of ${a.id} are absent at ${t.toFixed(2)} s (material gone).` };
+              const at = (g: number) => { const c = sum.get(g)!; return [c[0] / c[3], c[1] / c[3], c[2] / c[3]]; };
+              const strands = [sel.groups.filter((_, k) => k < sel.groups!.length / (a.id.includes('@bp:') ? 2 : 1)), a.id.includes('@bp:') ? sel.groups.slice(sel.groups.length / 2) : []];
+              for (const run of strands) for (let k = 0; k + 1 < run.length; k++) {
+                const p = at(run[k]), q = at(run[k + 1]), d = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+                if (d > worstLink) { worstLink = d; linkAt = t; }
+              }
+            }
+            const ok = worstLink <= 0.9;
+            return { ...base, status: ok ? 'pass' : 'fail', measured: worstLink, limit: 0.9, unit: 'nm between consecutive nucleotide centroids', worstAt: linkAt, coverage, detail: ok ? `All selected nucleotides present and connected (largest step ${worstLink.toFixed(3)} nm).` : `A break in ${a.id}: consecutive nucleotides ${worstLink.toFixed(3)} nm apart at ${linkAt.toFixed(2)} s.` };
+          }
           let worstStretch = 0, worstContour = 1, worstAt = ts[0];
           for (const t of ts) {
             // A selection names part of a molecule; the rope is the whole molecule's material.
@@ -254,36 +282,60 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
             if (Math.abs(Math.log(ratio)) > Math.abs(Math.log(worstContour))) worstContour = ratio;
           }
           const ok = worstStretch <= maxStretch && Math.max(worstContour, 1 / worstContour) <= maxContour;
-          return { ...base, status: ok ? 'pass' : 'fail', measured: worstStretch, limit: maxStretch, unit: 'segment length / rest length', worstAt, coverage, detail: `Worst segment stretch ${worstStretch.toFixed(3)}×, contour ${worstContour.toFixed(3)}× of rest (limits ${maxStretch}×, ${maxContour}×).` };
+          return { ...base, status: ok ? 'pass' : 'fail', measured: worstStretch, limit: maxStretch, unit: 'segment length / rest length', worstAt, coverage, detail: `Rope axis strain (whole molecule): worst segment stretch ${worstStretch.toFixed(3)}×, contour ${worstContour.toFixed(3)}× of rest (limits ${maxStretch}×, ${maxContour}×).` };
         }
         case 'cutHolds': {
-          // A camera cut at during[0]: every entity is in the same state 1/120 s either side (only the view changes).
-          const c = a.during[0], before = frameAt(Math.max(0, c - 1 / 120)), after = frameAt(Math.min(sampler.duration, c + 1 / 120));
-          let worst = 0, who = '';
-          for (const id of a.ids) {
-            const p = world(before, id), q = world(after, id);
-            if (!p && !q) continue;
-            if (!p || !q) return { ...base, status: 'fail', worstAt: c, coverage, detail: `${id} ${p ? 'disappears' : 'appears'} at the cut (t=${c.toFixed(2)} s).` };
-            const size = Math.max(1e-6, Math.hypot(...p.max.map((v, i) => v - p.min[i]))), jump = Math.hypot(...center(p).map((v, i) => v - center(q)[i])) / size;
-            if (jump > worst) { worst = jump; who = id; }
+          // A camera cut at c: no instantaneous write or birth/removal of these entities at c, and every typed state
+          // component (pose, scale, opacity, atom progress, centreline) changes across c no faster than its own
+          // motion just before (3 × the step over the preceding 2ε, plus a tiny absolute tolerance).
+          const c = a.during[0], eps = 1 / 240, ids = new Set(a.ids);
+          const scene = sampler.scene;
+          if (scene) {
+            const write = scene.tracks.find(tr => tr.duration === 0 && Math.abs(tr.start - c) < 1e-6 && tr.action.type !== 'camera' && tr.action.ids.some(id => ids.has(id)));
+            if (write) return { ...base, status: 'fail', worstAt: c, coverage, detail: `An instantaneous change of ${write.action.ids.filter(id => ids.has(id)).join(', ')} happens exactly at the cut (${c.toFixed(2)} s).` };
+            const life = scene.lifecycle.find(ev => ev.type !== 'keep' && Math.abs(ev.time - c) < 1e-6 && ev.ids.some(id => ids.has(id)));
+            if (life) return { ...base, status: 'fail', worstAt: c, coverage, detail: `${life.ids.filter(id => ids.has(id)).join(', ')} ${life.type === 'add' ? 'appear' : 'disappear'} exactly at the cut (${c.toFixed(2)} s).` };
           }
-          return { ...base, status: worst <= 0.05 ? 'pass' : 'fail', measured: worst, limit: 0.05, unit: 'jump / element size across the cut', worstAt: c, coverage, detail: worst <= 0.05 ? `State holds across the cut at ${c.toFixed(2)} s.` : `${who} jumps ${(worst * 100).toFixed(0)}% of its size across the cut at ${c.toFixed(2)} s.` };
+          const state = (f: Frame, id: string): number[] | undefined => {
+            const e = visibleIn(f, id) as ElementState | undefined; if (!e) return undefined;
+            const g = e.geometry as unknown as { progress?: Record<string, number>; centerline?: number[] };
+            return [...e.position, ...e.rotation.map(r => Math.atan2(Math.sin(r), Math.cos(r))), e.scale, e.opacity, ...Object.keys(g.progress ?? {}).sort().map(k => g.progress![k]), ...(g.centerline ?? [])];
+          };
+          const t0 = Math.max(0, c - 3 * eps), t1 = Math.max(0, c - eps), t2 = Math.min(sampler.duration, c + eps);
+          const f0 = frameAt(t0), f1 = frameAt(t1), f2 = frameAt(t2);
+          let worst = 0, who = '', present = 0;
+          for (const id of a.ids) {
+            const s0 = state(f0, id), s1 = state(f1, id), s2 = state(f2, id);
+            if (!s1 && !s2) continue;
+            if (!s1 || !s2 || s1.length !== s2.length) return { ...base, status: 'fail', worstAt: c, coverage, detail: `${id} ${s1 ? 'disappears or changes shape' : 'appears'} at the cut (t=${c.toFixed(2)} s).` };
+            present++;
+            for (let k = 0; k < s1.length; k++) {
+              const allowed = 3 * Math.abs(s1[k] - (s0?.[k] ?? s1[k])) + 1e-6 * (1 + Math.abs(s1[k]));
+              let jump = Math.abs(s2[k] - s1[k]); if (k >= 3 && k < 6) jump = Math.abs(Math.atan2(Math.sin(s2[k] - s1[k]), Math.cos(s2[k] - s1[k])));
+              const ratio = jump / allowed; if (ratio > worst) { worst = ratio; who = id; }
+            }
+          }
+          if (!present) return { ...base, status: 'unknown', worstAt: c, coverage, detail: `None of the listed entities exists at the cut (${c.toFixed(2)} s).` };
+          return { ...base, status: worst <= 1 ? 'pass' : 'fail', measured: worst, limit: 1, unit: 'state change across the cut / expected from motion', worstAt: c, coverage, detail: worst <= 1 ? `State holds across the cut at ${c.toFixed(2)} s (${present} entities).` : `${who} changes ${worst.toFixed(1)}× faster across the cut than its motion just before (${c.toFixed(2)} s).` };
         }
         case 'legible': {
           // Every visible label (text / LaTeX at opacity ≥ 0.5) is at least minHeight of the frame tall on screen.
           const min = a.minHeight ?? 0.018, small = new Map<string, number>();
           let worst = Infinity, worstAt = ts[0];
-          for (const t of times(a.during, sampler.duration, 2)) {
+          let unmeasured = '';
+          for (const t of times(a.during, sampler.duration, 8)) {
             const f = frameAt(t);
             for (const e of f.elements) {
               if ((e.geometry.kind !== 'text' && e.geometry.kind !== 'latex') || e.opacity < 0.5) continue;
-              let b; try { b = getScreenBounds(f, e.id, { ...opts, clip: true }); } catch { continue; }
-              if (!b || !(b.bottom > b.top)) continue;
-              const h = (b.bottom - b.top) / viewport.height;
+              let b; try { b = getScreenBounds(f, e.id, { ...opts, clip: false }); } catch { unmeasured ||= `${e.id} at ${t.toFixed(2)} s`; continue; }
+              if (!b || !(b.bottom > b.top) || !(b.right > b.left)) { unmeasured ||= `${e.id} at ${t.toFixed(2)} s`; continue; }
+              // Glyph extent of a one-line label: the smaller box side (a rotated label's height is its box width).
+              const h = Math.min(b.bottom - b.top, b.right - b.left) / viewport.height;
               if (h < worst) { worst = h; worstAt = t; }
               if (h < min && !small.has(e.id)) small.set(e.id, t);
             }
           }
+          if (!small.size && unmeasured) return { ...base, status: 'unknown', coverage, detail: `A visible label could not be measured (${unmeasured}).` };
           if (!small.size) return { ...base, status: 'pass', measured: Number.isFinite(worst) ? worst : undefined, limit: min, unit: 'label height / frame height', coverage, detail: 'Every visible label is readable at delivery size.' };
           return { ...base, status: 'fail', measured: worst, limit: min, unit: 'label height / frame height', worstAt, coverage, detail: `Too small to read at delivery size (under ${(min * 100).toFixed(1)}% of the frame height): ${[...small].slice(0, 8).map(([id, t]) => `${id} at ${t.toFixed(1)} s`).join(', ')}${small.size > 8 ? ', …' : ''}.` };
         }

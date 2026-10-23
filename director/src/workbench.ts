@@ -72,7 +72,7 @@ export class Workbench {
 
   async check(source: string, assertions: Assertion[]): Promise<AssertionResult[]> {
     return withOfflineScene(source, this.input(), sampler =>
-      evaluateAssertions(assertions, { sample: t => sampler.sample(t), duration: sampler.scene.duration, assetGeometry: sampler.assetGeometry }, this.viewport),
+      evaluateAssertions(assertions, { sample: t => sampler.sample(t), duration: sampler.scene.duration, assetGeometry: sampler.assetGeometry, scene: sampler.scene }, this.viewport),
     { modelAssets: this.modelAssets, executionLimitMs: 10_000 });
   }
 

@@ -10,7 +10,7 @@ import { atomsGeometry, quatRotate } from './molecular-resources.js';
 import type { AtomAssetResolver } from './molecular-resources.js';
 import type { ElementState, Frame, Vec3 } from './types.js';
 
-export interface WorldAtoms { count: number; positions: Float32Array; radii: Float32Array }
+export interface WorldAtoms { count: number; positions: Float32Array; radii: Float32Array; /** Group id (residue / nucleotide) of each returned atom. */ groups: Uint32Array }
 
 /**
  * World positions and radii of up to `maxAtoms` atoms of element `id` (evenly strided when larger), or undefined
@@ -33,7 +33,7 @@ export function worldAtoms(frame: Frame, id: string, store: AtomStore, maxAtoms 
   const chosen: number[] = [];
   for (let a = 0; a < buffer.count; a++) if (buffer.radii[a] > 1e-6 && (!select || select(buffer.groups[a], buffer.chains && buffer.chainIds ? buffer.chainIds[buffer.chains[a]] : undefined))) chosen.push(a);
   const total = chosen.length * instances, stride = Math.max(1, Math.ceil(total / maxAtoms)), n = Math.ceil(total / stride);
-  const positions = new Float32Array(3 * n), radii = new Float32Array(n);
+  const positions = new Float32Array(3 * n), radii = new Float32Array(n), groups = new Uint32Array(n);
   const toWorld = (p: Vec3): Vec3 => { for (const s of chain) p = rotate(p.map(v => v * s.scale) as Vec3, s.rotation).map((v, i) => v + s.position[i]) as Vec3; return p; };
   let k = 0;
   for (let j = 0; j < total && k < n; j += stride) {
@@ -43,10 +43,10 @@ export function worldAtoms(frame: Frame, id: string, store: AtomStore, maxAtoms 
     const local = quatRotate(q, [buffer.positions[3 * a] * s, buffer.positions[3 * a + 1] * s, buffer.positions[3 * a + 2] * s]);
     const w = toWorld([local[0] + t[0], local[1] + t[1], local[2] + t[2]]);
     positions[3 * k] = w[0]; positions[3 * k + 1] = w[1]; positions[3 * k + 2] = w[2];
-    radii[k] = buffer.radii[a] * s * chain.reduce((m, e) => m * e.scale, 1);
+    radii[k] = buffer.radii[a] * s * chain.reduce((m, e) => m * e.scale, 1); groups[k] = buffer.groups[a];
     k++;
   }
-  return { count: k, positions: positions.subarray(0, 3 * k), radii: radii.subarray(0, k) };
+  return { count: k, positions: positions.subarray(0, 3 * k), radii: radii.subarray(0, k), groups: groups.subarray(0, k) };
 }
 
 /**

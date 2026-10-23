@@ -5,7 +5,7 @@ import type { Assertion } from '../src/assertions.ts';
 import { compileExpression } from '../src/expr.ts';
 
 const run = (source: string, assertions: Assertion[]) => withOfflineScene(source, {}, sampler =>
-  evaluateAssertions(assertions.map((a, i) => validateAssertion(a, `a[${i}]`)), { sample: t => sampler.sample(t), duration: sampler.scene.duration, assetGeometry: sampler.assetGeometry }));
+  evaluateAssertions(assertions.map((a, i) => validateAssertion(a, `a[${i}]`)), { sample: t => sampler.sample(t), duration: sampler.scene.duration, assetGeometry: sampler.assetGeometry, scene: sampler.scene }));
 
 const oscillator = (omega: number) => `export default scene({ mode: '2d' }, s => {
   const mass = s.rectangle('mass', { position: [0, 0], width: 0.6, height: 0.6, fill: Color.BLUE });
@@ -178,5 +178,42 @@ describe('legibility', () => {
     const check: Assertion = { kind: 'legible', during: [0, 1] };
     expect((await run(scene(0.5), [check]))[0].status).toBe('pass');
     expect((await run(scene(0.08), [check]))[0].status).toBe('fail');
+  });
+});
+
+describe('review round 4: no false passes', () => {
+  const cut = (change: string) => `export default scene({ mode: '2d' }, s => {
+    const a = s.rectangle('a', { position: [0, 0], width: 1, height: 0.5 });
+    s.play(a.moveTo([0.5, 0]), { duration: 2, ease: 'linear' });
+    s.play([s.camera.animate({ height: 4 })${change}], { duration: 0 });
+    s.play(a.moveTo([1, 0]), { duration: 2, ease: 'linear' });
+  });`;
+  it('cutHolds rejects instantaneous scale or rotation at the cut and accepts fast continuous motion', async () => {
+    const check: Assertion = { kind: 'cutHolds', ids: ['a'], during: [2, 2] };
+    expect((await run(cut(''), [check]))[0].status).toBe('pass');
+    expect((await run(cut(', a.scaleTo(3)'), [check]))[0].status).toBe('fail');
+    expect((await run(cut(', a.rotateTo(Math.PI)'), [check]))[0].status).toBe('fail');
+    const fast = `export default scene({ mode: '2d' }, s => { const a = s.circle('a', { position: [-50, 0], radius: 0.2 });
+      s.parallel(() => s.play(a.moveTo([50, 0]), { duration: 4, ease: 'linear' }), () => { s.wait(2); s.play(s.camera.animate({ height: 4 }), { duration: 0 }); }); });`;
+    expect((await run(fast, [check]))[0].status).toBe('pass');
+  });
+
+  it('keeps selections inside the molecule and checks the selected strand material', async () => {
+    const dna = (segments: string) => `export default scene({ mode: '3d', orbit: false }, s => {
+      const st = molecularStage(s, { crowd: false, thermal: false });
+      st.dna('dna', { basePairs: 20, segments: ${segments}, dynamic: { holds: [{ basePair: 0, target: [-3, 0, 0] }] } });
+      s.wait(1);
+    });`;
+    const removed = dna(`[{ from: 0, to: 19, state: 'single', keep: 2 }]`), intact = dna(`[]`);
+    const strand1: Assertion = { kind: 'ropeIntegrity', id: 'dna@strand1:0-19', during: [0, 1] };
+    expect((await run(intact, [strand1]))[0].status).toBe('pass');
+    expect((await run(removed, [strand1]))[0].status).toBe('fail');
+    const [outside] = await run(intact, [{ kind: 'ropeIntegrity', id: 'dna@strand1:1-20', during: [0, 1] }]);
+    expect(outside.status).toBe('unknown');
+  });
+
+  it('legible measures glyph extent, so a rotated tiny label fails', async () => {
+    const scene = `export default scene({ mode: '2d' }, s => { s.text('t', { text: 'a long but tiny caption', position: [0, 0], fontSize: 0.08, rotation: Math.PI / 2 }); s.wait(1); });`;
+    expect((await run(scene, [{ kind: 'legible', during: [0, 1] }]))[0].status).toBe('fail');
   });
 });
