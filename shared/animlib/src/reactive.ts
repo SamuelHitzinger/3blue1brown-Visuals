@@ -1,8 +1,9 @@
+import { validateSeat } from './atoms-validation.js';
 import { validateSurfaceAppearance } from './appearance-validation.js';
 import { paletteResolver } from './palette.js';
 import type { CompiledScene, ElementState, ReactiveProperties, ReactiveUpdate, Vec3 } from './types.js';
 
-const keys = new Set(['radius', 'position', 'rotation', 'scale', 'opacity', 'fill', 'vertices', 'normals', 'material', 'texture', 'scalarColors', 'points', 'strokeStart', 'strokeEnd', 'dashOffset', 'instances', 'centerline']);
+const keys = new Set(['radius', 'position', 'rotation', 'scale', 'opacity', 'fill', 'vertices', 'normals', 'material', 'texture', 'scalarColors', 'points', 'strokeStart', 'strokeEnd', 'dashOffset', 'instances', 'centerline', 'seat', 'vacate']);
 function check(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
 const finite = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && Math.abs(value) <= 1e6;
 
@@ -37,6 +38,10 @@ function validateReactiveProperties(properties: ReactiveProperties, target: Elem
       const axis = target.geometry.kind === 'atoms' ? (target.geometry as { axis?: number[] }).axis : undefined;
       check(axis, 'Reactive centerline requires an atoms element created with an axis');
       check(Array.isArray(value) && value.length === axis.length && (value as unknown[]).every(finite), 'Reactive centerline must keep the axis node count and be finite');
+    }
+    else if (key === 'seat' || key === 'vacate') {
+      check(target.geometry.kind === 'atoms', `Reactive ${key} requires an atoms element`);
+      validateSeat(value, target.geometry as { axis?: number[]; warpRigid?: string }, key);
     }
     else if (key === 'strokeStart' || key === 'strokeEnd' || key === 'dashOffset') {
       check(['path','line','arrow'].includes(target.geometry.kind), `Reactive ${key} requires a path, line, or arrow`);
@@ -142,6 +147,7 @@ export function applyReactiveProperties(element: ElementState, properties: React
       Object.assign(element.geometry, { instances: { ...next, ...(next.seeds === undefined && seeds ? { seeds } : {}) } });
     }
     else if (key === 'centerline') Object.assign(element.geometry, { centerline: [...value as number[]] });
+    else if (key === 'seat' || key === 'vacate') Object.assign(element.geometry, { [key]: [...value as number[]] });
     else if (['vertices', 'normals', 'material', 'texture', 'scalarColors', 'points'].includes(key)) {
       if (value === null) delete (element.geometry as unknown as Record<string, unknown>)[key];
       else Object.assign(element.geometry, { [key]: structuredClone(value) });

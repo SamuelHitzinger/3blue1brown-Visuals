@@ -56,7 +56,11 @@ are in nanometres (1 world unit = 1 nm), math/physics in the scene's own units.
 Molecular binding and handling claims need real evidence: `contact` (closest atom surfaces, in nm) for every
 "binds / grips / docks / coats" event while it holds — target the material involved with an atom selection,
 e.g. `{"kind":"contact","a":"rpa1","b":"dna@strand2:40-70",…}` (DNA ranges by base pair and strand, `@chain:X` for a
-structure chain); do not invent sub-element ids — and `ropeIntegrity` for every DNA strand that is cut,
+structure chain); do not invent sub-element ids. Contact also bounds interpenetration (atom surfaces may not
+overlap deeper than `minGap`, default -0.15 nm: deposited complexes touch at about -0.1), so a protein drawn
+through the DNA fails it. When the protein's asset contains its deposited DNA/RNA (the library lists DNA/RNA
+chains), plan binding mode — the protein sits as in the experimental complex and the bound stretch becomes the
+deposited strand — and say so in the scene notes. Also `ropeIntegrity` for every DNA strand that is cut,
 exposed, stretched or wrapped (the strand keeps its material: no gaps, no rubber). `near` (bounding boxes) is
 only for coarse proximity.
 Prefer: `exists` for the main actors over the whole scene; `onScreen` for the focal subject during its key

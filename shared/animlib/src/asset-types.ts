@@ -23,7 +23,10 @@ export interface ImageDescriptor {
 export interface AtomsAssetDescriptor {
   id: string; kind: 'atoms'; hash: string; count: number; bounds: Bounds3D;
   /** residueRange: [min, max] author residue numbers, present when the AATM chain records them (residue-range sources). */
-  chains: { id: string; name?: string; kind: string; atomCount: number; bounds: Bounds3D; residueRange?: [number, number] }[];
+  chains: { id: string; name?: string; kind: string; atomCount: number; bounds: Bounds3D; residueRange?: [number, number];
+    /** Atom centroid (Å, asset frame). */ center?: [number, number, number];
+    /** Nucleic chains: strand axis in residue order (5′→3′ as deposited): centre, unit direction, contour length (Å). */
+    axis?: { center: [number, number, number]; direction: [number, number, number]; length: number; path: [number, number, number][] } }[];
 }
 /** Host input: raw 'AATM' v1 bytes (decoded and hashed by the registry). */
 /** `sha256` (optional) is verified against the SHA-256 of `bytes` (SubtleCrypto or the built-in fallback). */

@@ -147,6 +147,10 @@ export interface Geometry extends ExplanatoryGeometry {
   centerline?: number[];
   /** Atoms: bend rigid units instead of single atoms: each atom group, or each assembly subunit (group ÷ 4096). */
   warpRigid?: 'group' | 'subunit';
+  /** Atoms with `warpRigid`: per axis node 0–1, how far each rigid unit is drawn onto the bent centreline (a seated strand). */
+  seat?: number[];
+  /** Atoms with an axis: per axis node 0–1, how far its atoms have shrunk away (material handed to another element). */
+  vacate?: number[];
 }
 export interface TextGlow {
   /** Halo color token, default BLACK. */
@@ -368,6 +372,10 @@ export type ReactiveProperties = Pick<ElementStyle, 'position' | 'rotation' | 's
   instances?: AtomInstances;
   /** Atoms: per-frame bent centreline (packed xyz, same node count as `axis`). */
   centerline?: number[];
+  /** Atoms: per-frame seat weights (one per axis node, 0–1). */
+  seat?: number[];
+  /** Atoms: per-frame vacate weights (one per axis node, 0–1). */
+  vacate?: number[];
 };
 export interface ReactiveBinding {
   target: string;
@@ -669,6 +677,10 @@ export interface AtomsProps extends Pick<ElementStyle, 'position' | 'rotation' |
   centerline?: number[];
   /** Bend rigid units: each atom group (nucleotide) or each assembly subunit. */
   warpRigid?: 'group' | 'subunit';
+  /** Per axis node 0–1: how far each rigid unit is drawn onto the bent centreline (usually bound reactively). */
+  seat?: number[];
+  /** Per axis node 0–1: how far the atoms there have shrunk away (usually bound reactively). */
+  vacate?: number[];
 }
 
 export type ViewContext = Omit<SceneContext, "view">;

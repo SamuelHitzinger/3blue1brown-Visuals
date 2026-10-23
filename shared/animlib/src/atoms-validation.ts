@@ -11,7 +11,7 @@ const plain = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 
 const keys = (v: Record<string, unknown>, allowed: string[], label: string) => check(Object.keys(v).every(k => allowed.includes(k)), `Unsupported ${label} property: ${Object.keys(v).find(k => !allowed.includes(k))}`);
 const token = (v: unknown, label: string) => { check(typeof v === 'string' && v !== 'none', `${label} requires a Color token`); validateColor(v); };
 
-export const ATOM_ONLY_FIELDS = ['source', 'scale', 'colorBy', 'color', 'chainColors', 'valueJitter', 'wiggle', 'instances', 'progress', 'clearView', 'axis', 'centerline', 'warpRigid'] as const;
+export const ATOM_ONLY_FIELDS = ['source', 'scale', 'colorBy', 'color', 'chainColors', 'valueJitter', 'wiggle', 'instances', 'progress', 'clearView', 'axis', 'centerline', 'warpRigid', 'seat', 'vacate'] as const;
 export function validateProgress(progress: unknown): asserts progress is Record<string, number> {
   check(plain(progress) && Object.keys(progress).length <= 16, 'atoms progress must be an object with at most 16 named values');
   for (const [key, value] of Object.entries(progress)) check(/^[A-Za-z][A-Za-z0-9_]{0,31}$/.test(key) && num(value, -1e3, 1e3), `Invalid atoms progress ${key}`);
@@ -106,7 +106,14 @@ export function validateAtomsGeometry(g: Geometry, catalog: AssetDescriptor[] = 
     check(g.instances === undefined, 'atoms axis/centerline cannot be combined with instances');
   }
   if (g.warpRigid !== undefined) check(g.warpRigid === 'group' || g.warpRigid === 'subunit', "atoms warpRigid must be 'group' or 'subunit'");
+  if (g.seat !== undefined) validateSeat(g.seat, g as { axis?: number[]; warpRigid?: string });
+  if (g.vacate !== undefined) validateSeat(g.vacate, g as { axis?: number[] }, 'vacate');
   if (g.centerline !== undefined) { check(g.axis !== undefined, 'atoms centerline requires an axis'); validateCurveNodes(g.centerline, 'atoms centerline'); check(g.centerline.length === g.axis!.length, 'atoms centerline must have as many nodes as its axis'); }
+}
+/** One weight in [0, 1] per axis node: `seat` (rigid-unit atoms) or `vacate`. */
+export function validateSeat(v: unknown, g: { axis?: number[]; warpRigid?: string }, key: 'seat' | 'vacate' = 'seat'): asserts v is number[] {
+  check(g.axis !== undefined && (key === 'vacate' || g.warpRigid !== undefined), key === 'seat' ? 'atoms seat requires an axis and warpRigid' : 'atoms vacate requires an axis');
+  check(Array.isArray(v) && v.length === g.axis!.length / 3 && v.every(x => typeof x === 'number' && Number.isFinite(x) && x >= 0 && x <= 1), `atoms ${key} must be one weight in [0, 1] per axis node`);
 }
 /** 2–512 packed xyz nodes (Å) within ±1,000,000. */
 export function validateCurveNodes(v: unknown, label: string): asserts v is number[] {

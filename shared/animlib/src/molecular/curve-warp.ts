@@ -17,6 +17,8 @@ export interface CurveWarpBinding {
   readonly params: Float32Array;
   /** Largest distance of an atom from its rest centre (Å): pads bent bounds. */
   readonly reach: number;
+  /** Rigid units only: per atom, its unit centroid's offset from the rest axis, perpendicular to it (3n, Å). */
+  readonly radial?: Float32Array;
 }
 
 type Q = [number, number, number, number];
@@ -99,7 +101,7 @@ export function bindCurveWarp(axis: readonly number[], positions: ArrayLike<numb
   const len = new Float64Array(n - 1);
   for (let i = 0; i < n - 1; i++) len[i] = Math.hypot(nodes[3 * i + 3] - nodes[3 * i], nodes[3 * i + 4] - nodes[3 * i + 1], nodes[3 * i + 5] - nodes[3 * i + 2]);
   const params = new Float32Array(count);
-  let reach = 0;
+  let reach = 0, bindingRadial: Float32Array | undefined;
   const c: number[] = [0, 0, 0];
   for (let a = 0; a < count; a++) {
     params[a] = projectParam(nodes, len, n, positions[3 * a], positions[3 * a + 1], positions[3 * a + 2]);
@@ -108,9 +110,21 @@ export function bindCurveWarp(axis: readonly number[], positions: ArrayLike<numb
     // Rigid units: one parameter per unit, from its centroid.
     const sum = new Map<number, [number, number, number, number]>();
     for (let a = 0; a < count; a++) { const k = units[a], e = sum.get(k); if (e) { e[0] += positions[3 * a]; e[1] += positions[3 * a + 1]; e[2] += positions[3 * a + 2]; e[3]++; } else sum.set(k, [positions[3 * a], positions[3 * a + 1], positions[3 * a + 2], 1]); }
-    const unitParam = new Map<number, number>();
-    for (const [k, e] of sum) unitParam.set(k, projectParam(nodes, len, n, e[0] / e[3], e[1] / e[3], e[2] / e[3]));
-    for (let a = 0; a < count; a++) params[a] = unitParam.get(units[a])!;
+    const unitParam = new Map<number, number>(), unitRadial = new Map<number, [number, number, number]>();
+    for (const [k, e] of sum) {
+      const x = e[0] / e[3], y = e[1] / e[3], z = e[2] / e[3], p = projectParam(nodes, len, n, x, y, z);
+      unitParam.set(k, p);
+      // Offset of the centroid from the rest axis at its parameter, without its component along the axis.
+      const i = Math.max(0, Math.min(n - 2, Math.floor(p))), f = p - i, L = len[i] || 1;
+      const ax = nodes[3 * i] + (nodes[3 * i + 3] - nodes[3 * i]) * f, ay = nodes[3 * i + 1] + (nodes[3 * i + 4] - nodes[3 * i + 1]) * f, az = nodes[3 * i + 2] + (nodes[3 * i + 5] - nodes[3 * i + 2]) * f;
+      let rx = x - ax, ry = y - ay, rz = z - az;
+      const dx = (nodes[3 * i + 3] - nodes[3 * i]) / L, dy = (nodes[3 * i + 4] - nodes[3 * i + 1]) / L, dz = (nodes[3 * i + 5] - nodes[3 * i + 2]) / L, along = rx * dx + ry * dy + rz * dz;
+      rx -= dx * along; ry -= dy * along; rz -= dz * along;
+      unitRadial.set(k, [rx, ry, rz]);
+    }
+    const radial = new Float32Array(3 * count);
+    for (let a = 0; a < count; a++) { params[a] = unitParam.get(units[a])!; radial.set(unitRadial.get(units[a])!, 3 * a); }
+    bindingRadial = radial;
   }
   for (let a = 0; a < count; a++) {
     const px = positions[3 * a], py = positions[3 * a + 1], pz = positions[3 * a + 2], param = params[a];
@@ -118,14 +132,16 @@ export function bindCurveWarp(axis: readonly number[], positions: ArrayLike<numb
     spline(nodes, n, i, Math.max(0, Math.min(1, param - i)), c);
     reach = Math.max(reach, Math.hypot(px - c[0], py - c[1], pz - c[2]));
   }
-  return { nodes, frames, params, reach };
+  return { nodes, frames, params, reach, ...(bindingRadial ? { radial: bindingRadial } : {}) };
 }
 
 /**
  * Write bent positions of `count` atoms (rest positions `rest`, packed) for the bent `curve` into `out`.
- * `roll` (radians) turns the whole molecule about its first tangent. Returns bounds of the result.
+ * `roll` (radians) turns the whole molecule about its first tangent. `seat` (one weight 0–1 per node, rigid units
+ * only) moves each unit toward the centreline by that fraction of its radial offset: a single strand seated in a
+ * binding channel follows the path itself instead of its helical radius. Returns bounds of the result.
  */
-export function applyCurveWarp(binding: CurveWarpBinding, rest: ArrayLike<number>, count: number, curve: ArrayLike<number>, out: Float32Array, roll = 0): { min: [number, number, number]; max: [number, number, number] } {
+export function applyCurveWarp(binding: CurveWarpBinding, rest: ArrayLike<number>, count: number, curve: ArrayLike<number>, out: Float32Array, roll = 0, seat?: ArrayLike<number>): { min: [number, number, number]; max: [number, number, number] } {
   const n = binding.nodes.length / 3;
   if (curve.length !== 3 * n) throw new Error('curve must have as many nodes as the rest axis');
   const tRest: number[] = [0, 0, 0], tBent: number[] = [0, 0, 0];
@@ -160,7 +176,11 @@ export function applyCurveWarp(binding: CurveWarpBinding, rest: ArrayLike<number
     const j = 4 * i;
     let qx = delta[j] + (delta[j + 4] - delta[j]) * fc, qy = delta[j + 1] + (delta[j + 5] - delta[j + 1]) * fc, qz = delta[j + 2] + (delta[j + 6] - delta[j + 2]) * fc, qw = delta[j + 3] + (delta[j + 7] - delta[j + 3]) * fc;
     const l = Math.hypot(qx, qy, qz, qw) || 1; qx /= l; qy /= l; qz /= l; qw /= l;
-    const vx = rest[3 * a] - cr[0], vy = rest[3 * a + 1] - cr[1], vz = rest[3 * a + 2] - cr[2];
+    let vx = rest[3 * a] - cr[0], vy = rest[3 * a + 1] - cr[1], vz = rest[3 * a + 2] - cr[2];
+    if (seat && binding.radial) {
+      const w = seat[i] + (seat[i + 1] - seat[i]) * fc;
+      if (w > 0) { vx -= w * binding.radial[3 * a]; vy -= w * binding.radial[3 * a + 1]; vz -= w * binding.radial[3 * a + 2]; }
+    }
     // v' = q v q*
     const tx = 2 * (qy * vz - qz * vy), ty = 2 * (qz * vx - qx * vz), tz = 2 * (qx * vy - qy * vx);
     const x = cb[0] + vx + qw * tx + (qy * tz - qz * ty), y = cb[1] + vy + qw * ty + (qz * tx - qx * tz), z = cb[2] + vz + qw * tz + (qx * ty - qy * tx);

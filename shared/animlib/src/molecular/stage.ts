@@ -44,6 +44,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
   ropeHost?: { register(json: string): number; solveFrame(id: number, json: string): string } }) {
   const kit = deps.kit, ch = deps.choreography, ropeKit = deps.rope, ropeHost = deps.ropeHost;
   const RISE = 3.38, TWIST = 34.3, DEG = Math.PI / 180;
+  /** Binding mode: nucleotides either side of a deposited strand routed straight along its end directions. */
+  const LEAD_OUT = 4;
   /** Visible height per unit camera distance (~20° vertical field of view). */
   const LENS = 0.36;
   /** Anonymous blob shape variants chosen by id when no seed is given. */
@@ -107,7 +109,9 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       source?: any;
       /** Sliding: the held material position changes over time (branch migration, reeling). */
       slides?: { start: number; duration: number; to: number }[] }
-    interface RopeRouteState { from: number; to: number; points: (t: number) => KVec3[]; weight: (t: number) => number; ramps?: { start: number; duration: number; to: number }[] }
+    interface RopeRouteState { from: number; to: number; points: (t: number) => KVec3[]; weight: (t: number) => number; ramps?: { start: number; duration: number; to: number }[]; seat?: boolean;
+      /** Handed to a deposited copy: 0–1 over time, the range's single-stranded material shrinks away. */
+      vacate?: (t: number) => number; vacateRange?: [number, number] }
     interface RopeState {
       spec: RopeSpec; axis: number[]; restQ: Float64Array; nodes: number; spacing: number;
       /** Rest x (Å) of a position: base pair · 3.38 Å for a duplex, fraction · fibre length for chromatin. */
@@ -118,6 +122,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       cache: Map<number, { nodes: Float64Array; deltas: Float64Array }>;
       /** Per-node single-strandedness at time t (dynamic DNA with single / open segments). */
       flexAt?: (t: number) => Float64Array | undefined;
+      /** Per node: how single-stranded (one strand absent) the DNA is at t; undefined when fully duplex. */
+      singleAt?: (t: number) => Float64Array | undefined;
     }
     interface Element {
       id: string; kind: string; handle: any; base: Pose; radius: number /* Å */; segments: Segment[]; bound: boolean;
@@ -184,7 +190,13 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       if (el.rope || el.rideOn) {
         // Rigid choreography of a rope moves its target shape; the engine sees only the solved centreline.
         const host = el.rideOn ?? el;
-        s.bind(el.handle, [s.time], (t: number) => ({ centerline: Array.from(ropeAt(host, t).nodes) }));
+        s.bind(el.handle, [s.time], (t: number) => {
+          const out: AnyRecord = { centerline: Array.from(ropeAt(host, t).nodes) };
+          // A seated route draws the single-stranded nucleotides in its range onto the path (a strand in a binding channel).
+          if (!el.rideOn && el.rope!.routes.some(route => route.seat)) out.seat = seatAt(el, t);
+          if (!el.rideOn && el.rope!.routes.some(route => route.vacate)) out.vacate = seatAt(el, t, true);
+          return out;
+        });
         return;
       }
       if (typeof s.bind !== 'function' || !s.time) throw new Error('Molecular choreography needs s.bind and s.time');
@@ -244,6 +256,23 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       return el;
     };
     const motion = (el: Element, register: (start: number, duration: number) => void) => ({ __molecularMotion: true, element: el.id, register });
+    /**
+     * Own site from a deposited nucleic-acid complex: the asset's DNA/RNA chain `chain` (not necessarily shown) gives
+     * the binding mode. Its centre goes onto the target DNA axis, its 5′→3′ direction along the bound strand
+     * (`strand` 1 runs with increasing base pairs, 2 against), and the protein body faces out along the site normal.
+     */
+    const bindingSite = (el: Element, b: AnyRecord): Site => {
+      const info = (el as Element & { structureInfo?: { asset: string; chains?: string[] } }).structureInfo;
+      if (!info || typeof s.atomsInfo !== 'function') throw new Error(`${el.id}.dock binding needs a structure (st.structure) with an atoms asset`);
+      const all: AnyRecord[] = s.atomsInfo(info.asset).chains, nucleic = all.find(c => c.id === b.chain);
+      if (!nucleic?.axis) throw new Error(`${el.id}.dock binding: chain "${b.chain}" of ${info.asset} is not a nucleic-acid chain (DNA/RNA chains: ${all.filter(c => c.axis).map(c => c.id).join(', ') || 'none'})`);
+      const shown = all.filter(c => (info.chains ? info.chains.includes(c.id) : true) && !c.axis && c.center && c.atomCount > 0);
+      if (!shown.length) throw new Error(`${el.id}.dock binding: no protein chains shown to place`);
+      const total = shown.reduce((n, c) => n + c.atomCount, 0), body = [0, 1, 2].map(i => shown.reduce((n, c) => n + c.center[i] * c.atomCount, 0) / total) as KVec3;
+      const u = kit.normalize(vec(nucleic.axis.direction, 'binding axis')), c0 = vec(nucleic.axis.center, 'binding centre');
+      const d = kit.sub(body, c0), out = kit.sub(d, kit.scale(u, kit.dot(d, u)));
+      return { position: kit.scale(c0, scale), normal: kit.normalize(kit.scale(out, -1), [0, -1, 0]), up: b.strand === 2 ? kit.scale(u, -1) : u };
+    };
     const siteOf = (el: Element, spec: any): Site => {
       if (spec === undefined) return undefined as any;
       if (typeof spec === 'string') { const site = el.sites[spec]; if (!site) throw new Error(`${el.id} has no site "${spec}" (define it with sites: { ${spec}: { position, normal } })`); return site; }
@@ -281,6 +310,18 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       return { position: kit.scale(kit.add(pose.position, kit.scale(radial, offset ?? fl.subunitRadius)), scale), normal: radial, up: axis };
     };
     // ---------------- dynamic ropes ----------------
+    /** Per node 0–1: seated (or vacating) routes' weight times single-strandedness (a duplex is never collapsed). */
+    const seatAt = (el: Element, t: number, vacate = false): number[] => {
+      const r = el.rope!, out = new Array<number>(r.nodes).fill(0), single = r.singleAt?.(t);
+      if (!single) return out;
+      for (const route of r.routes) {
+        if (vacate ? !route.vacate : !route.seat) continue;
+        const w = vacate ? route.vacate!(t) : route.weight(t); if (w <= 1e-4) continue;
+        const [a, b] = vacate && route.vacateRange ? route.vacateRange : [route.from, route.to];
+        for (let i = Math.max(0, Math.ceil(a - 1e-9)); i <= Math.min(r.nodes - 1, Math.floor(b + 1e-9)); i++) out[i] = Math.max(out[i], Math.min(1, w) * single[i]);
+      }
+      return out;
+    };
     /** Solved centreline (Å, world) and material rotations of a rope at time t (cached by exact time). */
     const ropeAt = (el: Element, t: number): { nodes: Float64Array; deltas: Float64Array } => {
       const r = el.rope!, hit = r.cache.get(t); if (hit) return hit;
@@ -390,13 +431,31 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         }),
         dock: (target: any, o: AnyRecord = {}) => motion(el, (start, duration) => {
           const partner = resolve(target);
-          const site = o.site !== undefined ? siteOf(partner, o.site) : undefined;
-          const ownSite = o.ownSite !== undefined ? siteOf(el, o.ownSite) : undefined;
+          if (o.binding !== undefined && (o.ownSite !== undefined || !o.site || o.site.basePair === undefined)) throw new Error(`${el.id}.dock binding needs site: { basePair } on DNA and no ownSite`);
+          if (o.binding !== undefined) {
+            const b = o.binding, bad = b && typeof b === 'object' ? Object.keys(b).find(k => !['chain', 'strand', 'route', 'seat', 'show', 'color'].includes(k)) : 'binding';
+            if (bad) throw new Error(`${el.id}.dock binding: unknown option "${bad}" (chain, strand, route, seat, show, color)`);
+            if (typeof b.chain !== 'string') throw new Error(`${el.id}.dock binding needs chain: the deposited DNA/RNA chain id`);
+            if (b.strand !== undefined && b.strand !== 1 && b.strand !== 2) throw new Error(`${el.id}.dock binding strand must be 1 or 2`);
+            for (const k of ['route', 'seat']) if (b[k] !== undefined && typeof b[k] !== 'boolean') throw new Error(`${el.id}.dock binding ${k} must be a boolean`);
+            if (b.show !== undefined && b.show !== 'deposited' && b.show !== 'strand') throw new Error(`${el.id}.dock binding show must be 'deposited' or 'strand'`);
+          }
+          // In a binding mode the deposited strand sits on the target axis (offset 0) unless an offset is given.
+          const site = o.site !== undefined ? siteOf(partner, o.binding !== undefined ? { ...o.site, offset: o.site.offset ?? 0 } : o.site) : undefined;
+          const ownSite = o.binding !== undefined ? bindingSite(el, o.binding) : o.ownSite !== undefined ? siteOf(el, o.ownSite) : undefined;
           if (isRope(partner) && !site) throw new Error(`${el.id}.dock(${partner.id}) needs a site ({ basePair } or { subunit }) on a dynamic rope`);
           // On a rope the partner frame is the material frame at the site: the docked body rides the bending DNA.
-          const frame: Frame = isRope(partner) ? ropeRef(partner, site!.position[0]) : partner;
-          addSegment(el, { start, duration, frame, ...(o.attach === false ? {} : { attach: frame }), make: from => {
-            const resolvedSite: Site = site ?? (() => {
+          // In a routed binding mode the protein holds the strand instead (the strand is laid through it), so it docks
+          // to the site's world pose when docking starts — riding the strand it moves would be a cycle.
+          const routed = o.binding !== undefined && o.binding.route !== false && isRope(partner);
+          let frame: Frame | null = isRope(partner) ? ropeRef(partner, site!.position[0]) : partner, dockSite = site;
+          if (routed && site) {
+            const f = frameAt(frame as Frame, start, 0);
+            dockSite = { position: kit.add(f.position, kit.qRotate(f.rotation, site.position)), normal: kit.qRotate(f.rotation, site.normal), ...(site.up ? { up: kit.qRotate(f.rotation, site.up) } : {}) };
+            frame = null;
+          }
+          addSegment(el, { start, duration, frame, ...(o.attach === false || routed ? {} : { attach: frame }), make: from => {
+            const resolvedSite: Site = dockSite ?? (() => {
               // Default partner site: the partner surface point facing the mover.
               const dir = kit.normalize(from.position, [0, 1, 0]);
               return { position: kit.scale(dir, partner.radius * scale), normal: dir };
@@ -404,6 +463,42 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
             return ch.dock(from, { site: resolvedSite, ownSite, standoff: o.standoff !== undefined ? o.standoff * scale : undefined, partnerRadius: partner.radius * scale * 0.9, moverRadius: el.radius * scale, gap: (o.gap ?? 0) * scale, overshoot: o.overshoot !== undefined ? o.overshoot * scale : undefined, drift: o.drift !== undefined ? o.drift * scale : undefined, seed: seed + hashId(el.id) + start * 1000 }).sample;
           } });
           if (o.attach === false) holdWorld(el, start + duration);
+          // Binding mode on a flexible strand: the strand's own material is laid along the deposited path through
+          // the binding site while the protein docks — the DNA visibly takes up the bound conformation.
+          if (o.binding !== undefined && o.binding.route !== false && isRope(partner) && partner.api.route) {
+            const info = (el as Element & { structureInfo?: { asset: string } }).structureInfo!;
+            const chain = (s.atomsInfo(info.asset).chains as AnyRecord[]).find(c => c.id === o.binding.chain)!, axis = chain.axis;
+            const path: KVec3[] = (o.binding.strand === 2 ? [...axis.path].reverse() : axis.path).map((p: number[]) => [p[0], p[1], p[2]] as KVec3);
+            // As many nucleotides as the deposited strand has, stretched to its contour (bound ssDNA is extended).
+            const residues = chain.residueRange ? chain.residueRange[1] - chain.residueRange[0] + 1 : Math.round(axis.length / RISE) + 1;
+            const n = partner.dna?.count ?? 0, span = Math.max(2, Math.min(n, residues));
+            const from = Math.max(0, Math.min(n - span, Math.round(o.site.basePair - (span - 1) / 2))), to = Math.min(n - 1, from + span - 1);
+            const factor = axis.length / Math.max(RISE, (to - from) * RISE);
+            // Lead-outs: a few nucleotides either side continue straight along the deposited end directions, so the
+            // flanks leave the protein the way the bound strand does instead of cutting back through it.
+            const step = axis.length / Math.max(1, path.length - 1), lo = Math.max(0, from - LEAD_OUT), hi = Math.min(n - 1, to + LEAD_OUT);
+            const endDir = (a: KVec3, b: KVec3) => kit.normalize(kit.sub(a, b), [1, 0, 0]);
+            const d0 = endDir(path[0], path[Math.min(2, path.length - 1)]), d1 = endDir(path[path.length - 1], path[Math.max(0, path.length - 3)]);
+            const lead = [...Array.from({ length: from - lo }, (_, k) => kit.add(path[0], kit.scale(d0, step * (from - lo - k)))), ...path,
+              ...Array.from({ length: hi - to }, (_, k) => kit.add(path[path.length - 1], kit.scale(d1, step * (k + 1))))];
+            if (factor > 1.05 && factor < 5 && partner.api.stretch) partner.api.stretch(lo, hi, factor).register(start, duration);
+            partner.api.route(lo, hi, { of: el.api, path: lead, seat: o.binding.seat !== false }).register(start, duration);
+            if ((o.binding.show ?? 'deposited') === 'deposited') {
+              // Hand-off: over the last 40% of the dock the deposited strand (experimental coordinates, riding the
+              // protein) fades in while the generated nucleotides of the bound range shrink away; the flanks stay.
+              const route = partner.rope!.routes[partner.rope!.routes.length - 1];
+              let cid = `${el.id}-bound`; for (let k = 2; byId.has(cid); k++) cid = `${el.id}-bound${k}`;
+              const comp = structureElement(cid, { asset: info.asset, chains: [o.binding.chain], colorBy: 'molecule', ...(o.binding.color ? { color: o.binding.color } : {}), opacity: 0 }, null);
+              comp.jitterOf = el;
+              addSegment(comp, { start, duration: 0, frame: el, attach: el, make: () => () => ({ position: [0, 0, 0], rotation: [0, 0, 0, 1] }) });
+              const h0 = start + 0.6 * duration, h1 = start + duration;
+              const handoff = (t: number) => t <= h0 ? 0 : t >= h1 ? 1 : kit.smooth((t - h0) / (h1 - h0));
+              route.vacate = handoff; // One more nucleotide either side: the deposited end residues take their place (the generated bases would overlap them).
+              route.vacateRange = [partner.rope!.xOf(Math.max(0, from - 1)) / partner.rope!.spacing, partner.rope!.xOf(Math.min(n - 1, to + 1)) / partner.rope!.spacing];
+              s.bind(comp.handle, [s.time], (t: number) => ({ opacity: handoff(t) }));
+              (el as Element & { boundStrand?: MolecularHandle }).boundStrand = comp.api;
+            }
+          }
         }),
         attachTo: (target: any) => motion(el, start => {
           const partner = resolve(target);
@@ -628,12 +723,14 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           }
           else if (Array.isArray(path)) { const pts = path.map((p: any, i: number) => kit.scale(vec(p, `${el.id}.route[${i}]`), 1 / scale)); points = () => pts; }
           else {
+            if (path?.seat !== undefined && typeof path.seat !== 'boolean') throw new Error(`${el.id}.route seat must be a boolean`);
             const owner = resolve(path?.of), local = (path?.path ?? []).map((p: any, i: number) => kit.scale(vec(p, `${el.id}.route.path[${i}]`), scale));
             if (local.length < 2) throw new Error(`${el.id}.route needs at least 2 path points`);
             points = t => { const q = rendered(owner, t); return local.map((p: KVec3) => kit.scale(kit.add(q.position, kit.qRotate(q.rotation, p)), 1 / scale)); };
           }
           const ramps: { start: number; duration: number; to: number }[] = [];
-          r.routes.push({ from: paramOf(from), to: paramOf(to), points, weight: t => rampWeight(0, ramps, t), ramps } as RopeRouteState);
+          const route = { from: paramOf(from), to: paramOf(to), points, weight: (t: number) => rampWeight(0, ramps, t), ramps, ...(path?.seat === true ? { seat: true } : {}) } as RopeRouteState;
+          r.routes.push(route);
           return { __molecularMotion: true, element: `${el.id}#route${holds++}`, register: (start: number, duration: number) => { insertTimed(ramps, { start, duration, to: 1 }); r.cache.clear(); } };
         };
         /** World point of the rope material at `position` (base pair, or fraction along a chromatin fibre) at time t. */
@@ -655,7 +752,9 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         colorBy: o.colorBy ?? (o.color ? 'molecule' : 'chain'), valueJitter: o.valueJitter ?? 0.1, wiggle: o.wiggle ?? { amplitude: 0.35, frequency: 0.1, speed: 0.5 } };
       if (o.color) props.color = o.color; if (o.chainColors) props.chainColors = o.chainColors;
       if (thermal) props.thermal = thermal;
-      return createElement(id, 'structure', props, o, o.radius ?? 35);
+      const el = createElement(id, 'structure', props, o, o.radius ?? 35);
+      (el as Element & { structureInfo?: { asset: string; chains?: string[] } }).structureInfo = { asset: o.asset, ...(o.chains ? { chains: o.chains } : {}) };
+      return el;
     };
     const structure = (id: string, o: AnyRecord = {}) => structureElement(id, o).api;
     /**
@@ -854,14 +953,14 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       for (const a of dyn.avoid ?? []) ropeState.avoid.push(resolve(a));
       // Single-strandedness per node over time, from the segments: static single stretches, resection (trimmed
       // ranks are single), synthesis (unfilled ranks are single) and opening bubbles. Fronts soften over one rank.
-      if (!fibre && !single) {
+      if (!fibre) {
         const progressAt = (key: string, t: number) => {
           let v = progress[key] ?? 0;
           for (const e of el.dna!.log) { if (e.start > t) break; if (key in e.to) v += (e.to[key] - v) * Math.min(1, (EASES[e.ease] ?? EASES.smooth)(e.duration > 0 ? Math.max(0, Math.min(1, (t - e.start) / e.duration)) : 1)); }
           return v;
         };
         const segs = (params.segments ?? []) as AnyRecord[];
-        if (segs.some(sg => sg.state === 'single' || sg.state === 'open')) ropeState.flexAt = (t: number) => {
+        const strandState = (t: number) => {
           // Resolved exactly as the generator resolves segments (dna.ts addDuplex): in order, later segments
           // override earlier ones per base pair; each fill / trim segment ranks its own range.
           const single = new Float64Array(N), open = new Float64Array(N);
@@ -880,11 +979,16 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
               single[k] = trim ? reached : 1 - reached;
             }
           }
-          const perBp = Float64Array.from(single, (v, k) => Math.max(v, open[k]));
+          return { single, open };
+        };
+        const perNode = (perBp: Float64Array) => {
           let any = false; const out = new Float64Array(nodes);
           for (let i = 0; i < nodes; i++) { const k = Math.max(0, Math.min(N - 1, Math.round(i * spacing / RISE))); out[i] = perBp[k]; if (out[i] > 0) any = true; }
           return any ? out : undefined;
         };
+        // A dynamic DNA declared single-stranded throughout already has ssDNA flexibility everywhere.
+        if (!single && segs.some(sg => sg.state === 'single' || sg.state === 'open')) ropeState.flexAt = (t: number) => { const { single, open } = strandState(t); return perNode(Float64Array.from(single, (v, k) => Math.max(v, open[k]))); };
+        if (segs.some(sg => sg.state === 'single')) ropeState.singleAt = (t: number) => perNode(strandState(t).single);
       }
       el.clearance = () => {
         const st = ropeAt(el, nowT()), out: { center: KVec3; radius: number }[] = [], every = Math.max(1, Math.round(30 / spacing));

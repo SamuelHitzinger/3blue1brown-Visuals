@@ -18,7 +18,10 @@ export function validateAssetCatalog(catalog: AssetDescriptor[] = []): void {
       assetCheck(Array.isArray(asset.chains)&&asset.chains.length>0&&asset.chains.length<=4096,'catalog chain limit exceeded');
       const chains=new Set<string>();validBounds(asset.bounds);
       for(const chain of asset.chains) {
-        assetKeys(chain,['id','name','kind','atomCount','bounds','residueRange']);
+        assetKeys(chain,['id','name','kind','atomCount','bounds','residueRange','center','axis']);
+        const vec3=(v:unknown)=>Array.isArray(v)&&v.length===3&&v.every(x=>typeof x==='number'&&Number.isFinite(x)&&Math.abs(x)<=1e6);
+        assetCheck(chain.center===undefined||vec3(chain.center),'invalid chain center');
+        assetCheck(chain.axis===undefined||!!chain.axis&&typeof chain.axis==='object'&&vec3(chain.axis.center)&&vec3(chain.axis.direction)&&typeof chain.axis.length==='number'&&Number.isFinite(chain.axis.length)&&chain.axis.length>=0&&Array.isArray(chain.axis.path)&&chain.axis.path.length>=2&&chain.axis.path.length<=64&&chain.axis.path.every(vec3),'invalid chain axis');
         assetCheck(chain.residueRange===undefined||Array.isArray(chain.residueRange)&&chain.residueRange.length===2&&chain.residueRange.every(v=>Number.isInteger(v)&&Math.abs(v)<=1e7)&&chain.residueRange[0]<=chain.residueRange[1],'invalid chain residue range');
         assetCheck(typeof chain.id==='string'&&chain.id.length>0&&chain.id.length<=64&&!chains.has(chain.id),'invalid or duplicate catalog chain');chains.add(chain.id);
         assetCheck(chain.name===undefined||typeof chain.name==='string'&&chain.name.length<=128,'invalid chain name');

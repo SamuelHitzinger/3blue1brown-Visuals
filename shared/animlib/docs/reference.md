@@ -1720,6 +1720,26 @@ export default scene({ mode: '3d', orbit: false }, s => {
   `h.attachTo(p)`, `h.detach()`, `h.release({ distance, direction })`,
   `h.wander({ amplitude })`, `h.hinge({ pivot, axis, angle, overshoot, ease })`.
   Docked elements follow their partner.
+- Binding mode (a structure whose asset contains its deposited DNA/RNA, e.g. RPA
+  on ssDNA): `p.dock(dna, { site: { basePair }, binding: { chain, strand, show,
+  seat, route, color } })` places the protein the way the experimental complex
+  sits — the deposited chain `chain` (not shown) goes onto the DNA at `basePair`,
+  running 5′→3′ along `strand` (1 with increasing base pairs, 2 against). By
+  default (`route`) the strand's own material is laid along the deposited path
+  through the protein, stretched to its contour (bound ssDNA is extended), with
+  a few lead-out nucleotides continuing along the deposited end directions;
+  `seat` draws those nucleotides onto the path instead of their helical radius.
+  `show: 'deposited'` (default) hands the bound range over during the last 40%
+  of the dock: the deposited strand (`<id>-bound`, experimental coordinates,
+  riding the protein) fades in while the generated nucleotides it replaces
+  shrink away, so the bound strand is the measured structure and does not clash;
+  `show: 'strand'` keeps the generated nucleotides (they approximate the bound
+  path but overlap the protein by up to ~0.35 nm). The hand-off is permanent for
+  the shot — to show release, use `show: 'strand'`. Give the strand
+  `dynamic: { flexibility: 'single', step: 1 }` so the route and hand-off resolve
+  single nucleotides, and holds with enough slack that the flanks clear the
+  protein. `s.atomsInfo(asset).chains` lists each nucleic chain's `axis`
+  (`center`, `direction`, `length` Å, residue-centroid `path`).
 - `h.hinge`: rotates by `angle` degrees about local `axis` through `pivot` (local
   Å point or site); `ease: 'settle'` (default) overshoots by `overshoot` (0.08)
   then settles; `'smooth'`/`'linear'` do not. Attached domains hinge relative to

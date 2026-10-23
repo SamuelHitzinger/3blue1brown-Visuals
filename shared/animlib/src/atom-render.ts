@@ -80,8 +80,8 @@ export class AtomStore {
     const plan = this.plan(geometry, palette), rest = this.pending(plan, slot), g = atomsGeometry(geometry);
     if (!g.axis || !g.centerline) return rest;
     const base = plan.kind === 'static' ? plan.buffer : plan.kind === 'deform' ? plan.prepared.colored : plan.a;
-    const warp = warpBindings(base, g.axis, g.warpRigid), curve = g.centerline;
-    return { bounds: curveWarpBounds(warp.levels[0], curve), resolve: () => this.warp(`${slot}#curve`, rest.resolve(), warp, curve, base) };
+    const warp = warpBindings(base, g.axis, g.warpRigid), curve = g.centerline, seat = g.seat?.some(w => w > 0) ? g.seat : undefined, vacate = g.vacate?.some(w => w > 0) ? g.vacate : undefined;
+    return { bounds: curveWarpBounds(warp.levels[0], curve), resolve: () => this.warp(`${slot}#curve`, rest.resolve(), warp, curve, base, seat, vacate) };
   }
   private pending(plan: Plan, slot: string): PendingAtoms {
     if (plan.kind === 'static') { const buffer = plan.buffer; return { bounds: buffer.bounds, resolve: () => ({ buffer, key: buffer.identity, staticIdentity: buffer.identity }) }; }
@@ -105,23 +105,26 @@ export class AtomStore {
     if (a.count !== b.count) return { kind: 'static', buffer: t < 0.5 ? a : b };
     return { kind: 'blend', a, b, t, group: `blend:${sourceIdentity(g.source)}` };
   }
-  private warp(slot: string, rest: ResolvedAtoms, warp: WarpBindings, curve: number[], base: AtomBuffer): ResolvedAtoms {
-    const key = `curve:${rest.buffer.identity}@${hashNumbers(curve)}`;
+  private warp(slot: string, rest: ResolvedAtoms, warp: WarpBindings, curve: number[], base: AtomBuffer, seat?: number[], vacate?: number[]): ResolvedAtoms {
+    const key = `curve:${rest.buffer.identity}@${hashNumbers(curve)}${seat ? `/seat:${hashNumbers(seat)}` : ''}${vacate ? `/vacate:${hashNumbers(vacate)}` : ''}`;
     const s = this.acquire(`curve:${base.identity}`, key, slot, mutableStateBytes(base));
     if (s.key !== key) {
       const src = rest.buffer;
       if (!s.positions || s.positions.length !== src.positions.length) s.positions = new Float32Array(src.positions.length);
-      const bounds = applyCurveWarp(warp.levels[0], src.positions, src.count, curve, s.positions);
+      // Seating applies at full detail (rigid units); coarse levels keep their helical radius.
+      const bounds = applyCurveWarp(warp.levels[0], src.positions, src.count, curve, s.positions, 0, seat);
       const lods = src.lods?.map((level, i) => {
         const binding = warp.levels[i + 1], prev = s.lods?.[i];
         if (!binding || binding.params.length !== level.count) return level;
         const positions = prev?.positions.length === level.positions.length ? prev.positions : new Float32Array(level.positions.length);
         applyCurveWarp(binding, level.positions, level.count, curve, positions);
-        return { ...level, positions };
+        return { ...level, positions, ...(vacate ? { radii: vacated(level.radii, binding.params, vacate, prev?.radii !== level.radii ? prev?.radii : undefined) } : {}) };
       });
       s.lods = lods;
+      // Vacated material shrinks to nothing (radius 0 is absent to renderers and measurements alike).
+      if (vacate) s.radii = vacated(src.radii, warp.levels[0].params, vacate, s.radii);
       const pad = Math.max(...Array.from(src.radii.subarray(0, Math.min(src.count, 4096)), r => r), 0);
-      s.buffer = { ...src, positions: s.positions, ...(lods ? { lods } : {}), identity: key,
+      s.buffer = { ...src, positions: s.positions, ...(vacate ? { radii: s.radii! } : {}), ...(lods ? { lods } : {}), identity: key,
         bounds: { min: bounds.min.map(v => v - pad) as Vec3, max: bounds.max.map(v => v + pad) as Vec3 } };
       s.staticIdentity = rest.staticIdentity; this.hold(s, key);
     }
@@ -218,6 +221,13 @@ function warpBindings(base: AtomBuffer, axis: number[], rigid?: 'group' | 'subun
   const units = rigid && base.groups ? (rigid === 'subunit' ? Uint32Array.from(base.groups, g => g >>> 12) : base.groups) : undefined;
   const levels = [base, ...(base.lods ?? [])].map((level, i) => bindCurveWarp(axis, level.positions, level.count, i === 0 ? units : undefined));
   const out = { levels }; byAxis.set(key, out); return out;
+}
+/** Radii scaled by 1 − the vacate weight of the node nearest each atom's centreline parameter (a rigid unit goes
+ * or stays whole; written into `out` when it fits). */
+function vacated(radii: Float32Array, params: Float32Array, weights: number[], out?: Float32Array): Float32Array {
+  const r = out && out.length === radii.length ? out : new Float32Array(radii.length), n = weights.length;
+  for (let a = 0; a < radii.length; a++) r[a] = radii[a] * (1 - weights[Math.max(0, Math.min(n - 1, Math.round(params[a])))]);
+  return r;
 }
 /** FNV-1a over the float bits: identifies a curve state. */
 function hashNumbers(values: readonly number[]): string {

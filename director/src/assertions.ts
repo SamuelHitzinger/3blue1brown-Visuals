@@ -68,7 +68,7 @@ export const ASSERTION_DOC = `Assertions (scene-local seconds; ids are scene ele
 - {"kind":"areaRatio","id","during","expr","tolerance"} — area of a closed path (its points, local units) divided by its area at during[0] stays within tolerance (relative) of expr(t).
 - {"kind":"textClear","during"} — no two text/LaTeX labels overlap on screen.
 - {"kind":"legible","during","minHeight"?:0.018} — every visible label is at least minHeight of the frame tall (host adds this for the whole scene).
-- {"kind":"contact","a","b","during","maxGap"} — molecular (atoms) elements: the closest atom surfaces of a and b stay within maxGap world units (molecular scenes: 1 unit = 1 nm, so 0.3 = 3 Å) — real contact, not bounding boxes; only atoms still present count. a / b may select atoms of an element: "dna@bp:40-70" (both strands), "dna@strand1:40-70", "dna@strand2:40-70", "rpa@chain:A", "x@group:a-b". Optional "minGap" (e.g. -0.15) bounds interpenetration: atom surfaces may not overlap deeper than that. Sampled 10 times per second.
+- {"kind":"contact","a","b","during","maxGap"} — molecular (atoms) elements: the closest atom surfaces of a and b stay within maxGap world units (molecular scenes: 1 unit = 1 nm, so 0.3 = 3 Å) — real contact, not bounding boxes; only atoms still present count. a / b may select atoms of an element: "dna@bp:40-70" (both strands), "dna@strand1:40-70", "dna@strand2:40-70", "rpa@chain:A", "x@group:a-b". "minGap" bounds interpenetration: atom surfaces may not overlap deeper than that (default -0.15: deposited complexes touch at about -0.1 with these radii; anything deeper is a clash). Sampled 10 times per second.
 - {"kind":"ropeIntegrity","id","during","maxStretch"?:1.2,"maxContour"?:1.08} — a dynamic DNA / flexible strand keeps its material: no segment stretched beyond maxStretch × its rest length and total contour within maxContour of rest (no gaps, no rubber).`;
 
 export interface AssertionResult {
@@ -79,6 +79,8 @@ export interface AssertionResult {
 export interface Sampler { sample(time: number): Frame; duration: number; assetGeometry?: AssetGeometryResolver; /** The compiled scene, for structural checks (cut writes, lifecycle). */ scene?: CompiledScene }
 
 const FPS = 30;
+/** Default deepest allowed atom-surface overlap for contact (nm): deposited complexes touch at about -0.1 with the rendered radii. */
+export const CONTACT_MIN_GAP = -0.15;
 const center = (b: Bounds3D) => b.min.map((v, i) => (v + b.max[i]) / 2);
 const gap = (a: Bounds3D, b: Bounds3D) => Math.hypot(...[0, 1, 2].map(i => Math.max(0, a.min[i] - b.max[i], b.min[i] - a.max[i])));
 const visibleIn = (frame: Frame, id: string) => frame.elements.find(e => e.id === id);
@@ -235,9 +237,9 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
             // Exact for every pair within the decision radius; Infinity = no atoms that close at this time.
             const g = atomGap(A!, B!, Math.max(0, a.maxGap) + 1e-6); if (g > worst) { worst = g; worstAt = t; } if (g < deepest) { deepest = g; deepestAt = t; }
           }
-          // Negative gaps are interpenetration (atom spheres overlapping); minGap bounds it when the plan says so.
-          const overlapOk = a.minGap === undefined || deepest >= a.minGap;
-          return { ...base, status: worst <= a.maxGap && overlapOk ? 'pass' : 'fail', measured: overlapOk ? worst : deepest, limit: overlapOk ? a.maxGap : a.minGap, unit: 'world units between atom surfaces', worstAt: overlapOk ? worstAt : deepestAt, coverage,
+          // Negative gaps are interpenetration (atom spheres overlapping); minGap bounds it (a clash floor by default).
+          const minGap = a.minGap ?? CONTACT_MIN_GAP, overlapOk = deepest >= minGap;
+          return { ...base, status: worst <= a.maxGap && overlapOk ? 'pass' : 'fail', measured: overlapOk ? worst : deepest, limit: overlapOk ? a.maxGap : minGap, unit: 'world units between atom surfaces', worstAt: overlapOk ? worstAt : deepestAt, coverage,
             detail: `Closest-atom gap ranges ${deepest.toFixed(3)} (at ${deepestAt.toFixed(2)} s; negative = atoms interpenetrate) to ${Number.isFinite(worst) ? worst.toFixed(3) : `more than ${a.maxGap}`} (at ${worstAt.toFixed(2)} s; all present atoms, exact).` };
         }
         case 'ropeIntegrity': {

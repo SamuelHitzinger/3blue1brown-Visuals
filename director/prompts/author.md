@@ -39,6 +39,11 @@ describes a finite timeline; every frame is a pure function of time.
 - **Molecular material.** Build DNA with `st.dna(..., { dynamic })` and drive it with holds, routes, trims,
   fills and docking: strands then keep their material and contacts are real (the host checks atom contact and
   rope integrity). Hand-made bead strands or point clouds cannot pass those checks.
+- **Binding as deposited.** When a protein's asset contains its deposited DNA/RNA chain, dock it in binding mode
+  (`dock(dna, { site: { basePair }, binding: { chain, strand } })`, strand built with
+  `dynamic: { flexibility: 'single', step: 1 }`): the bound stretch becomes the experimental strand, so the
+  contact check's clash floor (atom overlap no deeper than -0.15 nm) passes. A plain `dock` places a protein by
+  its surface and can clash or float; check `contact` before trusting it.
 
 ## Workflow
 1. Write the complete scene and `compile` it (fix all errors; the result lists element ids and duration).

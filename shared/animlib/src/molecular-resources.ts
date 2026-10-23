@@ -194,14 +194,18 @@ export function decodeAtomsAsset(bytes: Uint8Array, identity?: string): DecodedA
   return decoded;
 }
 /** Small header-derived descriptor for VM catalogs. Chain bounds let scenes size filtered sources. */
-export function atomsAssetChains(decoded: DecodedAtoms): { id: string; name?: string; kind: string; atomCount: number; bounds: Bounds3D; residueRange?: [number, number] }[] {
+export function atomsAssetChains(decoded: DecodedAtoms): { id: string; name?: string; kind: string; atomCount: number; bounds: Bounds3D; residueRange?: [number, number]; center?: [number, number, number]; axis?: { center: [number, number, number]; direction: [number, number, number]; length: number; path: [number, number, number][] } }[] {
   // One pass over the atoms accumulates every chain's count and sphere bounds (6 floats per chain).
-  const chains = decoded.chainIds.length, counts = new Uint32Array(chains), box = new Float64Array(6 * chains);
+  const chains = decoded.chainIds.length, counts = new Uint32Array(chains), box = new Float64Array(6 * chains), sums = new Float64Array(3 * chains);
+  // Nucleic chains also accumulate residue centroids (same pass), for their strand axis.
+  const nucleic = decoded.header.chains.map(c => c.kind === 'dna' || c.kind === 'rna'), residues = decoded.chainIds.map(() => new Map<number, number[]>());
   for (let c = 0; c < chains; c++) box.set([Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity], 6 * c);
   const { positions, radii } = decoded;
   for (let i = 0; i < decoded.count; i++) {
     const c = decoded.chains[i], o = 6 * c, r = radii[i];
     counts[c]++;
+    sums[3 * c] += positions[3 * i]; sums[3 * c + 1] += positions[3 * i + 1]; sums[3 * c + 2] += positions[3 * i + 2];
+    if (nucleic[c]) { const g = decoded.groups[i], m = residues[c]; let e = m.get(g); if (!e) m.set(g, e = [0, 0, 0, 0]); e[0] += positions[3 * i]; e[1] += positions[3 * i + 1]; e[2] += positions[3 * i + 2]; e[3]++; }
     for (let a = 0; a < 3; a++) {
       const v = positions[3 * i + a];
       check(Number.isFinite(v) && Math.abs(v) <= 1e6, `atom ${i} position is not finite`);
@@ -213,8 +217,28 @@ export function atomsAssetChains(decoded: DecodedAtoms): { id: string; name?: st
     const info = decoded.header.chains[index];
     let lo = Infinity, hi = -Infinity;
     for (const v of info.residueNumbers ?? []) { if (v < lo) lo = v; if (v > hi) hi = v; }
-    return { id, ...(info.name ? { name: String(info.name).slice(0, 128) } : {}), kind: info.kind, atomCount: counts[index], bounds, ...(hi >= lo ? { residueRange: [lo, hi] as [number, number] } : {}) };
+    return { id, ...(info.name ? { name: String(info.name).slice(0, 128) } : {}), kind: info.kind, atomCount: counts[index], bounds, ...(hi >= lo ? { residueRange: [lo, hi] as [number, number] } : {}), ...chainGeometry(counts[index], sums.subarray(3 * index, 3 * index + 3), residues[index]) };
   });
+}
+/**
+ * Atom centroid of a chain and, for nucleic chains, its strand axis: residue centroids in residue order (5′→3′ as
+ * deposited), centre, unit direction from the first to the last few residues, and contour length (Å, asset frame).
+ * Lets a scene place a protein in the binding mode of its deposited nucleic-acid complex.
+ */
+function chainGeometry(n: number, sum: ArrayLike<number>, residues: Map<number, number[]>): { center?: [number, number, number]; axis?: { center: [number, number, number]; direction: [number, number, number]; length: number; path: [number, number, number][] } } {
+  if (!n) return {};
+  const round = (v: number) => Math.round(v * 1000) / 1000;
+  const center = [0, 1, 2].map(a => round(sum[a] / n)) as [number, number, number];
+  if (residues.size < 2) return { center };
+  const points = [...residues.entries()].sort((a, b) => a[0] - b[0]).map(([, r]) => [r[0] / r[3], r[1] / r[3], r[2] / r[3]]);
+  const k = Math.max(1, Math.min(3, Math.floor(points.length / 3)));
+  const mean = (ps: number[][]) => [0, 1, 2].map(a => ps.reduce((m, p) => m + p[a], 0) / ps.length);
+  const head = mean(points.slice(0, k)), tail = mean(points.slice(-k)), d = [tail[0] - head[0], tail[1] - head[1], tail[2] - head[2]], len = Math.hypot(d[0], d[1], d[2]);
+  if (!(len > 1e-6)) return { center };
+  let length = 0; for (let j = 1; j < points.length; j++) length += Math.hypot(points[j][0] - points[j - 1][0], points[j][1] - points[j - 1][1], points[j][2] - points[j - 1][2]);
+  // The strand's path itself (residue centroids, ≤ 48 points evenly chosen, 5′→3′ as deposited).
+  const step = Math.max(1, Math.ceil(points.length / 48)), path = points.filter((_, j) => j % step === 0 || j === points.length - 1).map(p => p.map(round) as [number, number, number]);
+  return { center, axis: { center: mean(points).map(round) as [number, number, number], direction: d.map(v => round(v / len)) as [number, number, number], length: round(length), path } };
 }
 export function computeAtomBounds(positions: Float32Array, radii: Float32Array, count: number): Bounds3D {
   const min: Vec3 = [Infinity, Infinity, Infinity], max: Vec3 = [-Infinity, -Infinity, -Infinity];
@@ -470,7 +494,7 @@ export function quantizeProgress(progress?: Record<string, number>): Record<stri
 
 // ---------------------------------------------------------------- compiled geometry helpers
 export interface AtomsGeometry { kind: 'atoms'; source: AtomSourceDescriptor; scale: number; colorBy: AtomColorMode; color?: PaletteColor; chainColors?: Record<string, PaletteColor>;
-  valueJitter: number; wiggle?: AtomWiggle; instances?: AtomInstances; progress?: Record<string, number>; clearView?: boolean; axis?: number[]; centerline?: number[]; warpRigid?: 'group' | 'subunit' }
+  valueJitter: number; wiggle?: AtomWiggle; instances?: AtomInstances; progress?: Record<string, number>; clearView?: boolean; axis?: number[]; centerline?: number[]; warpRigid?: 'group' | 'subunit'; seat?: number[]; vacate?: number[] }
 export const atomsGeometry = (g: Geometry): AtomsGeometry => g as unknown as AtomsGeometry;
 export function atomSourceFor(g: Geometry, palette?: ColorPalette, progress?: Record<string, number>): AtomSource {
   const a = atomsGeometry(g);

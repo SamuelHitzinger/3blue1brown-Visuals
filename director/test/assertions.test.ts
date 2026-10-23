@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { withOfflineScene } from 'animlib/core';
-import { evaluateAssertions, validateAssertion } from '../src/assertions.ts';
+import { CONTACT_MIN_GAP, evaluateAssertions, validateAssertion } from '../src/assertions.ts';
 import type { Assertion } from '../src/assertions.ts';
 import { compileExpression } from '../src/expr.ts';
 
@@ -128,6 +128,17 @@ describe('molecular evidence (atom contact, rope integrity)', () => {
     expect(touch.status).toBe('pass');
     expect(gap.status).toBe('fail');
     expect(gap.measured!).toBeGreaterThan(touch.measured!);
+  });
+
+  it('fails a clash by default: atom surfaces may not overlap deeper than -0.15 nm', async () => {
+    const through = molecular(`st.play(p.dock(dna, { site: { basePair: 60, groove: 'major' }, gap: -14 }), { duration: 2 }); st.wait(1);`);
+    const check: Assertion = { kind: 'contact', a: 'p', b: 'dna', during: [2.2, 3], maxGap: 0.3 };
+    const [clash] = await run(through, [check]);
+    expect(clash.status).toBe('fail');
+    expect(clash.limit).toBe(CONTACT_MIN_GAP);
+    expect(clash.measured!).toBeLessThan(CONTACT_MIN_GAP);
+    const [tolerated] = await run(through, [{ ...check, minGap: -2 }]);
+    expect(tolerated.status).toBe('pass');
   });
 
   it('flags stretched strand material', async () => {
