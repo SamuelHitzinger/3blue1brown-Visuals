@@ -14,8 +14,10 @@ judged first on visuals and mechanics (systems moving together), then on cosmeti
 3. **Render:** `node shared/animlib/tools/render-film.mjs shot.js --out shot.mp4 --assets film/assets [--size 1920x1080] [--sheet sheet.png]`
    renders through the production renderer on native WebGPU and streams frames into ffmpeg
    (`--ffmpeg path` or `$FFMPEG`).
-4. **Check:** `node shared/animlib/tools/check-rope.mjs shot.js --assets film/assets` reports rope contour, hold
-   error and seek determinism.
+4. **Check:** `node shared/animlib/tools/check-rope.mjs shot.js --assets film/assets` reports, per dynamic rope and
+   every frame, the largest one-frame jump, local stretch, contour and seek determinism.
+5. **Film:** `bun film/fetch-structures.ts` (once), then `node film/render-film.mjs [--size 1920x1080] [--reuse]`
+   renders every shot in `film/film.json` and joins them with crossfades into `film/out/film.mp4`.
 
 ## Motion model
 
@@ -33,6 +35,7 @@ judged first on visuals and mechanics (systems moving together), then on cosmeti
 |---|---|
 | `shared/animlib` | Engine: sandboxed scene compiler, timeline, WebGPU/WebGL2 atom impostor renderer, molecular stage, ropes |
 | `structures` | wwPDB download and AATM preparation |
+| `film` | Shot scripts (`shots/`), shot order (`film.json`), structure manifest, film assembly |
 | `docs` | Reference analysis, research notes, development goals |
 
 ```sh
