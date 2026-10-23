@@ -27,6 +27,8 @@ export type FilmEvent = { type: string; [k: string]: unknown };
 export interface FilmOptions {
   out: string; llm?: Llm; library?: AssetLibrary; size?: [number, number]; fps?: number;
   repairRounds?: number; review?: boolean; ffmpeg?: string; signal?: AbortSignal; onEvent?: (e: FilmEvent) => void;
+  /** Opening title card from the plan (default on). */
+  title?: boolean;
 }
 export interface SceneOutcome { id: string; status: 'accepted' | 'best-effort' | 'failed'; candidate?: string; review?: Review; failing: number[]; disputes: { index: number; reason: string }[]; rounds: number }
 export interface FilmResult { dir: string; plan: FilmPlan; scenes: SceneOutcome[]; film?: string; duration?: number }
@@ -68,6 +70,15 @@ export async function makeFilm(request: FilmRequest, options: FilmOptions): Prom
     if (usable.length) {
       const [width, height] = options.size ?? [1920, 1080], fps = options.fps ?? 30;
       const clips: { path: string; duration: number; transition: 'fade' | 'cut' }[] = [];
+      if (options.title !== false) {
+        const source = titleCard(plan), compiled = await bench.compile(source);
+        if (compiled.ok) {
+          const path = join(dir, 'renders', `title-${hash(source)}-${width}x${height}@${fps}.mp4`);
+          if (!await exists(path)) await bench.render(source, path, { width, height, fps, ffmpeg: options.ffmpeg ?? process.env.FFMPEG });
+          clips.push({ path, duration: compiled.duration!, transition: 'cut' });
+          if (usable[0]) usable[0] = { ...usable[0], scene: { ...usable[0].scene, transition: 'fade' } };
+        } else emit({ type: 'title-skipped', reason: compiled.error });
+      }
       for (const { scene } of usable) {
         const source = await readFile(join(dir, 'scenes', scene.id, 'accepted.js'), 'utf8');
         const path = join(dir, 'renders', `${scene.id}-${hash(source)}-${width}x${height}@${fps}.mp4`);
@@ -120,6 +131,18 @@ async function produceScene(input: { llm: Llm; bench: Workbench; plan: FilmPlan;
   await writeFile(join(dir, 'outcome.json'), JSON.stringify(outcome, null, 2));
   emit({ type: 'scene', scene: scene.id, status: outcome.status });
   return { outcome, source: best?.candidate.source };
+}
+
+/** Host-made opening title: the film title, and the question if it fits on one line. */
+export function titleCard(plan: FilmPlan): string {
+  const question = plan.question.length <= 72 ? plan.question : '';
+  return `export default scene({ mode: '2d' }, s => {
+  const title = s.text('title', { text: ${JSON.stringify(plan.title)}, space: 'screen', position: [0, ${question ? 30 : 0}], fontSize: 54 });
+  ${question ? `const question = s.text('question', { text: ${JSON.stringify(question)}, space: 'screen', position: [0, -40], fontSize: 26, fill: Color.GREY_B });` : ''}
+  s.play([title.fadeIn()${question ? ', question.fadeIn()' : ''}], { duration: 0.8 });
+  s.wait(2.2);
+  s.play([title.fadeOut()${question ? ', question.fadeOut()' : ''}], { duration: 0.6 });
+});`;
 }
 
 /** Joins clips with ffmpeg xfade: 'fade' = 0.6 s crossfade, 'cut' = one-frame transition. */
