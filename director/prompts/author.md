@@ -21,7 +21,10 @@ describes a finite timeline; every frame is a pure function of time.
   by a visible process).
 - **Camera with purpose.** Establish, then move closer to where the mechanism happens; keep the focal subject
   in frame (camera moves are actions in the same `play` as the motion they follow). Planned cuts are
-  zero-duration camera changes inside the scene.
+  zero-duration camera changes inside the scene. Compose: size the camera (`height`, `target`) so the subject
+  fills most of the frame — no dead bands, nothing important against an edge or too small to read; check this
+  with `look`. A long scene with an unmoving camera needs a reason; slow push-ins and reframing as the focus
+  shifts are the default.
 - **Labels.** Short, beside their referent, on screen long enough to read, never overlapping each other.
   Readouts that must survive camera moves go in screen space and are pinned to a corner.
 - **Truth.** Use the plan's numbers and equations exactly. Do not invent API: if unsure, call `docs`.

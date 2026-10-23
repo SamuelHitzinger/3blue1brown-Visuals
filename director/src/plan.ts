@@ -69,13 +69,13 @@ function scene(value: unknown, path: string): ScenePlan {
   if (o.mode !== '2d' && o.mode !== '3d') throw new Error(`${path}.mode must be "2d" or "3d".`);
   const duration = num(o.duration, `${path}.duration`, 4, 120);
   const within = (t: number, p: string) => { if (t > duration + 1e-9) throw new Error(`${p} (${t}) is after the scene ends (${duration} s).`); return t; };
-  const entities = list(o.entities, `${path}.entities`, 1, 40).map((e, i) => { const x = obj(e, `${path}.entities[${i}]`); return { id: elementId(x.id, `${path}.entities[${i}].id`), meaning: text(x.meaning, `${path}.entities[${i}].meaning`, 400), look: text(x.look, `${path}.entities[${i}].look`, 400) }; });
+  const entities = list(o.entities, `${path}.entities`, 1, 40).map((e, i) => { const x = obj(e, `${path}.entities[${i}]`); return { id: elementId(x.id, `${path}.entities[${i}].id`), meaning: text(x.meaning, `${path}.entities[${i}].meaning`, 600), look: text(x.look, `${path}.entities[${i}].look`, 600) }; });
   unique(entities.map(e => e.id), `${path} entity ids`);
   const known = new Set(entities.map(e => e.id));
   const ref = (v: unknown, p: string) => { const s = elementId(v, p); if (!known.has(s)) throw new Error(`${p} "${s}" is not one of this scene's entities (${[...known].join(', ')}).`); return s; };
   const events = list(o.events, `${path}.events`, 1, 30).map((e, i) => {
     const p = `${path}.events[${i}]`, x = obj(e, p), start = within(num(x.start, `${p}.start`, 0), `${p}.start`), end = within(num(x.end, `${p}.end`, start), `${p}.end`);
-    return { id: id(x.id, `${p}.id`), start, end, what: text(x.what, `${p}.what`, 600), cause: text(x.cause, `${p}.cause`, 400), continues: text(x.continues, `${p}.continues`, 400), actors: list(x.actors, `${p}.actors`, 1, 12).map((a, j) => ref(a, `${p}.actors[${j}]`)) };
+    return { id: id(x.id, `${p}.id`), start, end, what: text(x.what, `${p}.what`, 1000), cause: text(x.cause, `${p}.cause`, 600), continues: text(x.continues, `${p}.continues`, 600), actors: list(x.actors, `${p}.actors`, 1, 12).map((a, j) => ref(a, `${p}.actors[${j}]`)) };
   });
   const shots = list(o.shots, `${path}.shots`, 1, 8).map((v, i) => { const p = `${path}.shots[${i}]`, x = obj(v, p); return { start: within(num(x.start, `${p}.start`, 0), `${p}.start`), camera: text(x.camera, `${p}.camera`, 400) }; });
   if (shots[0].start !== 0) throw new Error(`${path}.shots[0].start must be 0.`);
@@ -99,8 +99,8 @@ function scene(value: unknown, path: string): ScenePlan {
     return { id: id(x.id, `${p}.id`), pdb: x.pdb.toUpperCase(), ...(x.chains !== undefined ? { chains: list(x.chains, `${p}.chains`, 1, 32).map(c => { if (typeof c !== 'string' || !/^[A-Za-z0-9]{1,4}$/.test(c)) throw new Error(`${p}.chains entries are chain IDs.`); return c; }) } : {}), role: text(x.role, `${p}.role`, 300) };
   });
   if (o.transition !== 'fade' && o.transition !== 'cut') throw new Error(`${path}.transition must be "fade" or "cut".`);
-  return { id: id(o.id, `${path}.id`), kit, mode: o.mode, duration, purpose: text(o.purpose, `${path}.purpose`, 600), setup: text(o.setup, `${path}.setup`, 800),
-    entities, events, shots, labels, endState: text(o.endState, `${path}.endState`, 600), transition: o.transition, continuity: text(o.continuity, `${path}.continuity`, 600), assertions,
+  return { id: id(o.id, `${path}.id`), kit, mode: o.mode, duration, purpose: text(o.purpose, `${path}.purpose`, 1500), setup: text(o.setup, `${path}.setup`, 2000),
+    entities, events, shots, labels, endState: text(o.endState, `${path}.endState`, 1200), transition: o.transition, continuity: text(o.continuity, `${path}.continuity`, 1200), assertions,
     ...(structures ? { structures } : {}) };
 }
 

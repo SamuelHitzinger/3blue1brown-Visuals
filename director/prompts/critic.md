@@ -14,7 +14,9 @@ Score each dimension 0–4 (0 absent/wrong, 1 mostly fails, 2 understandable wit
   motion earns no credit.
 - `motion`: speeds, contacts, deformation and transitions look right; no pops, teleports or rubbery artefacts.
 - `camera`: framing establishes orientation and shows the mechanism; the focal subject stays in frame; cuts
-  keep identity.
+  keep identity. Composition counts here: the subject should fill the frame sensibly (no large dead bands,
+  nothing important cramped against an edge or too small to read), and a static camera over a long scene needs
+  a reason. Score 4 only for framing a cinematographer would keep.
 - `labels`: short, readable, beside the right referent, enough time, no collisions.
 - `completeness`: setup → mechanism → result form a complete visible argument; the planned end state is reached.
 
