@@ -1,19 +1,46 @@
 # Development goals (mechanics first)
 
-Derived from Astra's round-1 comparison of baseline renders (unmodified library) against the reference
+Defined with Astra over five comparison rounds of rendered shots against the reference
 (see [reference-analysis.md](reference-analysis.md)). Acceptance criteria are validation targets, not measured
-physical constants. Status is updated as shots are rebuilt and re-reviewed.
+physical constants. Gate every rope shot with `shared/animlib/tools/check-rope.mjs` (per-frame jump, local
+stretch, contour, seek determinism) and review dense consecutive frames, not only contact sheets.
 
-| # | Goal | Acceptance criterion | Status |
+## Status after round 5 (2026-10-23)
+
+Film: `film/out/film.mp4` — 8 shots, 132 s at 720p, reconstructing reference 0:22–3:24 (titles/chromosomes
+0:00–0:22 and the RPA close-up 0:56–1:05 not built). Astra verdict: **PROGRESS** each round; molecular transition
+continuity still **FAIL** overall (route/hold pops fixed; remaining failures are loose contacts and gaps).
+
+| # | Goal | Score (0–4) r1→r5 | Where it stands |
 |---|---|---|---|
-| 1 | One time-dependent molecular frame shared by geometry and attachments | Moving two protein anchors updates DNA, docking sites, fronts and all LODs together; anchor error < one backbone-bead radius (~6 Å); no one-frame lag; sequential and shuffled seeks identical | **Met in gate test** (`check-rope`: hold error ≤ 5.3 Å, shuffled-seek Δ = 0). Rendering (`axis`/`centerline` warp, all LODs), `site`, `dock`, `front`, `carry` all read the solved rope |
-| 2 | Length-controlled DNA deformation with stable material identity | Free spans: transverse excursions 3–8 % of span over 2–6 s; contour of ordinary spans varies < 2 %; nucleotides keep order, no sliding when knots move; no frame flips | Partly: nodes are fixed material coordinates; contour 0.994–1.074 (taut moments exceed 2 %); writhe 5 % of wavelength, 5 s period, scaled by span slack |
-| 3 | Contact-driven homology-search rig (B4) | Hanging loop → upper arch → folded lobes; local displacement ≥ one filament thickness; ≥ 2 contact regions change independently; no passage through protein cores; verified with locked camera | Open (`route`, `avoid` exist; shot not rebuilt) |
-| 4 | Resection coupled to exposure, binding and release (B2) | One front drives strand removal, Exo1 position **and** orientation, nucleotide release, RPA eligibility; ≥ 3 RPAs bind successively behind it; ssDNA wraps each; products visible 0.5–2 s | Partly: `carry` on a rope follows front position and material orientation; release particles and wrapping open |
-| 5 | RAD51/RPA exchange on a shared strand coordinate (B3) | Each protomer occupies an explicit nucleotide interval; local RPA release accompanies replacement; wrapped slack becomes filament-bound contour; ≥ 2 concurrent arrivals | Partly: filaments ride a rope (`on`, `from`, `to`); filament `color` fixed |
-| 6 | Cut, recoil and bridge as one connected event (B1) | Continuous linker first; cut creates two persistent ends separating over 0.5–1.5 s while neighbouring chromatin responds; bridge stays connected | Design: two ropes joined end-to-end by a `{ dna, basePair }` hold, released at the cut |
-| 7 | State-dependent protein and flexible-part motion | Free proteins turn and change approach before binding; bound proteins keep smaller motion without opening contacts; 0.05–0.2 diameters over 0.2–1 s; stiff hinged arms vs soft tails | Open |
-| 8 | Full-reference coverage and a reproducible film gate | Base testing/pairing (1:53–2:07), synthesis with moving loop (2:11–2:29), shrinking dHJ (3:12–3:22); each review has normal-speed playback, overview frames, dense bursts; runnable render command | Partly: `render-film.mjs`, `check-rope.mjs` |
+| 1 | One time-dependent molecular frame shared by geometry and attachments | 0→3 | Centreline warp + rope solve shared by rendering, sites, dock, front, carry, riders; shuffled seeks identical |
+| 2 | Length-controlled DNA deformation with stable material identity | 0→2 | Order-free continuous fit; contour mostly ≤ 1.07; local stretch still up to 1.2–1.8× in places |
+| 3 | Contact-driven homology search (09) | 0→2 | Hanging loop → arch → lobes; lobes not sustained to the end |
+| 4 | Resection coupled to exposure, binding, release (05) | 0→3 | Front, Exo1, debris, successive RPA binding and wrapping |
+| 5 | RAD51/RPA exchange on a shared strand (07) | 0→2 | 3 nt/protomer on 1.5× stretched ssDNA, RPAs pushed and released; filament sags, 58 Å surge |
+| 6 | Cut, recoil and bridge as one connected event (04) | 0→2 | Bridge from frame 0, heads carry the ends after recoil; 85–143 Å grip error during the cut |
+| 7 | State-dependent protein and flexible-part motion | 0→2 | Generic jitter/tethers; no stiff-arm vs soft-tail distinction |
+| 8 | Full-reference coverage and reproducible film gate | 0→3 | 8 shots, film assembly, rope gate; 1× playback review not yet done |
 
-Cosmetic gaps (lower priority): crowd depth hierarchy (prominent foreground copies vs hazed backdrop — `crowd.behind` added),
-finer atomic surface appearance, stronger local shading, label placement, exact hues/fonts.
+**Total 19/32** (baseline library: effectively 0 on the mechanics goals).
+
+## Roadmap (ranked)
+
+1. **Backbone continuity in 11 and 13.** Invader backbone joins currently separate by 66–78 Å (11) and the
+   incoming strand has a 137 Å gap (13). Accept: no unexplained gaps; matching bases reach and keep closed-pair
+   geometry at "Sequence Match".
+2. **Binding contacts in 04.** Accept: ≤ 2 Å binding-site error through grip, cut and recoil; no loose-end catch-up.
+3. **Complete RPA→RAD51 conversion (07, plus the 0:56–1:05 close-up).** Accept: ≥ 3 visible replacements,
+   concurrent arrivals, exclusive nucleotide footprints, a stiff (straight) bound lattice, no surges > 20 Å/frame.
+   Needs per-region stiffness in the rope (bound filament stiff, free ssDNA floppy).
+4. **Sustain the paired folds in 09.** Accept: two lobes and the central arch through the last 4 s; donor
+   spacing ≤ 1.10×, contour ≤ 1.02×.
+5. **Coupled synthesis (13).** Accept: visible growing-end contact, continuous incorporation, the displaced loop
+   deforming in response (the D-loop should be a rope, not a fixed bubble).
+6. **Junction strand exchange (15, 16).** Accept: traceable strand identities through the crossing in close and
+   wide views; formation → migration → dissolution → separated products without topology resets.
+7. **Gate the assembled film.** Accept: reaction state preserved across every cut (no jump from synthesis straight
+   to an existing junction at film 96 s), dense event checks per shot, a full 1× playback review.
+
+Cosmetic gaps (lower priority): crowd depth hierarchy, finer atomic surface shading, label placement, titles,
+exact hues/fonts.
