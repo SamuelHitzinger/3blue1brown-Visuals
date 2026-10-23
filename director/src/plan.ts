@@ -84,7 +84,9 @@ function scene(value: unknown, path: string): ScenePlan {
     const label = text(x.text, `${p}.text`, 60);
     if (label.split(/\s+/).length > 6) throw new Error(`${p}.text must be a short label (≤ 6 words).`);
     if (end - start < Math.min(2, 0.5 + label.split(/\s+/).length * 0.35)) throw new Error(`${p} is on screen for ${(end - start).toFixed(1)} s; give it at least ${Math.min(2, 0.5 + label.split(/\s+/).length * 0.35).toFixed(1)} s to be read.`);
-    return { text: label, for: ref(x.for, `${p}.for`), start, end };
+    if (typeof x.for !== 'string') throw new Error(`${p}.for must name an entity.`);
+    checkRef(x.for, known, `${p}.for`);
+    return { text: label, for: x.for, start, end };
   });
   const assertions = list(o.assertions, `${path}.assertions`, 1, 30).map((a, i) => {
     const p = `${path}.assertions[${i}]`, x = validateAssertion(a, p);
@@ -96,7 +98,7 @@ function scene(value: unknown, path: string): ScenePlan {
   const structures = o.structures === undefined ? undefined : list(o.structures, `${path}.structures`, 0, 12).map((v, i) => {
     const p = `${path}.structures[${i}]`, x = obj(v, p);
     if (typeof x.pdb !== 'string' || !/^[0-9][A-Za-z0-9]{3}$/.test(x.pdb)) throw new Error(`${p}.pdb must be a 4-character PDB ID.`);
-    return { id: id(x.id, `${p}.id`), pdb: x.pdb.toUpperCase(), ...(x.chains !== undefined ? { chains: list(x.chains, `${p}.chains`, 1, 32).map(c => { if (typeof c !== 'string' || !/^[A-Za-z0-9]{1,4}$/.test(c)) throw new Error(`${p}.chains entries are chain IDs.`); return c; }) } : {}), role: text(x.role, `${p}.role`, 300) };
+    return { id: id(x.id, `${p}.id`), pdb: x.pdb.toUpperCase(), ...(x.chains !== undefined ? { chains: list(x.chains, `${p}.chains`, 1, 32).map(c => { if (typeof c !== 'string' || !/^[A-Za-z0-9]{1,4}$/.test(c)) throw new Error(`${p}.chains entries are chain IDs.`); return c; }) } : {}), role: text(x.role, `${p}.role`, 800) };
   });
   if (o.transition !== 'fade' && o.transition !== 'cut') throw new Error(`${path}.transition must be "fade" or "cut".`);
   return { id: id(o.id, `${path}.id`), kit, mode: o.mode, duration, purpose: text(o.purpose, `${path}.purpose`, 1500), setup: text(o.setup, `${path}.setup`, 2000),
