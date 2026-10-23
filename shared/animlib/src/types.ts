@@ -320,6 +320,8 @@ export interface AnimationAction {
   values?: Record<string, number>;
   /** Camera spline keys (camera actions only). The first key is the camera at the track start. */
   path?: CameraPathKey[];
+  /** Camera auto-framing (main camera): fit these elements every frame, blending in over the play. */
+  follow?: { ids: string[]; margin: number; aspect: number };
 }
 /** Partial camera keyframe; omitted fields repeat the previous key. `at` is a 0–1 time fraction. */
 export interface CameraPathKey { target?: Vec3; yaw?: number; pitch?: number; distance?: number; height?: number; perspective?: number; at?: number }
@@ -638,6 +640,9 @@ export interface SceneContext {
     to2D(properties?: Partial<CameraState>): AnimationAction;
     /** Smooth spline through keys from the current camera; distance/height interpolate in log space. */
     path(keys: CameraPathKey[], options?: { fromCurrent?: boolean }): AnimationAction;
+    /** Auto-framing: blend into a camera that keeps fitting these elements (union of world bounds + margin, at
+     *  `aspect`) every frame, until the next main-camera move blends out of it. */
+    follow(targets: ElementHandle | ElementHandle[], options?: { margin?: number; aspect?: number }): AnimationAction;
   };
 }
 export type AtomsSourceInput =

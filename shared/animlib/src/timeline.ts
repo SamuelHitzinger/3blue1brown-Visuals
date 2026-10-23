@@ -6,6 +6,30 @@ import {normalizeFocus} from './depth-focus.js';
 import { applyControlHandles } from "./behaviors.js";
 import { evaluateCameraPath } from "./camera-path.js";
 import { applyThermal } from "./thermal.js";
+import { getWorldBounds } from "./bounds.js";
+
+/**
+ * Camera auto-framing: the camera that fits the union of the elements' world bounds (plus margin) at the given
+ * aspect, seen from the current yaw/pitch. Pure: computed from the frame being evaluated.
+ */
+function fitCamera(frame: Frame, ids: string[], margin: number, aspect: number): { target: [number, number, number]; height: number } | undefined {
+  const cam = frame.camera, cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+  const right = [cy, 0, -sy], up = [-sy * sp, cp, -cy * sp];
+  let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], ur = [Infinity, -Infinity], uu = [Infinity, -Infinity];
+  for (const id of ids) {
+    let b; try { b = getWorldBounds(frame, id); } catch { b = undefined; }
+    if (!b) continue;
+    for (let k = 0; k < 8; k++) {
+      const p = [k & 1 ? b.max[0] : b.min[0], k & 2 ? b.max[1] : b.min[1], k & 4 ? b.max[2] : b.min[2]];
+      lo = lo.map((v, i) => Math.min(v, p[i])); hi = hi.map((v, i) => Math.max(v, p[i]));
+      const r = p[0] * right[0] + p[1] * right[1] + p[2] * right[2], u = p[0] * up[0] + p[1] * up[1] + p[2] * up[2];
+      ur = [Math.min(ur[0], r), Math.max(ur[1], r)]; uu = [Math.min(uu[0], u), Math.max(uu[1], u)];
+    }
+  }
+  if (!(hi[0] >= lo[0])) return undefined;
+  const height = Math.max(1e-3, Math.max(uu[1] - uu[0], (ur[1] - ur[0]) / aspect) * (1 + 2 * margin));
+  return { target: [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2], height };
+}
 
 const smoother = (t: number) => t * t * t * (t * (6 * t - 15) + 10);
 const easings: Record<Track["ease"], (t: number) => number> = {
@@ -132,5 +156,21 @@ export function evaluateScene(scene: CompiledScene, requestedTime: number, optio
     if (e.thermal) applyThermal(e, time);
   }
   const frame = { ...(scene.options.lighting !== undefined ? { lighting: structuredClone(scene.options.lighting) } : {}), ...(animatesInShader(scene) ? { time } : {}), elements: [...elements.values()], camera, cameraAnimated, views: [...views.values()] };
+  // Auto-framing: the latest follow track blends in over its play and stays until the next main-camera track,
+  // which blends out from the live fit (so the camera is continuous without evaluating any other time).
+  const cameraTracks = scene.tracks.filter(tr => tr.action.type === 'camera' && !tr.action.view);
+  const follow = [...cameraTracks].reverse().find(tr => tr.action.follow && tr.start <= time);
+  if (follow) {
+    const next = cameraTracks.find(tr => !tr.action.follow && tr.start >= follow.start && tr !== follow && cameraTracks.indexOf(tr) > cameraTracks.indexOf(follow));
+    const wIn = follow.duration > 0 ? easeAt((time - follow.start) / follow.duration, follow.ease) : 1;
+    const wOut = next && time >= next.start ? 1 - (next.duration > 0 ? easeAt((time - next.start) / next.duration, next.ease) : 1) : 1;
+    const w = Math.max(0, Math.min(wIn, wOut));
+    const f = w > 0 ? fitCamera(frame, follow.action.follow!.ids, follow.action.follow!.margin, follow.action.follow!.aspect) : undefined;
+    if (f) {
+      camera.target = camera.target.map((v, i) => v + (f.target[i] - v) * w) as [number, number, number];
+      camera.height = camera.height * Math.pow(f.height / camera.height, w);
+      frame.cameraAnimated = true;
+    }
+  }
   return options.bindings === false ? frame : applyBindings(frame, scene.bindings);
 }

@@ -869,6 +869,14 @@ export default scene({ mode: '3d', orbit: true }, s => {
   ends exactly on the last key, follows `play`'s ease and interpolates `distance`
   and `height` in log space, so zooms across scales feel constant-speed:
   `s.play(s.camera.path([{ yaw: 1.2, distance: 5 }, { yaw: 2, distance: 60, target: [0, 3, 0] }]), { duration: 8 });`
+- `s.camera.follow(handles, { margin = 0.15, aspect = 16/9 })` returns a main-camera
+  action that blends (over its play) into auto-framing: every frame the camera
+  target and height fit the union of those elements' world bounds plus `margin`
+  (fraction per side) at `aspect`, from the current yaw/pitch, so moving and
+  bound elements stay framed. It lasts until the next main-camera action, which
+  blends out of the live fit; play it alongside the motion it frames:
+  `s.play([s.camera.follow([mass, spring]), mass.moveTo([4, 0])], { duration: 3 });`
+  (Molecular stages frame with `st.camera.focus`.)
 - Rendering has depth testing and 4× MSAA. Circles and text are planar unless
   billboarded.
 

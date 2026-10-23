@@ -398,6 +398,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
         to3D: properties => ({ type: "camera", ids: [], view: id, properties: { perspective: 1, yaw: 0.55, pitch: 0.35, ...properties } }),
         to2D: properties => ({ type: "camera", ids: [], view: id, properties: { perspective: 0, yaw: 0, pitch: 0, ...properties } }),
         path: (keys, pathOptions = {}) => ({ type: "camera", ids: [], view: id, path: clone(keys), ...(pathOptions.fromCurrent === false ? { fromCurrent: false } : {}) } as AnimationAction),
+        follow: () => { throw new Error("s.camera.follow frames the main camera; inside a view, use camera.animate or camera.path"); },
       };
       try {
         const result: unknown = build(scoped);
@@ -830,6 +831,13 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
       to3D: properties => ({ type: "camera", ids: [], properties: { perspective: 1, yaw: 0.55, pitch: 0.35, ...properties } }),
       to2D: properties => ({ type: "camera", ids: [], properties: { perspective: 0, yaw: 0, pitch: 0, ...properties } }),
       path: (keys, pathOptions = {}) => ({ type: "camera", ids: [], path: clone(keys), ...(pathOptions.fromCurrent === false ? { fromCurrent: false } : {}) } as AnimationAction),
+      follow: (targets, followOptions = {}) => {
+        const list = (Array.isArray(targets) ? targets : [targets]).map(t => asHandle(t));
+        if (!list.length || list.some(t => !t || typeof t.id !== 'string' || !live(t.id))) throw new Error('s.camera.follow needs element handles from this scene');
+        const margin = followOptions.margin ?? 0.15, aspect = followOptions.aspect ?? 16 / 9;
+        if (!(margin >= 0 && margin <= 3) || !(aspect > 0.2 && aspect < 5)) throw new Error('s.camera.follow margin must be 0–3 and aspect 0.2–5');
+        return { type: "camera", ids: [], properties: {}, follow: { ids: list.map(t => t.id), margin, aspect } } as AnimationAction;
+      },
     },
   };
   // Retained callbacks may calculate property values, but cannot mutate the builder.
