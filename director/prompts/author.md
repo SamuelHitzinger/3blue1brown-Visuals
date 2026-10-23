@@ -24,7 +24,8 @@ describes a finite timeline; every frame is a pure function of time.
   zero-duration camera changes inside the scene. Compose: size the camera (`height`, `target`) so the subject
   fills most of the frame — no dead bands, nothing important against an edge or too small to read; check this
   with `look`. A long scene with an unmoving camera needs a reason; slow push-ins and reframing as the focus
-  shifts are the default.
+  shifts are the default. `s.camera.follow([handles], { margin })` keeps chosen elements framed while they move
+  (2D/3D scenes); molecular stages use `st.camera.focus`.
 - **Labels.** Short, beside their referent, on screen long enough to read, never overlapping each other.
   Readouts that must survive camera moves go in screen space and are pinned to a corner. No banners,
   paragraphs or multi-line captions: the film is labels-only. A modelling caveat (time compressed, scale
