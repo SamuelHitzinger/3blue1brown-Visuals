@@ -18,7 +18,12 @@ export interface WorldAtoms { count: number; positions: Float32Array; radii: Flo
  */
 /** Atom subset of an element: by per-atom group id (residue / nucleotide / subunit) and chain id. */
 export type AtomSelect = (group: number, chain: string | undefined) => boolean;
-export function worldAtoms(frame: Frame, id: string, store: AtomStore, maxAtoms = 4000, select?: AtomSelect): WorldAtoms | undefined {
+/**
+ * `ledger: true` measures the element's own material before any `vacate` (hand-off) shrinking: vacated atoms keep
+ * their warped positions and full radii, so material handed to another element for display is still counted as
+ * itself — never as the carrier's atoms. Material removed by the generator (trimmed, unfilled) stays absent.
+ */
+export function worldAtoms(frame: Frame, id: string, store: AtomStore, maxAtoms = 4000, select?: AtomSelect, options: { ledger?: boolean } = {}): WorldAtoms | undefined {
   const element = frame.elements.find(e => e.id === id);
   if (!element || element.geometry.kind !== 'atoms' || element.space !== 'world') return undefined;
   const parents = new Map<string, ElementState>();
@@ -27,7 +32,8 @@ export function worldAtoms(frame: Frame, id: string, store: AtomStore, maxAtoms 
   for (let p = parents.get(element.id); p && !seen.has(p.id); p = parents.get(p.id)) { chain.push(p); seen.add(p.id); }
   if (chain.some(e => e.opacity <= 0.002 || e.scale === 0)) return undefined;
   const g = atomsGeometry(element.geometry);
-  const buffer = store.lookup(element.geometry, undefined, JSON.stringify(['measure', element.id])).resolve().buffer;
+  const geometry = options.ledger && (element.geometry as { vacate?: unknown }).vacate ? { ...element.geometry, vacate: undefined } as typeof element.geometry : element.geometry;
+  const buffer = store.lookup(geometry, undefined, JSON.stringify(['measure', element.id, !!options.ledger])).resolve().buffer;
   const transforms = g.instances?.transforms, instances = transforms ? transforms.length / 8 : 1;
   // Present material only (trimmed / not-yet-filled nucleotides have radius 0), restricted to the selection.
   const chosen: number[] = [];

@@ -1742,8 +1742,11 @@ export default scene({ mode: '3d', orbit: false }, s => {
   of the dock: the deposited strand (`<id>-bound`, experimental coordinates,
   riding the protein) fades in while the generated nucleotides it replaces
   shrink away, so the bound strand is the measured structure and does not clash
-  (measurements follow the hand-off: contact and strand-integrity selections on
-  the DNA include the deposited residues now carrying those nucleotides);
+  (measurements: contact on a DNA selection includes the deposited residues once
+  the host verifies the hand-off from the frame — one residue per nucleotide, each
+  on its nucleotide's laid position; strand integrity is measured on the strand's
+  own material, which keeps every nucleotide; the nucleotide beside each end is
+  hidden in the display);
   `show: 'strand'` keeps the generated nucleotides (they approximate the bound
   path but overlap the protein by up to ~0.35 nm). The hand-off is permanent for
   the shot — to show release, use `show: 'strand'`. Give the strand

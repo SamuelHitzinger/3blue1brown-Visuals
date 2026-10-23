@@ -75,6 +75,8 @@ describe('binding-mode docking on a deposited strand', () => {
     await fails(`{ chain: 'A' }`, /not a nucleic-acid chain \(DNA\/RNA chains: K\)/);
     await fails(`{ chain: 'K', show: 'ghost' }`, /show must be 'deposited' or 'strand'/);
     await fails(`{ strand: 1 }`, /needs chain/);
+    // Binding the strand that a single-stranded stretch removed is an error, not a silent hand-off of the other strand.
+    await expect(compileSource(scene(`{ chain: 'K', strand: 1 }`).replace("keep: 1", "keep: 2"), { assetCatalog: registry.catalog }, { executionLimitMs: 5000 })).rejects.toThrow(/strand 1 is absent at base pair \d+ of dna \(that stretch keeps strand 2\); bind strand 2/);
   });
 
   it('rejects footprints that share material and accepts spaced ones', async () => {

@@ -127,6 +127,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       pins: RopePinState[]; routes: RopeRouteState[]; avoid: Element[];
       /** Stretched material ranges (params) with factor ramps. */
       stretches: { from: number; to: number; ramps: { start: number; duration: number; to: number }[] }[];
+      /** Dynamic DNA segments as authored (strand occupancy for binding checks). */
+      segments?: AnyRecord[];
       /** Binding-mode footprints (base pairs, lead-outs included) already routed on this strand. */
       bindings?: { from: number; to: number; by: string }[];
       cache: Map<number, { nodes: Float64Array; deltas: Float64Array }>;
@@ -491,9 +493,18 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
             const path: KVec3[] = (o.binding.strand === 2 ? [...axis.path].reverse() : axis.path).map((p: number[]) => [p[0], p[1], p[2]] as KVec3);
             // As many nucleotides as the deposited strand has, stretched to its contour (bound ssDNA is extended).
             const residues = chain.residueRange ? chain.residueRange[1] - chain.residueRange[0] + 1 : Math.round(axis.length / RISE) + 1;
+            // One generated nucleotide per deposited residue: numbering must be consecutive (the path lists every residue up to 48).
+            if (axis.path.length <= 48 && axis.path.length !== residues) throw new Error(`${el.id}.dock binding: chain ${o.binding.chain} of ${info.asset} has ${axis.path.length} residues numbered over ${residues}; binding needs consecutively numbered residues`);
             const n = partner.dna?.count ?? 0, span = Math.max(2, Math.min(n, residues));
             const from = Math.max(0, Math.min(n - span, Math.round(o.site.basePair - (span - 1) / 2))), to = Math.min(n - 1, from + span - 1);
             const factor = axis.length / Math.max(RISE, (to - from) * RISE);
+            // The strand bound must be the strand present there: a single-stranded stretch keeping the other strand is an error.
+            const strand = o.binding.strand === 2 ? 2 : 1;
+            // Segments resolve in order (later ones override), as the generator resolves them.
+            const kept = new Array<number>(to - from + 1).fill(0);
+            for (const sg of partner.rope!.segments ?? []) for (let k = Math.max(from, sg.from ?? 0); k <= Math.min(to, sg.to ?? n - 1); k++) kept[k - from] = sg.state === 'single' ? (sg.keep ?? 1) : 0;
+            const wrong = kept.findIndex(k => k !== 0 && k !== strand);
+            if (wrong >= 0) throw new Error(`${el.id}.dock binding: strand ${strand} is absent at base pair ${from + wrong} of ${partner.id} (that stretch keeps strand ${kept[wrong]}); bind strand ${kept[wrong]}`);
             // Lead-outs: a few nucleotides either side continue straight along the deposited end directions, so the
             // flanks leave the protein the way the bound strand does instead of cutting back through it.
             const step = axis.length / Math.max(1, path.length - 1), lo = Math.max(0, from - LEAD_OUT), hi = Math.min(n - 1, to + LEAD_OUT);
@@ -1013,6 +1024,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           return v;
         };
         const segs = (params.segments ?? []) as AnyRecord[];
+        ropeState.segments = segs;
         const strandState = (t: number) => {
           // Resolved exactly as the generator resolves segments (dna.ts addDuplex): in order, later segments
           // override earlier ones per base pair; each fill / trim segment ranks its own range.
