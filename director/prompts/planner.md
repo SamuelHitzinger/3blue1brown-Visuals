@@ -62,7 +62,7 @@ overlap deeper than `minGap`, default -0.15 nm: deposited complexes touch at abo
 through the DNA fails it. When the protein's asset contains its deposited DNA/RNA (the library lists DNA/RNA
 chains), plan binding mode — the protein sits as in the experimental complex and the bound stretch becomes the
 deposited strand — and say so in the scene notes. Each bound protein occupies its deposited footprint (RPA: 25 nt)
-plus a few nucleotides of lead-out; plan neighbouring proteins at least ~35 nt apart on single-stranded DNA that
+plus a few nucleotides of lead-out; plan neighbouring proteins at least ~40 nt apart (RPA: 25 + lead-outs + 6 free) on single-stranded DNA that
 is already exposed when they bind, and window their contact assertions from the end of binding. Also `ropeIntegrity` for every DNA strand that is cut,
 exposed, stretched or wrapped (the strand keeps its material: no gaps, no rubber). `near` (bounding boxes) is
 only for coarse proximity.

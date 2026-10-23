@@ -1727,7 +1727,8 @@ export default scene({ mode: '3d', orbit: false }, s => {
   running 5′→3′ along `strand` (1 with increasing base pairs, 2 against). Its
   footprint is as many nucleotides as the deposited chain has (25 for RPA in
   4GNX) plus 4 lead-out nucleotides each side; footprints on one strand may not
-  overlap, so space neighbouring proteins at least footprint + 9 base pairs
+  overlap and must leave 6 free nucleotides between them, so space neighbouring
+  proteins at least footprint + 15 base pairs
   apart. Hand-off and seating act only where the strand is single-stranded at
   that time — dock behind a resection front, not ahead of it. By
   default (`route`) the strand's own material is laid along the deposited path

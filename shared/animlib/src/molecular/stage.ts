@@ -50,6 +50,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
   const JUNCTION = 1.4;
   /** Binding mode: weight of the away-from-the-protein direction in the lead-outs (0 = deposited end direction). */
   const LEAD_AWAY = 1.5;
+  /** Binding mode: free nucleotides required between neighbouring footprints (lead-outs included). */
+  const FREE_BETWEEN = 6;
   /** Visible height per unit camera distance (~20° vertical field of view). */
   const LENS = 0.36;
   /** Anonymous blob shape variants chosen by id when no seed is given. */
@@ -477,7 +479,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
               const dir = kit.normalize(from.position, [0, 1, 0]);
               return { position: kit.scale(dir, partner.radius * scale), normal: dir };
             })();
-            return ch.dock(from, { site: resolvedSite, ownSite, standoff: o.standoff !== undefined ? o.standoff * scale : undefined, partnerRadius: partner.radius * scale * 0.9, moverRadius: el.radius * scale, gap: (o.gap ?? 0) * scale, overshoot: o.overshoot !== undefined ? o.overshoot * scale : undefined, drift: o.drift !== undefined ? o.drift * scale : undefined, seed: seed + hashId(el.id) + start * 1000 }).sample;
+            // A binding-mode dock settles without overshoot: swinging past the site would carry the protein through the strand.
+            return ch.dock(from, { site: resolvedSite, ownSite, standoff: o.standoff !== undefined ? o.standoff * scale : undefined, partnerRadius: partner.radius * scale * 0.9, moverRadius: el.radius * scale, gap: (o.gap ?? 0) * scale, overshoot: o.overshoot !== undefined ? o.overshoot * scale : o.binding !== undefined ? 0 : undefined, drift: o.drift !== undefined ? o.drift * scale : undefined, seed: seed + hashId(el.id) + start * 1000 }).sample;
           } });
           if (o.attach === false) holdWorld(el, start + duration);
           // Binding mode on a flexible strand: the strand's own material is laid along the deposited path through
@@ -501,8 +504,10 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
             const away = (end: KVec3, dir: KVec3) => kit.normalize(kit.add(dir, kit.scale(kit.normalize(kit.sub(end, body), dir), OUT)), dir);
             const d0 = away(path[0], endDir(path[0], path[Math.min(2, path.length - 1)])), d1 = away(path[path.length - 1], endDir(path[path.length - 1], path[Math.max(0, path.length - 3)]));
             // Footprints may not share material: two proteins routing the same nucleotides pull them apart.
-            const taken = (partner.rope!.bindings ??= []).find(b => lo <= b.to && b.from <= hi);
-            if (taken) throw new Error(`${el.id}.dock binding: its footprint on ${partner.id} (base pairs ${lo}–${hi}: ${span} deposited nucleotides centred on basePair ${o.site.basePair}, plus ${LEAD_OUT} lead-out each side) overlaps ${taken.by}'s (${taken.from}–${taken.to}). site.basePair is the footprint centre; space neighbouring proteins at least ${span + 2 * LEAD_OUT + 1} base pairs apart.`);
+            // ...and neighbours keep FREE_BETWEEN free nucleotides between their footprints: two fully held routes
+            // with nothing between them would have to stretch one segment across whatever gap their placement leaves.
+            const taken = (partner.rope!.bindings ??= []).find(b => lo - FREE_BETWEEN <= b.to && b.from <= hi + FREE_BETWEEN);
+            if (taken) throw new Error(`${el.id}.dock binding: its footprint on ${partner.id} (base pairs ${lo}–${hi}: ${span} deposited nucleotides centred on basePair ${o.site.basePair}, plus ${LEAD_OUT} lead-out each side) is within ${FREE_BETWEEN} nucleotides of ${taken.by}'s (${taken.from}–${taken.to}). site.basePair is the footprint centre; space neighbouring proteins at least ${span + 2 * LEAD_OUT + FREE_BETWEEN + 1} base pairs apart.`);
             partner.rope!.bindings.push({ from: lo, to: hi, by: el.id });
             // The nucleotide next to each end is handed off with it (see vacateRange); the two links around it are
             // compressed to half, so the first visible flank nucleotide sits one natural step from the deposited end
