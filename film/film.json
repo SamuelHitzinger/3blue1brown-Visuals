@@ -1,0 +1,14 @@
+{
+  "_comment": "Shot order of the film (reference: WEHI 'DNA Break Repair by Homologous Recombination', 2024). `ref` is the reference segment each shot reconstructs. Shots join with `fade` s crossfades.",
+  "fade": 0.6,
+  "shots": [
+    { "file": "shots/04-chromatin-cut.js", "ref": "0:22–0:40" },
+    { "file": "shots/05-resection.js", "ref": "0:40–0:56" },
+    { "file": "shots/07-rad51-loading.js", "ref": "1:05–1:22" },
+    { "file": "shots/09-homology-search.js", "ref": "1:30–1:44" },
+    { "file": "shots/11-base-testing.js", "ref": "1:45–2:11" },
+    { "file": "shots/13-dloop-synthesis.js", "ref": "2:11–2:29" },
+    { "file": "shots/15-holliday-junction.js", "ref": "2:45–3:07" },
+    { "file": "shots/16-double-holliday.js", "ref": "3:07–3:24" }
+  ]
+}

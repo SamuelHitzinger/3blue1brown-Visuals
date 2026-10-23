@@ -21,14 +21,17 @@ export default scene({ mode: '3d', orbit: false }, s => {
   const N = 1500, a1 = 560, a2 = 940;
   const dynA = { step: 10, writhe: { amplitude: 90, wavelength: 900, period: 5 }, holds: [{ basePair: 0, target: [-212, 85, -10] }, { basePair: N - 1, target: [212, 85, -10] }, { basePair: a1, target: j1 }, { basePair: a2, target: j2 }] };
   const dynB = { step: 10, writhe: { amplitude: 90, wavelength: 900, period: 5.5 }, holds: [{ basePair: 0, target: [-212, -85, 10] }, { basePair: N - 1, target: [212, -85, 10] }, { basePair: a1, target: j1 }, { basePair: a2, target: j2 }] };
-  const A = st.dna('duplex-a', { basePairs: N, representation: 'rope', colors: pale, path: [[-2120, 850, -100], [-900, 420, 0], [0, 330, 30], [900, 420, 0], [2120, 850, -100]], dynamic: dynA });
-  const B = st.dna('duplex-b', { basePairs: N, representation: 'rope', colors: pale, path: [[-2120, -850, 100], [-900, -420, 0], [0, -330, -30], [900, -420, 0], [2120, -850, 100]], dynamic: dynB });
+  const B = st.dna('duplex-b', { basePairs: N, representation: 'rope', colors: pale, path: [[-2480, -450, 100], [0, -470, 0], [2480, -450, 100]], dynamic: dynB });
+  const A = st.dna('duplex-a', { basePairs: N, representation: 'rope', colors: pale, path: [[-2480, 450, -100], [0, 470, 0], [2480, 450, -100]], dynamic: { ...dynA, avoid: [B] } });
   st.label('Double Holliday Junction', { for: B, side: 'down', hold: 6 });
   st.wait(2);
   // Convergent branch migration: both junctions run inward; the material between them is reeled out.
   const mid = (a1 + a2) / 2;
   st.play([j1.moveTo([-4, 1, 0]), j2.moveTo([4, -1, 0]), A.slide(a1, mid - 12), A.slide(a2, mid + 12), B.slide(a1, mid - 12), B.slide(a2, mid + 12)], { duration: 11, ease: 'smooth' });
   // Dissolution: the junctions let go; the two duplexes separate.
-  st.play([A.free(mid - 12), A.free(mid + 12), B.free(mid - 12), B.free(mid + 12), j1.release({ distance: 300, direction: [-0.3, 1, 0.4] }), j2.release({ distance: 300, direction: [0.3, -1, 0.4] })], { duration: 3 });
+  // The products part: the junction grips let go and each duplex is drawn back toward its own side.
+  st.play([A.free(mid - 12), A.free(mid + 12), B.free(mid - 12), B.free(mid + 12), j1.release({ distance: 300, direction: [-0.3, 1, 0.4] }), j2.release({ distance: 300, direction: [0.3, -1, 0.4] }),
+    A.free(0, [-212, 85, -10]), A.free(N - 1, [212, 85, -10]), B.free(0, [-212, -85, 10]), B.free(N - 1, [212, -85, 10]),
+    A.hold(0, [-248, 45, -10]), A.hold(N - 1, [248, 45, -10]), B.hold(0, [-248, -45, 10]), B.hold(N - 1, [248, -45, 10])], { duration: 3.5 });
   st.wait(2);
 });
