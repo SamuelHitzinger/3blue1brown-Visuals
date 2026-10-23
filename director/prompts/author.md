@@ -30,6 +30,9 @@ describes a finite timeline; every frame is a pure function of time.
   paragraphs or multi-line captions: the film is labels-only. A modelling caveat (time compressed, scale
   exaggerated) is at most a 2–4 word tag in a corner, away from the action ("time compressed").
 - **Truth.** Use the plan's numbers and equations exactly. Do not invent API: if unsure, call `docs`.
+- **Molecular material.** Build DNA with `st.dna(..., { dynamic })` and drive it with holds, routes, trims,
+  fills and docking: strands then keep their material and contacts are real (the host checks atom contact and
+  rope integrity). Hand-made bead strands or point clouds cannot pass those checks.
 
 ## Workflow
 1. Write the complete scene and `compile` it (fix all errors; the result lists element ids and duration).

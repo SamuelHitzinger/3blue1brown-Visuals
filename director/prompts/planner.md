@@ -35,6 +35,10 @@ your contract with the author: write the ones that would catch a *wrong* mechani
 happens, a quantity that doesn't follow its equation, a moving subject that leaves the frame, a label collision),
 not cosmetic ones. Use entity ids. Use generous but meaningful tolerances in world units — molecular scenes
 are in nanometres (1 world unit = 1 nm), math/physics in the scene's own units.
+Molecular binding and handling claims need real evidence: `contact` (closest atom surfaces, in nm) for every
+"binds / grips / docks / coats" event while it holds, and `ropeIntegrity` for every DNA strand that is cut,
+exposed, stretched or wrapped (the strand keeps its material: no gaps, no rubber). `near` (bounding boxes) is
+only for coarse proximity.
 Prefer: `exists` for the main actors over the whole scene; `onScreen` for the focal subject during its key
 event; `moves` for things that must visibly move; `near` for contacts that must happen; `follows` / `areaRatio`
 for quantitative claims; `smooth` against teleports; `textClear` over the whole scene.

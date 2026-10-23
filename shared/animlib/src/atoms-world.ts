@@ -1,0 +1,77 @@
+/**
+ * World-space atoms of an evaluated frame (host-side measurement, not rendering): the same atom store the
+ * renderer uses (generators, progress deformers, blends and centreline warps), then the element's instance
+ * transforms and its group chain. Thermal translation is already in the evaluated position; per-atom wiggle
+ * and screen-space effects are ignored. Used for atom-level contact and integrity checks.
+ */
+import { AtomStore } from './atom-render.js';
+import { rotate } from './geometry.js';
+import { atomsGeometry, quatRotate } from './molecular-resources.js';
+import type { AtomAssetResolver } from './molecular-resources.js';
+import type { ElementState, Frame, Vec3 } from './types.js';
+
+export interface WorldAtoms { count: number; positions: Float32Array; radii: Float32Array }
+
+/**
+ * World positions and radii of up to `maxAtoms` atoms of element `id` (evenly strided when larger), or undefined
+ * when the element is missing, not atoms, or invisible. One store per caller keeps decoded assets cached.
+ */
+export function worldAtoms(frame: Frame, id: string, store: AtomStore, maxAtoms = 4000): WorldAtoms | undefined {
+  const element = frame.elements.find(e => e.id === id);
+  if (!element || element.geometry.kind !== 'atoms' || element.space !== 'world') return undefined;
+  const parents = new Map<string, ElementState>();
+  for (const e of frame.elements) if (e.geometry.kind === 'group') for (const child of e.geometry.children ?? []) parents.set(child, e);
+  const chain: ElementState[] = [element], seen = new Set([element.id]);
+  for (let p = parents.get(element.id); p && !seen.has(p.id); p = parents.get(p.id)) { chain.push(p); seen.add(p.id); }
+  if (chain.some(e => e.opacity <= 0.002 || e.scale === 0)) return undefined;
+  const g = atomsGeometry(element.geometry);
+  const buffer = store.lookup(element.geometry, undefined, JSON.stringify(['measure', element.id])).resolve().buffer;
+  const transforms = g.instances?.transforms, instances = transforms ? transforms.length / 8 : 1;
+  const total = buffer.count * instances, stride = Math.max(1, Math.ceil(total / maxAtoms)), n = Math.ceil(total / stride);
+  const positions = new Float32Array(3 * n), radii = new Float32Array(n);
+  const toWorld = (p: Vec3): Vec3 => { for (const s of chain) p = rotate(p.map(v => v * s.scale) as Vec3, s.rotation).map((v, i) => v + s.position[i]) as Vec3; return p; };
+  let k = 0;
+  for (let j = 0; j < total && k < n; j += stride) {
+    const inst = Math.floor(j / buffer.count), a = j % buffer.count;
+    const t = transforms ? Array.from(transforms.slice(inst * 8, inst * 8 + 8)) : [0, 0, 0, 0, 0, 0, 1, 1];
+    const qn = Math.hypot(t[3], t[4], t[5], t[6]) || 1, q = [t[3] / qn, t[4] / qn, t[5] / qn, t[6] / qn], s = t[7] * g.scale;
+    const local = quatRotate(q, [buffer.positions[3 * a] * s, buffer.positions[3 * a + 1] * s, buffer.positions[3 * a + 2] * s]);
+    const w = toWorld([local[0] + t[0], local[1] + t[1], local[2] + t[2]]);
+    positions[3 * k] = w[0]; positions[3 * k + 1] = w[1]; positions[3 * k + 2] = w[2];
+    radii[k] = buffer.radii[a] * s * chain.reduce((m, e) => m * e.scale, 1);
+    k++;
+  }
+  return { count: k, positions: positions.subarray(0, 3 * k), radii: radii.subarray(0, k) };
+}
+
+/** Smallest surface gap (centre distance minus both radii) between two atom sets, via a uniform grid. */
+export function atomGap(a: WorldAtoms, b: WorldAtoms): number {
+  if (!a.count || !b.count) return Infinity;
+  let maxR = 0; for (let i = 0; i < b.count; i++) maxR = Math.max(maxR, b.radii[i]);
+  let cell = 0; for (let i = 0; i < a.count; i++) cell = Math.max(cell, a.radii[i]); cell = Math.max(1e-6, (cell + maxR) * 2);
+  const grid = new Map<string, number[]>(), key = (x: number, y: number, z: number) => `${x},${y},${z}`;
+  for (let i = 0; i < b.count; i++) { const k = key(Math.floor(b.positions[3 * i] / cell), Math.floor(b.positions[3 * i + 1] / cell), Math.floor(b.positions[3 * i + 2] / cell)); const l = grid.get(k); if (l) l.push(i); else grid.set(k, [i]); }
+  let best = Infinity, searched = false;
+  for (let i = 0; i < a.count; i++) {
+    const cx = Math.floor(a.positions[3 * i] / cell), cy = Math.floor(a.positions[3 * i + 1] / cell), cz = Math.floor(a.positions[3 * i + 2] / cell);
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
+      const l = grid.get(key(cx + dx, cy + dy, cz + dz)); if (!l) continue;
+      searched = true;
+      for (const j of l) {
+        const d = Math.hypot(a.positions[3 * i] - b.positions[3 * j], a.positions[3 * i + 1] - b.positions[3 * j + 1], a.positions[3 * i + 2] - b.positions[3 * j + 2]) - a.radii[i] - b.radii[j];
+        if (d < best) best = d;
+      }
+    }
+  }
+  if (searched) return best;
+  // Far apart: the closest pair is farther than one cell; fall back to a strided brute force estimate.
+  const step = Math.max(1, Math.ceil(Math.sqrt(a.count * b.count) / 2000));
+  for (let i = 0; i < a.count; i += step) for (let j = 0; j < b.count; j += step) {
+    const d = Math.hypot(a.positions[3 * i] - b.positions[3 * j], a.positions[3 * i + 1] - b.positions[3 * j + 1], a.positions[3 * i + 2] - b.positions[3 * j + 2]) - a.radii[i] - b.radii[j];
+    if (d < best) best = d;
+  }
+  return best;
+}
+
+export { AtomStore };
+export type { AtomAssetResolver };

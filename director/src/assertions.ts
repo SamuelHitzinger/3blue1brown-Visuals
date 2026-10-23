@@ -3,7 +3,7 @@
  * time). Every result is pass | fail | unknown with the measured value, units and coverage — unknown is not
  * pass. Assertions come from the plan (planner session) and host templates, not from the shot author.
  */
-import { getScreenBounds, getWorldBounds, detectOverlaps } from 'animlib/core';
+import { AtomStore, atomGap, getScreenBounds, getWorldBounds, detectOverlaps, worldAtoms } from 'animlib/core';
 import type { AssetGeometryResolver, Bounds3D, Frame, ElementState } from 'animlib/core';
 import { compileExpression } from './expr.ts';
 
@@ -18,9 +18,11 @@ export type Assertion =
   | { kind: 'smooth'; ids: string[]; during: Interval; maxSpeed: number; why?: string }
   | { kind: 'follows'; id: string; during: Interval; axis: 'x' | 'y' | 'z'; expr: string; tolerance: number; why?: string }
   | { kind: 'areaRatio'; id: string; during: Interval; expr: string; tolerance: number; why?: string }
-  | { kind: 'textClear'; during: Interval; why?: string };
+  | { kind: 'textClear'; during: Interval; why?: string }
+  | { kind: 'contact'; a: string; b: string; during: Interval; maxGap: number; why?: string }
+  | { kind: 'ropeIntegrity'; id: string; during: Interval; maxStretch?: number; maxContour?: number; why?: string };
 
-export const ASSERTION_KINDS = ['exists', 'onScreen', 'moves', 'still', 'near', 'apart', 'smooth', 'follows', 'areaRatio', 'textClear'] as const;
+export const ASSERTION_KINDS = ['exists', 'onScreen', 'moves', 'still', 'near', 'apart', 'smooth', 'follows', 'areaRatio', 'textClear', 'contact', 'ropeIntegrity'] as const;
 
 /** Prompt-facing description (planner and author see the same contract). */
 export const ASSERTION_DOC = `Assertions (scene-local seconds; ids are scene element ids; world units unless noted):
@@ -33,7 +35,9 @@ export const ASSERTION_DOC = `Assertions (scene-local seconds; ids are scene ele
 - {"kind":"smooth","ids","during","maxSpeed"} — no frame-to-frame jump faster than maxSpeed (units/s) at 30 fps.
 - {"kind":"follows","id","during","axis":"x"|"y"|"z","expr","tolerance"} — bounds-centre coordinate stays within tolerance of expr(t); expr uses t (scene seconds), + - * / ^, sin cos exp sqrt abs min max clamp, pi.
 - {"kind":"areaRatio","id","during","expr","tolerance"} — area of a closed path (its points, local units) divided by its area at during[0] stays within tolerance (relative) of expr(t).
-- {"kind":"textClear","during"} — no two text/LaTeX labels overlap on screen.`;
+- {"kind":"textClear","during"} — no two text/LaTeX labels overlap on screen.
+- {"kind":"contact","a","b","during","maxGap"} — molecular (atoms) elements: the closest atom surfaces of a and b stay within maxGap world units (molecular scenes: 1 unit = 1 nm, so 0.3 = 3 Å) — real contact, not bounding boxes. Sampled 10 times per second.
+- {"kind":"ropeIntegrity","id","during","maxStretch"?:1.2,"maxContour"?:1.08} — a dynamic DNA / flexible strand keeps its material: no segment stretched beyond maxStretch × its rest length and total contour within maxContour of rest (no gaps, no rubber).`;
 
 export interface AssertionResult {
   index: number; kind: Assertion['kind']; status: 'pass' | 'fail' | 'unknown';
@@ -66,6 +70,8 @@ export function validateAssertion(a: unknown, path: string): Assertion {
     case 'follows': str('id'); if (!['x', 'y', 'z'].includes(x.axis as string)) throw new Error(`${path}.axis must be x, y or z.`); str('expr'); num('tolerance'); compileExpression(x.expr as string, ['t']); break;
     case 'areaRatio': str('id'); str('expr'); num('tolerance'); compileExpression(x.expr as string, ['t']); break;
     case 'textClear': break;
+    case 'contact': str('a'); str('b'); num('maxGap'); break;
+    case 'ropeIntegrity': str('id'); if (x.maxStretch !== undefined) num('maxStretch', 1); if (x.maxContour !== undefined) num('maxContour', 1); break;
   }
   return x as unknown as Assertion;
 }
@@ -88,6 +94,8 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
   const frameAt = (t: number) => { const key = Math.round(t * 1e6) / 1e6; let f = frames.get(key); if (!f) { f = sampler.sample(key); frames.set(key, f); } return f; };
   const opts = { assetGeometry: sampler.assetGeometry, width: viewport.width, height: viewport.height };
   const world = (f: Frame, id: string) => { try { return getWorldBounds(f, id, opts); } catch { return undefined; } };
+  let store: AtomStore | undefined;
+  const atoms = (f: Frame, id: string) => worldAtoms(f, id, store ??= new AtomStore(sampler.assetGeometry as never), 3000);
   return assertions.map((a, index) => {
     const result = evaluateOne(a, index);
     // A pass only counts for the interval actually observed: a scene shorter than the interval is not evidence.
@@ -182,6 +190,35 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
             const err = Math.abs(area / base0 - fn(t)) / Math.max(1e-9, Math.abs(fn(t))); if (!(err <= worst)) { worst = err; worstAt = t; }
           }
           return { ...base, status: worst <= a.tolerance ? 'pass' : 'fail', measured: worst, limit: a.tolerance, unit: 'relative error', worstAt, coverage, detail: `Max relative area-ratio error ${worst.toFixed(4)} at ${worstAt.toFixed(2)} s.` };
+        }
+        case 'contact': {
+          let worst = -Infinity, worstAt = ts[0];
+          for (const t of times(a.during, sampler.duration, 10)) {
+            const f = frameAt(t), A = atoms(f, a.a), B = atoms(f, a.b);
+            if (!A || !B) return { ...base, status: !visibleIn(f, !A ? a.a : a.b) ? 'fail' : 'unknown', worstAt: t, coverage, detail: `${!A ? a.a : a.b} has no visible atoms at ${t.toFixed(2)} s (contact needs two atoms elements).` };
+            const g = atomGap(A, B); if (g > worst) { worst = g; worstAt = t; }
+          }
+          return { ...base, status: worst <= a.maxGap ? 'pass' : 'fail', measured: worst, limit: a.maxGap, unit: 'world units between atom surfaces', worstAt, coverage, detail: `Largest closest-atom gap ${worst.toFixed(3)} at ${worstAt.toFixed(2)} s.` };
+        }
+        case 'ropeIntegrity': {
+          const maxStretch = a.maxStretch ?? 1.2, maxContour = a.maxContour ?? 1.08;
+          let worstStretch = 0, worstContour = 1, worstAt = ts[0];
+          for (const t of ts) {
+            const e = visibleIn(frameAt(t), a.id) as ElementState | undefined;
+            const g = e?.geometry as unknown as { centerline?: number[]; axis?: number[] } | undefined;
+            if (!g?.centerline || !g.axis || g.centerline.length !== g.axis.length || g.axis.length < 6) return { ...base, status: 'unknown', worstAt: t, coverage, detail: `${a.id} is not a dynamic rope (no centreline) at ${t.toFixed(2)} s; build it with st.dna(..., { dynamic }) so its material can be checked.` };
+            const c = g.centerline, x = g.axis, n = x.length / 3;
+            let rest = 0, bent = 0;
+            for (let i = 0; i + 1 < n; i++) {
+              const r = Math.hypot(x[3 * i + 3] - x[3 * i], x[3 * i + 4] - x[3 * i + 1], x[3 * i + 5] - x[3 * i + 2]), d = Math.hypot(c[3 * i + 3] - c[3 * i], c[3 * i + 4] - c[3 * i + 1], c[3 * i + 5] - c[3 * i + 2]);
+              rest += r; bent += d;
+              if (r > 0 && d / r > worstStretch) { worstStretch = d / r; worstAt = t; }
+            }
+            const ratio = rest > 0 ? bent / rest : 1;
+            if (Math.abs(Math.log(ratio)) > Math.abs(Math.log(worstContour))) worstContour = ratio;
+          }
+          const ok = worstStretch <= maxStretch && Math.max(worstContour, 1 / worstContour) <= maxContour;
+          return { ...base, status: ok ? 'pass' : 'fail', measured: worstStretch, limit: maxStretch, unit: 'segment length / rest length', worstAt, coverage, detail: `Worst segment stretch ${worstStretch.toFixed(3)}×, contour ${worstContour.toFixed(3)}× of rest (limits ${maxStretch}×, ${maxContour}×).` };
         }
         case 'textClear': {
           for (const t of times(a.during, sampler.duration, 4)) {

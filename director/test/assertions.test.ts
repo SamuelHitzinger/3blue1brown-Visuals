@@ -111,3 +111,31 @@ describe('observation semantics (review round 3)', () => {
     expect(smooth.status).toBe('fail');
   });
 });
+
+describe('molecular evidence (atom contact, rope integrity)', () => {
+  const molecular = (body: string) => `export default scene({ mode: '3d', orbit: false }, s => {
+    const st = molecularStage(s, { crowd: false, thermal: false });
+    const dna = st.dna('dna', { basePairs: 120, dynamic: { holds: [{ basePair: 0, target: [-25, 0, 0] }, { basePair: 119, target: [15, 0, 0] }] } });
+    const p = st.blob('p', { radius: 18, position: [0, 6, 0] });
+    ${body}
+  });`;
+  it('measures contact between atom surfaces, not boxes', async () => {
+    const docked = molecular(`st.play(p.dock(dna, { site: { basePair: 60, groove: 'major' } }), { duration: 2 }); st.wait(1);`);
+    const away = molecular(`st.play(p.moveTo([0, 8, 0]), { duration: 2 }); st.wait(1);`);
+    const check = { kind: 'contact', a: 'p', b: 'dna', during: [2.2, 3], maxGap: 0.3 } as const;
+    const [touch] = await run(docked, [check]);
+    const [gap] = await run(away, [check]);
+    expect(touch.status).toBe('pass');
+    expect(gap.status).toBe('fail');
+    expect(gap.measured!).toBeGreaterThan(touch.measured!);
+  });
+
+  it('flags stretched strand material', async () => {
+    const intact = molecular(`st.wait(2);`), stretched = molecular(`st.play(dna.stretch(30, 90, 2), { duration: 1 }); st.wait(1);`);
+    const check = { kind: 'ropeIntegrity', id: 'dna', during: [0, 2], maxStretch: 1.25, maxContour: 1.1 } as const;
+    expect((await run(intact, [check]))[0].status).toBe('pass');
+    expect((await run(stretched, [check]))[0].status).toBe('fail');
+    const [notRope] = await run(oscillator(1), [{ kind: 'ropeIntegrity', id: 'mass', during: [0, 1] }]);
+    expect(notRope.status).toBe('unknown');
+  });
+});
