@@ -10,7 +10,9 @@ import type { KQuat, KVec3 } from './kit.js';
 import { createRopeKit } from './rope.js';
 import type { RopeObstacle, RopePin, RopeRoute, RopeSpec, RopeWrithe } from './rope.js';
 
-export const ROPE_HOST_LIMITS = { ropes: 64, nodes: 512, iterations: 256, pins: 128, routes: 64, routePoints: 1024, obstacles: 8192, modes: 32 } as const;
+export const ROPE_HOST_LIMITS = { ropes: 64, nodes: 512, iterations: 256, pins: 128, routes: 64, routePoints: 1024, obstacles: 8192, modes: 32,
+  /** Estimated work per solve: nodes × iterations × (1 + obstacles + pins + route points). ~50 ms natively. */
+  work: 40_000_000 } as const;
 
 export interface RopeHost {
   /** Registers a rope's static data (JSON); returns its id. */
@@ -35,7 +37,8 @@ const parse = (json: unknown, what: string): Record<string, unknown> => {
   try { return object(JSON.parse(json as string), what); } catch (error) { if (error instanceof RopeInputError) throw error; return fail(`${what} is not valid JSON`); }
 };
 
-export function createRopeHost(): RopeHost {
+/** `deadline()` (ms since epoch) is the caller's execution limit: a solve never starts after it. */
+export function createRopeHost(options: { deadline?: () => number } = {}): RopeHost {
   const kit = createMolecularKit(), rope = createRopeKit(kit), L = ROPE_HOST_LIMITS;
   const ropes: { spec: RopeSpec; axis: number[]; restQ: Float64Array }[] = [];
   return {
@@ -68,6 +71,12 @@ export function createRopeHost(): RopeHost {
         return { from: finite(o.from, 'route from', -1, n), to: finite(o.to, 'route to', -1, n), weight: finite(o.weight, 'route weight', 0, 1), points: list(o.points, 'route points', L.routePoints).map(q => vec3(q, 'route point')) }; });
       const obstacles: RopeObstacle[] = list(x.obstacles, 'obstacles', L.obstacles).map((p, i) => { const o = object(p, `obstacles[${i}]`);
         return { center: vec3(o.center, 'obstacle center'), radius: finite(o.radius, 'obstacle radius', 0, 1e6), ...(o.to !== undefined && o.to !== null ? { to: vec3(o.to, 'obstacle to') } : {}) }; });
+      // Identical capsules (an element listed twice in `avoid`) add work but no constraint.
+      const unique = new Map(obstacles.map(o => [`${o.center.join(',')}|${o.to?.join(',') ?? ''}|${o.radius}`, o]));
+      if (unique.size < obstacles.length) obstacles.splice(0, obstacles.length, ...unique.values());
+      const work = n * spec.iterations * (1 + obstacles.length + pins.length + routes.reduce((k, r) => k + r.points.length, 0));
+      if (work > L.work) fail(`this rope solve needs ~${(work / 1e6).toFixed(0)}M operations (limit ${L.work / 1e6}M): use fewer nodes, iterations or obstacles`);
+      if (options.deadline && options.deadline() > 0 && Date.now() > options.deadline()) fail('execution limit reached before the rope solve');
       const stretch = x.stretch === undefined || x.stretch === null ? undefined : numbers(x.stretch, 'stretch', n - 1).map(v => finite(v, 'stretch factor', 1e-3, 100));
       const base = (p: KVec3) => kit.add(position, kit.qRotate(rotation, p));
       const nodes = rope.solve(stretch ? { ...spec, stretch } : spec, base, t, pins, routes, obstacles);

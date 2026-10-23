@@ -190,6 +190,11 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     };
     const removals = new Map<string, number>();
     for (const event of lifecycle) if (event.type === 'remove') for (const id of event.ids) removals.set(id, Math.min(removals.get(id) ?? Infinity, event.time));
+    for (const [id, at] of removals) { const birth = births.get(id); if (birth && at < birth.time - 1e-9) throw new Error(`${id} is removed at ${at.toFixed(2)} s, before it is created at ${birth.time.toFixed(2)} s`); }
+    for (const event of lifecycle) if (event.type === 'keep') for (const id of event.ids) {
+      const birth = births.get(id), removed = removals.get(id);
+      if ((birth && event.time < birth.time - 1e-9) || (removed !== undefined && event.time > removed + 1e-9)) throw new Error(`${id} is kept at ${event.time.toFixed(2)} s, outside its lifetime`);
+    }
     for (const { track, index } of order) {
       const action = track.action;
       if (action.type === 'camera') {
@@ -634,7 +639,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
         if (!action?.shortest) return action;
         // Replace the target with the equivalent angle nearest the current one.
         const { shortest: _shortest, ...rest } = action, target = (action.properties as Partial<ElementState>)?.rotation;
-        const current = states.get(action.ids[0])?.rotation;
+        const current = live(action.ids[0])?.rotation;
         if (!target || !current || action.ids.length !== 1) return rest;
         const turn = (to: number, from: number) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from));
         const resolved = { ...rest, properties: { ...action.properties, rotation: target.map((v, i) => turn(v, current[i])) as Vec3 } };
@@ -654,12 +659,12 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
         if(action.type==="morph")numericFormat(action.geometry?.numberFormat);
         if (tracks.length >= 10000) throw new Error("Animation track limit exceeded (10000)");
         const from: Record<string, ElementState> = Object.create(null);
-        const properties = action.type === "morph" || action.type === "numbers" ? ["geometry"] : Object.keys(action.properties ?? {});
+        const actionChannels = action.type === "camera" ? Object.keys(action.properties ?? {}) : channels(action);
         for (const id of action.type === "camera" ? [`@camera:${action.view ?? ""}`] : action.ids) {
-          for (const property of properties) {
-            const key = `${id}/${property}`;
-            if (writes.has(key)) throw new Error(`Conflicting animations for ${key} in the same play()`);
-            writes.add(key);
+          for (const channel of actionChannels) {
+            const clash = [...writes].find(w => w.startsWith(`${id}\u0000`) && related(w.slice(id.length + 1), channel));
+            if (clash) throw new Error(`Conflicting animations for ${id}/${channel} in the same play() (also writes ${id}/${clash.slice(id.length + 1)})`);
+            writes.add(`${id}\u0000${channel}`);
           }
           if (action.type !== "camera") {
             const e = live(id, cursor + duration);
@@ -743,7 +748,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
       if (Array.isArray(element)) { for (const item of handleList(element, "s.keep requires handles from this scene")) context.keep(item); return; }
       element = asHandle(element);
       const ids = descendants(element.id);
-      for (const id of ids) { states.get(id)!.persistent = true; delete states.get(id)!.transient; }
+      for (const id of ids) { const e = live(id); if (e) { e.persistent = true; delete e.transient; } }
       lifecycle.push({ time: cursor, type: "keep", ids });
     },
     remove: element => {
@@ -847,7 +852,10 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     for (const id of contractIds(contract.remove)) if (states.has(id)) context.remove(handle(id));
   }
   building = false;
-  if (scheduled) normalizeSchedule();
+  // Every scene gets the same chronological pass (identical from-states for single-lane authoring), so the same
+  // ownership and lifetime rules apply whether or not lanes were used.
+  normalizeSchedule();
+  void scheduled;
   // A new object's first opacity animation declares its entrance. Hide it at
   // creation, not just when fadeIn starts, including during earlier waits or
   // movement tracks. Later reappearances must preserve the preceding visibility.

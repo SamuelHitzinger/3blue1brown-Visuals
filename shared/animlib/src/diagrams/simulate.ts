@@ -31,7 +31,7 @@ export function createSimulation(options: SimulationOptions): Simulation {
   if (!(duration > 0 && duration <= 3600)) throw new Error('s.simulate duration must be in (0, 3600] seconds');
   const dt = options.dt === undefined ? Math.min(1 / 240, duration / 100) : finite(options.dt, 'dt');
   if (!(dt > 0)) throw new Error('s.simulate dt must be positive');
-  const steps = Math.ceil(duration / dt - 1e-9), h = duration / steps;
+  const steps = Math.max(1, Math.ceil(duration / dt - 1e-9)), h = duration / steps;
   if (steps * n > 300000) throw new Error(`s.simulate: ${steps} steps × ${n} components exceeds 300,000 stored values; use a larger dt or a shorter duration`);
   const Y = new Float64Array((steps + 1) * n), F = new Float64Array((steps + 1) * n);
   const f = (t: number, y: number[]): number[] => {
@@ -40,7 +40,8 @@ export function createSimulation(options: SimulationOptions): Simulation {
     for (let i = 0; i < n; i++) finite(d[i], `derivative[${i}] at t=${t.toFixed(4)}`);
     return d;
   };
-  let y = initial.map((v, i) => finite(v, `initial[${i}]`));
+  // Indexed: a sparse array's holes must fail validation, not be skipped by map.
+  let y = Array.from({ length: n }, (_, i) => finite(initial[i], `initial[${i}]`));
   for (let k = 0; ; k++) {
     const t = k * h, d = f(t, y);
     for (let i = 0; i < n; i++) { Y[k * n + i] = y[i]; F[k * n + i] = d[i]; }
@@ -50,6 +51,7 @@ export function createSimulation(options: SimulationOptions): Simulation {
     y = y.map((v, i) => finite(v + h / 6 * (d[i] + 2 * k2[i] + 2 * k3[i] + k4[i]), `state[${i}] at t=${(t + h).toFixed(4)}`));
   }
   const component = (t: number, i: number): number => {
+    if (typeof t !== 'number' || !Number.isFinite(t)) throw new Error('s.simulate: sample time must be finite');
     const c = Math.max(0, Math.min(duration, t)), k = Math.min(steps - 1, Math.floor(c / h)), u = (c - k * h) / h;
     const y0 = Y[k * n + i], y1 = Y[(k + 1) * n + i], f0 = F[k * n + i] * h, f1 = F[(k + 1) * n + i] * h;
     const u2 = u * u, u3 = u2 * u;

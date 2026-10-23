@@ -57,3 +57,29 @@ describe('native rope kernel boundary', () => {
     await withOfflineScene(source, {}, sampler => { expect(sampler.sample(2).elements.some(e => e.id === 'dna')).toBe(true); });
   });
 });
+
+describe('native rope kernel resource bounds', () => {
+  it('rejects solves above the work budget and deduplicates repeated obstacles', () => {
+    const host = createRopeHost(), id = host.register(JSON.stringify({ ...rope(512), iterations: 256 }));
+    const many = Array.from({ length: 8192 }, (_, i) => ({ center: [i, 50, 0], radius: 1 }));
+    expect(() => host.solveFrame(id, JSON.stringify({ ...frame, obstacles: many }))).toThrow(/operations/);
+    const repeated = Array.from({ length: 8192 }, () => ({ center: [0, 50, 0], radius: 1 }));
+    expect(JSON.parse(host.solveFrame(id, JSON.stringify({ ...frame, obstacles: repeated }))).nodes).toHaveLength(3 * 512);
+  });
+
+  it('does not start a solve after the caller deadline', () => {
+    const host = createRopeHost({ deadline: () => Date.now() - 1 }), id = host.register(JSON.stringify(rope()));
+    expect(() => host.solveFrame(id, JSON.stringify(frame))).toThrow(/execution limit/);
+  });
+
+  it('keeps an authored scene with a huge avoid list inside its limits', async () => {
+    const started = performance.now();
+    await expect(compileSource(`export default scene({ mode: '3d', orbit: false }, s => {
+      const st = molecularStage(s, { crowd: false, thermal: false });
+      const a = st.blob('a', { radius: 20 });
+      st.dna('dna', { basePairs: 600, dynamic: { avoid: Array.from({ length: 8192 }, () => a), holds: [{ basePair: 0, target: [-25, 0, 0] }] } });
+      s.wait(1);
+    });`, {}, { executionLimitMs: 1000 })).resolves.toBeTruthy();
+    expect(performance.now() - started).toBeLessThan(5000);
+  });
+});

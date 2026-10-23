@@ -418,7 +418,7 @@ export async function createSceneProgram(source: string, input: CompileInput = {
     let deadline = 0;
     if (limits.nativeRope !== false) {
       // Native rope kernel: two host functions taking and returning JSON strings (validated and bounded host-side).
-      const host = createRopeHost(), object = vm.newObject(), context = vm;
+      const host = createRopeHost({ deadline: () => deadline }), object = vm.newObject(), context = vm;
       const expose = (name: string, call: (...handles: QuickJSHandle[]) => QuickJSHandle) => {
         const fn = context.newFunction(name, (...handles) => {
           try { return call(...handles); } catch (error) { return { error: context.newError((error as Error).message ?? String(error)) }; }

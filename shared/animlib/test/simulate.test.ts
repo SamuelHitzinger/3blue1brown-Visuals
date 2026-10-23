@@ -43,3 +43,13 @@ describe('s.simulate (baked RK4 trajectories)', () => {
     });
   });
 });
+
+describe('s.simulate validation (review round 3)', () => {
+  it('always takes at least one finite step and rejects holes and nonfinite times', () => {
+    const sim = createSimulation({ initial: [1], derivative: () => [1], duration: 1e-6, dt: 1e6 });
+    expect(sim.steps).toBe(1);
+    expect(Number.isFinite(sim.value(1e-6, 0))).toBe(true);
+    expect(() => createSimulation({ initial: new Array(1), derivative: () => [1], duration: 1 })).toThrow(/initial\[0\]/);
+    expect(() => sim.at(Number.NaN)).toThrow(/finite/);
+  });
+});

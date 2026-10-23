@@ -67,3 +67,32 @@ describe('scheduling regressions', () => {
     for (const frame of opacities) expect(frame.filter(o => o > 0.01).length).toBeLessThanOrEqual(1);
   });
 });
+
+describe('scheduling regressions (review round 3)', () => {
+  it('uses one channel model inside a single play', async () => {
+    await expect(compileSource(scene(`${stage}
+      const a = st.dna('a', { basePairs: 20, segments: [{ from: 0, to: 9, state: 'open', progress: 'opening' }, { from: 10, to: 19, state: 'single', keep: 1, trim: {} }] });
+      st.play([a.open(), a.trim()], { duration: 2 });`), {})).resolves.toBeTruthy();
+    const initial = await compileSource(scene(`s.atoms('a', { source: ${dnaGeometry}, progress: { opening: 0 } }); s.wait(4);`), {});
+    const g = initial.lifecycle.flatMap(e => e.elements ?? []).find(e => e.id === 'a')!.geometry;
+    await expect(compileSource(scene(`const a = s.atoms('a', { source: ${dnaGeometry}, progress: { opening: 0 } });
+      s.play([a.morphTo(${JSON.stringify(g)}), a.animate({ progress: { opening: 1 } })], { duration: 2 });`), {})).rejects.toThrow(/Conflicting animations for a\//);
+  });
+
+  it('resolves shortest rotations against an element whose removal is authored first', async () => {
+    const z = async (removeFirst: boolean) => {
+      const c = await compileSource(scene(`const a = s.circle('a', { rotation: 3 });
+        ${removeFirst ? 's.at(5, () => s.remove(a));' : ''}
+        s.play(a.rotateTo(-3, { shortest: true }), { duration: 2, ease: 'linear' });
+        ${removeFirst ? '' : 's.at(5, () => s.remove(a));'} s.wait(4);`), {});
+      const { evaluateScene } = await import('../src/timeline.js');
+      return evaluateScene(c, 1).elements.find(e => e.id === 'a')!.rotation[2];
+    };
+    expect(await z(true)).toBeCloseTo(await z(false), 9);
+  });
+
+  it('keeps lifecycle operations time-aware and consistent', async () => {
+    await expect(compileSource(scene(`const a = s.circle('a', {}); s.at(5, () => s.remove(a)); s.at(2, () => s.keep(a)); s.wait(6);`), {})).resolves.toBeTruthy();
+    await expect(compileSource(scene(`s.wait(5); const a = s.circle('a', {}); s.at(2, () => s.remove(a)); s.wait(1);`), {})).rejects.toThrow(/removed at 2\.00 s, before it is created/);
+  });
+});
