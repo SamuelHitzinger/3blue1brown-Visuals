@@ -33,7 +33,8 @@ export interface RopeRoute {
   points: KVec3[];
   weight: number;
 }
-export interface RopeObstacle { center: KVec3; radius: number }
+/** Exclusion capsule (Å): segment a–b inflated by radius; a sphere when `b` is omitted. */
+export interface RopeObstacle { center: KVec3; to?: KVec3; radius: number }
 export interface RopeWrithe {
   /** Transverse amplitude of the longest mode (Å). */
   amplitude: number;
@@ -175,10 +176,15 @@ export function createRopeKit(kit: MolecularKit) {
       else if (Math.abs(w - W[i]) <= 1e-9) { T[3 * i] = (T[3 * i] + p[0]) / 2; T[3 * i + 1] = (T[3 * i + 1] + p[1]) / 2; T[3 * i + 2] = (T[3 * i + 2] + p[2]) / 2; }
     };
     for (const r of routes) {
+      // Material is laid along the path by arc length (node spacing), never stretched to fill it: a lane longer than
+      // the material is covered only as far as the material reaches.
       const curve = kit.polyline(r.points, 'catmull-rom'), a = Math.max(0, Math.ceil(r.from)), b = Math.min(n - 1, Math.floor(r.to));
       for (let i = a; i <= b; i++) {
-        const u = r.to > r.from ? (i - r.from) / (r.to - r.from) : 0, P = [0, 0, 0], Tn = [0, 0, 0];
-        kit.pointAt(curve, u * curve.length, P, Tn); hold(i, P as KVec3, r.weight);
+        const arcAt = (i - r.from) * spec.spacing, P = [0, 0, 0], Tn = [0, 0, 0];
+        // Nodes near the lane's end fade out over one spacing, so a moving lane never drops a node abruptly.
+        const fade = Math.max(0, Math.min(1, (curve.length - arcAt) / spec.spacing));
+        if (fade <= 0) break;
+        kit.pointAt(curve, Math.min(arcAt, curve.length), P, Tn); hold(i, P as KVec3, r.weight * fade);
       }
     }
     for (const pin of pins) {
@@ -195,72 +201,79 @@ export function createRopeKit(kit: MolecularKit) {
         }
       }
     }
-    // Fit the target shape to the holds span by span, conserving contour: each span between consecutive holds
-    // is turned onto its new chord and scaled along it, and slack goes into one smooth bulge on a slowly turning
-    // seeded side (never flipping). Free ends follow their last hold rigidly. Projection then only polishes.
+    // Writhe envelope: suppressed near holds in proportion to their weight (continuous in the weights).
     const held: number[] = []; for (let i = 0; i < n; i++) if (W[i] > 0) held.push(i);
+    const env = new Float64Array(n).fill(1);
+    for (const h of held) for (let j = Math.max(0, h - 3); j <= Math.min(n - 1, h + 3); j++) env[j] *= 1 - W[h] * Math.max(0, 1 - Math.abs(j - h) / 3.5);
+    // Fit the shape to the holds with one order-free, weight-continuous solve: the displacement field d minimizes
+    //   Σᵢ κᵢ |dᵢ − tᵢ|² + Σᵢ |dᵢ₊₁ − dᵢ|² + μ Σᵢ |dᵢ|²,   κᵢ = Wᵢ / (1 − Wᵢ + 10⁻³),  tᵢ = Tᵢ − Xᵢ,
+    // i.e. holds pull their material to the target (exactly at weight 1, not at all at weight 0), material between
+    // holds interpolates their displacements, and free ends follow rigidly. Tridiagonal (Thomas) per axis. No
+    // partition of the rope enters, so engaging, releasing or reordering holds never makes the shape jump; slack
+    // is taken up by the projection below (buckling along the writhe, continuous in time).
     if (held.length) {
-      const E = (i: number): KVec3 => [X[3 * i] + (T[3 * i] - X[3 * i]) * W[i], X[3 * i + 1] + (T[3 * i + 1] - X[3 * i + 1]) * W[i], X[3 * i + 2] + (T[3 * i + 2] - X[3 * i + 2]) * W[i]];
-      const Y = new Float64Array(X), seed = spec.writhe?.seed ?? 1;
-      const first = held[0], last = held[held.length - 1], e0 = E(first), e1 = E(last);
-      // Free ends: rigid follow of their hold, full writhe fading in from the hold over a few nodes.
-      for (let i = 0; i < first; i++) { const k = Math.min(1, (first - i) / 3); for (let c = 0; c < 3; c++) Y[3 * i + c] = X[3 * i + c] + e0[c] - X[3 * first + c] + Wr[3 * i + c] * k; }
-      for (let i = last + 1; i < n; i++) { const k = Math.min(1, (i - last) / 3); for (let c = 0; c < 3; c++) Y[3 * i + c] = X[3 * i + c] + e1[c] - X[3 * last + c] + Wr[3 * i + c] * k; }
-      for (const h of held) { const e = E(h); Y[3 * h] = e[0]; Y[3 * h + 1] = e[1]; Y[3 * h + 2] = e[2]; }
-      for (let k = 0; k + 1 < held.length; k++) {
-        const a = held[k], b = held[k + 1]; if (b - a < 2) continue;
-        const Xa: KVec3 = [X[3 * a], X[3 * a + 1], X[3 * a + 2]], Ea = E(a), Eb = E(b);
-        const c0v = kit.sub([X[3 * b], X[3 * b + 1], X[3 * b + 2]], Xa), c1v = kit.sub(Eb, Ea), c0 = kit.length(c0v), c1 = kit.length(c1v);
-        const d1 = c1 > 1e-6 ? kit.scale(c1v, 1 / c1) : kit.normalize(c0v, [1, 0, 0]);
-        const R = c0 > 1e-6 ? qBetween(kit.scale(c0v, 1 / c0), d1) : [0, 0, 0, 1] as KQuat, stretch = c0 > 1e-6 ? c1 / c0 : 1;
-        let arc = 0, prev = Ea;
-        const fit: KVec3[] = [];
-        for (let i = a + 1; i < b; i++) {
-          const v = kit.qRotate(R, kit.sub([X[3 * i], X[3 * i + 1], X[3 * i + 2]], Xa)), along = kit.dot(v, d1);
-          const p = kit.add(Ea, kit.add(kit.scale(d1, along * stretch), kit.sub(v, kit.scale(d1, along))));
-          fit.push(p); arc += kit.distance(prev, p); prev = p;
-        }
-        arc += kit.distance(prev, Eb);
-        const Lr = (b - a) * spec.spacing, H = arc < Lr ? (2 * arc / Math.PI) * Math.sqrt(Lr / Math.max(arc, 1e-6) - 1) : 0;
-        let side: KVec3 = [Math.sin(seed + 1.3 * k), Math.cos(1.7 * seed + k), Math.sin(2.3 * seed + 0.7 * k)];
-        side = kit.normalize(kit.sub(side, kit.scale(d1, kit.dot(side, d1))), kit.perpendicular(d1));
-        side = kit.qRotate(kit.qAxisAngle(d1, 0.5 * Math.sin(0.23 * t + seed + k)), side);
-        // Writhe in proportion to slack: a taut span (chord ≈ contour) barely undulates; ends of a span are held.
-        const slack = Math.max(0, Math.min(1, 4 * (1 - c1 / Lr)));
-        for (let i = a + 1; i < b; i++) {
-          const u = (i - a) / (b - a), env = Math.sin(Math.PI * u), p = kit.add(fit[i - a - 1], kit.scale(side, H * env));
-          const k = slack * Math.min(1, 3 * env);
-          Y[3 * i] = p[0] + Wr[3 * i] * k; Y[3 * i + 1] = p[1] + Wr[3 * i + 1] * k; Y[3 * i + 2] = p[2] + Wr[3 * i + 2] * k;
-        }
+      // Hold stiffness scaled by the local compliance of the chain (the nearest other holds, weight-continuous), so a
+      // partial hold moves its material about in proportion to its weight instead of snapping free at the very end.
+      const kappa = new Float64Array(n);
+      for (const i of held) {
+        let c = 1e-3;
+        for (const j of held) if (j !== i) c = Math.max(c, W[j] / Math.abs(i - j));
+        kappa[i] = W[i] >= 1 ? 1e6 : c * W[i] / (1 - W[i]);
       }
-      X.set(Y);
-    } else for (let i = 0; i < 3 * n; i++) X[i] += Wr[i];
+      const mu = 1e-4, a = new Float64Array(n), bdiag = new Float64Array(n), cc = new Float64Array(n), rhs = new Float64Array(n), cp = new Float64Array(n), dp = new Float64Array(n);
+      for (let axis = 0; axis < 3; axis++) {
+        for (let i = 0; i < n; i++) {
+          const k = kappa[i], left = i > 0 ? 1 : 0, right = i < n - 1 ? 1 : 0;
+          a[i] = -left; cc[i] = -right; bdiag[i] = left + right + mu + k; rhs[i] = k * (T[3 * i + axis] - X[3 * i + axis]);
+        }
+        cp[0] = cc[0] / bdiag[0]; dp[0] = rhs[0] / bdiag[0];
+        for (let i = 1; i < n; i++) { const m = bdiag[i] - a[i] * cp[i - 1]; cp[i] = cc[i] / m; dp[i] = (rhs[i] - a[i] * dp[i - 1]) / m; }
+        let d = dp[n - 1]; X[3 * (n - 1) + axis] += d;
+        for (let i = n - 2; i >= 0; i--) { d = dp[i] - cp[i] * d; X[3 * i + axis] += d; }
+      }
+    }
+    // Writhe after the fit: the fit's slack comes only from the (slowly changing) hold geometry, so fast writhe
+    // never toggles a span between taut and slack.
+    for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) X[3 * i + c] += Wr[3 * i + c] * env[i];
     // Constraint projection (fixed iteration count: deterministic and continuous in its inputs).
-    const L = spec.spacing, inv = new Float64Array(n);
-    for (let i = 0; i < n; i++) inv[i] = 1 - W[i];
+    const L = spec.spacing, inv = new Float64Array(n), Wpass = new Float64Array(n), passes = Math.max(1, spec.iterations);
+    for (let i = 0; i < n; i++) { inv[i] = 1 - W[i]; Wpass[i] = W[i] >= 1 ? 1 : 1 - Math.pow(1 - W[i], 1 / passes); }
     // `stiffness` 0–1 maps to the largest bend per joint: 0 → 150°, 1 → 15°.
     const maxBend = (150 - 135 * Math.max(0, Math.min(1, spec.stiffness))) * Math.PI / 180, minSkip = 2 * L * Math.cos(maxBend / 2);
+    const F = Float64Array.from(X);
     for (let it = 0; it < spec.iterations; it++) {
       // Bending: no joint sharper than the maximum bend angle (a minimum i–i+2 distance). Unlike Laplacian
       // smoothing this never shortens the contour, so slack stays in smooth bends instead of kinks.
       if (minSkip > 0) for (let i = 0; i + 2 < n; i++) {
         const j = i + 2, wi = inv[i], wj = inv[j], w = wi + wj;
         if (w <= 0) continue;
-        const dx = X[3 * j] - X[3 * i], dy = X[3 * j + 1] - X[3 * i + 1], dz = X[3 * j + 2] - X[3 * i + 2], d = Math.hypot(dx, dy, dz) || 1e-9;
+        let dx = X[3 * j] - X[3 * i], dy = X[3 * j + 1] - X[3 * i + 1], dz = X[3 * j + 2] - X[3 * i + 2];
+        const d = Math.hypot(dx, dy, dz);
         if (d >= minSkip) continue;
-        const e = (d - minSkip) / (d * w) * 0.5;
+        // In a tight fold the pair's own direction is ill-defined: blend toward the same pair's direction in the
+        // fitted shape (continuous in time), so the push never flips sides between frames.
+        const k = Math.max(0, Math.min(1, d / (0.5 * minSkip))), fx = F[3 * j] - F[3 * i], fy = F[3 * j + 1] - F[3 * i + 1], fz = F[3 * j + 2] - F[3 * i + 2], fl = Math.hypot(fx, fy, fz) || 1;
+        dx = dx / (d || 1) * k + fx / fl * (1 - k); dy = dy / (d || 1) * k + fy / fl * (1 - k); dz = dz / (d || 1) * k + fz / fl * (1 - k);
+        const ul = Math.hypot(dx, dy, dz) || 1, e = (d - minSkip) / w * 0.5 / ul;
         X[3 * i] += dx * e * wi; X[3 * i + 1] += dy * e * wi; X[3 * i + 2] += dz * e * wi;
         X[3 * j] -= dx * e * wj; X[3 * j + 1] -= dy * e * wj; X[3 * j + 2] -= dz * e * wj;
       }
-      // Holds: pinned material moves onto its target (partial weights blend); lengths below respect them.
-      for (const i of held) for (let c = 0; c < 3; c++) X[3 * i + c] += (T[3 * i + c] - X[3 * i + c]) * W[i];
-      // Exclusion spheres (free material only).
-      for (const o of obstacles) for (let i = 0; i < n; i++) {
-        if (inv[i] <= 0) continue;
-        const dx = X[3 * i] - o.center[0], dy = X[3 * i + 1] - o.center[1], dz = X[3 * i + 2] - o.center[2], d = Math.hypot(dx, dy, dz);
-        if (d >= o.radius || d < 1e-9) continue;
-        const push = (o.radius - d) / d * inv[i];
-        X[3 * i] += dx * push; X[3 * i + 1] += dy * push; X[3 * i + 2] += dz * push;
+      // Holds: pinned material moves onto its target. Per-pass weights compound to the hold weight over all
+      // passes, so a partial hold is partial (not effectively full) and releases continuously.
+      for (const i of held) { const w = Wpass[i]; for (let c = 0; c < 3; c++) X[3 * i + c] += (T[3 * i + c] - X[3 * i + c]) * w; }
+      // Exclusion capsules (free material only): push away from the closest point on each segment. Pushes are
+      // softened (half the penetration per pass) so the projection settles instead of flipping between sides.
+      for (const o of obstacles) {
+        const b = o.to ?? o.center, ux = b[0] - o.center[0], uy = b[1] - o.center[1], uz = b[2] - o.center[2], uu = ux * ux + uy * uy + uz * uz;
+        for (let i = 0; i < n; i++) {
+          if (inv[i] <= 0) continue;
+          const px = X[3 * i] - o.center[0], py = X[3 * i + 1] - o.center[1], pz = X[3 * i + 2] - o.center[2];
+          const f = uu > 1e-9 ? Math.max(0, Math.min(1, (px * ux + py * uy + pz * uz) / uu)) : 0;
+          const dx = px - ux * f, dy = py - uy * f, dz = pz - uz * f, d = Math.hypot(dx, dy, dz);
+          if (d >= o.radius || d < 1e-9) continue;
+          const push = 0.5 * (o.radius - d) / d * inv[i];
+          X[3 * i] += dx * push; X[3 * i + 1] += dy * push; X[3 * i + 2] += dz * push;
+        }
       }
       // Segment lengths last (two sweeps, opposite directions, so no end is privileged).
       for (const forward of [it % 2 === 0, it % 2 !== 0]) for (let s = 0; s < n - 1; s++) {

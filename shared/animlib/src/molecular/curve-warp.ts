@@ -62,6 +62,21 @@ function restFirstFrame(nodes: ArrayLike<number>, n: number): Q {
   const t: number[] = [0, 0, 0]; tangent(nodes, n, 0, t);
   return qBetween([0, 0, 1], t);
 }
+/** Fractional node parameter of the closest point on the rest polyline (ends extrapolate). */
+function projectParam(nodes: ArrayLike<number>, len: ArrayLike<number>, n: number, px: number, py: number, pz: number): number {
+  let best = Infinity, param = 0;
+  for (let i = 0; i < n - 1; i++) {
+    const ax = nodes[3 * i], ay = nodes[3 * i + 1], az = nodes[3 * i + 2], L = len[i];
+    if (L < 1e-9) continue;
+    const dx = (nodes[3 * i + 3] - ax) / L, dy = (nodes[3 * i + 4] - ay) / L, dz = (nodes[3 * i + 5] - az) / L;
+    let s = (px - ax) * dx + (py - ay) * dy + (pz - az) * dz;
+    const lo = i === 0 ? -Infinity : 0, hi = i === n - 2 ? Infinity : L;
+    s = Math.max(lo, Math.min(hi, s));
+    const qx = ax + dx * s - px, qy = ay + dy * s - py, qz = az + dz * s - pz, d = qx * qx + qy * qy + qz * qz;
+    if (d < best) { best = d; param = i + s / L; }
+  }
+  return param;
+}
 /** Uniform Catmull–Rom point between nodes i and i+1 at fraction f. */
 function spline(nodes: ArrayLike<number>, n: number, i: number, f: number, out: number[]): void {
   const i0 = Math.max(0, i - 1), i1 = i, i2 = Math.min(n - 1, i + 1), i3 = Math.min(n - 1, i + 2);
@@ -70,8 +85,12 @@ function spline(nodes: ArrayLike<number>, n: number, i: number, f: number, out: 
   for (let c = 0; c < 3; c++) out[c] = w0 * nodes[3 * i0 + c] + w1 * nodes[3 * i1 + c] + w2 * nodes[3 * i2 + c] + w3 * nodes[3 * i3 + c];
 }
 
-/** Bind atoms to a rest axis (packed nodes, Å). Positions are packed xyz. */
-export function bindCurveWarp(axis: readonly number[], positions: ArrayLike<number>, count: number): CurveWarpBinding {
+/**
+ * Bind atoms to a rest axis (packed nodes, Å). Positions are packed xyz. With `units` (one key per atom), every atom
+ * of a unit shares the parameter of the unit's centroid, so the unit bends as a rigid body (a protein subunit, a
+ * nucleotide) instead of being sheared by the curvature.
+ */
+export function bindCurveWarp(axis: readonly number[], positions: ArrayLike<number>, count: number, units?: ArrayLike<number>): CurveWarpBinding {
   const n = axis.length / 3;
   if (!(n >= 2 && Number.isInteger(n))) throw new Error('curve warp axis needs at least 2 nodes');
   const nodes = Float64Array.from(axis), frames = new Float64Array(4 * n);
@@ -83,20 +102,18 @@ export function bindCurveWarp(axis: readonly number[], positions: ArrayLike<numb
   let reach = 0;
   const c: number[] = [0, 0, 0];
   for (let a = 0; a < count; a++) {
-    const px = positions[3 * a], py = positions[3 * a + 1], pz = positions[3 * a + 2];
-    let best = Infinity, param = 0;
-    for (let i = 0; i < n - 1; i++) {
-      const ax = nodes[3 * i], ay = nodes[3 * i + 1], az = nodes[3 * i + 2], L = len[i];
-      if (L < 1e-9) continue;
-      const dx = (nodes[3 * i + 3] - ax) / L, dy = (nodes[3 * i + 4] - ay) / L, dz = (nodes[3 * i + 5] - az) / L;
-      // Atoms beyond the ends extrapolate along the end segments.
-      let s = (px - ax) * dx + (py - ay) * dy + (pz - az) * dz;
-      const lo = i === 0 ? -Infinity : 0, hi = i === n - 2 ? Infinity : L;
-      s = Math.max(lo, Math.min(hi, s));
-      const qx = ax + dx * s - px, qy = ay + dy * s - py, qz = az + dz * s - pz, d = qx * qx + qy * qy + qz * qz;
-      if (d < best) { best = d; param = i + s / L; }
-    }
-    params[a] = param;
+    params[a] = projectParam(nodes, len, n, positions[3 * a], positions[3 * a + 1], positions[3 * a + 2]);
+  }
+  if (units) {
+    // Rigid units: one parameter per unit, from its centroid.
+    const sum = new Map<number, [number, number, number, number]>();
+    for (let a = 0; a < count; a++) { const k = units[a], e = sum.get(k); if (e) { e[0] += positions[3 * a]; e[1] += positions[3 * a + 1]; e[2] += positions[3 * a + 2]; e[3]++; } else sum.set(k, [positions[3 * a], positions[3 * a + 1], positions[3 * a + 2], 1]); }
+    const unitParam = new Map<number, number>();
+    for (const [k, e] of sum) unitParam.set(k, projectParam(nodes, len, n, e[0] / e[3], e[1] / e[3], e[2] / e[3]));
+    for (let a = 0; a < count; a++) params[a] = unitParam.get(units[a])!;
+  }
+  for (let a = 0; a < count; a++) {
+    const px = positions[3 * a], py = positions[3 * a + 1], pz = positions[3 * a + 2], param = params[a];
     const i = Math.max(0, Math.min(n - 2, Math.floor(param)));
     spline(nodes, n, i, Math.max(0, Math.min(1, param - i)), c);
     reach = Math.max(reach, Math.hypot(px - c[0], py - c[1], pz - c[2]));

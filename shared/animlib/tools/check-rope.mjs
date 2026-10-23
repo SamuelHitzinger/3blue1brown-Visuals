@@ -21,7 +21,8 @@ const modelAssets = await loadAssetRegistry(paths);
 const holds = (opt('holds') ?? '').split(',').filter(Boolean).map(h => { const [rope, bp, target] = h.split(':'); return { rope, bp: Number(bp), target }; });
 await withOfflineScene(await readFile(scenePath, 'utf8'), {}, async sampler => {
   const D = sampler.scene.duration;
-  const times = opt('times') ? opt('times').split(',').map(Number) : Array.from({ length: 41 }, (_, i) => D * i / 40);
+  const fps = Number(opt('fps') ?? 30);
+  const times = opt('times') ? opt('times').split(',').map(Number) : Array.from({ length: Math.floor(D * fps) + 1 }, (_, i) => Math.min(D, i / fps));
   const snapshot = time => {
     const frame = sampler.sample(time), out = {};
     for (const e of frame.elements) if (e.geometry.kind === 'atoms') out[e.id] = { centerline: e.geometry.centerline, axis: e.geometry.axis, position: e.position, scale: e.geometry.scale };
@@ -34,13 +35,18 @@ await withOfflineScene(await readFile(scenePath, 'utf8'), {}, async sampler => {
   for (const [id, first] of Object.entries(sequential[0])) {
     if (!first.centerline) continue;
     const n = first.axis.length / 3, rest = Math.hypot(first.axis[3] - first.axis[0], first.axis[4] - first.axis[1], first.axis[5] - first.axis[2]);
-    let lo = Infinity, hi = 0, diff = 0;
+    let lo = Infinity, hi = 0, hiAt = [0, 0], diff = 0, jump = 0, jumpAt = 0, cLo = Infinity, cHi = 0;
     sequential.forEach((snap, k) => {
       const c = snap[id].centerline, d = shuffled[k][id].centerline;
-      for (let i = 0; i < n - 1; i++) { const l = Math.hypot(c[3 * i + 3] - c[3 * i], c[3 * i + 4] - c[3 * i + 1], c[3 * i + 5] - c[3 * i + 2]) / rest; lo = Math.min(lo, l); hi = Math.max(hi, l); }
+      let contour = 0;
+      for (let i = 0; i < n - 1; i++) { const seg = Math.hypot(c[3 * i + 3] - c[3 * i], c[3 * i + 4] - c[3 * i + 1], c[3 * i + 5] - c[3 * i + 2]), l = seg / rest; contour += seg; lo = Math.min(lo, l); if (l > hi) { hi = l; hiAt = [times[k], i]; } }
+      cLo = Math.min(cLo, contour / (rest * (n - 1))); cHi = Math.max(cHi, contour / (rest * (n - 1)));
       for (let i = 0; i < c.length; i++) diff = Math.max(diff, Math.abs(c[i] - d[i]));
+      // Largest single-frame node displacement (pops / resets).
+      if (k > 0) { const p = sequential[k - 1][id].centerline; for (let i = 0; i < n; i++) { const m = Math.hypot(c[3 * i] - p[3 * i], c[3 * i + 1] - p[3 * i + 1], c[3 * i + 2] - p[3 * i + 2]); if (m > jump) { jump = m; jumpAt = times[k]; } } }
     });
-    report[id] = { nodes: n, spacingRatio: [Number(lo.toFixed(3)), Number(hi.toFixed(3))], shuffledMaxDiffA: diff };
+    report[id] = { nodes: n, spacingRatio: [Number(lo.toFixed(3)), Number(hi.toFixed(3))], maxStretchAt: [Number(hiAt[0].toFixed(2)), hiAt[1]], contourRatio: [Number(cLo.toFixed(3)), Number(cHi.toFixed(3))],
+      maxFrameJumpA: Number(jump.toFixed(1)), maxFrameJumpAt: Number(jumpAt.toFixed(3)), shuffledMaxDiffA: diff };
   }
   for (const h of holds) {
     let worst = 0;

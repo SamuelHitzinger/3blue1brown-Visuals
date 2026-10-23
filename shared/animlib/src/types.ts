@@ -145,6 +145,8 @@ export interface Geometry extends ExplanatoryGeometry {
   axis?: number[];
   /** Atoms: bent centreline (same node count as `axis`, Å); every atom follows its local frame. */
   centerline?: number[];
+  /** Atoms: bend rigid units instead of single atoms: each atom group, or each assembly subunit (group ÷ 4096). */
+  warpRigid?: 'group' | 'subunit';
 }
 export interface TextGlow {
   /** Halo color token, default BLACK. */
@@ -648,6 +650,8 @@ export interface AtomsProps extends Pick<ElementStyle, 'position' | 'rotation' |
   axis?: number[];
   /** Bent centreline (same node count as `axis`, Å), usually bound per frame with s.bind. */
   centerline?: number[];
+  /** Bend rigid units: each atom group (nucleotide) or each assembly subunit. */
+  warpRigid?: 'group' | 'subunit';
 }
 
 export type ViewContext = Omit<SceneContext, "view">;

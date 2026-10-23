@@ -80,7 +80,7 @@ export class AtomStore {
     const plan = this.plan(geometry, palette), rest = this.pending(plan, slot), g = atomsGeometry(geometry);
     if (!g.axis || !g.centerline) return rest;
     const base = plan.kind === 'static' ? plan.buffer : plan.kind === 'deform' ? plan.prepared.colored : plan.a;
-    const warp = warpBindings(base, g.axis), curve = g.centerline;
+    const warp = warpBindings(base, g.axis, g.warpRigid), curve = g.centerline;
     return { bounds: curveWarpBounds(warp.levels[0], curve), resolve: () => this.warp(`${slot}#curve`, rest.resolve(), warp, curve, base) };
   }
   private pending(plan: Plan, slot: string): PendingAtoms {
@@ -211,10 +211,12 @@ export class AtomStore {
 /** Rest-axis bindings of a base buffer and its LOD levels, per axis. */
 interface WarpBindings { levels: CurveWarpBinding[] }
 const warpCache = new WeakMap<AtomBuffer, Map<string, WarpBindings>>();
-function warpBindings(base: AtomBuffer, axis: number[]): WarpBindings {
+function warpBindings(base: AtomBuffer, axis: number[], rigid?: 'group' | 'subunit'): WarpBindings {
   let byAxis = warpCache.get(base); if (!byAxis) warpCache.set(base, byAxis = new Map());
-  const key = axis.join(','), hit = byAxis.get(key); if (hit) return hit;
-  const levels = [base, ...(base.lods ?? [])].map(level => bindCurveWarp(axis, level.positions, level.count));
+  const key = `${rigid ?? 'atom'}:${axis.join(',')}`, hit = byAxis.get(key); if (hit) return hit;
+  // Rigid units come from the full-detail groups; LOD levels (no groups) bend per bead.
+  const units = rigid && base.groups ? (rigid === 'subunit' ? Uint32Array.from(base.groups, g => g >>> 12) : base.groups) : undefined;
+  const levels = [base, ...(base.lods ?? [])].map((level, i) => bindCurveWarp(axis, level.positions, level.count, i === 0 ? units : undefined));
   const out = { levels }; byAxis.set(key, out); return out;
 }
 /** FNV-1a over the float bits: identifies a curve state. */

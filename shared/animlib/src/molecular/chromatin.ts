@@ -100,9 +100,10 @@ export function buildChromatinLayout(params: ChromatinParams, path: KVec3[] | un
     return out;
   };
   const wrappedRanges: [number, number][] = [];
-  const first = wraps[0];
-  const lead = first.points[0];
-  pushPts([kit.sub(lead, kit.scale(first.entryT, linkerLength / 2)), kit.sub(lead, kit.scale(first.entryT, linkerLength / 4))]);
+  // End linkers run exactly to the fibre-axis endpoints, so fibres joined end to end are continuous.
+  const first = wraps[0], A0 = axisPoints[0], A1 = axisPoints[axisPoints.length - 1];
+  const tA0 = kit.normalize(kit.sub(axisPoints[1], A0), [1, 0, 0]), tA1 = kit.normalize(kit.sub(A1, axisPoints[axisPoints.length - 2]), [1, 0, 0]);
+  pushPts([A0, ...hermite(A0, tA0, first.points[0], first.entryT)]);
   for (let i = 0; i < wraps.length; i++) {
     const wrap = wraps[i];
     const startIndex = centerline.length;
@@ -114,7 +115,7 @@ export function buildChromatinLayout(params: ChromatinParams, path: KVec3[] | un
     }
   }
   const lastWrap = wraps[wraps.length - 1], tail = lastWrap.points[lastWrap.points.length - 1];
-  pushPts([kit.add(tail, kit.scale(lastWrap.exitT, linkerLength / 4)), kit.add(tail, kit.scale(lastWrap.exitT, linkerLength / 2))]);
+  pushPts([...hermite(tail, lastWrap.exitT, A1, tA1), A1]);
   const curve = kit.polyline(centerline, 'polyline');
   return { centerline, length: curve.length, cores, wrappedRanges };
 }

@@ -443,7 +443,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
         ...(w ? { wiggle: { amplitude: w.amplitude ?? 0.3, frequency: w.frequency ?? 0.12, speed: w.speed ?? 1 } } : {}),
         ...(props.instances !== undefined ? { instances: clone(props.instances) } : {}), ...(props.progress !== undefined ? { progress: clone(props.progress) } : {}),
         ...(props.clearView !== undefined ? { clearView: props.clearView } : {}),
-        ...(props.axis !== undefined ? { axis: clone(props.axis) } : {}), ...(props.centerline !== undefined ? { centerline: clone(props.centerline) } : {}),
+        ...(props.axis !== undefined ? { axis: clone(props.axis) } : {}), ...(props.centerline !== undefined ? { centerline: clone(props.centerline) } : {}), ...(props.warpRigid !== undefined ? { warpRigid: props.warpRigid } : {}),
         position: props.position, rotation: props.rotation, opacity: props.opacity, recede: props.recede, thermal: props.thermal, viewportOffset: props.viewportOffset, castShadow: props.castShadow, stroke: 'none',
       });
       // Geometry scale is Å→world; the element scale stays separately animatable.
