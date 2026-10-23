@@ -122,7 +122,7 @@ describe('molecular evidence (atom contact, rope integrity)', () => {
   it('measures contact between atom surfaces, not boxes', async () => {
     const docked = molecular(`st.play(p.dock(dna, { site: { basePair: 60, groove: 'major' } }), { duration: 2 }); st.wait(1);`);
     const away = molecular(`st.play(p.moveTo([0, 8, 0]), { duration: 2 }); st.wait(1);`);
-    const check = { kind: 'contact', a: 'p', b: 'dna', during: [2.2, 3], maxGap: 0.3 } as const;
+    const check: Assertion = { kind: 'contact', a: 'p', b: 'dna', during: [2.2, 3], maxGap: 0.3 };
     const [touch] = await run(docked, [check]);
     const [gap] = await run(away, [check]);
     expect(touch.status).toBe('pass');
@@ -132,10 +132,24 @@ describe('molecular evidence (atom contact, rope integrity)', () => {
 
   it('flags stretched strand material', async () => {
     const intact = molecular(`st.wait(2);`), stretched = molecular(`st.play(dna.stretch(30, 90, 2), { duration: 1 }); st.wait(1);`);
-    const check = { kind: 'ropeIntegrity', id: 'dna', during: [0, 2], maxStretch: 1.25, maxContour: 1.1 } as const;
+    const check: Assertion = { kind: 'ropeIntegrity', id: 'dna', during: [0, 2], maxStretch: 1.25, maxContour: 1.1 };
     expect((await run(intact, [check]))[0].status).toBe('pass');
     expect((await run(stretched, [check]))[0].status).toBe('fail');
     const [notRope] = await run(oscillator(1), [{ kind: 'ropeIntegrity', id: 'mass', during: [0, 1] }]);
     expect(notRope.status).toBe('unknown');
+  });
+});
+
+describe('state across planned cuts', () => {
+  it('passes a camera-only cut and fails a cut that teleports an entity', async () => {
+    const scene = (teleport: boolean) => `export default scene({ mode: '2d' }, s => {
+      const a = s.circle('a', { position: [-2, 0], radius: 0.5 });
+      s.play(a.moveTo([0, 0]), { duration: 2, ease: 'linear' });
+      s.play([s.camera.animate({ height: 4 })${teleport ? ", a.moveTo([2, 1])" : ''}], { duration: 0 });
+      s.play(a.moveTo([1, 0]), { duration: 2, ease: 'linear' });
+    });`;
+    const check: Assertion = { kind: 'cutHolds', ids: ['a'], during: [2, 2] };
+    expect((await run(scene(false), [check]))[0].status).toBe('pass');
+    expect((await run(scene(true), [check]))[0].status).toBe('fail');
   });
 });

@@ -20,9 +20,10 @@ export type Assertion =
   | { kind: 'areaRatio'; id: string; during: Interval; expr: string; tolerance: number; why?: string }
   | { kind: 'textClear'; during: Interval; why?: string }
   | { kind: 'contact'; a: string; b: string; during: Interval; maxGap: number; why?: string }
-  | { kind: 'ropeIntegrity'; id: string; during: Interval; maxStretch?: number; maxContour?: number; why?: string };
+  | { kind: 'ropeIntegrity'; id: string; during: Interval; maxStretch?: number; maxContour?: number; why?: string }
+  | { kind: 'cutHolds'; ids: string[]; during: Interval; why?: string };
 
-export const ASSERTION_KINDS = ['exists', 'onScreen', 'moves', 'still', 'near', 'apart', 'smooth', 'follows', 'areaRatio', 'textClear', 'contact', 'ropeIntegrity'] as const;
+export const ASSERTION_KINDS = ['exists', 'onScreen', 'moves', 'still', 'near', 'apart', 'smooth', 'follows', 'areaRatio', 'textClear', 'contact', 'ropeIntegrity', 'cutHolds'] as const;
 
 /** Prompt-facing description (planner and author see the same contract). */
 export const ASSERTION_DOC = `Assertions (scene-local seconds; ids are scene element ids; world units unless noted):
@@ -71,6 +72,7 @@ export function validateAssertion(a: unknown, path: string): Assertion {
     case 'areaRatio': str('id'); str('expr'); num('tolerance'); compileExpression(x.expr as string, ['t']); break;
     case 'textClear': break;
     case 'contact': str('a'); str('b'); num('maxGap'); break;
+    case 'cutHolds': if (!Array.isArray(x.ids) || !x.ids.length) throw new Error(`${path}.ids must list element ids.`); break;
     case 'ropeIntegrity': str('id'); if (x.maxStretch !== undefined) num('maxStretch', 1); if (x.maxContour !== undefined) num('maxContour', 1); break;
   }
   return x as unknown as Assertion;
@@ -219,6 +221,19 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
           }
           const ok = worstStretch <= maxStretch && Math.max(worstContour, 1 / worstContour) <= maxContour;
           return { ...base, status: ok ? 'pass' : 'fail', measured: worstStretch, limit: maxStretch, unit: 'segment length / rest length', worstAt, coverage, detail: `Worst segment stretch ${worstStretch.toFixed(3)}×, contour ${worstContour.toFixed(3)}× of rest (limits ${maxStretch}×, ${maxContour}×).` };
+        }
+        case 'cutHolds': {
+          // A camera cut at during[0]: every entity is in the same state 1/120 s either side (only the view changes).
+          const c = a.during[0], before = frameAt(Math.max(0, c - 1 / 120)), after = frameAt(Math.min(sampler.duration, c + 1 / 120));
+          let worst = 0, who = '';
+          for (const id of a.ids) {
+            const p = world(before, id), q = world(after, id);
+            if (!p && !q) continue;
+            if (!p || !q) return { ...base, status: 'fail', worstAt: c, coverage, detail: `${id} ${p ? 'disappears' : 'appears'} at the cut (t=${c.toFixed(2)} s).` };
+            const size = Math.max(1e-6, Math.hypot(...p.max.map((v, i) => v - p.min[i]))), jump = Math.hypot(...center(p).map((v, i) => v - center(q)[i])) / size;
+            if (jump > worst) { worst = jump; who = id; }
+          }
+          return { ...base, status: worst <= 0.05 ? 'pass' : 'fail', measured: worst, limit: 0.05, unit: 'jump / element size across the cut', worstAt: c, coverage, detail: worst <= 0.05 ? `State holds across the cut at ${c.toFixed(2)} s.` : `${who} jumps ${(worst * 100).toFixed(0)}% of its size across the cut at ${c.toFixed(2)} s.` };
         }
         case 'textClear': {
           for (const t of times(a.during, sampler.duration, 4)) {

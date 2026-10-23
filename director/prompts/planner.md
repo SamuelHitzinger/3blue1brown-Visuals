@@ -30,7 +30,7 @@ beside them.
   match the role (species, assembly, conformation) and say which entity uses which structure.
 
 ## Assertions
-Each scene lists checkable assertions that the scene's code will be tested against at every frame. They are
+Each scene lists checkable assertions that the scene's code is tested against (sampled about 30 times per second). They are
 your contract with the author: write the ones that would catch a *wrong* mechanism (a contact that never
 happens, a quantity that doesn't follow its equation, a moving subject that leaves the frame, a label collision),
 not cosmetic ones. Use entity ids. Use generous but meaningful tolerances in world units — molecular scenes
