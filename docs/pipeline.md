@@ -35,6 +35,9 @@ topic ──► planner (LLM) ──► plan.json ──► for each scene:
 - **`worldAtoms` / `atomGap`:** world-space atoms through the renderer's atom store, for contact evidence.
 - **Offline rendering library** (`animlib/offline`): frames, stills, contact sheets, MP4.
 - Irregular polymer writhe (no visible standing waveforms).
+- **Binding mode:** `dock(dna, { site: { basePair }, binding: { chain, strand } })` places a structure as in its
+  deposited protein–DNA complex, lays the strand's own material along the deposited path, and hands the bound
+  range to the experimental strand (centreline warps gain per-node `seat` and `vacate`).
 
 ## Measurements
 
@@ -43,12 +46,20 @@ Per-frame sandbox update (median, 960×540, 45 frames from t=6 s; Astra-reproduc
 over all film shots at the sampled times (tolerance 10⁻⁶). Single-lane scenes evaluate bit-identically before and
 after the scheduler changes (snapshot fingerprints, max diff 0).
 
+Binding (RPA chains A/B/C on 60 nt ssDNA, deposited chain K, 4GNX): plain dock floats (+0.8 nm, no contact);
+binding without hand-off overlaps −0.33 to −0.37 nm with 7–48 atom pairs closer than 1 Å; with hand-off the
+docked state measures −0.13 to +0.01 nm and no pair closer than 2 Å (the deposited complex itself: −0.10 nm).
+The contact assertion's default clash floor is therefore −0.15 nm.
+
 ## Review history (Astra, gpt-6-astra)
 
 1. Design critique → phase order: thin end-to-end slice first; systems contract; one scheduler; typed evidence.
 2. Design review → rejected general call replay; chose a native rope kernel; found scheduler and gate holes (fixed).
 3. Film + code review → FAIL for "Phase 1 + 2–3 complete": gate/resume/scheduler/resource holes (fixed in
    0819cbb, 8fc8e33), biology contact evidence (added: contact, ropeIntegrity), verified cuts (added: cutHolds).
+4. Verification review → FAIL, 12 findings: contact ignored interpenetration (r3-bio clashes −0.39 nm), rope host
+   and follow-camera edge cases, evidence/publication coherence (fixed in 9ca781a, b86e805); biology mechanism
+   (fixed by binding mode, 93e79c1).
 
 ## Generated films so far
 
@@ -58,7 +69,7 @@ All generated end to end by `gpt-6-astra` (plan, author, review, repair, render)
 |---|---|---|
 | **r2-math** | why a shear preserves area (40 s, 2 shots) | **accepted** under the corrected gate — 4/4/4/3/3/4 |
 | **r3-physics** | weakly coupled pendulums trade energy (40 s, 2 shots) | **accepted** — 3/4/4/3/3/4 |
-| **r3-bio** | resection exposes ssDNA that RPA coats (40 s, 2 shots) | **accepted** — 3/3/3/3/3/3; atom contact + rope integrity + cut evidence pass |
+| r3-bio | resection exposes ssDNA that RPA coats (40 s, 2 shots) | accepted by the gate of the time (3/3/3/3/3/3), but Astra r4 measured clashes to −0.39 nm that contact then ignored — superseded |
 | r2-physics | coupled pendulums | draft — the plan's formulas contradicted its event timing (fixed in the planner) |
 | r2-bio | resection + RPA | draft — plan split the duplex into strand entities, author hand-built fakes (fixed in the planner) |
 | q-math-fourier | square wave from circles (90 s) | draft — camera / labels at 2 |
