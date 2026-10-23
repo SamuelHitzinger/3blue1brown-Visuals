@@ -90,3 +90,14 @@ describe('assertions', () => {
     expect(() => validateAssertion({ kind: 'follows', id: 'm', during: [0, 1], axis: 'x', expr: 'evil()', tolerance: 1 }, 'x')).toThrow();
   });
 });
+
+describe('evidence coverage', () => {
+  it('does not pass an interval the scene only partly covers, nor smoothness of an absent element', async () => {
+    const [partial, absent] = await run(oscillator(1), [
+      { kind: 'exists', ids: ['mass'], during: [0, 8] },
+      { kind: 'smooth', ids: ['ghost'], during: [0, 2], maxSpeed: 1 },
+    ]);
+    expect(partial.status).toBe('unknown');
+    expect(absent.status).toBe('fail');
+  });
+});

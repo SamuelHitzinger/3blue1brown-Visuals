@@ -88,7 +88,13 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
   const frameAt = (t: number) => { const key = Math.round(t * 1e6) / 1e6; let f = frames.get(key); if (!f) { f = sampler.sample(key); frames.set(key, f); } return f; };
   const opts = { assetGeometry: sampler.assetGeometry, width: viewport.width, height: viewport.height };
   const world = (f: Frame, id: string) => { try { return getWorldBounds(f, id, opts); } catch { return undefined; } };
-  return assertions.map((a, index): AssertionResult => {
+  return assertions.map((a, index) => {
+    const result = evaluateOne(a, index);
+    // A pass only counts for the interval actually observed: a scene shorter than the interval is not evidence.
+    if (result.status === 'pass' && result.coverage < 0.999) return { ...result, status: 'unknown' as const, detail: `Only ${Math.round(result.coverage * 100)}% of the interval exists (the scene ends at ${sampler.duration.toFixed(2)} s). ${result.detail}` };
+    return result;
+  });
+  function evaluateOne(a: Assertion, index: number): AssertionResult {
     const base = { index, kind: a.kind, ...(a.why ? { why: a.why } : {}) };
     const ts = times(a.during, sampler.duration);
     const coverage = sampler.duration <= 0 ? 0 : Math.min(1, (Math.min(a.during[1], sampler.duration) - Math.min(a.during[0], sampler.duration)) / Math.max(1e-9, a.during[1] - a.during[0]));
@@ -137,16 +143,19 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
         }
         case 'smooth': {
           let worst = 0, worstAt = ts[0], who = '';
-          const prev = new Map<string, number[]>();
+          const prev = new Map<string, { c: number[]; t: number }>(), seen = new Set<string>();
           for (const t of times(a.during, sampler.duration, FPS)) {
             const f = frameAt(t);
             for (const id of a.ids) {
               const b = world(f, id); if (!b) { prev.delete(id); continue; }
+              seen.add(id);
               const c = center(b), p = prev.get(id);
-              if (p) { const v = Math.hypot(c[0] - p[0], c[1] - p[1], c[2] - p[2]) * FPS; if (v > worst) { worst = v; worstAt = t; who = id; } }
-              prev.set(id, c);
+              if (p && t > p.t) { const v = Math.hypot(c[0] - p.c[0], c[1] - p.c[1], c[2] - p.c[2]) / (t - p.t); if (v > worst) { worst = v; worstAt = t; who = id; } }
+              prev.set(id, { c, t });
             }
           }
+          const absent = a.ids.filter(id => !seen.has(id));
+          if (absent.length) return { ...base, status: 'fail', coverage, detail: `Never present during the interval: ${absent.join(', ')}.` };
           return { ...base, status: worst <= a.maxSpeed ? 'pass' : 'fail', measured: worst, limit: a.maxSpeed, unit: 'world units/s (frame-to-frame)', worstAt, coverage, detail: worst <= a.maxSpeed ? 'No jumps.' : `${who} jumps at ${worstAt.toFixed(2)} s (${worst.toFixed(2)} units/s).` };
         }
         case 'follows': {
@@ -181,5 +190,5 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
     } catch (error) {
       return { ...base, status: 'unknown', coverage, detail: `Could not evaluate: ${error instanceof Error ? error.message : String(error)}` };
     }
-  });
+  }
 }

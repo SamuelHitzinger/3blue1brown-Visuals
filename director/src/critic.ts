@@ -1,6 +1,8 @@
 /**
- * Scene review by a separate model session. It sees the plan, the host's assertion evidence, event-aligned
- * frames and motion strips — never the author's own reasoning — and returns a typed, timestamped review.
+ * Scene review by a separate model session. It sees the plan, the host's structured assertion evidence,
+ * measured composition, witness frames (failing/uncertain assertions first, then events) and motion strips —
+ * never the author's own reasoning — can request a bounded number of targeted observations, must rule on every
+ * author dispute, and returns a typed, timestamped review.
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -13,30 +15,71 @@ import { Workbench, compositionText, eventTimes } from './workbench.ts';
 
 export const DIMENSIONS = ['causal', 'concurrency', 'motion', 'camera', 'labels', 'completeness'] as const;
 export interface Finding { time: number; severity: 'blocker' | 'major' | 'minor'; problem: string; fix: string }
-export interface Review { verdict: 'accept' | 'revise'; scores: Record<typeof DIMENSIONS[number], number>; findings: Finding[]; insufficient: string[]; summary: string }
+export interface Ruling { assertion: number; ruling: 'upheld' | 'rejected'; reason: string }
+export interface Review {
+  verdict: 'accept' | 'revise'; scores: Record<typeof DIMENSIONS[number], number>; findings: Finding[];
+  insufficient: string[]; summary: string; rulings: Ruling[];
+}
+export interface Dispute { index: number; reason: string }
 
-export function reviewPasses(r: Review): boolean {
-  return !r.findings.some(f => f.severity !== 'minor') && DIMENSIONS.every(d => r.scores[d] >= 3);
+const blockers = (r: Review) => r.findings.filter(f => f.severity === 'blocker').length;
+const majors = (r: Review) => r.findings.filter(f => f.severity === 'major').length;
+/** Acceptance requires an explicit accept, nothing left unjudged, no blocker/major, every score ≥ 3, and every
+ * author dispute upheld by the reviewer. */
+export function reviewPasses(r: Review, disputes: Dispute[] = []): boolean {
+  return r.verdict === 'accept' && !r.insufficient.length && !blockers(r) && !majors(r) && DIMENSIONS.every(d => r.scores[d] >= 3)
+    && disputes.every(d => r.rulings?.some(x => x.assertion === d.index && x.ruling === 'upheld'));
 }
-export function reviewRank(r: Review | undefined): number {
-  if (!r) return -1e6;
-  return -100 * r.findings.filter(f => f.severity === 'blocker').length - 10 * r.findings.filter(f => f.severity === 'major').length + DIMENSIONS.reduce((n, d) => n + r.scores[d], 0);
+/** Lexicographic key, larger is better: blockers, majors, unjudged items, then the score total. */
+export function reviewKey(r: Review | undefined): number[] {
+  if (!r) return [-1e6, 0, 0, 0];
+  return [-blockers(r), -majors(r), -r.insufficient.length, DIMENSIONS.reduce((n, d) => n + r.scores[d], 0)];
 }
+export function compareKeys(a: number[], b: number[]): number { for (let i = 0; i < Math.max(a.length, b.length); i++) { const d = (a[i] ?? 0) - (b[i] ?? 0); if (d) return d; } return 0; }
 export function findingsText(r: Review): string {
-  return [`Reviewer scores: ${DIMENSIONS.map(d => `${d} ${r.scores[d]}`).join(', ')}. ${r.summary}`,
+  return [`Reviewer verdict ${r.verdict}; scores: ${DIMENSIONS.map(d => `${d} ${r.scores[d]}`).join(', ')}. ${r.summary}`,
     ...r.findings.map(f => `- [${f.severity}] t=${f.time.toFixed(2)}s: ${f.problem} → Fix: ${f.fix}`),
+    ...(r.rulings ?? []).filter(x => x.ruling === 'rejected').map(x => `- Dispute on assertion #${x.assertion} rejected: ${x.reason}. Satisfy the assertion.`),
     ...(r.insufficient.length ? [`Reviewer could not judge: ${r.insufficient.join('; ')}`] : [])].join('\n');
 }
 
-export async function reviewScene(input: { llm: Llm; bench: Workbench; plan: FilmPlan; scene: ScenePlan; source: string; checks: AssertionResult[]; disputes: { index: number; reason: string }[]; dir: string; round: number; signal?: AbortSignal }): Promise<Review> {
-  const { scene } = input;
-  const times = eventTimes(scene);
+export function evidenceText(checks: AssertionResult[], disputes: Dispute[]): string {
+  return checks.map(r => `#${r.index} ${r.kind}: ${r.status.toUpperCase()}${disputes.some(d => d.index === r.index) ? ' (DISPUTED by author)' : ''}`
+    + `${r.measured !== undefined ? ` — measured ${+r.measured.toFixed(4)}${r.unit ? ` ${r.unit}` : ''} vs limit ${r.limit}` : ''}`
+    + `${r.worstAt !== undefined ? `, worst at t=${r.worstAt.toFixed(2)}s` : ''}, interval coverage ${Math.round(r.coverage * 100)}% — ${r.detail}${r.why ? ` (purpose: ${r.why})` : ''}`).join('\n');
+}
+
+/** Witness times: failing / uncertain / disputed assertions first (their worst time or interval middle), then
+ * event-aligned times, capped at `max`, at least 0.3 s apart. */
+export function witnessTimes(scene: ScenePlan, checks: AssertionResult[], disputes: Dispute[], max = 12): number[] {
+  const priority = checks.filter(r => r.status !== 'pass' || disputes.some(d => d.index === r.index)).map(r => {
+    const a = scene.assertions[r.index]; return Math.min(scene.duration, r.worstAt ?? (a ? (a.during[0] + a.during[1]) / 2 : 0));
+  });
+  const out: number[] = [];
+  for (const t of [...priority, ...eventTimes(scene, max)]) if (out.length < max && out.every(x => Math.abs(x - t) >= 0.3)) out.push(t);
+  return out.sort((a, b) => a - b);
+}
+
+export async function reviewScene(input: { llm: Llm; bench: Workbench; plan: FilmPlan; scene: ScenePlan; source: string; checks: AssertionResult[]; disputes: Dispute[]; dir: string; round: number; signal?: AbortSignal }): Promise<Review> {
+  const { scene, disputes } = input;
+  const times = witnessTimes(scene, input.checks, disputes);
   // Motion strips around the two longest events' middles: where concurrency and continuity show.
   const strips = [...scene.events].sort((a, b) => (b.end - b.start) - (a.end - a.start)).slice(0, 2).map(e => (e.start + e.end) / 2);
   const look = await input.bench.look(input.source, times, strips);
   await writeFile(join(input.dir, `review${input.round}.sheet.png`), look.sheet);
   for (const [i, s] of look.strips.entries()) await writeFile(join(input.dir, `review${input.round}.strip${i}.png`), s.image);
-  let review: Review | undefined;
+  let review: Review | undefined, looks = 0;
+  const lookTool = {
+    name: 'look', description: 'Render up to 6 more frames at chosen times (seconds) to examine something the supplied images do not show. At most 2 calls.',
+    parameters: Type.Object({ times: Type.Array(Type.Number({ minimum: 0 }), { minItems: 1, maxItems: 6 }) }),
+    async execute({ times: ts }: { times: number[] }) {
+      if (looks >= 2) return { text: 'Observation budget used. Judge with the evidence you have; list anything unresolved under "insufficient".', error: true };
+      looks++;
+      const extra = await input.bench.look(input.source, ts);
+      await writeFile(join(input.dir, `review${input.round}.look${looks}.png`), extra.sheet);
+      return { text: `Frames at t = ${extra.times.map(t => t.toFixed(2)).join(', ')} s (3 columns).`, images: [pngImage(extra.sheet)] };
+    },
+  };
   const tool = {
     name: 'submit_review', description: 'Submit the review. Ends the task.',
     parameters: Type.Object({
@@ -45,26 +88,27 @@ export async function reviewScene(input: { llm: Llm; bench: Workbench; plan: Fil
       findings: Type.Array(Type.Object({ time: Type.Number({ minimum: 0 }), severity: Type.Union([Type.Literal('blocker'), Type.Literal('major'), Type.Literal('minor')]), problem: Type.String({ maxLength: 600 }), fix: Type.String({ maxLength: 600 }) }), { maxItems: 12 }),
       insufficient: Type.Array(Type.String({ maxLength: 300 }), { maxItems: 6 }),
       summary: Type.String({ maxLength: 800 }),
+      rulings: Type.Array(Type.Object({ assertion: Type.Integer({ minimum: 0 }), ruling: Type.Union([Type.Literal('upheld'), Type.Literal('rejected')]), reason: Type.String({ maxLength: 600 }) }), { maxItems: 6 }),
     }),
     async execute(args: Review) {
-      const consistent = args.verdict === 'accept' ? reviewPasses(args) : true;
-      if (!consistent) return { text: 'Inconsistent: "accept" requires no blocker/major findings and every score ≥ 3. Fix the verdict or the findings.', error: true };
+      const missing = disputes.filter(d => !args.rulings?.some(x => x.assertion === d.index));
+      if (missing.length) return { text: `Rule on every disputed assertion (missing: ${missing.map(d => `#${d.index}`).join(', ')}): "upheld" if the assertion is inappropriate as written AND its purpose is visibly met on screen, else "rejected".`, error: true };
+      if (args.verdict === 'accept' && !reviewPasses(args, disputes)) return { text: 'Inconsistent: "accept" requires no blocker/major findings, nothing under "insufficient", every score ≥ 3, and every dispute upheld. Fix the verdict or the review.', error: true };
       review = args; return { text: 'Review recorded.', terminate: true };
     },
   };
   const composition = await input.bench.composition(input.source, scene.entities.map(e => e.id), times).then(compositionText, () => '');
-  const evidence = input.checks.map(r => `#${r.index} ${r.kind}: ${r.status}${input.disputes.some(d => d.index === r.index) ? ' (disputed by author)' : ''} — ${r.detail}`).join('\n');
   const prompt = [
     `Film: "${input.plan.title}" — question: ${input.plan.question}`,
     `Scene plan:\n${JSON.stringify(scene, null, 1)}`,
-    `Host assertion evidence (measured at every frame):\n${evidence}`,
+    `Host assertion evidence (each assertion sampled about 30 times per second over its interval; textClear 4 per second; geometric proxies, not proof of molecular contact or identity):\n${evidenceText(input.checks, disputes)}`,
     composition ? `Measured composition of the planned entities at the sheet times (frame fractions):\n${composition}` : '',
-    input.disputes.length ? `Author disputes:\n${input.disputes.map(d => `#${d.index}: ${d.reason}`).join('\n')}\nJudge whether each disputed assertion's purpose is nonetheless met on screen.` : '',
-    `Image 1: contact sheet, 3 columns, frames at t = ${look.times.map(t => t.toFixed(2)).join(', ')} s (left→right, top→bottom).`,
-    ...look.strips.map((s, i) => `Image ${i + 2}: motion strip, 6 consecutive frames at t = ${s.times.join(', ')} s.`),
-    'Review the scene now and call submit_review.',
+    disputes.length ? `Author disputes — rule on each in "rulings" ("upheld" only if the assertion is inappropriate as written AND its purpose is visibly met on screen):\n${disputes.map(d => `#${d.index}: ${d.reason}`).join('\n')}` : '',
+    `Image 1: contact sheet, 3 columns, frames at t = ${look.times.map(t => t.toFixed(2)).join(', ')} s (left→right, top→bottom); failing, uncertain or disputed assertions are covered first.`,
+    ...look.strips.map((s, i) => `Image ${i + 2}: motion strip, 6 frames spaced 1/6 s at t = ${s.times.join(', ')} s.`),
+    'Use `look` (at most twice) if a decisive moment is not shown. Then call submit_review.',
   ].filter(Boolean).join('\n\n');
-  await input.llm.run({ system: await readFile(new URL('../prompts/critic.md', import.meta.url), 'utf8'), prompt, tools: [tool], maxTurns: 4, signal: input.signal,
+  await input.llm.run({ system: await readFile(new URL('../prompts/critic.md', import.meta.url), 'utf8'), prompt, tools: [lookTool, tool], maxTurns: 6, signal: input.signal,
     images: [pngImage(look.sheet), ...look.strips.map(s => pngImage(s.image))] });
   if (!review) throw new Error('The reviewer did not submit a review.');
   await writeFile(join(input.dir, `review${input.round}.json`), JSON.stringify(review, null, 2));

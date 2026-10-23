@@ -34,12 +34,14 @@ export interface AuthorInput {
 export function passing(c: Candidate | undefined, disputed: Set<number>) {
   return Boolean(c?.compiled?.ok && !c.compiled.warnings.length && c.checks && c.checks.every(r => r.status === 'pass' || disputed.has(r.index)));
 }
-/** Lexicographic ranking: compiles, warnings, failing assertions. */
-function score(c: Candidate, disputed: Set<number>): number {
-  if (!c.compiled?.ok) return -1e9;
-  const failing = c.checks ? c.checks.filter(r => r.status !== 'pass' && !disputed.has(r.index)).length : 50;
-  return -failing * 10 - c.compiled.warnings.length;
+/** Lexicographic key (larger is better): compiles, passes the gate, failing assertions (disputed ones count),
+ * contract warnings, later candidate. */
+function score(c: Candidate, disputed: Set<number>, index: number): number[] {
+  if (!c.compiled?.ok) return [0, 0, -1e6, -1e6, index];
+  const failing = c.checks ? c.checks.filter(r => r.status !== 'pass').length : 1e3;
+  return [1, Number(passing(c, disputed)), -failing, -c.compiled.warnings.length, index];
 }
+const better = (a: number[], b: number[]) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] - b[i]; return 0; };
 
 export async function systemPrompt(kit: Kit): Promise<string> {
   const [craft, reference, ...exemplars] = await Promise.all([
@@ -171,7 +173,7 @@ export async function authorScene(input: AuthorInput): Promise<AuthorResult> {
   });
   // Rank all candidates; evaluate unchecked compiled ones so "best" is evidence-based.
   for (const c of candidates) { if (!c.compiled) { const r = await bench.compile(c.source, expected); c.compiled = { ok: r.ok, duration: r.duration, warnings: r.warnings, error: r.error }; } if (c.compiled.ok && !c.checks) c.checks = await bench.check(c.source, scene.assertions); }
-  const best = [...candidates].sort((a, b) => score(b, disputed()) - score(a, disputed()))[0];
+  const best = candidates.map((c, i) => ({ c, k: score(c, disputed(), i) })).sort((x, y) => better(y.k, x.k))[0]?.c;
   const out: AuthorResult = { accepted, best, disputes, candidates, turns: result.turns, usage };
   await writeFile(join(dir, 'author.json'), JSON.stringify({ accepted: accepted?.id, best: best?.id, disputes, usage, turns: result.turns, finalText: result.text,
     candidates: candidates.map(c => ({ id: c.id, hash: c.hash, compiled: c.compiled, failing: c.checks?.filter(r => r.status !== 'pass').map(r => r.index) })) }, null, 2));
