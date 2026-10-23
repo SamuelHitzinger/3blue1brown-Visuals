@@ -52,15 +52,19 @@ after the scheduler changes (snapshot fingerprints, max diff 0).
 
 ## Generated films so far
 
-| Run | Topic | Outcome under the current gate |
+All generated end to end by `gpt-6-astra` (plan, author, review, repair, render), no manual edits.
+
+| Run | Topic | Outcome |
 |---|---|---|
-| pilot-math | shear preserves area (40 s) | accepted under the earlier gate; Astra 4/4/3/3/3/3 |
-| pilot-physics | coupled pendulums (40 s) | accepted under the earlier gate; Astra 3/4/3/3/3/3 |
-| pilot-bio | resection + RPA (40 s) | accepted under the earlier gate; Astra 2/3/2/2/2/2 (binding not mechanical) |
-| q-physics-kepler | Kepler's second law (90 s) | draft — critic kept causal/labels at 2 |
-| q-math-fourier | square wave from circles (90 s) | draft — camera/labels at 2 |
-| q-bio-kinesin | kinesin walking (90 s) | running |
-| r2-* | pilot topics, rerun under the corrected pipeline | running |
+| **r2-math** | why a shear preserves area (40 s, 2 shots) | **accepted** under the corrected gate — 4/4/4/3/3/4 |
+| **r3-physics** | weakly coupled pendulums trade energy (40 s, 2 shots) | **accepted** — 3/4/4/3/3/4 |
+| **r3-bio** | resection exposes ssDNA that RPA coats (40 s, 2 shots) | **accepted** — 3/3/3/3/3/3; atom contact + rope integrity + cut evidence pass |
+| r2-physics | coupled pendulums | draft — the plan's formulas contradicted its event timing (fixed in the planner) |
+| r2-bio | resection + RPA | draft — plan split the duplex into strand entities, author hand-built fakes (fixed in the planner) |
+| q-math-fourier | square wave from circles (90 s) | draft — camera / labels at 2 |
+| q-physics-kepler | Kepler's second law (90 s) | draft — causal / labels at 2 |
+| q-bio-kinesin | kinesin walking (90 s) | draft — causal / camera / labels at 2 |
+| pilot-* | first pilots (earlier, permissive gate) | superseded by the reruns above |
 
 ## Known limits
 
