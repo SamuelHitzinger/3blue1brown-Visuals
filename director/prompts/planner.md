@@ -31,6 +31,22 @@ beside them.
   Choose per scene. Molecular scenes list the PDB structures they need (`structures`); use real entries that
   match the role (species, assembly, conformation) and say which entity uses which structure.
 
+## What each kit builds (plan entities at this granularity)
+Entities must map onto what the kit provides, or the author has to hand-build fakes that cannot pass the
+checks.
+- **molecular** (`molecularStage`): one `dna` entity is a whole duplex — both strands, base pairs, flexible and
+  writhing — with segments that are paired, open (bubble), or single (one strand kept); resection (`trim`) and
+  synthesis (`fill`) fronts run along it; released nucleotides are its `debris`. Proteins are structures (PDB) or
+  blobs that `dock` onto a DNA site (then ride its motion), `carry` along a front, `hold` DNA ends, lay DNA along
+  their surface or wrap it (`route`), and `release`. Filaments (RAD51, microtubules, actin) are helical
+  assemblies that can ride a strand. Membranes and crowds are built in. Name strands, sites and nucleotide
+  ranges in assertions with selections (`dna@strand2:40-70`), never as separate entities.
+- **math**: planes with maps (one transformation moves every dependent object), curves, vectors, regions,
+  LaTeX with counters, graphs; readouts in screen space.
+- **physics**: bodies, springs, rods, arrows, traces and readouts all driven by one state — closed form or a
+  baked simulation (`s.simulate`); auto-framing camera (`s.camera.follow`).
+- **general**: 2D/3D shapes, meshes, surfaces, solids, lighting.
+
 ## Assertions
 Each scene lists checkable assertions that the scene's code is tested against (sampled about 30 times per second). They are
 your contract with the author: write the ones that would catch a *wrong* mechanism (a contact that never
