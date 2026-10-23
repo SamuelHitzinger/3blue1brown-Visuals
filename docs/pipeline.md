@@ -48,7 +48,9 @@ after the scheduler changes (snapshot fingerprints, max diff 0).
 
 Binding (RPA chains A/B/C on 60 nt ssDNA, deposited chain K, 4GNX): plain dock floats (+0.8 nm, no contact);
 binding without hand-off overlaps −0.33 to −0.37 nm with 7–48 atom pairs closer than 1 Å; with hand-off the
-docked state measures −0.13 to +0.01 nm and no pair closer than 2 Å (the deposited complex itself: −0.10 nm).
+docked state measures −0.10 to −0.20 nm depending on staging (the deposited complex itself: −0.10 nm), with
+junction links ≤ 0.86 nm. (An earlier figure of −0.13 to +0.01 nm came from a staging whose holds were farther
+apart than the strand's contour, so it is not comparable.)
 The contact assertion's default clash floor is therefore −0.15 nm.
 
 ## Review history (Astra, gpt-6-astra)
@@ -69,6 +71,7 @@ All generated end to end by `gpt-6-astra` (plan, author, review, repair, render)
 |---|---|---|
 | **r2-math** | why a shear preserves area (40 s, 2 shots) | **accepted** under the corrected gate — 4/4/4/3/3/4 |
 | **r3-physics** | weakly coupled pendulums trade energy (40 s, 2 shots) | **accepted** — 3/4/4/3/3/4 |
+| r4-bio (runs a–d) | resection + RPA, binding mode (40 s) | **draft** — d: RPA contacts pass at the experimental gap; still failing: EXO1 carried independently (−0.37 nm), one RPA approaches from the far side of the strand, a 1.8 nm link during the last dock, a planner strand-integrity claim on the resected strand; critic 2/3/1/2/2/2. a–c each exposed a binding-mode defect, fixed in d63775d, 149fce2, cd88927 |
 | r3-bio | resection exposes ssDNA that RPA coats (40 s, 2 shots) | accepted by the gate of the time (3/3/3/3/3/3), but Astra r4 measured clashes to −0.39 nm that contact then ignored — superseded |
 | r2-physics | coupled pendulums | draft — the plan's formulas contradicted its event timing (fixed in the planner) |
 | r2-bio | resection + RPA | draft — plan split the duplex into strand entities, author hand-built fakes (fixed in the planner) |
@@ -83,4 +86,7 @@ All generated end to end by `gpt-6-astra` (plan, author, review, repair, render)
 - Camera framing and label legibility are the most frequent reasons scenes stay drafts.
 - Molecular authors can still hand-build strands; contact / ropeIntegrity make that fail or stay unknown rather
   than pass.
+- Biology films stay drafts: binding mode makes a docked protein's footprint experimentally faithful, but moving
+  enzymes (a nuclease riding a resection front) have no deposited-register mechanism yet, docking approaches can
+  pass around the strand, and strand-integrity checks of 0.9 nm can flag free single strands on tight bends.
 - No human-audience evaluation yet; the critic is the same model family as the author.
