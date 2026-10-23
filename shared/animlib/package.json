@@ -12,11 +12,20 @@
     "./core": {
       "types": "./dist/core.d.ts",
       "import": "./dist/core.js"
+    },
+    "./offline": {
+      "types": "./tools/offline-render.d.mts",
+      "import": "./tools/offline-render.mjs"
+    },
+    "./assets": {
+      "types": "./tools/load-assets.d.mts",
+      "import": "./tools/load-assets.mjs"
     }
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "tools"
   ],
   "scripts": {
     "dev": "vite --host 0.0.0.0",

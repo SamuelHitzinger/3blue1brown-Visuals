@@ -41,3 +41,7 @@ __pycache__/
 # Film structures (regenerate with: bun film/fetch-structures.ts) and renders
 film/assets/
 film/out/
+
+# director run outputs
+director/spikes/out/
+films/

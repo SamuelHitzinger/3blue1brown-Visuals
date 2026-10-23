@@ -4,17 +4,19 @@
   "type": "module",
   "workspaces": [
     "shared/animlib",
-    "structures"
+    "structures",
+    "director"
   ],
   "overrides": {
     "@xmldom/xmldom": "0.9.12"
   },
   "scripts": {
     "build": "npm run build -w animlib",
-    "typecheck": "npm run typecheck -w animlib && npm run typecheck -w @molfilm/structures",
-    "test": "npm test -w animlib && npm test -w @molfilm/structures",
+    "typecheck": "npm run typecheck -w animlib && npm run typecheck -w @molfilm/structures && npm run typecheck -w @molfilm/director",
+    "test": "npm test -w animlib && npm test -w @molfilm/structures && npm test -w @molfilm/director",
     "check": "npm run build && npm run typecheck && npm test",
-    "structure": "npm run fetch -w @molfilm/structures --"
+    "structure": "npm run fetch -w @molfilm/structures --",
+    "film": "node director/src/cli.ts"
   },
   "devDependencies": {
     "bun": "1.4.2"
