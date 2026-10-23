@@ -76,6 +76,22 @@ describe('binding-mode docking on a deposited strand', () => {
     await fails(`{ chain: 'K', show: 'ghost' }`, /show must be 'deposited' or 'strand'/);
     await fails(`{ strand: 1 }`, /needs chain/);
   });
+
+  it('rejects footprints that share material and accepts spaced ones', async () => {
+    const { compileSource } = await import('../src/core.js');
+    const registry = await registryOf();
+    // Footprint: 10 deposited nucleotides + 4 lead-out each side = 18; centres 19 apart clear it.
+    const two = (b: number) => `export default scene({ mode: '3d', orbit: false }, s => {
+      const st = molecularStage(s, { crowd: false, thermal: false });
+      const dna = st.dna('dna', { basePairs: 80, segments: [{ from: 0, to: 79, state: 'single', keep: 1 }], dynamic: { flexibility: 'single', step: 1, holds: [{ basePair: 0, target: [-12, 0, 0] }, { basePair: 79, target: [12, 0, 0] }] } });
+      const p = st.structure('p', { asset: 'clamp', chains: ['A'], position: [0, 6, 0] }), q = st.structure('q', { asset: 'clamp', chains: ['A'], position: [6, 6, 0] });
+      st.play(p.dock(dna, { site: { basePair: 20 }, binding: { chain: 'K', strand: 1 } }), { duration: 1 });
+      st.play(q.dock(dna, { site: { basePair: ${b} }, binding: { chain: 'K', strand: 1 } }), { duration: 1 });
+    });`;
+    const input = { assetCatalog: registry.catalog }, limits = { executionLimitMs: 5000 };
+    await expect(compileSource(two(30), input, limits)).rejects.toThrow(/footprint on dna \(base pairs 22–39.*overlaps p's \(12–29\).*at least 19 base pairs apart/);
+    await expect(compileSource(two(39), input, limits)).resolves.toBeTruthy();
+  });
 });
 
 describe('seated and vacated centreline warps', () => {

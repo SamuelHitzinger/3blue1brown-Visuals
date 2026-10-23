@@ -42,7 +42,9 @@ describes a finite timeline; every frame is a pure function of time.
 - **Binding as deposited.** When a protein's asset contains its deposited DNA/RNA chain, dock it in binding mode
   (`dock(dna, { site: { basePair }, binding: { chain, strand } })`, strand built with
   `dynamic: { flexibility: 'single', step: 1 }`): the bound stretch becomes the experimental strand, so the
-  contact check's clash floor (atom overlap no deeper than -0.15 nm) passes. A plain `dock` places a protein by
+  contact check's clash floor (atom overlap no deeper than -0.15 nm) passes. `site.basePair` is the centre of
+  the footprint (deposited nucleotides + 4 lead-out each side; overlapping footprints are an error), and the
+  range must be single-stranded by the time the dock ends. A plain `dock` places a protein by
   its surface and can clash or float; check `contact` before trusting it.
 
 ## Workflow

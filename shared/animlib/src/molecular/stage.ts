@@ -119,6 +119,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       pins: RopePinState[]; routes: RopeRouteState[]; avoid: Element[];
       /** Stretched material ranges (params) with factor ramps. */
       stretches: { from: number; to: number; ramps: { start: number; duration: number; to: number }[] }[];
+      /** Binding-mode footprints (base pairs, lead-outs included) already routed on this strand. */
+      bindings?: { from: number; to: number; by: string }[];
       cache: Map<number, { nodes: Float64Array; deltas: Float64Array }>;
       /** Per-node single-strandedness at time t (dynamic DNA with single / open segments). */
       flexAt?: (t: number) => Float64Array | undefined;
@@ -479,6 +481,10 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
             const step = axis.length / Math.max(1, path.length - 1), lo = Math.max(0, from - LEAD_OUT), hi = Math.min(n - 1, to + LEAD_OUT);
             const endDir = (a: KVec3, b: KVec3) => kit.normalize(kit.sub(a, b), [1, 0, 0]);
             const d0 = endDir(path[0], path[Math.min(2, path.length - 1)]), d1 = endDir(path[path.length - 1], path[Math.max(0, path.length - 3)]);
+            // Footprints may not share material: two proteins routing the same nucleotides pull them apart.
+            const taken = (partner.rope!.bindings ??= []).find(b => lo <= b.to && b.from <= hi);
+            if (taken) throw new Error(`${el.id}.dock binding: its footprint on ${partner.id} (base pairs ${lo}–${hi}: ${span} deposited nucleotides centred on basePair ${o.site.basePair}, plus ${LEAD_OUT} lead-out each side) overlaps ${taken.by}'s (${taken.from}–${taken.to}). site.basePair is the footprint centre; space neighbouring proteins at least ${span + 2 * LEAD_OUT + 1} base pairs apart.`);
+            partner.rope!.bindings.push({ from: lo, to: hi, by: el.id });
             const lead = [...Array.from({ length: from - lo }, (_, k) => kit.add(path[0], kit.scale(d0, step * (from - lo - k)))), ...path,
               ...Array.from({ length: hi - to }, (_, k) => kit.add(path[path.length - 1], kit.scale(d1, step * (k + 1))))];
             if (factor > 1.05 && factor < 5 && partner.api.stretch) partner.api.stretch(lo, hi, factor).register(start, duration);

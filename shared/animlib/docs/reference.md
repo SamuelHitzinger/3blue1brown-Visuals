@@ -1723,8 +1723,13 @@ export default scene({ mode: '3d', orbit: false }, s => {
 - Binding mode (a structure whose asset contains its deposited DNA/RNA, e.g. RPA
   on ssDNA): `p.dock(dna, { site: { basePair }, binding: { chain, strand, show,
   seat, route, color } })` places the protein the way the experimental complex
-  sits — the deposited chain `chain` (not shown) goes onto the DNA at `basePair`,
-  running 5′→3′ along `strand` (1 with increasing base pairs, 2 against). By
+  sits — the deposited chain `chain` (not shown) is centred on `basePair`,
+  running 5′→3′ along `strand` (1 with increasing base pairs, 2 against). Its
+  footprint is as many nucleotides as the deposited chain has (25 for RPA in
+  4GNX) plus 4 lead-out nucleotides each side; footprints on one strand may not
+  overlap, so space neighbouring proteins at least footprint + 9 base pairs
+  apart. Hand-off and seating act only where the strand is single-stranded at
+  that time — dock behind a resection front, not ahead of it. By
   default (`route`) the strand's own material is laid along the deposited path
   through the protein, stretched to its contour (bound ssDNA is extended), with
   a few lead-out nucleotides continuing along the deposited end directions;
