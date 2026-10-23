@@ -98,4 +98,17 @@ describe('publication (review round 4)', () => {
     expect(files.some(f => f.startsWith('film.superseded-'))).toBe(true);
     expect(JSON.parse(await readFile(join(out, 'manifest.json'), 'utf8')).status).toBe('failed');
   }, 120_000);
+
+  it('a run that throws leaves no earlier film looking current and records the failure with the previous revision', async () => {
+    const out = await mkdtemp(join(tmpdir(), 'film-throw-'));
+    await makeFilm({ topic: 'rolling', seconds: 8 }, { out, llm: new ScriptedLlm(), size: [160, 90], fps: 10, ffmpeg: FFMPEG, review: false, title: false });
+    // Same plan and scene (reused), but the export cannot be encoded: the run throws during publication.
+    await expect(makeFilm({ topic: 'rolling', seconds: 8 }, { out, llm: new ScriptedLlm(), size: [160, 90], fps: 10, ffmpeg: join(out, 'no-such-ffmpeg'), review: false, title: false })).rejects.toThrow();
+    const files = await readdir(out), manifest = JSON.parse(await readFile(join(out, 'manifest.json'), 'utf8'));
+    expect(files.includes('film.mp4')).toBe(false);
+    expect(manifest.status).toBe('failed');
+    expect(manifest.error).toMatch(/ENOENT|ffmpeg/);
+    expect(manifest.previous.status).toBe('accepted');
+    expect(files).toContain(manifest.previous.media.file);
+  }, 120_000);
 });

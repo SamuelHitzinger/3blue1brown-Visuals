@@ -46,8 +46,9 @@ describes a finite timeline; every frame is a pure function of time.
   the footprint (deposited nucleotides + 4 lead-out each side; overlapping footprints are an error), and the
   range must be single-stranded by the time the dock ends. Binding extends the bound stretch to its deposited
   contour (RPA: ~6 nm more strand per protein), so leave the strand slack — hold one end, or hold both far less
-  than its length apart. Never set `route: false` to make a contact selection non-empty: measurements already
-  count the deposited strand that carries a handed-off range. A plain `dock` places a protein by
+  than its length apart. Never set `route: false` to make a contact selection non-empty: contact already
+  counts the deposited strand once the docked hand-off is verified (window contact from the end of the dock), and
+  strand integrity is measured on the strand's own material. A plain `dock` places a protein by
   its surface and can clash or float; check `contact` before trusting it.
 
 ## Workflow

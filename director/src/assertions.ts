@@ -36,32 +36,67 @@ function selector(frame: Frame, target: string): { id: string; select?: AtomSele
 }
 import { compileExpression } from './expr.ts';
 
-/** Stage metadata on a DNA element: base pairs from–to of `strand` are carried by `element` (deposited residues). */
+/** Stage metadata on a DNA element: base pairs first–last of `strand` are displayed by `element` (deposited residues). */
 interface Handoff { element: string; strand: 1 | 2; from: number; to: number; first: number; last: number; stretches?: { from: number; to: number; factor: number }[] }
 const handoffsOf = (e: ElementState | undefined): Handoff[] => ((e?.geometry as unknown as { handoffs?: Handoff[] } | undefined)?.handoffs) ?? [];
 type Atoms = NonNullable<ReturnType<typeof worldAtoms>>;
+/** Largest distance (nm) between a carried nucleotide's own (ledger) centroid and its carrier residue's centroid. */
+export const HANDOFF_TOLERANCE = 0.45;
+/** B-DNA rise and single-stranded DNA's maximum contour per nucleotide (nm). */
+const RISE_NM = 0.338, SSDNA_MAX_RISE = 0.7;
+const basePairsOf = (e: ElementState | undefined) => (e?.geometry as unknown as { source?: { params?: { basePairs?: number } } } | undefined)?.source?.params?.basePairs ?? 0;
+const centroids = (W: Atoms) => {
+  const sum = new Map<number, number[]>();
+  for (let i = 0; i < W.count; i++) { const c = sum.get(W.groups[i]) ?? [0, 0, 0, 0]; c[0] += W.positions[3 * i]; c[1] += W.positions[3 * i + 1]; c[2] += W.positions[3 * i + 2]; c[3]++; sum.set(W.groups[i], c); }
+  return new Map([...sum].map(([g, c]) => [g, [c[0] / c[3], c[1] / c[3], c[2] / c[3]]]));
+};
+/** A DNA element's own material (worldAtoms ledger: vacated nucleotides count as themselves, at their laid positions). */
+export const ledgerAtoms = (f: Frame, id: string, select: AtomSelect | undefined, store: AtomStore) => worldAtoms(f, id, store, Infinity, select, { ledger: true });
 /**
- * World atoms of a selection, with handed-off material measured where it now is: nucleotides a binding-mode dock
- * handed to a deposited strand are represented by that strand's residues (in strand order, under the DNA's own
- * group numbers), so contact and material checks follow the hand-off instead of finding the range empty.
+ * Hand-offs the host can confirm from the frame itself, never from the metadata alone: the carrier is visible with
+ * exactly one residue per carried nucleotide; every carried nucleotide is present in the DNA's own material on the
+ * declared strand; and each carrier residue lies within HANDOFF_TOLERANCE of the nucleotide it displays (residue
+ * order follows the strand: 5′→3′ with base pairs on strand 1, against them on strand 2).
  */
-export function carriedAtoms(f: Frame, id: string, select: AtomSelect | undefined, store: AtomStore): Atoms | undefined {
-  const own = worldAtoms(f, id, store, Infinity, select);
-  const e = f.elements.find(x => x.id === id), handoffs = handoffsOf(e);
-  if (!own || !handoffs.length) return own;
-  const n = (e!.geometry as unknown as { source?: { params?: { basePairs?: number } } }).source?.params?.basePairs ?? 0;
-  const pos: number[] = Array.from(own.positions), rad: number[] = Array.from(own.radii), grp: number[] = Array.from(own.groups);
-  for (const h of handoffs) {
+export function verifiedHandoffs(f: Frame, id: string, store: AtomStore): { h: Handoff; ok: boolean; structural?: boolean; reason?: string; carrier?: Atoms; atomsOf?: Map<number, number[]>; step?: number }[] {
+  const e = f.elements.find(x => x.id === id), n = basePairsOf(e);
+  return handoffsOf(e).map(h => {
+    const fail = (reason: string) => ({ h, ok: false, reason: `hand-off of ${id} base pairs ${h.first}–${h.last} to ${h.element} not verified: ${reason}` });
+    if (!(n > 0 && h.first >= 0 && h.last < n && h.first <= h.last)) return fail('range outside the molecule');
     const K = worldAtoms(f, h.element, store, Infinity);
-    if (!K || !K.count) continue;
-    const ranks = [...new Set(K.groups)].sort((a, b) => a - b), R = ranks.length, byRank = new Map<number, number[]>();
-    for (let i = 0; i < K.count; i++) { const r = ranks.indexOf(K.groups[i]); const l = byRank.get(r); if (l) l.push(i); else byRank.set(r, [i]); }
-    for (let b = h.from; b <= h.to; b++) {
-      const g = (h.strand === 2 ? n : 0) + b;
+    if (!K || !K.count) return fail('carrier not visible');
+    const ranks = [...new Set(K.groups)].sort((a, b) => a - b), R = h.last - h.first + 1;
+    if (ranks.length !== R) return fail(`carrier shows ${ranks.length} residues for ${R} nucleotides`);
+    const structural = (reason: string) => ({ ...fail(reason), structural: true });
+    const off = h.strand === 2 ? n : 0, own = ledgerAtoms(f, id, g => g >= off + h.first && g <= off + h.last, store);
+    const mine = own ? centroids(own) : new Map<number, number[]>(), theirs = centroids(K);
+    const atomsOf = new Map<number, number[]>(), rankOf = new Map(ranks.map((g, r) => [g, r]));
+    for (let i = 0; i < K.count; i++) { const b = h.strand === 1 ? h.first + rankOf.get(K.groups[i])! : h.last - rankOf.get(K.groups[i])!; const l = atomsOf.get(off + b); if (l) l.push(i); else atomsOf.set(off + b, [i]); }
+    let miss = 0;
+    for (let b = h.first; b <= h.last; b++) {
+      const p = mine.get(off + b); if (!p) return fail(`nucleotide ${b} of strand ${h.strand} is not present`);
+      const q = theirs.get(ranks[h.strand === 1 ? b - h.first : h.last - b])!;
+      miss = Math.max(miss, Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]));
+    }
+    if (miss > HANDOFF_TOLERANCE) return structural(`a carrier residue lies ${miss.toFixed(2)} nm from the nucleotide it displays`);
+    // The carrier's own residue spacing bounds how far the carried range may be stretched.
+    let path = 0; for (let r = 1; r < R; r++) { const p = theirs.get(ranks[r - 1])!, q = theirs.get(ranks[r])!; path += Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); }
+    return { h, ok: true, structural: true, carrier: K, atomsOf, step: R > 1 ? path / (R - 1) : undefined };
+  });
+}
+/**
+ * Visible atoms of a selection for contact: the element's own present atoms plus, for verified hand-offs only, the
+ * carrier residues displaying selected nucleotides (one residue per nucleotide).
+ */
+export function visibleAtoms(f: Frame, id: string, select: AtomSelect | undefined, store: AtomStore): Atoms | undefined {
+  const own = worldAtoms(f, id, store, Infinity, select);
+  if (!own) return own;
+  const pos: number[] = Array.from(own.positions), rad: number[] = Array.from(own.radii), grp: number[] = Array.from(own.groups);
+  for (const v of verifiedHandoffs(f, id, store)) {
+    if (!v.ok) continue;
+    for (const [g, list] of v.atomsOf!) {
       if (select && !select(g, undefined)) continue;
-      // Strand 1 runs with the deposited 5′→3′ order, strand 2 against it; padding nucleotides map to the end residues.
-      const r = Math.max(0, Math.min(R - 1, h.strand === 1 ? b - h.first : h.last - b));
-      for (const i of byRank.get(r) ?? []) { pos.push(K.positions[3 * i], K.positions[3 * i + 1], K.positions[3 * i + 2]); rad.push(K.radii[i]); grp.push(g); }
+      for (const i of list) { pos.push(v.carrier!.positions[3 * i], v.carrier!.positions[3 * i + 1], v.carrier!.positions[3 * i + 2]); rad.push(v.carrier!.radii[i]); grp.push(g); }
     }
   }
   return { count: rad.length, positions: Float32Array.from(pos), radii: Float32Array.from(rad), groups: Uint32Array.from(grp) };
@@ -163,7 +198,7 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
   const world = (f: Frame, id: string) => { try { return getWorldBounds(f, id, opts); } catch { return undefined; } };
   let store: AtomStore | undefined;
   // All present atoms (no subsampling: a minimum is not conservative under striding).
-  const atoms = (f: Frame, target: string) => { const s = selector(f, target); if (s.error) throw new Error(s.error); return carriedAtoms(f, s.id, s.select, store ??= new AtomStore(sampler.assetGeometry as never)); };
+  const atoms = (f: Frame, target: string) => { const s = selector(f, target); if (s.error) throw new Error(s.error); return visibleAtoms(f, s.id, s.select, store ??= new AtomStore(sampler.assetGeometry as never)); };
   return assertions.map((a, index) => {
     const result = evaluateOne(a, index);
     // A pass only counts for the interval actually observed: a scene shorter than the interval is not evidence.
@@ -276,23 +311,35 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
         case 'ropeIntegrity': {
           const maxStretch = a.maxStretch ?? 1.2, maxContour = a.maxContour ?? 1.08;
           if (parseTarget(a.id).spec) {
-            // A strand selection: every selected nucleotide is present and consecutive nucleotides stay connected
-            // (centroids within 0.9 nm), at every sample — the material itself, not the shared rope axis.
+            // A strand selection: every selected nucleotide is present in the molecule's own material (hand-off display
+            // never stands in for it) and consecutive nucleotides stay connected (centroids within 0.9 nm), at every
+            // sample. Where a verified hand-off displays part of the range, the visible junctions between the carrier's
+            // end residues and the nearest visible nucleotides are held to the same limit. (An unverified hand-off —
+            // mid-crossfade, or fabricated — cannot add material: presence comes from the ledger alone.)
             let worstLink = 0, linkAt = ts[0];
             for (const t of ts) {
               const f = frameAt(t), sel = selector(f, a.id);
               if (sel.error || !sel.groups) return { ...base, status: 'unknown', worstAt: t, coverage, detail: sel.error ?? `${a.id}: material integrity needs a strand or base-pair selection.` };
-              const W = carriedAtoms(f, sel.id, sel.select, store ??= new AtomStore(sampler.assetGeometry as never));
+              const st = store ??= new AtomStore(sampler.assetGeometry as never), W = ledgerAtoms(f, sel.id, sel.select, st);
               if (!W) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${sel.id} is not visible at ${t.toFixed(2)} s.` };
-              const sum = new Map<number, number[]>();
-              for (let i = 0; i < W.count; i++) { const c = sum.get(W.groups[i]) ?? [0, 0, 0, 0]; c[0] += W.positions[3 * i]; c[1] += W.positions[3 * i + 1]; c[2] += W.positions[3 * i + 2]; c[3]++; sum.set(W.groups[i], c); }
-              const missing = sel.groups.filter(g => !sum.has(g));
+              const at = centroids(W), wanted = new Set(sel.groups);
+              const missing = sel.groups.filter(g => !at.has(g));
               if (missing.length) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${missing.length} selected nucleotide(s) of ${a.id} are absent at ${t.toFixed(2)} s (material gone).` };
-              const at = (g: number) => { const c = sum.get(g)!; return [c[0] / c[3], c[1] / c[3], c[2] / c[3]]; };
+              const link = (p: number[], q: number[]) => { const d = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); if (d > worstLink) { worstLink = d; linkAt = t; } };
               const strands = [sel.groups.filter((_, k) => k < sel.groups!.length / (a.id.includes('@bp:') ? 2 : 1)), a.id.includes('@bp:') ? sel.groups.slice(sel.groups.length / 2) : []];
-              for (const run of strands) for (let k = 0; k + 1 < run.length; k++) {
-                const p = at(run[k]), q = at(run[k + 1]), d = Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
-                if (d > worstLink) { worstLink = d; linkAt = t; }
+              for (const run of strands) for (let k = 0; k + 1 < run.length; k++) link(at.get(run[k])!, at.get(run[k + 1])!);
+              const n = basePairsOf(f.elements.find(x => x.id === sel.id));
+              for (const v of verifiedHandoffs(f, sel.id, st)) {
+                const off = v.h.strand === 2 ? n : 0;
+                if (![...Array(v.h.last - v.h.first + 1)].some((_, k) => wanted.has(off + v.h.first + k))) continue;
+                if (!v.ok) continue;
+                // Visible junctions: carrier end residue ↔ the nearest visible own nucleotide beyond it (within the selection).
+                const visible = worldAtoms(f, sel.id, st, Infinity, g => g >= off && g < off + n && wanted.has(g)), vis = visible ? centroids(visible) : new Map<number, number[]>();
+                const carrierAt = (g: number) => { const l = v.atomsOf!.get(g)!, c = [0, 0, 0]; for (const i of l) for (let d = 0; d < 3; d++) c[d] += v.carrier!.positions[3 * i + d] / l.length; return c; };
+                for (const [end, dir] of [[v.h.first, -1], [v.h.last, 1]] as const) {
+                  let b = end + dir; while (b >= 0 && b < n && !vis.has(off + b) && Math.abs(b - end) <= 3) b += dir;
+                  if (vis.has(off + b) && wanted.has(off + end)) link(carrierAt(off + end), vis.get(off + b)!);
+                }
               }
             }
             const ok = worstLink <= 0.9;
@@ -307,7 +354,14 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
             const c = g.centerline, x = g.axis, n = x.length / 3;
             // Intended stretch (bound ssDNA in a binding-mode dock is extended to its deposited contour) is not strain.
             const bp = ((g as { source?: { params?: { basePairs?: number } } }).source?.params?.basePairs ?? n) - 1, perNode = bp / Math.max(1, n - 1);
-            const intended = (i: number) => handoffsOf(e).flatMap(h => h.stretches ?? []).reduce((m, x) => {
+            // Stretch toward a bound contour is exempt only for a structurally confirmed hand-off (visible carrier,
+            // one residue per carried nucleotide, all of them present in the strand), and never beyond single-stranded
+            // DNA's maximum contour (0.7 nm per nucleotide) or, once docked, the carrier's measured residue spacing.
+            // A factor below 1 can only make the check stricter.
+            const frame = frameAt(t), confirmed = verifiedHandoffs(frame, e!.id, store ??= new AtomStore(sampler.assetGeometry as never)).filter(v => v.structural);
+            const cap = (v: { ok: boolean; step?: number }) => Math.min(SSDNA_MAX_RISE / RISE_NM, v.ok && v.step ? v.step / RISE_NM * 1.05 : Infinity);
+            const allowed = confirmed.flatMap(v => (v.h.stretches ?? []).map(x => ({ ...x, factor: x.factor > 1 ? Math.min(x.factor, cap(v)) : x.factor })));
+            const intended = (i: number) => allowed.reduce((m, x) => {
               const cover = Math.max(0, Math.min(x.to, (i + 1) * perNode) - Math.max(x.from, i * perNode)) / perNode;
               return m * (1 + (x.factor - 1) * Math.min(1, cover));
             }, 1);
@@ -337,24 +391,30 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
           }
           const state = (f: Frame, id: string): number[] | undefined => {
             const e = visibleIn(f, id) as ElementState | undefined; if (!e) return undefined;
-            const g = e.geometry as unknown as { progress?: Record<string, number>; centerline?: number[] };
-            return [...e.position, ...e.rotation.map(r => Math.atan2(Math.sin(r), Math.cos(r))), e.scale, e.opacity, ...Object.keys(g.progress ?? {}).sort().map(k => g.progress![k]), ...(g.centerline ?? [])];
+            const g = e.geometry as unknown as { progress?: Record<string, number>; centerline?: number[]; vertices?: unknown[]; points?: unknown[]; instances?: { transforms?: number[] }; seat?: number[]; vacate?: number[] };
+            // Typed state: pose, scale, opacity, progress, and the geometry that can be rewritten per frame.
+            const flat = (v: unknown): number[] => Array.isArray(v) ? v.flatMap(flat) : typeof v === 'number' ? [v] : [];
+            return [...e.position, ...e.rotation.map(r => Math.atan2(Math.sin(r), Math.cos(r))), e.scale, e.opacity, ...Object.keys(g.progress ?? {}).sort().map(k => g.progress![k]),
+              ...(g.centerline ?? []), ...flat(g.vertices), ...flat(g.points), ...(g.instances?.transforms ?? []), ...(g.seat ?? []), ...(g.vacate ?? [])];
           };
-          const t0 = Math.max(0, c - 3 * eps), t1 = Math.max(0, c - eps), t2 = Math.min(sampler.duration, c + eps);
-          const f0 = frameAt(t0), f1 = frameAt(t1), f2 = frameAt(t2);
+          // A discontinuity is a step across the cut far larger than the steps on either side of it; a motion that
+          // merely starts or stops at the cut (a change of velocity) is not.
+          const t0 = Math.max(0, c - 3 * eps), t1 = Math.max(0, c - eps), t2 = Math.min(sampler.duration, c + eps), t3 = Math.min(sampler.duration, c + 3 * eps);
+          const f0 = frameAt(t0), f1 = frameAt(t1), f2 = frameAt(t2), f3 = frameAt(t3);
           let worst = 0, who = '', present = 0;
+          const absent: string[] = [];
           for (const id of a.ids) {
-            const s0 = state(f0, id), s1 = state(f1, id), s2 = state(f2, id);
-            if (!s1 && !s2) continue;
+            const s0 = state(f0, id), s1 = state(f1, id), s2 = state(f2, id), s3 = state(f3, id);
+            if (!s1 && !s2) { absent.push(id); continue; }
             if (!s1 || !s2 || s1.length !== s2.length) return { ...base, status: 'fail', worstAt: c, coverage, detail: `${id} ${s1 ? 'disappears or changes shape' : 'appears'} at the cut (t=${c.toFixed(2)} s).` };
             present++;
             for (let k = 0; k < s1.length; k++) {
-              const allowed = 3 * Math.abs(s1[k] - (s0?.[k] ?? s1[k])) + 1e-6 * (1 + Math.abs(s1[k]));
+              const allowed = 3 * Math.max(Math.abs(s1[k] - (s0?.[k] ?? s1[k])), Math.abs((s3?.[k] ?? s2[k]) - s2[k])) + 1e-6 * (1 + Math.abs(s1[k]));
               let jump = Math.abs(s2[k] - s1[k]); if (k >= 3 && k < 6) jump = Math.abs(Math.atan2(Math.sin(s2[k] - s1[k]), Math.cos(s2[k] - s1[k])));
               const ratio = jump / allowed; if (ratio > worst) { worst = ratio; who = id; }
             }
           }
-          if (!present) return { ...base, status: 'unknown', worstAt: c, coverage, detail: `None of the listed entities exists at the cut (${c.toFixed(2)} s).` };
+          if (absent.length) return { ...base, status: 'unknown', worstAt: c, coverage, detail: `${absent.join(', ')} ${absent.length > 1 ? 'do' : 'does'} not exist at the cut (${c.toFixed(2)} s), so ${absent.length > 1 ? 'their' : 'its'} continuity is unverified.` };
           return { ...base, status: worst <= 1 ? 'pass' : 'fail', measured: worst, limit: 1, unit: 'state change across the cut / expected from motion', worstAt: c, coverage, detail: worst <= 1 ? `State holds across the cut at ${c.toFixed(2)} s (${present} entities).` : `${who} changes ${worst.toFixed(1)}× faster across the cut than its motion just before (${c.toFixed(2)} s).` };
         }
         case 'legible': {

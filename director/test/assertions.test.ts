@@ -163,6 +163,24 @@ describe('state across planned cuts', () => {
     expect((await run(scene(false), [check]))[0].status).toBe('pass');
     expect((await run(scene(true), [check]))[0].status).toBe('fail');
   });
+
+  it('catches reactive geometry resets, allows motion that starts at the cut, and never skips a missing target', async () => {
+    const reset = `export default scene({ mode: '2d' }, s => {
+      const tri = s.path('tri', { points: [[0, 0], [1, 0], [0, 1]] });
+      s.bind(tri, [s.time], t => ({ points: t < 2 ? [[0, 0], [1, 0], [0, 1]] : [[0, 0], [8, 0], [0, 8]] }));
+      s.wait(4);
+    });`;
+    const start = `export default scene({ mode: '2d' }, s => {
+      const p = s.circle('p', { position: [0, 0], radius: 0.5 });
+      s.bind(p, [s.time], t => ({ position: [Math.max(0, t - 2), 0, 0] }));
+      s.wait(4);
+    });`;
+    expect((await run(reset, [{ kind: 'cutHolds', ids: ['tri'], during: [2, 2] }]))[0].status).toBe('fail');
+    expect((await run(start, [{ kind: 'cutHolds', ids: ['p'], during: [2, 2] }]))[0].status).toBe('pass');
+    const [missing] = await run(start, [{ kind: 'cutHolds', ids: ['p', 'missing'], during: [2, 2] }]);
+    expect(missing.status).toBe('unknown');
+    expect(missing.detail).toMatch(/missing does not exist/);
+  });
 });
 
 describe('atom selections in contact targets', () => {

@@ -37,7 +37,10 @@ topic ──► planner (LLM) ──► plan.json ──► for each scene:
 - Irregular polymer writhe (no visible standing waveforms).
 - **Binding mode:** `dock(dna, { site: { basePair }, binding: { chain, strand } })` places a structure as in its
   deposited protein–DNA complex, lays the strand's own material along the deposited path, and hands the bound
-  range to the experimental strand (centreline warps gain per-node `seat` and `vacate`).
+  range to the experimental strand for display (centreline warps gain per-node `seat` and `vacate`). Display only:
+  the deposited residues show the footprint's nucleotides and the nucleotide next to each end is hidden (two per
+  footprint); the strand's own material — the measurement ledger — keeps every nucleotide. Requires
+  `dynamic.step: 1`; the hand-off is permanent for the shot (no release).
 
 ## Measurements
 
@@ -51,7 +54,28 @@ binding without hand-off overlaps −0.33 to −0.37 nm with 7–48 atom pairs c
 docked state measures −0.10 to −0.20 nm depending on staging (the deposited complex itself: −0.10 nm), with
 junction links ≤ 0.86 nm. (An earlier figure of −0.13 to +0.01 nm came from a staging whose holds were farther
 apart than the strand's contour, so it is not comparable.)
-The contact assertion's default clash floor is therefore −0.15 nm.
+The contact assertion's default clash floor is therefore −0.15 nm. Docked, each carried nucleotide's own laid
+position lies within 0.39 nm of its deposited residue (mean 0.09–0.18 nm; material is laid at the deposited
+strand's mean spacing, which drifts against its uneven residue spacing).
+
+## What the evidence layer certifies
+
+- `contact`: exact closest-atom surface gap over all present atoms (10 Hz samples), bounded below by `minGap`
+  (default −0.15 nm). A DNA selection includes deposited residues only for hand-offs the host verifies from the
+  frame: carrier visible with exactly one residue per carried nucleotide, every carried nucleotide present in the
+  strand's own material on the declared strand, each residue within 0.45 nm of its nucleotide. Metadata alone
+  never adds atoms.
+- `ropeIntegrity` with a selection: every selected nucleotide present in the strand's own material (a hand-off
+  cannot stand in for it) and consecutive centroids within 0.9 nm, plus the visible junctions of verified
+  hand-offs. This is a geometric proxy for continuity, not a covalent-bond or sequence-conservation proof.
+- `ropeIntegrity` without a selection: axis strain against rest length; stretch toward a bound contour is exempt
+  only for structurally confirmed hand-offs and never beyond ssDNA's 0.7 nm per nucleotide.
+- `cutHolds`: no instantaneous write or birth/removal at the cut; typed state (pose, scale, opacity, progress,
+  centreline, path points, mesh vertices, instances, seat/vacate) steps across the cut no more than 3× its
+  neighbouring steps on either side; a listed entity missing at the cut is unknown, never skipped.
+- `legible`: smaller side of each label's screen box at 8 Hz — a box, not glyph height: a rotated tiny label can
+  pass and a narrow digit can fail (Astra r5); occlusion by geometry is not measured.
+- World-atom measurements omit shader-level per-atom wiggle; no check samples every delivered frame.
 
 ## Review history (Astra, gpt-6-astra)
 
@@ -60,8 +84,15 @@ The contact assertion's default clash floor is therefore −0.15 nm.
 3. Film + code review → FAIL for "Phase 1 + 2–3 complete": gate/resume/scheduler/resource holes (fixed in
    0819cbb, 8fc8e33), biology contact evidence (added: contact, ropeIntegrity), verified cuts (added: cutHolds).
 4. Verification review → FAIL, 12 findings: contact ignored interpenetration (r3-bio clashes −0.39 nm), rope host
-   and follow-camera edge cases, evidence/publication coherence (fixed in 9ca781a, b86e805); biology mechanism
-   (fixed by binding mode, 93e79c1).
+   and follow-camera edge cases, evidence/publication coherence; biology mechanism. Addressed in 9ca781a, b86e805
+   and by binding mode (93e79c1 … cd88927).
+5. Final verification review → FAIL. Re-verified r4 findings: 7 closed, 5 partially (cutHolds, ropeIntegrity,
+   asset hashing, failed publication, legibility). New: hand-off metadata could manufacture material evidence,
+   endpoint clamping relabelled 214 visible residues as 220 nucleotides, wrong-strand binding went undetected;
+   run-d biology fails mechanism and continuity. Fixed after the review (not re-reviewed — the round limit was
+   reached): ledger-based material checks and host-verified hand-offs, wrong-strand binding rejected, cutHolds
+   geometry/two-sided motion/missing targets, per-run content hashing, revision-based publication with failure
+   records. Still open: legibility measures boxes, biology mechanism (below).
 
 ## Generated films so far
 
@@ -71,7 +102,9 @@ All generated end to end by `gpt-6-astra` (plan, author, review, repair, render)
 |---|---|---|
 | **r2-math** | why a shear preserves area (40 s, 2 shots) | **accepted** under the corrected gate — 4/4/4/3/3/4 |
 | **r3-physics** | weakly coupled pendulums trade energy (40 s, 2 shots) | **accepted** — 3/4/4/3/3/4 |
-| r4-bio (runs a–d) | resection + RPA, binding mode (40 s) | **draft** — d: RPA contacts pass at the experimental gap; still failing: EXO1 carried independently (−0.37 nm), one RPA approaches from the far side of the strand, a 1.8 nm link during the last dock, a planner strand-integrity claim on the resected strand; critic 2/3/1/2/2/2. a–c each exposed a binding-mode defect, fixed in d63775d, 149fce2, cd88927 |
+| r4-bio (run d) | resection + RPA, binding mode (40 s) | **draft** — RPA contacts pass at the experimental gap; still failing (re-measured with the corrected evidence layer, 20/25 checks pass): EXO1 positioned independently of the strand (−0.37 nm), retained-strand clash −0.39 nm, one RPA swoops across the strand (23 units/s), a 1.16 nm break during the last dock, a planner integrity claim on the resected strand; labels visibly occluded. Exported candidate's review 2/3/1/2/1/2 (last attempted review 2/3/1/2/2/2) |
+| r4-bio-b, -c | same | drafts; each exposed a binding-mode defect (footprint selections empty after hand-off; footprints too close / overshoot), fixed in 149fce2, cd88927 |
+| r4-bio-a | same | interrupted at export (ffmpeg not configured) — no film, report or manifest; exposed overlapping footprints (fixed in d63775d) |
 | r3-bio | resection exposes ssDNA that RPA coats (40 s, 2 shots) | accepted by the gate of the time (3/3/3/3/3/3), but Astra r4 measured clashes to −0.39 nm that contact then ignored — superseded |
 | r2-physics | coupled pendulums | draft — the plan's formulas contradicted its event timing (fixed in the planner) |
 | r2-bio | resection + RPA | draft — plan split the duplex into strand entities, author hand-built fakes (fixed in the planner) |
@@ -84,9 +117,12 @@ All generated end to end by `gpt-6-astra` (plan, author, review, repair, render)
 
 - Planners prefer one continuous scene per film; multi-scene handoffs beyond camera cuts are not yet exercised.
 - Camera framing and label legibility are the most frequent reasons scenes stay drafts.
-- Molecular authors can still hand-build strands; contact / ropeIntegrity make that fail or stay unknown rather
-  than pass.
+- Molecular authors can still hand-build strands; contact and ropeIntegrity are measured on the material itself,
+  so hand-built geometry fails or stays unknown — within the limits listed under "What the evidence layer
+  certifies".
 - Biology films stay drafts: binding mode makes a docked protein's footprint experimentally faithful, but moving
   enzymes (a nuclease riding a resection front) have no deposited-register mechanism yet, docking approaches can
   pass around the strand, and strand-integrity checks of 0.9 nm can flag free single strands on tight bends.
+- The material model is not a conservation ledger in the chemical sense (no bonds or sequence identity across a
+  hand-off), and binding hand-offs cannot be released within a shot.
 - No human-audience evaluation yet; the critic is the same model family as the author.

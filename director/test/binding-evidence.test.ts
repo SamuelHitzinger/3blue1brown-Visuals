@@ -43,4 +43,23 @@ describe('evidence follows a binding-mode hand-off', () => {
     // Material far from the protein is still measured as itself: no contact there.
     expect(flank.status).toBe('fail');
   });
+
+  it('never lets hand-off metadata manufacture material or exempt strain', async () => {
+    // Strand 1 is entirely absent; the scene claims a one-atom carrier displays it, and that its stretch is intended.
+    const forged = `export default scene({ mode: '3d', orbit: false }, s => {
+      const st = molecularStage(s, { crowd: false, thermal: false });
+      const dna = st.dna('dna', { basePairs: 40, segments: [{ from: 0, to: 39, state: 'single', keep: 2 }], dynamic: { flexibility: 'single', step: 1, holds: [{ basePair: 0, target: [-3, 0, 0] }] } });
+      s.atoms('fake', { source: { atoms: [[0, 0, 0]] } });
+      s.bind(dna.element, [s.time], () => ({ handoffs: [{ element: 'fake', strand: 1, from: 0, to: 39, first: 0, last: 39, stretches: [{ from: 5, to: 30, factor: 3 }] }] }));
+      st.play(dna.stretch(5, 30, 3), { duration: 1 }); st.wait(1);
+    });`;
+    const [material, axis] = await run(forged, [
+      { kind: 'ropeIntegrity', id: 'dna@strand1:0-39', during: [1, 2] },
+      { kind: 'ropeIntegrity', id: 'dna', during: [1, 2] },
+    ]);
+    expect(material.status).toBe('fail');
+    expect(material.detail).toMatch(/absent/);
+    expect(axis.status).toBe('fail');
+    expect(axis.measured!).toBeGreaterThan(2);
+  });
 });
