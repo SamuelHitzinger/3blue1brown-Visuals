@@ -4,7 +4,33 @@
  * pass. Assertions come from the plan (planner session) and host templates, not from the shot author.
  */
 import { AtomStore, atomGap, getScreenBounds, getWorldBounds, detectOverlaps, worldAtoms } from 'animlib/core';
-import type { AssetGeometryResolver, Bounds3D, Frame, ElementState } from 'animlib/core';
+import type { AssetGeometryResolver, AtomSelect, Bounds3D, Frame, ElementState } from 'animlib/core';
+
+/**
+ * Atom selections for contact targets: `id`, `id@bp:a-b` (both DNA strands over base pairs a–b),
+ * `id@strand1:a-b`, `id@strand2:a-b`, `id@chain:X` (structure chain) or `id@group:a-b` (raw group ids).
+ */
+const SELECTION = /^(bp|strand1|strand2|group):(\d+)-(\d+)$|^chain:([A-Za-z0-9]{1,4})$/;
+export function parseTarget(target: string): { id: string; spec?: string } {
+  const at = target.indexOf('@');
+  if (at < 0) return { id: target };
+  const spec = target.slice(at + 1);
+  if (!SELECTION.test(spec)) throw new Error(`Unknown atom selection "@${spec}" (use @bp:a-b, @strand1:a-b, @strand2:a-b, @chain:X or @group:a-b).`);
+  return { id: target.slice(0, at), spec };
+}
+function selector(frame: Frame, target: string): { id: string; select?: AtomSelect } {
+  const { id, spec } = parseTarget(target);
+  if (!spec) return { id };
+  const m = SELECTION.exec(spec)!;
+  if (m[4]) return { id, select: (_g, chain) => chain === m[4] };
+  const a = Number(m[2]), b = Number(m[3]), lo = Math.min(a, b), hi = Math.max(a, b);
+  if (m[1] === 'group') return { id, select: g => g >= lo && g <= hi };
+  const e = frame.elements.find(x => x.id === id), n = (e?.geometry as unknown as { source?: { params?: { basePairs?: number } } } | undefined)?.source?.params?.basePairs;
+  if (!n) return { id, select: () => false };
+  if (m[1] === 'strand1') return { id, select: g => g >= lo && g <= hi };
+  if (m[1] === 'strand2') return { id, select: g => g >= n + lo && g <= n + hi };
+  return { id, select: g => (g >= lo && g <= hi) || (g >= n + lo && g <= n + hi) };
+}
 import { compileExpression } from './expr.ts';
 
 export type Interval = [number, number];
@@ -37,7 +63,7 @@ export const ASSERTION_DOC = `Assertions (scene-local seconds; ids are scene ele
 - {"kind":"follows","id","during","axis":"x"|"y"|"z","expr","tolerance"} — bounds-centre coordinate stays within tolerance of expr(t); expr uses t (scene seconds), + - * / ^, sin cos exp sqrt abs min max clamp, pi.
 - {"kind":"areaRatio","id","during","expr","tolerance"} — area of a closed path (its points, local units) divided by its area at during[0] stays within tolerance (relative) of expr(t).
 - {"kind":"textClear","during"} — no two text/LaTeX labels overlap on screen.
-- {"kind":"contact","a","b","during","maxGap"} — molecular (atoms) elements: the closest atom surfaces of a and b stay within maxGap world units (molecular scenes: 1 unit = 1 nm, so 0.3 = 3 Å) — real contact, not bounding boxes. Sampled 10 times per second.
+- {"kind":"contact","a","b","during","maxGap"} — molecular (atoms) elements: the closest atom surfaces of a and b stay within maxGap world units (molecular scenes: 1 unit = 1 nm, so 0.3 = 3 Å) — real contact, not bounding boxes; only atoms still present count. a / b may select atoms of an element: "dna@bp:40-70" (both strands), "dna@strand1:40-70", "dna@strand2:40-70", "rpa@chain:A", "x@group:a-b". Sampled 10 times per second.
 - {"kind":"ropeIntegrity","id","during","maxStretch"?:1.2,"maxContour"?:1.08} — a dynamic DNA / flexible strand keeps its material: no segment stretched beyond maxStretch × its rest length and total contour within maxContour of rest (no gaps, no rubber).`;
 
 export interface AssertionResult {
@@ -71,7 +97,7 @@ export function validateAssertion(a: unknown, path: string): Assertion {
     case 'follows': str('id'); if (!['x', 'y', 'z'].includes(x.axis as string)) throw new Error(`${path}.axis must be x, y or z.`); str('expr'); num('tolerance'); compileExpression(x.expr as string, ['t']); break;
     case 'areaRatio': str('id'); str('expr'); num('tolerance'); compileExpression(x.expr as string, ['t']); break;
     case 'textClear': break;
-    case 'contact': str('a'); str('b'); num('maxGap'); break;
+    case 'contact': str('a'); str('b'); num('maxGap'); parseTarget(x.a as string); parseTarget(x.b as string); break;
     case 'cutHolds': if (!Array.isArray(x.ids) || !x.ids.length) throw new Error(`${path}.ids must list element ids.`); break;
     case 'ropeIntegrity': str('id'); if (x.maxStretch !== undefined) num('maxStretch', 1); if (x.maxContour !== undefined) num('maxContour', 1); break;
   }
@@ -97,7 +123,7 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
   const opts = { assetGeometry: sampler.assetGeometry, width: viewport.width, height: viewport.height };
   const world = (f: Frame, id: string) => { try { return getWorldBounds(f, id, opts); } catch { return undefined; } };
   let store: AtomStore | undefined;
-  const atoms = (f: Frame, id: string) => worldAtoms(f, id, store ??= new AtomStore(sampler.assetGeometry as never), 3000);
+  const atoms = (f: Frame, target: string) => { const s = selector(f, target); return worldAtoms(f, s.id, store ??= new AtomStore(sampler.assetGeometry as never), 3000, s.select); };
   return assertions.map((a, index) => {
     const result = evaluateOne(a, index);
     // A pass only counts for the interval actually observed: a scene shorter than the interval is not evidence.
@@ -197,8 +223,9 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
           let worst = -Infinity, worstAt = ts[0];
           for (const t of times(a.during, sampler.duration, 10)) {
             const f = frameAt(t), A = atoms(f, a.a), B = atoms(f, a.b);
-            if (!A || !B) return { ...base, status: !visibleIn(f, !A ? a.a : a.b) ? 'fail' : 'unknown', worstAt: t, coverage, detail: `${!A ? a.a : a.b} has no visible atoms at ${t.toFixed(2)} s (contact needs two atoms elements).` };
-            const g = atomGap(A, B); if (g > worst) { worst = g; worstAt = t; }
+            const missing = !A || !A.count ? a.a : !B || !B.count ? a.b : undefined;
+            if (missing) return { ...base, status: !visibleIn(f, parseTarget(missing).id) ? 'fail' : 'unknown', worstAt: t, coverage, detail: `${missing} has no present atoms at ${t.toFixed(2)} s (contact needs atoms; a selection may be empty or already removed).` };
+            const g = atomGap(A!, B!); if (g > worst) { worst = g; worstAt = t; }
           }
           return { ...base, status: worst <= a.maxGap ? 'pass' : 'fail', measured: worst, limit: a.maxGap, unit: 'world units between atom surfaces', worstAt, coverage, detail: `Largest closest-atom gap ${worst.toFixed(3)} at ${worstAt.toFixed(2)} s.` };
         }

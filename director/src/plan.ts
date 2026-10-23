@@ -108,7 +108,7 @@ function scene(value: unknown, path: string): ScenePlan {
 
 /** Assertion targets may name an entity or a helper-created child ("plane/square"). */
 function checkRef(v: string, known: Set<string>, p: string) {
-  const root = v.split('/')[0];
+  const root = v.split('/')[0].split('@')[0];
   if (!known.has(root)) throw new Error(`${p} "${v}" does not name an entity of this scene (or a child "entity/part").`);
 }
 

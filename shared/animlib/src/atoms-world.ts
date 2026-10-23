@@ -16,7 +16,9 @@ export interface WorldAtoms { count: number; positions: Float32Array; radii: Flo
  * World positions and radii of up to `maxAtoms` atoms of element `id` (evenly strided when larger), or undefined
  * when the element is missing, not atoms, or invisible. One store per caller keeps decoded assets cached.
  */
-export function worldAtoms(frame: Frame, id: string, store: AtomStore, maxAtoms = 4000): WorldAtoms | undefined {
+/** Atom subset of an element: by per-atom group id (residue / nucleotide / subunit) and chain id. */
+export type AtomSelect = (group: number, chain: string | undefined) => boolean;
+export function worldAtoms(frame: Frame, id: string, store: AtomStore, maxAtoms = 4000, select?: AtomSelect): WorldAtoms | undefined {
   const element = frame.elements.find(e => e.id === id);
   if (!element || element.geometry.kind !== 'atoms' || element.space !== 'world') return undefined;
   const parents = new Map<string, ElementState>();
@@ -27,12 +29,15 @@ export function worldAtoms(frame: Frame, id: string, store: AtomStore, maxAtoms 
   const g = atomsGeometry(element.geometry);
   const buffer = store.lookup(element.geometry, undefined, JSON.stringify(['measure', element.id])).resolve().buffer;
   const transforms = g.instances?.transforms, instances = transforms ? transforms.length / 8 : 1;
-  const total = buffer.count * instances, stride = Math.max(1, Math.ceil(total / maxAtoms)), n = Math.ceil(total / stride);
+  // Present material only (trimmed / not-yet-filled nucleotides have radius 0), restricted to the selection.
+  const chosen: number[] = [];
+  for (let a = 0; a < buffer.count; a++) if (buffer.radii[a] > 1e-6 && (!select || select(buffer.groups[a], buffer.chains && buffer.chainIds ? buffer.chainIds[buffer.chains[a]] : undefined))) chosen.push(a);
+  const total = chosen.length * instances, stride = Math.max(1, Math.ceil(total / maxAtoms)), n = Math.ceil(total / stride);
   const positions = new Float32Array(3 * n), radii = new Float32Array(n);
   const toWorld = (p: Vec3): Vec3 => { for (const s of chain) p = rotate(p.map(v => v * s.scale) as Vec3, s.rotation).map((v, i) => v + s.position[i]) as Vec3; return p; };
   let k = 0;
   for (let j = 0; j < total && k < n; j += stride) {
-    const inst = Math.floor(j / buffer.count), a = j % buffer.count;
+    const inst = Math.floor(j / chosen.length), a = chosen[j % chosen.length];
     const t = transforms ? Array.from(transforms.slice(inst * 8, inst * 8 + 8)) : [0, 0, 0, 0, 0, 0, 1, 1];
     const qn = Math.hypot(t[3], t[4], t[5], t[6]) || 1, q = [t[3] / qn, t[4] / qn, t[5] / qn, t[6] / qn], s = t[7] * g.scale;
     const local = quatRotate(q, [buffer.positions[3 * a] * s, buffer.positions[3 * a + 1] * s, buffer.positions[3 * a + 2] * s]);

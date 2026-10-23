@@ -42,4 +42,4 @@ export type { GeneratedModel } from './model-export.js';
 /** Cinematic molecular content layer (generators, LODs, choreography, stage facade). */
 export * as molecular from './molecular/index.js';
 export { worldAtoms, atomGap, AtomStore } from './atoms-world.js';
-export type { WorldAtoms } from './atoms-world.js';
+export type { WorldAtoms, AtomSelect } from './atoms-world.js';

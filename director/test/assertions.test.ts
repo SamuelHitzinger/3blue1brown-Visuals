@@ -153,3 +153,21 @@ describe('state across planned cuts', () => {
     expect((await run(scene(true), [check]))[0].status).toBe('fail');
   });
 });
+
+describe('atom selections in contact targets', () => {
+  it('distinguishes the base pairs a protein sits on from distant ones', async () => {
+    const scene = `export default scene({ mode: '3d', orbit: false }, s => {
+      const st = molecularStage(s, { crowd: false, thermal: false });
+      const dna = st.dna('dna', { basePairs: 120, dynamic: { holds: [{ basePair: 0, target: [-25, 0, 0] }, { basePair: 119, target: [15, 0, 0] }] } });
+      const p = st.blob('p', { radius: 18, position: [0, 6, 0] });
+      st.play(p.dock(dna, { site: { basePair: 30, groove: 'major' } }), { duration: 2 }); st.wait(1);
+    });`;
+    const [near, far] = await run(scene, [
+      { kind: 'contact', a: 'p', b: 'dna@bp:25-35', during: [2.2, 3], maxGap: 0.3 },
+      { kind: 'contact', a: 'p', b: 'dna@bp:90-110', during: [2.2, 3], maxGap: 0.3 },
+    ]);
+    expect(near.status).toBe('pass');
+    expect(far.status).toBe('fail');
+    expect(() => validateAssertion({ kind: 'contact', a: 'p', b: 'dna@nonsense', during: [0, 1], maxGap: 1 }, 'x')).toThrow(/atom selection/);
+  });
+});
