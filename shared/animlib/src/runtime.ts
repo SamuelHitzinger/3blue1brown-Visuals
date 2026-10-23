@@ -156,8 +156,11 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     Object.assign(e, rest);
   };
   /** Write channels of an action: properties, with atom progress per named control and geometry for morphs/counters. */
-  const channels = (action: AnimationAction): string[] => action.type === 'morph' || action.type === 'numbers' ? ['geometry']
-    : Object.entries(action.properties ?? {}).flatMap(([k, v]) => k === 'progress' && v && typeof v === 'object' ? Object.keys(v).map(n => `progress.${n}`) : [k]);
+  // Hierarchical: a morph replaces the whole geometry (counters and atom progress included); `countTo` writes
+  // geometry.numbers; atom progress writes geometry.progress.<name>. Related channels conflict.
+  const channels = (action: AnimationAction): string[] => action.type === 'morph' ? ['geometry'] : action.type === 'numbers' ? ['geometry.numbers']
+    : Object.entries(action.properties ?? {}).flatMap(([k, v]) => k === 'progress' && v && typeof v === 'object' ? Object.keys(v).map(n => `geometry.progress.${n}`) : [k]);
+  const related = (a: string, b: string) => a === b || a.startsWith(`${b}.`) || b.startsWith(`${a}.`);
   /**
    * Concurrent schedules are authored out of time order. Re-derive every track's starting state from the
    * timeline itself: process tracks by start time, carry each element's (and camera's) state forward, reject
@@ -168,19 +171,29 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     const births = new Map<string, { time: number; state: ElementState }>();
     for (const e of initial) births.set(e.id, { time: 0, state: clone(e) });
     for (const event of [...lifecycle].sort((a, b) => a.time - b.time)) if (event.type === 'add') for (const e of event.elements ?? []) if (!births.has(e.id)) births.set(e.id, { time: event.time, state: clone(e) });
-    const current = new Map<string, ElementState>(), ends = new Map<string, { end: number; start: number }>();
+    const current = new Map<string, ElementState>(), reservations = new Map<string, { channel: string; start: number; end: number }[]>();
     const cameras = new Map<string, CameraState>([['', clone(camera)], ...[...views].map(([id, view]) => [id, clone(view.camera)] as [string, CameraState])]);
     const order = tracks.map((track, index) => ({ track, index })).sort((a, b) => a.track.start - b.track.start || a.index - b.index);
-    const claim = (key: string, track: CompiledScene["tracks"][number]) => {
-      const prior = ends.get(key);
-      if (prior && track.start < prior.end - 1e-9 && !(track.duration === 0 && prior.start === track.start)) throw new Error(`Conflicting animations for ${key}: one runs ${prior.start.toFixed(2)}–${prior.end.toFixed(2)} s, another starts at ${track.start.toFixed(2)} s`);
-      ends.set(key, { start: track.start, end: track.start + track.duration });
+    // Tracks arrive in chronological order (start, then authoring order). An interval [s, e) conflicts with any
+    // related reservation it overlaps; an instantaneous write at p conflicts with an interval that is already
+    // running at p (s <= p < e, the interval coming first). Instantaneous writes at one time are a sequence.
+    const claim = (owner: string, channel: string, track: CompiledScene["tracks"][number]) => {
+      const list = reservations.get(owner) ?? [], start = track.start, end = track.start + track.duration, eps = 1e-9;
+      for (const r of list) {
+        if (!related(r.channel, channel) || r.end - r.start <= eps) continue;
+        const clash = track.duration > eps ? start < r.end - eps && r.start < end - eps : r.start - eps <= start && start < r.end - eps;
+        if (clash) throw new Error(`Conflicting animations for ${owner}/${channel}: ${owner}/${r.channel} runs ${r.start.toFixed(2)}–${r.end.toFixed(2)} s, another starts at ${start.toFixed(2)} s`);
+      }
+      list.push({ channel, start, end });
+      reservations.set(owner, list);
     };
+    const removals = new Map<string, number>();
+    for (const event of lifecycle) if (event.type === 'remove') for (const id of event.ids) removals.set(id, Math.min(removals.get(id) ?? Infinity, event.time));
     for (const { track, index } of order) {
       const action = track.action;
       if (action.type === 'camera') {
         const view = action.view ?? '', cam = cameras.get(view)!;
-        for (const key of Object.keys(action.properties ?? {})) claim(`@camera:${view}/${key}`, track);
+        for (const key of Object.keys(action.properties ?? {})) claim(`@camera:${view}`, key, track);
         const raw = rawCameraPaths.get(index);
         if (raw) track.action = clone(resolveCameraPath(raw, cam));
         track.cameraFrom = clone(cam);
@@ -191,9 +204,11 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
         const birth = births.get(id);
         if (!birth) throw new Error(`Element ${id} is animated but never created`);
         if (track.start < birth.time - 1e-9) throw new Error(`${id} is animated at ${track.start.toFixed(2)} s, before it is created at ${birth.time.toFixed(2)} s`);
+        const removed = removals.get(id);
+        if (removed !== undefined && track.start + track.duration > removed + 1e-9) throw new Error(`${id} is animated until ${(track.start + track.duration).toFixed(2)} s, after it is removed at ${removed.toFixed(2)} s`);
         const state = current.get(id) ?? clone(birth.state);
         current.set(id, state);
-        for (const channel of channels(action)) claim(`${id}/${channel}`, track);
+        for (const channel of channels(action)) claim(id, channel, track);
         const raw = rawRotations.get(index);
         if (raw && raw.id === id) {
           const turn = (to: number, from: number) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from));
@@ -207,10 +222,18 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     }
   };
   let exiting: ElementHandle | undefined;
+  // Removed elements, kept so a lane authored afterwards can still animate them at earlier times (normalization
+  // then checks the whole lifetime chronologically). Single-lane scenes never see a live ghost.
+  const ghosts = new Map<string, { state: ElementState; at: number }>();
+  const live = (id: string, until = cursor): ElementState | undefined => {
+    const e = states.get(id); if (e) return e;
+    const g = ghosts.get(id);
+    return g && until <= g.at + 1e-9 && cursor < g.at - 1e-9 ? g.state : undefined;
+  };
 
   const descendants = (id: string, path = new Set<string>()): string[] => {
     if (path.has(id)) throw new Error(`Group cycle at ${id}`);
-    const e = states.get(id);
+    const e = live(id);
     if (!e) throw new Error(`Element ${id} is missing or was removed`);
     path.add(id);
     const result = [id, ...(e.geometry.children ?? []).flatMap(child => descendants(child, new Set(path)))];
@@ -637,7 +660,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
             writes.add(key);
           }
           if (action.type !== "camera") {
-            const e = states.get(id);
+            const e = live(id, cursor + duration);
             if (!e) throw new Error(`Element ${id} is missing or was removed`);
             from[id] = clone(e);
             if (action.fromOpacity !== undefined) from[id].opacity = action.fromOpacity;
@@ -654,7 +677,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
             viewCameras.set(action.view, { ...viewCameras.get(action.view)!, ...clone(action.properties ?? {}) });
           } else cameraNow = { ...cameraNow, ...clone(action.properties ?? {}) };
         } else for (const id of action.ids) {
-          const e = states.get(id)!;
+          const e = live(id, cursor + duration)!;
           if (action.type === "morph") {
             if (!action.geometry) throw new Error("Morph needs destination geometry");
             if (e.geometry.kind === "group" || action.geometry.kind === "group") throw new Error("Morph group children individually");
@@ -725,7 +748,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
       if (Array.isArray(element)) { for (const item of handleList(element, "s.remove requires handles from this scene")) context.remove(item); return; }
       element = asHandle(element);
       const ids = descendants(element.id);
-      for (const id of ids) states.delete(id);
+      for (const id of ids) { const e = states.get(id); if (e) ghosts.set(id, { state: e, at: cursor }); states.delete(id); }
       for (const e of states.values()) if (e.geometry.children) e.geometry.children = e.geometry.children.filter(id => !ids.includes(id));
       for (const id of ids) groups.delete(id);
       lifecycle.push({ time: cursor, type: "remove", ids });

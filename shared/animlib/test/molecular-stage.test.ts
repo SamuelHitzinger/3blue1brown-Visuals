@@ -293,7 +293,8 @@ describe('molecular stage facade', () => {
       expect(Math.hypot(...f.normal)).toBeCloseTo(1, 9); expect(Math.hypot(...f.tangent)).toBeCloseTo(1, 9);
     }
     expect(dna.front('resect').basePair).toBe(70);
-    expect(dna.trim(1, 'resect')).toMatchObject({ ids: ['dna'], properties: { progress: { synthesis: 1, resect: 1 } } });
+    // Progress actions carry only their own keys (concurrent fill and trim tracks do not conflict).
+    expect(dna.trim(1, 'resect')).toEqual(expect.objectContaining({ ids: ['dna'], properties: { progress: { resect: 1 } } }));
     expect(dna.front('resect').basePair).toBe(85);
     expect(() => dna.front('opening')).toThrow(/no segment fill \/ trim or invasion.fill driven by progress "opening"/);
     expect(() => st.dna('plain', { basePairs: 12 }).fill()).toThrow(/plain.fill\(\): no segment fill \/ trim or invasion.fill is driven by progress "synthesis"/);

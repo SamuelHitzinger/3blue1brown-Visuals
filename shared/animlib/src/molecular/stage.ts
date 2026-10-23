@@ -94,9 +94,12 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
 
     /** A moving reference frame that is not an element pose: the material frame of a rope at one site. */
     interface FrameRef { id: string; at: (t: number) => Pose; owner: Element }
+    const INHERIT = Object.freeze({ inherit: true }) as unknown as { readonly inherit: true };
     type Frame = Element | FrameRef;
     const isRef = (f: Frame): f is FrameRef => typeof (f as FrameRef).at === 'function';
-    interface Segment { start: number; duration: number; frame: Frame | null; make: (from: Pose) => (u: number) => Pose; sampler?: (u: number) => Pose }
+    /** `frame: INHERIT` = whatever the element is attached to when the segment starts (resolved from the schedule,
+     *  not from authoring order); `attach` = the parent after this segment (null = detached, undefined = unchanged). */
+    interface Segment { start: number; duration: number; frame: Frame | null | typeof INHERIT; attach?: Frame | null; make: (from: Pose) => (u: number) => Pose; sampler?: (u: number) => Pose }
     interface RopePinState { param: number; target: (t: number) => KVec3; weight: (t: number) => number; tangent?: (t: number) => KVec3 | undefined; ramps: { start: number; duration: number; to: number }[];
       /** What the hold grips (as authored): lets `free(bp, target)` release one hold among several at a position. */
       source?: any;
@@ -124,7 +127,6 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       jitterOf?: Element;
       /** Euler angles as authored: what the engine jitters until a binding takes over the rotation. */
       euler?: KVec3;
-      attachedTo?: Frame | null;
       /** Dynamic DNA: centreline solved per frame; sites and fronts follow its material frame. */
       rope?: RopeState;
       /** Rides another element's rope (shares its centreline): a filament on single-stranded DNA. */
@@ -132,22 +134,30 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     }
 
     // ---------------- pose evaluation (seekable; evaluated lazily inside bindings) ----------------
+    /** Parent in effect at the start of segment i: replay the attach effects of the segments before it. */
+    const parentBefore = (el: Element, i: number): Frame | null => {
+      let parent: Frame | null = null;
+      for (let k = 0; k < i; k++) if (el.segments[k].attach !== undefined) parent = el.segments[k].attach!;
+      return parent;
+    };
+    const frameOf = (el: Element, i: number): Frame | null => { const f = el.segments[i].frame; return f === INHERIT ? parentBefore(el, i) : f as Frame | null; };
     const evaluate = (el: Element, t: number, depth = 0, limit = el.segments.length): Pose => {
       if (depth > 24) throw new Error(`Attachment cycle involving ${el.id}`);
       let i = -1;
       for (let k = Math.min(limit, el.segments.length) - 1; k >= 0; k--) if (el.segments[k].start <= t) { i = k; break; }
       if (i < 0) return el.base;
-      const seg = el.segments[i];
+      const seg = el.segments[i], frame = frameOf(el, i);
       if (!seg.sampler) {
         const fromWorld = evaluate(el, seg.start, depth, i);
-        const from = seg.frame ? ch.relative(frameAt(seg.frame, seg.start, depth + 1), fromWorld) : fromWorld;
+        const from = frame ? ch.relative(frameAt(frame, seg.start, depth + 1), fromWorld) : fromWorld;
         seg.sampler = seg.make(from);
       }
       const u = seg.duration > 0 ? Math.max(0, Math.min(1, (t - seg.start) / seg.duration)) : 1;
       const local = seg.sampler(u);
-      return seg.frame ? ch.compose(frameAt(seg.frame, t, depth + 1), local) : local;
+      return frame ? ch.compose(frameAt(frame, t, depth + 1), local) : local;
     };
     const frameAt = (f: Frame, t: number, depth: number): Pose => {
+      // (`f` is never INHERIT here: callers resolve it with frameOf first.)
       if (depth > 24) throw new Error(`Attachment cycle involving ${f.id}`);
       return isRef(f) ? f.at(t) : evaluate(f, t, depth);
     };
@@ -183,7 +193,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     const insertTimed = <T extends { start: number }>(list: T[], item: T): void => {
       let i = list.length; while (i > 0 && list[i - 1].start > item.start) i--;
       list.splice(i, 0, item);
-      if (i < list.length - 1) invalidate();
+      invalidate();
     };
     const addSegment = (el: Element, seg: Segment) => {
       let i = el.segments.length; while (i > 0 && el.segments[i - 1].start > seg.start) i--;
@@ -191,10 +201,12 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       if (prev && seg.start < prev.start + prev.duration - 1e-9) throw new Error(`${el.id} already has a motion running at t=${seg.start.toFixed(2)}s; give it one motion at a time`);
       if (next && next.start < seg.start + seg.duration - 1e-9) throw new Error(`${el.id} has a motion starting at t=${next.start.toFixed(2)}s, inside this one (t=${seg.start.toFixed(2)}–${(seg.start + seg.duration).toFixed(2)}s)`);
       el.segments.splice(i, 0, seg);
-      if (i < el.segments.length - 1) invalidate();
+      // Any schedule change can affect other elements' cached samplers (attachments, docking frames, ropes).
+      invalidate();
       ensureBound(el);
     };
-    const holdWorld = (el: Element, at: number) => addSegment(el, { start: at, duration: 0, frame: null, make: from => () => from });
+    /** Holds the world pose and detaches. */
+    const holdWorld = (el: Element, at: number) => addSegment(el, { start: at, duration: 0, frame: null, attach: null, make: from => () => from });
 
     // ---------------- descriptors ----------------
     const thermalFor = (id: string, factor: { amplitude?: number; rotation?: number } = {}, override?: false | StageThermal) => {
@@ -368,7 +380,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           if (isRope(partner) && !site) throw new Error(`${el.id}.dock(${partner.id}) needs a site ({ basePair } or { subunit }) on a dynamic rope`);
           // On a rope the partner frame is the material frame at the site: the docked body rides the bending DNA.
           const frame: Frame = isRope(partner) ? ropeRef(partner, site!.position[0]) : partner;
-          addSegment(el, { start, duration, frame, make: from => {
+          addSegment(el, { start, duration, frame, ...(o.attach === false ? {} : { attach: frame }), make: from => {
             const resolvedSite: Site = site ?? (() => {
               // Default partner site: the partner surface point facing the mover.
               const dir = kit.normalize(from.position, [0, 1, 0]);
@@ -376,19 +388,17 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
             })();
             return ch.dock(from, { site: resolvedSite, ownSite, standoff: o.standoff !== undefined ? o.standoff * scale : undefined, partnerRadius: partner.radius * scale * 0.9, moverRadius: el.radius * scale, gap: (o.gap ?? 0) * scale, overshoot: o.overshoot !== undefined ? o.overshoot * scale : undefined, drift: o.drift !== undefined ? o.drift * scale : undefined, seed: seed + hashId(el.id) + start * 1000 }).sample;
           } });
-          if (o.attach === false) holdWorld(el, start + duration); else el.attachedTo = frame;
+          if (o.attach === false) holdWorld(el, start + duration);
         }),
         attachTo: (target: any) => motion(el, start => {
           const partner = resolve(target);
-          addSegment(el, { start, duration: 0, frame: partner, make: from => () => from });
-          el.attachedTo = partner;
+          addSegment(el, { start, duration: 0, frame: partner, attach: partner, make: from => () => from });
         }),
-        detach: () => motion(el, start => { holdWorld(el, start); el.attachedTo = null; }),
+        detach: () => motion(el, start => { holdWorld(el, start); }),
         release: (o: AnyRecord = {}) => motion(el, (start, duration) => {
-          const frame = el.attachedTo ?? null;
           const distance = (o.distance ?? 2.5 * el.radius) * scale;
-          addSegment(el, { start, duration, frame, make: from => ch.release(from, { direction: o.direction ? vec(o.direction, 'release direction') : undefined, distance, spin: o.spin, drift: o.drift !== undefined ? o.drift * scale : undefined, seed: seed + hashId(el.id) + start * 1000 }) });
-          holdWorld(el, start + duration); el.attachedTo = null;
+          addSegment(el, { start, duration, frame: INHERIT, make: from => ch.release(from, { direction: o.direction ? vec(o.direction, 'release direction') : undefined, distance, spin: o.spin, drift: o.drift !== undefined ? o.drift * scale : undefined, seed: seed + hashId(el.id) + start * 1000 }) });
+          holdWorld(el, start + duration);
         }),
         /** Rotate about a local pivot (Å point or site) and axis by `angle` degrees, settling with a slight overshoot;
          *  relative to the parent when attached (domain motion). */
@@ -399,13 +409,14 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           const pivot = Array.isArray(o.pivot) ? kit.scale(vec(o.pivot, `${el.id}.hinge pivot`), scale) : siteOf(el, o.pivot).position;
           const axis = vec(o.axis, `${el.id}.hinge axis`);
           if (kit.length(axis) < 1e-9) throw new Error(`${el.id}.hinge axis must be nonzero`);
-          return motion(el, (start, duration) => addSegment(el, { start, duration, frame: el.attachedTo ?? null, make: from => ch.hinge(from, { pivot, axis, angle: o.angle * DEG, ease: o.ease, overshoot: o.overshoot }) }));
+          return motion(el, (start, duration) => addSegment(el, { start, duration, frame: INHERIT, make: from => ch.hinge(from, { pivot, axis, angle: o.angle * DEG, ease: o.ease, overshoot: o.overshoot }) }));
         },
         wander: (o: AnyRecord = {}) => motion(el, (start, duration) => {
-          addSegment(el, { start, duration, frame: el.attachedTo ?? null, make: from => ch.wanderAround(from, { amplitude: (o.amplitude ?? 4) * scale, turn: o.turn, seed: seed + hashId(el.id) + start * 1000 }) });
+          addSegment(el, { start, duration, frame: INHERIT, make: from => ch.wanderAround(from, { amplitude: (o.amplitude ?? 4) * scale, turn: o.turn, seed: seed + hashId(el.id) + start * 1000 }) });
         }),
         /** Engine action animating named progress scalars (merged with current values). */
-        progress: (values: Record<string, number>) => { el.progress = { ...el.progress, ...values }; return animateAction(el, { progress: { ...el.progress } }); },
+        // Only the supplied keys: concurrent progress actions on other keys (opening vs resection) do not conflict.
+        progress: (values: Record<string, number>) => { el.progress = { ...el.progress, ...values }; return animateAction(el, { progress: { ...values } }); },
         fadeIn: () => (typeof el.handle?.fadeIn === 'function' ? el.handle.fadeIn() : { ids: [el.id], type: 'animate', properties: { opacity: 1 }, fromOpacity: 0 }),
         fadeOut: () => (typeof el.handle?.fadeOut === 'function' ? el.handle.fadeOut() : { ids: [el.id], type: 'animate', properties: { opacity: 0 } }),
         animate: (props: AnyRecord) => animateAction(el, props),
@@ -682,7 +693,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       }
       const core = created[0];
       // Parts ride the core and share its rendered jitter as one rigid body, so hinge pivots stay together.
-      for (const el of created.slice(1)) { el.jitterOf = core; addSegment(el, { start: nowT(), duration: 0, frame: core, make: from => () => from }); el.attachedTo = core; }
+      for (const el of created.slice(1)) { el.jitterOf = core; addSegment(el, { start: nowT(), duration: 0, frame: core, attach: core, make: from => () => from }); }
       return out;
     };
     const blob = (id: string, o: AnyRecord = {}) => {
@@ -1021,7 +1032,18 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     // starts only after the previous one has faded out, so stage labels never overlap. Opacity is a pure function
     // of time (a binding), so fades never stretch or split the choreography.
     const LABEL_FADE = 0.4, LABEL_SIDES: Record<string, [number, number]> = { up: [0, 1], down: [0, -1], left: [-1, 0], right: [1, 0] };
-    const labels: { start: number; end: number }[] = [];
+    const labels: { requested: number; hold: number; start: number; end: number }[] = [];
+    const layoutLabels = () => {
+      let previous: { start: number; end: number; hold: number } | undefined;
+      for (const l of labels) {
+        // While the previous label is still up, this one waits one fade (and at least a fade after the previous began).
+        const previousEnd = previous ? previous.start + LABEL_FADE + previous.hold : -Infinity;
+        l.start = previous && previousEnd > l.requested - LABEL_FADE ? Math.max(l.requested, previous.start + LABEL_FADE) + LABEL_FADE : l.requested;
+        l.end = l.start + LABEL_FADE + l.hold;
+        if (previous && previous.end > l.start - LABEL_FADE) previous.end = Math.max(previous.start + LABEL_FADE, l.start - LABEL_FADE);
+        previous = l;
+      }
+    };
     let labelCount = 0;
     const label = (text: string, o: AnyRecord = {}) => {
       if (typeof text !== 'string' || !text.trim() || text.length > 48) throw new Error('st.label(text, { for }) needs a few words (1–48 characters)');
@@ -1033,17 +1055,13 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       if (o.for !== undefined && !engineTarget) throw new Error('st.label { for } must be a molecular handle or a scene element handle');
       const target = stageTarget ?? (engineTarget ? { handle: engineTarget, radius: o.radius ?? 30 } : undefined);
       if (typeof s.text !== 'function' || typeof s.bind !== 'function' || !s.time) throw new Error('st.label needs s.text, s.bind and s.time');
-      // Labels are kept in time order; this one goes after the last label that starts no later than now.
+      // Labels are one at a time, in time order wherever they are authored: insert by requested time, then lay all
+      // of them out again (each shortened to end a fade before the next, or pushed later if it cannot be).
       const t0 = nowT();
-      let at = labels.length; while (at > 0 && labels[at - 1].start > t0) at--;
-      const previous = labels[at - 1], following = labels[at];
-      const start = previous && previous.end > t0 - LABEL_FADE ? Math.max(t0, previous.start + LABEL_FADE) + LABEL_FADE : t0;
-      // The previous label finishes fading out by the time this one starts fading in.
-      if (previous && previous.end > start - LABEL_FADE) previous.end = Math.max(previous.start + LABEL_FADE, start - LABEL_FADE);
-      const entry = { start, end: start + LABEL_FADE + (o.hold ?? 3) };
-      // …and this one is gone before a later-in-time label (authored earlier in a concurrent lane) fades in.
-      if (following && entry.end > following.start - LABEL_FADE) entry.end = Math.max(entry.start + LABEL_FADE, following.start - LABEL_FADE);
+      const entry = { requested: t0, hold: o.hold ?? 3, start: t0, end: t0 + LABEL_FADE + (o.hold ?? 3) };
+      let at = labels.length; while (at > 0 && labels[at - 1].requested > t0) at--;
       labels.splice(at, 0, entry);
+      layoutLabels();
       const id = o.id ?? `label-${++labelCount}`;
       // World billboard drawn over the molecules, sized for the framing the stage knows (≈ 3% of the visible height),
       // else for its referent; it rides beside the referent through an engine attachment.
@@ -1053,7 +1071,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       if (target) s.attach(handle, target.handle, { offset: [dx * gap * 1.6, dy * gap, 0] });
       const ramp = (x: number) => Math.max(0, Math.min(1, x / LABEL_FADE));
       s.bind(handle, [s.time], (t: number) => ({ opacity: Math.min(ramp(t - entry.start), ramp(entry.end + LABEL_FADE - t)) }));
-      return { id, element: handle, __stageLabel: true, hide: () => { entry.end = Math.max(entry.start + LABEL_FADE, Math.min(entry.end, nowT())); } };
+      return { id, element: handle, __stageLabel: true, hide: () => { entry.hold = Math.max(0, Math.min(entry.hold, nowT() - entry.start - LABEL_FADE)); layoutLabels(); } };
     };
 
     // ---------------- time ----------------

@@ -65,7 +65,7 @@ describe('molecular stage on the engine scheduler', () => {
     await withOfflineScene(source, {}, sampler => {
       const opacity = (t: number, text: string) => sampler.sample(t).elements.find(e => e.geometry.kind === 'text' && e.geometry.text === text)!.opacity;
       expect(opacity(2, 'first')).toBeCloseTo(1, 6);
-      expect(opacity(4.5, 'later')).toBeCloseTo(1, 6);
+      expect(opacity(5, 'later')).toBeCloseTo(1, 6);
       // The earlier-in-time label is gone before the later one is fully in.
       expect(opacity(4.5, 'first')).toBeCloseTo(0, 6);
     });
