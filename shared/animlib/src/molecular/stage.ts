@@ -94,7 +94,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     const isRef = (f: Frame): f is FrameRef => typeof (f as FrameRef).at === 'function';
     interface Segment { start: number; duration: number; frame: Frame | null; make: (from: Pose) => (u: number) => Pose; sampler?: (u: number) => Pose }
     interface RopePinState { param: number; target: (t: number) => KVec3; weight: (t: number) => number; tangent?: (t: number) => KVec3 | undefined; ramps: { start: number; duration: number; to: number }[] }
-    interface RopeRouteState { from: number; to: number; points: (t: number) => KVec3[]; weight: (t: number) => number }
+    interface RopeRouteState { from: number; to: number; points: (t: number) => KVec3[]; weight: (t: number) => number; ramps?: { start: number; duration: number; to: number }[] }
     interface RopeState {
       spec: RopeSpec; axis: number[]; restQ: Float64Array; nodes: number; spacing: number;
       pins: RopePinState[]; routes: RopeRouteState[]; avoid: Element[];
@@ -245,7 +245,13 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         const base = (p: KVec3) => kit.add(P, kit.qRotate(pose.rotation, p));
         const pins = r.pins.map(pin => ({ param: pin.param, target: pin.target(t), weight: pin.weight(t), tangent: pin.tangent?.(t) })).filter(pin => pin.weight > 1e-4);
         const routes = r.routes.map(route => ({ from: route.from, to: route.to, points: route.points(t), weight: route.weight(t) })).filter(route => route.weight > 1e-4);
-        const obstacles = r.avoid.map(o => ({ center: kit.scale(rendered(o, t).position, 1 / scale), radius: o.radius + 8 }));
+        const obstacles: { center: KVec3; radius: number }[] = [];
+        for (const o of r.avoid) {
+          if (!isRope(o)) { obstacles.push({ center: kit.scale(rendered(o, t).position, 1 / scale), radius: o.radius + 8 }); continue; }
+          // A rope (or a filament riding one) excludes a tube around its solved centreline.
+          const host = o.rideOn ?? o, hn = ropeAt(host, t).nodes, every = Math.max(1, Math.round(o.radius * 0.6 / host.rope!.spacing));
+          for (let i = 0; i < host.rope!.nodes; i += every) obstacles.push({ center: [hn[3 * i], hn[3 * i + 1], hn[3 * i + 2]], radius: o.radius + 6 });
+        }
         const nodes = ropeKit!.solve(r.spec, base, t, pins, routes, obstacles), deltas = ropeKit!.deltas(r.axis, r.restQ, nodes, r.nodes);
         const out = { nodes, deltas };
         if (r.cache.size >= 24) r.cache.delete(r.cache.keys().next().value!);
@@ -403,6 +409,55 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           const normal = kit.normalize(kit.lerp(a.normal, b.normal, u), a.normal), up = kit.normalize(kit.lerp(a.up!, b.up!, u), a.up!);
           return { position: kit.add(pose.position, kit.qRotate(pose.rotation, kit.scale(local, scale))), normal: kit.qRotate(pose.rotation, normal), tangent: kit.qRotate(pose.rotation, kit.scale(up, r.step)), basePair: bp };
         };
+        /**
+         * Released nucleotides as particles: one instance per removed nucleotide of the trim range driven by `key`,
+         * born at the front when it is removed, flung off (ballistic, damped) with a diffusive wobble, then shrinking
+         * away after `life` s. Returns the particle handle (an instanced atoms element).
+         */
+        api.debris = (o: AnyRecord = {}) => {
+          const key = o.key ?? 'resection', range = el.dna!.fills.find(f => f.key === key);
+          if (!range) throw new Error(`${el.id}.debris: no trim / fill range driven by "${key}"`);
+          const count = Math.max(1, Math.min(400, o.count ?? range.M)), life = o.life ?? 1.6, speed = o.speed ?? 60, h = hashId(`${el.id}#debris`);
+          const pid = o.id ?? `${el.id}-debris`;
+          // Birth time of particle k: first time its share of the range is gone (scanned once, lazily).
+          let births: number[] | undefined;
+          const birthTimes = () => {
+            if (births) return births;
+            const end = Math.max(...el.dna!.log.map(e => e.start + e.duration), clock), out: number[] = new Array(count).fill(Infinity);
+            let k = 0;
+            for (let t = 0; t <= end + 1e-9 && k < count; t += 1 / 60) {
+              const p = progressAt(key, t);
+              while (k < count && p >= (k + 0.5) / count) out[k++] = t;
+            }
+            return births = out;
+          };
+          const atoms = [[0, 0, 0, 4, 0], [1.5, 1, 0, 2, 0], [-1.5, 1, 0, 2, 0], [0, -1.4, 1, 2, 0], [2.4, -0.6, 1.2, 0, 0], [3.6, 0.2, 2.2, 0, 0], [3.2, 1.6, 0.6, 2, 0], [4.8, -0.4, 3, 1, 0], [6.2, 0.4, 3.4, 0, 0], [7.2, -0.6, 4.4, 1, 0], [6.6, 1.8, 2.8, 0, 0], [8.4, 0, 5.2, 0, 0], [7.8, 2.4, 3.6, 1, 0], [9.2, 1.4, 5, 0, 0]];
+          const quats = Array.from({ length: count }, (_, k) => kit.qFromEuler([(h % 89 + k * 1.9) % 6.28, (k * 2.7) % 6.28, (h % 7 + k * 0.9) % 6.28]));
+          const seeds = Array.from({ length: count }, (_, k) => (h + k * 7919) % 100000);
+          // Birth pose per particle (front position / normal when it left), computed once.
+          const bornAt: ({ position: KVec3; normal: KVec3 } | undefined)[] = new Array(count);
+          const pose = (t: number): number[] => {
+            const b = birthTimes(), out: number[] = [];
+            for (let k = 0; k < count; k++) {
+              const age = t - b[k];
+              if (!(age > 0) || age > life) { out.push(0, -1e5, 0, ...quats[k], 1e-3); continue; }
+              const f = (bornAt[k] ??= api.front(key, b[k])), dir = kit.normalize(kit.add(kit.scale(f.normal, 1.2), [Math.sin(h + k * 1.7), Math.cos(h * 0.7 + k * 2.3), Math.sin(h * 1.3 + k * 0.9)]), f.normal);
+              const tau = 0.45, travel = speed * scale * tau * (1 - Math.exp(-age / tau));
+              const wob = kit.scale([Math.sin(3.1 * age + k), Math.sin(2.7 * age + 2 * k), Math.sin(3.7 * age + 3 * k)], 3 * scale * Math.min(1, age * 2));
+              const p = kit.add(kit.add(f.position, kit.scale(dir, travel)), wob);
+              const grow = Math.min(1, age / 0.12) * Math.min(1, (life - age) / 0.35);
+              const spin = kit.qMul(kit.qAxisAngle(kit.normalize([Math.sin(k), 1, Math.cos(k)], [0, 1, 0]), age * 4), quats[k]);
+              out.push(p[0], p[1], p[2], ...spin, Math.max(1e-3, grow));
+            }
+            return out;
+          };
+          if (typeof s.atoms !== 'function') throw new Error('debris needs s.atoms');
+          // Created hidden: birth times are only known once the scene's resection plays are authored (first frame).
+          const hidden: number[] = []; for (let k = 0; k < count; k++) hidden.push(0, -1e5, 0, ...quats[k], 1e-3);
+          const handle = s.atoms(pid, { source: { atoms }, colorBy: 'molecule', color: o.color ?? 'YELLOW', valueJitter: 0.15, scale, instances: { transforms: hidden, seeds } });
+          s.bind(handle, [s.time], (t: number) => ({ instances: { transforms: pose(t), seeds } }));
+          return handle;
+        };
         /** Motion: `mover` rides the front of `key` through this play (an initial offset eases away), `offset` Å along its major-groove normal. */
         api.carry = (target: any, o: AnyRecord = {}) => {
           const mover = resolve(target), key = o.key ?? 'synthesis';
@@ -431,6 +486,12 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           r.pins.push(pin);
           return { __molecularMotion: true, element: `${el.id}#hold${holds++}`, register: (start: number, duration: number) => { pin.ramps.push({ start, duration, to: 1 }); r.cache.clear(); } };
         };
+        /** Motion: let go of the route that starts at base pair `from`. */
+        api.unroute = (from: number) => {
+          const param = paramOf(from), routes = r.routes.filter(route => Math.abs(route.from - param) < 1e-6);
+          if (!routes.length) throw new Error(`${el.id}.unroute(${from}): no route starts at that base pair`);
+          return { __molecularMotion: true, element: `${el.id}#unroute${holds++}`, register: (start: number, duration: number) => { for (const route of routes) (route as any).ramps.push({ start, duration, to: 0 }); r.cache.clear(); } };
+        };
         /** Motion: let go of every hold at `bp` (the material relaxes back to the free rope). */
         api.free = (bp: number) => {
           const param = paramOf(bp), pins = r.pins.filter(pin => Math.abs(pin.param - param) < 1e-6);
@@ -440,14 +501,44 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         /** Motion: base pairs from..to are laid along a path: world points, or { of: handle, path: [[x,y,z] Å local] } that moves with it. */
         api.route = (from: number, to: number, path: any) => {
           let points: (t: number) => KVec3[];
-          if (Array.isArray(path)) { const pts = path.map((p: any, i: number) => kit.scale(vec(p, `${el.id}.route[${i}]`), 1 / scale)); points = () => pts; }
+          if (path && typeof path === 'object' && !Array.isArray(path) && path.along !== undefined) {
+            // { along: rope, from, to (its base pairs), radius (Å), turns, phase (rad, 0 = +Y, π/2 = +Z of its rest frame) }
+            const other = resolve(path.along);
+            if (!isRope(other)) throw new Error(`${el.id}.route along must be a dynamic DNA or a filament riding one`);
+            const a = (path.from ?? 0) * RISE, b = (path.to ?? 0) * RISE, radius = path.radius ?? 60, turns = path.turns ?? 0, phase = path.phase ?? Math.PI / 2, m = Math.max(4, Math.min(96, Math.round(Math.abs(b - a) / 20) + 2 + Math.round(Math.abs(turns) * 12)));
+            points = t => {
+              const out: KVec3[] = [];
+              for (let k = 0; k < m; k++) {
+                const u = k / (m - 1), x = a + (b - a) * u, phi = phase + 2 * Math.PI * turns * u, local: KVec3 = [x, radius * Math.cos(phi), radius * Math.sin(phi)];
+                const f = ropeFrame(other, x * scale, t);
+                out.push(kit.scale(kit.add(f.position, kit.qRotate(f.rotation, kit.scale(local, scale))), 1 / scale));
+              }
+              return out;
+            };
+          }
+          else if (path && typeof path === 'object' && !Array.isArray(path) && path.wrap !== undefined) {
+            // { wrap: handle, radius (Å), arc (rad, default π) }: the stretch hugs the protein on the side facing the strand.
+            const owner = resolve(path.wrap), radius = path.radius ?? owner.radius * 0.8, arc = path.arc ?? Math.PI;
+            const st0 = ropeAt(el, clock), mid = (paramOf(from) + paramOf(to)) / 2, n0 = r.nodes;
+            const P = ropeKit!.spline(st0.nodes, n0, mid), Tn = kit.normalize(kit.sub(ropeKit!.spline(st0.nodes, n0, mid + 0.5), ropeKit!.spline(st0.nodes, n0, mid - 0.5)), [1, 0, 0]);
+            const q = rendered(owner, clock), c = kit.scale(q.position, 1 / scale);
+            let D = kit.sub(P, c); D = kit.normalize(kit.sub(D, kit.scale(Tn, kit.dot(D, Tn))), kit.perpendicular(Tn));
+            const m = 12, inv = kit.qConj(q.rotation), local: KVec3[] = [];
+            for (let k = 0; k < m; k++) {
+              const th = Math.PI / 2 - arc / 2 + arc * k / (m - 1);
+              const w = kit.add(c, kit.add(kit.scale(Tn, -radius * Math.cos(th)), kit.scale(D, radius * Math.sin(th))));
+              local.push(kit.qRotate(inv, kit.scale(kit.sub(w, c), scale)));
+            }
+            points = t => { const qq = rendered(owner, t); return local.map(p => kit.scale(kit.add(qq.position, kit.qRotate(qq.rotation, p)), 1 / scale)); };
+          }
+          else if (Array.isArray(path)) { const pts = path.map((p: any, i: number) => kit.scale(vec(p, `${el.id}.route[${i}]`), 1 / scale)); points = () => pts; }
           else {
             const owner = resolve(path?.of), local = (path?.path ?? []).map((p: any, i: number) => kit.scale(vec(p, `${el.id}.route.path[${i}]`), scale));
             if (local.length < 2) throw new Error(`${el.id}.route needs at least 2 path points`);
             points = t => { const q = rendered(owner, t); return local.map((p: KVec3) => kit.scale(kit.add(q.position, kit.qRotate(q.rotation, p)), 1 / scale)); };
           }
           const ramps: { start: number; duration: number; to: number }[] = [];
-          r.routes.push({ from: paramOf(from), to: paramOf(to), points, weight: t => rampWeight(0, ramps, t) });
+          r.routes.push({ from: paramOf(from), to: paramOf(to), points, weight: t => rampWeight(0, ramps, t), ramps } as RopeRouteState);
           return { __molecularMotion: true, element: `${el.id}#route${holds++}`, register: (start: number, duration: number) => { ramps.push({ start, duration, to: 1 }); r.cache.clear(); } };
         };
         /** Solved centreline (world units) at time t, for diagnostics. */

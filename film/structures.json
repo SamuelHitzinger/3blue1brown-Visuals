@@ -1,0 +1,19 @@
+{
+  "_comment": "RCSB PDB entries (CC0) fetched into film/assets/<name>.aatm by `bun film/fetch-structures.ts`. Chains are selected per shot.",
+  "nucleosome": { "accession": "1KX5", "description": "Nucleosome core particle, 147 bp" },
+  "cas9": { "accession": "4OO8", "description": "SpCas9–sgRNA–target DNA (the film's DNA-cutting enzyme)" },
+  "mrn-dna": { "accession": "9Q9J", "description": "Human Mre11–Rad50 on DNA (MRN sensing state)" },
+  "rad50-hook": { "accession": "1L8D", "description": "Rad50 coiled-coil zinc hook (P. furiosus)" },
+  "exo1": { "accession": "3QEB", "description": "Human EXO1 with DNA" },
+  "rpa": { "accession": "4GNX", "description": "RPA heterotrimer on ssDNA (U. maydis)" },
+  "brca2": { "accession": "1MIU", "description": "BRCA2 DNA-binding domain–DSS1 (mouse)" },
+  "brca1-bard1-nuc": { "accession": "7JZV", "description": "BRCA1–BARD1 on a nucleosome" },
+  "palb2": { "accession": "3EU7", "description": "PALB2 WD40 with BRCA2 peptide" },
+  "brc4-rad51": { "accession": "1N0W", "description": "BRCA2 BRC4 repeat with RAD51" },
+  "rad51-filament": { "accession": "5H1B", "description": "Human RAD51 presynaptic filament on ssDNA (rise 15.9 Å, twist 56.8°)" },
+  "rad51-crystal": { "accession": "5NWL", "description": "RAD51–ATP filament (crystal)" },
+  "pcna": { "accession": "1AXC", "description": "PCNA trimer" },
+  "pol-delta": { "accession": "6TNY", "description": "Pol δ holoenzyme on PCNA" },
+  "blm": { "accession": "4CGZ", "description": "BLM helicase with DNA" },
+  "top3a-rmi1": { "accession": "4CGY", "description": "TOP3A–RMI1 (dissolvasome core)" }
+}
