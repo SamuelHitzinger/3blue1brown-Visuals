@@ -862,22 +862,25 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         };
         const segs = (params.segments ?? []) as AnyRecord[];
         if (segs.some(sg => sg.state === 'single' || sg.state === 'open')) ropeState.flexAt = (t: number) => {
-          const perBp = new Float64Array(N);
+          // Resolved exactly as the generator resolves segments (dna.ts addDuplex): in order, later segments
+          // override earlier ones per base pair; each fill / trim segment ranks its own range.
+          const single = new Float64Array(N), open = new Float64Array(N);
           for (const sg of segs) {
             const a = Math.max(0, sg.from ?? 0), b = Math.min(N - 1, sg.to ?? N - 1);
-            if (sg.state === 'open') { const p = Math.max(0, Math.min(1, progressAt(sg.progress ?? 'opening', t))); for (let k = a; k <= b; k++) perBp[k] = Math.max(perBp[k], p); continue; }
+            if (a > b) continue;
+            if (sg.state === 'paired') { for (let k = a; k <= b; k++) { single[k] = 0; open[k] = 0; } continue; }
+            if (sg.state === 'open') { const p = Math.max(0, Math.min(1, progressAt(sg.progress ?? 'opening', t))); for (let k = a; k <= b; k++) open[k] = p; continue; }
             if (sg.state !== 'single') continue;
-            const dyn2 = sg.fill ?? sg.trim;
-            if (!dyn2) { for (let k = a; k <= b; k++) perBp[k] = 1; continue; }
-            const key = dyn2.progress ?? (sg.fill ? 'synthesis' : 'resection'), f = fills.find(x => x.key === key);
-            if (!f) continue;
-            const done = Math.max(0, Math.min(1, progressAt(key, t))) * f.M;
-            for (let j = 0; j < f.M; j++) {
-              const k = f.start + f.step * j; if (k < 0 || k >= N) continue;
-              const reached = Math.max(0, Math.min(1, done - j));
-              perBp[k] = Math.max(perBp[k], sg.fill ? 1 - reached : reached);
+            const dyn2 = sg.fill ?? sg.trim, trim = !sg.fill;
+            if (!dyn2) { for (let k = a; k <= b; k++) single[k] = 1; continue; }
+            const g = (sg.keep ?? 1) === 1 ? 1 : 0, fromStart = (dyn2.from ?? (g ? 'end' : 'start')) === 'start', M = b - a + 1;
+            const done = Math.max(0, Math.min(1, progressAt(dyn2.progress ?? (trim ? 'resection' : 'synthesis'), t))) * M;
+            for (let k = a; k <= b; k++) {
+              const reached = Math.max(0, Math.min(1, done - (fromStart ? k - a : b - k)));
+              single[k] = trim ? reached : 1 - reached;
             }
           }
+          const perBp = Float64Array.from(single, (v, k) => Math.max(v, open[k]));
           let any = false; const out = new Float64Array(nodes);
           for (let i = 0; i < nodes; i++) { const k = Math.max(0, Math.min(N - 1, Math.round(i * spacing / RISE))); out[i] = perBp[k]; if (out[i] > 0) any = true; }
           return any ? out : undefined;

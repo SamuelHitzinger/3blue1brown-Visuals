@@ -60,10 +60,11 @@ export interface RopeSpec {
    *  0 keeps the rope's own stiffness and writhe; resected or unpaired stretches go floppy as they appear. */
   flex?: Float64Array;
 }
-/** ssDNA behaviour blended in by `flex`: persistence ~2–3 nm → short, strong, fast, irregular fluctuations. */
-const SINGLE_STRAND = { stiffness: 0.12, wavelength: 70, amplitude: 13, period: 1.7, modes: 5 } as const;
 
 export function createRopeKit(kit: MolecularKit) {
+  // Inside the factory: it is serialized with toString() into the scene sandbox, so it may not close over module scope.
+  /** ssDNA behaviour blended in by `flex`: persistence ~2–3 nm → short, strong, fast, irregular fluctuations. */
+  const SINGLE_STRAND = { stiffness: 0.12, wavelength: 70, amplitude: 13, period: 1.7, modes: 5 } as const;
   const qMul = (a: ArrayLike<number>, b: ArrayLike<number>): KQuat => [
     a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
     a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];

@@ -199,7 +199,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
       const action = track.action;
       if (action.type === 'camera') {
         const view = action.view ?? '', cam = cameras.get(view)!;
-        for (const key of Object.keys(action.properties ?? {})) claim(`@camera:${view}`, key, track);
+        for (const key of [...Object.keys(action.properties ?? {}), ...(action.follow ? ['target', 'height'] : [])]) claim(`@camera:${view}`, key, track);
         const raw = rawCameraPaths.get(index);
         if (raw) track.action = clone(resolveCameraPath(raw, cam));
         track.cameraFrom = clone(cam);
@@ -660,7 +660,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
         if(action.type==="morph")numericFormat(action.geometry?.numberFormat);
         if (tracks.length >= 10000) throw new Error("Animation track limit exceeded (10000)");
         const from: Record<string, ElementState> = Object.create(null);
-        const actionChannels = action.type === "camera" ? Object.keys(action.properties ?? {}) : channels(action);
+        const actionChannels = action.type === "camera" ? [...Object.keys(action.properties ?? {}), ...(action.follow ? ['target', 'height'] : [])] : channels(action);
         for (const id of action.type === "camera" ? [`@camera:${action.view ?? ""}`] : action.ids) {
           for (const channel of actionChannels) {
             const clash = [...writes].find(w => w.startsWith(`${id}\u0000`) && related(w.slice(id.length + 1), channel));

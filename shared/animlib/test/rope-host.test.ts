@@ -83,3 +83,43 @@ describe('native rope kernel resource bounds', () => {
     expect(performance.now() - started).toBeLessThan(5000);
   });
 });
+
+describe('native / sandbox parity with single-strand flexibility (review round 4)', () => {
+  const source = (segments: string) => `export default scene({ mode: '3d', orbit: false }, s => {
+    const st = molecularStage(s, { crowd: false, thermal: false });
+    const dna = st.dna('dna', { basePairs: 60, segments: ${segments}, dynamic: { holds: [{ basePair: 0, target: [-12, 0, 0] }] } });
+    st.play([dna.trim(1)], { duration: 3 });
+  });`;
+  it('compiles in the sandbox fallback and matches native for single / open / trim segments', async () => {
+    for (const segments of [`[{ from: 10, to: 29, state: 'single', keep: 1, trim: {} }]`, `[{ from: 0, to: 9, state: 'single', keep: 1, trim: {} }, { from: 20, to: 29, state: 'single', keep: 1, trim: {} }, { from: 40, to: 49, state: 'single' }, { from: 50, to: 55, state: 'open' }]`]) {
+      const sample = async (nativeRope: boolean) => {
+        const program = await createSceneProgram(source(segments), {}, { nativeRope });
+        try { return [0.5, 1.5, 2.9].map(t => program.update({}, [], t).flatMap(u => (u.properties as { centerline?: number[] }).centerline ?? [])); } finally { program.dispose(); }
+      };
+      const [vm, native] = [await sample(false), await sample(true)];
+      expect(native.flat().length).toBeGreaterThan(0);
+      native.forEach((f, i) => f.forEach((v, j) => expect(Math.abs(v - vm[i][j])).toBeLessThan(1e-6)));
+    }
+  });
+});
+
+describe('single-strand flexibility follows segment precedence (review round 4)', () => {
+  it('ranks every keyed span and lets a later paired segment override', async () => {
+    const { createMolecularStage, createMolecularKit, createChoreography, createRopeKit } = await import('../src/molecular/index.js');
+    const probe = (segments: unknown[], drive: boolean) => {
+      let cursor = 0; const binds: ((t: number) => unknown)[] = [], frames: { flex: number[] | null }[] = [], host = createRopeHost();
+      const s: any = { time: { time: true }, atoms: (id: string) => ({ id, animate: (properties: unknown) => ({ ids: [id], type: 'animate', properties }) }), play: (_a: unknown, t: { duration: number }) => { cursor += t.duration; }, wait: (t: number) => { cursor += t; }, now: () => cursor, bind: (_h: unknown, _d: unknown, cb: (t: number) => unknown) => binds.push(cb), camera: { animate: (p: unknown) => ({ type: 'camera', ids: [], properties: p }) } };
+      const kit = createMolecularKit();
+      const st = createMolecularStage({ kit, choreography: createChoreography(kit), rope: createRopeKit(kit), ropeHost: { register: x => host.register(x), solveFrame: (id, json) => { frames.push(JSON.parse(json)); return host.solveFrame(id, json); } } }).stage(s, { crowd: false, thermal: false });
+      const d = st.dna('d', { basePairs: 40, segments, dynamic: { step: 1, writhe: false } }) as any;
+      if (drive) st.play(d.trim(1), { duration: 1, ease: 'linear' });
+      st.wait(1);
+      for (const cb of binds) cb(2);
+      return frames.at(-1)!.flex;
+    };
+    const shared = probe([{ from: 0, to: 9, state: 'single', keep: 1, trim: {} }, { from: 20, to: 29, state: 'single', keep: 1, trim: {} }], true)!;
+    expect(shared.slice(0, 10).every(v => v === 1)).toBe(true);
+    expect(shared.slice(20, 30).every(v => v === 1)).toBe(true);
+    expect(probe([{ from: 0, to: 9, state: 'single', keep: 1 }, { from: 0, to: 9, state: 'paired' }], false)).toBeNull();
+  });
+});

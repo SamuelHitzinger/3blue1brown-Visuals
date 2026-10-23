@@ -156,21 +156,31 @@ export function evaluateScene(scene: CompiledScene, requestedTime: number, optio
     if (e.thermal) applyThermal(e, time);
   }
   const frame = { ...(scene.options.lighting !== undefined ? { lighting: structuredClone(scene.options.lighting) } : {}), ...(animatesInShader(scene) ? { time } : {}), elements: [...elements.values()], camera, cameraAnimated, views: [...views.values()] };
-  // Auto-framing: the latest follow track blends in over its play and stays until the next main-camera track,
-  // which blends out from the live fit (so the camera is continuous without evaluating any other time).
-  const cameraTracks = scene.tracks.filter(tr => tr.action.type === 'camera' && !tr.action.view);
-  const follow = [...cameraTracks].reverse().find(tr => tr.action.follow && tr.start <= time);
-  if (follow) {
-    const next = cameraTracks.find(tr => !tr.action.follow && tr.start >= follow.start && tr !== follow && cameraTracks.indexOf(tr) > cameraTracks.indexOf(follow));
+  const bound = options.bindings === false ? frame : applyBindings(frame, scene.bindings);
+  // Auto-framing, fitted on the frame with attachments applied. Camera tracks in time order (authoring order breaks
+  // ties); the latest follow at or before `time` is active until the next main-camera track. It blends in from the
+  // previous follow's live fit when it directly succeeds one, else from the scripted camera; a following scripted
+  // track blends out from the live fit. All fits come from this frame, so the camera stays continuous and pure.
+  const cameraTracks = scene.tracks.map((track, index) => ({ track, index })).filter(x => x.track.action.type === 'camera' && !x.track.action.view)
+    .sort((a, b) => a.track.start - b.track.start || a.index - b.index).map(x => x.track);
+  let at = -1;
+  for (let k = 0; k < cameraTracks.length; k++) if (cameraTracks[k].start <= time && cameraTracks[k].action.follow) at = k;
+  if (at >= 0) {
+    const follow = cameraTracks[at], prev = cameraTracks[at - 1], next = cameraTracks.slice(at + 1).find(tr => !tr.action.follow);
+    const nextFollow = cameraTracks[at + 1]?.action.follow ? cameraTracks[at + 1] : undefined;
+    const fitOf = (tr: Track) => fitCamera(bound, tr.action.follow!.ids, tr.action.follow!.margin, tr.action.follow!.aspect);
     const wIn = follow.duration > 0 ? easeAt((time - follow.start) / follow.duration, follow.ease) : 1;
-    const wOut = next && time >= next.start ? 1 - (next.duration > 0 ? easeAt((time - next.start) / next.duration, next.ease) : 1) : 1;
-    const w = Math.max(0, Math.min(wIn, wOut));
-    const f = w > 0 ? fitCamera(frame, follow.action.follow!.ids, follow.action.follow!.margin, follow.action.follow!.aspect) : undefined;
+    const wOut = next && (!nextFollow || next.start < nextFollow.start) && time >= next.start ? 1 - (next.duration > 0 ? easeAt((time - next.start) / next.duration, next.ease) : 1) : 1;
+    const f = fitOf(follow);
     if (f) {
-      camera.target = camera.target.map((v, i) => v + (f.target[i] - v) * w) as [number, number, number];
-      camera.height = camera.height * Math.pow(f.height / camera.height, w);
-      frame.cameraAnimated = true;
+      // Base: the previous follow's live fit when this one directly succeeds it, else the scripted camera.
+      const p = prev?.action.follow ? fitOf(prev) : undefined;
+      const base = p ? { target: p.target, height: p.height } : { target: bound.camera.target, height: bound.camera.height };
+      const mixed = { target: base.target.map((v, i) => v + (f.target[i] - v) * wIn) as [number, number, number], height: base.height * Math.pow(f.height / base.height, wIn) };
+      bound.camera.target = bound.camera.target.map((v, i) => v + (mixed.target[i] - v) * wOut) as [number, number, number];
+      bound.camera.height = bound.camera.height * Math.pow(mixed.height / bound.camera.height, wOut);
+      bound.cameraAnimated = true;
     }
   }
-  return options.bindings === false ? frame : applyBindings(frame, scene.bindings);
+  return bound;
 }

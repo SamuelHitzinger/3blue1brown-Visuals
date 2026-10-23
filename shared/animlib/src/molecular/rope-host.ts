@@ -81,6 +81,8 @@ export function createRopeHost(options: { deadline?: () => number } = {}): RopeH
       const stretch = x.stretch === undefined || x.stretch === null ? undefined : numbers(x.stretch, 'stretch', n - 1).map(v => finite(v, 'stretch factor', 1e-3, 100));
       const base = (p: KVec3) => kit.add(position, kit.qRotate(rotation, p));
       const nodes = rope.solve({ ...spec, ...(stretch ? { stretch } : {}), ...(flex ? { flex } : {}) }, base, t, pins, routes, obstacles);
+      // The solve itself cannot be interrupted; an overrun is reported rather than silently accepted.
+      if (options.deadline && options.deadline() > 0 && Date.now() > options.deadline()) fail('execution limit exceeded during the rope solve');
       const deltas = rope.deltas(axis, restQ, nodes, n);
       return JSON.stringify({ nodes: Array.from(nodes), deltas: Array.from(deltas) });
     },

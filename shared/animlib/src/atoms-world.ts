@@ -49,33 +49,28 @@ export function worldAtoms(frame: Frame, id: string, store: AtomStore, maxAtoms 
   return { count: k, positions: positions.subarray(0, 3 * k), radii: radii.subarray(0, k) };
 }
 
-/** Smallest surface gap (centre distance minus both radii) between two atom sets, via a uniform grid. */
-export function atomGap(a: WorldAtoms, b: WorldAtoms): number {
+/**
+ * Exact smallest surface gap (centre distance − both radii) between two atom sets, over every pair whose gap is
+ * at most `within` (overlaps are always included). Grid cells are sized so any such pair lies in neighbouring
+ * cells, so the result is exact whenever the true minimum is ≤ `within`; otherwise Infinity ("farther than within").
+ */
+export function atomGap(a: WorldAtoms, b: WorldAtoms, within = 1): number {
   if (!a.count || !b.count) return Infinity;
-  let maxR = 0; for (let i = 0; i < b.count; i++) maxR = Math.max(maxR, b.radii[i]);
-  let cell = 0; for (let i = 0; i < a.count; i++) cell = Math.max(cell, a.radii[i]); cell = Math.max(1e-6, (cell + maxR) * 2);
-  const grid = new Map<string, number[]>(), key = (x: number, y: number, z: number) => `${x},${y},${z}`;
+  let ra = 0, rb = 0; for (let i = 0; i < a.count; i++) ra = Math.max(ra, a.radii[i]); for (let i = 0; i < b.count; i++) rb = Math.max(rb, b.radii[i]);
+  const cell = Math.max(1e-6, Math.max(0, within) + ra + rb), grid = new Map<string, number[]>(), key = (x: number, y: number, z: number) => `${x},${y},${z}`;
   for (let i = 0; i < b.count; i++) { const k = key(Math.floor(b.positions[3 * i] / cell), Math.floor(b.positions[3 * i + 1] / cell), Math.floor(b.positions[3 * i + 2] / cell)); const l = grid.get(k); if (l) l.push(i); else grid.set(k, [i]); }
-  let best = Infinity, searched = false;
+  let best = Infinity;
   for (let i = 0; i < a.count; i++) {
-    const cx = Math.floor(a.positions[3 * i] / cell), cy = Math.floor(a.positions[3 * i + 1] / cell), cz = Math.floor(a.positions[3 * i + 2] / cell);
+    const x = a.positions[3 * i], y = a.positions[3 * i + 1], z = a.positions[3 * i + 2], cx = Math.floor(x / cell), cy = Math.floor(y / cell), cz = Math.floor(z / cell);
     for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (let dz = -1; dz <= 1; dz++) {
       const l = grid.get(key(cx + dx, cy + dy, cz + dz)); if (!l) continue;
-      searched = true;
       for (const j of l) {
-        const d = Math.hypot(a.positions[3 * i] - b.positions[3 * j], a.positions[3 * i + 1] - b.positions[3 * j + 1], a.positions[3 * i + 2] - b.positions[3 * j + 2]) - a.radii[i] - b.radii[j];
+        const d = Math.hypot(x - b.positions[3 * j], y - b.positions[3 * j + 1], z - b.positions[3 * j + 2]) - a.radii[i] - b.radii[j];
         if (d < best) best = d;
       }
     }
   }
-  if (searched) return best;
-  // Far apart: the closest pair is farther than one cell; fall back to a strided brute force estimate.
-  const step = Math.max(1, Math.ceil(Math.sqrt(a.count * b.count) / 2000));
-  for (let i = 0; i < a.count; i += step) for (let j = 0; j < b.count; j += step) {
-    const d = Math.hypot(a.positions[3 * i] - b.positions[3 * j], a.positions[3 * i + 1] - b.positions[3 * j + 1], a.positions[3 * i + 2] - b.positions[3 * j + 2]) - a.radii[i] - b.radii[j];
-    if (d < best) best = d;
-  }
-  return best;
+  return best <= within ? best : Infinity;
 }
 
 export { AtomStore };
