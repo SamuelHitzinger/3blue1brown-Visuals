@@ -56,7 +56,12 @@ export interface RopeSpec {
   stiffness: number;
   iterations: number;
   writhe?: RopeWrithe;
+  /** Per-node single-strandedness 0–1 (time-varying): 1 bends like ssDNA (sharp joints, short irregular writhe),
+   *  0 keeps the rope's own stiffness and writhe; resected or unpaired stretches go floppy as they appear. */
+  flex?: Float64Array;
 }
+/** ssDNA behaviour blended in by `flex`: persistence ~2–3 nm → short, strong, fast, irregular fluctuations. */
+const SINGLE_STRAND = { stiffness: 0.12, wavelength: 70, amplitude: 13, period: 1.7, modes: 5 } as const;
 
 export function createRopeKit(kit: MolecularKit) {
   const qMul = (a: ArrayLike<number>, b: ArrayLike<number>): KQuat => [
@@ -166,11 +171,16 @@ export function createRopeKit(kit: MolecularKit) {
     for (let i = 0; i < n; i++) { const p = base([spec.rest[3 * i], spec.rest[3 * i + 1], spec.rest[3 * i + 2]]); X[3 * i] = p[0]; X[3 * i + 1] = p[1]; X[3 * i + 2] = p[2]; }
     // Thermal writhe across the local tangent (transported frame of the target shape); applied after the hold
     // fit, scaled by each span's slack (tension suppresses transverse fluctuation).
-    const Wr = new Float64Array(3 * n);
-    if (spec.writhe && spec.writhe.amplitude > 0) {
+    const Wr = new Float64Array(3 * n), flex = spec.flex && spec.flex.length === n ? spec.flex : undefined;
+    const anyFlex = flex ? flex.some(f => f > 1e-6) : false;
+    if ((spec.writhe && spec.writhe.amplitude > 0) || anyFlex) {
       const frames = restFrames(X, n);
+      const ss = anyFlex ? { ...SINGLE_STRAND, seed: (spec.writhe?.seed ?? 1) + 17 } : undefined;
       for (let i = 0; i < n; i++) {
-        const [u, v] = writheAt(spec.writhe, i * spec.spacing, t), q = frames.subarray(4 * i, 4 * i + 4);
+        const f = flex ? flex[i] : 0;
+        let [u, v] = spec.writhe && spec.writhe.amplitude > 0 ? writheAt(spec.writhe, i * spec.spacing, t) : [0, 0];
+        if (ss && f > 0) { const [su, sv] = writheAt(ss, i * spec.spacing, t); u = u * (1 - f) + su * f; v = v * (1 - f) + sv * f; }
+        const q = frames.subarray(4 * i, 4 * i + 4);
         const ex = kit.qRotate(q as unknown as KQuat, [1, 0, 0]), ey = kit.qRotate(q as unknown as KQuat, [0, 1, 0]);
         for (let c = 0; c < 3; c++) Wr[3 * i + c] = ex[c] * u + ey[c] * v;
       }
@@ -296,12 +306,16 @@ export function createRopeKit(kit: MolecularKit) {
     const L = spec.spacing, inv = new Float64Array(n), Wpass = new Float64Array(n), passes = Math.max(1, spec.iterations);
     for (let i = 0; i < n; i++) { inv[i] = 1 - W[i]; Wpass[i] = W[i] >= 1 ? 1 : 1 - Math.pow(1 - W[i], 1 / passes); }
     // `stiffness` 0–1 maps to the largest bend per joint: 0 → 150°, 1 → 15°.
-    const maxBend = (150 - 135 * Math.max(0, Math.min(1, spec.stiffness))) * Math.PI / 180, minSkip = 2 * L * Math.cos(maxBend / 2);
+    const skipFor = (stiffness: number) => 2 * L * Math.cos((150 - 135 * Math.max(0, Math.min(1, stiffness))) * Math.PI / 180 / 2);
+    const minSkip = skipFor(spec.stiffness), minSkipAll = minSkip;
+    // Per joint: blend toward ssDNA flexibility by the joint's single-strandedness.
+    const skips = flex && anyFlex ? Float64Array.from({ length: Math.max(0, n - 2) }, (_, i) => skipFor(spec.stiffness + (SINGLE_STRAND.stiffness - spec.stiffness) * (flex[i] + flex[i + 1] + flex[i + 2]) / 3)) : undefined;
     const F = Float64Array.from(X);
     for (let it = 0; it < spec.iterations; it++) {
       // Bending: no joint sharper than the maximum bend angle (a minimum i–i+2 distance). Unlike Laplacian
       // smoothing this never shortens the contour, so slack stays in smooth bends instead of kinks.
-      if (minSkip > 0) for (let i = 0; i + 2 < n; i++) {
+      if (minSkip > 0 || skips) for (let i = 0; i + 2 < n; i++) {
+        const minSkip = skips ? skips[i] : minSkipAll;
         const j = i + 2, wi = inv[i], wj = inv[j], w = wi + wj;
         if (w <= 0) continue;
         let dx = X[3 * j] - X[3 * i], dy = X[3 * j + 1] - X[3 * i + 1], dz = X[3 * j + 2] - X[3 * i + 2];

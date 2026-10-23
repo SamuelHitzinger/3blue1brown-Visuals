@@ -77,9 +77,10 @@ export function createRopeHost(options: { deadline?: () => number } = {}): RopeH
       const work = n * spec.iterations * (1 + obstacles.length + pins.length + routes.reduce((k, r) => k + r.points.length, 0));
       if (work > L.work) fail(`this rope solve needs ~${(work / 1e6).toFixed(0)}M operations (limit ${L.work / 1e6}M): use fewer nodes, iterations or obstacles`);
       if (options.deadline && options.deadline() > 0 && Date.now() > options.deadline()) fail('execution limit reached before the rope solve');
+      const flex = x.flex === undefined || x.flex === null ? undefined : numbers(x.flex, 'flex', n).map(v => finite(v, 'flex', 0, 1));
       const stretch = x.stretch === undefined || x.stretch === null ? undefined : numbers(x.stretch, 'stretch', n - 1).map(v => finite(v, 'stretch factor', 1e-3, 100));
       const base = (p: KVec3) => kit.add(position, kit.qRotate(rotation, p));
-      const nodes = rope.solve(stretch ? { ...spec, stretch } : spec, base, t, pins, routes, obstacles);
+      const nodes = rope.solve({ ...spec, ...(stretch ? { stretch } : {}), ...(flex ? { flex } : {}) }, base, t, pins, routes, obstacles);
       const deltas = rope.deltas(axis, restQ, nodes, n);
       return JSON.stringify({ nodes: Array.from(nodes), deltas: Array.from(deltas) });
     },

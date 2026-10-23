@@ -116,6 +116,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       /** Stretched material ranges (params) with factor ramps. */
       stretches: { from: number; to: number; ramps: { start: number; duration: number; to: number }[] }[];
       cache: Map<number, { nodes: Float64Array; deltas: Float64Array }>;
+      /** Per-node single-strandedness at time t (dynamic DNA with single / open segments). */
+      flexAt?: (t: number) => Float64Array | undefined;
     }
     interface Element {
       id: string; kind: string; handle: any; base: Pose; radius: number /* Å */; segments: Segment[]; bound: boolean;
@@ -307,16 +309,17 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
             stretch[i] *= 1 + (f - 1) * cover;
           }
         }
+        const flex = r.flexAt?.(t);
         let nodes: Float64Array, deltas: Float64Array;
         if (ropeHost) {
           // Static data once per rope; per frame only the time-varying numbers cross the boundary.
           const hosted = r as RopeState & { hostId?: number };
           hosted.hostId ??= ropeHost.register(JSON.stringify({ count: r.spec.count, spacing: r.spec.spacing, rest: Array.from(r.spec.rest), stiffness: r.spec.stiffness,
             iterations: r.spec.iterations, writhe: r.spec.writhe ?? null, axis: Array.from(r.axis), restQ: Array.from(r.restQ) }));
-          const out = JSON.parse(ropeHost.solveFrame(hosted.hostId, JSON.stringify({ position: P, rotation: Array.from(pose.rotation), t, pins, routes, obstacles, stretch: stretch ? Array.from(stretch) : null })));
+          const out = JSON.parse(ropeHost.solveFrame(hosted.hostId, JSON.stringify({ position: P, rotation: Array.from(pose.rotation), t, pins, routes, obstacles, stretch: stretch ? Array.from(stretch) : null, flex: flex ? Array.from(flex) : null })));
           nodes = Float64Array.from(out.nodes); deltas = Float64Array.from(out.deltas);
         } else {
-          nodes = ropeKit!.solve(stretch ? { ...r.spec, stretch } : r.spec, base, t, pins, routes, obstacles); deltas = ropeKit!.deltas(r.axis, r.restQ, nodes, r.nodes);
+          nodes = ropeKit!.solve({ ...r.spec, ...(stretch ? { stretch } : {}), ...(flex ? { flex } : {}) }, base, t, pins, routes, obstacles); deltas = ropeKit!.deltas(r.axis, r.restQ, nodes, r.nodes);
         }
         const out = { nodes, deltas };
         if (r.cache.size >= 24) r.cache.delete(r.cache.keys().next().value!);
@@ -849,6 +852,37 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         ropeState.pins.push(pin);
       }
       for (const a of dyn.avoid ?? []) ropeState.avoid.push(resolve(a));
+      // Single-strandedness per node over time, from the segments: static single stretches, resection (trimmed
+      // ranks are single), synthesis (unfilled ranks are single) and opening bubbles. Fronts soften over one rank.
+      if (!fibre && !single) {
+        const progressAt = (key: string, t: number) => {
+          let v = progress[key] ?? 0;
+          for (const e of el.dna!.log) { if (e.start > t) break; if (key in e.to) v += (e.to[key] - v) * Math.min(1, (EASES[e.ease] ?? EASES.smooth)(e.duration > 0 ? Math.max(0, Math.min(1, (t - e.start) / e.duration)) : 1)); }
+          return v;
+        };
+        const segs = (params.segments ?? []) as AnyRecord[];
+        if (segs.some(sg => sg.state === 'single' || sg.state === 'open')) ropeState.flexAt = (t: number) => {
+          const perBp = new Float64Array(N);
+          for (const sg of segs) {
+            const a = Math.max(0, sg.from ?? 0), b = Math.min(N - 1, sg.to ?? N - 1);
+            if (sg.state === 'open') { const p = Math.max(0, Math.min(1, progressAt(sg.progress ?? 'opening', t))); for (let k = a; k <= b; k++) perBp[k] = Math.max(perBp[k], p); continue; }
+            if (sg.state !== 'single') continue;
+            const dyn2 = sg.fill ?? sg.trim;
+            if (!dyn2) { for (let k = a; k <= b; k++) perBp[k] = 1; continue; }
+            const key = dyn2.progress ?? (sg.fill ? 'synthesis' : 'resection'), f = fills.find(x => x.key === key);
+            if (!f) continue;
+            const done = Math.max(0, Math.min(1, progressAt(key, t))) * f.M;
+            for (let j = 0; j < f.M; j++) {
+              const k = f.start + f.step * j; if (k < 0 || k >= N) continue;
+              const reached = Math.max(0, Math.min(1, done - j));
+              perBp[k] = Math.max(perBp[k], sg.fill ? 1 - reached : reached);
+            }
+          }
+          let any = false; const out = new Float64Array(nodes);
+          for (let i = 0; i < nodes; i++) { const k = Math.max(0, Math.min(N - 1, Math.round(i * spacing / RISE))); out[i] = perBp[k]; if (out[i] > 0) any = true; }
+          return any ? out : undefined;
+        };
+      }
       el.clearance = () => {
         const st = ropeAt(el, nowT()), out: { center: KVec3; radius: number }[] = [], every = Math.max(1, Math.round(30 / spacing));
         for (let i = 0; i < nodes; i += every) out.push({ center: [st.nodes[3 * i] * scale, st.nodes[3 * i + 1] * scale, st.nodes[3 * i + 2] * scale], radius: (fibre ? 90 : single ? 10 : 16) * scale });
