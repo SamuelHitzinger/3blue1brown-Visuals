@@ -18,6 +18,8 @@ beside them.
 - **Continuity.** A scene is one continuously evaluated system; use several camera shots *inside* a scene to
   show the same process from different framings (cuts keep the state). Between scenes, say exactly what
   carries over (which entities, in which state). Never reset what the previous scene established.
+- **Self-consistency.** Event times must follow from the plan's own numbers: compute them (periods, beat
+  times, distances ÷ speeds) before writing the events, and make assertions agree with both.
 - **Truthfulness.** Claims are facts the film shows; give their basis (textbook result, derivation, a named
   source). Prefer exact relationships (equations, measured quantities, real structures) over vague motion.
   When the film compresses time or exaggerates scale, say so in the scene purpose.

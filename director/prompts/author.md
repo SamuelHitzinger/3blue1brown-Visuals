@@ -30,7 +30,12 @@ describes a finite timeline; every frame is a pure function of time.
   Readouts that must survive camera moves go in screen space and are pinned to a corner. No banners,
   paragraphs or multi-line captions: the film is labels-only. A modelling caveat (time compressed, scale
   exaggerated) is at most a 2–4 word tag in a corner, away from the action ("time compressed").
-- **Truth.** Use the plan's numbers and equations exactly. Do not invent API: if unsure, call `docs`.
+- **Truth.** Use the plan's numbers and equations exactly. Do not invent API: if unsure, call `docs`. Before
+  writing, check that the plan's formulas actually produce its events at the planned times (e.g. a beat period
+  matching the planned transfer time). If they contradict each other, make them consistent without showing
+  anything false: prefer adjusting a free parameter (coupling strength, speed, scale) so the planned events
+  happen when planned; otherwise retime the events and labels to what the formulas produce — and `dispute` any
+  assertion that encoded the contradiction, explaining the inconsistency.
 - **Molecular material.** Build DNA with `st.dna(..., { dynamic })` and drive it with holds, routes, trims,
   fills and docking: strands then keep their material and contacts are real (the host checks atom contact and
   rope integrity). Hand-made bead strands or point clouds cannot pass those checks.
