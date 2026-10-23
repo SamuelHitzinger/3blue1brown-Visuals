@@ -37,7 +37,7 @@ export async function planFilm(input: { llm: Llm; request: FilmRequest; library:
             for (const st of s.structures ?? []) if (!ids.has(st.id)) throw new Error(`Scene ${s.id}: structure id "${st.id}" is not in the library. Use structure_library / fetch_structure and use the returned asset id.`);
           }
           plan = p; return { text: 'Plan accepted.', terminate: true };
-        } catch (error) { return { text: `Invalid plan: ${(error as Error).message}`, error: true }; }
+        } catch (error) { input.onEvent?.({ type: 'plan-invalid', message: (error as Error).message }); return { text: `Invalid plan: ${(error as Error).message}`, error: true }; }
       } },
   ];
   const system = `${await readFile(new URL('../prompts/planner.md', import.meta.url), 'utf8')}\n\n${PLAN_CONTRACT}`;

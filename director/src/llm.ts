@@ -99,6 +99,7 @@ export class PiLlm implements Llm {
           await runtime.getAuth(this.config.provider, { minOAuthValidityMs: Math.max(0, remaining) + 60_000, signal: task.signal }).catch(() => undefined);
           attempt--; continue;
         }
+        if (process.env.FILM_DEBUG) console.error(`[llm] attempt ${attempt} failed: ${failure.code} ${failure.message}${error instanceof Error && !(error instanceof LlmError) ? ` (${error.message.slice(0, 300)})` : ""}`);
         if (!failure.retryable || attempt >= 3) throw failure;
         await new Promise(ok => setTimeout(ok, 2000 * 2 ** (attempt - 1)));
       }
@@ -140,6 +141,7 @@ export class PiLlm implements Llm {
     signal.addEventListener('abort', abort, { once: true });
     try {
       session.subscribe(event => {
+        if (process.env.FILM_DEBUG && !['message_update', 'tool_execution_update'].includes(event.type)) console.error(`[llm:event] ${new Date().toISOString().slice(11, 19)} ${event.type}${'toolName' in event ? ` ${(event as { toolName?: string }).toolName}` : ''}`);
         if (event.type === 'turn_end' && event.message.role === 'assistant') {
           const m = event.message;
           const info: TurnInfo = { index: turns.length + 1, inputTokens: m.usage.input, outputTokens: m.usage.output,

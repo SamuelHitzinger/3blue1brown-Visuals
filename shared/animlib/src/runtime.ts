@@ -121,6 +121,91 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
   const timeHandle = Object.freeze({ time: true as const, [Symbol.toPrimitive]() { throw new Error("Read s.time through a binding"); } });
   let building = true;
   let cursor = 0;
+  // Concurrent scheduling (parallel / at / stagger): `horizon` is the latest authored time; `scheduled` turns on the
+  // chronological normalization pass (single-lane scenes keep their exact authored from-states).
+  let horizon = 0, scheduled = false;
+  const marks = new Map<string, number>();
+  const advance = (to: number) => { cursor = to; if (cursor > horizon) horizon = cursor; if (cursor > 86400) throw new Error("Scene duration limit exceeded (24 hours)"); };
+  // Raw inputs that depend on the state at a track's start; re-resolved chronologically when scheduled.
+  const rawRotations = new Map<number, { id: string; target: Vec3 }>();
+  const rawCameraPaths = new Map<number, AnimationAction & { fromCurrent?: boolean }>();
+  const CAMERA_FIELDS = ['target', 'yaw', 'pitch', 'distance', 'height', 'perspective'] as const;
+  const resolveCameraPath = (raw: AnimationAction & { fromCurrent?: boolean }, now: CameraState | undefined): AnimationAction => {
+    if (!now || !Array.isArray(raw.path) || raw.path.length < 1 || raw.path.length > 64) throw new Error('camera.path requires 1–64 keys');
+    let previous: Record<string, unknown> = Object.fromEntries(CAMERA_FIELDS.map(f => [f, clone(now[f])]));
+    const keys = [...(raw.fromCurrent === false ? [] : [{ ...previous }]), ...raw.path].map(key => {
+      if (!key || typeof key !== 'object') throw new Error('camera.path keys must be objects');
+      const extra = Object.keys(key).filter(k => k !== 'at' && !(CAMERA_FIELDS as readonly string[]).includes(k));
+      if (extra.length) throw new Error(`Unknown camera.path key field: ${extra[0]}`);
+      const { at, ...fieldsOnly } = clone(key) as import('./types.js').CameraPathKey;
+      previous = { ...previous, ...fieldsOnly }; if (key.target) previous.target = vector(key.target as number[]);
+      return { ...previous, ...(at !== undefined ? { at } : {}) } as import('./types.js').CameraPathKey;
+    });
+    if (keys.length < 2) throw new Error('camera.path needs at least two keys (including the current camera)');
+    keys.forEach((key, i) => { key.at = i === 0 ? 0 : i === keys.length - 1 ? 1 : key.at ?? i / (keys.length - 1); });
+    const last = keys.at(-1)!;
+    const { fromCurrent: _fromCurrent, ...resolved } = raw;
+    return { ...resolved, path: keys, properties: Object.fromEntries(CAMERA_FIELDS.map(f => [f, clone(last[f])])) as Partial<CameraState> };
+  };
+  /** Applies an action's end state to an element state (the same rules play() uses while authoring). */
+  const applyEnd = (e: ElementState, action: AnimationAction) => {
+    if (action.type === 'morph') { e.geometry = clone(action.geometry!); return; }
+    if (action.type === 'numbers') { e.geometry = { ...e.geometry, numbers: { ...e.geometry.numbers, ...clone(action.values ?? {}) } }; return; }
+    const { progress, ...rest } = clone(action.properties ?? {}) as Partial<ElementState> & { progress?: Record<string, number> };
+    if (progress !== undefined) e.geometry = { ...e.geometry, progress: { ...e.geometry.progress, ...progress } };
+    Object.assign(e, rest);
+  };
+  /** Write channels of an action: properties, with atom progress per named control and geometry for morphs/counters. */
+  const channels = (action: AnimationAction): string[] => action.type === 'morph' || action.type === 'numbers' ? ['geometry']
+    : Object.entries(action.properties ?? {}).flatMap(([k, v]) => k === 'progress' && v && typeof v === 'object' ? Object.keys(v).map(n => `progress.${n}`) : [k]);
+  /**
+   * Concurrent schedules are authored out of time order. Re-derive every track's starting state from the
+   * timeline itself: process tracks by start time, carry each element's (and camera's) state forward, reject
+   * overlapping writes to one channel, and re-resolve inputs that depend on the start state (shortest
+   * rotations, camera paths starting from the current camera).
+   */
+  const normalizeSchedule = () => {
+    const births = new Map<string, { time: number; state: ElementState }>();
+    for (const e of initial) births.set(e.id, { time: 0, state: clone(e) });
+    for (const event of [...lifecycle].sort((a, b) => a.time - b.time)) if (event.type === 'add') for (const e of event.elements ?? []) if (!births.has(e.id)) births.set(e.id, { time: event.time, state: clone(e) });
+    const current = new Map<string, ElementState>(), ends = new Map<string, { end: number; start: number }>();
+    const cameras = new Map<string, CameraState>([['', clone(camera)], ...[...views].map(([id, view]) => [id, clone(view.camera)] as [string, CameraState])]);
+    const order = tracks.map((track, index) => ({ track, index })).sort((a, b) => a.track.start - b.track.start || a.index - b.index);
+    const claim = (key: string, track: CompiledScene["tracks"][number]) => {
+      const prior = ends.get(key);
+      if (prior && track.start < prior.end - 1e-9 && !(track.duration === 0 && prior.start === track.start)) throw new Error(`Conflicting animations for ${key}: one runs ${prior.start.toFixed(2)}–${prior.end.toFixed(2)} s, another starts at ${track.start.toFixed(2)} s`);
+      ends.set(key, { start: track.start, end: track.start + track.duration });
+    };
+    for (const { track, index } of order) {
+      const action = track.action;
+      if (action.type === 'camera') {
+        const view = action.view ?? '', cam = cameras.get(view)!;
+        for (const key of Object.keys(action.properties ?? {})) claim(`@camera:${view}/${key}`, track);
+        const raw = rawCameraPaths.get(index);
+        if (raw) track.action = clone(resolveCameraPath(raw, cam));
+        track.cameraFrom = clone(cam);
+        cameras.set(view, { ...cam, ...clone(track.action.properties ?? {}) } as CameraState);
+        continue;
+      }
+      for (const id of action.ids) {
+        const birth = births.get(id);
+        if (!birth) throw new Error(`Element ${id} is animated but never created`);
+        if (track.start < birth.time - 1e-9) throw new Error(`${id} is animated at ${track.start.toFixed(2)} s, before it is created at ${birth.time.toFixed(2)} s`);
+        const state = current.get(id) ?? clone(birth.state);
+        current.set(id, state);
+        for (const channel of channels(action)) claim(`${id}/${channel}`, track);
+        const raw = rawRotations.get(index);
+        if (raw && raw.id === id) {
+          const turn = (to: number, from: number) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from));
+          track.action = { ...track.action, properties: { ...track.action.properties, rotation: raw.target.map((v, i) => turn(v, state.rotation[i])) as Vec3 } };
+        }
+        const from = clone(state);
+        if (track.action.fromOpacity !== undefined) from.opacity = track.action.fromOpacity;
+        track.from[id] = from;
+        applyEnd(state, track.action);
+      }
+    }
+  };
   let exiting: ElementHandle | undefined;
 
   const descendants = (id: string, path = new Set<string>()): string[] => {
@@ -519,6 +604,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     play: (actionList, timing) => {
       const duration = finite(timing.duration, "duration");
       if (duration < 0) throw new Error("Animation duration must be nonnegative");
+      const shortestRaw = new Map<AnimationAction, { id: string; target: Vec3 }>();
       const actions = (Array.isArray(actionList) ? actionList : [actionList]).map(action => {
         if (!action?.shortest) return action;
         // Replace the target with the equivalent angle nearest the current one.
@@ -526,31 +612,19 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
         const current = states.get(action.ids[0])?.rotation;
         if (!target || !current || action.ids.length !== 1) return rest;
         const turn = (to: number, from: number) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from));
-        return { ...rest, properties: { ...action.properties, rotation: target.map((v, i) => turn(v, current[i])) as Vec3 } };
+        const resolved = { ...rest, properties: { ...action.properties, rotation: target.map((v, i) => turn(v, current[i])) as Vec3 } };
+        shortestRaw.set(resolved, { id: action.ids[0], target: [...target] as Vec3 });
+        return resolved;
       });
       const writes = new Set<string>();
+      const cameraRaw = new Map<number, AnimationAction & { fromCurrent?: boolean }>();
       for (const [index, action] of actions.entries()) if (action?.type === 'camera' && (action as { path?: unknown }).path) {
         // Resolve omitted key fields and timing against the camera at this play() call.
         const raw = action as AnimationAction & { fromCurrent?: boolean };
-        const now = raw.view ? viewCameras.get(raw.view) : cameraNow;
-        if (!now || !Array.isArray(raw.path) || raw.path.length < 1 || raw.path.length > 64) throw new Error('camera.path requires 1–64 keys');
-        const fields = ['target', 'yaw', 'pitch', 'distance', 'height', 'perspective'] as const;
-        let previous: Record<string, unknown> = Object.fromEntries(fields.map(f => [f, clone(now[f])]));
-        const keys = [...(raw.fromCurrent === false ? [] : [{ ...previous }]), ...raw.path].map(key => {
-          if (!key || typeof key !== 'object') throw new Error('camera.path keys must be objects');
-          const extra = Object.keys(key).filter(k => k !== 'at' && !(fields as readonly string[]).includes(k));
-          if (extra.length) throw new Error(`Unknown camera.path key field: ${extra[0]}`);
-          const { at, ...fieldsOnly } = clone(key) as import('./types.js').CameraPathKey;
-          previous = { ...previous, ...fieldsOnly }; if (key.target) previous.target = vector(key.target as number[]);
-          return { ...previous, ...(at !== undefined ? { at } : {}) } as import('./types.js').CameraPathKey;
-        });
-        if (keys.length < 2) throw new Error('camera.path needs at least two keys (including the current camera)');
-        keys.forEach((key, i) => { key.at = i === 0 ? 0 : i === keys.length - 1 ? 1 : key.at ?? i / (keys.length - 1); });
-        const last = keys.at(-1)!;
-        const { fromCurrent: _fromCurrent, ...resolved } = raw;
-        actions[index] = { ...resolved, path: keys, properties: Object.fromEntries(fields.map(f => [f, clone(last[f])])) as Partial<CameraState> };
+        cameraRaw.set(index, clone(raw));
+        actions[index] = resolveCameraPath(raw, raw.view ? viewCameras.get(raw.view) : cameraNow);
       }
-      for (const action of actions) {
+      for (const [actionIndex, action] of actions.entries()) {
         if (action.type === "camera" && action.view !== undefined && !viewCameras.has(action.view)) throw new Error(`Unknown camera view: ${action.view}`);
         if(action.type==="morph")numericFormat(action.geometry?.numberFormat);
         if (tracks.length >= 10000) throw new Error("Animation track limit exceeded (10000)");
@@ -571,6 +645,9 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
         }
         tracks.push({ start: cursor, duration, ease: timing.ease ?? "smooth", action: clone(action), from,
           ...(action.type === "camera" ? { cameraFrom: clone(action.view ? viewCameras.get(action.view) : cameraNow) } : {}) });
+        const shortest = shortestRaw.get(action), path = cameraRaw.get(actionIndex);
+        if (shortest) rawRotations.set(tracks.length - 1, shortest);
+        if (path) rawCameraPaths.set(tracks.length - 1, path);
         if (action.type === "camera") {
           if (action.view) {
             if (!viewCameras.has(action.view)) throw new Error(`Unknown camera view: ${action.view}`);
@@ -597,10 +674,46 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
           }
         }
       }
-      cursor += duration;
-      if (cursor > 86400) throw new Error("Scene duration limit exceeded (24 hours)");
+      advance(cursor + duration);
     },
-    wait: seconds => { finite(seconds, "wait"); if (seconds < 0) throw new Error("Wait must be nonnegative"); cursor += seconds; if (cursor > 86400) throw new Error("Scene duration limit exceeded (24 hours)"); },
+    wait: seconds => { finite(seconds, "wait"); if (seconds < 0) throw new Error("Wait must be nonnegative"); advance(cursor + seconds); },
+    now: () => cursor,
+    parallel: (...lanes) => {
+      if (!building) throw new Error('s.parallel is only available while building');
+      if (!lanes.length || lanes.some(lane => typeof lane !== 'function')) throw new Error('s.parallel takes one or more lane functions: s.parallel(() => { ... }, () => { ... })');
+      scheduled = true;
+      const start = cursor; let end = start;
+      for (const lane of lanes) { cursor = start; lane(); end = Math.max(end, cursor); }
+      advance(end);
+    },
+    at: (when, fn) => {
+      if (!building) throw new Error('s.at is only available while building');
+      if (typeof fn !== 'function') throw new Error('s.at(when, fn) needs a function');
+      let time: number;
+      if (typeof when === 'number') time = finite(when, 's.at time');
+      else {
+        const name = typeof when === 'string' ? when : when?.mark, offset = typeof when === 'object' && when ? finite(when.offset ?? 0, 's.at offset') : 0;
+        if (typeof name !== 'string' || !marks.has(name)) throw new Error(`Unknown mark ${JSON.stringify(name)}: define it with s.mark(name) before s.at uses it${marks.size ? ` (marks: ${[...marks.keys()].join(', ')})` : ''}`);
+        time = marks.get(name)! + offset;
+      }
+      if (time < 0) throw new Error('s.at time must be >= 0');
+      scheduled = true;
+      const saved = cursor;
+      cursor = time;
+      try { fn(); if (cursor > horizon) horizon = cursor; } finally { cursor = saved; }
+    },
+    mark: name => {
+      if (typeof name !== 'string' || !/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(name)) throw new Error('Mark names start with a letter (letters, digits, _ or -)');
+      if (marks.has(name)) throw new Error(`Mark ${name} is already defined`);
+      marks.set(name, cursor);
+      return cursor;
+    },
+    stagger: (actionList, options) => {
+      if (!Array.isArray(actionList) || !actionList.length) throw new Error('s.stagger needs a nonempty array of actions');
+      const each = finite(options?.each, 'stagger each'), duration = finite(options?.duration, 'stagger duration');
+      if (each < 0 || duration < 0) throw new Error('stagger each and duration must be >= 0');
+      context.parallel(...actionList.map((action, i) => () => { if (i) context.wait(i * each); context.play(action, { duration, ease: options.ease }); }));
+    },
     keep: element => {
       if (Array.isArray(element)) { for (const item of handleList(element, "s.keep requires handles from this scene")) context.keep(item); return; }
       element = asHandle(element);
@@ -692,7 +805,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
   // Retained callbacks may calculate property values, but cannot mutate the builder.
   for (const key of Object.keys(context)) {
     const fn = (context as unknown as Record<string, unknown>)[key];
-    if (typeof fn === 'function' && !['nucleicTranslationCycle','nucleicTranscriptionCycle','nucleicSplice','nucleicThread','peptidePose','molecularBackboneGeometry','articulatedChainPose','dijkstra','nucleicDuplex','nucleicTranscript'].includes(key)) (context as unknown as Record<string, unknown>)[key] = (...args: unknown[]) => {
+    if (typeof fn === 'function' && !['now','nucleicTranslationCycle','nucleicTranscriptionCycle','nucleicSplice','nucleicThread','peptidePose','molecularBackboneGeometry','articulatedChainPose','dijkstra','nucleicDuplex','nucleicTranscript'].includes(key)) (context as unknown as Record<string, unknown>)[key] = (...args: unknown[]) => {
       if (!building) throw new Error('Scene building APIs cannot be called from reactive bindings');
       return fn(...args);
     };
@@ -709,13 +822,15 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     for (const id of contractIds(contract.remove)) if (states.has(id)) context.remove(handle(id));
   }
   building = false;
+  if (scheduled) normalizeSchedule();
   // A new object's first opacity animation declares its entrance. Hide it at
   // creation, not just when fadeIn starts, including during earlier waits or
   // movement tracks. Later reappearances must preserve the preceding visibility.
   const births = new Map(lifecycle.flatMap(event => event.type === "add"
     ? (event.elements ?? []).filter(e => !e.transient).map(e => [e.id, e] as const) : []));
   const opacityAnimated = new Set<string>();
-  for (const track of tracks) {
+  // Chronological, not authoring, order (identical for single-lane scenes).
+  for (const track of tracks.map((track, index) => ({ track, index })).sort((a, b) => a.track.start - b.track.start || a.index - b.index).map(x => x.track)) {
     if (track.action.type !== "animate" || !Object.hasOwn(track.action.properties ?? {}, "opacity")) continue;
     for (const id of track.action.ids) {
       if (opacityAnimated.has(id)) continue;
@@ -745,5 +860,5 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
   const reactiveBindings = callbacks.map((binding, i) => ({ target: binding.target, ...(binding.slot !== undefined ? { slot: binding.slot } : {}), controls: binding.controls, ...(binding.time ? { time: true as const } : {}), properties: initialUpdates[i].properties }));
   if (callbacks.length) installReactive?.(update);
   const lighting = options.lighting === undefined ? input.previous?.lighting : options.lighting;
-  return { options: { ...(lighting !== undefined ? { lighting: clone(lighting) } : {}), ...(sceneLook !== undefined ? { look: clone(sceneLook) } : {}), mode, end: options.end ?? "hold", orbit: options.orbit ?? mode === "3d", background: options.background === undefined ? input.palette?.background ?? "BLACK" : options.background, ...(options.audio ? { audio: options.audio } : {}) }, duration: cursor, controls, initial, camera, views: [...views.values()].filter(v => declaredViews.has(v.id) || [...initial, ...lifecycle.flatMap(event => event.elements ?? [])].some(e => e.view === v.id)), lifecycle, tracks, behaviors, bindings, ...(reactiveBindings.length ? { reactiveBindings } : {}), ...(callbacks.some(b => b.time) ? { reactiveTime: 0 } : {}) };
+  return { options: { ...(lighting !== undefined ? { lighting: clone(lighting) } : {}), ...(sceneLook !== undefined ? { look: clone(sceneLook) } : {}), mode, end: options.end ?? "hold", orbit: options.orbit ?? mode === "3d", background: options.background === undefined ? input.palette?.background ?? "BLACK" : options.background, ...(options.audio ? { audio: options.audio } : {}) }, duration: Math.max(cursor, horizon), controls, initial, camera, views: [...views.values()].filter(v => declaredViews.has(v.id) || [...initial, ...lifecycle.flatMap(event => event.elements ?? [])].some(e => e.view === v.id)), lifecycle, tracks, behaviors, bindings, ...(reactiveBindings.length ? { reactiveBindings } : {}), ...(callbacks.some(b => b.time) ? { reactiveTime: 0 } : {}) };
 }

@@ -47,8 +47,8 @@ export default scene({ mode: '2d', end: 'hold' }, s => {
 
 The cursor starts at 0. `s.play(actions, { duration, ease? })` runs all its
 actions together over `duration` and advances the cursor; `s.wait(seconds)`
-advances without changes. There are no explicit timestamps, nested schedules or
-per-action start times.
+advances without changes. Plays in sequence run one after another; for processes
+that overlap in time use lanes (below).
 
 ```js
 s.play(dot.fadeIn(), { duration: 0.5 });                          // 0–0.5
@@ -62,6 +62,28 @@ s.wait(0.5);                                                      // hold 1.5–
   `'overshoot'` (passes ~10% beyond, settles back). Every ease ends exactly on
   target. Overshoot affects only position, rotation, scale (never below 0) and
   `viewportOffset`; colors, opacity, strokes, morphs, counters and cameras settle.
+- Concurrent processes: `s.parallel(laneA, laneB, …)` runs each lane function from
+  the current time with its own cursor (`play`/`wait` inside a lane advance only
+  that lane); afterwards the cursor is at the latest lane end. `s.at(when, fn)` runs
+  `fn` with the cursor at an absolute time, a mark name, or `{ mark, offset }`, and
+  leaves the outer cursor unchanged. `s.mark(name)` names the current time (define
+  before use). `s.stagger(actions, { each, duration, ease })` starts actions `each`
+  seconds apart. `s.now()` reads the cursor. Every animation starts from the state
+  the timeline has at its start time, whatever order it was written in; two
+  animations of the same property of one element may not overlap in time (an
+  error names both), different properties may. The scene lasts until the latest
+  authored time. `molecularStage` (`st.play`, `st.wait`, labels, holds, routes)
+  shares this cursor, so stage motions work inside lanes too.
+
+```js
+const front = s.circle('front', {}), helper = s.circle('helper', { position: [-2, 2] });
+const dots = [0, 1, 2].map(i => s.circle(`dot-${i}`, { position: [i, -1], radius: 0.1 }));
+s.parallel(
+  () => s.play(front.moveTo([4, 0]), { duration: 6, ease: 'linear' }),     // the long process
+  () => { s.wait(1.5); s.play(helper.moveTo([1, 1]), { duration: 1 }); },   // an arrival during it
+  () => s.stagger(dots.map(d => d.fadeIn()), { each: 0.4, duration: 0.5 }),  // successive events
+);
+```
 - Durations/waits must be finite and ≥ 0; zero-duration plays are instant cuts.
   Two writes to the same property of the same object in one `play` are an error;
   different properties of one object may animate in parallel.

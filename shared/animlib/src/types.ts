@@ -608,6 +608,16 @@ export interface SceneContext {
   connect(target: ElementHandle, from: ElementHandle, to: ElementHandle, options?: { endpoints?: "center" | "surface" | "bounds"; offset?: number }): void;
   play(actions: AnimationAction | AnimationAction[], options: { duration: number; ease?: Ease }): void;
   wait(seconds: number): void;
+  /** The authoring cursor in scene seconds (inside a lane: that lane's cursor). */
+  now(): number;
+  /** Runs every lane from the current time with its own cursor; afterwards the cursor is at the latest lane end. */
+  parallel(...lanes: (() => void)[]): void;
+  /** Runs `fn` with the cursor at an absolute time, a mark, or `{ mark, offset }`; the outer cursor is unchanged. */
+  at(when: number | string | { mark: string; offset?: number }, fn: () => void): void;
+  /** Names the current time for later `s.at(name, ...)`; returns it. */
+  mark(name: string): number;
+  /** Starts the actions `each` seconds apart, each running `duration`; the cursor advances to the last end. */
+  stagger(actions: AnimationAction[], options: { each: number; duration: number; ease?: Ease }): void;
   keep(element: ElementHandle): void;
   remove(element: ElementHandle): void;
   view(id: string, options: ViewOptions, builder: (context: ViewContext) => void): void;

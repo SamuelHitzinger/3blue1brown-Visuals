@@ -19,7 +19,7 @@ const KIT_SECTIONS: Record<Kit, string[]> = {
 export interface Section { number: string; title: string; body: string }
 
 export function parseReference(markdown: string): Section[] {
-  const usable = markdown.split('<!-- host-only -->')[0];
+  const usable = markdown.replace(/\r\n?/g, '\n').split('<!-- host-only -->')[0];
   const sections: Section[] = [];
   let current: Section | undefined;
   for (const line of usable.split('\n')) {

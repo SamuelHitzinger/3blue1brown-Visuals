@@ -83,7 +83,11 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     const look = options.look === undefined ? LOOKS.navy : typeof options.look === 'string' ? (LOOKS[options.look] ?? options.look) : options.look;
     if (typeof s.look === 'function') s.look(look);
     const thermalDefaults = options.thermal === false ? null : { amplitude: 1.2, rotation: 0.03, frequency: 0.3, ...(options.thermal ?? {}) };
-    let clock = options.startTime ?? 0;
+    // One clock: the engine cursor when the engine exposes it (so s.parallel / s.at lanes and stage motions share
+    // time), else the stage's own clock advanced by st.play / st.wait.
+    let ownClock = options.startTime ?? 0;
+    const engineClock = typeof s.now === 'function';
+    const nowT = (): number => engineClock ? s.now() : ownClock;
     let crowdDone = options.crowd === false;
     const elements: Element[] = [];
     const byId = new Map<string, Element>();
@@ -173,10 +177,22 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       // Jitter-sharing parts have no engine thermal: their binding carries the shared rigid-body jitter itself.
       s.bind(el.handle, [s.time], (t: number) => { const p = el.jitterOf ? rendered(el, t) : evaluate(el, t); return { position: p.position, rotation: kit.qToEuler(p.rotation) }; });
     };
+    /** Drops every lazily built sampler and rope cache: an earlier-in-time motion was authored after later ones. */
+    const invalidate = () => { for (const e of elements) { for (const g of e.segments) delete g.sampler; e.rope?.cache.clear(); } };
+    /** Inserts by start time (authoring order may differ from time order inside concurrent lanes). */
+    const insertTimed = <T extends { start: number }>(list: T[], item: T): void => {
+      let i = list.length; while (i > 0 && list[i - 1].start > item.start) i--;
+      list.splice(i, 0, item);
+      if (i < list.length - 1) invalidate();
+    };
     const addSegment = (el: Element, seg: Segment) => {
-      const last = el.segments[el.segments.length - 1];
-      if (last && seg.start < last.start + last.duration - 1e-9) throw new Error(`${el.id} already has a motion running at t=${seg.start.toFixed(2)}s; give it one motion per play()`);
-      el.segments.push(seg); ensureBound(el);
+      let i = el.segments.length; while (i > 0 && el.segments[i - 1].start > seg.start) i--;
+      const prev = el.segments[i - 1], next = el.segments[i];
+      if (prev && seg.start < prev.start + prev.duration - 1e-9) throw new Error(`${el.id} already has a motion running at t=${seg.start.toFixed(2)}s; give it one motion at a time`);
+      if (next && next.start < seg.start + seg.duration - 1e-9) throw new Error(`${el.id} has a motion starting at t=${next.start.toFixed(2)}s, inside this one (t=${seg.start.toFixed(2)}–${(seg.start + seg.duration).toFixed(2)}s)`);
+      el.segments.splice(i, 0, seg);
+      if (i < el.segments.length - 1) invalidate();
+      ensureBound(el);
     };
     const holdWorld = (el: Element, at: number) => addSegment(el, { start: at, duration: 0, frame: null, make: from => () => from });
 
@@ -195,7 +211,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const handle = atomsFn(id, descriptor);
       const el: Element = { id, kind, handle, euler: rotation, base: { position, rotation: kit.qFromEuler(rotation) }, radius, segments: [], bound: false, progress: { ...(props.progress ?? {}) }, sites: {}, clearance: () => [], api: null as any, ...(props.thermal && !props.instances ? { thermal: props.thermal } : {}), ...extra };
       for (const [name, site] of Object.entries((o.sites ?? {}) as Record<string, any>)) el.sites[name] = { position: kit.scale(vec(site.position, `${id}.sites.${name}.position`), scale), normal: kit.normalize(vec(site.normal ?? [0, 1, 0], `${id}.sites.${name}.normal`)), ...(site.up ? { up: vec(site.up, `${id}.sites.${name}.up`) } : {}) };
-      if (!extra.clearance) el.clearance = () => { const p = evaluate(el, clock).position; return [{ center: p, radius: radius * scale }]; };
+      if (!extra.clearance) el.clearance = () => { const p = evaluate(el, nowT()).position; return [{ center: p, radius: radius * scale }]; };
       el.api = makeApi(el);
       elements.push(el); byId.set(id, el);
       return el;
@@ -325,11 +341,11 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const api: MolecularHandle = {
         id: el.id, kind: el.kind, element: el.handle,
         /** World pose at time t (default: now) — position and engine Euler rotation. */
-        pose: (t?: number) => { const p = evaluate(el, t ?? clock); return { position: p.position, rotation: kit.qToEuler(p.rotation) }; },
+        pose: (t?: number) => { const p = evaluate(el, t ?? nowT()); return { position: p.position, rotation: kit.qToEuler(p.rotation) }; },
         /** World position of a local point given in Å. */
-        point: (local: KVec3, t?: number) => { const p = evaluate(el, t ?? clock); return kit.add(p.position, kit.qRotate(p.rotation, kit.scale(vec(local, 'point'), scale))); },
+        point: (local: KVec3, t?: number) => { const p = evaluate(el, t ?? nowT()); return kit.add(p.position, kit.qRotate(p.rotation, kit.scale(vec(local, 'point'), scale))); },
         /** World position and normal of a site (name or spec). */
-        site: (spec: any, t?: number) => worldSite(el, siteOf(el, spec), t ?? clock),
+        site: (spec: any, t?: number) => worldSite(el, siteOf(el, spec), t ?? nowT()),
         approach: (target: any, o: AnyRecord = {}) => motion(el, (start, duration) => {
           if (Array.isArray(target)) {
             const to = vec(target, 'approach target');
@@ -398,7 +414,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         api.open = (value = 1, key = 'opening') => api.progress({ [key]: value });
         api.close = (key = 'opening') => api.progress({ [key]: 0 });
         api.invade = (value = 1) => api.progress({ invasion: value });
-        api.anchor = (bp: number, groove: 'major' | 'minor' = 'major', t?: number) => worldSite(el, dnaSite(el, bp, groove, 0), t ?? clock).position;
+        api.anchor = (bp: number, groove: 'major' | 'minor' = 'major', t?: number) => worldSite(el, dnaSite(el, bp, groove, 0), t ?? nowT()).position;
         // Progress actions played through st.play are logged (start, duration, ease), so the front is known at any time.
         const initial = { ...el.progress }, progressAction = api.progress;
         const drive = (kind: string, value: number, key: string) => {
@@ -408,8 +424,9 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         api.fill = (value = 1, key = 'synthesis') => drive('fill', value, key);
         api.trim = (value = 1, key = 'resection') => drive('trim', value, key);
         api.progress = (values: Record<string, number>) => {
-          const action = progressAction(values), to = { ...el.progress };
-          if (action && typeof action === 'object') progressLog.set(action, (start, timing) => el.dna?.log.push({ start, duration: timing.duration, ease: timing.ease ?? 'smooth', to }));
+          // Only the keys this action drives: other keys keep whatever their own (possibly concurrent) tracks say.
+          const action = progressAction(values), to = { ...values };
+          if (action && typeof action === 'object') progressLog.set(action, (start, timing) => { if (el.dna) insertTimed(el.dna.log, { start, duration: timing.duration, ease: timing.ease ?? 'smooth', to }); });
           return action;
         };
         const progressAt = (key: string, t: number) => {
@@ -430,7 +447,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           const bp = r.start + r.step * rank, f = d.frames, k0 = Math.floor(bp), k1 = Math.min(d.count - 1, k0 + 1), u = bp - k0;
           const local = kit.lerp([f.position[3 * k0], f.position[3 * k0 + 1], f.position[3 * k0 + 2]], [f.position[3 * k1], f.position[3 * k1 + 1], f.position[3 * k1 + 2]], u);
           // Groove normal and tangent interpolated at the fractional base pair, so riders never jump between pairs.
-          const a = dnaSite(el, k0, 'major', 0), b = dnaSite(el, k1, 'major', 0), pose = isRope(el) ? ropeFrame(el, local[0] * scale, t ?? clock) : evaluate(el, t ?? clock);
+          const a = dnaSite(el, k0, 'major', 0), b = dnaSite(el, k1, 'major', 0), pose = isRope(el) ? ropeFrame(el, local[0] * scale, t ?? nowT()) : evaluate(el, t ?? nowT());
           const normal = kit.normalize(kit.lerp(a.normal, b.normal, u), a.normal), up = kit.normalize(kit.lerp(a.up!, b.up!, u), a.up!);
           return { position: kit.add(pose.position, kit.qRotate(pose.rotation, kit.scale(local, scale))), normal: kit.qRotate(pose.rotation, normal), tangent: kit.qRotate(pose.rotation, kit.scale(up, r.step)), basePair: bp };
         };
@@ -449,7 +466,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           let births: number[] | undefined;
           const birthTimes = () => {
             if (births) return births;
-            const end = Math.max(...el.dna!.log.map(e => e.start + e.duration), clock), out: number[] = new Array(count).fill(Infinity);
+            const end = Math.max(...el.dna!.log.map(e => e.start + e.duration), nowT()), out: number[] = new Array(count).fill(Infinity);
             let k = 0;
             for (let t = 0; t <= end + 1e-9 && k < count; t += 1 / 60) {
               const p = progressAt(key, t);
@@ -519,27 +536,27 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           const tgt = ropeTarget(target, `${el.id}.hold`), pin: RopePinState = { param: paramOf(bp), target: tgt.target, tangent: o.tangent === false ? undefined : tgt.tangent, ramps: [], weight: () => 0, source: target };
           pin.weight = t => rampWeight(0, pin.ramps, t) * (o.strength ?? 1);
           r.pins.push(pin);
-          return { __molecularMotion: true, element: `${el.id}#hold${holds++}`, register: (start: number, duration: number) => { pin.ramps.push({ start, duration, to: 1 }); r.cache.clear(); } };
+          return { __molecularMotion: true, element: `${el.id}#hold${holds++}`, register: (start: number, duration: number) => { insertTimed(pin.ramps, { start, duration, to: 1 }); r.cache.clear(); } };
         };
         /** Motion: material from..to stretches to `factor` × its rest length (ssDNA in a RAD51 filament: 1.5). */
         api.stretch = (from: number, to: number, factor: number) => {
           if (!(factor > 0.2 && factor < 5)) throw new Error(`${el.id}.stretch factor must be in (0.2, 5)`);
           const entry = { from: paramOf(Math.min(from, to)), to: paramOf(Math.max(from, to)), ramps: [] as { start: number; duration: number; to: number }[] };
           r.stretches.push(entry);
-          return { __molecularMotion: true, element: `${el.id}#stretch${holds++}`, register: (start: number, duration: number) => { entry.ramps.push({ start, duration, to: factor }); r.cache.clear(); } };
+          return { __molecularMotion: true, element: `${el.id}#stretch${holds++}`, register: (start: number, duration: number) => { insertTimed(entry.ramps, { start, duration, to: factor }); r.cache.clear(); } };
         };
         /** Motion: the hold that grips base pair `from` slides to grip `to` instead (material runs through the hold). */
         api.slide = (from: number, to: number) => {
           const param = paramOf(from), pins = r.pins.filter(pin => Math.abs(pin.param - param) < 1e-6);
           if (!pins.length) throw new Error(`${el.id}.slide(${from}): nothing holds that base pair`);
           const toParam = paramOf(to);
-          return { __molecularMotion: true, element: `${el.id}#slide${holds++}`, register: (start: number, duration: number) => { for (const pin of pins) (pin.slides ??= []).push({ start, duration, to: toParam }); r.cache.clear(); } };
+          return { __molecularMotion: true, element: `${el.id}#slide${holds++}`, register: (start: number, duration: number) => { for (const pin of pins) insertTimed(pin.slides ??= [], { start, duration, to: toParam }); r.cache.clear(); } };
         };
         /** Motion: let go of the route that starts at base pair `from`. */
         api.unroute = (from: number) => {
           const param = paramOf(from), routes = r.routes.filter(route => Math.abs(route.from - param) < 1e-6);
           if (!routes.length) throw new Error(`${el.id}.unroute(${from}): no route starts at that base pair`);
-          return { __molecularMotion: true, element: `${el.id}#unroute${holds++}`, register: (start: number, duration: number) => { for (const route of routes) (route as any).ramps.push({ start, duration, to: 0 }); r.cache.clear(); } };
+          return { __molecularMotion: true, element: `${el.id}#unroute${holds++}`, register: (start: number, duration: number) => { for (const route of routes) insertTimed((route as any).ramps, { start, duration, to: 0 }); r.cache.clear(); } };
         };
         /** Motion: let go of every hold at `bp` (the material relaxes back to the free rope). */
         api.free = (bp: number, target?: any) => {
@@ -548,7 +565,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           const same = (a: any, b: any) => a === b || (a && b && typeof a === 'object' && typeof b === 'object' && ((a.id !== undefined && a.id === b.id) || (a.of !== undefined && a.of === b.of) || (a.dna !== undefined && a.dna === b.dna) || JSON.stringify(a) === JSON.stringify(b)));
           const param = paramOf(bp), pins = r.pins.filter(pin => (Math.abs(pin.param - param) < 1e-6 || Math.abs((pin.slides?.at(-1)?.to ?? NaN) - param) < 1e-6) && (target === undefined || same(pin.source, target)));
           if (!pins.length) throw new Error(`${el.id}.free(${bp}): nothing holds that base pair`);
-          return { __molecularMotion: true, element: `${el.id}#free${holds++}`, register: (start: number, duration: number) => { for (const pin of pins) pin.ramps.push({ start, duration, to: 0 }); r.cache.clear(); } };
+          return { __molecularMotion: true, element: `${el.id}#free${holds++}`, register: (start: number, duration: number) => { for (const pin of pins) insertTimed(pin.ramps, { start, duration, to: 0 }); r.cache.clear(); } };
         };
         /** Motion: base pairs from..to are laid along a path: world points, or { of: handle, path: [[x,y,z] Å local] } that moves with it. */
         api.route = (from: number, to: number, path: any) => {
@@ -571,9 +588,9 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           else if (path && typeof path === 'object' && !Array.isArray(path) && path.wrap !== undefined) {
             // { wrap: handle, radius (Å), arc (rad, default π) }: the stretch hugs the protein on the side facing the strand.
             const owner = resolve(path.wrap), radius = path.radius ?? owner.radius * 0.8, arc = path.arc ?? Math.PI;
-            const st0 = ropeAt(el, clock), mid = (paramOf(from) + paramOf(to)) / 2, n0 = r.nodes;
+            const st0 = ropeAt(el, nowT()), mid = (paramOf(from) + paramOf(to)) / 2, n0 = r.nodes;
             const P = ropeKit!.spline(st0.nodes, n0, mid), Tn = kit.normalize(kit.sub(ropeKit!.spline(st0.nodes, n0, mid + 0.5), ropeKit!.spline(st0.nodes, n0, mid - 0.5)), [1, 0, 0]);
-            const q = rendered(owner, clock), c = kit.scale(q.position, 1 / scale);
+            const q = rendered(owner, nowT()), c = kit.scale(q.position, 1 / scale);
             let D = kit.sub(P, c); D = kit.normalize(kit.sub(D, kit.scale(Tn, kit.dot(D, Tn))), kit.perpendicular(Tn));
             const m = 12, inv = kit.qConj(q.rotation), local: KVec3[] = [];
             for (let k = 0; k < m; k++) {
@@ -591,16 +608,16 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           }
           const ramps: { start: number; duration: number; to: number }[] = [];
           r.routes.push({ from: paramOf(from), to: paramOf(to), points, weight: t => rampWeight(0, ramps, t), ramps } as RopeRouteState);
-          return { __molecularMotion: true, element: `${el.id}#route${holds++}`, register: (start: number, duration: number) => { ramps.push({ start, duration, to: 1 }); r.cache.clear(); } };
+          return { __molecularMotion: true, element: `${el.id}#route${holds++}`, register: (start: number, duration: number) => { insertTimed(ramps, { start, duration, to: 1 }); r.cache.clear(); } };
         };
         /** World point of the rope material at `position` (base pair, or fraction along a chromatin fibre) at time t. */
-        api.pointAt = (position: number, t?: number) => { const x = r.xOf(position) * scale, f = ropeFrame(el, x, t ?? clock); return kit.add(f.position, kit.qRotate(f.rotation, [x, 0, 0])); };
+        api.pointAt = (position: number, t?: number) => { const x = r.xOf(position) * scale, f = ropeFrame(el, x, t ?? nowT()); return kit.add(f.position, kit.qRotate(f.rotation, [x, 0, 0])); };
         /** Solved centreline (world units) at time t, for diagnostics. */
-        api.centerline = (t?: number) => Array.from(ropeAt(el, t ?? clock).nodes, v => v * scale);
+        api.centerline = (t?: number) => Array.from(ropeAt(el, t ?? nowT()).nodes, v => v * scale);
       }
       if (el.kind === 'filament') {
         api.assemble = (to?: number) => api.progress({ assembled: to ?? el.filament!.spec.count });
-        api.subunit = (index: number, t?: number) => worldSite(el, filamentSite(el, index, 0), t ?? clock).position;
+        api.subunit = (index: number, t?: number) => worldSite(el, filamentSite(el, index, 0), t ?? nowT()).position;
       }
       return api;
     }
@@ -665,7 +682,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       }
       const core = created[0];
       // Parts ride the core and share its rendered jitter as one rigid body, so hinge pivots stay together.
-      for (const el of created.slice(1)) { el.jitterOf = core; addSegment(el, { start: clock, duration: 0, frame: core, make: from => () => from }); el.attachedTo = core; }
+      for (const el of created.slice(1)) { el.jitterOf = core; addSegment(el, { start: nowT(), duration: 0, frame: core, make: from => () => from }); el.attachedTo = core; }
       return out;
     };
     const blob = (id: string, o: AnyRecord = {}) => {
@@ -719,7 +736,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const thermal = thermalFor(id, { rotation: 0.15 }, o.thermal); if (thermal) props.thermal = thermal;
       const el = createElement(id, 'dna', props, o, 10, topology === 'duplex' ? { dna: { points: points!, mode, count: count!, phase: params.phase ?? 0, up: params.up, fills, log: [] } } : {});
       if (topology === 'duplex') el.clearance = () => {
-        const f = dnaFrames(el), out: { center: KVec3; radius: number }[] = [], step = Math.max(1, Math.round(30 / RISE)), p = evaluate(el, clock);
+        const f = dnaFrames(el), out: { center: KVec3; radius: number }[] = [], step = Math.max(1, Math.round(30 / RISE)), p = evaluate(el, nowT());
         for (let k = 0; k < count!; k += step) out.push({ center: kit.add(p.position, kit.qRotate(p.rotation, kit.scale([f.position[3 * k], f.position[3 * k + 1], f.position[3 * k + 2]], scale))), radius: 16 * scale });
         return out;
       };
@@ -737,7 +754,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           const curve = kit.polyline(axis, 'catmull-rom'), radius = arrangement === 'solenoid' ? 125 : 105;
           for (let sArc = 0; sArc <= curve.length + 1e-6; sArc += 50) { const P = [0, 0, 0], T = [0, 0, 0]; kit.pointAt(curve, sArc, P, T); local.push({ center: P as KVec3, radius }); }
         }
-        el.clearance = () => { const p = evaluate(el, clock); return local.map(c => ({ center: kit.add(p.position, kit.qRotate(p.rotation, kit.scale(c.center, scale))), radius: c.radius * scale })); };
+        el.clearance = () => { const p = evaluate(el, nowT()); return local.map(c => ({ center: kit.add(p.position, kit.qRotate(p.rotation, kit.scale(c.center, scale))), radius: c.radius * scale })); };
       }
       return el.api;
     };
@@ -758,7 +775,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         return dna(`${id}-${k}`, { basePairs: bp, path: [start, end], colors: o.colors, phase: (o.phase ?? 0) + 90 * k,
           dynamic: { ...(o.dynamic ?? {}), holds: [{ basePair: 0, target: inner, tangent: false }, ...((o.dynamic?.holds ?? []).filter((h: AnyRecord) => h.arm === k).map(({ arm: _a, ...h }: AnyRecord) => h))] } });
       });
-      return { arms, center: (t?: number) => holder ? evaluate(holder, t ?? clock).position : center };
+      return { arms, center: (t?: number) => holder ? evaluate(holder, t ?? nowT()).position : center };
     };
     /**
      * Dynamic duplex: atoms built once along a straight rest axis (local +X from bp 0); the engine bends them
@@ -810,7 +827,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       }
       for (const a of dyn.avoid ?? []) ropeState.avoid.push(resolve(a));
       el.clearance = () => {
-        const st = ropeAt(el, clock), out: { center: KVec3; radius: number }[] = [], every = Math.max(1, Math.round(30 / spacing));
+        const st = ropeAt(el, nowT()), out: { center: KVec3; radius: number }[] = [], every = Math.max(1, Math.round(30 / spacing));
         for (let i = 0; i < nodes; i += every) out.push({ center: [st.nodes[3 * i] * scale, st.nodes[3 * i + 1] * scale, st.nodes[3 * i + 2] * scale], radius: (fibre ? 90 : single ? 10 : 16) * scale });
         return out;
       };
@@ -862,14 +879,14 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const thermal = host ? undefined : thermalFor(id, { rotation: 0.2 }, o.instanced ? o.thermal ?? false : o.thermal); if (thermal) props.thermal = thermal;
       if (host) {
         if (o.instanced) throw new Error(`filament(${id}) on a rope cannot be instanced`);
-        props.axis = host.rope!.axis; props.centerline = Array.from(ropeAt(host, clock).nodes); props.warpRigid = 'subunit';
+        props.axis = host.rope!.axis; props.centerline = Array.from(ropeAt(host, nowT()).nodes); props.warpRigid = 'subunit';
       }
       // An assembled filament is tinted by its palette: a single `color` becomes a one-entry palette.
       if (!o.instanced && o.color !== undefined && params.palette === undefined) props.source.params.palette = [o.color];
       const el = createElement(id, 'filament', props, host ? { ...o, position: undefined, rotation: undefined } : o, (spec.radius + subunitRadius) * 1.1, { filament: { spec, subunitRadius }, ...(host ? { rideOn: host } : {}) });
       if (host) ensureBound(el);
       el.clearance = () => {
-        const p = evaluate(el, clock), curve = kit.polyline(axis, spec.curve ?? 'catmull-rom'), out: { center: KVec3; radius: number }[] = [];
+        const p = evaluate(el, nowT()), curve = kit.polyline(axis, spec.curve ?? 'catmull-rom'), out: { center: KVec3; radius: number }[] = [];
         const r = spec.radius + subunitRadius, step = Math.max(r, 20);
         for (let sArc = 0; sArc <= curve.length + 1e-6; sArc += step) { const P = [0, 0, 0], T = [0, 0, 0]; kit.pointAt(curve, sArc, P, T); out.push({ center: kit.add(p.position, kit.qRotate(p.rotation, kit.scale(P as KVec3, scale))), radius: r * 1.1 * scale }); }
         return out;
@@ -885,7 +902,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const el = createElement(id, 'membrane', props, o, shape === 'sphere' ? R + 25 : Math.hypot(size[0], size[1]) / 2);
       // Crowd clearance: the shell (sphere) or a slab of spheres over the sheet, at most ~440 of them.
       el.clearance = () => {
-        const p = evaluate(el, clock), out: { center: KVec3; radius: number }[] = [];
+        const p = evaluate(el, nowT()), out: { center: KVec3; radius: number }[] = [];
         // A membrane bounds a compartment: the crowd may fill either side, never the bilayer itself.
         if (shape === 'sphere') return [{ center: p.position, radius: R * scale, shell: ((params.thickness ?? 38) / 2 + 10) * scale }];
         const step = Math.max(60, Math.max(size[0], size[1]) / 20);
@@ -909,7 +926,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       if (o.from === undefined || o.to === undefined) throw new Error(`tether(${id}) needs { from, to }: handles, { of: handle, site } or world points`);
       const from = endpoint(o.from, 'from'), to = endpoint(o.to, 'to');
       const beadRadius = o.radius ?? 4;
-      const rest = kit.distance(from(clock), to(clock)) / scale, lengthA = o.length ?? rest * 1.25, length = lengthA * scale;
+      const rest = kit.distance(from(nowT()), to(nowT())) / scale, lengthA = o.length ?? rest * 1.25, length = lengthA * scale;
       // Default bead count keeps neighbouring beads touching along the slack length: a continuous chain.
       const beads = o.beads ?? Math.max(8, Math.min(400, Math.round(lengthA / (1.1 * beadRadius))));
       if (!(Number.isInteger(beads) && beads >= 2 && beads <= 400)) throw new Error(`tether(${id}) beads must be an integer in [2, 400]`);
@@ -936,7 +953,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       // Residue-sized beads (< 6 Å) are a small inline atom cluster; larger ones are blobs.
       const r = beadRadius * 0.45, source = beadRadius < 6 ? { atoms: [[r, r, r, 0], [-r, -r, r, 1], [-r, r, -r, 0], [r, -r, -r, 2], [0, 0, 0, 0]] }
         : generator('blob', { radius: beadRadius, seed: 1 + h % BLOB_VARIANTS, domains: 1, lumpiness: 0.25, elongation: 1, lods: false });
-      const props: AnyRecord = { source, colorBy: 'molecule', valueJitter: 0.1, ...(o.color ? { color: o.color } : {}), instances: { transforms: pose(clock), seeds } };
+      const props: AnyRecord = { source, colorBy: 'molecule', valueJitter: 0.1, ...(o.color ? { color: o.color } : {}), instances: { transforms: pose(nowT()), seeds } };
       const el = createElement(id, 'tether', props, { ...o, position: [0, 0, 0], rotation: [0, 0, 0] }, beadRadius);
       if (typeof s.bind !== 'function' || !s.time) throw new Error('st.tether needs s.bind and s.time');
       s.bind(el.handle, [s.time], (t: number) => ({ instances: { transforms: pose(t), seeds } }));
@@ -1016,11 +1033,17 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       if (o.for !== undefined && !engineTarget) throw new Error('st.label { for } must be a molecular handle or a scene element handle');
       const target = stageTarget ?? (engineTarget ? { handle: engineTarget, radius: o.radius ?? 30 } : undefined);
       if (typeof s.text !== 'function' || typeof s.bind !== 'function' || !s.time) throw new Error('st.label needs s.text, s.bind and s.time');
-      const previous = labels[labels.length - 1], start = previous && previous.end > clock - LABEL_FADE ? Math.max(clock, previous.start + LABEL_FADE) + LABEL_FADE : clock;
+      // Labels are kept in time order; this one goes after the last label that starts no later than now.
+      const t0 = nowT();
+      let at = labels.length; while (at > 0 && labels[at - 1].start > t0) at--;
+      const previous = labels[at - 1], following = labels[at];
+      const start = previous && previous.end > t0 - LABEL_FADE ? Math.max(t0, previous.start + LABEL_FADE) + LABEL_FADE : t0;
       // The previous label finishes fading out by the time this one starts fading in.
       if (previous && previous.end > start - LABEL_FADE) previous.end = Math.max(previous.start + LABEL_FADE, start - LABEL_FADE);
       const entry = { start, end: start + LABEL_FADE + (o.hold ?? 3) };
-      labels.push(entry);
+      // …and this one is gone before a later-in-time label (authored earlier in a concurrent lane) fades in.
+      if (following && entry.end > following.start - LABEL_FADE) entry.end = Math.max(entry.start + LABEL_FADE, following.start - LABEL_FADE);
+      labels.splice(at, 0, entry);
       const id = o.id ?? `label-${++labelCount}`;
       // World billboard drawn over the molecules, sized for the framing the stage knows (≈ 3% of the visible height),
       // else for its referent; it rides beside the referent through an engine attachment.
@@ -1030,7 +1053,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       if (target) s.attach(handle, target.handle, { offset: [dx * gap * 1.6, dy * gap, 0] });
       const ramp = (x: number) => Math.max(0, Math.min(1, x / LABEL_FADE));
       s.bind(handle, [s.time], (t: number) => ({ opacity: Math.min(ramp(t - entry.start), ramp(entry.end + LABEL_FADE - t)) }));
-      return { id, element: handle, __stageLabel: true, hide: () => { entry.end = Math.max(entry.start + LABEL_FADE, Math.min(entry.end, clock)); } };
+      return { id, element: handle, __stageLabel: true, hide: () => { entry.end = Math.max(entry.start + LABEL_FADE, Math.min(entry.end, nowT())); } };
     };
 
     // ---------------- time ----------------
@@ -1041,16 +1064,16 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const list = Array.isArray(items) ? items : [items];
       const engine: any[] = [], motions: any[] = [];
       for (const item of list) if (!(item && item.__stageLabel)) (item && item.__molecularMotion ? motions : engine).push(item);
-      for (const item of engine) { progressLog.get(item)?.(clock, timing); progressLog.delete(item); }
+      for (const item of engine) { progressLog.get(item)?.(nowT(), timing); progressLog.delete(item); }
       const seen = new Set<string>();
-      for (const m of motions) { if (seen.has(m.element)) throw new Error(`${m.element} has two motions in one play()`); seen.add(m.element); m.register(clock, timing.duration); }
+      for (const m of motions) { if (seen.has(m.element)) throw new Error(`${m.element} has two motions in one play()`); seen.add(m.element); m.register(nowT(), timing.duration); }
       if (engine.length) s.play(engine, timing); else s.wait(timing.duration);
-      clock += timing.duration;
+      if (!engineClock) ownClock += timing.duration;
     };
-    const wait = (seconds: number) => { advanceGuard(); s.wait(seconds); clock += seconds; };
+    const wait = (seconds: number) => { advanceGuard(); s.wait(seconds); if (!engineClock) ownClock += seconds; };
 
     // ---------------- camera ----------------
-    const cameraTarget = (target: any): KVec3 => Array.isArray(target) ? vec(target, 'camera target') : evaluate(resolve(target), clock).position;
+    const cameraTarget = (target: any): KVec3 => Array.isArray(target) ? vec(target, 'camera target') : evaluate(resolve(target), nowT()).position;
     // The engine frames by visible height at the target; distance only sets perspective. The stage couples them
     // through one ~20° lens so a distance alone zooms, and a height alone keeps natural perspective.
     // Framing the stage knows (initial camera, st.camera.focus); labels size themselves from it.
@@ -1071,10 +1094,10 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     return {
       scale, look, seed,
       structure, domains, blob, dna, chromatin, filament, membrane, tether, crowd, label, play, wait, camera, junctionArms,
-      /** Stage clock in scene seconds (advanced by st.play / st.wait). */
-      now: () => clock,
-      /** Re-align the stage clock if the scene cursor was advanced outside the stage. */
-      sync: (seconds: number) => { if (!(seconds >= clock)) throw new Error('st.sync can only move the clock forward'); clock = seconds; },
+      /** Stage nowT() in scene seconds (advanced by st.play / st.wait). */
+      now: () => nowT(),
+      /** Re-align the stage nowT() if the scene cursor was advanced outside the stage. */
+      sync: (seconds: number) => { if (engineClock) return; if (!(seconds >= ownClock)) throw new Error('st.sync can only move the nowT() forward'); ownClock = seconds; },
       get: (id: string) => byId.get(id)?.api,
       /** Sampled world poses of an element (diagnostics / keyframe export). */
       sample: (handle: any, t: number) => { const p = evaluate(resolve(handle), t); return { position: p.position, rotation: kit.qToEuler(p.rotation) }; },

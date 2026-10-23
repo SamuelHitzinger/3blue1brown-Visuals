@@ -1,10 +1,11 @@
 // Exemplar (molecular kit): several processes run at once on one shared, flexible DNA.
-// A protein (MRN) holds the broken end; Exo1 rides the resection front while the front runs left; released
-// nucleotides fly off; RPA molecules arrive one after another behind the front and only then does the freed
-// single strand wrap each of them; the duplex writhes throughout and a crowd fills the background.
+// A protein (MRN) holds the broken end; Exo1 rides the resection front while the front runs left in one
+// continuous process; released nucleotides fly off; RPA molecules arrive on their own schedule (parallel lanes)
+// as the front passes their stretch, and only then does the freed single strand wrap each of them; the duplex
+// writhes throughout, the camera follows the front, and a crowd fills the background.
 // Patterns: molecularStage (look, crowd, thermal motion), real structures by asset id + chain ids, dynamic DNA
-// (hold / route / trim / carry), arrivals scheduled against the process they depend on (binding follows
-// arrival), labels with `hold`, and long linear plays for continuous processes.
+// (hold / route / trim / carry), s.parallel lanes for concurrent processes (one long process + arrivals timed
+// against it), labels with `hold`.
 export default scene({ mode: '3d', orbit: false }, s => {
   const st = molecularStage(s, {
     camera: { target: [-5, 3, 0], distance: 140, yaw: 0, pitch: 0.04 },
@@ -23,18 +24,18 @@ export default scene({ mode: '3d', orbit: false }, s => {
   st.wait(2);
   st.play([exo.moveTo(dna.front('resection').position)], { duration: 2.5 });
   st.label('Resection', { for: dna, side: 'down', hold: 5 });
-  // The front runs left over T seconds; each RPA lands as the front passes its stretch, then gets wrapped.
-  const T = 8, marks = [0.15, 0.42, 0.69];
-  let done = 0;
-  marks.forEach((frac, i) => {
-    const bp = Math.round(329 - frac * 249) + 14;
-    // The camera keeps the front in frame: it pans with the work, as part of the same play.
-    const ahead = dna.site({ basePair: bp - 20 }).position;
-    st.play([dna.trim(frac), dna.carry(exo, { key: 'resection', offset: 26 }), rpa[i].moveTo(dna.site({ basePair: bp, groove: 'major', offset: 36 }).position),
-      st.camera.focus([ahead[0] + 4, 3, 0], { distance: 140 })], { duration: frac * T - done, ease: 'linear' });
-    st.play([dna.trim(frac + 0.06), dna.carry(exo, { key: 'resection', offset: 26 }), dna.route(bp - 14, bp + 14, { wrap: rpa[i], radius: 30 })], { duration: 0.06 * T, ease: 'linear' });
-    done = (frac + 0.06) * T;
-  });
-  st.play([dna.trim(1), dna.carry(exo, { key: 'resection', offset: 26 })], { duration: T - done, ease: 'linear' });
+  // Resection: the front runs left over T seconds (bp 329 → 80) as one process while the camera follows it.
+  const T = 8, bpAt = frac => Math.round(329 - frac * 249);
+  const end = dna.site({ basePair: bpAt(0.85) }).position;
+  s.parallel(
+    () => st.play([dna.trim(1), dna.carry(exo, { key: 'resection', offset: 26 }), st.camera.focus([end[0] + 4, 3, 0], { distance: 140 })], { duration: T, ease: 'linear' }),
+    // Each RPA drifts in while the front passes its stretch, lands, and only then is wrapped (binding follows arrival).
+    ...[0.15, 0.42, 0.69].map((frac, i) => () => {
+      const bp = bpAt(frac) + 14;
+      st.wait(Math.max(0, frac - 0.1) * T);
+      st.play(rpa[i].moveTo(dna.site({ basePair: bp, groove: 'major', offset: 36 }).position), { duration: 0.1 * T });
+      st.play(dna.route(bp - 14, bp + 14, { wrap: rpa[i], radius: 30 }), { duration: 0.06 * T });
+    }),
+  );
   st.wait(1.5);
 });
