@@ -136,16 +136,20 @@ export function createRopeKit(kit: MolecularKit) {
   /**
    * Standing-mode writhe at material coordinate s (Å) and time t, in two transverse components.
    * Mode k has wavelength λ/k^0.8, amplitude ∝ λ_k^1.5 (worm-like-chain scaling) and period ∝ λ_k
-   * (compressed from the physical q⁴ law so long modes are not frozen). Spatial phases are fixed per mode:
+   * (compressed from the physical q⁴ law so long modes are not frozen). Wavelengths are detuned per mode, the
+   * amplitude varies along the strand, and spatial phases wander slowly (no visible regular waveform); still
    * shapes breathe in place instead of travelling along the molecule.
    */
   const writheAt = (w: RopeWrithe, s: number, t: number): [number, number] => {
     let u = 0, v = 0;
     for (let k = 1; k <= w.modes; k++) {
-      const lambda = w.wavelength / Math.pow(k, 0.8), amp = w.amplitude * Math.pow(lambda / w.wavelength, 1.5), omega = 2 * Math.PI / (w.period * lambda / w.wavelength);
+      // Detuned wavelengths, an amplitude envelope that varies along the strand, and a slowly wandering spatial
+      // phase: a pure standing sinusoid reads as a designed wave, not a thermally fluctuating polymer.
+      const lambda = w.wavelength / Math.pow(k, 0.8) * (0.8 + 0.4 * kit.hash01(w.seed, k, 9)), amp = w.amplitude * Math.pow(lambda / w.wavelength, 1.5), omega = 2 * Math.PI / (w.period * lambda / w.wavelength);
       const phase = kit.hash01(w.seed, k, 7) * 6.283, phase2 = kit.hash01(w.seed, k, 8) * 6.283;
-      u += amp * Math.sin(2 * Math.PI * s / lambda + phase) * wave(omega * t, w.seed, 2 * k);
-      v += amp * Math.sin(2 * Math.PI * s / lambda + phase2) * wave(omega * t, w.seed, 2 * k + 1);
+      const envelope = 0.55 + 0.45 * wave(s / (1.7 * lambda), w.seed, 40 + k), drift = 0.9 * wave(omega * t / 3.1, w.seed, 60 + k);
+      u += amp * envelope * Math.sin(2 * Math.PI * s / lambda + phase + drift) * wave(omega * t, w.seed, 2 * k);
+      v += amp * envelope * Math.sin(2 * Math.PI * s / lambda + phase2 - drift) * wave(omega * t, w.seed, 2 * k + 1);
     }
     return [u, v];
   };

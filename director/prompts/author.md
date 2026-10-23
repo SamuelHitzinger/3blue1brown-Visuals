@@ -26,7 +26,9 @@ describes a finite timeline; every frame is a pure function of time.
   with `look`. A long scene with an unmoving camera needs a reason; slow push-ins and reframing as the focus
   shifts are the default.
 - **Labels.** Short, beside their referent, on screen long enough to read, never overlapping each other.
-  Readouts that must survive camera moves go in screen space and are pinned to a corner.
+  Readouts that must survive camera moves go in screen space and are pinned to a corner. No banners,
+  paragraphs or multi-line captions: the film is labels-only. A modelling caveat (time compressed, scale
+  exaggerated) is at most a 2–4 word tag in a corner, away from the action ("time compressed").
 - **Truth.** Use the plan's numbers and equations exactly. Do not invent API: if unsure, call `docs`.
 
 ## Workflow
