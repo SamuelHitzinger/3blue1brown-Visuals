@@ -45,7 +45,7 @@ export type Assertion =
   | { kind: 'follows'; id: string; during: Interval; axis: 'x' | 'y' | 'z'; expr: string; tolerance: number; why?: string }
   | { kind: 'areaRatio'; id: string; during: Interval; expr: string; tolerance: number; why?: string }
   | { kind: 'textClear'; during: Interval; why?: string }
-  | { kind: 'contact'; a: string; b: string; during: Interval; maxGap: number; why?: string }
+  | { kind: 'contact'; a: string; b: string; during: Interval; maxGap: number; minGap?: number; why?: string }
   | { kind: 'ropeIntegrity'; id: string; during: Interval; maxStretch?: number; maxContour?: number; why?: string }
   | { kind: 'cutHolds'; ids: string[]; during: Interval; why?: string }
   | { kind: 'legible'; during: Interval; minHeight?: number; why?: string };
@@ -65,7 +65,7 @@ export const ASSERTION_DOC = `Assertions (scene-local seconds; ids are scene ele
 - {"kind":"areaRatio","id","during","expr","tolerance"} — area of a closed path (its points, local units) divided by its area at during[0] stays within tolerance (relative) of expr(t).
 - {"kind":"textClear","during"} — no two text/LaTeX labels overlap on screen.
 - {"kind":"legible","during","minHeight"?:0.018} — every visible label is at least minHeight of the frame tall (host adds this for the whole scene).
-- {"kind":"contact","a","b","during","maxGap"} — molecular (atoms) elements: the closest atom surfaces of a and b stay within maxGap world units (molecular scenes: 1 unit = 1 nm, so 0.3 = 3 Å) — real contact, not bounding boxes; only atoms still present count. a / b may select atoms of an element: "dna@bp:40-70" (both strands), "dna@strand1:40-70", "dna@strand2:40-70", "rpa@chain:A", "x@group:a-b". Sampled 10 times per second.
+- {"kind":"contact","a","b","during","maxGap"} — molecular (atoms) elements: the closest atom surfaces of a and b stay within maxGap world units (molecular scenes: 1 unit = 1 nm, so 0.3 = 3 Å) — real contact, not bounding boxes; only atoms still present count. a / b may select atoms of an element: "dna@bp:40-70" (both strands), "dna@strand1:40-70", "dna@strand2:40-70", "rpa@chain:A", "x@group:a-b". Optional "minGap" (e.g. -0.15) bounds interpenetration: atom surfaces may not overlap deeper than that. Sampled 10 times per second.
 - {"kind":"ropeIntegrity","id","during","maxStretch"?:1.2,"maxContour"?:1.08} — a dynamic DNA / flexible strand keeps its material: no segment stretched beyond maxStretch × its rest length and total contour within maxContour of rest (no gaps, no rubber).`;
 
 export interface AssertionResult {
@@ -99,7 +99,7 @@ export function validateAssertion(a: unknown, path: string): Assertion {
     case 'follows': str('id'); if (!['x', 'y', 'z'].includes(x.axis as string)) throw new Error(`${path}.axis must be x, y or z.`); str('expr'); num('tolerance'); compileExpression(x.expr as string, ['t']); break;
     case 'areaRatio': str('id'); str('expr'); num('tolerance'); compileExpression(x.expr as string, ['t']); break;
     case 'textClear': break;
-    case 'contact': str('a'); str('b'); num('maxGap'); parseTarget(x.a as string); parseTarget(x.b as string); break;
+    case 'contact': str('a'); str('b'); num('maxGap'); if (x.minGap !== undefined && (typeof x.minGap !== 'number' || !Number.isFinite(x.minGap))) throw new Error(`${path}.minGap must be a number (negative = allowed interpenetration).`); parseTarget(x.a as string); parseTarget(x.b as string); break;
     case 'legible': if (x.minHeight !== undefined) num('minHeight'); break;
     case 'cutHolds': if (!Array.isArray(x.ids) || !x.ids.length) throw new Error(`${path}.ids must list element ids.`); break;
     case 'ropeIntegrity': str('id'); parseTarget(x.id as string); if (x.maxStretch !== undefined) num('maxStretch', 1); if (x.maxContour !== undefined) num('maxContour', 1); break;
@@ -223,14 +223,17 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
           return { ...base, status: worst <= a.tolerance ? 'pass' : 'fail', measured: worst, limit: a.tolerance, unit: 'relative error', worstAt, coverage, detail: `Max relative area-ratio error ${worst.toFixed(4)} at ${worstAt.toFixed(2)} s.` };
         }
         case 'contact': {
-          let worst = -Infinity, worstAt = ts[0];
+          let worst = -Infinity, worstAt = ts[0], deepest = Infinity, deepestAt = ts[0];
           for (const t of times(a.during, sampler.duration, 10)) {
             const f = frameAt(t), A = atoms(f, a.a), B = atoms(f, a.b);
             const missing = !A || !A.count ? a.a : !B || !B.count ? a.b : undefined;
             if (missing) return { ...base, status: !visibleIn(f, parseTarget(missing).id) ? 'fail' : 'unknown', worstAt: t, coverage, detail: `${missing} has no present atoms at ${t.toFixed(2)} s (contact needs atoms; a selection may be empty or already removed).` };
-            const g = atomGap(A!, B!); if (g > worst) { worst = g; worstAt = t; }
+            const g = atomGap(A!, B!); if (g > worst) { worst = g; worstAt = t; } if (g < deepest) { deepest = g; deepestAt = t; }
           }
-          return { ...base, status: worst <= a.maxGap ? 'pass' : 'fail', measured: worst, limit: a.maxGap, unit: 'world units between atom surfaces', worstAt, coverage, detail: `Largest closest-atom gap ${worst.toFixed(3)} at ${worstAt.toFixed(2)} s.` };
+          // Negative gaps are interpenetration (atom spheres overlapping); minGap bounds it when the plan says so.
+          const overlapOk = a.minGap === undefined || deepest >= a.minGap;
+          return { ...base, status: worst <= a.maxGap && overlapOk ? 'pass' : 'fail', measured: overlapOk ? worst : deepest, limit: overlapOk ? a.maxGap : a.minGap, unit: 'world units between atom surfaces', worstAt: overlapOk ? worstAt : deepestAt, coverage,
+            detail: `Closest-atom gap ranges ${deepest.toFixed(3)} (at ${deepestAt.toFixed(2)} s; negative = atoms interpenetrate) to ${worst.toFixed(3)} (at ${worstAt.toFixed(2)} s).` };
         }
         case 'ropeIntegrity': {
           const maxStretch = a.maxStretch ?? 1.2, maxContour = a.maxContour ?? 1.08;
