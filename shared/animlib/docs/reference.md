@@ -924,6 +924,20 @@ helper ID); they choose no layout or schedule for you.
 | `s.compactQueue(id, items, options?)` | Fixed pool (≤ 256 records/transitions), default vertical, `width` 1.2, `height` 0.65, `gap` 0.14, `initialOrder`; `insert(id, index, t)`, `remove(id, t)`, `transition(order, t)` with `t = {start, duration, entryOffset?, exitOffset?}`; survivors keep relative order; no sorting |
 | `s.validateGroup(children, newIds?)` | Read-only preflight of distinct unparented same-view handles and planned IDs/budget; reserves nothing |
 | `s.sampledState({ times, values, projection })` | Copied samples; `at(t)` → `{values, position}` or null outside the domain or across a `null` gap; `prefix(segment, t)` fixed-count trail; `segments` runs. 1–64 components, ≤ 20,000 samples and component slots; 3×N projection |
+| `s.simulate({ initial, derivative, duration, dt? })` | Physics without a closed form: integrates dy/dt = `derivative(t, y)` with fixed-step RK4 from t = 0 at build time (dt default min(1/240, duration/100)); returns `{ at(t) → state, value(t, i), duration, dt, steps }`, cubic-Hermite interpolated and seekable — sample it inside `s.bind`. 1–256 components, ≤ 300,000 stored values, finite values only. Derive every dependent visual (bodies, springs, vectors, traces, energy readouts) from the same trajectory |
+
+```js
+// Planet on a Kepler orbit (GM = 1): position, velocity arrow and trail all read one baked trajectory.
+const orbit = s.simulate({ initial: [2, 0, 0, 0.8], duration: 12,
+  derivative: (t, [x, y, vx, vy]) => { const r3 = Math.hypot(x, y) ** 3; return [vx, vy, -x / r3, -y / r3]; } });
+const planet = s.circle('planet', { radius: 0.12, fill: Color.BLUE });
+const velocity = s.arrow('velocity', { points: [[2, 0], [2, 0.8]], stroke: Color.YELLOW });
+const trail = s.path('trail', { points: Array.from({ length: 60 }, () => [2, 0]), stroke: { color: Color.BLUE, opacity: 0.5 } });
+s.bind(planet, [s.time], t => { const [x, y] = orbit.at(t); return { position: [x, y, 0] }; });
+s.bind(velocity, [s.time], t => { const [x, y, vx, vy] = orbit.at(t); return { points: [[x, y], [x + vx, y + vy]] }; });
+s.bind(trail, [s.time], t => ({ points: Array.from({ length: 60 }, (_, i) => orbit.at(Math.max(0, t - 3 + 3 * i / 59)).slice(0, 2)) }));
+s.wait(12);
+```
 
 Helper schedules (`swap`, `reorder`, queue operations) use absolute times and do
 not advance the cursor: cover their end with `s.wait`/plays. The helpers own

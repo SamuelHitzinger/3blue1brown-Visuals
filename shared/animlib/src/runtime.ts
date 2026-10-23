@@ -1,3 +1,4 @@
+import { createSimulation } from './diagrams/simulate.js';
 import { createSampledState } from './diagrams/sampled-state.js';
 import { createNucleicBuilders } from './nucleic-structures.js';
 import { createNucleicProcessingBuilders } from './nucleic-processing.js';
@@ -18,7 +19,7 @@ import { createCompactQueueBuilders } from './diagrams/compact-queue.js';
 /** Self-contained builder factories. compiler.ts installs these by source inside QuickJS. */
 export const meshFactories = { createSurfaceBuilders, createSolidBuilders, createMoleculeBuilders };
 export const domainFactories = { createCompactQueueBuilders, createNucleicTranslationBuilders, createNucleicTranscriptionCycleBuilders, createNucleicProcessingBuilders,
-  createPeptideBuilders, createSampledState, createAssetBuilders, createCoordinateBuilders, createGraphAlgorithms, createGraphBuilders, createCollectionBuilders,
+  createPeptideBuilders, createSampledState, createSimulation, createAssetBuilders, createCoordinateBuilders, createGraphAlgorithms, createGraphBuilders, createCollectionBuilders,
   createMolecularBackboneBuilders, createNucleicBuilders };
 type MeshBuilders = ReturnType<typeof createSurfaceBuilders> & ReturnType<typeof createSolidBuilders> & ReturnType<typeof createMoleculeBuilders>;
 type DomainFactories = typeof domainFactories;
@@ -576,6 +577,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     molecularBackboneGeometry: props => molecular.molecularBackbone(props),
     articulatedChainPose: (spec,time) => molecular.articulatedChainPose(spec,time),
     sampledState: options => factories.createSampledState(options),
+    simulate: options => factories.createSimulation(options),
     plane: (id,options) => factories.createCoordinateBuilders(context).plane(id,options),
     graph: (id,data,options) => factories.createGraphBuilders(context,algorithms).graph(id,data,options),
     collection: (id,items,options) => factories.createCollectionBuilders(context).collection(id,items,options),

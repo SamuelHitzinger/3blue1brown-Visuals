@@ -591,6 +591,8 @@ export interface SceneContext {
   molecularBackboneGeometry(props: MolecularBackboneProps): MolecularBackboneResult;
   articulatedChainPose(spec: ArticulatedChainSpec, time: number): Vec3[];
   sampledState(options: SampledStateOptions): SampledState;
+  /** Fixed-step RK4 integration of dy/dt = f(t, y) at build time; a seekable trajectory (`at(t)`, `value(t, i)`). */
+  simulate(options: import('./diagrams/simulate.js').SimulationOptions): import('./diagrams/simulate.js').Simulation;
   plane(id: string, options: PlaneOptions): CoordinatePlane;
   graph(id: string, data: GraphData, options?: GraphOptions): GraphDiagram;
   dijkstra(data: GraphData, source: string): SearchTrace;
