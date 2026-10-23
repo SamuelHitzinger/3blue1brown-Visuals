@@ -36,6 +36,37 @@ function selector(frame: Frame, target: string): { id: string; select?: AtomSele
 }
 import { compileExpression } from './expr.ts';
 
+/** Stage metadata on a DNA element: base pairs from–to of `strand` are carried by `element` (deposited residues). */
+interface Handoff { element: string; strand: 1 | 2; from: number; to: number; first: number; last: number; stretches?: { from: number; to: number; factor: number }[] }
+const handoffsOf = (e: ElementState | undefined): Handoff[] => ((e?.geometry as unknown as { handoffs?: Handoff[] } | undefined)?.handoffs) ?? [];
+type Atoms = NonNullable<ReturnType<typeof worldAtoms>>;
+/**
+ * World atoms of a selection, with handed-off material measured where it now is: nucleotides a binding-mode dock
+ * handed to a deposited strand are represented by that strand's residues (in strand order, under the DNA's own
+ * group numbers), so contact and material checks follow the hand-off instead of finding the range empty.
+ */
+export function carriedAtoms(f: Frame, id: string, select: AtomSelect | undefined, store: AtomStore): Atoms | undefined {
+  const own = worldAtoms(f, id, store, Infinity, select);
+  const e = f.elements.find(x => x.id === id), handoffs = handoffsOf(e);
+  if (!own || !handoffs.length) return own;
+  const n = (e!.geometry as unknown as { source?: { params?: { basePairs?: number } } }).source?.params?.basePairs ?? 0;
+  const pos: number[] = Array.from(own.positions), rad: number[] = Array.from(own.radii), grp: number[] = Array.from(own.groups);
+  for (const h of handoffs) {
+    const K = worldAtoms(f, h.element, store, Infinity);
+    if (!K || !K.count) continue;
+    const ranks = [...new Set(K.groups)].sort((a, b) => a - b), R = ranks.length, byRank = new Map<number, number[]>();
+    for (let i = 0; i < K.count; i++) { const r = ranks.indexOf(K.groups[i]); const l = byRank.get(r); if (l) l.push(i); else byRank.set(r, [i]); }
+    for (let b = h.from; b <= h.to; b++) {
+      const g = (h.strand === 2 ? n : 0) + b;
+      if (select && !select(g, undefined)) continue;
+      // Strand 1 runs with the deposited 5′→3′ order, strand 2 against it; padding nucleotides map to the end residues.
+      const r = Math.max(0, Math.min(R - 1, h.strand === 1 ? b - h.first : h.last - b));
+      for (const i of byRank.get(r) ?? []) { pos.push(K.positions[3 * i], K.positions[3 * i + 1], K.positions[3 * i + 2]); rad.push(K.radii[i]); grp.push(g); }
+    }
+  }
+  return { count: rad.length, positions: Float32Array.from(pos), radii: Float32Array.from(rad), groups: Uint32Array.from(grp) };
+}
+
 export type Interval = [number, number];
 export type Assertion =
   | { kind: 'exists'; ids: string[]; during: Interval; why?: string }
@@ -132,7 +163,7 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
   const world = (f: Frame, id: string) => { try { return getWorldBounds(f, id, opts); } catch { return undefined; } };
   let store: AtomStore | undefined;
   // All present atoms (no subsampling: a minimum is not conservative under striding).
-  const atoms = (f: Frame, target: string) => { const s = selector(f, target); if (s.error) throw new Error(s.error); return worldAtoms(f, s.id, store ??= new AtomStore(sampler.assetGeometry as never), Infinity, s.select); };
+  const atoms = (f: Frame, target: string) => { const s = selector(f, target); if (s.error) throw new Error(s.error); return carriedAtoms(f, s.id, s.select, store ??= new AtomStore(sampler.assetGeometry as never)); };
   return assertions.map((a, index) => {
     const result = evaluateOne(a, index);
     // A pass only counts for the interval actually observed: a scene shorter than the interval is not evidence.
@@ -251,7 +282,7 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
             for (const t of ts) {
               const f = frameAt(t), sel = selector(f, a.id);
               if (sel.error || !sel.groups) return { ...base, status: 'unknown', worstAt: t, coverage, detail: sel.error ?? `${a.id}: material integrity needs a strand or base-pair selection.` };
-              const W = worldAtoms(f, sel.id, store ??= new AtomStore(sampler.assetGeometry as never), Infinity, sel.select);
+              const W = carriedAtoms(f, sel.id, sel.select, store ??= new AtomStore(sampler.assetGeometry as never));
               if (!W) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${sel.id} is not visible at ${t.toFixed(2)} s.` };
               const sum = new Map<number, number[]>();
               for (let i = 0; i < W.count; i++) { const c = sum.get(W.groups[i]) ?? [0, 0, 0, 0]; c[0] += W.positions[3 * i]; c[1] += W.positions[3 * i + 1]; c[2] += W.positions[3 * i + 2]; c[3]++; sum.set(W.groups[i], c); }
@@ -274,9 +305,15 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
             const g = e?.geometry as unknown as { centerline?: number[]; axis?: number[] } | undefined;
             if (!g?.centerline || !g.axis || g.centerline.length !== g.axis.length || g.axis.length < 6) return { ...base, status: 'unknown', worstAt: t, coverage, detail: `${a.id} is not a dynamic rope (no centreline) at ${t.toFixed(2)} s; build it with st.dna(..., { dynamic }) so its material can be checked.` };
             const c = g.centerline, x = g.axis, n = x.length / 3;
+            // Intended stretch (bound ssDNA in a binding-mode dock is extended to its deposited contour) is not strain.
+            const bp = ((g as { source?: { params?: { basePairs?: number } } }).source?.params?.basePairs ?? n) - 1, perNode = bp / Math.max(1, n - 1);
+            const intended = (i: number) => handoffsOf(e).flatMap(h => h.stretches ?? []).reduce((m, x) => {
+              const cover = Math.max(0, Math.min(x.to, (i + 1) * perNode) - Math.max(x.from, i * perNode)) / perNode;
+              return m * (1 + (x.factor - 1) * Math.min(1, cover));
+            }, 1);
             let rest = 0, bent = 0;
             for (let i = 0; i + 1 < n; i++) {
-              const r = Math.hypot(x[3 * i + 3] - x[3 * i], x[3 * i + 4] - x[3 * i + 1], x[3 * i + 5] - x[3 * i + 2]), d = Math.hypot(c[3 * i + 3] - c[3 * i], c[3 * i + 4] - c[3 * i + 1], c[3 * i + 5] - c[3 * i + 2]);
+              const r = Math.hypot(x[3 * i + 3] - x[3 * i], x[3 * i + 4] - x[3 * i + 1], x[3 * i + 5] - x[3 * i + 2]) * intended(i), d = Math.hypot(c[3 * i + 3] - c[3 * i], c[3 * i + 4] - c[3 * i + 1], c[3 * i + 5] - c[3 * i + 2]);
               rest += r; bent += d;
               if (r > 0 && d / r > worstStretch) { worstStretch = d / r; worstAt = t; }
             }

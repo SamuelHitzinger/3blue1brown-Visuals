@@ -494,7 +494,7 @@ export function quantizeProgress(progress?: Record<string, number>): Record<stri
 
 // ---------------------------------------------------------------- compiled geometry helpers
 export interface AtomsGeometry { kind: 'atoms'; source: AtomSourceDescriptor; scale: number; colorBy: AtomColorMode; color?: PaletteColor; chainColors?: Record<string, PaletteColor>;
-  valueJitter: number; wiggle?: AtomWiggle; instances?: AtomInstances; progress?: Record<string, number>; clearView?: boolean; axis?: number[]; centerline?: number[]; warpRigid?: 'group' | 'subunit'; seat?: number[]; vacate?: number[] }
+  valueJitter: number; wiggle?: AtomWiggle; instances?: AtomInstances; progress?: Record<string, number>; clearView?: boolean; axis?: number[]; centerline?: number[]; warpRigid?: 'group' | 'subunit'; seat?: number[]; vacate?: number[]; handoffs?: unknown[] }
 export const atomsGeometry = (g: Geometry): AtomsGeometry => g as unknown as AtomsGeometry;
 export function atomSourceFor(g: Geometry, palette?: ColorPalette, progress?: Record<string, number>): AtomSource {
   const a = atomsGeometry(g);

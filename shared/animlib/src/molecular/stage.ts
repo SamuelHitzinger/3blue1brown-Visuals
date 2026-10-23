@@ -46,6 +46,10 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
   const RISE = 3.38, TWIST = 34.3, DEG = Math.PI / 180;
   /** Binding mode: nucleotides either side of a deposited strand routed straight along its end directions. */
   const LEAD_OUT = 4;
+  /** Binding mode: deposited steps between an end residue and the first visible flank nucleotide. */
+  const JUNCTION = 1.4;
+  /** Binding mode: weight of the away-from-the-protein direction in the lead-outs (0 = deposited end direction). */
+  const LEAD_AWAY = 1.5;
   /** Visible height per unit camera distance (~20° vertical field of view). */
   const LENS = 0.36;
   /** Anonymous blob shape variants chosen by id when no seed is given. */
@@ -111,7 +115,9 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       slides?: { start: number; duration: number; to: number }[] }
     interface RopeRouteState { from: number; to: number; points: (t: number) => KVec3[]; weight: (t: number) => number; ramps?: { start: number; duration: number; to: number }[]; seat?: boolean;
       /** Handed to a deposited copy: 0–1 over time, the range's single-stranded material shrinks away. */
-      vacate?: (t: number) => number; vacateRange?: [number, number] }
+      vacate?: (t: number) => number; vacateRange?: [number, number];
+      /** Measurement metadata published while the hand-off is under way (see atoms `handoffs`). */
+      handoff?: { element: string; strand: 1 | 2; from: number; to: number; first: number; last: number; stretches: { from: number; to: number; factor: (t: number) => number }[] } }
     interface RopeState {
       spec: RopeSpec; axis: number[]; restQ: Float64Array; nodes: number; spacing: number;
       /** Rest x (Å) of a position: base pair · 3.38 Å for a duplex, fraction · fibre length for chromatin. */
@@ -196,7 +202,15 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           const out: AnyRecord = { centerline: Array.from(ropeAt(host, t).nodes) };
           // A seated route draws the single-stranded nucleotides in its range onto the path (a strand in a binding channel).
           if (!el.rideOn && el.rope!.routes.some(route => route.seat)) out.seat = seatAt(el, t);
-          if (!el.rideOn && el.rope!.routes.some(route => route.vacate)) out.vacate = seatAt(el, t, true);
+          if (!el.rideOn && el.rope!.routes.some(route => route.vacate)) {
+            out.vacate = seatAt(el, t, true);
+            // Which element now carries which nucleotides (and how the range is stretched), for measurements.
+            // Published while the route acts (its stretch is intended from the start of the dock).
+            out.handoffs = el.rope!.routes.filter(route => route.handoff && route.weight(t) > 1e-4).map(route => {
+              const h = route.handoff!;
+              return { element: h.element, strand: h.strand, from: h.from, to: h.to, first: h.first, last: h.last, ...(h.stretches.length ? { stretches: h.stretches.map(x => ({ from: x.from, to: x.to, factor: x.factor(t) })) } : {}) };
+            });
+          }
           return out;
         });
         return;
@@ -273,6 +287,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const total = shown.reduce((n, c) => n + c.atomCount, 0), body = [0, 1, 2].map(i => shown.reduce((n, c) => n + c.center[i] * c.atomCount, 0) / total) as KVec3;
       const u = kit.normalize(vec(nucleic.axis.direction, 'binding axis')), c0 = vec(nucleic.axis.center, 'binding centre');
       const d = kit.sub(body, c0), out = kit.sub(d, kit.scale(u, kit.dot(d, u)));
+      (el as Element & { bindingBody?: KVec3 }).bindingBody = body;
       return { position: kit.scale(c0, scale), normal: kit.normalize(kit.scale(out, -1), [0, -1, 0]), up: b.strand === 2 ? kit.scale(u, -1) : u };
     };
     const siteOf = (el: Element, spec: any): Site => {
@@ -480,27 +495,54 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
             // flanks leave the protein the way the bound strand does instead of cutting back through it.
             const step = axis.length / Math.max(1, path.length - 1), lo = Math.max(0, from - LEAD_OUT), hi = Math.min(n - 1, to + LEAD_OUT);
             const endDir = (a: KVec3, b: KVec3) => kit.normalize(kit.sub(a, b), [1, 0, 0]);
-            const d0 = endDir(path[0], path[Math.min(2, path.length - 1)]), d1 = endDir(path[path.length - 1], path[Math.max(0, path.length - 3)]);
+            // Lead-outs leave along the deposited end direction turned away from the protein body, so the flanks clear
+            // the exit grooves instead of running along them.
+            const body = (el as Element & { bindingBody?: KVec3 }).bindingBody!, OUT = LEAD_AWAY;
+            const away = (end: KVec3, dir: KVec3) => kit.normalize(kit.add(dir, kit.scale(kit.normalize(kit.sub(end, body), dir), OUT)), dir);
+            const d0 = away(path[0], endDir(path[0], path[Math.min(2, path.length - 1)])), d1 = away(path[path.length - 1], endDir(path[path.length - 1], path[Math.max(0, path.length - 3)]));
             // Footprints may not share material: two proteins routing the same nucleotides pull them apart.
             const taken = (partner.rope!.bindings ??= []).find(b => lo <= b.to && b.from <= hi);
             if (taken) throw new Error(`${el.id}.dock binding: its footprint on ${partner.id} (base pairs ${lo}–${hi}: ${span} deposited nucleotides centred on basePair ${o.site.basePair}, plus ${LEAD_OUT} lead-out each side) overlaps ${taken.by}'s (${taken.from}–${taken.to}). site.basePair is the footprint centre; space neighbouring proteins at least ${span + 2 * LEAD_OUT + 1} base pairs apart.`);
             partner.rope!.bindings.push({ from: lo, to: hi, by: el.id });
-            const lead = [...Array.from({ length: from - lo }, (_, k) => kit.add(path[0], kit.scale(d0, step * (from - lo - k)))), ...path,
-              ...Array.from({ length: hi - to }, (_, k) => kit.add(path[path.length - 1], kit.scale(d1, step * (k + 1))))];
-            if (factor > 1.05 && factor < 5 && partner.api.stretch) partner.api.stretch(lo, hi, factor).register(start, duration);
-            partner.api.route(lo, hi, { of: el.api, path: lead, seat: o.binding.seat !== false }).register(start, duration);
+            // The nucleotide next to each end is handed off with it (see vacateRange); the two links around it are
+            // compressed to half, so the first visible flank nucleotide sits one natural step from the deposited end
+            // residue: no hole, no overlap. Material is laid by arc length, so the lead-outs are that long.
+            const tuck0 = from - 2 >= lo, tuck1 = to + 2 <= hi;
+            // JUNCTION: distance (in deposited steps) from each end residue to the first visible flank nucleotide.
+            const J = JUNCTION, tucked = (m: number) => m === 1 ? J / 2 : m - 2 + J;
+            const along0 = (m: number) => step * (tuck0 ? tucked(m) : m), along1 = (m: number) => step * (tuck1 ? tucked(m) : m);
+            const lead = [...Array.from({ length: from - lo }, (_, k) => kit.add(path[0], kit.scale(d0, along0(from - lo - k)))), ...path,
+              ...Array.from({ length: hi - to }, (_, k) => kit.add(path[path.length - 1], kit.scale(d1, along1(k + 1))))];
+            // The strand is gripped as the protein arrives (75–95% of the dock), not dragged toward it from afar.
+            const grip0 = start + 0.75 * duration, grip1 = start + 0.95 * duration;
+            const stretches: { from: number; to: number; factor: (t: number) => number }[] = [];
+            const addStretch = (a: number, b: number, f: number) => {
+              partner.api.stretch!(a, b, f).register(grip0, grip1 - grip0);
+              const entry = partner.rope!.stretches[partner.rope!.stretches.length - 1];
+              stretches.push({ from: a, to: b, factor: t => rampWeight(1, entry.ramps, t) });
+            };
+            if (partner.api.stretch) {
+              if (factor > 1.05 && factor < 5) addStretch(lo, hi, factor);
+              if (tuck0) addStretch(from - 2, from, J / 2);
+              if (tuck1) addStretch(to, to + 2, J / 2);
+            }
+            partner.api.route(lo, hi, { of: el.api, path: lead, seat: o.binding.seat !== false }).register(grip0, grip1 - grip0);
             if ((o.binding.show ?? 'deposited') === 'deposited') {
-              // Hand-off: over the last 40% of the dock the deposited strand (experimental coordinates, riding the
+              // Hand-off: over the last 20% of the dock the deposited strand (experimental coordinates, riding the
               // protein) fades in while the generated nucleotides of the bound range shrink away; the flanks stay.
               const route = partner.rope!.routes[partner.rope!.routes.length - 1];
               let cid = `${el.id}-bound`; for (let k = 2; byId.has(cid); k++) cid = `${el.id}-bound${k}`;
               const comp = structureElement(cid, { asset: info.asset, chains: [o.binding.chain], colorBy: 'molecule', ...(o.binding.color ? { color: o.binding.color } : {}), opacity: 0 }, null);
               comp.jitterOf = el;
               addSegment(comp, { start, duration: 0, frame: el, attach: el, make: () => () => ({ position: [0, 0, 0], rotation: [0, 0, 0, 1] }) });
-              const h0 = start + 0.6 * duration, h1 = start + duration;
+              const h0 = start + 0.8 * duration, h1 = start + duration;
               const handoff = (t: number) => t <= h0 ? 0 : t >= h1 ? 1 : kit.smooth((t - h0) / (h1 - h0));
-              route.vacate = handoff; // One more nucleotide either side: the deposited end residues take their place (the generated bases would overlap them).
-              route.vacateRange = [partner.rope!.xOf(Math.max(0, from - 1)) / partner.rope!.spacing, partner.rope!.xOf(Math.min(n - 1, to + 1)) / partner.rope!.spacing];
+              route.vacate = handoff;
+              // One more nucleotide either side: the deposited end residues take their place (the generated bases would overlap them).
+              const v0 = Math.max(0, from - 1), v1 = Math.min(n - 1, to + 1);
+              route.vacateRange = [partner.rope!.xOf(v0) / partner.rope!.spacing, partner.rope!.xOf(v1) / partner.rope!.spacing];
+              route.handoff = { element: cid, strand: o.binding.strand === 2 ? 2 : 1, from: v0, to: v1, first: from, last: to,
+                stretches };
               s.bind(comp.handle, [s.time], (t: number) => ({ opacity: handoff(t) }));
               (el as Element & { boundStrand?: MolecularHandle }).boundStrand = comp.api;
             }

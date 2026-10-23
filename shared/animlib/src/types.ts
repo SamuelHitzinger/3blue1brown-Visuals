@@ -151,6 +151,9 @@ export interface Geometry extends ExplanatoryGeometry {
   seat?: number[];
   /** Atoms with an axis: per axis node 0–1, how far its atoms have shrunk away (material handed to another element). */
   vacate?: number[];
+  /** Measurement metadata (not rendered): DNA base pairs from–to of `strand` are carried by `element` (deposited residues
+   *  first–last, in strand order), and base pairs from–to of each stretches entry are stretched by its factor. */
+  handoffs?: { element: string; strand: 1 | 2; from: number; to: number; first: number; last: number; stretches?: { from: number; to: number; factor: number }[] }[];
 }
 export interface TextGlow {
   /** Halo color token, default BLACK. */
@@ -376,6 +379,8 @@ export type ReactiveProperties = Pick<ElementStyle, 'position' | 'rotation' | 's
   seat?: number[];
   /** Atoms: per-frame vacate weights (one per axis node, 0–1). */
   vacate?: number[];
+  /** Atoms: per-frame hand-off metadata for measurements. */
+  handoffs?: { element: string; strand: 1 | 2; from: number; to: number; first: number; last: number; stretches?: { from: number; to: number; factor: number }[] }[];
 };
 export interface ReactiveBinding {
   target: string;
@@ -681,6 +686,8 @@ export interface AtomsProps extends Pick<ElementStyle, 'position' | 'rotation' |
   seat?: number[];
   /** Per axis node 0–1: how far the atoms there have shrunk away (usually bound reactively). */
   vacate?: number[];
+  /** Hand-off metadata for measurements (usually bound reactively by the molecular stage). */
+  handoffs?: { element: string; strand: 1 | 2; from: number; to: number; first: number; last: number; stretches?: { from: number; to: number; factor: number }[] }[];
 }
 
 export type ViewContext = Omit<SceneContext, "view">;

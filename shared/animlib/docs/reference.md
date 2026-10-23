@@ -1731,13 +1731,18 @@ export default scene({ mode: '3d', orbit: false }, s => {
   apart. Hand-off and seating act only where the strand is single-stranded at
   that time — dock behind a resection front, not ahead of it. By
   default (`route`) the strand's own material is laid along the deposited path
-  through the protein, stretched to its contour (bound ssDNA is extended), with
-  a few lead-out nucleotides continuing along the deposited end directions;
+  through the protein, stretched to its contour (bound ssDNA is extended: RPA
+  needs ~6 nm more strand than its footprint's rest length, so leave slack — a
+  strand held taut at both ends overstretches), gripped over 75–95% of the dock,
+  with lead-out nucleotides leaving along the deposited end directions turned
+  away from the protein;
   `seat` draws those nucleotides onto the path instead of their helical radius.
-  `show: 'deposited'` (default) hands the bound range over during the last 40%
+  `show: 'deposited'` (default) hands the bound range over during the last 20%
   of the dock: the deposited strand (`<id>-bound`, experimental coordinates,
   riding the protein) fades in while the generated nucleotides it replaces
-  shrink away, so the bound strand is the measured structure and does not clash;
+  shrink away, so the bound strand is the measured structure and does not clash
+  (measurements follow the hand-off: contact and strand-integrity selections on
+  the DNA include the deposited residues now carrying those nucleotides);
   `show: 'strand'` keeps the generated nucleotides (they approximate the bound
   path but overlap the protein by up to ~0.35 nm). The hand-off is permanent for
   the shot — to show release, use `show: 'strand'`. Give the strand
