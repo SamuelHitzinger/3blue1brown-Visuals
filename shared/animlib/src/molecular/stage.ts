@@ -93,13 +93,17 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     type Frame = Element | FrameRef;
     const isRef = (f: Frame): f is FrameRef => typeof (f as FrameRef).at === 'function';
     interface Segment { start: number; duration: number; frame: Frame | null; make: (from: Pose) => (u: number) => Pose; sampler?: (u: number) => Pose }
-    interface RopePinState { param: number; target: (t: number) => KVec3; weight: (t: number) => number; tangent?: (t: number) => KVec3 | undefined; ramps: { start: number; duration: number; to: number }[] }
+    interface RopePinState { param: number; target: (t: number) => KVec3; weight: (t: number) => number; tangent?: (t: number) => KVec3 | undefined; ramps: { start: number; duration: number; to: number }[];
+      /** Sliding: the held material position changes over time (branch migration, reeling). */
+      slides?: { start: number; duration: number; to: number }[] }
     interface RopeRouteState { from: number; to: number; points: (t: number) => KVec3[]; weight: (t: number) => number; ramps?: { start: number; duration: number; to: number }[] }
     interface RopeState {
       spec: RopeSpec; axis: number[]; restQ: Float64Array; nodes: number; spacing: number;
       /** Rest x (Å) of a position: base pair · 3.38 Å for a duplex, fraction · fibre length for chromatin. */
       xOf: (position: number) => number;
       pins: RopePinState[]; routes: RopeRouteState[]; avoid: Element[];
+      /** Stretched material ranges (params) with factor ramps. */
+      stretches: { from: number; to: number; ramps: { start: number; duration: number; to: number }[] }[];
       cache: Map<number, { nodes: Float64Array; deltas: Float64Array }>;
     }
     interface Element {
@@ -251,7 +255,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       try {
         const pose = evaluate(el, t), P = kit.scale(pose.position, 1 / scale);
         const base = (p: KVec3) => kit.add(P, kit.qRotate(pose.rotation, p));
-        const pins = r.pins.map(pin => ({ param: pin.param, target: pin.target(t), weight: pin.weight(t), tangent: pin.tangent?.(t) })).filter(pin => pin.weight > 1e-4);
+        const pins = r.pins.map(pin => ({ param: pin.slides?.length ? rampWeight(pin.param, pin.slides, t) : pin.param, target: pin.target(t), weight: pin.weight(t), tangent: pin.tangent?.(t) })).filter(pin => pin.weight > 1e-4);
         const routes = r.routes.map(route => ({ from: route.from, to: route.to, points: route.points(t), weight: route.weight(t) })).filter(route => route.weight > 1e-4);
         const obstacles: { center: KVec3; to?: KVec3; radius: number }[] = [];
         for (const o of r.avoid) {
@@ -261,7 +265,17 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           const host = o.rideOn ?? o, hn = ropeAt(host, t).nodes;
           for (let i = 0; i + 1 < host.rope!.nodes; i++) obstacles.push({ center: [hn[3 * i], hn[3 * i + 1], hn[3 * i + 2]], to: [hn[3 * i + 3], hn[3 * i + 4], hn[3 * i + 5]], radius: o.radius + 6 });
         }
-        const nodes = ropeKit!.solve(r.spec, base, t, pins, routes, obstacles), deltas = ropeKit!.deltas(r.axis, r.restQ, nodes, r.nodes);
+        // Per-segment stretch: each range scales the segments it covers (fractional coverage at its ends).
+        let stretch: Float64Array | undefined;
+        for (const st of r.stretches) {
+          const f = rampWeight(1, st.ramps, t); if (Math.abs(f - 1) < 1e-6) continue;
+          stretch ??= new Float64Array(r.nodes - 1).fill(1);
+          for (let i = Math.max(0, Math.floor(st.from)); i < Math.min(r.nodes - 1, Math.ceil(st.to)); i++) {
+            const cover = Math.max(0, Math.min(st.to, i + 1) - Math.max(st.from, i));
+            stretch[i] *= 1 + (f - 1) * cover;
+          }
+        }
+        const nodes = ropeKit!.solve(stretch ? { ...r.spec, stretch } : r.spec, base, t, pins, routes, obstacles), deltas = ropeKit!.deltas(r.axis, r.restQ, nodes, r.nodes);
         const out = { nodes, deltas };
         if (r.cache.size >= 24) r.cache.delete(r.cache.keys().next().value!);
         r.cache.set(t, out);
@@ -495,6 +509,20 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           r.pins.push(pin);
           return { __molecularMotion: true, element: `${el.id}#hold${holds++}`, register: (start: number, duration: number) => { pin.ramps.push({ start, duration, to: 1 }); r.cache.clear(); } };
         };
+        /** Motion: material from..to stretches to `factor` × its rest length (ssDNA in a RAD51 filament: 1.5). */
+        api.stretch = (from: number, to: number, factor: number) => {
+          if (!(factor > 0.2 && factor < 5)) throw new Error(`${el.id}.stretch factor must be in (0.2, 5)`);
+          const entry = { from: paramOf(Math.min(from, to)), to: paramOf(Math.max(from, to)), ramps: [] as { start: number; duration: number; to: number }[] };
+          r.stretches.push(entry);
+          return { __molecularMotion: true, element: `${el.id}#stretch${holds++}`, register: (start: number, duration: number) => { entry.ramps.push({ start, duration, to: factor }); r.cache.clear(); } };
+        };
+        /** Motion: the hold that grips base pair `from` slides to grip `to` instead (material runs through the hold). */
+        api.slide = (from: number, to: number) => {
+          const param = paramOf(from), pins = r.pins.filter(pin => Math.abs(pin.param - param) < 1e-6);
+          if (!pins.length) throw new Error(`${el.id}.slide(${from}): nothing holds that base pair`);
+          const toParam = paramOf(to);
+          return { __molecularMotion: true, element: `${el.id}#slide${holds++}`, register: (start: number, duration: number) => { for (const pin of pins) (pin.slides ??= []).push({ start, duration, to: toParam }); r.cache.clear(); } };
+        };
         /** Motion: let go of the route that starts at base pair `from`. */
         api.unroute = (from: number) => {
           const param = paramOf(from), routes = r.routes.filter(route => Math.abs(route.from - param) < 1e-6);
@@ -503,7 +531,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         };
         /** Motion: let go of every hold at `bp` (the material relaxes back to the free rope). */
         api.free = (bp: number) => {
-          const param = paramOf(bp), pins = r.pins.filter(pin => Math.abs(pin.param - param) < 1e-6);
+          // A hold is named by the base pair it first gripped, or by where its latest slide took it.
+          const param = paramOf(bp), pins = r.pins.filter(pin => Math.abs(pin.param - param) < 1e-6 || Math.abs((pin.slides?.at(-1)?.to ?? NaN) - param) < 1e-6);
           if (!pins.length) throw new Error(`${el.id}.free(${bp}): nothing holds that base pair`);
           return { __molecularMotion: true, element: `${el.id}#free${holds++}`, register: (start: number, duration: number) => { for (const pin of pins) pin.ramps.push({ start, duration, to: 0 }); r.cache.clear(); } };
         };
@@ -734,7 +763,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       for (let i = 0; i < nodes; i++) { const p = kit.add(kit.scale(position, 1 / scale), kit.qRotate(baseQ, [rest[3 * i], rest[3 * i + 1], rest[3 * i + 2]])); initial.push(p[0], p[1], p[2]); }
       const props: AnyRecord = { source: generator('dna', { seed: hashId(id) % 100000, ...genParams }), colorBy: 'molecule', valueJitter: 0, wiggle: o.wiggle ?? { amplitude: 0.4, frequency: 0.12, speed: 0.6 }, axis, centerline: initial, warpRigid: 'group' };
       if (keys.length) props.progress = progress;
-      const ropeState: RopeState = { spec, axis, restQ: ropeKit.restFrames(axis, nodes), nodes, spacing, xOf, pins: [], routes: [], avoid: [], cache: new Map() };
+      const ropeState: RopeState = { spec, axis, restQ: ropeKit.restFrames(axis, nodes), nodes, spacing, xOf, pins: [], routes: [], avoid: [], stretches: [], cache: new Map() };
       const el = createElement(id, 'dna', props, { ...o, position: undefined, rotation: undefined }, fibre ? 60 : 10,
         fibre ? { rope: ropeState } : { dna: { points: [[0, 0, 0], [L, 0, 0]], mode: 'polyline', count: N, phase: params.phase ?? 0, up: params.up, fills, log: [] }, rope: ropeState });
       el.base = { position, rotation: baseQ }; el.euler = rotation;

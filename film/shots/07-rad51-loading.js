@@ -24,21 +24,25 @@ export default scene({ mode: '3d', orbit: false }, s => {
   const rpaBp = [165, 225, 285, 335], rpa = rpaBp.map((bp, i) => st.structure('rpa' + i, { asset: 'rpa', chains: ['A', 'B', 'C'], color: Color.BLUE_B, colorBy: 'molecule',
     position: dna.site({ basePair: bp, groove: 'major', offset: 34 }).position }));
   st.play([dna.hold(110, { of: brca2, site: { position: [18, -30, 0] } }), ...rpaBp.map((bp, i) => dna.route(bp - 13, bp + 13, { wrap: rpa[i], radius: 30 }))], { duration: 0.6 });
-  // RAD51 on the same strand coordinate: 3 nt per protomer outward from BRCA2 (bp 112 → 356).
-  const count = 46;
+  // RAD51 on the same strand coordinate. Bound ssDNA is stretched 1.5×, so the helix rise is 10.6 Å in rest
+  // coordinates (15.9 Å once stretched): 3 nt per protomer, 78 protomers over bp 112 → 356.
+  const count = 78, restRise = 10.6;
   const fil = st.filament('rad51', { on: dna, from: 112, to: 356, subunit: { asset: 'rad51-filament', chains: ['A'] }, subunitRadius: 38,
-    count, rise: 15.9, twist: 56.8, radius: 24, color: '#8a44e8', assembled: 0, approachDistance: 160, arrivalSpan: 3 });
+    count, rise: restRise, twist: 56.8, radius: 24, color: '#8a44e8', assembled: 0, approachDistance: 160, arrivalSpan: 4 });
   st.label('BRCA', { for: brca2, side: 'left', hold: 4 });
-  st.wait(2.4);
-  // Growth: the end passes each RPA, which lets go (drifts off) while its strand is drawn into the filament.
-  const T = 11, reach = rpaBp.map(bp => Math.min(1, ((bp - 112) * 3.38) / (count * 15.9)));
+  st.wait(1.8);
+  // Growth: as the end passes each RPA, that stretch of strand is stretched into the filament, the RPA lets go
+  // (drifts off) and its wrapped strand is drawn in. Chunks do not overlap (stretches multiply).
+  const T = 11, bounds = [112, ...rpaBp.map(bp => bp + 13), 356], reachOf = bp => Math.min(1, ((bp - 112) * 3.38) / (count * restRise));
   let done = 0;
   st.label('Single-Strand DNA Filament', { for: fil, side: 'up', hold: 5 });
-  reach.forEach((f, i) => {
-    st.play([fil.assemble(Math.round(f * count))], { duration: f * T - done, ease: 'linear' });
-    st.play([fil.assemble(Math.min(count, Math.round(f * count) + 2)), dna.unroute(rpaBp[i] - 13), rpa[i].release({ distance: 90, direction: [0.2, 1, 0.5] })], { duration: 0.12 * T, ease: 'linear' });
-    done = f * T + 0.12 * T;
+  rpaBp.forEach((bp, i) => {
+    const f = reachOf(bounds[i + 1]);
+    // The far end pays out as the bound strand lengthens (it is not anchored off-screen).
+    st.play([fil.assemble(Math.round(f * count)), dna.stretch(bounds[i], bounds[i + 1], 1.5), ...(i === 0 ? [dna.free(359)] : [])], { duration: f * T - done, ease: 'linear' });
+    st.play([fil.assemble(Math.min(count, Math.round(f * count) + 3)), dna.unroute(bp - 13), rpa[i].release({ distance: 90, direction: [0.2, 1, 0.5] })], { duration: 0.1 * T, ease: 'linear' });
+    done = f * T + 0.1 * T;
   });
-  st.play([fil.assemble(count)], { duration: Math.max(0.5, T + 1.5 - done), ease: 'linear' });
+  st.play([fil.assemble(count), dna.stretch(bounds[4], 356, 1.5)], { duration: Math.max(0.5, T + 1.5 - done), ease: 'linear' });
   st.wait(1.5);
 });

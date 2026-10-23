@@ -48,6 +48,8 @@ export interface RopeWrithe {
 export interface RopeSpec {
   /** Node count and rest spacing (Å). */
   count: number; spacing: number;
+  /** Optional per-segment rest-length multipliers (count − 1): stretched material (ssDNA inside RAD51 is ~1.5×). */
+  stretch?: Float64Array;
   /** Rest shape nodes (Å, element frame) sampled at the material coordinates. */
   rest: Float64Array;
   /** Bending stiffness 0–1: the largest bend per joint goes from 150° (0) to 15° (1); dsDNA ≈ 0.7, ssDNA ≈ 0.2. */
@@ -155,6 +157,8 @@ export function createRopeKit(kit: MolecularKit) {
    */
   const solve = (spec: RopeSpec, base: (p: KVec3) => KVec3, t: number, pins: RopePin[], routes: RopeRoute[], obstacles: RopeObstacle[]): Float64Array => {
     const n = spec.count, X = new Float64Array(3 * n);
+    /** Rest length of segment i (between nodes i and i + 1). */
+    const seg = (i: number) => spec.spacing * (spec.stretch ? spec.stretch[Math.max(0, Math.min(n - 2, i))] : 1);
     for (let i = 0; i < n; i++) { const p = base([spec.rest[3 * i], spec.rest[3 * i + 1], spec.rest[3 * i + 2]]); X[3 * i] = p[0]; X[3 * i + 1] = p[1]; X[3 * i + 2] = p[2]; }
     // Thermal writhe across the local tangent (transported frame of the target shape); applied after the hold
     // fit, scaled by each span's slack (tension suppresses transverse fluctuation).
@@ -168,19 +172,22 @@ export function createRopeKit(kit: MolecularKit) {
       }
     }
     // Per-node targets and weights from pins (split between the two neighbouring nodes) and routes.
-    const T = new Float64Array(3 * n), W = new Float64Array(n);
+    // Holds on one node combine symmetrically: the target is the weight-averaged target and the weight is
+    // 1 − Π(1 − wₖ). Continuous in every weight and independent of the order holds are listed in.
+    const T = new Float64Array(3 * n), W = new Float64Array(n), SW = new Float64Array(n), FREE = new Float64Array(n).fill(1);
     const hold = (i: number, p: KVec3, w: number) => {
       if (i < 0 || i >= n || w <= 0) return;
-      // Strongest hold wins; equal holds average.
-      if (w > W[i] + 1e-9) { W[i] = w; T[3 * i] = p[0]; T[3 * i + 1] = p[1]; T[3 * i + 2] = p[2]; }
-      else if (Math.abs(w - W[i]) <= 1e-9) { T[3 * i] = (T[3 * i] + p[0]) / 2; T[3 * i + 1] = (T[3 * i + 1] + p[1]) / 2; T[3 * i + 2] = (T[3 * i + 2] + p[2]) / 2; }
+      T[3 * i] += p[0] * w; T[3 * i + 1] += p[1] * w; T[3 * i + 2] += p[2] * w; SW[i] += w; FREE[i] *= 1 - Math.min(1, w);
     };
+    const finishHolds = () => { for (let i = 0; i < n; i++) if (SW[i] > 0) { T[3 * i] /= SW[i]; T[3 * i + 1] /= SW[i]; T[3 * i + 2] /= SW[i]; W[i] = 1 - FREE[i]; } };
     for (const r of routes) {
       // Material is laid along the path by arc length (node spacing), never stretched to fill it: a lane longer than
       // the material is covered only as far as the material reaches.
       const curve = kit.polyline(r.points, 'catmull-rom'), a = Math.max(0, Math.ceil(r.from)), b = Math.min(n - 1, Math.floor(r.to));
+      let acc = (a - r.from) * seg(Math.max(0, a - 1));
       for (let i = a; i <= b; i++) {
-        const arcAt = (i - r.from) * spec.spacing, P = [0, 0, 0], Tn = [0, 0, 0];
+        if (i > a) acc += seg(i - 1);
+        const arcAt = acc, P = [0, 0, 0], Tn = [0, 0, 0];
         // Nodes near the lane's end fade out over one spacing, so a moving lane never drops a node abruptly.
         const fade = Math.max(0, Math.min(1, (curve.length - arcAt) / spec.spacing));
         if (fade <= 0) break;
@@ -188,19 +195,23 @@ export function createRopeKit(kit: MolecularKit) {
       }
     }
     for (const pin of pins) {
-      // A pin between nodes holds the nearest node, shifted along the local tangent so the material point lands
-      // on the target (holding both neighbours would freeze that segment's length).
-      const i = Math.max(0, Math.min(n - 1, Math.round(pin.param))), f = pin.param - i;
-      if (Math.abs(f) < 1e-6) hold(i, pin.target, pin.weight);
-      else { const tg = pin.tangent ?? tangent(X, n, i); hold(i, kit.sub(pin.target, kit.scale(tg, f * spec.spacing)), pin.weight); }
+      // A pin between nodes holds both neighbours, weights split by the fraction and targets shifted along the
+      // tangent so the material point lands on the target: continuous as the pin slides along the material.
+      const p = Math.max(0, Math.min(n - 1, pin.param)), i = Math.min(n - 2, Math.floor(p)), f = p - i, tg = pin.tangent ?? tangent(X, n, Math.round(p));
+      if (f < 1e-6) hold(i, pin.target, pin.weight);
+      else if (f > 1 - 1e-6) hold(i + 1, pin.target, pin.weight);
+      else { hold(i, kit.sub(pin.target, kit.scale(tg, f * spec.spacing)), pin.weight * (1 - f)); hold(i + 1, kit.add(pin.target, kit.scale(tg, (1 - f) * spec.spacing)), pin.weight * f); }
       if (pin.tangent && pin.weight > 0) {
-        // Leave the pin along its tangent: nodes on either side are held along the line, fading with distance.
+        // Leave the pin along its tangent: material on either side is held along the line, fading with distance
+        // (split between nodes like the pin itself, so sliding stays continuous).
         for (let k = 1; k <= 2; k++) for (const sgn of [-1, 1]) {
-          const j = Math.round(pin.param) + sgn * k;
-          hold(j, kit.add(pin.target, kit.scale(pin.tangent, sgn * k * spec.spacing)), pin.weight * (k === 1 ? 0.8 : 0.45));
+          const q = p + sgn * k, j = Math.floor(q), g = q - j, w = pin.weight * (k === 1 ? 0.8 : 0.45);
+          const at = (node: number) => kit.add(pin.target, kit.scale(pin.tangent!, (node - p) * spec.spacing));
+          hold(j, at(j), w * (1 - g)); if (g > 1e-6) hold(j + 1, at(j + 1), w * g);
         }
       }
     }
+    finishHolds();
     // Writhe envelope: suppressed near holds in proportion to their weight (continuous in the weights).
     const held: number[] = []; for (let i = 0; i < n; i++) if (W[i] > 0) held.push(i);
     const env = new Float64Array(n).fill(1);
@@ -211,6 +222,7 @@ export function createRopeKit(kit: MolecularKit) {
     // holds interpolates their displacements, and free ends follow rigidly. Tridiagonal (Thomas) per axis. No
     // partition of the rope enters, so engaging, releasing or reordering holds never makes the shape jump; slack
     // is taken up by the projection below (buckling along the writhe, continuous in time).
+    const X0 = Float64Array.from(X);
     if (held.length) {
       // Hold stiffness scaled by the local compliance of the chain (the nearest other holds, weight-continuous), so a
       // partial hold moves its material about in proportion to its weight instead of snapping free at the very end.
@@ -231,6 +243,47 @@ export function createRopeKit(kit: MolecularKit) {
         let d = dp[n - 1]; X[3 * (n - 1) + axis] += d;
         for (let i = n - 2; i >= 0; i--) { d = dp[i] - cp[i] * d; X[3 * i + axis] += d; }
       }
+    }
+    // Slack bulges, continuous in the hold weights and positions. Anchors are pins (at their continuous material
+    // position, however they are split across nodes) and route ends; every pair of anchors (a, b) contributes the
+    // bulge taking up the contour slack between them, weighted by P = w_a · w_b · Π (1 − w) over anchors and routes
+    // strictly between — the weight that a and b are consecutive. As anchors engage, release or slide, bulges hand
+    // over smoothly. Each bulge bows toward the target shape's own side of the chord (seeded side as fallback).
+    const anchors: { p: number; w: number; until?: number }[] = [];
+    for (const pin of pins) if (pin.weight > 0) anchors.push({ p: Math.max(0, Math.min(n - 1, pin.param)), w: pin.weight });
+    for (const r of routes) if (r.weight > 0) anchors.push({ p: Math.max(0, Math.min(n - 1, r.from)), w: r.weight, until: Math.max(0, Math.min(n - 1, r.to)) });
+    anchors.sort((x, y) => x.p - y.p);
+    if (anchors.length > 1) {
+      const seed = spec.writhe?.seed ?? 1, B = new Float64Array(3 * n);
+      const at = (A: Float64Array, q: number): KVec3 => { const i = Math.max(0, Math.min(n - 2, Math.floor(q))), f = q - i; return [A[3 * i] + (A[3 * i + 3] - A[3 * i]) * f, A[3 * i + 1] + (A[3 * i + 4] - A[3 * i + 1]) * f, A[3 * i + 2] + (A[3 * i + 5] - A[3 * i + 2]) * f]; };
+      for (let x = 0; x < anchors.length; x++) {
+        const A0 = anchors[x], pa = A0.until ?? A0.p;
+        let pass = 1;
+        for (let y = x + 1; y < anchors.length && pass > 1e-4; y++) {
+          const A1 = anchors[y], pb = A1.p, P = A0.w * A1.w * pass;
+          pass *= 1 - A1.w;
+          if (P < 1e-4 || pb - pa < 1.5) continue;
+          // Contour of the fitted shape between the anchors (fractional ends).
+          let arc = 0, prev = at(X, pa);
+          for (let i = Math.floor(pa) + 1; i < pb; i++) { const q: KVec3 = [X[3 * i], X[3 * i + 1], X[3 * i + 2]]; arc += kit.distance(prev, q); prev = q; }
+          const Xb = at(X, pb); arc += kit.distance(prev, Xb);
+          let Lr = 0; for (let i = Math.floor(pa); i < Math.ceil(pb); i++) Lr += seg(i) * (Math.min(pb, i + 1) - Math.max(pa, i));
+          const eps = arc < Lr ? Lr / Math.max(arc, 1e-6) - 1 : 0;
+          if (eps <= 0) continue;
+          const H = (2 * arc / Math.PI) * eps / Math.sqrt(eps + 0.03), Xa = at(X, pa), d1 = kit.normalize(kit.sub(Xb, Xa), [1, 0, 0]);
+          const pm = (pa + pb) / 2, off = kit.sub(at(X0, pm), kit.lerp(Xa, Xb, 0.5)), offPerp = kit.sub(off, kit.scale(d1, kit.dot(off, d1))), k = Math.min(1, kit.length(offPerp) / (0.15 * Lr));
+          const q = 0.37 * (pa + pb);
+          let seeded: KVec3 = [Math.sin(seed + 1.3 * q), Math.cos(1.7 * seed + q), Math.sin(2.3 * seed + 0.7 * q)];
+          seeded = kit.normalize(kit.sub(seeded, kit.scale(d1, kit.dot(seeded, d1))), kit.perpendicular(d1));
+          seeded = kit.qRotate(kit.qAxisAngle(d1, 0.5 * Math.sin(0.23 * t + seed + q)), seeded);
+          const side = kit.normalize(kit.add(kit.scale(kit.normalize(offPerp, seeded), k), kit.scale(seeded, 1 - k)), seeded);
+          for (let i = Math.ceil(pa); i <= Math.floor(pb); i++) {
+            const e = P * H * Math.sin(Math.PI * Math.max(0, Math.min(1, (i - pa) / (pb - pa))));
+            B[3 * i] += side[0] * e; B[3 * i + 1] += side[1] * e; B[3 * i + 2] += side[2] * e;
+          }
+        }
+      }
+      for (let i = 0; i < 3 * n; i++) X[i] += B[i];
     }
     // Writhe after the fit: the fit's slack comes only from the (slowly changing) hold geometry, so fast writhe
     // never toggles a span between taut and slack.
@@ -279,7 +332,7 @@ export function createRopeKit(kit: MolecularKit) {
       for (const forward of [it % 2 === 0, it % 2 !== 0]) for (let s = 0; s < n - 1; s++) {
         const i = forward ? s : n - 2 - s, j = i + 1, wi = inv[i], wj = inv[j], w = wi + wj;
         if (w <= 0) continue;
-        const dx = X[3 * j] - X[3 * i], dy = X[3 * j + 1] - X[3 * i + 1], dz = X[3 * j + 2] - X[3 * i + 2], d = Math.hypot(dx, dy, dz) || 1e-9, e = (d - L) / (d * w);
+        const dx = X[3 * j] - X[3 * i], dy = X[3 * j + 1] - X[3 * i + 1], dz = X[3 * j + 2] - X[3 * i + 2], d = Math.hypot(dx, dy, dz) || 1e-9, e = (d - seg(i)) / (d * w);
         X[3 * i] += dx * e * wi; X[3 * i + 1] += dy * e * wi; X[3 * i + 2] += dz * e * wi;
         X[3 * j] -= dx * e * wj; X[3 * j + 1] -= dy * e * wj; X[3 * j + 2] -= dz * e * wj;
       }
