@@ -1625,6 +1625,36 @@ export default scene({ mode: '3d', orbit: false }, s => {
     residue ranges, same pose and thermal motion. `rest: true` adds `whole`
     (the remaining atoms) as the core, else the first part is; other parts are
     attached to the core and can `hinge` relative to it. Ids `id-name`/`id-rest`.
+  - Dynamic DNA: `st.dna(id, { …, dynamic: { flexibility: 'duplex' | 'single',
+    step (bp per rope node), stiffness (0–1: max joint bend 150°→15°), iterations,
+    writhe: { amplitude (Å), wavelength (Å), period (s), modes } | false,
+    holds: [{ basePair | at, target, strength, tangent }], avoid: [handles] } })`
+    (also `st.chromatin`, where positions `at` are fractions 0–1 of the fibre).
+    The atoms are built once along a straight rest axis; each frame a seekable rope
+    solve (target shape + standing-mode writhe → least-squares fit to holds →
+    slack bulges → bend limit, contour length and capsule exclusion) produces a
+    centreline, and every nucleotide (`warpRigid`) bends onto it. Sites, `dock`,
+    `front`, `carry` and riders all use the same bent material frame.
+    Motions (in `st.play`, continuous as they ramp): `dna.hold(bp, target)` —
+    target a handle, `{ of, site, tangent }`, `{ dna, basePair | at }` or a world
+    point; `dna.free(bp)`; `dna.slide(fromBp, toBp)` (material runs through the
+    hold: branch migration, reeling); `dna.route(from, to, path)` — world points,
+    `{ of: handle, path }`, `{ along: rope, from, to, radius, turns, phase }` (a
+    lane around another rope or filament) or `{ wrap: handle, radius, arc }`
+    (material is laid by arc length; it is never stretched to fill a lane);
+    `dna.unroute(from)`; `dna.stretch(from, to, factor)` (RAD51-bound ssDNA 1.5).
+    Queries: `dna.pointAt(position, t?)`, `dna.centerline(t?)`. Sites on a rope:
+    `{ at, radius, angle }`. `dna.debris({ key, count, color, life, speed,
+    incoming })` — removed nucleotides fly off a trim front (or, `incoming`,
+    free nucleotides arrive at a synthesis front). `carry(…, { side })` keeps a
+    large enzyme on one side of the strand. `invasion.loopDirection` arches the
+    displaced strand into an open D-loop.
+  - `st.filament(id, { on: dna, from, to, … })` rides a dynamic rope (helix axis
+    on its rest axis; protomers bend rigidly). `st.junctionArms(id, { holder,
+    basePairs, directions, dynamic })` → `{ arms, center }`: four dynamic arms
+    held at a (moving) junction core. `crowd.behind` (Å) keeps the crowd behind
+    the action plane. Check ropes with `tools/check-rope.mjs` (per-frame jump,
+    contour, seek determinism).
   - `st.tether(id, { from, to, beads (24), radius (Å, 4), length (Å), color })` —
     a flexible linker/stalk/tether: a bead chain whose ends follow `from`/`to`
     (a handle, `{ of: handle, site }`, or a world point) every frame, sagging
