@@ -4,12 +4,21 @@
  * look (event-aligned contact sheet, motion strip) and render (MP4).
  */
 import { createHash } from 'node:crypto';
-import { SceneCompileError, withOfflineScene } from 'animlib/core';
+import { SceneCompileError, getScreenBounds, withOfflineScene } from 'animlib/core';
 import type { AssetRegistry } from 'animlib/core';
 import { openGpu, renderScene } from 'animlib/offline';
 import type { Gpu } from 'animlib/offline';
 import { evaluateAssertions } from './assertions.ts';
 import type { Assertion, AssertionResult } from './assertions.ts';
+
+export interface CompositionSample { time: number; span: [number, number]; offset: [number, number]; offscreen: string[]; edge: string[] }
+/** One line per sample, plus a verdict hint for prompts. */
+export function compositionText(samples: CompositionSample[]): string {
+  const lines = samples.map(c => `t=${c.time.toFixed(2)}s: subjects span ${Math.round(c.span[0] * 100)}% × ${Math.round(c.span[1] * 100)}% of the frame, centre offset (${c.offset[0]}, ${c.offset[1]})${c.offscreen.length ? `; mostly off-screen: ${c.offscreen.join(', ')}` : ''}${c.edge.length ? `; at the edge: ${c.edge.join(', ')}` : ''}`);
+  const small = samples.filter(c => c.span[0] * c.span[1] < 0.35).length, off = samples.filter(c => Math.abs(c.offset[0]) > 0.15 || Math.abs(c.offset[1]) > 0.15).length;
+  const hints = [small ? `${small}/${samples.length} samples: subjects cover under 35% of the frame area (consider framing closer or using the free space)` : '', off ? `${off}/${samples.length} samples: subjects off-centre by more than 15% (consider re-centring)` : ''].filter(Boolean);
+  return `${lines.join('\n')}${hints.length ? `\nHints: ${hints.join('; ')}.` : ''}`;
+}
 
 export interface CompileReport { ok: boolean; duration?: number; ids?: string[]; error?: string; warnings: string[] }
 
@@ -57,6 +66,36 @@ export class Workbench {
     return withOfflineScene(source, this.input(), sampler =>
       evaluateAssertions(assertions, { sample: t => sampler.sample(t), duration: sampler.scene.duration, assetGeometry: sampler.assetGeometry }, this.viewport),
     { modelAssets: this.modelAssets, executionLimitMs: 10_000 });
+  }
+
+  /**
+   * Advisory composition measurements at the given times: the screen box spanned by the planned entities
+   * (fractions of the frame), how far its centre sits from the frame centre, and which entities are mostly
+   * off-screen or crowding an edge. Geometry is measured, not judged by a model.
+   */
+  async composition(source: string, ids: string[], times: number[]): Promise<CompositionSample[]> {
+    return withOfflineScene(source, this.input(), sampler => {
+      const { width, height } = this.viewport;
+      return times.map(time => {
+        const frame = sampler.sample(time), present = new Set(frame.elements.filter(e => e.opacity > 0.05).map(e => e.id));
+        let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+        const offscreen: string[] = [], edge: string[] = [];
+        for (const id of ids) {
+          if (!present.has(id)) continue;
+          let full, clipped;
+          try { full = getScreenBounds(frame, id, { width, height, clip: false, assetGeometry: sampler.assetGeometry }); clipped = getScreenBounds(frame, id, { width, height, clip: true, assetGeometry: sampler.assetGeometry }); } catch { continue; }
+          if (!full) continue;
+          const area = (b?: { left: number; right: number; top: number; bottom: number }) => b ? Math.max(0, b.right - b.left) * Math.max(0, b.bottom - b.top) : 0;
+          if (area(full) > 0 && area(clipped) / area(full) < 0.5) offscreen.push(id);
+          else if (clipped && (clipped.left < width * 0.02 || clipped.right > width * 0.98 || clipped.top < height * 0.02 || clipped.bottom > height * 0.98) && area(full) < width * height * 0.5) edge.push(id);
+          if (clipped) { left = Math.min(left, clipped.left); top = Math.min(top, clipped.top); right = Math.max(right, clipped.right); bottom = Math.max(bottom, clipped.bottom); }
+        }
+        if (!(right > left)) return { time, span: [0, 0] as [number, number], offset: [0, 0] as [number, number], offscreen, edge };
+        const r = (v: number) => Math.round(v * 100) / 100;
+        return { time, span: [r((right - left) / width), r((bottom - top) / height)] as [number, number],
+          offset: [r(((left + right) / 2 - width / 2) / width), r(((top + bottom) / 2 - height / 2) / height)] as [number, number], offscreen, edge };
+      });
+    }, { modelAssets: this.modelAssets, executionLimitMs: 10_000 });
   }
 
   private device() { return this.gpu ??= openGpu(); }

@@ -9,7 +9,7 @@ import type { Llm } from './llm.ts';
 import { pngImage } from './llm.ts';
 import type { FilmPlan, ScenePlan } from './plan.ts';
 import type { AssertionResult } from './assertions.ts';
-import { Workbench, eventTimes } from './workbench.ts';
+import { Workbench, compositionText, eventTimes } from './workbench.ts';
 
 export const DIMENSIONS = ['causal', 'concurrency', 'motion', 'camera', 'labels', 'completeness'] as const;
 export interface Finding { time: number; severity: 'blocker' | 'major' | 'minor'; problem: string; fix: string }
@@ -52,11 +52,13 @@ export async function reviewScene(input: { llm: Llm; bench: Workbench; plan: Fil
       review = args; return { text: 'Review recorded.', terminate: true };
     },
   };
+  const composition = await input.bench.composition(input.source, scene.entities.map(e => e.id), times).then(compositionText, () => '');
   const evidence = input.checks.map(r => `#${r.index} ${r.kind}: ${r.status}${input.disputes.some(d => d.index === r.index) ? ' (disputed by author)' : ''} — ${r.detail}`).join('\n');
   const prompt = [
     `Film: "${input.plan.title}" — question: ${input.plan.question}`,
     `Scene plan:\n${JSON.stringify(scene, null, 1)}`,
     `Host assertion evidence (measured at every frame):\n${evidence}`,
+    composition ? `Measured composition of the planned entities at the sheet times (frame fractions):\n${composition}` : '',
     input.disputes.length ? `Author disputes:\n${input.disputes.map(d => `#${d.index}: ${d.reason}`).join('\n')}\nJudge whether each disputed assertion's purpose is nonetheless met on screen.` : '',
     `Image 1: contact sheet, 3 columns, frames at t = ${look.times.map(t => t.toFixed(2)).join(', ')} s (left→right, top→bottom).`,
     ...look.strips.map((s, i) => `Image ${i + 2}: motion strip, 6 consecutive frames at t = ${s.times.join(', ')} s.`),
