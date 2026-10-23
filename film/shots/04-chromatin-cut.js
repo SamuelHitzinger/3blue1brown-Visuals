@@ -18,23 +18,27 @@ export default scene({ mode: '3d', orbit: false }, s => {
   // Background fibres (they sway too).
   st.chromatin('far-1', { nucleosomes: 12, linker: 30, arrangement: 'zigzag', colors: { ...colors, protein: Color.BLUE_E }, recede: 0.35, path: [[-1600, -380, -700], [0, -380, -650], [1600, -460, -720]], dynamic: { writhe: { amplitude: 60, period: 7 } } });
   st.chromatin('far-2', { nucleosomes: 12, linker: 30, arrangement: 'zigzag', colors: { ...colors, protein: Color.BLUE_E }, recede: 0.45, path: [[-1600, -60, -1200], [0, -100, -1250], [1600, -200, -1200]], dynamic: { writhe: { amplitude: 60, period: 8 } } });
+  // Every element exists from frame zero (no births): riders, their arms and the MRN bridge are created before
+  // time first advances, then docked/started in one instantaneous play.
   // Arm-bearing complexes riding the fibre; their flexible arms wave from tip blobs that wander.
   const riders = [[left, 0.25, 1.2], [left, 0.62, -1.0], [right, 0.3, 1.6], [right, 0.7, -0.6]];
+  const kit_offset = (p, ang, d) => [p[0] + 0.3 * d, p[1] + Math.cos(ang) * d, p[2] + Math.sin(ang) * d];
+  const starts = [];
   riders.forEach(([fib, at, ang], i) => {
-    const body = st.structure('complex-' + i, { asset: 'mrn-dna', chains: ['D', 'E'], color: Color.BLUE_B, colorBy: 'molecule', position: [0, 60, 0] });
-    st.play([body.dock(fib, { site: { at, radius: 75, angle: ang } })], { duration: 0.01 });
+    const p = kit_offset(fib.pointAt(at), ang, 7.5);
+    const body = st.structure('complex-' + i, { asset: 'mrn-dna', chains: ['D', 'E'], color: Color.BLUE_B, colorBy: 'molecule', position: p });
     const tip = st.blob('tip-' + i, { radius: 14, seed: 3 + i, color: Color.BLUE_B, position: kit_offset(fib.pointAt(at), ang, 32) });
     st.tether('arm-' + i, { from: body, to: tip, radius: 7, length: 420, color: Color.BLUE_B });
-    st.play([tip.wander({ amplitude: 60 })], { duration: 0.01 });
+    starts.push(body.dock(fib, { site: { at, radius: 75, angle: ang } }), tip.wander({ amplitude: 60 }));
   });
-  function kit_offset(p, ang, d) { return [p[0] + 0.3 * d, p[1] + Math.cos(ang) * d, p[2] + Math.sin(ang) * d]; }
-  // MRN repair complex near the cut site from the start: two heads whose coiled-coil arms meet at a zinc hook.
+  // MRN repair complex at the cut site: two heads whose coiled-coil arms meet at a zinc hook.
   const joint0 = left.pointAt(1);
   const mrnL = st.structure('mrn-l', { asset: 'mrn-dna', chains: ['A', 'B', 'D', 'E', 'F'], color: Color.BLUE_C, colorBy: 'molecule', position: [joint0[0] - 34, joint0[1] - 26, joint0[2] + 22] });
   const mrnR = st.structure('mrn-r', { asset: 'mrn-dna', chains: ['A', 'B', 'D', 'E', 'F'], color: Color.BLUE_C, colorBy: 'molecule', position: [joint0[0] + 34, joint0[1] + 20, joint0[2] + 22] });
   const hook = st.blob('hook', { radius: 18, seed: 9, color: Color.BLUE_C, position: [joint0[0] + 4, joint0[1] + 14, joint0[2] + 34] });
   st.tether('bridge-l', { from: mrnL, to: hook, radius: 8, length: 640, color: Color.BLUE_C });
   st.tether('bridge-r', { from: mrnR, to: hook, radius: 8, length: 640, color: Color.BLUE_C });
+  st.play(starts, { duration: 0 });
   st.label('DNA', { for: right, side: 'up', hold: 3.5 });
   st.wait(3.5);
   // The cutter searches near the fibre (changes direction and orientation), then settles on the linker at the joint.
@@ -43,14 +47,14 @@ export default scene({ mode: '3d', orbit: false }, s => {
   st.label('DNA-Cutting Enzyme', { for: cas9, side: 'up', hold: 5 });
   st.play([cas9.moveTo([joint[0] - 14, joint[1] + 26, joint[2] + 12], { drift: 30, bend: 0.4 })], { duration: 2.2 });
   st.play([cas9.moveTo([joint[0] + 10, joint[1] + 16, joint[2] - 4], { drift: 20, bend: 0.5 })], { duration: 1.6 });
-  st.play([cas9.moveTo([joint[0] + 1, joint[1] + 9, joint[2] + 3], { drift: 6 })], { duration: 1.4 });
-  st.wait(0.8);
+  // While the cutter settles, the MRN heads close in on either side of the site and grip the DNA there.
+  st.play([cas9.moveTo([joint[0] + 1, joint[1] + 9, joint[2] + 3], { drift: 6 }), mrnL.moveTo([joint[0] - 6, joint[1] - 5, joint[2] + 3]), mrnR.moveTo([joint[0] + 6, joint[1] + 5, joint[2] + 3])], { duration: 1.4 });
+  st.play([left.hold(1, mrnL), right.hold(0, mrnR)], { duration: 0.8 });
   // Cut: the join lets go; both ends recoil toward their own rest shapes while the cutter leaves. Each MRN head
   // takes a broken end and travels with it, so the bridge between them stays connected through the separation.
   // Where the heads carry the ends (the ends follow the heads once held).
   const endL = [joint[0] - 8, joint[1] - 30, joint[2] + 6], endR = [joint[0] + 8, joint[1] + 32, joint[2] - 4];
-  st.play([left.free(1), right.free(0), cas9.release({ distance: 260, direction: [-0.6, 1, 0.7] }),
-    left.hold(1, mrnL), right.hold(0, mrnR), mrnL.moveTo([endL[0] - 4, endL[1] - 10, endL[2] + 6]), mrnR.moveTo([endR[0] + 4, endR[1] + 10, endR[2] + 6])], { duration: 1.6 });
+  st.play([left.free(1, { dna: right, at: 0 }), right.free(0, [0, 4, 0]), cas9.release({ distance: 260, direction: [-0.6, 1, 0.7] }), mrnL.moveTo([endL[0] - 4, endL[1] - 10, endL[2] + 6]), mrnR.moveTo([endR[0] + 4, endR[1] + 10, endR[2] + 6])], { duration: 1.6 });
   st.play([hook.moveTo([(endL[0] + endR[0]) / 2 + 10, (endL[1] + endR[1]) / 2 + 4, (endL[2] + endR[2]) / 2 + 26])], { duration: 2 });
   st.label('DNA Break Repair Activation', { for: hook, side: 'up', hold: 4 });
   st.wait(3.5);

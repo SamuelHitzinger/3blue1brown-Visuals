@@ -94,6 +94,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
     const isRef = (f: Frame): f is FrameRef => typeof (f as FrameRef).at === 'function';
     interface Segment { start: number; duration: number; frame: Frame | null; make: (from: Pose) => (u: number) => Pose; sampler?: (u: number) => Pose }
     interface RopePinState { param: number; target: (t: number) => KVec3; weight: (t: number) => number; tangent?: (t: number) => KVec3 | undefined; ramps: { start: number; duration: number; to: number }[];
+      /** What the hold grips (as authored): lets `free(bp, target)` release one hold among several at a position. */
+      source?: any;
       /** Sliding: the held material position changes over time (branch migration, reeling). */
       slides?: { start: number; duration: number; to: number }[] }
     interface RopeRouteState { from: number; to: number; points: (t: number) => KVec3[]; weight: (t: number) => number; ramps?: { start: number; duration: number; to: number }[] }
@@ -514,7 +516,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         let holds = 0;
         /** Motion: base pair `bp` is drawn to `target` (handle, { of, site, tangent }, { dna, basePair } or world point) and held there. */
         api.hold = (bp: number, target: any, o: AnyRecord = {}) => {
-          const tgt = ropeTarget(target, `${el.id}.hold`), pin: RopePinState = { param: paramOf(bp), target: tgt.target, tangent: o.tangent === false ? undefined : tgt.tangent, ramps: [], weight: () => 0 };
+          const tgt = ropeTarget(target, `${el.id}.hold`), pin: RopePinState = { param: paramOf(bp), target: tgt.target, tangent: o.tangent === false ? undefined : tgt.tangent, ramps: [], weight: () => 0, source: target };
           pin.weight = t => rampWeight(0, pin.ramps, t) * (o.strength ?? 1);
           r.pins.push(pin);
           return { __molecularMotion: true, element: `${el.id}#hold${holds++}`, register: (start: number, duration: number) => { pin.ramps.push({ start, duration, to: 1 }); r.cache.clear(); } };
@@ -540,9 +542,11 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           return { __molecularMotion: true, element: `${el.id}#unroute${holds++}`, register: (start: number, duration: number) => { for (const route of routes) (route as any).ramps.push({ start, duration, to: 0 }); r.cache.clear(); } };
         };
         /** Motion: let go of every hold at `bp` (the material relaxes back to the free rope). */
-        api.free = (bp: number) => {
-          // A hold is named by the base pair it first gripped, or by where its latest slide took it.
-          const param = paramOf(bp), pins = r.pins.filter(pin => Math.abs(pin.param - param) < 1e-6 || Math.abs((pin.slides?.at(-1)?.to ?? NaN) - param) < 1e-6);
+        api.free = (bp: number, target?: any) => {
+          // A hold is named by the base pair it first gripped, or by where its latest slide took it; `target` picks one
+          // hold among several at that position (the handle / point / spec it was given).
+          const same = (a: any, b: any) => a === b || (a && b && typeof a === 'object' && typeof b === 'object' && ((a.id !== undefined && a.id === b.id) || (a.of !== undefined && a.of === b.of) || (a.dna !== undefined && a.dna === b.dna) || JSON.stringify(a) === JSON.stringify(b)));
+          const param = paramOf(bp), pins = r.pins.filter(pin => (Math.abs(pin.param - param) < 1e-6 || Math.abs((pin.slides?.at(-1)?.to ?? NaN) - param) < 1e-6) && (target === undefined || same(pin.source, target)));
           if (!pins.length) throw new Error(`${el.id}.free(${bp}): nothing holds that base pair`);
           return { __molecularMotion: true, element: `${el.id}#free${holds++}`, register: (start: number, duration: number) => { for (const pin of pins) pin.ramps.push({ start, duration, to: 0 }); r.cache.clear(); } };
         };
@@ -772,7 +776,8 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       const ch2 = params.chromatin ?? {}, nNuc = ch2.nucleosomes ?? 6, linkerA = (ch2.linker ?? 40) * RISE, arr = ch2.arrangement ?? 'zigzag';
       const fibreSpacing = ch2.spacing ?? (arr === 'string' ? 70 + linkerA * 0.55 : arr === 'zigzag' ? 40 + linkerA * 0.35 : 110 / 6);
       const L = fibre ? fibreSpacing * nNuc : Math.max(RISE, (N - 1) * RISE);
-      const spacing = fibre ? (dyn.spacing ?? Math.min(45, fibreSpacing / 2)) : (dyn.step ?? (single ? 3 : 8)) * RISE, nodes = Math.ceil(L / spacing - 1e-9) + 1;
+      // Node spacing divides the molecule exactly, so both ends sit on nodes (end holds are never split).
+      const target = fibre ? (dyn.spacing ?? Math.min(45, fibreSpacing / 2)) : (dyn.step ?? (single ? 3 : 8)) * RISE, nodes = Math.max(2, Math.round(L / target) + 1), spacing = L / (nodes - 1);
       const xOf = (v: number) => fibre ? v * L : v * RISE;
       if (!(nodes >= 2 && nodes <= 512)) throw new Error(`dna(${id}) dynamic: ${nodes} rope nodes (2–512); raise dynamic.step`);
       const axis: number[] = []; for (let i = 0; i < nodes; i++) axis.push(i * spacing, 0, 0);
@@ -799,7 +804,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       for (const h of dyn.holds ?? []) {
         const tgt = ropeTarget(h.target, `${id}.dynamic.holds`);
         // Held from the start; `free` ramps it to zero later.
-        const pin: RopePinState = { param: xOf(h.basePair ?? h.at ?? 0) / spacing, target: tgt.target, tangent: h.tangent === false ? undefined : tgt.tangent, ramps: [], weight: () => 0 };
+        const pin: RopePinState = { param: xOf(h.basePair ?? h.at ?? 0) / spacing, target: tgt.target, tangent: h.tangent === false ? undefined : tgt.tangent, ramps: [], weight: () => 0, source: h.target };
         pin.weight = t => rampWeight(h.strength ?? 1, pin.ramps, t);
         ropeState.pins.push(pin);
       }

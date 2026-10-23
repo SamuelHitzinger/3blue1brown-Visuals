@@ -195,12 +195,12 @@ export function createRopeKit(kit: MolecularKit) {
       }
     }
     for (const pin of pins) {
-      // A pin between nodes holds both neighbours, weights split by the fraction and targets shifted along the
-      // tangent so the material point lands on the target: continuous as the pin slides along the material.
+      // A pin between nodes holds both neighbours (weights min(1, 2·share): both fully held midway, so the pin stays
+      // firm) with targets shifted along the tangent so the material point lands on the target; continuous as it slides.
       const p = Math.max(0, Math.min(n - 1, pin.param)), i = Math.min(n - 2, Math.floor(p)), f = p - i, tg = pin.tangent ?? tangent(X, n, Math.round(p));
       if (f < 1e-6) hold(i, pin.target, pin.weight);
       else if (f > 1 - 1e-6) hold(i + 1, pin.target, pin.weight);
-      else { hold(i, kit.sub(pin.target, kit.scale(tg, f * spec.spacing)), pin.weight * (1 - f)); hold(i + 1, kit.add(pin.target, kit.scale(tg, (1 - f) * spec.spacing)), pin.weight * f); }
+      else { hold(i, kit.sub(pin.target, kit.scale(tg, f * spec.spacing)), pin.weight * Math.min(1, 2 * (1 - f))); hold(i + 1, kit.add(pin.target, kit.scale(tg, (1 - f) * spec.spacing)), pin.weight * Math.min(1, 2 * f)); }
       if (pin.tangent && pin.weight > 0) {
         // Leave the pin along its tangent: material on either side is held along the line, fading with distance
         // (split between nodes like the pin itself, so sliding stays continuous).
@@ -322,9 +322,19 @@ export function createRopeKit(kit: MolecularKit) {
           if (inv[i] <= 0) continue;
           const px = X[3 * i] - o.center[0], py = X[3 * i + 1] - o.center[1], pz = X[3 * i + 2] - o.center[2];
           const f = uu > 1e-9 ? Math.max(0, Math.min(1, (px * ux + py * uy + pz * uz) / uu)) : 0;
-          const dx = px - ux * f, dy = py - uy * f, dz = pz - uz * f, d = Math.hypot(dx, dy, dz);
-          if (d >= o.radius || d < 1e-9) continue;
-          const push = 0.5 * (o.radius - d) / d * inv[i];
+          let dx = px - ux * f, dy = py - uy * f, dz = pz - uz * f;
+          const d = Math.hypot(dx, dy, dz);
+          if (d >= o.radius) continue;
+          // Deep inside, the node's own side is ill-defined (it flips between frames): blend toward the side the
+          // authored target shape (X0: rest pose under the rigid motion, continuous in time) is on.
+          const qx = X0[3 * i] - o.center[0], qy = X0[3 * i + 1] - o.center[1], qz = X0[3 * i + 2] - o.center[2];
+          const g = uu > 1e-9 ? Math.max(0, Math.min(1, (qx * ux + qy * uy + qz * uz) / uu)) : 0;
+          let fx = qx - ux * g, fy = qy - uy * g, fz = qz - uz * g; const fl = Math.hypot(fx, fy, fz);
+          if (fl < 1e-9) { fx = dx; fy = dy; fz = dz; }
+          const k = Math.max(0, Math.min(1, d / (0.6 * o.radius))), nl = Math.max(d, 1e-9), ml = Math.max(Math.hypot(fx, fy, fz), 1e-9);
+          dx = dx / nl * k + fx / ml * (1 - k); dy = dy / nl * k + fy / ml * (1 - k); dz = dz / nl * k + fz / ml * (1 - k);
+          const ul = Math.hypot(dx, dy, dz); if (ul < 1e-9) continue;
+          const push = 0.5 * (o.radius - d) / ul * inv[i];
           X[3 * i] += dx * push; X[3 * i + 1] += dy * push; X[3 * i + 2] += dz * push;
         }
       }
