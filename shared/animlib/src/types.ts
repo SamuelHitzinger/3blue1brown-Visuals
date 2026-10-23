@@ -141,6 +141,10 @@ export interface Geometry extends ExplanatoryGeometry {
   progress?: Record<string, number>;
   /** Atoms: background crowd that yields to the camera (instances in its sightline to the target fade away). */
   clearView?: boolean;
+  /** Atoms: rest centreline (packed xyz nodes, Å) the source was built along; enables `centerline`. */
+  axis?: number[];
+  /** Atoms: bent centreline (same node count as `axis`, Å); every atom follows its local frame. */
+  centerline?: number[];
 }
 export interface TextGlow {
   /** Halo color token, default BLACK. */
@@ -358,6 +362,8 @@ export type ReactiveProperties = Pick<ElementStyle, 'position' | 'rotation' | 's
   scalarColors?: ScalarColors | null;
   /** Atoms: per-frame instance transforms (same count and seeds as created). */
   instances?: AtomInstances;
+  /** Atoms: per-frame bent centreline (packed xyz, same node count as `axis`). */
+  centerline?: number[];
 };
 export interface ReactiveBinding {
   target: string;
@@ -638,6 +644,10 @@ export interface AtomsProps extends Pick<ElementStyle, 'position' | 'rotation' |
   progress?: Record<string, number>;
   /** Background crowd: instances in the camera's sightline to its target fade away (any camera path). */
   clearView?: boolean;
+  /** Rest centreline (packed xyz nodes, Å) the source was built along; enables a per-frame `centerline`. */
+  axis?: number[];
+  /** Bent centreline (same node count as `axis`, Å), usually bound per frame with s.bind. */
+  centerline?: number[];
 }
 
 export type ViewContext = Omit<SceneContext, "view">;

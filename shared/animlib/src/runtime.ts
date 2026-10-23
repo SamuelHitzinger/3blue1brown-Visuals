@@ -443,6 +443,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
         ...(w ? { wiggle: { amplitude: w.amplitude ?? 0.3, frequency: w.frequency ?? 0.12, speed: w.speed ?? 1 } } : {}),
         ...(props.instances !== undefined ? { instances: clone(props.instances) } : {}), ...(props.progress !== undefined ? { progress: clone(props.progress) } : {}),
         ...(props.clearView !== undefined ? { clearView: props.clearView } : {}),
+        ...(props.axis !== undefined ? { axis: clone(props.axis) } : {}), ...(props.centerline !== undefined ? { centerline: clone(props.centerline) } : {}),
         position: props.position, rotation: props.rotation, opacity: props.opacity, recede: props.recede, thermal: props.thermal, viewportOffset: props.viewportOffset, castShadow: props.castShadow, stroke: 'none',
       });
       // Geometry scale is Å→world; the element scale stays separately animatable.
@@ -728,7 +729,7 @@ export function buildScene(options: SceneOptions, builder: (context: SceneContex
     const output = binding.callback(...binding.dependencies.map(dep => dep === timeHandle ? time ?? 0 : values[(dep as SliderHandle).id] as number));
     if (!output || typeof output !== 'object' || Array.isArray(output)) throw new Error('Reactive bindings must return property objects');
     const keys = Object.keys(output).sort();
-    if (!keys.length || keys.some(key => !['radius','position','rotation','scale','opacity','fill','vertices','normals','material','texture','scalarColors','points','strokeStart','strokeEnd','dashOffset','instances'].includes(key))) throw new Error('Unsupported reactive property');
+    if (!keys.length || keys.some(key => !['radius','position','rotation','scale','opacity','fill','vertices','normals','material','texture','scalarColors','points','strokeStart','strokeEnd','dashOffset','instances','centerline'].includes(key))) throw new Error('Unsupported reactive property');
     if (binding.keys && JSON.stringify(keys) !== JSON.stringify(binding.keys)) throw new Error('Reactive bindings must return the same property keys on every update');
     binding.keys ??= keys;
     const properties = { ...output };

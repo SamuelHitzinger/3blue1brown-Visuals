@@ -5,6 +5,7 @@
 import { createMolecularKit } from './kit.js';
 import { createChoreography } from './choreography.js';
 import { createMolecularStage, type StageOptions } from './stage.js';
+import { createRopeKit } from './rope.js';
 
 export * from './contract.js';
 export { buildAtomLods, unionVolume, DEFAULT_LOD_LEVELS } from './lod.js';
@@ -18,9 +19,11 @@ export { registerMolecularGenerators, MOLECULAR_GENERATORS, type MolecularGenera
 export { createMolecularKit, type MolecularKit, type Pose } from './kit.js';
 export { createChoreography, type Choreography, type Site } from './choreography.js';
 export { createMolecularStage, type StageOptions, type MolecularHandle, type MolecularStage } from './stage.js';
+export { createRopeKit, type RopeKit, type RopeSpec, type RopePin, type RopeRoute, type RopeWrithe } from './rope.js';
+export { bindCurveWarp, applyCurveWarp, curveWarpBounds, type CurveWarpBinding } from './curve-warp.js';
 
 /** Self-contained factories, installable by source in the scene VM (like runtime.ts domainFactories). */
-export const molecularStageFactories = Object.freeze({ createMolecularKit, createChoreography, createMolecularStage });
+export const molecularStageFactories = Object.freeze({ createMolecularKit, createChoreography, createRopeKit, createMolecularStage });
 
 /**
  * JavaScript source defining `molecularStage(s, options)` inside a sandbox
@@ -28,11 +31,11 @@ export const molecularStageFactories = Object.freeze({ createMolecularKit, creat
  */
 export function molecularStageSource(name = 'molecularStage'): string {
   if (!/^[A-Za-z_$][\w$]*$/.test(name)) throw new Error('Invalid identifier');
-  return `const ${name} = (() => { const kit = (${createMolecularKit.toString()})(); const choreography = (${createChoreography.toString()})(kit); return (${createMolecularStage.toString()})({ kit, choreography }).stage; })();`;
+  return `const ${name} = (() => { const kit = (${createMolecularKit.toString()})(); const choreography = (${createChoreography.toString()})(kit); const rope = (${createRopeKit.toString()})(kit); return (${createMolecularStage.toString()})({ kit, choreography, rope }).stage; })();`;
 }
 
 /** Host-side convenience (tests, node tools): a stage bound to fresh kit/choreography instances. */
 export function stage(s: unknown, options?: StageOptions) {
   const kit = createMolecularKit();
-  return createMolecularStage({ kit, choreography: createChoreography(kit) }).stage(s, options);
+  return createMolecularStage({ kit, choreography: createChoreography(kit), rope: createRopeKit(kit) }).stage(s, options);
 }

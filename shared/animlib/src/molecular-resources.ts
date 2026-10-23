@@ -470,7 +470,7 @@ export function quantizeProgress(progress?: Record<string, number>): Record<stri
 
 // ---------------------------------------------------------------- compiled geometry helpers
 export interface AtomsGeometry { kind: 'atoms'; source: AtomSourceDescriptor; scale: number; colorBy: AtomColorMode; color?: PaletteColor; chainColors?: Record<string, PaletteColor>;
-  valueJitter: number; wiggle?: AtomWiggle; instances?: AtomInstances; progress?: Record<string, number>; clearView?: boolean }
+  valueJitter: number; wiggle?: AtomWiggle; instances?: AtomInstances; progress?: Record<string, number>; clearView?: boolean; axis?: number[]; centerline?: number[] }
 export const atomsGeometry = (g: Geometry): AtomsGeometry => g as unknown as AtomsGeometry;
 export function atomSourceFor(g: Geometry, palette?: ColorPalette, progress?: Record<string, number>): AtomSource {
   const a = atomsGeometry(g);
@@ -501,6 +501,25 @@ function sourceBounds(g: AtomsGeometry, assets?: AtomAssetResolver): Bounds3D {
 /** Conservative element-local bounds (world units): wiggle, instance transforms and per-instance thermal included. */
 export function atomsLocalBounds(geometry: Geometry, assets?: AtomAssetResolver, thermal?: { amplitude: number; rotation: number }): Bounds3D {
   const g = atomsGeometry(geometry), b = sourceBounds(g, assets), pad = g.wiggle?.amplitude ?? 0;
+  if (g.axis && g.centerline) {
+    // Bent centreline: the curve nodes padded by the farthest source corner from the rest axis (and spline overshoot).
+    const corners: Vec3[] = [0, 1, 2, 3, 4, 5, 6, 7].map(i => [i & 1 ? b.max[0] : b.min[0], i & 2 ? b.max[1] : b.min[1], i & 4 ? b.max[2] : b.min[2]]);
+    const n = g.axis.length / 3, A = g.axis, C = g.centerline;
+    let reach = 0, span = 0;
+    for (const c of corners) {
+      let best = Infinity;
+      for (let i = 0; i < n - 1; i++) {
+        const d = [A[3 * i + 3] - A[3 * i], A[3 * i + 4] - A[3 * i + 1], A[3 * i + 5] - A[3 * i + 2]], L2 = d[0] ** 2 + d[1] ** 2 + d[2] ** 2 || 1;
+        const t = Math.max(0, Math.min(1, ((c[0] - A[3 * i]) * d[0] + (c[1] - A[3 * i + 1]) * d[1] + (c[2] - A[3 * i + 2]) * d[2]) / L2));
+        best = Math.min(best, Math.hypot(c[0] - A[3 * i] - d[0] * t, c[1] - A[3 * i + 1] - d[1] * t, c[2] - A[3 * i + 2] - d[2] * t));
+      }
+      reach = Math.max(reach, best);
+    }
+    for (let i = 0; i < n - 1; i++) span = Math.max(span, Math.hypot(C[3 * i + 3] - C[3 * i], C[3 * i + 4] - C[3 * i + 1], C[3 * i + 5] - C[3 * i + 2]));
+    const r = reach + 0.25 * span + pad + 2, min = [Infinity, Infinity, Infinity] as Vec3, max = [-Infinity, -Infinity, -Infinity] as Vec3;
+    for (let i = 0; i < n; i++) for (let a = 0; a < 3; a++) { min[a] = Math.min(min[a], (C[3 * i + a] - r) * g.scale); max[a] = Math.max(max[a], (C[3 * i + a] + r) * g.scale); }
+    return { min, max };
+  }
   const min = b.min.map(v => (v - pad) * g.scale) as Vec3, max = b.max.map(v => (v + pad) * g.scale) as Vec3;
   const transforms = g.instances?.transforms;
   if (!transforms) return { min, max };

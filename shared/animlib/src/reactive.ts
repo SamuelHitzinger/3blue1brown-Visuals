@@ -2,7 +2,7 @@ import { validateSurfaceAppearance } from './appearance-validation.js';
 import { paletteResolver } from './palette.js';
 import type { CompiledScene, ElementState, ReactiveProperties, ReactiveUpdate, Vec3 } from './types.js';
 
-const keys = new Set(['radius', 'position', 'rotation', 'scale', 'opacity', 'fill', 'vertices', 'normals', 'material', 'texture', 'scalarColors', 'points', 'strokeStart', 'strokeEnd', 'dashOffset', 'instances']);
+const keys = new Set(['radius', 'position', 'rotation', 'scale', 'opacity', 'fill', 'vertices', 'normals', 'material', 'texture', 'scalarColors', 'points', 'strokeStart', 'strokeEnd', 'dashOffset', 'instances', 'centerline']);
 function check(value: unknown, message: string): asserts value { if (!value) throw new Error(message); }
 const finite = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && Math.abs(value) <= 1e6;
 
@@ -31,6 +31,12 @@ function validateReactiveProperties(properties: ReactiveProperties, target: Elem
         check(t[i] !== undefined && [0, 1, 2, 3, 4, 5, 6, 7].every(k => finite(t[i + k])) && (t[i + 7] as number) > 0 && Math.abs(Math.hypot(t[i + 3], t[i + 4], t[i + 5], t[i + 6]) - 1) < 1e-3, `Invalid reactive instance ${i / 8}`);
       }
       check(v.seeds === undefined || JSON.stringify(v.seeds) === JSON.stringify(base.seeds), 'Reactive instances must keep their seeds');
+    }
+    else if (key === 'centerline') {
+      // A bent centreline keeps the node count of the axis the atoms were built along.
+      const axis = target.geometry.kind === 'atoms' ? (target.geometry as { axis?: number[] }).axis : undefined;
+      check(axis, 'Reactive centerline requires an atoms element created with an axis');
+      check(Array.isArray(value) && value.length === axis.length && (value as unknown[]).every(finite), 'Reactive centerline must keep the axis node count and be finite');
     }
     else if (key === 'strokeStart' || key === 'strokeEnd' || key === 'dashOffset') {
       check(['path','line','arrow'].includes(target.geometry.kind), `Reactive ${key} requires a path, line, or arrow`);
@@ -135,6 +141,7 @@ export function applyReactiveProperties(element: ElementState, properties: React
       const seeds = (element.geometry as { instances?: { seeds?: number[] } }).instances?.seeds, next = structuredClone(value) as { transforms: number[]; seeds?: number[] };
       Object.assign(element.geometry, { instances: { ...next, ...(next.seeds === undefined && seeds ? { seeds } : {}) } });
     }
+    else if (key === 'centerline') Object.assign(element.geometry, { centerline: [...value as number[]] });
     else if (['vertices', 'normals', 'material', 'texture', 'scalarColors', 'points'].includes(key)) {
       if (value === null) delete (element.geometry as unknown as Record<string, unknown>)[key];
       else Object.assign(element.geometry, { [key]: structuredClone(value) });

@@ -4,6 +4,7 @@ import { project, rotate } from './geometry.js';
 import { ATOM_LIMITS, atomDeformerFor, atomSourceFor, atomsGeometry, hash01, instanceCount, prepareAtomSourceSync, progressNeighbours, quatRotate, sourceIdentity, stableJSON,
   type AtomAssetResolver, type AtomBuffer, type AtomLevel, type PreparedAtomDeformer } from './molecular-resources.js';
 import type { CompiledScene, Geometry } from './types.js';
+import { applyCurveWarp, bindCurveWarp, curveWarpBounds, type CurveWarpBinding } from './molecular/curve-warp.js';
 
 /** Six vec4 per instance: affine rows (local Å → world), wiggle, thermal/opacity, seed/viewport offset. */
 export const INSTANCE_FLOATS = 24;
@@ -74,9 +75,15 @@ export class AtomStore {
   /** Bytes currently held in mutable atom states. */
   get mutableBytes(): number { return this.bytes; }
   resolve(geometry: Geometry, palette: ColorPalette | undefined, slot: string): ResolvedAtoms { return this.lookup(geometry, palette, slot).resolve(); }
-  /** Bounds now; mutable state only when `resolve` is called. */
+  /** Bounds now; mutable state only when `resolve` is called. A bent centreline (`centerline`) re-poses the rest state. */
   lookup(geometry: Geometry, palette: ColorPalette | undefined, slot: string): PendingAtoms {
-    const plan = this.plan(geometry, palette);
+    const plan = this.plan(geometry, palette), rest = this.pending(plan, slot), g = atomsGeometry(geometry);
+    if (!g.axis || !g.centerline) return rest;
+    const base = plan.kind === 'static' ? plan.buffer : plan.kind === 'deform' ? plan.prepared.colored : plan.a;
+    const warp = warpBindings(base, g.axis), curve = g.centerline;
+    return { bounds: curveWarpBounds(warp.levels[0], curve), resolve: () => this.warp(`${slot}#curve`, rest.resolve(), warp, curve, base) };
+  }
+  private pending(plan: Plan, slot: string): PendingAtoms {
     if (plan.kind === 'static') { const buffer = plan.buffer; return { bounds: buffer.bounds, resolve: () => ({ buffer, key: buffer.identity, staticIdentity: buffer.identity }) }; }
     if (plan.kind === 'deform') return { bounds: plan.prepared.colored.bounds, resolve: () => this.deform(slot, plan.prepared, plan.progress) };
     const { a, b } = plan;
@@ -97,6 +104,28 @@ export class AtomStore {
     const b = prepareAtomSourceSync(atomSourceFor(geometry, palette, upper), this.assets);
     if (a.count !== b.count) return { kind: 'static', buffer: t < 0.5 ? a : b };
     return { kind: 'blend', a, b, t, group: `blend:${sourceIdentity(g.source)}` };
+  }
+  private warp(slot: string, rest: ResolvedAtoms, warp: WarpBindings, curve: number[], base: AtomBuffer): ResolvedAtoms {
+    const key = `curve:${rest.buffer.identity}@${hashNumbers(curve)}`;
+    const s = this.acquire(`curve:${base.identity}`, key, slot, mutableStateBytes(base));
+    if (s.key !== key) {
+      const src = rest.buffer;
+      if (!s.positions || s.positions.length !== src.positions.length) s.positions = new Float32Array(src.positions.length);
+      const bounds = applyCurveWarp(warp.levels[0], src.positions, src.count, curve, s.positions);
+      const lods = src.lods?.map((level, i) => {
+        const binding = warp.levels[i + 1], prev = s.lods?.[i];
+        if (!binding || binding.params.length !== level.count) return level;
+        const positions = prev?.positions.length === level.positions.length ? prev.positions : new Float32Array(level.positions.length);
+        applyCurveWarp(binding, level.positions, level.count, curve, positions);
+        return { ...level, positions };
+      });
+      s.lods = lods;
+      const pad = Math.max(...Array.from(src.radii.subarray(0, Math.min(src.count, 4096)), r => r), 0);
+      s.buffer = { ...src, positions: s.positions, ...(lods ? { lods } : {}), identity: key,
+        bounds: { min: bounds.min.map(v => v - pad) as Vec3, max: bounds.max.map(v => v + pad) as Vec3 } };
+      s.staticIdentity = rest.staticIdentity; this.hold(s, key);
+    }
+    return { buffer: s.buffer!, key: `atoms-state:${s.id}`, staticIdentity: s.staticIdentity! };
   }
   private deform(slot: string, prepared: PreparedAtomDeformer, progress: Record<string, number>): ResolvedAtoms {
     const { deformer, colored } = prepared;
@@ -177,6 +206,22 @@ export class AtomStore {
     for (const pool of this.pools.values()) for (const s of pool) s.claims.clear();
     for (const slot of [...this.affinity.keys()]) if (!slots.has(slot)) this.affinity.delete(slot);
   }
+}
+
+/** Rest-axis bindings of a base buffer and its LOD levels, per axis. */
+interface WarpBindings { levels: CurveWarpBinding[] }
+const warpCache = new WeakMap<AtomBuffer, Map<string, WarpBindings>>();
+function warpBindings(base: AtomBuffer, axis: number[]): WarpBindings {
+  let byAxis = warpCache.get(base); if (!byAxis) warpCache.set(base, byAxis = new Map());
+  const key = axis.join(','), hit = byAxis.get(key); if (hit) return hit;
+  const levels = [base, ...(base.lods ?? [])].map(level => bindCurveWarp(axis, level.positions, level.count));
+  const out = { levels }; byAxis.set(key, out); return out;
+}
+/** FNV-1a over the float bits: identifies a curve state. */
+function hashNumbers(values: readonly number[]): string {
+  const f = new Float32Array(values), u = new Uint32Array(f.buffer); let h = 0x811c9dc5, g = 0x01000193;
+  for (let i = 0; i < u.length; i++) { h = Math.imul(h ^ u[i], 0x01000193) >>> 0; g = Math.imul(g ^ u[i], 0x85ebca6b) >>> 0; }
+  return h.toString(36) + g.toString(36);
 }
 
 const IDENTITY_Q = [0, 0, 0, 1, 1];
