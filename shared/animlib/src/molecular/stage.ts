@@ -435,12 +435,13 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         /**
          * Released nucleotides as particles: one instance per removed nucleotide of the trim range driven by `key`,
          * born at the front when it is removed, flung off (ballistic, damped) with a diffusive wobble, then shrinking
-         * away after `life` s. Returns the particle handle (an instanced atoms element).
+         * away after `life` s. `incoming: true` reverses it for synthesis: free nucleotides drift in and vanish at the
+         * front as each is incorporated. Returns the particle handle (an instanced atoms element).
          */
         api.debris = (o: AnyRecord = {}) => {
           const key = o.key ?? 'resection', range = el.dna!.fills.find(f => f.key === key);
           if (!range) throw new Error(`${el.id}.debris: no trim / fill range driven by "${key}"`);
-          const count = Math.max(1, Math.min(400, o.count ?? range.M)), life = o.life ?? 1.6, speed = o.speed ?? 60, h = hashId(`${el.id}#debris`);
+          const count = Math.max(1, Math.min(400, o.count ?? range.M)), life = o.life ?? 1.6, speed = o.speed ?? 60, incoming = !!o.incoming, h = hashId(`${el.id}#debris${incoming ? '-in' : ''}`);
           const pid = o.id ?? `${el.id}-debris`;
           // Birth time of particle k: first time its share of the range is gone (scanned once, lazily).
           let births: number[] | undefined;
@@ -462,13 +463,15 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           const pose = (t: number): number[] => {
             const b = birthTimes(), out: number[] = [];
             for (let k = 0; k < count; k++) {
-              const age = t - b[k];
+              // Incoming particles run the same path backwards: far away early, arriving at the front as their
+              // nucleotide is incorporated (and vanishing into it).
+              const age = incoming ? b[k] - t : t - b[k];
               if (!(age > 0) || age > life) { out.push(0, -1e5, 0, ...quats[k], 1e-3); continue; }
               const f = (bornAt[k] ??= api.front(key, b[k])), dir = kit.normalize(kit.add(kit.scale(f.normal, 1.2), [Math.sin(h + k * 1.7), Math.cos(h * 0.7 + k * 2.3), Math.sin(h * 1.3 + k * 0.9)]), f.normal);
               const tau = 0.45, travel = speed * scale * tau * (1 - Math.exp(-age / tau));
               const wob = kit.scale([Math.sin(3.1 * age + k), Math.sin(2.7 * age + 2 * k), Math.sin(3.7 * age + 3 * k)], 3 * scale * Math.min(1, age * 2));
               const p = kit.add(kit.add(f.position, kit.scale(dir, travel)), wob);
-              const grow = Math.min(1, age / 0.12) * Math.min(1, (life - age) / 0.35);
+              const grow = incoming ? Math.min(1, age / 0.06) * Math.min(1, (life - age) / 0.35) : Math.min(1, age / 0.12) * Math.min(1, (life - age) / 0.35);
               const spin = kit.qMul(kit.qAxisAngle(kit.normalize([Math.sin(k), 1, Math.cos(k)], [0, 1, 0]), age * 4), quats[k]);
               out.push(p[0], p[1], p[2], ...spin, Math.max(1e-3, grow));
             }
@@ -485,7 +488,14 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         api.carry = (target: any, o: AnyRecord = {}) => {
           const mover = resolve(target), key = o.key ?? 'synthesis';
           api.front(key);
-          const at = (t: number) => { const f = api.front(key, t); return o.offset ? kit.add(f.position, kit.scale(f.normal, o.offset * scale)) : f.position; };
+          // Offset along the major-groove normal (it turns with the helix), or along a fixed `side` direction kept
+          // perpendicular to the strand (a large enzyme that should not orbit the DNA as the front advances).
+          const side = o.side !== undefined ? vec(o.side, `${el.id}.carry side`) : undefined;
+          const at = (t: number) => {
+            const f = api.front(key, t); if (!o.offset) return f.position;
+            const tn = kit.normalize(f.tangent, [1, 0, 0]), dir = side ? kit.normalize(kit.sub(side, kit.scale(tn, kit.dot(side, tn))), f.normal) : f.normal;
+            return kit.add(f.position, kit.scale(dir, o.offset * scale));
+          };
           return motion(mover, (start, duration) => addSegment(mover, { start, duration, frame: null, make: from => {
             const lag = kit.sub(from.position, at(start));
             if (!isRope(el)) return u => ({ position: kit.add(at(start + u * duration), kit.scale(lag, 1 - kit.smooth(u))), rotation: from.rotation });
@@ -726,6 +736,25 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         el.clearance = () => { const p = evaluate(el, clock); return local.map(c => ({ center: kit.add(p.position, kit.qRotate(p.rotation, kit.scale(c.center, scale))), radius: c.radius * scale })); };
       }
       return el.api;
+    };
+    /**
+     * Flexible four-way junction: four dynamic duplex arms whose inner ends are held at the junction centre (which
+     * follows `holder` if given) along their arm directions. Each arm writhes and can be held, routed or slid like
+     * any dynamic DNA. Returns { arms: [handle ×4], center(t) }. Strands are drawn per arm (the exchange at the
+     * crossing is implied by the meeting ends).
+     */
+    const junctionArms = (id: string, o: AnyRecord = {}) => {
+      const dirs: KVec3[] = (o.directions ?? [[1, 0.55, 0], [-0.55, 1, 0], [-1, -0.55, 0], [0.55, -1, 0]]).map((d: any, i: number) => kit.normalize(vec(d, `${id}.directions[${i}]`), [1, 0, 0]));
+      if (dirs.length !== 4) throw new Error(`junctionArms(${id}) needs 4 directions`);
+      const center: KVec3 = o.center ? vec(o.center, `${id}.center`) : [0, 0, 0], bp = o.basePairs ?? 80, gap = o.gap ?? 11;
+      const holder = o.holder !== undefined ? resolve(o.holder) : undefined;
+      const arms = dirs.map((d, k) => {
+        const start = kit.add(kit.scale(center, 1 / scale), kit.scale(d, gap)), end = kit.add(start, kit.scale(d, (bp - 1) * RISE));
+        const inner = holder ? { of: holder, site: { position: kit.scale(d, gap) } } : kit.scale(start, scale);
+        return dna(`${id}-${k}`, { basePairs: bp, path: [start, end], colors: o.colors, phase: (o.phase ?? 0) + 90 * k,
+          dynamic: { ...(o.dynamic ?? {}), holds: [{ basePair: 0, target: inner, tangent: false }, ...((o.dynamic?.holds ?? []).filter((h: AnyRecord) => h.arm === k).map(({ arm: _a, ...h }: AnyRecord) => h))] } });
+      });
+      return { arms, center: (t?: number) => holder ? evaluate(holder, t ?? clock).position : center };
     };
     /**
      * Dynamic duplex: atoms built once along a straight rest axis (local +X from bp 0); the engine bends them
@@ -1036,7 +1065,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
 
     return {
       scale, look, seed,
-      structure, domains, blob, dna, chromatin, filament, membrane, tether, crowd, label, play, wait, camera,
+      structure, domains, blob, dna, chromatin, filament, membrane, tether, crowd, label, play, wait, camera, junctionArms,
       /** Stage clock in scene seconds (advanced by st.play / st.wait). */
       now: () => clock,
       /** Re-align the stage clock if the scene cursor was advanced outside the stage. */

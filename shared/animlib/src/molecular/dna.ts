@@ -70,6 +70,9 @@ export interface DnaInvasion {
   rise?: number; twist?: number;
   /** D-loop height of the displaced strand, Å (default 12). */
   loop?: number;
+  /** Arch the displaced strand along this fixed direction (Å frame) with a sine profile — an open D-loop bubble.
+   * Default: each nucleotide moves along its own backbone direction with flat-topped ramps (a tight bubble). */
+  loopDirection?: Vec3Tuple;
   /** The last `basePairs` paired invader nucleotides (its 3' end, toward `to`) are synthesized 5'→3' as `progress`
    * (default 'synthesis') goes 0 → 1. Requires flank3 0. */
   fill?: { progress?: string; basePairs: number };
@@ -166,12 +169,13 @@ export function validateDnaParams(params: unknown): void {
   if (params.invasion !== undefined) {
     const v = params.invasion;
     if (!isRecord(v)) throw new Error('dna.invasion must be an object');
-    checkKeys(v, ['from', 'to', 'path', 'flank5', 'flank3', 'rise', 'twist', 'loop', 'fill'], 'dna.invasion');
+    checkKeys(v, ['from', 'to', 'path', 'flank5', 'flank3', 'rise', 'twist', 'loop', 'loopDirection', 'fill'], 'dna.invasion');
+    if (v.loopDirection !== undefined) checkVec3(v.loopDirection, 'dna.invasion.loopDirection', 1e6);
     checkNumber(v.from, 'dna.invasion.from', 0, 1e6, true); checkNumber(v.to, 'dna.invasion.to', 0, 1e6, true);
     if (v.from === undefined || v.to === undefined || (v.to as number) < (v.from as number)) throw new Error('dna.invasion needs integer from ≤ to');
     checkPoints(v.path, 'dna.invasion.path', 2, 512);
     checkNumber(v.flank5, 'dna.invasion.flank5', 0, 400, true); checkNumber(v.flank3, 'dna.invasion.flank3', 0, 400, true);
-    checkNumber(v.rise, 'dna.invasion.rise', 2, 8); checkNumber(v.twist, 'dna.invasion.twist', -60, 60); checkNumber(v.loop, 'dna.invasion.loop', 0, 60);
+    checkNumber(v.rise, 'dna.invasion.rise', 2, 8); checkNumber(v.twist, 'dna.invasion.twist', -60, 60); checkNumber(v.loop, 'dna.invasion.loop', 0, 300);
     if (params.topology && params.topology !== 'duplex') throw new Error('dna.invasion requires topology "duplex"');
     if (v.fill !== undefined) {
       const f = v.fill, M = (v.to as number) - (v.from as number) + 1;
@@ -489,7 +493,13 @@ export function buildDnaModel(params: DnaParams): DnaModel {
             m.setFill(i, fki, jj - (M - L), L, false);
           }
           const d = idx1[from + jj];
-          if (d >= 0) { m.mode[d] = MODE_DISPLACED; m.j[d] = jj; m.key[d] = ki; m.amp[d] = H * kit.smooth((jj + 1) / 3) * kit.smooth((M - jj) / 3); }
+          if (d >= 0) {
+            m.mode[d] = MODE_DISPLACED; m.j[d] = jj; m.key[d] = ki;
+            if (inv.loopDirection) {
+              const u = kit.normalize(inv.loopDirection as KVec3, [0, 1, 0]);
+              m.dir[3 * d] = u[0]; m.dir[3 * d + 1] = u[1]; m.dir[3 * d + 2] = u[2]; m.amp[d] = H * Math.sin(Math.PI * (jj + 0.5) / M);
+            } else m.amp[d] = H * kit.smooth((jj + 1) / 3) * kit.smooth((M - jj) / 3);
+          }
         }
       }
     }
