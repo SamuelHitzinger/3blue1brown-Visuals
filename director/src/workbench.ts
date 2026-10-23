@@ -11,10 +11,10 @@ import type { Gpu } from 'animlib/offline';
 import { evaluateAssertions } from './assertions.ts';
 import type { Assertion, AssertionResult } from './assertions.ts';
 
-export interface CompositionSample { time: number; span: [number, number]; offset: [number, number]; offscreen: string[]; edge: string[] }
+export interface CompositionSample { time: number; span: [number, number]; offset: [number, number]; offscreen: string[]; edge: string[]; small: string[] }
 /** One line per sample, plus a verdict hint for prompts. */
 export function compositionText(samples: CompositionSample[]): string {
-  const lines = samples.map(c => `t=${c.time.toFixed(2)}s: subjects span ${Math.round(c.span[0] * 100)}% × ${Math.round(c.span[1] * 100)}% of the frame, centre offset (${c.offset[0]}, ${c.offset[1]})${c.offscreen.length ? `; mostly off-screen: ${c.offscreen.join(', ')}` : ''}${c.edge.length ? `; at the edge: ${c.edge.join(', ')}` : ''}`);
+  const lines = samples.map(c => `t=${c.time.toFixed(2)}s: subjects span ${Math.round(c.span[0] * 100)}% × ${Math.round(c.span[1] * 100)}% of the frame, centre offset (${c.offset[0]}, ${c.offset[1]})${c.offscreen.length ? `; mostly off-screen: ${c.offscreen.join(', ')}` : ''}${c.edge.length ? `; at the edge: ${c.edge.join(', ')}` : ''}${c.small.length ? `; text too small to read at delivery size: ${c.small.join(', ')}` : ''}`);
   const small = samples.filter(c => c.span[0] * c.span[1] < 0.35).length, off = samples.filter(c => Math.abs(c.offset[0]) > 0.15 || Math.abs(c.offset[1]) > 0.15).length;
   const hints = [small ? `${small}/${samples.length} samples: subjects cover under 35% of the frame area (consider framing closer or using the free space)` : '', off ? `${off}/${samples.length} samples: subjects off-centre by more than 15% (consider re-centring)` : ''].filter(Boolean);
   return `${lines.join('\n')}${hints.length ? `\nHints: ${hints.join('; ')}.` : ''}`;
@@ -98,10 +98,16 @@ export class Workbench {
           else if (clipped && (clipped.left < width * 0.02 || clipped.right > width * 0.98 || clipped.top < height * 0.02 || clipped.bottom > height * 0.98) && area(full) < width * height * 0.5) edge.push(id);
           if (clipped) { left = Math.min(left, clipped.left); top = Math.min(top, clipped.top); right = Math.max(right, clipped.right); bottom = Math.max(bottom, clipped.bottom); }
         }
-        if (!(right > left)) return { time, span: [0, 0] as [number, number], offset: [0, 0] as [number, number], offscreen, edge };
+        // Legibility: visible text / LaTeX whose on-screen height is under ~2.2% of the frame (≈ 16 px at 720p).
+        const small: string[] = [];
+        for (const e of frame.elements) {
+          if ((e.geometry.kind !== 'text' && e.geometry.kind !== 'latex') || e.opacity < 0.5) continue;
+          try { const b = getScreenBounds(frame, e.id, { width, height, clip: true, assetGeometry: sampler.assetGeometry }); if (b && b.bottom > b.top && b.bottom - b.top < height * 0.022) small.push(e.id); } catch { /* no bounds */ }
+        }
+        if (!(right > left)) return { time, span: [0, 0] as [number, number], offset: [0, 0] as [number, number], offscreen, edge, small };
         const r = (v: number) => Math.round(v * 100) / 100;
         return { time, span: [r((right - left) / width), r((bottom - top) / height)] as [number, number],
-          offset: [r(((left + right) / 2 - width / 2) / width), r(((top + bottom) / 2 - height / 2) / height)] as [number, number], offscreen, edge };
+          offset: [r(((left + right) / 2 - width / 2) / width), r(((top + bottom) / 2 - height / 2) / height)] as [number, number], offscreen, edge, small };
       });
     }, { modelAssets: this.modelAssets, executionLimitMs: 10_000 });
   }
