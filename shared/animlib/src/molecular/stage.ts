@@ -39,8 +39,10 @@ export interface MolecularHandle {
   [key: string]: any;
 }
 
-export function createMolecularStage(deps: { kit: MolecularKit; choreography: Choreography; rope?: RopeKit }) {
-  const kit = deps.kit, ch = deps.choreography, ropeKit = deps.rope;
+export function createMolecularStage(deps: { kit: MolecularKit; choreography: Choreography; rope?: RopeKit;
+  /** Native rope kernel (host side of the scene sandbox): same solver, numbers only across the boundary. */
+  ropeHost?: { register(json: string): number; solveFrame(id: number, json: string): string } }) {
+  const kit = deps.kit, ch = deps.choreography, ropeKit = deps.rope, ropeHost = deps.ropeHost;
   const RISE = 3.38, TWIST = 34.3, DEG = Math.PI / 180;
   /** Visible height per unit camera distance (~20° vertical field of view). */
   const LENS = 0.36;
@@ -305,7 +307,17 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
             stretch[i] *= 1 + (f - 1) * cover;
           }
         }
-        const nodes = ropeKit!.solve(stretch ? { ...r.spec, stretch } : r.spec, base, t, pins, routes, obstacles), deltas = ropeKit!.deltas(r.axis, r.restQ, nodes, r.nodes);
+        let nodes: Float64Array, deltas: Float64Array;
+        if (ropeHost) {
+          // Static data once per rope; per frame only the time-varying numbers cross the boundary.
+          const hosted = r as RopeState & { hostId?: number };
+          hosted.hostId ??= ropeHost.register(JSON.stringify({ count: r.spec.count, spacing: r.spec.spacing, rest: Array.from(r.spec.rest), stiffness: r.spec.stiffness,
+            iterations: r.spec.iterations, writhe: r.spec.writhe ?? null, axis: Array.from(r.axis), restQ: Array.from(r.restQ) }));
+          const out = JSON.parse(ropeHost.solveFrame(hosted.hostId, JSON.stringify({ position: P, rotation: Array.from(pose.rotation), t, pins, routes, obstacles, stretch: stretch ? Array.from(stretch) : null })));
+          nodes = Float64Array.from(out.nodes); deltas = Float64Array.from(out.deltas);
+        } else {
+          nodes = ropeKit!.solve(stretch ? { ...r.spec, stretch } : r.spec, base, t, pins, routes, obstacles); deltas = ropeKit!.deltas(r.axis, r.restQ, nodes, r.nodes);
+        }
         const out = { nodes, deltas };
         if (r.cache.size >= 24) r.cache.delete(r.cache.keys().next().value!);
         r.cache.set(t, out);

@@ -3,6 +3,7 @@ import { validateModelMetadata } from './model-metadata.js';
 import { validateSurfaceAppearance } from "./appearance-validation.js";
 import { parse } from "acorn";
 import { getQuickJS } from "quickjs-emscripten";
+import type { QuickJSHandle } from "quickjs-emscripten";
 import { buildScene, domainFactories, meshFactories } from "./runtime.js";
 import { catalogImage, catalogPart, validateAssetCatalog } from './asset-catalog.js';
 import type { AssetDescriptor } from './asset-types.js';
@@ -16,6 +17,7 @@ import {normalizeFocus} from './depth-focus.js';
 import { numberFormat } from './number-format.js';
 import { ATOM_ONLY_FIELDS, validateAtomsGeometry, validateCameraPath, validateProgress, validateTextGlow } from './atoms-validation.js';
 import { ATOM_LIMITS, atomGeneratorVersions } from './molecular-resources.js';
+import { createRopeHost } from './molecular/rope-host.js';
 import { validateThermal } from './thermal.js';
 import { validateLook } from './look.js';
 import './molecular-generators.js';
@@ -392,7 +394,7 @@ export interface SceneProgram {
 }
 
 /** A worker-owned program retains callback closures; only plain data leaves this boundary. */
-export async function createSceneProgram(source: string, input: CompileInput = {}, limits: { executionLimitMs?: number } = {}): Promise<SceneProgram> {
+export async function createSceneProgram(source: string, input: CompileInput = {}, limits: { executionLimitMs?: number; nativeRope?: boolean } = {}): Promise<SceneProgram> {
   let vm: ReturnType<Awaited<ReturnType<typeof getQuickJS>>["newContext"]> | undefined;
   let retained = false;
   try {
@@ -414,6 +416,19 @@ export async function createSceneProgram(source: string, input: CompileInput = {
     vm.runtime.setMemoryLimit(32 * 1024 * 1024);
     vm.runtime.setMaxStackSize(512 * 1024);
     let deadline = 0;
+    if (limits.nativeRope !== false) {
+      // Native rope kernel: two host functions taking and returning JSON strings (validated and bounded host-side).
+      const host = createRopeHost(), object = vm.newObject(), context = vm;
+      const expose = (name: string, call: (...handles: QuickJSHandle[]) => QuickJSHandle) => {
+        const fn = context.newFunction(name, (...handles) => {
+          try { return call(...handles); } catch (error) { return { error: context.newError((error as Error).message ?? String(error)) }; }
+        });
+        context.setProp(object, name, fn); fn.dispose();
+      };
+      expose('register', json => context.newNumber(host.register(context.getString(json))));
+      expose('solveFrame', (id, json) => context.newString(host.solveFrame(context.getNumber(id), context.getString(json))));
+      context.setProp(context.global, '__ropeHost', object); object.dispose();
+    }
     const execute = (code: string, file: string): string | undefined => {
       const result = vm!.evalCode(code, file);
       if (result.error) {

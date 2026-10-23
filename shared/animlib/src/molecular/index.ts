@@ -31,7 +31,9 @@ export const molecularStageFactories = Object.freeze({ createMolecularKit, creat
  */
 export function molecularStageSource(name = 'molecularStage'): string {
   if (!/^[A-Za-z_$][\w$]*$/.test(name)) throw new Error('Invalid identifier');
-  return `const ${name} = (() => { const kit = (${createMolecularKit.toString()})(); const choreography = (${createChoreography.toString()})(kit); const rope = (${createRopeKit.toString()})(kit); return (${createMolecularStage.toString()})({ kit, choreography, rope }).stage; })();`;
+  // The host may install a native rope kernel as globalThis.__ropeHost; the stage captures it and removes the
+  // global before scene code runs, so scene code reaches it only through validated stage calls.
+  return `const ${name} = (() => { const ropeHost = typeof globalThis.__ropeHost === 'object' && globalThis.__ropeHost ? globalThis.__ropeHost : undefined; delete globalThis.__ropeHost; const kit = (${createMolecularKit.toString()})(); const choreography = (${createChoreography.toString()})(kit); const rope = (${createRopeKit.toString()})(kit); return (${createMolecularStage.toString()})({ kit, choreography, rope, ropeHost }).stage; })();`;
 }
 
 /** Host-side convenience (tests, node tools): a stage bound to fresh kit/choreography instances. */
