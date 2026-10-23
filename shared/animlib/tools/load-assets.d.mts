@@ -1,5 +1,5 @@
-import type {AssetRegistry,PreparedAtomsInput,PreparedImageInput,PreparedModelInput} from '../src/asset-types.js';
-import type {AssetRegistryOptions} from '../src/asset-registry.js';
+import type {AssetRegistry,PreparedAtomsInput,PreparedImageInput,PreparedModelInput} from '../dist/asset-types.js';
+import type {AssetRegistryOptions} from '../dist/asset-registry.js';
 
 export function loadModelPackage(manifestPath:string):Promise<PreparedModelInput|PreparedImageInput>;
 export function loadAtomsAsset(path:string):Promise<PreparedAtomsInput>;

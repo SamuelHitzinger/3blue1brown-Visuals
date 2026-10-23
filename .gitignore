@@ -45,3 +45,4 @@ film/out/
 # director run outputs
 director/spikes/out/
 films/
+director/exemplars/*.sheet.png

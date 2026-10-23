@@ -95,11 +95,14 @@ export async function encodeVideo(frame, duration, width, height, out, { fps = 3
   const proc = spawn(ffmpeg, ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${width}x${height}`, '-r', String(fps), '-i', '-',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const exited = new Promise((ok, fail) => { proc.on('error', fail); proc.on('close', code => code === 0 ? ok() : fail(new Error(`ffmpeg exited with ${code}`))); });
+  exited.catch(() => {});
+  proc.stdin.on('error', () => {});
   const count = Math.max(1, Math.round((to - from) * fps));
   try {
     for (let i = 0; i < count; i++) {
       const pixels = await frame(Math.min(to, from + i / fps));
-      if (!proc.stdin.write(Buffer.from(pixels.buffer, pixels.byteOffset, pixels.byteLength))) await new Promise(ok => proc.stdin.once('drain', ok));
+      // A failed or exited encoder rejects `exited`, so a write never waits forever for 'drain'.
+      if (!proc.stdin.write(Buffer.from(pixels.buffer, pixels.byteOffset, pixels.byteLength))) await Promise.race([new Promise(ok => proc.stdin.once('drain', ok)), exited]);
       onProgress?.(i + 1, count);
     }
   } finally { proc.stdin.end(); }

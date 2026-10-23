@@ -1,0 +1,185 @@
+/**
+ * Typed, interval-bound assertions evaluated on the production sampler (bindings applied at every sampled
+ * time). Every result is pass | fail | unknown with the measured value, units and coverage — unknown is not
+ * pass. Assertions come from the plan (planner session) and host templates, not from the shot author.
+ */
+import { getScreenBounds, getWorldBounds, detectOverlaps } from 'animlib/core';
+import type { AssetGeometryResolver, Bounds3D, Frame, ElementState } from 'animlib/core';
+import { compileExpression } from './expr.ts';
+
+export type Interval = [number, number];
+export type Assertion =
+  | { kind: 'exists'; ids: string[]; during: Interval; why?: string }
+  | { kind: 'onScreen'; id: string; during: Interval; minFraction?: number; why?: string }
+  | { kind: 'moves'; id: string; during: Interval; minDistance: number; why?: string }
+  | { kind: 'still'; id: string; during: Interval; maxDistance: number; why?: string }
+  | { kind: 'near'; a: string; b: string; during: Interval; maxGap: number; why?: string }
+  | { kind: 'apart'; a: string; b: string; during: Interval; minGap: number; why?: string }
+  | { kind: 'smooth'; ids: string[]; during: Interval; maxSpeed: number; why?: string }
+  | { kind: 'follows'; id: string; during: Interval; axis: 'x' | 'y' | 'z'; expr: string; tolerance: number; why?: string }
+  | { kind: 'areaRatio'; id: string; during: Interval; expr: string; tolerance: number; why?: string }
+  | { kind: 'textClear'; during: Interval; why?: string };
+
+export const ASSERTION_KINDS = ['exists', 'onScreen', 'moves', 'still', 'near', 'apart', 'smooth', 'follows', 'areaRatio', 'textClear'] as const;
+
+/** Prompt-facing description (planner and author see the same contract). */
+export const ASSERTION_DOC = `Assertions (scene-local seconds; ids are scene element ids; world units unless noted):
+- {"kind":"exists","ids":[...],"during":[t0,t1]} — every id is present (created, not removed) throughout.
+- {"kind":"onScreen","id","during","minFraction"?:0.6} — opacity ≥ 0.3 and ≥ minFraction of its screen box inside the frame.
+- {"kind":"moves","id","during","minDistance"} — its bounds centre travels at least minDistance in total.
+- {"kind":"still","id","during","maxDistance"} — its bounds centre stays within maxDistance of where it started.
+- {"kind":"near","a","b","during","maxGap"} — the gap between their world bounding boxes stays ≤ maxGap (0 = touching/overlapping).
+- {"kind":"apart","a","b","during","minGap"} — the gap stays ≥ minGap.
+- {"kind":"smooth","ids","during","maxSpeed"} — no frame-to-frame jump faster than maxSpeed (units/s) at 30 fps.
+- {"kind":"follows","id","during","axis":"x"|"y"|"z","expr","tolerance"} — bounds-centre coordinate stays within tolerance of expr(t); expr uses t (scene seconds), + - * / ^, sin cos exp sqrt abs min max clamp, pi.
+- {"kind":"areaRatio","id","during","expr","tolerance"} — area of a closed path (its points, local units) divided by its area at during[0] stays within tolerance (relative) of expr(t).
+- {"kind":"textClear","during"} — no two text/LaTeX labels overlap on screen.`;
+
+export interface AssertionResult {
+  index: number; kind: Assertion['kind']; status: 'pass' | 'fail' | 'unknown';
+  measured?: number; limit?: number; unit?: string; worstAt?: number; coverage: number; detail: string; why?: string;
+}
+
+export interface Sampler { sample(time: number): Frame; duration: number; assetGeometry?: AssetGeometryResolver }
+
+const FPS = 30;
+const center = (b: Bounds3D) => b.min.map((v, i) => (v + b.max[i]) / 2);
+const gap = (a: Bounds3D, b: Bounds3D) => Math.hypot(...[0, 1, 2].map(i => Math.max(0, a.min[i] - b.max[i], b.min[i] - a.max[i])));
+const visibleIn = (frame: Frame, id: string) => frame.elements.find(e => e.id === id);
+
+export function validateAssertion(a: unknown, path: string): Assertion {
+  if (!a || typeof a !== 'object') throw new Error(`${path} must be an object.`);
+  const x = a as Record<string, unknown>;
+  if (!ASSERTION_KINDS.includes(x.kind as never)) throw new Error(`${path}.kind must be one of ${ASSERTION_KINDS.join(', ')}.`);
+  const during = x.during;
+  if (!Array.isArray(during) || during.length !== 2 || !during.every(v => typeof v === 'number' && Number.isFinite(v) && v >= 0) || during[1] < during[0]) throw new Error(`${path}.during must be [t0, t1] with 0 ≤ t0 ≤ t1.`);
+  const str = (k: string) => { if (typeof x[k] !== 'string' || !(x[k] as string).trim()) throw new Error(`${path}.${k} must be a nonempty string.`); };
+  const num = (k: string, min = 0) => { if (typeof x[k] !== 'number' || !Number.isFinite(x[k] as number) || (x[k] as number) < min) throw new Error(`${path}.${k} must be a number ≥ ${min}.`); };
+  switch (x.kind) {
+    case 'exists': if (!Array.isArray(x.ids) || !x.ids.length || !x.ids.every(i => typeof i === 'string')) throw new Error(`${path}.ids must list element ids.`); break;
+    case 'onScreen': str('id'); if (x.minFraction !== undefined) num('minFraction'); break;
+    case 'moves': str('id'); num('minDistance'); break;
+    case 'still': str('id'); num('maxDistance'); break;
+    case 'near': str('a'); str('b'); num('maxGap'); break;
+    case 'apart': str('a'); str('b'); num('minGap'); break;
+    case 'smooth': if (!Array.isArray(x.ids) || !x.ids.length) throw new Error(`${path}.ids must list element ids.`); num('maxSpeed'); break;
+    case 'follows': str('id'); if (!['x', 'y', 'z'].includes(x.axis as string)) throw new Error(`${path}.axis must be x, y or z.`); str('expr'); num('tolerance'); compileExpression(x.expr as string, ['t']); break;
+    case 'areaRatio': str('id'); str('expr'); num('tolerance'); compileExpression(x.expr as string, ['t']); break;
+    case 'textClear': break;
+  }
+  return x as unknown as Assertion;
+}
+
+function times([t0, t1]: Interval, duration: number, fps = FPS): number[] {
+  const a = Math.max(0, Math.min(duration, t0)), b = Math.max(a, Math.min(duration, t1));
+  const n = Math.max(1, Math.round((b - a) * fps));
+  return Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
+}
+
+function polygonArea(points: number[][]): number {
+  let s = 0;
+  for (let i = 0; i < points.length; i++) { const p = points[i], q = points[(i + 1) % points.length]; s += p[0] * q[1] - q[0] * p[1]; }
+  return Math.abs(s) / 2;
+}
+
+/** Evaluates all assertions with one shared, cached pass over the needed sample times. */
+export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, viewport = { width: 1280, height: 720 }): AssertionResult[] {
+  const frames = new Map<number, Frame>();
+  const frameAt = (t: number) => { const key = Math.round(t * 1e6) / 1e6; let f = frames.get(key); if (!f) { f = sampler.sample(key); frames.set(key, f); } return f; };
+  const opts = { assetGeometry: sampler.assetGeometry, width: viewport.width, height: viewport.height };
+  const world = (f: Frame, id: string) => { try { return getWorldBounds(f, id, opts); } catch { return undefined; } };
+  return assertions.map((a, index): AssertionResult => {
+    const base = { index, kind: a.kind, ...(a.why ? { why: a.why } : {}) };
+    const ts = times(a.during, sampler.duration);
+    const coverage = sampler.duration <= 0 ? 0 : Math.min(1, (Math.min(a.during[1], sampler.duration) - Math.min(a.during[0], sampler.duration)) / Math.max(1e-9, a.during[1] - a.during[0]));
+    if (a.during[0] > sampler.duration + 1e-6) return { ...base, status: 'unknown', coverage: 0, detail: `Interval starts after the scene ends (${sampler.duration.toFixed(2)} s).` };
+    try {
+      switch (a.kind) {
+        case 'exists': {
+          for (const t of ts) { const f = frameAt(t); const missing = a.ids.filter(id => !visibleIn(f, id)); if (missing.length) return { ...base, status: 'fail', worstAt: t, coverage, detail: `Missing at ${t.toFixed(2)} s: ${missing.join(', ')}.` }; }
+          return { ...base, status: 'pass', coverage, detail: 'All present.' };
+        }
+        case 'onScreen': {
+          const min = a.minFraction ?? 0.6; let worst = Infinity, worstAt = ts[0];
+          for (const t of ts) {
+            const f = frameAt(t), e = visibleIn(f, a.id);
+            if (!e) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${a.id} does not exist at ${t.toFixed(2)} s.` };
+            if (e.opacity < 0.3) { worst = 0; worstAt = t; break; }
+            const full = getScreenBounds(f, a.id, { ...opts, clip: false }), clipped = getScreenBounds(f, a.id, { ...opts, clip: true });
+            const area = (b?: { left: number; right: number; top: number; bottom: number }) => b ? Math.max(0, b.right - b.left) * Math.max(0, b.bottom - b.top) : 0;
+            const fraction = area(full) > 0 ? area(clipped) / area(full) : 0;
+            if (fraction < worst) { worst = fraction; worstAt = t; }
+          }
+          return { ...base, status: worst >= min ? 'pass' : 'fail', measured: worst, limit: min, unit: 'fraction on screen', worstAt, coverage, detail: worst >= min ? 'Visible throughout.' : `Only ${(worst * 100).toFixed(0)}% on screen (or faded) at ${worstAt.toFixed(2)} s.` };
+        }
+        case 'moves': case 'still': {
+          let travelled = 0, maxFromStart = 0, worstAt = ts[0], prev: number[] | undefined, start: number[] | undefined;
+          for (const t of ts) {
+            const b = world(frameAt(t), a.id); if (!b) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${a.id} has no bounds at ${t.toFixed(2)} s.` };
+            const c = center(b); start ??= c;
+            if (prev) travelled += Math.hypot(c[0] - prev[0], c[1] - prev[1], c[2] - prev[2]);
+            const d = Math.hypot(c[0] - start[0], c[1] - start[1], c[2] - start[2]); if (d > maxFromStart) { maxFromStart = d; worstAt = t; }
+            prev = c;
+          }
+          if (a.kind === 'moves') return { ...base, status: travelled >= a.minDistance ? 'pass' : 'fail', measured: travelled, limit: a.minDistance, unit: 'world units travelled', coverage, detail: `Travelled ${travelled.toFixed(2)}.` };
+          return { ...base, status: maxFromStart <= a.maxDistance ? 'pass' : 'fail', measured: maxFromStart, limit: a.maxDistance, unit: 'world units from start', worstAt, coverage, detail: `Moved up to ${maxFromStart.toFixed(2)} from its start.` };
+        }
+        case 'near': case 'apart': {
+          let extreme = a.kind === 'near' ? -Infinity : Infinity, worstAt = ts[0];
+          for (const t of ts) {
+            const f = frameAt(t), ba = world(f, a.a), bb = world(f, a.b);
+            if (!ba || !bb) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${!ba ? a.a : a.b} has no bounds at ${t.toFixed(2)} s.` };
+            const g = gap(ba, bb);
+            if (a.kind === 'near' ? g > extreme : g < extreme) { extreme = g; worstAt = t; }
+          }
+          const ok = a.kind === 'near' ? extreme <= a.maxGap : extreme >= a.minGap;
+          return { ...base, status: ok ? 'pass' : 'fail', measured: extreme, limit: a.kind === 'near' ? a.maxGap : a.minGap, unit: 'world-units gap', worstAt, coverage, detail: `${a.kind === 'near' ? 'Largest' : 'Smallest'} gap ${extreme.toFixed(3)} at ${worstAt.toFixed(2)} s.` };
+        }
+        case 'smooth': {
+          let worst = 0, worstAt = ts[0], who = '';
+          const prev = new Map<string, number[]>();
+          for (const t of times(a.during, sampler.duration, FPS)) {
+            const f = frameAt(t);
+            for (const id of a.ids) {
+              const b = world(f, id); if (!b) { prev.delete(id); continue; }
+              const c = center(b), p = prev.get(id);
+              if (p) { const v = Math.hypot(c[0] - p[0], c[1] - p[1], c[2] - p[2]) * FPS; if (v > worst) { worst = v; worstAt = t; who = id; } }
+              prev.set(id, c);
+            }
+          }
+          return { ...base, status: worst <= a.maxSpeed ? 'pass' : 'fail', measured: worst, limit: a.maxSpeed, unit: 'world units/s (frame-to-frame)', worstAt, coverage, detail: worst <= a.maxSpeed ? 'No jumps.' : `${who} jumps at ${worstAt.toFixed(2)} s (${worst.toFixed(2)} units/s).` };
+        }
+        case 'follows': {
+          const fn = compileExpression(a.expr, ['t']), axis = { x: 0, y: 1, z: 2 }[a.axis];
+          let worst = 0, worstAt = ts[0];
+          for (const t of ts) {
+            const b = world(frameAt(t), a.id); if (!b) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${a.id} has no bounds at ${t.toFixed(2)} s.` };
+            const err = Math.abs(center(b)[axis] - fn(t)); if (!(err <= worst)) { worst = err; worstAt = t; }
+          }
+          return { ...base, status: worst <= a.tolerance ? 'pass' : 'fail', measured: worst, limit: a.tolerance, unit: 'world units error', worstAt, coverage, detail: `Max |${a.axis} − (${a.expr})| = ${worst.toFixed(4)} at ${worstAt.toFixed(2)} s.` };
+        }
+        case 'areaRatio': {
+          const fn = compileExpression(a.expr, ['t']);
+          let base0: number | undefined, worst = 0, worstAt = ts[0];
+          for (const t of ts) {
+            const e = visibleIn(frameAt(t), a.id) as ElementState | undefined, pts = e?.geometry.points as number[][] | undefined;
+            if (!pts || pts.length < 3) return { ...base, status: 'unknown', coverage, detail: `${a.id} is not a path with ≥ 3 points at ${t.toFixed(2)} s.` };
+            const area = polygonArea(pts); base0 ??= area;
+            if (!(base0 > 0)) return { ...base, status: 'unknown', coverage, detail: `${a.id} has zero area at the start.` };
+            const err = Math.abs(area / base0 - fn(t)) / Math.max(1e-9, Math.abs(fn(t))); if (!(err <= worst)) { worst = err; worstAt = t; }
+          }
+          return { ...base, status: worst <= a.tolerance ? 'pass' : 'fail', measured: worst, limit: a.tolerance, unit: 'relative error', worstAt, coverage, detail: `Max relative area-ratio error ${worst.toFixed(4)} at ${worstAt.toFixed(2)} s.` };
+        }
+        case 'textClear': {
+          for (const t of times(a.during, sampler.duration, 4)) {
+            const found = detectOverlaps(frameAt(t), { width: viewport.width, height: viewport.height, assetGeometry: sampler.assetGeometry });
+            if (found.length) return { ...base, status: 'fail', worstAt: t, coverage, detail: `Text overlaps at ${t.toFixed(2)} s: ${found.slice(0, 3).map(o => o.elements.join(' × ')).join('; ')}.` };
+          }
+          return { ...base, status: 'pass', coverage, detail: 'No label overlaps at 4 samples/s.' };
+        }
+      }
+    } catch (error) {
+      return { ...base, status: 'unknown', coverage, detail: `Could not evaluate: ${error instanceof Error ? error.message : String(error)}` };
+    }
+  });
+}

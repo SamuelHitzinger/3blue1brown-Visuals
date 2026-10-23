@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'vitest';
+import { withOfflineScene } from 'animlib/core';
+import { evaluateAssertions, validateAssertion } from '../src/assertions.ts';
+import type { Assertion } from '../src/assertions.ts';
+import { compileExpression } from '../src/expr.ts';
+
+const run = (source: string, assertions: Assertion[]) => withOfflineScene(source, {}, sampler =>
+  evaluateAssertions(assertions.map((a, i) => validateAssertion(a, `a[${i}]`)), { sample: t => sampler.sample(t), duration: sampler.scene.duration, assetGeometry: sampler.assetGeometry }));
+
+const oscillator = (omega: number) => `export default scene({ mode: '2d' }, s => {
+  const mass = s.rectangle('mass', { position: [0, 0], width: 0.6, height: 0.6, fill: Color.BLUE });
+  s.bind(mass, [s.time], t => ({ position: [2 * Math.cos(${omega} * t), 0, 0] }));
+  s.wait(4);
+});`;
+
+const shear = (map: string) => `export default scene({ mode: '2d' }, s => {
+  const p = s.plane('p', { xRange: [-3, 3], yRange: [-2, 2], ticks: false });
+  p.path('square', [[0, 0], [1, 0], [1, 1], [0, 1]], { closed: true, fill: Color.BLUE });
+  p.map([s.time], ([x, y], t) => { const u = Math.min(1, t / 2); return ${map}; });
+  s.wait(3);
+});`;
+
+describe('expressions', () => {
+  it('parses arithmetic, functions and constants', () => {
+    expect(compileExpression('2*cos(pi*t) + t^2', ['t'])(1)).toBeCloseTo(-1, 9);
+    expect(compileExpression('-2^2', [])()).toBe(-4);
+    expect(() => compileExpression('process.exit()', ['t'])).toThrow();
+    expect(() => compileExpression('foo(t)', ['t'])).toThrow(/Unknown function/);
+    expect(() => compileExpression('q*t', ['t'])).toThrow(/Unknown variable/);
+  });
+});
+
+describe('assertions', () => {
+  it('passes a closed-form oscillator and rejects a wrong frequency', async () => {
+    const check: Assertion = { kind: 'follows', id: 'mass', during: [0, 4], axis: 'x', expr: '2*cos(3*t)', tolerance: 0.01 };
+    expect((await run(oscillator(3), [check]))[0].status).toBe('pass');
+    const wrong = (await run(oscillator(3.3), [check]))[0];
+    expect(wrong.status).toBe('fail');
+    expect(wrong.measured).toBeGreaterThan(0.5);
+  });
+
+  it('checks area preservation of a mapped region (shear passes, scaling fails)', async () => {
+    const check: Assertion = { kind: 'areaRatio', id: 'p/square', during: [0, 3], expr: '1', tolerance: 0.01 };
+    expect((await run(shear('[x + u * y, y]'), [check]))[0]).toMatchObject({ status: 'pass' });
+    expect((await run(shear('[x * (1 + u), y]'), [check]))[0]).toMatchObject({ status: 'fail' });
+  });
+
+  it('detects a teleport but not continuous motion', async () => {
+    const scene = (jump: boolean) => `export default scene({ mode: '2d' }, s => {
+      const c = s.circle('c', { position: [-3, 0], radius: 0.3, fill: Color.RED });
+      s.wait(1);
+      s.play(c.moveTo([3, 0]), { duration: ${jump ? 0 : 2} });
+      s.wait(2);
+    });`;
+    const check: Assertion = { kind: 'smooth', ids: ['c'], during: [0, 4], maxSpeed: 8 };
+    expect((await run(scene(false), [check]))[0].status).toBe('pass');
+    const jumped = (await run(scene(true), [check]))[0];
+    expect(jumped.status).toBe('fail');
+  });
+
+  it('rejects a loose contact and a static subject', async () => {
+    const scene = `export default scene({ mode: '2d' }, s => {
+      const a = s.circle('a', { position: [-2, 0], radius: 0.5, fill: Color.RED });
+      const b = s.circle('b', { position: [2, 0], radius: 0.5, fill: Color.BLUE });
+      s.play(a.moveTo([0.9, 0]), { duration: 2 });
+      s.wait(1);
+    });`;
+    const [contact, loose, moving, still, gone] = await run(scene, [
+      { kind: 'near', a: 'a', b: 'b', during: [2, 3], maxGap: 0.4 },
+      { kind: 'near', a: 'a', b: 'b', during: [2, 3], maxGap: 0.05 },
+      { kind: 'moves', id: 'a', during: [0, 2], minDistance: 2 },
+      { kind: 'moves', id: 'b', during: [0, 3], minDistance: 0.1 },
+      { kind: 'exists', ids: ['a', 'ghost'], during: [0, 1] },
+    ]);
+    expect(contact.status).toBe('pass');
+    expect(loose.status).toBe('fail');
+    expect(moving.status).toBe('pass');
+    expect(still.status).toBe('fail');
+    expect(gone.status).toBe('fail');
+  });
+
+  it('reports intervals beyond the scene as unknown, never pass', async () => {
+    const [r] = await run(oscillator(1), [{ kind: 'moves', id: 'mass', during: [10, 12], minDistance: 1 }]);
+    expect(r.status).toBe('unknown');
+  });
+
+  it('validates assertion shapes', () => {
+    expect(() => validateAssertion({ kind: 'teleport', during: [0, 1] }, 'x')).toThrow(/kind/);
+    expect(() => validateAssertion({ kind: 'near', a: 'a', b: 'b', during: [2, 1], maxGap: 1 }, 'x')).toThrow(/during/);
+    expect(() => validateAssertion({ kind: 'follows', id: 'm', during: [0, 1], axis: 'x', expr: 'evil()', tolerance: 1 }, 'x')).toThrow();
+  });
+});

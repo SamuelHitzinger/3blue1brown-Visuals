@@ -1,0 +1,72 @@
+import { mkdtemp, readFile, readdir, stat } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { makeFilm } from '../src/film.ts';
+import type { Llm, LlmTask, LlmResult } from '../src/llm.ts';
+
+const FFMPEG = process.env.FFMPEG ?? 'C:/Users/samue/AppData/Roaming/Python/Python314/site-packages/imageio_ffmpeg/binaries/ffmpeg-win-x86_64-v7.1.exe';
+
+const plan = {
+  title: 'A ball rolls', topic: 'rolling', audience: 'test', question: 'Does the ball reach the wall?', answer: 'It touches the wall.',
+  claims: [{ id: 'reach', text: 'The ball reaches the wall', basis: 'test fixture' }],
+  scenes: [0, 1].map(i => ({
+    id: `scene-${i}`, kit: 'general', mode: '2d', duration: 4, purpose: 'roll', setup: 'ball at left', transition: i ? 'fade' : 'cut', continuity: i ? 'same ball' : 'opening', endState: 'ball at wall',
+    entities: [{ id: 'ball', meaning: 'ball', look: 'red disc' }, { id: 'wall', meaning: 'wall', look: 'grey bar' }],
+    events: [{ id: 'roll', start: 0, end: 3, what: 'ball rolls right', cause: 'push', continues: 'nothing', actors: ['ball'] }],
+    shots: [{ start: 0, camera: 'static wide' }], labels: [],
+    assertions: [{ kind: 'exists', ids: ['ball', 'wall'], during: [0, 4] }, { kind: 'near', a: 'ball', b: 'wall', during: [3.2, 4], maxGap: 0.1 }, { kind: 'moves', id: 'ball', during: [0, 3], minDistance: 3 }],
+  })),
+};
+const scene = (target: number) => `export default scene({ mode: '2d' }, s => {
+  s.rectangle('wall', { position: [3.2, 0], width: 0.2, height: 2, fill: Color.GREY });
+  const ball = s.circle('ball', { position: [-3, 0], radius: 0.4, fill: Color.RED });
+  s.play(ball.moveTo([${target}, 0]), { duration: 3 });
+  s.wait(1);
+});`;
+
+/** Scripted model: plans, writes a scene that fails the contact check, repairs it via edit, and accepts on review. */
+class ScriptedLlm implements Llm {
+  label = 'scripted';
+  log: string[] = [];
+  async run(task: LlmTask): Promise<LlmResult> {
+    const tool = (name: string) => task.tools!.find(t => name === t.name)!;
+    const call = async (name: string, args: unknown) => { const r = await tool(name).execute(args, new AbortController().signal); this.log.push(`${name}:${r.error ? 'error' : 'ok'}${r.terminate ? ':end' : ''}`); return r; };
+    const names = (task.tools ?? []).map(t => t.name);
+    if (names.includes('submit_plan')) { await call('submit_plan', { plan }); return { text: '', turns: [], terminatedBy: 'submit_plan' }; }
+    if (names.includes('submit_review')) {
+      await call('submit_review', { verdict: 'accept', scores: { causal: 3, concurrency: 3, motion: 3, camera: 3, labels: 3, completeness: 3 }, findings: [], insufficient: [], summary: 'fine' });
+      return { text: '', turns: [], terminatedBy: 'submit_review' };
+    }
+    // Author: a near-miss first (gap 0.4 > 0.1), the gate must reject it; then fix by edit and submit.
+    await call('compile', { source: scene(2.3) });
+    const check = await call('check', {});
+    expect(check.text).toMatch(/near: FAIL/);
+    const rejected = await call('submit', { candidateId: 'c1' });
+    expect(rejected.error).toBe(true);
+    await call('edit', { candidateId: 'c1', edits: [{ find: 'moveTo([2.3, 0])', replace: 'moveTo([2.7, 0])' }] });
+    const look = await call('look', { candidateId: 'c2', motionAt: [1.5] });
+    expect(look.images?.length).toBe(2);
+    await call('submit', { candidateId: 'c2' });
+    return { text: '', turns: [], terminatedBy: 'submit' };
+  }
+}
+
+describe('makeFilm (scripted model)', () => {
+  it('plans, gates, reviews, renders, assembles and resumes', async () => {
+    const out = await mkdtemp(join(tmpdir(), 'film-'));
+    const llm = new ScriptedLlm();
+    const result = await makeFilm({ topic: 'rolling', seconds: 8 }, { out, llm, size: [320, 180], fps: 15, ffmpeg: FFMPEG });
+    expect(result.scenes.map(s => s.status)).toEqual(['accepted', 'accepted']);
+    expect(llm.log.filter(l => l === 'submit:error')).toHaveLength(2);
+    expect(await readFile(join(out, 'scenes', 'scene-0', 'accepted.js'), 'utf8')).toContain('[2.7, 0]');
+    expect((await stat(result.film!)).size).toBeGreaterThan(1000);
+    expect(result.duration).toBeCloseTo(8 - 0.6, 1);
+    // Resume: nothing is re-authored or re-rendered.
+    const again = new ScriptedLlm();
+    const renders = await readdir(join(out, 'renders'));
+    await makeFilm({ topic: 'rolling', seconds: 8 }, { out, llm: again, size: [320, 180], fps: 15, ffmpeg: FFMPEG });
+    expect(again.log).toEqual([]);
+    expect(await readdir(join(out, 'renders'))).toEqual(renders);
+  }, 120_000);
+});
