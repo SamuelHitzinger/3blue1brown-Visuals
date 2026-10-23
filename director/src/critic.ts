@@ -69,6 +69,14 @@ export async function reviewScene(input: { llm: Llm; bench: Workbench; plan: Fil
   await writeFile(join(input.dir, `review${input.round}.sheet.png`), look.sheet);
   for (const [i, s] of look.strips.entries()) await writeFile(join(input.dir, `review${input.round}.strip${i}.png`), s.image);
   let review: Review | undefined, looks = 0;
+  // The scene source is evidence (what drives each visual), not the author's reasoning: it settles questions such
+  // as "is this readout computed from the live state?" that frames cannot.
+  const sourceTool = {
+    name: 'source', description: 'Read the scene source (JavaScript) to check how a visual is driven, e.g. whether a readout derives from the same state as the motion.',
+    parameters: Type.Object({}),
+    async execute() { return { text: input.source.length > 60000 ? `${input.source.slice(0, 60000)}
+… (truncated)` : input.source }; },
+  };
   const lookTool = {
     name: 'look', description: 'Render up to 6 more frames at chosen times (seconds) to examine something the supplied images do not show. At most 2 calls.',
     parameters: Type.Object({ times: Type.Array(Type.Number({ minimum: 0 }), { minItems: 1, maxItems: 6 }) }),
@@ -108,9 +116,9 @@ export async function reviewScene(input: { llm: Llm; bench: Workbench; plan: Fil
     disputes.length ? `Author disputes — rule on each in "rulings" ("upheld" only if the assertion is inappropriate as written AND its purpose is visibly met on screen):\n${disputes.map(d => `#${d.index}: ${d.reason}`).join('\n')}` : '',
     `Image 1: contact sheet, 3 columns, frames at t = ${look.times.map(t => t.toFixed(2)).join(', ')} s (left→right, top→bottom); failing, uncertain or disputed assertions are covered first.`,
     ...look.strips.map((s, i) => `Image ${i + 2}: motion strip, 6 frames spaced 1/6 s at t = ${s.times.join(', ')} s.`),
-    'Use `look` (at most twice) if a decisive moment is not shown. Then call submit_review.',
+    'Use `look` (at most twice) if a decisive moment is not shown, and `source` to check how something is driven. List under "insufficient" only what frames, extra looks and the source together cannot settle. Then call submit_review.',
   ].filter(Boolean).join('\n\n');
-  await input.llm.run({ system: await readFile(new URL('../prompts/critic.md', import.meta.url), 'utf8'), prompt, tools: [lookTool, tool], maxTurns: 6, signal: input.signal,
+  await input.llm.run({ system: await readFile(new URL('../prompts/critic.md', import.meta.url), 'utf8'), prompt, tools: [lookTool, sourceTool, tool], maxTurns: 8, signal: input.signal,
     images: [pngImage(look.sheet), ...look.strips.map(s => pngImage(s.image))] });
   if (!review) throw new Error('The reviewer did not submit a review.');
   await writeFile(join(input.dir, `review${input.round}.json`), JSON.stringify(review, null, 2));

@@ -22,6 +22,6 @@ Score each dimension 0–4 (0 absent/wrong, 1 mostly fails, 2 understandable wit
 
 Findings must cite a time, say what is wrong on screen and how to fix it in the scene. Severity: `blocker`
 (wrong mechanism, missing event, subject not visible, broken continuity), `major` (hard to read or
-misleading), `minor` (polish). If the frames are insufficient to judge something, say "insufficient evidence"
-for it rather than guessing. Verdict `accept` only if there are no blockers or majors and every score is ≥ 3.
+misleading), `minor` (polish). If the frames are insufficient to judge something, first use `look` for more frames or `source` to see how
+it is driven; only what neither can settle goes under "insufficient" (it blocks acceptance), never a guess. Verdict `accept` only if there are no blockers or majors and every score is ≥ 3.
 Return the review by calling `submit_review`.
