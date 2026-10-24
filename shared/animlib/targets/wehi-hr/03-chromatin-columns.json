@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "animlib.target/1",
+  "id": "wehi-hr/03-chromatin-columns",
+  "revision": 1,
+  "title": "Fly between chromatin columns",
+  "reference": {
+    "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
+    "source": "https://www.youtube.com/watch?v=Xe-83tBcxhs",
+    "start": "0:14",
+    "end": "0:22"
+  },
+  "intent": "The camera dollies between columns of chromatin; loops of linker DNA swing; labels 'Matching Genes' and 'Homologous DNA'.",
+  "mustShow": [
+    "Several chromatin columns receding in depth",
+    "A continuous camera dolly between them",
+    "Linker loops swinging",
+    "The two labels, each readable for ≥ 2 s"
+  ],
+  "capabilities": [
+    {
+      "id": "molecular.chromatin",
+      "status": "available"
+    },
+    {
+      "id": "camera.dolly",
+      "status": "available"
+    },
+    {
+      "id": "molecular.chromatin-mass",
+      "status": "partial"
+    }
+  ],
+  "coverage": [],
+  "roles": {
+    "column-near": {
+      "description": "nearest column",
+      "kind": "element"
+    },
+    "column-far": {
+      "description": "a far column",
+      "kind": "element"
+    },
+    "label": {
+      "description": "a label",
+      "kind": "element"
+    }
+  },
+  "events": {
+    "label-hold": {
+      "description": "a label fully visible",
+      "minSeconds": 2
+    }
+  },
+  "duration": [
+    6,
+    12
+  ],
+  "assets": [],
+  "machineRequirements": [
+    {
+      "id": "present",
+      "required": true,
+      "assertion": {
+        "kind": "exists",
+        "ids": [
+          "$role:column-near",
+          "$role:column-far"
+        ],
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "column-near-framed",
+      "required": true,
+      "assertion": {
+        "kind": "onScreen",
+        "id": "$role:column-near",
+        "during": "$whole",
+        "minFraction": 0.2
+      }
+    },
+    {
+      "id": "column-near-moves",
+      "required": true,
+      "why": "it never freezes",
+      "assertion": {
+        "kind": "moves",
+        "id": "$role:column-near",
+        "during": "$whole",
+        "minDistance": 0.2
+      }
+    },
+    {
+      "id": "labels-legible",
+      "required": true,
+      "assertion": {
+        "kind": "legible",
+        "during": "$event:label-hold"
+      }
+    },
+    {
+      "id": "labels-clear",
+      "required": true,
+      "assertion": {
+        "kind": "textClear",
+        "during": "$whole"
+      }
+    }
+  ],
+  "visualRequirements": [
+    {
+      "id": "parallax",
+      "question": "Does the dolly give clear parallax between near and far columns?"
+    },
+    {
+      "id": "motion",
+      "question": "Is the motion continuous molecular jitter and writhe, without swoops, pops or freezes?"
+    },
+    {
+      "id": "label-reads",
+      "question": "Are the labels readable and next to what they name?"
+    }
+  ],
+  "recipes": []
+}

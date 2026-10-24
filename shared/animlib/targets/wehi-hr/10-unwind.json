@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "animlib.target/1",
+  "id": "wehi-hr/10-unwind",
+  "revision": 1,
+  "title": "Homologous DNA unwinds inside the filament",
+  "reference": {
+    "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
+    "source": "https://www.youtube.com/watch?v=Xe-83tBcxhs",
+    "start": "1:45",
+    "end": "1:53"
+  },
+  "intent": "'Unwind Homologous DNA': the donor duplex peels apart inside the filament.",
+  "mustShow": [
+    "The duplex inside the filament",
+    "The two strands visibly peeling apart",
+    "Strand identities traceable"
+  ],
+  "capabilities": [
+    {
+      "id": "molecular.dna-opening",
+      "status": "available"
+    },
+    {
+      "id": "molecular.strand-identity",
+      "status": "partial"
+    }
+  ],
+  "coverage": [
+    {
+      "file": "film/shots/11-base-testing.js (repository only)",
+      "note": "spans 1:45–2:11 including the unwinding"
+    }
+  ],
+  "roles": {
+    "donor": {
+      "description": "the donor duplex",
+      "kind": "element"
+    },
+    "filament": {
+      "description": "the RAD51 filament",
+      "kind": "element"
+    }
+  },
+  "events": {
+    "unwinding": {
+      "description": "the strands separating",
+      "minSeconds": 2
+    }
+  },
+  "duration": [
+    5,
+    10
+  ],
+  "assets": [
+    {
+      "id": "rad51",
+      "source": "RAD51 filament"
+    }
+  ],
+  "machineRequirements": [
+    {
+      "id": "present",
+      "required": true,
+      "assertion": {
+        "kind": "exists",
+        "ids": [
+          "$role:donor",
+          "$role:filament"
+        ],
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "donor-no-rubber",
+      "required": true,
+      "assertion": {
+        "kind": "ropeIntegrity",
+        "id": "$role:donor",
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "donor-framed",
+      "required": true,
+      "assertion": {
+        "kind": "onScreen",
+        "id": "$role:donor",
+        "during": "$event:unwinding",
+        "minFraction": 0.6
+      }
+    },
+    {
+      "id": "labels-clear",
+      "required": true,
+      "assertion": {
+        "kind": "textClear",
+        "during": "$whole"
+      }
+    }
+  ],
+  "visualRequirements": [
+    {
+      "id": "peel",
+      "question": "Do the strands visibly peel apart (not cross-fade)?"
+    },
+    {
+      "id": "motion",
+      "question": "Is the motion continuous molecular jitter and writhe, without swoops, pops or freezes?"
+    },
+    {
+      "id": "label-reads",
+      "question": "Are the labels readable and next to what they name?"
+    }
+  ],
+  "recipes": []
+}

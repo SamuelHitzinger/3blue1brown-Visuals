@@ -1,0 +1,129 @@
+{
+  "schemaVersion": "animlib.target/1",
+  "id": "wehi-hr/11-base-testing",
+  "revision": 1,
+  "title": "Bases flip and test pairing; sequence match locks",
+  "reference": {
+    "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
+    "source": "https://www.youtube.com/watch?v=Xe-83tBcxhs",
+    "start": "1:53",
+    "end": "2:07"
+  },
+  "intent": "Base-level 'Search For Homologous Sequence' → 'Sequence Match': bases flip and test pairing, then lock (bases light up); the arc writhes gently.",
+  "mustShow": [
+    "Individual bases rotating to test pairing",
+    "Pairing snapping into place at the match",
+    "Continuous backbones (no gaps) throughout",
+    "The two labels"
+  ],
+  "capabilities": [
+    {
+      "id": "molecular.invasion",
+      "status": "available"
+    },
+    {
+      "id": "molecular.backbone-continuity",
+      "status": "partial",
+      "note": "66–78 Å backbone gaps in the hand-made shot"
+    }
+  ],
+  "coverage": [
+    {
+      "file": "film/shots/11-base-testing.js (repository only)",
+      "note": "hand-made reconstruction"
+    }
+  ],
+  "roles": {
+    "invader": {
+      "description": "the invading strand",
+      "kind": "element"
+    },
+    "donor": {
+      "description": "the donor duplex",
+      "kind": "element"
+    }
+  },
+  "events": {
+    "testing": {
+      "description": "bases testing",
+      "minSeconds": 3
+    },
+    "match": {
+      "description": "paired and locked",
+      "minSeconds": 2,
+      "after": "testing"
+    }
+  },
+  "duration": [
+    10,
+    16
+  ],
+  "assets": [],
+  "machineRequirements": [
+    {
+      "id": "present",
+      "required": true,
+      "assertion": {
+        "kind": "exists",
+        "ids": [
+          "$role:invader",
+          "$role:donor"
+        ],
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "donor-no-rubber",
+      "required": true,
+      "assertion": {
+        "kind": "ropeIntegrity",
+        "id": "$role:donor",
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "invader-no-rubber",
+      "required": true,
+      "assertion": {
+        "kind": "ropeIntegrity",
+        "id": "$role:invader",
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "labels-legible",
+      "required": true,
+      "assertion": {
+        "kind": "legible",
+        "during": "$event:match"
+      }
+    },
+    {
+      "id": "labels-clear",
+      "required": true,
+      "assertion": {
+        "kind": "textClear",
+        "during": "$whole"
+      }
+    }
+  ],
+  "visualRequirements": [
+    {
+      "id": "flips",
+      "question": "Are individual base flips visible?"
+    },
+    {
+      "id": "lock",
+      "question": "Is the lock at the match readable?"
+    },
+    {
+      "id": "motion",
+      "question": "Is the motion continuous molecular jitter and writhe, without swoops, pops or freezes?"
+    },
+    {
+      "id": "label-reads",
+      "question": "Are the labels readable and next to what they name?"
+    }
+  ],
+  "recipes": []
+}

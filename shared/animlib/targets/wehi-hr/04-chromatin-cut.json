@@ -1,0 +1,172 @@
+{
+  "schemaVersion": "animlib.target/1",
+  "id": "wehi-hr/04-chromatin-cut",
+  "revision": 1,
+  "title": "Cas9 cuts a chromatin fibre; the ends recoil and are bridged",
+  "reference": {
+    "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
+    "source": "https://www.youtube.com/watch?v=Xe-83tBcxhs",
+    "start": "0:22",
+    "end": "0:40"
+  },
+  "intent": "A nucleosome fibre with arm-bearing complexes; Cas9 diffuses, searches, binds a linker and cuts; the broken regions separate while MRN arms bridge them ('DNA Break Repair Activation').",
+  "mustShow": [
+    "A chromatin fibre with nucleosomes shifting relative to neighbours",
+    "Cas9 searching near the fibre (direction changes, not a straight path)",
+    "The cut: the two ends recoil apart by several nucleosome diameters",
+    "Coiled-coil arms bridging the gap throughout",
+    "Labels for DNA, the cutting enzyme and the activation"
+  ],
+  "capabilities": [
+    {
+      "id": "molecular.chromatin",
+      "status": "available"
+    },
+    {
+      "id": "molecular.rope-cut",
+      "status": "available"
+    },
+    {
+      "id": "molecular.approach-path",
+      "status": "partial"
+    },
+    {
+      "id": "molecular.end-grip",
+      "status": "partial",
+      "note": "grip error 85–143 Å during the cut in the hand-made shot"
+    }
+  ],
+  "coverage": [
+    {
+      "file": "film/shots/04-chromatin-cut.js (repository only)",
+      "note": "hand-made reconstruction of this target"
+    }
+  ],
+  "roles": {
+    "fibre-left": {
+      "description": "left half of the fibre after the cut",
+      "kind": "element"
+    },
+    "fibre-right": {
+      "description": "right half",
+      "kind": "element"
+    },
+    "cutter": {
+      "description": "Cas9",
+      "kind": "element"
+    },
+    "bridge": {
+      "description": "the bridging arms / hook",
+      "kind": "element"
+    }
+  },
+  "events": {
+    "search": {
+      "description": "Cas9 searching",
+      "minSeconds": 3
+    },
+    "recoil": {
+      "description": "ends separating after the cut",
+      "minSeconds": 1.5,
+      "after": "search"
+    }
+  },
+  "duration": [
+    12,
+    22
+  ],
+  "assets": [
+    {
+      "id": "cas9",
+      "source": "PDB 4OO8 or similar"
+    },
+    {
+      "id": "mrn-dna",
+      "source": "an MRN–DNA complex"
+    }
+  ],
+  "machineRequirements": [
+    {
+      "id": "present",
+      "required": true,
+      "assertion": {
+        "kind": "exists",
+        "ids": [
+          "$role:fibre-left",
+          "$role:fibre-right",
+          "$role:cutter",
+          "$role:bridge"
+        ],
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "fibre-left-no-rubber",
+      "required": true,
+      "assertion": {
+        "kind": "ropeIntegrity",
+        "id": "$role:fibre-left",
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "fibre-right-no-rubber",
+      "required": true,
+      "assertion": {
+        "kind": "ropeIntegrity",
+        "id": "$role:fibre-right",
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "cutter-framed",
+      "required": true,
+      "assertion": {
+        "kind": "onScreen",
+        "id": "$role:cutter",
+        "during": "$event:search",
+        "minFraction": 0.6
+      }
+    },
+    {
+      "id": "no-pops",
+      "required": true,
+      "why": "nothing jumps between frames (nm/s)",
+      "assertion": {
+        "kind": "smooth",
+        "ids": [
+          "$role:cutter"
+        ],
+        "during": "$whole",
+        "maxSpeed": 20
+      }
+    },
+    {
+      "id": "labels-clear",
+      "required": true,
+      "assertion": {
+        "kind": "textClear",
+        "during": "$whole"
+      }
+    }
+  ],
+  "visualRequirements": [
+    {
+      "id": "search-reads",
+      "question": "Does Cas9 visibly search (several direction changes near the fibre) before binding?"
+    },
+    {
+      "id": "recoil",
+      "question": "Do the ends recoil apart while the bridge stays connected?"
+    },
+    {
+      "id": "motion",
+      "question": "Is the motion continuous molecular jitter and writhe, without swoops, pops or freezes?"
+    },
+    {
+      "id": "label-reads",
+      "question": "Are the labels readable and next to what they name?"
+    }
+  ],
+  "recipes": []
+}

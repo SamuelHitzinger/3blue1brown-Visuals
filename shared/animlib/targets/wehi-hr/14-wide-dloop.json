@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "animlib.target/1",
+  "id": "wehi-hr/14-wide-dloop",
+  "revision": 1,
+  "title": "Wide view: two duplexes, filament remnants, D-loop",
+  "reference": {
+    "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
+    "source": "https://www.youtube.com/watch?v=Xe-83tBcxhs",
+    "start": "2:29",
+    "end": "2:45"
+  },
+  "intent": "Wide: two DNA duplexes, RAD51 filament remnants, the D-loop; long ropes undulate and the junction slides.",
+  "mustShow": [
+    "Two long duplexes undulating",
+    "The D-loop junction sliding",
+    "Strands crossing traceably"
+  ],
+  "capabilities": [
+    {
+      "id": "molecular.dloop-rope",
+      "status": "partial"
+    },
+    {
+      "id": "molecular.strand-identity",
+      "status": "partial"
+    }
+  ],
+  "coverage": [],
+  "roles": {
+    "duplex-a": {
+      "description": "first duplex",
+      "kind": "element"
+    },
+    "duplex-b": {
+      "description": "second duplex",
+      "kind": "element"
+    }
+  },
+  "events": {
+    "slide": {
+      "description": "the junction sliding",
+      "minSeconds": 3
+    }
+  },
+  "duration": [
+    10,
+    16
+  ],
+  "assets": [],
+  "machineRequirements": [
+    {
+      "id": "present",
+      "required": true,
+      "assertion": {
+        "kind": "exists",
+        "ids": [
+          "$role:duplex-a",
+          "$role:duplex-b"
+        ],
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "duplex-a-no-rubber",
+      "required": true,
+      "assertion": {
+        "kind": "ropeIntegrity",
+        "id": "$role:duplex-a",
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "duplex-b-no-rubber",
+      "required": true,
+      "assertion": {
+        "kind": "ropeIntegrity",
+        "id": "$role:duplex-b",
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "duplex-a-framed",
+      "required": true,
+      "assertion": {
+        "kind": "onScreen",
+        "id": "$role:duplex-a",
+        "during": "$whole",
+        "minFraction": 0.3
+      }
+    },
+    {
+      "id": "labels-clear",
+      "required": true,
+      "assertion": {
+        "kind": "textClear",
+        "during": "$whole"
+      }
+    }
+  ],
+  "visualRequirements": [
+    {
+      "id": "traceable",
+      "question": "Can you follow each strand through the crossing?"
+    },
+    {
+      "id": "motion",
+      "question": "Is the motion continuous molecular jitter and writhe, without swoops, pops or freezes?"
+    }
+  ],
+  "recipes": []
+}

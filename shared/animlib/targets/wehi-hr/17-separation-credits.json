@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "animlib.target/1",
+  "id": "wehi-hr/17-separation-credits",
+  "revision": 1,
+  "title": "Separated duplexes; chromatin background; credits",
+  "reference": {
+    "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
+    "source": "https://www.youtube.com/watch?v=Xe-83tBcxhs",
+    "start": "3:24",
+    "end": "3:43"
+  },
+  "intent": "The repaired duplexes separate and drift apart over chromatin; titles and credits.",
+  "mustShow": [
+    "Two separated duplexes drifting apart",
+    "Chromatin background",
+    "Readable credits"
+  ],
+  "capabilities": [
+    {
+      "id": "molecular.chromatin",
+      "status": "available"
+    },
+    {
+      "id": "film.state-continuity",
+      "status": "partial",
+      "note": "entry state should continue from 16"
+    }
+  ],
+  "coverage": [
+    {
+      "file": "film/shots/16-double-holliday.js (repository only)",
+      "note": "includes product separation"
+    }
+  ],
+  "roles": {
+    "duplex-a": {
+      "description": "first product duplex",
+      "kind": "element"
+    },
+    "duplex-b": {
+      "description": "second product duplex",
+      "kind": "element"
+    },
+    "credits": {
+      "description": "the credits text",
+      "kind": "element"
+    }
+  },
+  "events": {
+    "credits": {
+      "description": "credits visible",
+      "minSeconds": 3
+    }
+  },
+  "duration": [
+    10,
+    20
+  ],
+  "assets": [],
+  "machineRequirements": [
+    {
+      "id": "present",
+      "required": true,
+      "assertion": {
+        "kind": "exists",
+        "ids": [
+          "$role:duplex-a",
+          "$role:duplex-b"
+        ],
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "duplex-a-no-rubber",
+      "required": true,
+      "assertion": {
+        "kind": "ropeIntegrity",
+        "id": "$role:duplex-a",
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "credits-framed",
+      "required": true,
+      "assertion": {
+        "kind": "onScreen",
+        "id": "$role:credits",
+        "during": "$event:credits",
+        "minFraction": 0.95
+      }
+    },
+    {
+      "id": "labels-legible",
+      "required": true,
+      "assertion": {
+        "kind": "legible",
+        "during": "$event:credits"
+      }
+    },
+    {
+      "id": "labels-clear",
+      "required": true,
+      "assertion": {
+        "kind": "textClear",
+        "during": "$whole"
+      }
+    }
+  ],
+  "visualRequirements": [
+    {
+      "id": "closure",
+      "question": "Does the ending read as resolution (separation, calm drift)?"
+    },
+    {
+      "id": "label-reads",
+      "question": "Are the labels readable and next to what they name?"
+    }
+  ],
+  "recipes": []
+}

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "animlib.target/1",
+  "id": "wehi-hr/08-rad51-closeup",
+  "revision": 1,
+  "title": "RAD51 filament close-up on stretched ssDNA",
+  "reference": {
+    "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
+    "source": "https://www.youtube.com/watch?v=Xe-83tBcxhs",
+    "start": "1:24",
+    "end": "1:30"
+  },
+  "intent": "Close-up of the RAD51 filament on stretched ssDNA in nucleotide triplets, RPA dissociating; jitter.",
+  "mustShow": [
+    "The RAD51 filament around ssDNA, the strand visibly stretched in triplets",
+    "RPA dissociating from the strand",
+    "Continuous jitter"
+  ],
+  "capabilities": [
+    {
+      "id": "molecular.filament-assembly",
+      "status": "available"
+    },
+    {
+      "id": "molecular.binding-release",
+      "status": "missing"
+    },
+    {
+      "id": "molecular.region-stiffness",
+      "status": "missing"
+    }
+  ],
+  "coverage": [],
+  "roles": {
+    "dna": {
+      "description": "the bound strand",
+      "kind": "element"
+    },
+    "filament": {
+      "description": "the RAD51 filament",
+      "kind": "element"
+    },
+    "rpa": {
+      "description": "the dissociating RPA",
+      "kind": "element"
+    }
+  },
+  "events": {
+    "release": {
+      "description": "RPA leaving",
+      "minSeconds": 1
+    }
+  },
+  "duration": [
+    5,
+    9
+  ],
+  "assets": [
+    {
+      "id": "rad51",
+      "source": "RAD51 filament / protomer"
+    },
+    {
+      "id": "rpa",
+      "source": "PDB 4GNX"
+    }
+  ],
+  "machineRequirements": [
+    {
+      "id": "present",
+      "required": true,
+      "assertion": {
+        "kind": "exists",
+        "ids": [
+          "$role:dna",
+          "$role:filament",
+          "$role:rpa"
+        ],
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "dna-no-rubber",
+      "required": true,
+      "assertion": {
+        "kind": "ropeIntegrity",
+        "id": "$role:dna",
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "filament-framed",
+      "required": true,
+      "assertion": {
+        "kind": "onScreen",
+        "id": "$role:filament",
+        "during": "$whole",
+        "minFraction": 0.6
+      }
+    },
+    {
+      "id": "no-pops",
+      "required": true,
+      "why": "nothing jumps between frames (nm/s)",
+      "assertion": {
+        "kind": "smooth",
+        "ids": [
+          "$role:rpa"
+        ],
+        "during": "$whole",
+        "maxSpeed": 20
+      }
+    },
+    {
+      "id": "labels-clear",
+      "required": true,
+      "assertion": {
+        "kind": "textClear",
+        "during": "$whole"
+      }
+    }
+  ],
+  "visualRequirements": [
+    {
+      "id": "triplets",
+      "question": "Are the stretched triplets readable inside the filament?"
+    },
+    {
+      "id": "motion",
+      "question": "Is the motion continuous molecular jitter and writhe, without swoops, pops or freezes?"
+    }
+  ],
+  "recipes": []
+}

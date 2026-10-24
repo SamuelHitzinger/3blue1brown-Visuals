@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "animlib.target/1",
+  "id": "wehi-hr/13-dloop-synthesis",
+  "revision": 1,
+  "title": "D-loop with PCNA/Pol δ extending the invading strand",
+  "reference": {
+    "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
+    "source": "https://www.youtube.com/watch?v=Xe-83tBcxhs",
+    "start": "2:11",
+    "end": "2:29"
+  },
+  "intent": "'DNA Replication': PCNA and Pol δ ride the 3′ end of the invading strand, nucleotides incorporate, the displaced strand loop writhes above.",
+  "mustShow": [
+    "The D-loop bubble with the displaced strand writhing",
+    "Polymerase riding the 3′ end",
+    "Visible incorporation (the new strand growing continuously)",
+    "No gaps in the incoming strand"
+  ],
+  "capabilities": [
+    {
+      "id": "molecular.synthesis-front",
+      "status": "available"
+    },
+    {
+      "id": "molecular.dloop-rope",
+      "status": "partial",
+      "note": "D-loop should be a rope, not a fixed bubble"
+    },
+    {
+      "id": "molecular.backbone-continuity",
+      "status": "partial",
+      "note": "137 Å gap in the hand-made shot"
+    }
+  ],
+  "coverage": [
+    {
+      "file": "film/shots/13-dloop-synthesis.js (repository only)",
+      "note": "hand-made reconstruction"
+    }
+  ],
+  "roles": {
+    "dna": {
+      "description": "the donor duplex / D-loop",
+      "kind": "element"
+    },
+    "polymerase": {
+      "description": "Pol δ",
+      "kind": "element"
+    },
+    "clamp": {
+      "description": "PCNA",
+      "kind": "element"
+    }
+  },
+  "events": {
+    "synthesis": {
+      "description": "the strand growing",
+      "minSeconds": 4
+    }
+  },
+  "duration": [
+    12,
+    20
+  ],
+  "assets": [
+    {
+      "id": "pcna",
+      "source": "PCNA"
+    },
+    {
+      "id": "pol-delta",
+      "source": "Pol δ"
+    }
+  ],
+  "machineRequirements": [
+    {
+      "id": "present",
+      "required": true,
+      "assertion": {
+        "kind": "exists",
+        "ids": [
+          "$role:dna",
+          "$role:polymerase",
+          "$role:clamp"
+        ],
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "dna-no-rubber",
+      "required": true,
+      "assertion": {
+        "kind": "ropeIntegrity",
+        "id": "$role:dna",
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "polymerase-on-dna",
+      "required": true,
+      "assertion": {
+        "kind": "contact",
+        "a": "$role:polymerase",
+        "b": "$role:dna",
+        "during": "$event:synthesis",
+        "maxGap": 0.6
+      }
+    },
+    {
+      "id": "no-pops",
+      "required": true,
+      "why": "nothing jumps between frames (nm/s)",
+      "assertion": {
+        "kind": "smooth",
+        "ids": [
+          "$role:polymerase",
+          "$role:clamp"
+        ],
+        "during": "$whole",
+        "maxSpeed": 20
+      }
+    },
+    {
+      "id": "labels-clear",
+      "required": true,
+      "assertion": {
+        "kind": "textClear",
+        "during": "$whole"
+      }
+    }
+  ],
+  "visualRequirements": [
+    {
+      "id": "growth",
+      "question": "Is incorporation visible as continuous growth at the polymerase?"
+    },
+    {
+      "id": "dloop",
+      "question": "Does the displaced loop deform in response?"
+    },
+    {
+      "id": "motion",
+      "question": "Is the motion continuous molecular jitter and writhe, without swoops, pops or freezes?"
+    },
+    {
+      "id": "label-reads",
+      "question": "Are the labels readable and next to what they name?"
+    }
+  ],
+  "recipes": []
+}

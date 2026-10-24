@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "animlib.target/1",
+  "id": "wehi-hr/16-double-holliday",
+  "revision": 1,
+  "title": "Double Holliday junction: convergent branch migration",
+  "reference": {
+    "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
+    "source": "https://www.youtube.com/watch?v=Xe-83tBcxhs",
+    "start": "3:07",
+    "end": "3:24"
+  },
+  "intent": "Wide 'Double Holliday Junction': the loop between two junctions shrinks continuously while wobbling until the junctions meet and the duplexes separate; chromatin drifts behind.",
+  "mustShow": [
+    "Two junctions joined by a loop",
+    "The loop shrinking continuously",
+    "The junctions meeting and the duplexes separating",
+    "Chromatin drifting in the background"
+  ],
+  "capabilities": [
+    {
+      "id": "molecular.branch-migration",
+      "status": "available"
+    },
+    {
+      "id": "molecular.chromatin",
+      "status": "available"
+    }
+  ],
+  "coverage": [
+    {
+      "file": "film/shots/16-double-holliday.js (repository only)",
+      "note": "hand-made reconstruction"
+    }
+  ],
+  "roles": {
+    "duplex-a": {
+      "description": "upper duplex",
+      "kind": "element"
+    },
+    "duplex-b": {
+      "description": "lower duplex",
+      "kind": "element"
+    }
+  },
+  "events": {
+    "migration": {
+      "description": "the loop shrinking",
+      "minSeconds": 5
+    }
+  },
+  "duration": [
+    14,
+    22
+  ],
+  "assets": [],
+  "machineRequirements": [
+    {
+      "id": "present",
+      "required": true,
+      "assertion": {
+        "kind": "exists",
+        "ids": [
+          "$role:duplex-a",
+          "$role:duplex-b"
+        ],
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "duplex-a-no-rubber",
+      "required": true,
+      "assertion": {
+        "kind": "ropeIntegrity",
+        "id": "$role:duplex-a",
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "duplex-b-no-rubber",
+      "required": true,
+      "assertion": {
+        "kind": "ropeIntegrity",
+        "id": "$role:duplex-b",
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "duplex-a-framed",
+      "required": true,
+      "assertion": {
+        "kind": "onScreen",
+        "id": "$role:duplex-a",
+        "during": "$event:migration",
+        "minFraction": 0.3
+      }
+    },
+    {
+      "id": "labels-clear",
+      "required": true,
+      "assertion": {
+        "kind": "textClear",
+        "during": "$whole"
+      }
+    }
+  ],
+  "visualRequirements": [
+    {
+      "id": "shrink",
+      "question": "Does the loop shrink continuously while wobbling?"
+    },
+    {
+      "id": "separation",
+      "question": "Do the duplexes separate cleanly at the end?"
+    },
+    {
+      "id": "motion",
+      "question": "Is the motion continuous molecular jitter and writhe, without swoops, pops or freezes?"
+    }
+  ],
+  "recipes": []
+}

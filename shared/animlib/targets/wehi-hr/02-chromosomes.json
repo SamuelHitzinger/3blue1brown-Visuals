@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "animlib.target/1",
+  "id": "wehi-hr/02-chromosomes",
+  "revision": 1,
+  "title": "Chromosomes: two dense mitotic chromatin masses",
+  "reference": {
+    "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
+    "source": "https://www.youtube.com/watch?v=Xe-83tBcxhs",
+    "start": "0:05",
+    "end": "0:14"
+  },
+  "intent": "Two dense masses of chromatin fibres (sister chromatids) gently breathing in haze while the camera pushes in; labels 'Chromosomes' then 'Sister Chromatids'.",
+  "mustShow": [
+    "Two dense chromatin masses side by side",
+    "Fibre texture visible on the surfaces; the masses breathe slowly",
+    "A slow camera push-in",
+    "The labels 'Chromosomes' and 'Sister Chromatids', each readable for ≥ 2 s"
+  ],
+  "capabilities": [
+    {
+      "id": "molecular.chromatin",
+      "status": "available"
+    },
+    {
+      "id": "molecular.chromatin-mass",
+      "status": "partial",
+      "note": "dense masses need many fibres: atom budgets and LOD; benchmark before claiming"
+    },
+    {
+      "id": "camera.push",
+      "status": "available"
+    }
+  ],
+  "coverage": [],
+  "roles": {
+    "mass-a": {
+      "description": "first chromatin mass (element or group)",
+      "kind": "element"
+    },
+    "mass-b": {
+      "description": "second chromatin mass",
+      "kind": "element"
+    },
+    "label": {
+      "description": "the label shown during label-hold",
+      "kind": "element"
+    }
+  },
+  "events": {
+    "label-hold": {
+      "description": "a label fully visible",
+      "minSeconds": 2
+    }
+  },
+  "duration": [
+    6,
+    12
+  ],
+  "assets": [],
+  "machineRequirements": [
+    {
+      "id": "present",
+      "required": true,
+      "assertion": {
+        "kind": "exists",
+        "ids": [
+          "$role:mass-a",
+          "$role:mass-b"
+        ],
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "mass-a-framed",
+      "required": true,
+      "assertion": {
+        "kind": "onScreen",
+        "id": "$role:mass-a",
+        "during": "$whole",
+        "minFraction": 0.3
+      }
+    },
+    {
+      "id": "mass-b-framed",
+      "required": true,
+      "assertion": {
+        "kind": "onScreen",
+        "id": "$role:mass-b",
+        "during": "$whole",
+        "minFraction": 0.3
+      }
+    },
+    {
+      "id": "mass-a-moves",
+      "required": true,
+      "why": "it never freezes",
+      "assertion": {
+        "kind": "moves",
+        "id": "$role:mass-a",
+        "during": "$whole",
+        "minDistance": 0.2
+      }
+    },
+    {
+      "id": "labels-legible",
+      "required": true,
+      "assertion": {
+        "kind": "legible",
+        "during": "$event:label-hold"
+      }
+    },
+    {
+      "id": "labels-clear",
+      "required": true,
+      "assertion": {
+        "kind": "textClear",
+        "during": "$whole"
+      }
+    }
+  ],
+  "visualRequirements": [
+    {
+      "id": "masses-read",
+      "question": "Do the masses read as chromosomes made of fibres (not blobs)?"
+    },
+    {
+      "id": "depth",
+      "question": "Is there depth haze and a slow push-in?"
+    },
+    {
+      "id": "motion",
+      "question": "Is the motion continuous molecular jitter and writhe, without swoops, pops or freezes?"
+    },
+    {
+      "id": "label-reads",
+      "question": "Are the labels readable and next to what they name?"
+    }
+  ],
+  "recipes": []
+}

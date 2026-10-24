@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "animlib.target/1",
+  "id": "wehi-hr/09-homology-search",
+  "revision": 1,
+  "title": "Donor duplex samples along the filament",
+  "reference": {
+    "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
+    "source": "https://www.youtube.com/watch?v=Xe-83tBcxhs",
+    "start": "1:30",
+    "end": "1:45"
+  },
+  "intent": "'Homologous DNA': a donor duplex drapes over the RAD51 filament and slides/loops along it; a hanging loop develops an upper arch, folds, then forms smaller lobes around the filament; contacts change independently.",
+  "mustShow": [
+    "The RAD51 filament stable in frame",
+    "A donor duplex draped over it, reshaping locally",
+    "An arch, then two lobes, sustained to the end",
+    "Independent, changing contacts"
+  ],
+  "capabilities": [
+    {
+      "id": "molecular.rope-routes",
+      "status": "available"
+    },
+    {
+      "id": "molecular.sustained-folds",
+      "status": "partial",
+      "note": "lobes not sustained to the end in the hand-made shot"
+    }
+  ],
+  "coverage": [
+    {
+      "file": "film/shots/09-homology-search.js (repository only)",
+      "note": "hand-made reconstruction"
+    }
+  ],
+  "roles": {
+    "donor": {
+      "description": "the donor duplex",
+      "kind": "element"
+    },
+    "filament": {
+      "description": "the RAD51 filament",
+      "kind": "element"
+    }
+  },
+  "events": {
+    "lobes": {
+      "description": "two lobes held around the filament",
+      "minSeconds": 4
+    }
+  },
+  "duration": [
+    12,
+    18
+  ],
+  "assets": [
+    {
+      "id": "rad51",
+      "source": "RAD51 filament"
+    }
+  ],
+  "machineRequirements": [
+    {
+      "id": "present",
+      "required": true,
+      "assertion": {
+        "kind": "exists",
+        "ids": [
+          "$role:donor",
+          "$role:filament"
+        ],
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "donor-no-rubber",
+      "required": true,
+      "assertion": {
+        "kind": "ropeIntegrity",
+        "id": "$role:donor",
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "filament-framed",
+      "required": true,
+      "assertion": {
+        "kind": "onScreen",
+        "id": "$role:filament",
+        "during": "$whole",
+        "minFraction": 0.6
+      }
+    },
+    {
+      "id": "donor-touches",
+      "required": true,
+      "assertion": {
+        "kind": "contact",
+        "a": "$role:donor",
+        "b": "$role:filament",
+        "during": "$event:lobes",
+        "maxGap": 0.6
+      }
+    },
+    {
+      "id": "labels-clear",
+      "required": true,
+      "assertion": {
+        "kind": "textClear",
+        "during": "$whole"
+      }
+    }
+  ],
+  "visualRequirements": [
+    {
+      "id": "sampling",
+      "question": "Does the donor visibly slide and loop along the filament (not a fixed drape)?"
+    },
+    {
+      "id": "lobes",
+      "question": "Are two lobes and the central arch sustained?"
+    },
+    {
+      "id": "motion",
+      "question": "Is the motion continuous molecular jitter and writhe, without swoops, pops or freezes?"
+    },
+    {
+      "id": "label-reads",
+      "question": "Are the labels readable and next to what they name?"
+    }
+  ],
+  "recipes": []
+}

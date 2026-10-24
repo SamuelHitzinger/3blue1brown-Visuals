@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "animlib.target/1",
+  "id": "wehi-hr/05-resection",
+  "revision": 1,
+  "title": "MRN holds the end; Exo1 resects; RPA lands behind the front",
+  "reference": {
+    "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
+    "source": "https://www.youtube.com/watch?v=Xe-83tBcxhs",
+    "start": "0:40",
+    "end": "0:56"
+  },
+  "intent": "Close-up: the DNA end held in the MRN head (long coiled coil up out of frame), 'DNA Break'; Exo1 arrives and chews the 5′ strand fast, released nucleotides spray out; RPA lands immediately behind the front and the single strand wraps each RPA.",
+  "mustShow": [
+    "MRN holding the DNA end with its arm rising out of frame",
+    "Exo1 arriving and working at the front",
+    "Released nucleotides spreading as a cloud",
+    "Successive RPA binding behind the front, the strand wrapping each",
+    "The duplex keeps writhing"
+  ],
+  "capabilities": [
+    {
+      "id": "molecular.resection-front",
+      "status": "available"
+    },
+    {
+      "id": "molecular.binding-mode",
+      "status": "available"
+    },
+    {
+      "id": "molecular.enzyme-register",
+      "status": "missing"
+    },
+    {
+      "id": "molecular.approach-path",
+      "status": "partial"
+    }
+  ],
+  "coverage": [
+    {
+      "file": "film/shots/05-resection.js (repository only)",
+      "note": "hand-made reconstruction (route-wrapping, not binding mode)"
+    }
+  ],
+  "roles": {
+    "dna": {
+      "description": "the resected DNA",
+      "kind": "element"
+    },
+    "retained": {
+      "description": "selection of the retained strand, e.g. dna@strand1:0-329",
+      "kind": "selection"
+    },
+    "mrn": {
+      "description": "MRN head",
+      "kind": "element"
+    },
+    "exo1": {
+      "description": "Exo1",
+      "kind": "element"
+    },
+    "rpa-a": {
+      "description": "first RPA to bind",
+      "kind": "element"
+    },
+    "rpa-a-footprint": {
+      "description": "selection of strand under the first RPA",
+      "kind": "selection"
+    }
+  },
+  "events": {
+    "resection": {
+      "description": "the front moving",
+      "minSeconds": 4
+    },
+    "rpa-a-bound": {
+      "description": "after the first RPA's dock",
+      "minSeconds": 1
+    }
+  },
+  "duration": [
+    12,
+    20
+  ],
+  "assets": [
+    {
+      "id": "mrn-dna",
+      "source": "an MRN–DNA complex"
+    },
+    {
+      "id": "exo1",
+      "source": "PDB 3QEB"
+    },
+    {
+      "id": "rpa",
+      "source": "PDB 4GNX"
+    }
+  ],
+  "machineRequirements": [
+    {
+      "id": "present",
+      "required": true,
+      "assertion": {
+        "kind": "exists",
+        "ids": [
+          "$role:dna",
+          "$role:mrn",
+          "$role:exo1",
+          "$role:rpa-a"
+        ],
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "exo1-at-front",
+      "required": true,
+      "assertion": {
+        "kind": "contact",
+        "a": "$role:exo1",
+        "b": "$role:dna",
+        "during": "$event:resection",
+        "maxGap": 0.6
+      }
+    },
+    {
+      "id": "rpa-a-contact",
+      "required": true,
+      "assertion": {
+        "kind": "contact",
+        "a": "$role:rpa-a",
+        "b": "$role:rpa-a-footprint",
+        "during": "$event:rpa-a-bound",
+        "maxGap": 0.3
+      }
+    },
+    {
+      "id": "retained-continuous",
+      "required": true,
+      "assertion": {
+        "kind": "ropeIntegrity",
+        "id": "$role:retained",
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "dna-no-rubber",
+      "required": true,
+      "assertion": {
+        "kind": "ropeIntegrity",
+        "id": "$role:dna",
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "no-pops",
+      "required": true,
+      "why": "nothing jumps between frames (nm/s)",
+      "assertion": {
+        "kind": "smooth",
+        "ids": [
+          "$role:rpa-a"
+        ],
+        "during": "$whole",
+        "maxSpeed": 20
+      }
+    },
+    {
+      "id": "labels-clear",
+      "required": true,
+      "assertion": {
+        "kind": "textClear",
+        "during": "$whole"
+      }
+    }
+  ],
+  "visualRequirements": [
+    {
+      "id": "front-reads",
+      "question": "Is the resection front readable (strand removal at Exo1)?"
+    },
+    {
+      "id": "rpa-wrap",
+      "question": "Does the strand visibly pass through each RPA?"
+    },
+    {
+      "id": "motion",
+      "question": "Is the motion continuous molecular jitter and writhe, without swoops, pops or freezes?"
+    },
+    {
+      "id": "label-reads",
+      "question": "Are the labels readable and next to what they name?"
+    }
+  ],
+  "recipes": [
+    "resection-rpa-binding"
+  ]
+}

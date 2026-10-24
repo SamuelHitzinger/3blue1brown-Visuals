@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "animlib.target/1",
+  "id": "wehi-hr/07-rad51-loading",
+  "revision": 1,
+  "title": "RAD51 loads onto ssDNA, displacing RPA",
+  "reference": {
+    "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
+    "source": "https://www.youtube.com/watch?v=Xe-83tBcxhs",
+    "start": "1:05",
+    "end": "1:22"
+  },
+  "intent": "BRCA1–PALB2–BRCA2 at the ss/ds junction; RAD51 protomers load one by one, RPA is displaced and drifts off, the filament grows along the single strand; flexible chains flail.",
+  "mustShow": [
+    "The BRCA2 complex at the ss/ds junction",
+    "RAD51 protomers arriving and snapping on one by one",
+    "RPA molecules displaced and leaving",
+    "The filament growing along the strand (stiff where bound)",
+    "Labels including 'Single-Strand DNA Filament'"
+  ],
+  "capabilities": [
+    {
+      "id": "molecular.filament-assembly",
+      "status": "available"
+    },
+    {
+      "id": "molecular.binding-release",
+      "status": "missing",
+      "note": "binding-mode hand-offs cannot be released within a shot"
+    },
+    {
+      "id": "molecular.region-stiffness",
+      "status": "missing",
+      "note": "bound filament stiff vs free ssDNA floppy"
+    }
+  ],
+  "coverage": [
+    {
+      "file": "film/shots/07-rad51-loading.js (repository only)",
+      "note": "hand-made reconstruction (3 nt per protomer on 1.5× stretched ssDNA)"
+    }
+  ],
+  "roles": {
+    "dna": {
+      "description": "the strand being coated",
+      "kind": "element"
+    },
+    "filament": {
+      "description": "the RAD51 filament",
+      "kind": "element"
+    },
+    "rpa": {
+      "description": "an RPA that is displaced",
+      "kind": "element"
+    },
+    "loader": {
+      "description": "the BRCA2 complex",
+      "kind": "element"
+    }
+  },
+  "events": {
+    "growth": {
+      "description": "the filament growing",
+      "minSeconds": 4
+    },
+    "release": {
+      "description": "RPA leaving",
+      "minSeconds": 1
+    }
+  },
+  "duration": [
+    12,
+    20
+  ],
+  "assets": [
+    {
+      "id": "rad51",
+      "source": "RAD51 filament / protomer"
+    },
+    {
+      "id": "brca2",
+      "source": "BRCA2 complex"
+    },
+    {
+      "id": "rpa",
+      "source": "PDB 4GNX"
+    }
+  ],
+  "machineRequirements": [
+    {
+      "id": "present",
+      "required": true,
+      "assertion": {
+        "kind": "exists",
+        "ids": [
+          "$role:dna",
+          "$role:filament",
+          "$role:loader"
+        ],
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "dna-no-rubber",
+      "required": true,
+      "assertion": {
+        "kind": "ropeIntegrity",
+        "id": "$role:dna",
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "filament-framed",
+      "required": true,
+      "assertion": {
+        "kind": "onScreen",
+        "id": "$role:filament",
+        "during": "$event:growth",
+        "minFraction": 0.6
+      }
+    },
+    {
+      "id": "no-pops",
+      "required": true,
+      "why": "nothing jumps between frames (nm/s)",
+      "assertion": {
+        "kind": "smooth",
+        "ids": [
+          "$role:filament",
+          "$role:rpa"
+        ],
+        "during": "$whole",
+        "maxSpeed": 20
+      }
+    },
+    {
+      "id": "labels-clear",
+      "required": true,
+      "assertion": {
+        "kind": "textClear",
+        "during": "$whole"
+      }
+    }
+  ],
+  "visualRequirements": [
+    {
+      "id": "loading-reads",
+      "question": "Do protomers visibly arrive and snap on, one by one?"
+    },
+    {
+      "id": "displacement",
+      "question": "Is RPA displacement visible (not just disappearing)?"
+    },
+    {
+      "id": "motion",
+      "question": "Is the motion continuous molecular jitter and writhe, without swoops, pops or freezes?"
+    },
+    {
+      "id": "label-reads",
+      "question": "Are the labels readable and next to what they name?"
+    }
+  ],
+  "recipes": []
+}

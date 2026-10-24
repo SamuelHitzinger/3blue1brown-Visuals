@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "animlib.target/1",
+  "id": "wehi-hr/15-holliday-junction",
+  "revision": 1,
+  "title": "Holliday junction with the dissolvasome",
+  "reference": {
+    "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
+    "source": "https://www.youtube.com/watch?v=Xe-83tBcxhs",
+    "start": "2:45",
+    "end": "3:07"
+  },
+  "intent": "A 4-way Holliday junction (yellow DNA) with BLM, TOP3A and RMI; arms swing, proteins jitter, the junction rotates.",
+  "mustShow": [
+    "A four-way junction with swinging arms",
+    "BLM, TOP3A and RMI at the junction",
+    "Continuous jitter and rotation",
+    "Labels naming the proteins"
+  ],
+  "capabilities": [
+    {
+      "id": "molecular.junction",
+      "status": "available"
+    },
+    {
+      "id": "molecular.strand-identity",
+      "status": "partial"
+    }
+  ],
+  "coverage": [
+    {
+      "file": "film/shots/15-holliday-junction.js (repository only)",
+      "note": "hand-made reconstruction (four arms at a hidden core)"
+    }
+  ],
+  "roles": {
+    "junction": {
+      "description": "the junction DNA (arms)",
+      "kind": "element"
+    },
+    "blm": {
+      "description": "BLM",
+      "kind": "element"
+    }
+  },
+  "events": {
+    "labels": {
+      "description": "the protein labels visible",
+      "minSeconds": 2
+    }
+  },
+  "duration": [
+    14,
+    22
+  ],
+  "assets": [
+    {
+      "id": "blm",
+      "source": "BLM"
+    },
+    {
+      "id": "top3a",
+      "source": "TOP3A"
+    },
+    {
+      "id": "rmi",
+      "source": "RMI1/2"
+    }
+  ],
+  "machineRequirements": [
+    {
+      "id": "present",
+      "required": true,
+      "assertion": {
+        "kind": "exists",
+        "ids": [
+          "$role:junction",
+          "$role:blm"
+        ],
+        "during": "$whole"
+      }
+    },
+    {
+      "id": "blm-framed",
+      "required": true,
+      "assertion": {
+        "kind": "onScreen",
+        "id": "$role:blm",
+        "during": "$whole",
+        "minFraction": 0.6
+      }
+    },
+    {
+      "id": "labels-legible",
+      "required": true,
+      "assertion": {
+        "kind": "legible",
+        "during": "$event:labels"
+      }
+    },
+    {
+      "id": "labels-clear",
+      "required": true,
+      "assertion": {
+        "kind": "textClear",
+        "during": "$whole"
+      }
+    }
+  ],
+  "visualRequirements": [
+    {
+      "id": "arms",
+      "question": "Do the four arms swing independently?"
+    },
+    {
+      "id": "motion",
+      "question": "Is the motion continuous molecular jitter and writhe, without swoops, pops or freezes?"
+    },
+    {
+      "id": "label-reads",
+      "question": "Are the labels readable and next to what they name?"
+    }
+  ],
+  "recipes": []
+}
