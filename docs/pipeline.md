@@ -113,6 +113,27 @@ All generated end to end by `gpt-6-astra` (plan, author, review, repair, render)
 | q-bio-kinesin | kinesin walking (90 s) | draft — causal / camera / labels at 2 |
 | pilot-* | first pilots (earlier, permissive gate) | superseded by the reruns above |
 
+## The library as an agent-operable package (2026-10-24)
+
+`shared/animlib` is installable on its own (`npm pack`, verified by installing the tarball into an empty directory
+and running every command there). Agents drive it through the `animlib` CLI: `doctor`, `docs`, `recipes`, `new`,
+`compile`, `check`, `look`, `render`, `target list|show|check` — one JSON envelope per command, typed exit codes, an
+explicit `shot.json`. Shot targets for the whole WEHI reference (17) live in `targets/wehi-hr`, each with the
+capabilities it depends on (available / partial / missing); recipes in `recipes/`. Design reviewed with Astra (one
+round); `verify` and `workbench` moved out of the director, which now imports them.
+
+Subagent trials, each in an empty directory with only the packed package (and prepared structures where needed):
+
+| Trial | Target | Machine checks | What it changed in the package |
+|---|---|---|---|
+| Claude (Sonnet) | 06 nucleotide close-up, from the recipe | 6/8 | events by `s.mark`, recipe bindings and asset discovery in `new`, `shot.json` guide, passage excerpts in `docs` |
+| Astra (gpt-6-astra) | 06, from the recipe | 7/8 | `--help`, three motion strips, documented dock / rope limits; target 06 also checks Exo1 jumps; recipe now 8/9 |
+| Claude (Sonnet) | 03 chromatin columns, no recipe | pass (needs review) | per-command help, ranked passages, label / solenoid docs; target 03 redesigned (it forbade its own dolly) |
+
+What still blocks full targets is mechanism, not tooling: transient strand strain while a second RPA binds (slack
+budget), enzyme register overlap (~0.4 nm), binding release and per-region stiffness (07, 08), continuous invasion
+and D-loop material (10–14).
+
 ## Known limits
 
 - Planners prefer one continuous scene per film; multi-scene handoffs beyond camera cuts are not yet exercised.
