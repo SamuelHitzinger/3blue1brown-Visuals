@@ -20,7 +20,8 @@ Requirements: a Pi login (`~/.pi/agent`, provider `openai-codex`; model `gpt-6-a
 1. **Plan** (`planner.ts`, `plan.ts`): a typed plan — question and visible answer, sourced claims, and scenes.
    A scene is one continuously evaluated system (camera cuts inside it keep state) with entities, overlapping
    events (what changes, what causes it, what keeps moving), camera shots, labels with reading time, continuity,
-   and **assertions** checked at every frame. Molecular scenes choose real PDB structures before committing.
+   and **assertions** checked on sampled scene state (10–30 samples per second depending on the check; see
+   `animlib docs assertions`). Molecular scenes choose real PDB structures before committing.
 2. **Author** (`author.ts`): a model session writes the scene against the animlib API with host tools on
    immutable candidates — `compile`, `edit`, `check` (assertions), `look` (event-aligned frames + motion strips),
    `docs`, `dispute`, `submit`. Submission is gated: it must compile, create every planned entity, hit the
@@ -33,6 +34,12 @@ Requirements: a Pi login (`~/.pi/agent`, provider `openai-codex`; model `gpt-6-a
 SDK: `import { makeFilm } from './director/src/film.ts'` — `makeFilm({ topic, seconds }, { out, onEvent })`.
 
 ## The animation library (`shared/animlib`)
+
+A standalone, installable package (`npm pack` in `shared/animlib`) that any agent drives through the `animlib`
+CLI — `compile`, `check`, `look`, `render`, `docs`, `recipes`, `target` — with one JSON object per command and
+typed exit codes; see [shared/animlib/AGENTS.md](shared/animlib/AGENTS.md). Shot targets from the WEHI reference
+live in `shared/animlib/targets`; runnable starting points in `shared/animlib/recipes`. The director uses the same
+services through `animlib/verify` and `animlib/workbench`.
 
 Scenes are sandboxed JavaScript (`export default scene(options, s => …)`) describing a finite, seekable
 timeline: every frame is a pure function of time. [API reference](shared/animlib/docs/reference.md).
