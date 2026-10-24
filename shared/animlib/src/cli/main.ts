@@ -133,7 +133,7 @@ Exit codes: 0 ok, 1 mandatory check failed, 2 bad input, 3 invalid scene, 4 miss
 async function run(command: string, positional: string[], flags: Record<string, string | true>) {
   const configPath = str(flags.config, 'config');
   switch (command) {
-    case 'help': case undefined: return { result: { help: HELP, assertionKinds: ASSERTION_KINDS } };
+    case 'help': case '--help': case '-h': case undefined: return { result: { help: HELP, assertionKinds: ASSERTION_KINDS } };
     case 'doctor': {
       const checks: Record<string, { ok: boolean; detail: string }> = {};
       checks.node = { ok: Number(process.versions.node.split('.')[0]) >= 22, detail: `Node ${process.versions.node} (22+ required)` };

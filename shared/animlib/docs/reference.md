@@ -1676,7 +1676,7 @@ export default scene({ mode: '3d', orbit: false }, s => {
     (the remaining atoms) as the core, else the first part is; other parts are
     attached to the core and can `hinge` relative to it. Ids `id-name`/`id-rest`.
   - Dynamic DNA: `st.dna(id, { …, dynamic: { flexibility: 'duplex' | 'single',
-    step (bp per rope node), stiffness (0–1: max joint bend 150°→15°), iterations,
+    step (bp per rope node), stiffness (0–1: max joint bend 150°→15°), iterations (≤ 256),
     writhe: { amplitude (Å), wavelength (Å), period (s), modes } | false,
     holds: [{ basePair | at, target, strength, tangent }], avoid: [handles] } })`
     (also `st.chromatin`, where positions `at` are fractions 0–1 of the fibre).
@@ -1731,7 +1731,7 @@ export default scene({ mode: '3d', orbit: false }, s => {
 - Advance time only with `st.play([...], { duration, ease })` and `st.wait(sec)`
   (they also accept ordinary engine actions).
 - Actions (one motion per element per `play`): `h.approach(target | [x, y, z],
-  { gap })`, `h.moveTo(p)`, `h.dock(partner, { site, ownSite, attach })`,
+  { gap })`, `h.moveTo(p)`, `h.dock(partner, { site, ownSite, attach, standoff (Å, where the final approach starts along the site normal), drift (Å, wobble on the way), overshoot (Å; binding docks default to 0), binding })`,
   `h.attachTo(p)`, `h.detach()`, `h.release({ distance, direction })`,
   `h.wander({ amplitude })`, `h.hinge({ pivot, axis, angle, overshoot, ease })`.
   Docked elements follow their partner.

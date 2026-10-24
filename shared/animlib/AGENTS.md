@@ -6,7 +6,8 @@ You write a scene as JavaScript (`export default scene(options, s => { … })`) 
 (asset, GPU, ffmpeg) · 5 evidence unknown · 6 tool defect.
 
 Requirements: Node 22+. `look` and `render` need a native WebGPU adapter; `render` also needs ffmpeg (`FFMPEG` env
-var or on PATH). Run `animlib doctor --gpu --ffmpeg` first.
+var or on PATH). Run `animlib doctor --gpu --ffmpeg` first. In Windows PowerShell, use `npx.cmd animlib …` if the
+execution policy blocks `npx`.
 
 ## The loop
 1. `animlib target show <id>` — what to make (`mustShow`), the roles and events your scene must bind, the machine

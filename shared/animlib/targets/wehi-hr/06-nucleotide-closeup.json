@@ -1,7 +1,7 @@
 {
   "schemaVersion": "animlib.target/1",
   "id": "wehi-hr/06-nucleotide-closeup",
-  "revision": 2,
+  "revision": 3,
   "title": "Nucleotide-level close-up: dsDNA, Exo1, ssDNA wrapped through RPA",
   "reference": {
     "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
@@ -168,6 +168,19 @@
         "ids": [
           "$role:rpa-a",
           "$role:rpa-b"
+        ],
+        "during": "$whole",
+        "maxSpeed": 20
+      }
+    },
+    {
+      "id": "exo1-no-jumps",
+      "required": true,
+      "why": "the enzyme follows the front without jumps when the strand reshapes (nm/s)",
+      "assertion": {
+        "kind": "smooth",
+        "ids": [
+          "$role:exo1"
         ],
         "during": "$whole",
         "maxSpeed": 20

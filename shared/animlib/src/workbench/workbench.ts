@@ -175,7 +175,7 @@ export class Workbench {
       const ts = [...new Set(times.map(t => Math.round(clamp(t) * 100) / 100))].sort((a, b) => a - b).slice(0, 12);
       const sheet = await shot.sheet(ts, 3, 480);
       const strips = [];
-      for (const at of (stripAt ?? []).slice(0, 2)) {
+      for (const at of (stripAt ?? []).slice(0, 3)) {
         const st = Array.from({ length: 6 }, (_, i) => Math.round(clamp(at - 0.5 + i / 6) * 1000) / 1000);
         strips.push({ at, times: st, image: await shot.sheet(st, 6, 320) });
       }
