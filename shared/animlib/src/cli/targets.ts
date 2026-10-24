@@ -61,7 +61,7 @@ export function validateTarget(raw: unknown, where: string): Target {
     if (e.minSeconds !== undefined && !(typeof e.minSeconds === 'number' && Number.isFinite(e.minSeconds) && e.minSeconds >= 0)) fail(`event ${id} minSeconds must be a number ≥ 0`);
     if (e.after !== undefined && (typeof e.after !== 'string' || !t.events[e.after] || e.after === id)) fail(`event ${id} is after unknown event ${e.after}`);
   }
-  if (t.duration !== undefined && !(Array.isArray(t.duration) && t.duration.length === 2 && t.duration.every(v => typeof v === 'number' && v >= 0) && t.duration[0] <= t.duration[1])) fail('duration must be [min, max] seconds');
+  if (t.duration !== undefined && !(Array.isArray(t.duration) && t.duration.length === 2 && t.duration.every(v => typeof v === 'number' && Number.isFinite(v) && v >= 0) && t.duration[0] <= t.duration[1])) fail('duration must be [min, max] seconds');
   if (!Array.isArray(t.machineRequirements) || !Array.isArray(t.visualRequirements)) fail('machineRequirements and visualRequirements are arrays');
   if (!t.visualRequirements.every(v => plain(v) && typeof v.id === 'string' && typeof v.question === 'string' && v.question.trim())) fail('visualRequirements are { id, question }');
   const ids = new Set<string>();
@@ -76,7 +76,30 @@ export function validateTarget(raw: unknown, where: string): Target {
       if (kind === 'role' && !t.roles[name.split('@')[0]]) fail(`requirement ${r.id} uses unknown role ${name}`);
       if (kind === 'event' && !t.events[name]) fail(`requirement ${r.id} uses unknown event ${name}`);
     }
+    // The template itself must be a valid assertion once bound: check it with representative values now, so a
+    // malformed pack is an input error at load time rather than a tool failure at check time.
+    const sample = (v: unknown): unknown => {
+      if (typeof v === 'string') {
+        if (v === '$whole') return [0, 1];
+        const m = /^\$(role|event):(.+)$/.exec(v);
+        if (!m) return v;
+        if (m[1] === 'event') return [0, 1];
+        const [role, sel] = m[2].split('@');
+        return sel ? `${role}@${sel}` : t.roles[role]?.kind === 'selection' ? `${role}@strand1:0-1` : role;
+      }
+      if (Array.isArray(v)) return v.map(sample);
+      if (plain(v)) return Object.fromEntries(Object.entries(v as Record<string, unknown>).map(([k, x]) => [k, sample(x)]));
+      return v;
+    };
+    try { validateAssertion(sample(r.assertion), `requirement ${r.id}`); } catch (e) { fail((e as Error).message); }
   }
+  // Optional metadata, so a malformed pack never loads.
+  const strings = (o: unknown, keys: string[], required: string[]) => plain(o) && Object.keys(o as object).every(k => keys.includes(k)) && Object.entries(o as Record<string, unknown>).every(([, v]) => typeof v === 'string') && required.every(k => typeof (o as Record<string, unknown>)[k] === 'string' && ((o as Record<string, string>)[k]).trim());
+  if (t.reference !== undefined && !strings(t.reference, ['film', 'start', 'end', 'source'], [])) fail('reference is { film, start, end, source } strings');
+  if (t.capabilities !== undefined && !(Array.isArray(t.capabilities) && t.capabilities.every(c => plain(c) && typeof c.id === 'string' && ['available', 'partial', 'missing'].includes(c.status) && (c.note === undefined || typeof c.note === 'string') && Object.keys(c).every(k => ['id', 'status', 'note'].includes(k))))) fail('capabilities are [{ id, status: available | partial | missing, note? }]');
+  if (t.coverage !== undefined && !(Array.isArray(t.coverage) && t.coverage.every(c => strings(c, ['file', 'note'], ['file', 'note'])))) fail('coverage is [{ file, note }]');
+  if (t.assets !== undefined && !(Array.isArray(t.assets) && t.assets.every(a => strings(a, ['id', 'source', 'note'], ['id', 'source'])))) fail('assets are [{ id, source, note? }]');
+  if (t.recipes !== undefined && !(Array.isArray(t.recipes) && t.recipes.every(r => typeof r === 'string' && r.trim()))) fail('recipes is a list of recipe ids');
   return t;
 }
 
@@ -145,7 +168,11 @@ export function bindTarget(t: Target, config: ShotConfig, duration: number, mark
     if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fill(x)]));
     return v;
   };
-  return t.machineRequirements.map(r => ({ id: r.id, required: r.required, ...(r.why ? { why: r.why } : {}), assertion: validateAssertion(fill(r.assertion), `${t.id}#${r.id}`) }));
+  return t.machineRequirements.map(r => {
+    // A binding that yields an invalid assertion is an input problem (the shot's bindings or the target), not a tool defect.
+    try { return { id: r.id, required: r.required, ...(r.why ? { why: r.why } : {}), assertion: validateAssertion(fill(r.assertion), `${t.id}#${r.id}`) }; }
+    catch (e) { throw new InputError(`Target ${t.id} requirement ${r.id} does not bind to a valid assertion: ${(e as Error).message}`); }
+  });
 }
 
 export type Verdict = 'pass' | 'fail' | 'unknown';

@@ -82,6 +82,10 @@ describe('target bindings keep each check meaningful (package review round 1)', 
     // Ordering is checked once all spans are known, whatever order the target lists its events in.
     const reversed = { ...t06, events: Object.fromEntries(Object.entries(t06.events).reverse()) };
     expect(() => bindTarget(reversed, cfg(roles06, { ...events06, 'rpa-b-bound': [5, 12] }), 12)).toThrow(/"rpa-b-bound" must start after "rpa-a-bound"/);
+    // Templates and optional metadata are validated at load time (package review round 2).
+    expect(() => validateTarget({ ...t06, machineRequirements: [{ ...t06.machineRequirements[0], assertion: { ...t06.machineRequirements[0].assertion, kind: 'typo' } }] }, 'x')).toThrow(/kind must be one of/);
+    for (const bad of [{ capabilities: 'invalid' }, { coverage: 42 }, { assets: { id: 'x' } }, { recipes: true }, { reference: 42 }, { duration: [0, Infinity] }]) expect(() => validateTarget({ ...t06, ...bad } as never, 'x')).toThrow();
+    for (const limit of [200, 250, 300, 1000]) { const r = lookup(await loadTopics(join(ROOT, 'docs')), 'carry', limit); expect(r.topics.reduce((n, t) => n + t.text.length, 0)).toBeLessThanOrEqual(limit); }
     const { required: _r, ...noRequired } = t06.machineRequirements[0];
     expect(() => validateTarget({ ...t06, machineRequirements: [noRequired as never, ...t06.machineRequirements.slice(1)] }, 'x')).toThrow(/needs "required": true or false/);
   });

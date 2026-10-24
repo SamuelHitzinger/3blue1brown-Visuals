@@ -107,7 +107,10 @@ export function lookup(topics: Topic[], query: string | undefined, limit = 6000,
     let text = body, truncated = false;
     if (body.length > budget) {
       const note = (n: number) => `\n\n[… ${n} more characters: animlib docs ${t.id} --limit ${body.length + 200}]\n`;
-      const room = Math.max(0, budget - note(body.length).length), cut = body.lastIndexOf('\n\n', room), end = cut > room / 3 ? cut : room;
+      const room = budget - note(body.length).length;
+      // Not even a useful start of this topic fits with its note: leave it to `more` (the limit is a hard bound).
+      if (room < 40) break;
+      const cut = body.lastIndexOf('\n\n', room), end = cut > room / 3 ? cut : room;
       text = body.slice(0, end) + note(body.length - end); truncated = true;
     }
     out.push({ id: t.id, title: t.title, source: t.source, hostOnly: t.hostOnly, chars: t.body.length, text, truncated, ...(passages ? { excerpt: true } : {}) });
