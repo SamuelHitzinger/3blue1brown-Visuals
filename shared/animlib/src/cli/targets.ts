@@ -23,7 +23,8 @@ export interface Target {
   capabilities?: { id: string; status: 'available' | 'partial' | 'missing'; note?: string }[];
   /** Hand-made scenes that already cover (part of) this target, for orientation — never evidence by themselves. */
   coverage?: { file: string; note: string }[];
-  roles: Record<string, { description: string; kind?: 'element' | 'selection' }>;
+  /** Roles to bind; element roles must be distinct elements unless `shared`. */
+  roles: Record<string, { description: string; kind?: 'element' | 'selection'; shared?: boolean }>;
   events: Record<string, { description: string; minSeconds?: number; after?: string }>;
   duration?: [number, number];
   assets?: { id: string; source: string; note?: string }[];
@@ -44,13 +45,32 @@ export function validateTarget(raw: unknown, where: string): Target {
   if (!Number.isInteger(t.revision) || t.revision < 1) fail('revision must be a positive integer');
   for (const k of ['title', 'intent'] as const) if (typeof t[k] !== 'string' || !t[k]) fail(`${k} is required`);
   if (!Array.isArray(t.mustShow) || !t.mustShow.length) fail('mustShow lists what a viewer must see');
-  if (!t.roles || typeof t.roles !== 'object') fail('roles is required');
-  if (!t.events || typeof t.events !== 'object') fail('events is required');
-  for (const [id, e] of Object.entries(t.events)) if (e.after !== undefined && !t.events[e.after]) fail(`event ${id} is after unknown event ${e.after}`);
+  if (!t.mustShow.every(m => typeof m === 'string' && m.trim())) fail('mustShow entries are nonempty strings');
+  const plain = (v: unknown) => !!v && typeof v === 'object' && !Array.isArray(v);
+  if (!plain(t.roles)) fail('roles is required');
+  for (const [id, r] of Object.entries(t.roles)) {
+    if (!plain(r) || typeof r.description !== 'string' || !r.description.trim()) fail(`role ${id} needs a description`);
+    if (Object.keys(r).some(k => !['description', 'kind', 'shared'].includes(k))) fail(`role ${id} has unknown keys (description, kind, shared)`);
+    if (r.kind !== undefined && r.kind !== 'element' && r.kind !== 'selection') fail(`role ${id} kind must be "element" or "selection"`);
+    if (r.shared !== undefined && typeof r.shared !== 'boolean') fail(`role ${id} shared must be a boolean`);
+  }
+  if (!plain(t.events)) fail('events is required');
+  for (const [id, e] of Object.entries(t.events)) {
+    if (!plain(e) || typeof e.description !== 'string' || !e.description.trim()) fail(`event ${id} needs a description`);
+    if (Object.keys(e).some(k => !['description', 'minSeconds', 'after'].includes(k))) fail(`event ${id} has unknown keys (description, minSeconds, after)`);
+    if (e.minSeconds !== undefined && !(typeof e.minSeconds === 'number' && Number.isFinite(e.minSeconds) && e.minSeconds >= 0)) fail(`event ${id} minSeconds must be a number ≥ 0`);
+    if (e.after !== undefined && (typeof e.after !== 'string' || !t.events[e.after] || e.after === id)) fail(`event ${id} is after unknown event ${e.after}`);
+  }
+  if (t.duration !== undefined && !(Array.isArray(t.duration) && t.duration.length === 2 && t.duration.every(v => typeof v === 'number' && v >= 0) && t.duration[0] <= t.duration[1])) fail('duration must be [min, max] seconds');
   if (!Array.isArray(t.machineRequirements) || !Array.isArray(t.visualRequirements)) fail('machineRequirements and visualRequirements are arrays');
+  if (!t.visualRequirements.every(v => plain(v) && typeof v.id === 'string' && typeof v.question === 'string' && v.question.trim())) fail('visualRequirements are { id, question }');
   const ids = new Set<string>();
   for (const r of t.machineRequirements) {
-    if (typeof r.id !== 'string' || ids.has(r.id)) fail(`requirement ids must be unique strings (${r.id})`); ids.add(r.id);
+    if (!plain(r) || typeof r.id !== 'string' || ids.has(r.id)) fail(`requirement ids must be unique strings (${r?.id})`); ids.add(r.id);
+    // A requirement without an explicit `required` boolean would silently drop out of the mandatory gate.
+    if (typeof r.required !== 'boolean') fail(`requirement ${r.id} needs "required": true or false`);
+    if (Object.keys(r).some(k => !['id', 'required', 'why', 'assertion'].includes(k))) fail(`requirement ${r.id} has unknown keys (id, required, why, assertion)`);
+    if (!plain(r.assertion)) fail(`requirement ${r.id} needs an assertion object`);
     for (const ref of placeholders(r.assertion)) {
       const [kind, name] = ref.split(':');
       if (kind === 'role' && !t.roles[name.split('@')[0]]) fail(`requirement ${r.id} uses unknown role ${name}`);
@@ -80,10 +100,20 @@ export async function loadTargets(root: string): Promise<Target[]> {
 /** Binds a target's assertion templates to a scene's roles and events; every problem is an input error. */
 export function bindTarget(t: Target, config: ShotConfig, duration: number, marks: Record<string, number> = {}): { id: string; required: boolean; why?: string; assertion: Assertion }[] {
   const problems: string[] = [];
-  for (const role of Object.keys(t.roles)) {
+  const byElement = new Map<string, string>();
+  for (const [role, spec] of Object.entries(t.roles)) {
     const bound = config.roles[role];
-    if (!bound) problems.push(`role "${role}" (${t.roles[role].description}) is not bound in shot.json roles`);
-    else if (/^TODO:/.test(bound)) problems.push(`role "${role}" (${t.roles[role].description}) is still a placeholder ("${bound}")`);
+    if (!bound) { problems.push(`role "${role}" (${spec.description}) is not bound in shot.json roles`); continue; }
+    if (/^TODO:/.test(bound)) { problems.push(`role "${role}" (${spec.description}) is still a placeholder ("${bound}")`); continue; }
+    // Role kinds are part of a check's meaning: a selection role takes an atom selection, an element role an id.
+    if (spec.kind === 'selection' && !bound.includes('@')) problems.push(`role "${role}" needs an atom selection such as "dna@strand1:0-159" (${spec.description}), not the element "${bound}"`);
+    if (spec.kind !== 'selection' && bound.includes('@')) problems.push(`role "${role}" needs an element id (${spec.description}), not the selection "${bound}"`);
+    // Distinct roles name distinct elements (three fibres are three elements), unless the target marks one shared.
+    if (spec.kind !== 'selection' && !spec.shared) {
+      const other = byElement.get(bound);
+      if (other) problems.push(`roles "${other}" and "${role}" are both bound to "${bound}"; they must be different elements`);
+      else byElement.set(bound, role);
+    }
   }
   // Event spans resolved to seconds (marks recorded by the scene with s.mark, "end", or numbers).
   const spans: Record<string, [number, number]> = {};
@@ -97,8 +127,9 @@ export function bindTarget(t: Target, config: ShotConfig, duration: number, mark
     spans[id] = span;
     if (span[0] < 0 || span[1] > duration + 1e-6) problems.push(`event "${id}" [${span[0]}, ${span[1]}] lies outside the scene (0–${duration.toFixed(2)} s)`);
     if (e.minSeconds !== undefined && span[1] - span[0] < e.minSeconds - 1e-6) problems.push(`event "${id}" lasts ${(span[1] - span[0]).toFixed(2)} s; the target needs at least ${e.minSeconds} s`);
-    if (e.after && spans[e.after] && span[0] < spans[e.after][0]) problems.push(`event "${id}" must start after "${e.after}"`);
   }
+  // Ordering in a second pass, once every span is resolved (independent of the order events are listed in).
+  for (const [id, e] of Object.entries(t.events)) if (e.after && spans[id] && spans[e.after] && spans[id][0] < spans[e.after][0]) problems.push(`event "${id}" must start after "${e.after}"`);
   if (t.duration && (duration < t.duration[0] - 1e-6 || duration > t.duration[1] + 1e-6)) problems.push(`scene lasts ${duration.toFixed(2)} s; the target asks for ${t.duration[0]}–${t.duration[1]} s`);
   if (problems.length) throw new InputError(`Target ${t.id} cannot be checked:\n- ${problems.join('\n- ')}`);
   const fill = (v: unknown): unknown => {

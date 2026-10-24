@@ -117,9 +117,10 @@ export type Assertion =
   | { kind: 'contact'; a: string; b: string; during: Interval; maxGap: number; minGap?: number; why?: string }
   | { kind: 'ropeIntegrity'; id: string; during: Interval; maxStretch?: number; maxContour?: number; why?: string }
   | { kind: 'cutHolds'; ids: string[]; during: Interval; why?: string }
-  | { kind: 'legible'; during: Interval; minHeight?: number; why?: string };
+  | { kind: 'legible'; during: Interval; minHeight?: number; ids?: string[]; why?: string }
+  | { kind: 'strandIntegrity'; id: string; during: Interval; whole?: boolean; why?: string };
 
-export const ASSERTION_KINDS = ['exists', 'onScreen', 'moves', 'still', 'near', 'apart', 'smooth', 'follows', 'areaRatio', 'textClear', 'contact', 'ropeIntegrity', 'cutHolds', 'legible'] as const;
+export const ASSERTION_KINDS = ['exists', 'onScreen', 'moves', 'still', 'near', 'apart', 'smooth', 'follows', 'areaRatio', 'textClear', 'contact', 'ropeIntegrity', 'strandIntegrity', 'cutHolds', 'legible'] as const;
 
 /** Prompt-facing description (planner and author see the same contract). */
 export const ASSERTION_DOC = `Assertions (scene-local seconds; ids are scene element ids; world units unless noted):
@@ -133,9 +134,10 @@ export const ASSERTION_DOC = `Assertions (scene-local seconds; ids are scene ele
 - {"kind":"follows","id","during","axis":"x"|"y"|"z","expr","tolerance"} — bounds-centre coordinate stays within tolerance of expr(t); expr uses t (scene seconds), + - * / ^, sin cos exp sqrt abs min max clamp, pi.
 - {"kind":"areaRatio","id","during","expr","tolerance"} — area of a closed path (its points, local units) divided by its area at during[0] stays within tolerance (relative) of expr(t).
 - {"kind":"textClear","during"} — no two text/LaTeX labels overlap on screen.
-- {"kind":"legible","during","minHeight"?:0.018} — every visible label is at least minHeight of the frame tall (host adds this for the whole scene).
+- {"kind":"legible","during","minHeight"?:0.018,"ids"?:[...]} — every visible label is at least minHeight of the frame tall (host adds this for the whole scene); with ids, those labels must also be present, text and visible throughout (a missing title fails).
 - {"kind":"contact","a","b","during","maxGap"} — molecular (atoms) elements: the closest atom surfaces of a and b stay within maxGap world units (molecular scenes: 1 unit = 1 nm, so 0.3 = 3 Å) — real contact, not bounding boxes; only atoms still present count. a / b may select atoms of an element: "dna@bp:40-70" (both strands), "dna@strand1:40-70", "dna@strand2:40-70", "rpa@chain:A", "x@group:a-b". "minGap" bounds interpenetration: atom surfaces may not overlap deeper than that (default -0.15: deposited complexes touch at about -0.1 with these radii; anything deeper is a clash). Sampled 10 times per second.
 - {"kind":"ropeIntegrity","id","during","maxStretch"?:1.2,"maxContour"?:1.08} — two checks in one kind. With a bare id (a dynamic DNA / flexible strand): axis strain — no segment stretched beyond maxStretch × its rest length and total contour within maxContour of rest. With a strand or base-pair selection ("dna@strand2:0-219"): material — every selected nucleotide is present in the strand's own material and consecutive nucleotide centroids stay within 0.9 nm (maxStretch / maxContour do not apply). Base pairs are 0-based.
+- {"kind":"strandIntegrity","id":"dna@strand1:0-159","during","whole"?:false} — the selected strand material: every selected nucleotide present in the strand's own material and consecutive nucleotide centroids within 0.9 nm (a hand-off display never stands in for material); requires a strand or base-pair selection; with whole: true the selection must cover the entire molecule.
 - {"kind":"cutHolds","ids","during":[c,c]} — at a camera cut at time c: no instantaneous write, birth or removal of these entities, and their typed state (pose, scale, opacity, progress, centreline, points, vertices, instances) steps across the cut no more than 3× its neighbouring steps; a listed entity missing at the cut is unknown.`;
 
 export interface AssertionResult {
@@ -172,7 +174,8 @@ export function validateAssertion(a: unknown, path: string): Assertion {
     case 'areaRatio': str('id'); str('expr'); num('tolerance'); compileExpression(x.expr as string, ['t']); break;
     case 'textClear': break;
     case 'contact': str('a'); str('b'); num('maxGap'); if (x.minGap !== undefined && (typeof x.minGap !== 'number' || !Number.isFinite(x.minGap))) throw new Error(`${path}.minGap must be a number (negative = allowed interpenetration).`); parseTarget(x.a as string); parseTarget(x.b as string); break;
-    case 'legible': if (x.minHeight !== undefined) num('minHeight'); break;
+    case 'legible': if (x.minHeight !== undefined) num('minHeight'); if (x.ids !== undefined && (!Array.isArray(x.ids) || !x.ids.length || !x.ids.every(i => typeof i === 'string' && i.trim()))) throw new Error(`${path}.ids must list label element ids.`); break;
+    case 'strandIntegrity': str('id'); if (!/@(strand1|strand2|bp):\d+-\d+$/.test(x.id as string)) throw new Error(`${path}.id must select strand material, e.g. "dna@strand1:0-159" (strandIntegrity checks nucleotides, not the rope axis).`); parseTarget(x.id as string); if (x.whole !== undefined && typeof x.whole !== 'boolean') throw new Error(`${path}.whole must be a boolean.`); break;
     case 'cutHolds': if (!Array.isArray(x.ids) || !x.ids.length) throw new Error(`${path}.ids must list element ids.`); break;
     case 'ropeIntegrity': str('id'); parseTarget(x.id as string); if (x.maxStretch !== undefined) num('maxStretch', 1); if (x.maxContour !== undefined) num('maxContour', 1); break;
   }
@@ -309,8 +312,15 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
           return { ...base, status: worst <= a.maxGap && overlapOk ? 'pass' : 'fail', measured: overlapOk ? worst : deepest, limit: overlapOk ? a.maxGap : minGap, unit: 'world units between atom surfaces', worstAt: overlapOk ? worstAt : deepestAt, coverage,
             detail: `Closest-atom gap ranges ${deepest.toFixed(3)} (at ${deepestAt.toFixed(2)} s; negative = atoms interpenetrate) to ${Number.isFinite(worst) ? worst.toFixed(3) : `more than ${a.maxGap}`} (at ${worstAt.toFixed(2)} s; all present atoms, exact).` };
         }
+        case 'strandIntegrity':
         case 'ropeIntegrity': {
-          const maxStretch = a.maxStretch ?? 1.2, maxContour = a.maxContour ?? 1.08;
+          const maxStretch = a.kind === 'ropeIntegrity' ? a.maxStretch ?? 1.2 : 1.2, maxContour = a.kind === 'ropeIntegrity' ? a.maxContour ?? 1.08 : 1.08;
+          // `whole`: the selection must cover every base pair of the molecule (a subset cannot stand in for the strand).
+          if (a.kind === 'strandIntegrity' && a.whole) {
+            const f0 = frameAt(ts[0]), sel = selector(f0, a.id), n = basePairsOf(f0.elements.find(x => x.id === sel.id));
+            const span = /:(\d+)-(\d+)$/.exec(a.id), lo = span ? Math.min(+span[1], +span[2]) : 0, hi = span ? Math.max(+span[1], +span[2]) : -1;
+            if (!sel.error && n && (lo !== 0 || hi !== n - 1)) return { ...base, status: 'fail', worstAt: ts[0], coverage, detail: `${a.id} covers base pairs ${lo}–${hi}; this check needs the whole molecule (0–${n - 1}).` };
+          }
           if (parseTarget(a.id).spec) {
             // A strand selection: every selected nucleotide is present in the molecule's own material (hand-off display
             // never stands in for it) and consecutive nucleotides stay connected (centroids within 0.9 nm), at every
@@ -423,10 +433,17 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
           const min = a.minHeight ?? 0.018, small = new Map<string, number>();
           let worst = Infinity, worstAt = ts[0];
           let unmeasured = '';
+          // With `ids`, those labels themselves must be visible text throughout — a missing title is not "legible".
+          const named = a.ids ? new Set(a.ids) : undefined;
           for (const t of times(a.during, sampler.duration, 8)) {
             const f = frameAt(t);
+            for (const id of named ?? []) {
+              const e = f.elements.find(x => x.id === id);
+              if (!e || (e.geometry.kind !== 'text' && e.geometry.kind !== 'latex')) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${id} is ${e ? `a ${e.geometry.kind}, not a text label` : 'not present'} at ${t.toFixed(2)} s.` };
+              if (e.opacity < 0.5) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${id} is not visible (opacity ${e.opacity.toFixed(2)}) at ${t.toFixed(2)} s.` };
+            }
             for (const e of f.elements) {
-              if ((e.geometry.kind !== 'text' && e.geometry.kind !== 'latex') || e.opacity < 0.5) continue;
+              if ((e.geometry.kind !== 'text' && e.geometry.kind !== 'latex') || e.opacity < 0.5 || (named && !named.has(e.id))) continue;
               let b; try { b = getScreenBounds(f, e.id, { ...opts, clip: false }); } catch { unmeasured ||= `${e.id} at ${t.toFixed(2)} s`; continue; }
               if (!b || !(b.bottom > b.top) || !(b.right > b.left)) { unmeasured ||= `${e.id} at ${t.toFixed(2)} s`; continue; }
               // Glyph extent of a one-line label: the smaller box side (a rotated label's height is its box width).

@@ -92,7 +92,7 @@ function scene(value: unknown, path: string): ScenePlan {
     const p = `${path}.assertions[${i}]`, x = validateAssertion(a, p);
     within(x.during[1], `${p}.during[1]`);
     for (const k of ['id', 'a', 'b'] as const) if (k in x && typeof (x as Record<string, unknown>)[k] === 'string') checkRef((x as Record<string, unknown>)[k] as string, known, `${p}.${k}`);
-    if ('ids' in x) x.ids.forEach((v, j) => checkRef(v, known, `${p}.ids[${j}]`));
+    if ('ids' in x && x.ids) x.ids.forEach((v, j) => checkRef(v, known, `${p}.ids[${j}]`));
     return x;
   });
   const structures = o.structures === undefined ? undefined : list(o.structures, `${path}.structures`, 0, 12).map((v, i) => {

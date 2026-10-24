@@ -50,10 +50,14 @@ Evidence measured on the scene's own sampled state (not pixels). Every result is
 
 {"kind":"ropeIntegrity","id","during","maxStretch"?:1.2,"maxContour"?:1.08} — two checks in one kind. With a bare id (a dynamic DNA / flexible strand): axis strain — no segment stretched beyond maxStretch × its rest length and total contour within maxContour of rest. With a strand or base-pair selection ("dna@strand2:0-219"): material — every selected nucleotide is present in the strand's own material and consecutive nucleotide centroids stay within 0.9 nm (maxStretch / maxContour do not apply). Base pairs are 0-based.
 
+## strandIntegrity
+
+{"kind":"strandIntegrity","id":"dna@strand1:0-159","during","whole"?:false} — the selected strand material: every selected nucleotide present in the strand's own material and consecutive nucleotide centroids within 0.9 nm (a hand-off display never stands in for material); requires a strand or base-pair selection; with whole: true the selection must cover the entire molecule.
+
 ## cutHolds
 
 {"kind":"cutHolds","ids","during":[c,c]} — at a camera cut at time c: no instantaneous write, birth or removal of these entities, and their typed state (pose, scale, opacity, progress, centreline, points, vertices, instances) steps across the cut no more than 3× its neighbouring steps; a listed entity missing at the cut is unknown.
 
 ## legible
 
-{"kind":"legible","during","minHeight"?:0.018} — every visible label is at least minHeight of the frame tall (host adds this for the whole scene).
+{"kind":"legible","during","minHeight"?:0.018,"ids"?:[...]} — every visible label is at least minHeight of the frame tall (host adds this for the whole scene); with ids, those labels must also be present, text and visible throughout (a missing title fails).

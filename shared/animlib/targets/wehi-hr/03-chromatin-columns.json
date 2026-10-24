@@ -1,7 +1,7 @@
 {
   "schemaVersion": "animlib.target/1",
   "id": "wehi-hr/03-chromatin-columns",
-  "revision": 2,
+  "revision": 3,
   "title": "Fly between chromatin columns",
   "reference": {
     "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
@@ -109,7 +109,10 @@
       "required": true,
       "assertion": {
         "kind": "legible",
-        "during": "$event:label-a-hold"
+        "during": "$event:label-a-hold",
+        "ids": [
+          "$role:label-a"
+        ]
       }
     },
     {
@@ -127,7 +130,10 @@
       "required": true,
       "assertion": {
         "kind": "legible",
-        "during": "$event:label-b-hold"
+        "during": "$event:label-b-hold",
+        "ids": [
+          "$role:label-b"
+        ]
       }
     },
     {

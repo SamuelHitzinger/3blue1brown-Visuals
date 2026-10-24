@@ -1,7 +1,7 @@
 {
   "schemaVersion": "animlib.target/1",
   "id": "wehi-hr/06-nucleotide-closeup",
-  "revision": 3,
+  "revision": 4,
   "title": "Nucleotide-level close-up: dsDNA, Exo1, ssDNA wrapped through RPA",
   "reference": {
     "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
@@ -145,9 +145,10 @@
       "id": "retained-strand-continuous",
       "required": true,
       "assertion": {
-        "kind": "ropeIntegrity",
+        "kind": "strandIntegrity",
         "id": "$role:retained",
-        "during": "$whole"
+        "during": "$whole",
+        "whole": true
       }
     },
     {

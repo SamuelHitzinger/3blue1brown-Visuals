@@ -1,7 +1,7 @@
 {
   "schemaVersion": "animlib.target/1",
   "id": "wehi-hr/05-resection",
-  "revision": 2,
+  "revision": 3,
   "title": "MRN holds the end; Exo1 resects; RPA lands behind the front",
   "reference": {
     "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
@@ -137,9 +137,10 @@
       "id": "retained-continuous",
       "required": true,
       "assertion": {
-        "kind": "ropeIntegrity",
+        "kind": "strandIntegrity",
         "id": "$role:retained",
-        "during": "$whole"
+        "during": "$whole",
+        "whole": true
       }
     },
     {

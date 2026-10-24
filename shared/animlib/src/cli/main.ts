@@ -47,10 +47,14 @@ const str = (v: string | true | undefined, name: string) => { if (v === true) th
 const numbers = (v: string | true | undefined, name: string) => { const s = str(v, name); if (s === undefined) return undefined; const xs = s.split(',').map(Number); if (!xs.length || xs.some(x => !Number.isFinite(x))) throw new InputError(`--${name} takes comma-separated numbers, e.g. --${name} 0.5,2,4`); return xs; };
 
 async function packageVersion() { try { return JSON.parse(await readFile(join(ROOT, 'package.json'), 'utf8')).version as string; } catch { return 'unknown'; } }
+/** Identity of the engine and tooling that produced a result: every built module and tool, by content. */
 async function buildId() {
-  const parts: string[] = [];
-  for (const f of ['dist/core.js', 'dist/runtime.js', 'dist/timeline.js', 'dist/verify/assertions.js', 'dist/molecular/stage.js', 'tools/offline-render.mjs']) { try { parts.push(sha(await readFile(join(ROOT, f)))); } catch { parts.push('-'); } }
-  return sha(parts.join('')).slice(0, 16);
+  const files: string[] = [];
+  const walk = async (dir: string): Promise<void> => { for (const e of await readdir(dir, { withFileTypes: true }).catch(() => [])) { const p = join(dir, e.name); if (e.isDirectory()) await walk(p); else if (/\.(js|mjs)$/.test(e.name)) files.push(p); } };
+  await walk(join(ROOT, 'dist')); await walk(join(ROOT, 'tools'));
+  files.sort();
+  const parts = await Promise.all(files.map(async f => `${slash(relative(ROOT, f))}:${sha(await readFile(f))}`));
+  return sha(parts.join('\n')).slice(0, 16);
 }
 
 async function readScene(path: string | undefined): Promise<{ path: string; source: string }> {
@@ -82,6 +86,22 @@ async function explain(report: Awaited<ReturnType<Workbench['compile']>>, source
     : suggestion.candidates.length ? `\`${suggestion.unknown}\` is not part of the API. Did you mean ${names}? Read \`animlib docs ${suggestion.candidates[0].symbol.split('.').pop()}\`.` : `\`${suggestion.unknown}\` is not part of the API; search \`animlib docs <topic>\`.`;
   return { ...report, suggestion, diagnostic: { ...report.diagnostic!, hint } };
 }
+/**
+ * Errors while rendering: scene errors stay scene errors (exit 3) — a binding can fail at a time compile never
+ * sampled — and only GPU, encoder and I/O failures are dependencies (exit 4).
+ */
+function classify(e: unknown, what: 'look' | 'render'): Error {
+  if (e instanceof InputError || e instanceof SceneError || e instanceof DependencyError) return e as Error;
+  const err = e as Error & { code?: string; diagnostic?: unknown }, msg = err?.message ?? String(e);
+  if (err?.name === 'SceneCompileError') return new SceneError(msg, err.diagnostic);
+  if (err?.code || /adapter|webgpu|gpu device|device lost|dawn|ffmpeg|spawn|encoder/i.test(msg)) return new DependencyError(`${what} failed in the renderer or encoder (run \`animlib doctor --gpu${what === 'render' ? ' --ffmpeg' : ''}\`): ${msg}`);
+  return new SceneError(`The scene failed while rendering frames (${what}): ${msg}`);
+}
+/** Flags each command accepts; anything else is an input error (a typo must not silently fall back to defaults). */
+const FLAGS: Record<string, string[]> = {
+  help: [], doctor: ['gpu', 'ffmpeg'], docs: ['limit'], recipes: [], new: ['recipe', 'target'], compile: ['config'],
+  check: ['config', 'assertions'], look: ['config', 'times', 'strip', 'stills', 'out'], render: ['config', 'out', 'size', 'fps'], target: ['config'],
+};
 async function compiled(wb: Workbench, source: string, config?: ShotConfig) {
   const report = await wb.compile(source);
   if (!report.ok) { const r = await explain(report, source, config); if ('missingAsset' in r) throw new DependencyError(r.diagnostic!.hint!); throw new SceneError(r.error ?? 'Scene failed to compile', { ...r.diagnostic, ...('suggestion' in r ? { suggestion: r.suggestion } : {}) }); }
@@ -147,6 +167,7 @@ async function run(command: string, positional: string[], flags: Record<string, 
     }
     case 'docs': {
       const limit = flags.limit !== undefined ? Number(str(flags.limit, 'limit')) : 6000;
+      if (!(Number.isFinite(limit) && limit >= 200)) throw new InputError('--limit takes a number of characters ≥ 200');
       const r = lookup(await loadTopics(join(ROOT, 'docs')), positional.join(' ') || undefined, limit);
       return { result: r, exit: positional.length && !r.topics.length ? EXIT.input : EXIT.ok };
     }
@@ -212,31 +233,35 @@ async function run(command: string, positional: string[], flags: Record<string, 
     case 'look': {
       const config = await loadConfig(configPath), scene = await readScene(positional[0] ?? config.scene);
       const wb = await bench(config), report = await compiled(wb, scene.source, config), d = report.duration!;
-      const times = (numbers(flags.times, 'times') ?? Array.from({ length: 6 }, (_, i) => d * (i + 0.5) / 6)).slice(0, 24);
-      const strips = (numbers(flags.strip, 'strip') ?? []).slice(0, 3);
+      const requested = numbers(flags.times, 'times') ?? Array.from({ length: 6 }, (_, i) => d * (i + 0.5) / 6), times = requested.slice(0, 12);
+      const requestedStrips = numbers(flags.strip, 'strip') ?? [], strips = requestedStrips.slice(0, 3);
       const out = resolve(str(flags.out, 'out') ?? join('look', sha(scene.source).slice(0, 10)));
       try {
         const artifacts: Artifact[] = [];
         const look = await wb.look(scene.source, times, strips);
-        const cell = 480, cellH = Math.round(Math.round(960 * config.viewport[1] / config.viewport[0] / 2) * 2 * cell / 960);
+        const cell = 480, cellH = Math.round(cell * config.viewport[1] / config.viewport[0]);
         artifacts.push(await writeArtifact(out, 'sheet.png', 'contact-sheet', look.sheet, { tiles: look.times.map((t, i) => ({ rectPx: [(i % 3) * cell, Math.floor(i / 3) * cellH, cell, cellH] as [number, number, number, number], time: t, frame: Math.round(t * config.fps) })) }));
         for (const [k, s] of look.strips.entries()) artifacts.push(await writeArtifact(out, `strip-${k + 1}.png`, 'motion-strip', s.image, { tiles: s.times.map((t, i) => ({ rectPx: [i * 320, 0, 320, Math.round(320 * config.viewport[1] / config.viewport[0])] as [number, number, number, number], time: t, frame: Math.round(t * config.fps) })) }));
-        if (flags.stills) for (const s of await wb.stills(scene.source, times)) artifacts.push(await writeArtifact(out, `still-${s.time.toFixed(2)}.png`, 'still', s.png, { width: s.width, height: s.height, tiles: [{ rectPx: [0, 0, s.width, s.height], time: s.time, frame: Math.round(s.time * config.fps) }] }));
+        // Stills are named by index and exact time, so nearby witness times never overwrite each other.
+        if (flags.stills) for (const [k, s] of (await wb.stills(scene.source, times)).entries()) artifacts.push(await writeArtifact(out, `still-${k + 1}-${s.time.toFixed(4)}s.png`, 'still', s.png, { width: s.width, height: s.height, tiles: [{ rectPx: [0, 0, s.width, s.height], time: s.time, frame: Math.round(s.time * config.fps) }] }));
         const layout = await wb.layout(scene.source, look.times);
-        return { result: { duration: d, requestedTimes: times, times: look.times, truncatedTimes: Math.max(0, times.length - look.times.length), layout, occlusion: 'unmeasured' }, artifacts, scene, config };
-      } catch (e) { if (e instanceof InputError || e instanceof SceneError) throw e; throw new DependencyError(`Rendering failed (native WebGPU required; run \`animlib doctor --gpu\`): ${(e as Error).message}`); } finally { await wb.dispose(); }
+        return { result: { duration: d, requestedTimes: requested, times: look.times, truncatedTimes: Math.max(0, requested.length - look.times.length), requestedStrips, truncatedStrips: Math.max(0, requestedStrips.length - look.strips.length), layout, occlusion: 'unmeasured' }, artifacts, scene, config };
+      } catch (e) { throw classify(e, 'look'); } finally { await wb.dispose(); }
     }
     case 'render': {
       const config = await loadConfig(configPath), scene = await readScene(positional[0] ?? config.scene), outFile = str(flags.out, 'out');
       if (!outFile) throw new InputError('--out <file.mp4> is required.');
       const size = str(flags.size, 'size')?.split('x').map(Number) ?? config.viewport, fps = flags.fps !== undefined ? Number(str(flags.fps, 'fps')) : config.fps;
       if (size.length !== 2 || size.some(v => !Number.isInteger(v) || v < 16)) throw new InputError('--size takes WIDTHxHEIGHT, e.g. 1280x720');
-      const wb = await bench(config); await compiled(wb, scene.source, config);
+      if (!(Number.isInteger(fps) && fps >= 1 && fps <= 120)) throw new InputError('--fps takes an integer 1–120');
+      // The evaluation conditions reported are the effective ones (command-line size and fps applied).
+      const effective: ShotConfig = { ...config, viewport: [size[0], size[1]], fps };
+      const wb = await bench(effective); await compiled(wb, scene.source, effective);
       try {
         const r = await wb.render(scene.source, resolve(outFile), { width: size[0], height: size[1], fps, ffmpeg: process.env.FFMPEG, onProgress: (i, n) => { if (i % (fps * 5) === 0) process.stderr.write(`frame ${i}/${n}\n`); } });
         const bytes = await readFile(resolve(outFile));
-        return { result: r, artifacts: [{ id: basename(outFile), kind: 'video', mimeType: 'video/mp4', path: relative(process.cwd(), resolve(outFile)).replace(/\\/g, '/'), absolutePath: resolve(outFile).replace(/\\/g, '/'), sha256: sha(bytes), bytes: bytes.length, width: size[0], height: size[1] }], scene, config };
-      } catch (e) { throw new DependencyError(`Rendering failed (needs native WebGPU and ffmpeg; run \`animlib doctor --gpu --ffmpeg\`): ${(e as Error).message}`); } finally { await wb.dispose(); }
+        return { result: r, artifacts: [{ id: basename(outFile), kind: 'video', mimeType: 'video/mp4', path: slash(relative(process.cwd(), resolve(outFile))), absolutePath: slash(resolve(outFile)), sha256: sha(bytes), bytes: bytes.length, width: size[0], height: size[1] }], scene, config: effective };
+      } catch (e) { throw classify(e, 'render'); } finally { await wb.dispose(); }
     }
     case 'target': {
       const sub = positional[0], targets = await loadTargets(join(ROOT, 'targets'));
@@ -252,7 +277,7 @@ async function run(command: string, positional: string[], flags: Record<string, 
       const results = await wb.check(scene.source, bound.map(b => b.assertion));
       const checks = bound.map((b, i) => shapeResult(b.id, b.assertion, results[i], b.required));
       const verdict = machineVerdict(bound.map((b, i) => ({ required: b.required, result: results[i] })));
-      return { result: { target: t.id, revision: t.revision, machineVerdict: verdict, reviewVerdict: 'pending', acceptance: verdict === 'pass' ? 'needs-review' : verdict === 'fail' ? 'rejected' : 'incomplete',
+      return { result: { target: t.id, revision: t.revision, targetSha256: sha(JSON.stringify(t)), machineVerdict: verdict, reviewVerdict: 'pending', acceptance: verdict === 'pass' ? 'needs-review' : verdict === 'fail' ? 'rejected' : 'incomplete',
         checks, visualRequirements: t.visualRequirements, mustShow: t.mustShow }, exit: verdict === 'pass' ? EXIT.ok : verdict === 'fail' ? EXIT.failed : EXIT.unknown, scene, config };
     }
     default: throw new InputError(`Unknown command ${command}.\n${HELP}`);
@@ -266,6 +291,8 @@ async function main() {
   let envelope: Record<string, unknown>, code: number;
   try {
     // `animlib <command> --help`: that command's usage lines (and the exit codes), without running it.
+    const known = FLAGS[command ?? 'help'] ?? (command === '--help' || command === '-h' ? [] : undefined), unknownFlags = Object.keys(flags).filter(f => !['compact', 'help', 'h'].includes(f) && !(known ?? []).includes(f));
+    if (known && unknownFlags.length) throw new InputError(`Unknown flag${unknownFlags.length > 1 ? 's' : ''} ${unknownFlags.map(f => `--${f}`).join(', ')} for \`${command}\` (accepted: ${known.length ? known.map(f => `--${f}`).join(', ') : 'none'}, --compact, --help).`);
     const usage = flags.help === true || flags.h === true ? { result: { command, usage: HELP.split('\n').filter((l, i, all) => l.startsWith(`  ${command} `) || (l.startsWith('    ') && all.slice(0, i).reverse().find(x => !x.startsWith('    '))?.startsWith(`  ${command} `))).join('\n') || HELP, exitCodes: HELP.split('\n').pop() } } : undefined;
     const r = (usage ?? await run(command, positional, flags)) as { result: unknown; exit?: number; artifacts?: Artifact[]; scene?: { path: string; source: string }; config?: ShotConfig };
     const input = r.scene || r.config ? { ...(r.scene ? { scene: r.scene.path.replace(/\\/g, '/'), sourceSha256: sha(r.scene.source) } : {}), ...(r.config ? { config: r.config.path?.replace(/\\/g, '/') ?? null, configSha256: sha(JSON.stringify(r.config)), assetsSha256: await assetsDigest(r.config), resolved: { assets: r.config.assets.map(a => a.replace(/\\/g, '/')), input: r.config.input, viewport: r.config.viewport, fps: r.config.fps } } : {}) } : undefined;

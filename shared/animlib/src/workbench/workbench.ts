@@ -168,9 +168,9 @@ export class Workbench {
 
   /** Contact sheet at `times` (3 columns), and an optional motion strip of 6 frames at 1/6 s around `stripAt`. */
   async look(source: string, times: number[], stripAt?: number[]): Promise<{ sheet: Buffer; times: number[]; strips: { at: number; times: number[]; image: Buffer }[] }> {
-    // Rendered at the configured viewport's aspect, so sheets and layout readouts describe the same framing.
-    const height = Math.round(960 * this.viewport.height / this.viewport.width / 2) * 2;
-    return (await offline()).renderScene(await this.device(), source, { width: 960, height, modelAssets: this.modelAssets, input: this.input() }, async shot => {
+    // Rendered at the configured viewport (the cells are downscaled), so sheets, stills and layout readouts all
+    // describe the same screen-space geometry — screen-space text is sized in pixels.
+    return (await offline()).renderScene(await this.device(), source, { width: this.viewport.width, height: this.viewport.height, modelAssets: this.modelAssets, input: this.input() }, async shot => {
       const clamp = (t: number) => Math.max(0, Math.min(shot.duration, t));
       const ts = [...new Set(times.map(t => Math.round(clamp(t) * 100) / 100))].sort((a, b) => a - b).slice(0, 12);
       const sheet = await shot.sheet(ts, 3, 480);

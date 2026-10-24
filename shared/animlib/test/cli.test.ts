@@ -6,7 +6,7 @@ import { loadTopics, lookup, parseTopics } from '../src/cli/docs.js';
 import { validateConfig, InputError } from '../src/cli/config.js';
 import { bindTarget, loadTargets, machineVerdict, validateTarget } from '../src/cli/targets.js';
 import { suggestFor } from '../src/cli/suggest.js';
-import { ASSERTION_KINDS } from '../src/verify/assertions.js';
+import { ASSERTION_KINDS, validateAssertion } from '../src/verify/assertions.js';
 import { Workbench } from '../src/workbench/workbench.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -66,10 +66,51 @@ describe('targets', () => {
   });
 });
 
+describe('target bindings keep each check meaningful (package review round 1)', () => {
+  it('rejects wrong role kinds, shared elements, missing required flags, and order-dependent events', async () => {
+    const targets = await loadTargets(join(ROOT, 'targets'));
+    const t06 = targets.find(x => x.id === 'wehi-hr/06-nucleotide-closeup')!, t01 = targets.find(x => x.id === 'wehi-hr/01-title-chromatin')!;
+    const roles06 = { dna: 'dna', retained: 'dna@strand1:0-159', exo1: 'exo1', 'rpa-a': 'rpa0', 'rpa-a-footprint': 'dna@strand1:128-152', 'rpa-b': 'rpa1', 'rpa-b-footprint': 'dna@strand1:78-102' };
+    const events06 = { resection: [1, 9], 'rpa-a-bound': [7, 12], 'rpa-b-bound': [10, 12] };
+    const cfg = (roles: Record<string, string>, events: Record<string, number[]> = events06) => validateConfig({ schemaVersion: 'animlib.shot/1', roles, events });
+    expect(bindTarget(t06, cfg(roles06), 12).find(b => b.id === 'retained-strand-continuous')!.assertion).toMatchObject({ kind: 'strandIntegrity', whole: true });
+    // A selection role bound to a bare element would switch the material check to axis strain: refused.
+    expect(() => bindTarget(t06, cfg({ ...roles06, retained: 'dna' }), 12)).toThrow(/role "retained" needs an atom selection/);
+    expect(() => bindTarget(t06, cfg({ ...roles06, 'rpa-b': 'rpa0' }), 12)).toThrow(/"rpa-a" and "rpa-b" are both bound to "rpa0"/);
+    // One element cannot play the title and all three fibres.
+    expect(() => bindTarget(t01, cfg({ title: 'c', 'fibre-near': 'c', 'fibre-mid': 'c', 'fibre-far': 'c' }, { 'title-hold': [1, 4] }), 6)).toThrow(/both bound to "c"/);
+    // Ordering is checked once all spans are known, whatever order the target lists its events in.
+    const reversed = { ...t06, events: Object.fromEntries(Object.entries(t06.events).reverse()) };
+    expect(() => bindTarget(reversed, cfg(roles06, { ...events06, 'rpa-b-bound': [5, 12] }), 12)).toThrow(/"rpa-b-bound" must start after "rpa-a-bound"/);
+    const { required: _r, ...noRequired } = t06.machineRequirements[0];
+    expect(() => validateTarget({ ...t06, machineRequirements: [noRequired as never, ...t06.machineRequirements.slice(1)] }, 'x')).toThrow(/needs "required": true or false/);
+  });
+  it('checks named labels and whole strands themselves', async () => {
+    const { withOfflineScene } = await import('../src/core.js');
+    const { evaluateAssertions } = await import('../src/verify/assertions.js');
+    const scene = `export default scene({ mode: '2d' }, s => { s.circle('c', { radius: 1 }); s.wait(2); });`;
+    const [named, any] = await withOfflineScene(scene, {}, sampler => evaluateAssertions([
+      { kind: 'legible', during: [0, 2], ids: ['c'] }, { kind: 'legible', during: [0, 2] },
+    ], { sample: t => sampler.sample(t), duration: sampler.scene.duration }));
+    expect(named.status).toBe('fail');
+    expect(named.detail).toMatch(/c is a circle, not a text label/);
+    expect(any.status).toBe('pass');
+    expect(() => validateAssertion({ kind: 'strandIntegrity', id: 'dna', during: [0, 1] }, 'x')).toThrow(/must select strand material/);
+    const dna = `export default scene({ mode: '3d', orbit: false }, s => { const st = molecularStage(s, { crowd: false, thermal: false }); st.dna('dna', { basePairs: 30, dynamic: true }); st.wait(1); });`;
+    const [part, whole] = await withOfflineScene(dna, {}, sampler => evaluateAssertions([
+      { kind: 'strandIntegrity', id: 'dna@strand1:5-29', during: [0, 1], whole: true }, { kind: 'strandIntegrity', id: 'dna@strand1:0-29', during: [0, 1], whole: true },
+    ], { sample: t => sampler.sample(t), duration: sampler.scene.duration, assetGeometry: sampler.assetGeometry, scene: sampler.scene }));
+    expect(part.status).toBe('fail');
+    expect(part.detail).toMatch(/covers base pairs 5–29; this check needs the whole molecule \(0–29\)/);
+    expect(whole.status).toBe('pass');
+  }, 120_000);
+});
+
 describe('unknown API names', () => {
   it('suggests the real builder, global or handle method, and says where a misplaced method lives', async () => {
     expect((await suggestFor({ message: 'not a function', line: 1, column: 5 }, `s.circel('c', {});`))!.candidates[0].symbol).toBe('s.circle');
     expect((await suggestFor({ message: "'molecularStag' is not defined", line: 1, column: 1 }, 'x'))!.candidates[0].symbol).toBe('molecularStage');
+    expect((await suggestFor({ message: "'circel' is not defined", line: 1, column: 1 }, 'x'))!.candidates.map(c => c.symbol)).toContain('s.circle');
     expect((await suggestFor({ message: 'not a function', line: 1, column: 1 }, `p.dok(dna, {});`))!.candidates.map(c => c.symbol)).toContain('handle.dock');
     expect((await suggestFor({ message: 'not a function', line: 1, column: 1 }, `st.camera.animate({});`))!.owners).toContain('s.camera.animate');
   });

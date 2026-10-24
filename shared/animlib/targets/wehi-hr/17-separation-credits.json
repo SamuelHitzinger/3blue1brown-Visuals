@@ -1,7 +1,7 @@
 {
   "schemaVersion": "animlib.target/1",
   "id": "wehi-hr/17-separation-credits",
-  "revision": 1,
+  "revision": 2,
   "title": "Separated duplexes; chromatin background; credits",
   "reference": {
     "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
@@ -94,7 +94,10 @@
       "required": true,
       "assertion": {
         "kind": "legible",
-        "during": "$event:credits"
+        "during": "$event:credits",
+        "ids": [
+          "$role:credits"
+        ]
       }
     },
     {

@@ -40,7 +40,9 @@ export async function suggestFor(diag: { message: string; line?: number; column?
   if (notDefined) {
     const name = notDefined[1], all = [...GLOBALS, ...Object.values(api).flat()];
     const ranked = [...new Set(all)].map(n => ({ n, d: distance(name, n) })).filter(x => x.d <= Math.max(2, Math.floor(name.length / 3))).sort((a, b) => a.d - b.d).slice(0, 3);
-    return ranked.length ? { unknown: name, candidates: ranked.map(r => ({ symbol: r.n, owner: GLOBALS.includes(r.n) ? 'global' : Object.keys(api).find(k => api[k].includes(r.n))! })) } : undefined;
+    // Non-global names are suggested with their receiver (`s.circle`, not `circle`): the suggestion must be callable.
+    const qualified = (owner: string, n: string) => owner === 'global' ? n : `${owner === 'camera' ? 's.camera' : owner}.${n}`;
+    return ranked.length ? { unknown: name, candidates: ranked.map(r => { const owner = GLOBALS.includes(r.n) ? 'global' : Object.keys(api).find(k => api[k].includes(r.n))!; return { symbol: qualified(owner, r.n), owner }; }) } : undefined;
   }
   if (!/not a function|is undefined|cannot read propert/i.test(diag.message) || diag.line === undefined) return undefined;
   const line = source.replace(/\r\n?/g, '\n').split('\n')[diag.line - 1] ?? '';
