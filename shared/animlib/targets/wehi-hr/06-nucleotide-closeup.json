@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "animlib.target/1",
+  "id": "wehi-hr/06-nucleotide-closeup",
+  "revision": 1,
+  "title": "Nucleotide-level close-up: dsDNA, Exo1, ssDNA wrapped through RPA",
+  "reference": { "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)", "start": "0:56", "end": "1:05", "source": "https://www.youtube.com/watch?v=Xe-83tBcxhs" },
+  "intent": "A close view along the resected end: on one side intact double-stranded DNA, then Exo1 at the resection front removing one strand (released nucleotides drift away), then the remaining single strand bound by RPA proteins sitting on it in their experimentally determined binding mode, the single strand looping between them; everything jitters continuously.",
+  "mustShow": [
+    "Double-stranded DNA on one side of the resection front, single-stranded DNA on the other",
+    "Exo1 at the front while one strand is removed; released nucleotides leaving",
+    "At least two RPA proteins bound to the single strand behind the front, the strand passing through them",
+    "The retained strand continuous from the duplex through the RPAs (no breaks, no stretched gaps)",
+    "Continuous thermal motion of DNA and proteins; nothing frozen"
+  ],
+  "capabilities": [
+    { "id": "molecular.resection-front", "status": "available", "note": "segments single + trim, dna.front, dna.carry, dna.debris" },
+    { "id": "molecular.binding-mode", "status": "available", "note": "dock(dna, { site: { basePair }, binding: { chain: 'K', strand } }) with RPA (PDB 4GNX)" },
+    { "id": "molecular.enzyme-register", "status": "missing", "note": "Exo1 can only be carried at the front; its catalytic site is not registered to the strand it cuts" },
+    { "id": "molecular.approach-path", "status": "partial", "note": "binding docks approach along the site normal and can swoop (~20 nm/s)" }
+  ],
+  "coverage": [{ "file": "film/shots/05-resection.js (repository only)", "note": "wider shot of the same process (0:40–0:56) without binding mode" }],
+  "roles": {
+    "dna": { "description": "the dynamic DNA being resected", "kind": "element" },
+    "retained": { "description": "selection of the retained strand over the whole molecule, e.g. dna@strand1:0-159", "kind": "selection" },
+    "exo1": { "description": "the Exo1 structure", "kind": "element" },
+    "rpa-a": { "description": "the first RPA to bind", "kind": "element" },
+    "rpa-a-footprint": { "description": "selection of the retained strand under the first RPA, e.g. dna@strand1:128-152", "kind": "selection" },
+    "rpa-b": { "description": "the second RPA to bind", "kind": "element" },
+    "rpa-b-footprint": { "description": "selection of the retained strand under the second RPA", "kind": "selection" }
+  },
+  "events": {
+    "resection": { "description": "the front moving while Exo1 removes a strand", "minSeconds": 3 },
+    "rpa-a-bound": { "description": "from the end of the first RPA's dock to the end of the shot", "minSeconds": 1 },
+    "rpa-b-bound": { "description": "from the end of the second RPA's dock to the end of the shot", "minSeconds": 1, "after": "rpa-a-bound" }
+  },
+  "duration": [8, 16],
+  "assets": [
+    { "id": "rpa", "source": "PDB 4GNX (RPA70/32/14 with ssDNA chain K)", "note": "chains A, B, C protein; K the deposited ssDNA used by binding mode" },
+    { "id": "exo1", "source": "PDB 3QEB (human EXO1 with DNA)", "note": "chain Z" }
+  ],
+  "machineRequirements": [
+    { "id": "rpa-a-contact", "required": true, "assertion": { "kind": "contact", "a": "$role:rpa-a", "b": "$role:rpa-a-footprint", "during": "$event:rpa-a-bound", "maxGap": 0.3 } },
+    { "id": "rpa-b-contact", "required": true, "assertion": { "kind": "contact", "a": "$role:rpa-b", "b": "$role:rpa-b-footprint", "during": "$event:rpa-b-bound", "maxGap": 0.3 } },
+    { "id": "exo1-at-front", "required": true, "why": "Exo1 touches the DNA while it resects", "assertion": { "kind": "contact", "a": "$role:exo1", "b": "$role:dna", "during": "$event:resection", "maxGap": 0.6 } },
+    { "id": "retained-strand-continuous", "required": true, "assertion": { "kind": "ropeIntegrity", "id": "$role:retained", "during": "$whole" } },
+    { "id": "no-rubber-dna", "required": true, "assertion": { "kind": "ropeIntegrity", "id": "$role:dna", "during": "$whole" } },
+    { "id": "no-swoops", "required": true, "why": "proteins approach and settle without flying (nm/s)", "assertion": { "kind": "smooth", "ids": ["$role:rpa-a", "$role:rpa-b"], "during": "$whole", "maxSpeed": 20 } },
+    { "id": "labels-clear", "required": true, "assertion": { "kind": "textClear", "during": "$whole" } },
+    { "id": "rpa-visible", "required": true, "assertion": { "kind": "onScreen", "id": "$role:rpa-b", "during": "$event:rpa-b-bound", "minFraction": 0.6 } }
+  ],
+  "visualRequirements": [
+    { "id": "ds-vs-ss", "question": "Is the change from double- to single-stranded DNA at the front readable?" },
+    { "id": "exo1-engaged", "question": "Does Exo1 look like it is working on the strand end (not floating beside it)?" },
+    { "id": "rpa-wrap", "question": "Does the single strand visibly pass through each RPA, looping between them?" },
+    { "id": "motion", "question": "Is the motion continuous molecular jitter without swoops, pops or freezes?" }
+  ],
+  "recipes": ["resection-rpa-binding"]
+}

@@ -20,6 +20,10 @@ export function parseTopics(markdown: string, source: string, numbered: boolean)
     offset += line.length + 1;
     const m = numbered ? /^(#{2,3}) (\d+(?:\.\d+)?)\.? (.*)$/.exec(line) : /^(##) ()(.*)$/.exec(line);
     const h = !m && numbered ? /^(##) (.*)$/.exec(line) : null;
+    // A guide's `# Title` and introduction are its first topic, addressed by the file name.
+    const top = !numbered && !current && /^# (.*)$/.exec(line);
+    if (top) { current = { id: source.replace(/\.md$/, ''), title: top[1].trim(), source, hostOnly: false, body: `${line}
+` }; topics.push(current); continue; }
     if (m || h) {
       const title = (m ? m[3] : h![2]).trim();
       const id = m && numbered ? `ref.${m[2]}` : numbered ? `ref.${slug(title)}` : `${source.replace(/\.md$/, '')}.${slug(title)}`;
@@ -48,9 +52,12 @@ export interface DocsResult { query?: string; topics: { id: string; title: strin
  * characters in total; the rest are listed in `more`.
  */
 export function lookup(topics: Topic[], query: string | undefined, limit = 6000, maxTopics = 3): DocsResult {
+  const guide = query && topics.some(t => t.id === query.trim().toLowerCase() && !t.id.startsWith('ref.'));
+  if (guide) maxTopics = 50;
   if (!query) return { topics: [], more: [], index: topics.map(t => ({ id: t.id, title: t.title, source: t.source, hostOnly: t.hostOnly })) };
   const q = query.trim().toLowerCase();
-  const exact = topics.filter(t => t.id.toLowerCase() === q || t.id.toLowerCase() === `ref.${q}` || slug(t.title) === slug(q));
+  // Exact: a topic id or number, a title, or a guide name (the whole guide, in order).
+  const exact = topics.filter(t => t.id.toLowerCase() === q || t.id.toLowerCase() === `ref.${q}` || slug(t.title) === slug(q) || (!t.id.startsWith('ref.') && t.id.toLowerCase().startsWith(`${q}.`)));
   let ranked: Topic[];
   if (exact.length) ranked = exact;
   else {

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "animlib.target/1",
+  "id": "wehi-hr/01-title-chromatin",
+  "revision": 1,
+  "title": "Title over drifting chromatin",
+  "reference": { "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)", "start": "0:00", "end": "0:05", "source": "https://www.youtube.com/watch?v=Xe-83tBcxhs" },
+  "intent": "Open the film: a title over chromatin fibres — strings of nucleosomes (orange DNA wrapped around blue histone cores) drifting and swaying slowly in a dark navy haze, nearer fibres sharper, farther ones fading into the haze.",
+  "mustShow": [
+    "A readable title, centred, for at least 2 s, fading in and out",
+    "At least three chromatin fibres at different depths with recognisable nucleosomes on the nearest",
+    "Every fibre moves continuously (slow sway / writhe) from the first frame to the last; nothing pops in or out",
+    "Depth: farther fibres hazier and darker; a dark navy background",
+    "A slow, continuous camera drift"
+  ],
+  "capabilities": [
+    { "id": "molecular.chromatin", "status": "available", "note": "st.chromatin with dynamic writhe; size nucleosomes to the path (animlib docs chromatin)" },
+    { "id": "text.title", "status": "available" }
+  ],
+  "coverage": [],
+  "roles": {
+    "title": { "description": "the title text element", "kind": "element" },
+    "fibre-near": { "description": "the nearest chromatin fibre", "kind": "element" },
+    "fibre-mid": { "description": "a middle-distance chromatin fibre", "kind": "element" },
+    "fibre-far": { "description": "a far, hazy chromatin fibre", "kind": "element" }
+  },
+  "events": {
+    "title-hold": { "description": "the title fully visible", "minSeconds": 2 }
+  },
+  "duration": [4, 8],
+  "assets": [],
+  "machineRequirements": [
+    { "id": "title-on-screen", "required": true, "assertion": { "kind": "onScreen", "id": "$role:title", "during": "$event:title-hold", "minFraction": 0.95 } },
+    { "id": "title-legible", "required": true, "assertion": { "kind": "legible", "during": "$event:title-hold" } },
+    { "id": "labels-clear", "required": true, "assertion": { "kind": "textClear", "during": "$whole" } },
+    { "id": "fibres-present", "required": true, "assertion": { "kind": "exists", "ids": ["$role:fibre-near", "$role:fibre-mid", "$role:fibre-far"], "during": "$whole" } },
+    { "id": "near-fibre-framed", "required": true, "assertion": { "kind": "onScreen", "id": "$role:fibre-near", "during": "$whole", "minFraction": 0.3 } },
+    { "id": "near-fibre-moves", "required": true, "why": "fibres never freeze", "assertion": { "kind": "moves", "id": "$role:fibre-near", "during": "$whole", "minDistance": 0.3 } },
+    { "id": "no-pops", "required": true, "why": "no jumps between frames (world units nm per s)", "assertion": { "kind": "smooth", "ids": ["$role:fibre-near", "$role:fibre-mid", "$role:fibre-far"], "during": "$whole", "maxSpeed": 40 } }
+  ],
+  "visualRequirements": [
+    { "id": "nucleosomes-readable", "question": "On the nearest fibre, are individual nucleosomes (DNA wrapped around a core) recognisable?" },
+    { "id": "depth-haze", "question": "Do farther fibres read as farther (hazier, darker), giving depth?" },
+    { "id": "calm-motion", "question": "Is the motion slow, continuous and organic (no travelling sine waves, no freezes, no pops)?" },
+    { "id": "title-composition", "question": "Is the title readable and not fighting the fibres for attention?" }
+  ],
+  "recipes": ["title-over-chromatin"]
+}
