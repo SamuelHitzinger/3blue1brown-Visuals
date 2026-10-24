@@ -1,0 +1,31 @@
+{
+  "title": "Resection close-up: Exo1 at the front, RPA binds the exposed strand",
+  "kit": "molecular",
+  "shows": [
+    "dynamic DNA with a trimmed single-stranded segment",
+    "dna.carry: an enzyme riding the resection front",
+    "binding-mode dock (RPA as in PDB 4GNX) behind the front",
+    "footprint spacing and slack rules",
+    "debris for released nucleotides",
+    "s.parallel lanes",
+    "world units (nm) vs \u00c5"
+  ],
+  "targets": [
+    "wehi-hr/06-nucleotide-closeup"
+  ],
+  "assets": [
+    {
+      "id": "rpa",
+      "pdb": "4GNX"
+    },
+    {
+      "id": "exo1",
+      "pdb": "3QEB"
+    }
+  ],
+  "knownIssues": [
+    "Axis strain reaches ~2.2x for about 0.5 s while the second RPA grips (ropeIntegrity on the bare DNA fails in that window).",
+    "The binding dock's staged approach swings the protein out along the site normal before settling: peak speed ~22 nm/s (smooth maxSpeed 20 fails); approach paths are a library gap (capability: molecular.approach-path, partial).",
+    "Exo1 is carried at the front, not registered to its catalytic site: its speed spikes (to ~50 nm/s) when the strand re-routes near the front, and its pose does not show strand entry (capability: molecular.enzyme-register, missing)."
+  ]
+}

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { createAssetRegistry, withOfflineScene } from 'animlib/core';
-import { evaluateAssertions, validateAssertion } from '../src/assertions.ts';
-import type { Assertion } from '../src/assertions.ts';
-import { encodeAATM, type FixtureAtom } from '../../shared/animlib/test/atoms-fixture.ts';
+import { createAssetRegistry, withOfflineScene } from '../src/core.js';
+import { evaluateAssertions, validateAssertion } from '../src/verify/assertions.js';
+import type { Assertion } from '../src/verify/assertions.js';
+import { encodeAATM, type FixtureAtom } from './atoms-fixture.js';
 
 /** A protein channel around x (chain A) holding a deposited 10-residue strand along it (chain K), as in animlib's binding tests. */
 function complexAtoms(): Uint8Array {

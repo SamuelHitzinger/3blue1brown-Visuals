@@ -124,7 +124,9 @@ function geometry(g: Geometry, catalog: AssetDescriptor[] = []) {
 }
 function element(e: ElementState, catalog: AssetDescriptor[] = []) {
   check(e && typeof e.id === "string" && e.id.length <= 512, "Invalid element ID");
-  geometry(e.geometry,catalog); vec(e.position, "position"); vec(e.rotation, "rotation");
+  // Geometry errors name the element they came from: generator messages only know their own kind.
+  try { geometry(e.geometry,catalog); } catch (error) { const m = (error as Error).message ?? String(error); throw new Error(m.startsWith(`${e.id}:`) || m.includes(`(${e.id})`) ? m : `${e.id}: ${m}`); }
+  vec(e.position, "position"); vec(e.rotation, "rotation");
   validatePathStroke(e, e.geometry.kind);
   number(e.scale, "scale"); number(e.opacity, "opacity"); number(e.strokeWidth, "strokeWidth");
   check(e.scale >= 0 && e.opacity >= 0 && e.opacity <= 1 && e.strokeWidth >= 0, "Invalid element style range");
@@ -434,7 +436,7 @@ export async function createSceneProgram(source: string, input: CompileInput = {
       if (result.error) {
         const error = vm!.dump(result.error) as { message?: string; stack?: string }; result.error.dispose();
         const match = /scene\.js:(\d+)(?::(\d+))?/.exec(error.stack ?? "");
-        throw new SceneCompileError({ severity: "error", code: error.message?.includes("interrupt") ? "EXECUTION_LIMIT" : "SCENE_CODE", message: error.message ?? String(error), ...(match ? { line: Number(match[1]), column: Number(match[2] ?? 1) } : {}), hint: "Use a synchronous scene builder, bounded loops, and the provided scene API." });
+        throw new SceneCompileError({ severity: "error", code: error.message?.includes("interrupt") ? "EXECUTION_LIMIT" : "SCENE_CODE", message: error.message ?? String(error), ...(match ? { line: Number(match[1]), column: Number(match[2] ?? 1) } : {}), ...(error.message?.includes("interrupt") ? { hint: "The scene ran past its execution limit: use a synchronous scene builder and bounded loops." } : {}) });
       }
       const value = vm!.dump(result.value); result.value.dispose();
       return typeof value === "string" ? value : undefined;

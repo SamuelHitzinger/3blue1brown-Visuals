@@ -1646,8 +1646,15 @@ export default scene({ mode: '3d', orbit: false }, s => {
     so 5'→3'). `invasion: { …, fill: { basePairs, progress } }` extends the
     invader's 3' end (needs `flank3` 0). Keys start at 0.
   - `st.chromatin(id, { nucleosomes, linker, arrangement: 'string' | 'zigzag' |
-    'solenoid', path, representation })` — nucleosomes on linker DNA, for far
-    shots.
+    'solenoid', path, representation, colors, recede, dynamic })` — nucleosomes
+    on linker DNA (`linker` in bp). The fibre is `nucleosomes × spacing` Å long
+    — spacing 70 + 1.86·linker Å for `'string'`, 40 + 1.18·linker Å for
+    `'zigzag'` — and follows `path` from its first point for that length
+    (straight on past the path's end): to fill a path, choose `nucleosomes` ≈
+    path length / spacing. `colors` as for `st.dna` plus `protein` (histone
+    cores); `recede` 0–1 hazes it into the background; `dynamic: { writhe: {
+    amplitude (Å), period (s) }, holds }` makes it a swaying rope (positions
+    `at` are fractions 0–1 of the fibre).
   - `st.filament(id, { subunit: { asset, chains? } | { blob: { radius } }, count,
     rise, twist, radius, axis, assembled, palette, subunitRadius })` — a helical
     assembly; an `asset` subunit is a catalog atoms asset (give `subunitRadius`

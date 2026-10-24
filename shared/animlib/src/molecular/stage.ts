@@ -1009,6 +1009,13 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       el.base = { position, rotation: baseQ }; el.euler = rotation;
       for (const h of dyn.holds ?? []) {
         const tgt = ropeTarget(h.target, `${id}.dynamic.holds`);
+        // A point target farther from that material's rest position than twice the whole molecule can only tear it
+        // apart: almost always Å given where world units (nm) are meant.
+        if (Array.isArray(h.target)) {
+          const k = Math.max(0, Math.min(nodes - 1, Math.round(xOf(h.basePair ?? h.at ?? 0) / spacing))), here: KVec3 = [initial[3 * k], initial[3 * k + 1], initial[3 * k + 2]], to = tgt.target(0);
+          const far = kit.distance(here, to);
+          if (far > 2 * L + 500) throw new Error(`${id}.dynamic.holds: target [${h.target.join(', ')}] is ${(far * scale).toFixed(0)} nm from where ${h.basePair !== undefined ? `base pair ${h.basePair}` : 'that point'} rests, more than twice the molecule's length (${(L * scale).toFixed(0)} nm) — hold targets are positions in world units (nm), while paths are in Å. Did you mean [${h.target.map((v: number) => +(v / 10).toFixed(2)).join(', ')}]?`);
+        }
         // Held from the start; `free` ramps it to zero later.
         const pin: RopePinState = { param: xOf(h.basePair ?? h.at ?? 0) / spacing, target: tgt.target, tangent: h.tangent === false ? undefined : tgt.tangent, ramps: [], weight: () => 0, source: h.target };
         pin.weight = t => rampWeight(h.strength ?? 1, pin.ramps, t);

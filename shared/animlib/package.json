@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Framework-free, seekable realtime canvas scenes authored in JavaScript.",
+  "description": "Seekable, sandboxed scene scripts for explanatory animation (math, physics, molecular biology), with an agent-facing CLI: compile, check, look, render, docs and targets.",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -12,6 +12,14 @@
     "./core": {
       "types": "./dist/core.d.ts",
       "import": "./dist/core.js"
+    },
+    "./verify": {
+      "types": "./dist/verify/index.d.ts",
+      "import": "./dist/verify/index.js"
+    },
+    "./workbench": {
+      "types": "./dist/workbench/index.d.ts",
+      "import": "./dist/workbench/index.js"
     },
     "./offline": {
       "types": "./tools/offline-render.d.mts",
@@ -24,8 +32,12 @@
   },
   "files": [
     "dist",
-    "README.md",
-    "tools"
+    "tools",
+    "docs",
+    "recipes",
+    "targets",
+    "AGENTS.md",
+    "README.md"
   ],
   "scripts": {
     "dev": "vite --host 0.0.0.0",
@@ -55,5 +67,11 @@
     "typescript": "^5.9.3",
     "vite": "8.3.4",
     "vitest": "5.0.3"
+  },
+  "bin": {
+    "animlib": "./dist/cli/main.js"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

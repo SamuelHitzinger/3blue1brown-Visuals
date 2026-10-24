@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "animlib.shot/1",
+  "assets": [],
+  "input": { "seed": 1 },
+  "viewport": [1280, 720],
+  "fps": 30,
+  "roles": { "title": "title", "fibre-near": "fibre-near", "fibre-mid": "fibre-mid", "fibre-far": "fibre-far" },
+  "events": { "title-hold": [1.6, 4.2] }
+}

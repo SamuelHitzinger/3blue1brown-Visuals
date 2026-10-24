@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "animlib.shot/1",
+  "assets": ["structures/rpa.aatm", "structures/exo1.aatm"],
+  "input": { "seed": 1 },
+  "viewport": [1280, 720],
+  "fps": 30
+}

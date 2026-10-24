@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { withOfflineScene } from 'animlib/core';
-import { CONTACT_MIN_GAP, evaluateAssertions, validateAssertion } from '../src/assertions.ts';
-import type { Assertion } from '../src/assertions.ts';
-import { compileExpression } from '../src/expr.ts';
+import { withOfflineScene } from '../src/core.js';
+import { CONTACT_MIN_GAP, evaluateAssertions, validateAssertion } from '../src/verify/assertions.js';
+import type { Assertion } from '../src/verify/assertions.js';
+import { compileExpression } from '../src/verify/expr.js';
 
 const run = (source: string, assertions: Assertion[]) => withOfflineScene(source, {}, sampler =>
   evaluateAssertions(assertions.map((a, i) => validateAssertion(a, `a[${i}]`)), { sample: t => sampler.sample(t), duration: sampler.scene.duration, assetGeometry: sampler.assetGeometry, scene: sampler.scene }));

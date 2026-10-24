@@ -1,0 +1,8 @@
+[
+  { "kind": "contact", "a": "rpa0", "b": "dna@strand1:128-152", "during": [6.6, 11], "maxGap": 0.3 },
+  { "kind": "contact", "a": "rpa1", "b": "dna@strand1:78-102", "during": [10, 11], "maxGap": 0.3 },
+  { "kind": "ropeIntegrity", "id": "dna@strand1:0-159", "during": [0, 11] },
+  { "kind": "ropeIntegrity", "id": "dna", "during": [0, 11] },
+  { "kind": "smooth", "ids": ["rpa0", "rpa1"], "during": [0, 11], "maxSpeed": 20 },
+  { "kind": "textClear", "during": [0, 11] }
+]
