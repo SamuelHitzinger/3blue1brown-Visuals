@@ -1,7 +1,7 @@
 {
   "schemaVersion": "animlib.target/1",
   "id": "wehi-hr/02-chromosomes",
-  "revision": 1,
+  "revision": 2,
   "title": "Chromosomes: two dense mitotic chromatin masses",
   "reference": {
     "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
@@ -41,15 +41,28 @@
       "description": "second chromatin mass",
       "kind": "element"
     },
-    "label": {
-      "description": "the label shown during label-hold",
+    "label-a": {
+      "description": "the \"Chromosomes\" label",
+      "kind": "element"
+    },
+    "label-b": {
+      "description": "the \"Sister Chromatids\" label",
       "kind": "element"
     }
   },
   "events": {
-    "label-hold": {
-      "description": "a label fully visible",
+    "establish": {
+      "description": "the opening view, before the camera moves past the near subject",
+      "minSeconds": 1.5
+    },
+    "label-a-hold": {
+      "description": "\"Chromosomes\" fully visible",
       "minSeconds": 2
+    },
+    "label-b-hold": {
+      "description": "\"Sister Chromatids\" fully visible",
+      "minSeconds": 2,
+      "after": "label-a-hold"
     }
   },
   "duration": [
@@ -76,9 +89,10 @@
       "assertion": {
         "kind": "onScreen",
         "id": "$role:mass-a",
-        "during": "$whole",
+        "during": "$event:establish",
         "minFraction": 0.3
-      }
+      },
+      "why": "framed while the shot establishes; a dolly may then carry the camera past it"
     },
     {
       "id": "mass-b-framed",
@@ -102,11 +116,39 @@
       }
     },
     {
-      "id": "labels-legible",
+      "id": "label-a-legible",
       "required": true,
       "assertion": {
         "kind": "legible",
-        "during": "$event:label-hold"
+        "during": "$event:label-a-hold"
+      }
+    },
+    {
+      "id": "label-a-on-screen",
+      "required": true,
+      "assertion": {
+        "kind": "onScreen",
+        "id": "$role:label-a",
+        "during": "$event:label-a-hold",
+        "minFraction": 0.95
+      }
+    },
+    {
+      "id": "label-b-legible",
+      "required": true,
+      "assertion": {
+        "kind": "legible",
+        "during": "$event:label-b-hold"
+      }
+    },
+    {
+      "id": "label-b-on-screen",
+      "required": true,
+      "assertion": {
+        "kind": "onScreen",
+        "id": "$role:label-b",
+        "during": "$event:label-b-hold",
+        "minFraction": 0.95
       }
     },
     {

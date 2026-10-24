@@ -54,12 +54,13 @@ function excerpt(body: string, terms: string[]): string | undefined {
   const flush = () => { if (current.length) blocks.push(current.join('\n')); current = []; };
   for (const line of lines.slice(1)) {
     if (line.startsWith('```')) fence = !fence;
-    if (!fence && (line.trim() === '' || /^- /.test(line))) { flush(); if (line.trim() === '') continue; }
+    if (!fence && (line.trim() === '' || /^ {0,4}- /.test(line))) { flush(); if (line.trim() === '') continue; }
     current.push(line);
   }
   flush();
   // Prose and list items first; code examples (usually long) after them.
-  const hits = blocks.filter(b => terms.some(term => b.toLowerCase().includes(term))).sort((a, b) => Number(a.startsWith('```')) - Number(b.startsWith('```')));
+  const count = (b: string) => terms.reduce((n, term) => n + b.toLowerCase().split(term).length - 1, 0);
+  const hits = blocks.filter(b => count(b) > 0).sort((a, b) => Number(a.startsWith('```')) - Number(b.startsWith('```')) || count(b) - count(a));
   if (!hits.length) return undefined;
   return `${heading}\n(passages mentioning ${terms.join(' ')}; the whole section is \`animlib docs <id>\`)\n\n${hits.join('\n\n')}\n`;
 }
@@ -102,8 +103,14 @@ export function lookup(topics: Topic[], query: string | undefined, limit = 6000,
     // A searched (not exact) long section returns its passages that mention the terms, under its heading.
     const passages = !exact.length && t.body.length > 1500 ? excerpt(t.body, terms) : undefined;
     const body = passages ?? t.body;
-    const text = body.length > budget ? body.slice(0, budget) : body;
-    out.push({ id: t.id, title: t.title, source: t.source, hostOnly: t.hostOnly, chars: t.body.length, text, truncated: text.length < body.length, ...(passages ? { excerpt: true } : {}) });
+    // Cut at a passage boundary (never mid-sentence) when the budget runs out.
+    let text = body, truncated = false;
+    if (body.length > budget) {
+      const note = (n: number) => `\n\n[… ${n} more characters: animlib docs ${t.id} --limit ${body.length + 200}]\n`;
+      const room = Math.max(0, budget - note(body.length).length), cut = body.lastIndexOf('\n\n', room), end = cut > room / 3 ? cut : room;
+      text = body.slice(0, end) + note(body.length - end); truncated = true;
+    }
+    out.push({ id: t.id, title: t.title, source: t.source, hostOnly: t.hostOnly, chars: t.body.length, text, truncated, ...(passages ? { excerpt: true } : {}) });
     budget -= text.length;
   }
   return { query, topics: out, more: ranked.slice(out.length, out.length + 12).map(t => ({ id: t.id, title: t.title })) };

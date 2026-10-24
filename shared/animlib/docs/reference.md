@@ -1648,7 +1648,9 @@ export default scene({ mode: '3d', orbit: false }, s => {
     'solenoid', path, representation, colors, recede, dynamic })` — nucleosomes
     on linker DNA (`linker` in bp). The fibre is `nucleosomes × spacing` Å long
     — spacing 70 + 1.86·linker Å for `'string'`, 40 + 1.18·linker Å for
-    `'zigzag'` — and follows `path` from its first point for that length
+    `'zigzag'`, a fixed 18.3 Å for `'solenoid'` (a compact 30-nm-style fibre:
+    ~8× the nucleosomes per length of a string, so it reaches the 400,000-atom
+    budget quickly — use `representation: 'rope'` for long ones) — and follows `path` from its first point for that length
     (straight on past the path's end): to fill a path, choose `nucleosomes` ≈
     path length / spacing. `colors` as for `st.dna` plus `protein` (histone
     cores); `recede` 0–1 hazes it into the background; `dynamic: { writhe: {
@@ -1720,7 +1722,8 @@ export default scene({ mode: '3d', orbit: false }, s => {
     with its slack. Move connected handles with stage actions, not raw
     `animate({ position })`.
   - `st.label(text, { for: handle, side ('up' | 'down' | 'left' | 'right'), hold
-    (s, 3) })` — the labeling path for molecular scenes: a few glowing words beside
+    (s, 3), fontSize (world units; default ~3% of the frame height at the
+    stage's camera), color })` — the labeling path for molecular scenes: a few glowing words beside
     the referent from now on; one label at a time (the previous one fades out
     first); `label.hide()` ends it early.
   - `st.crowd({ center, volume, density, species, recede, falloff })` — a crowd

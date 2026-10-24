@@ -2,7 +2,7 @@
 // Patterns shown: st.chromatin at three depths with dynamic writhe (recede = haze), fibre length computed to fill
 // its path, a slow camera drift with st.camera.focus, a screen-space title that fades in, holds and fades out,
 // and continuous motion from frame zero (nothing is born or removed mid-shot).
-// Units: stage positions, paths and camera distance in Å; times in seconds.
+// Units: positions and the camera (target, distance) are world units (nm); paths in Å; times in seconds.
 export default scene({ mode: '3d', orbit: false }, s => {
   const st = molecularStage(s, {
     camera: { target: [0, 0, 0], distance: 260, yaw: 0, pitch: 0.06 },

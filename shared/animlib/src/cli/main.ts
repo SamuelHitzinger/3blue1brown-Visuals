@@ -265,7 +265,9 @@ async function main() {
   const tool = { name: 'animlib', version: await packageVersion(), buildId: await buildId() };
   let envelope: Record<string, unknown>, code: number;
   try {
-    const r = await run(command, positional, flags) as { result: unknown; exit?: number; artifacts?: Artifact[]; scene?: { path: string; source: string }; config?: ShotConfig };
+    // `animlib <command> --help`: that command's usage lines (and the exit codes), without running it.
+    const usage = flags.help === true || flags.h === true ? { result: { command, usage: HELP.split('\n').filter((l, i, all) => l.startsWith(`  ${command} `) || (l.startsWith('    ') && all.slice(0, i).reverse().find(x => !x.startsWith('    '))?.startsWith(`  ${command} `))).join('\n') || HELP, exitCodes: HELP.split('\n').pop() } } : undefined;
+    const r = (usage ?? await run(command, positional, flags)) as { result: unknown; exit?: number; artifacts?: Artifact[]; scene?: { path: string; source: string }; config?: ShotConfig };
     const input = r.scene || r.config ? { ...(r.scene ? { scene: r.scene.path.replace(/\\/g, '/'), sourceSha256: sha(r.scene.source) } : {}), ...(r.config ? { config: r.config.path?.replace(/\\/g, '/') ?? null, configSha256: sha(JSON.stringify(r.config)), assetsSha256: await assetsDigest(r.config), resolved: { assets: r.config.assets.map(a => a.replace(/\\/g, '/')), input: r.config.input, viewport: r.config.viewport, fps: r.config.fps } } : {}) } : undefined;
     code = r.exit ?? EXIT.ok;
     envelope = { schemaVersion: SCHEMA, command: command ?? 'help', status: 'completed', tool, ...(input ? { input } : {}), result: r.result, diagnostics: [], artifacts: r.artifacts ?? [] };

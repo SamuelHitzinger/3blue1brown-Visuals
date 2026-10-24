@@ -435,7 +435,7 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
               if (h < min && !small.has(e.id)) small.set(e.id, t);
             }
           }
-          if (!small.size && unmeasured) return { ...base, status: 'unknown', coverage, detail: `A visible label could not be measured (${unmeasured}).` };
+          if (!small.size && unmeasured) return { ...base, status: 'unknown', coverage, detail: `A visible label could not be measured (${unmeasured}): its screen box could not be projected — usually it is behind the camera or straddles the camera plane. Move it in front of the camera (or use a screen-space label) so its size can be checked.` };
           if (!small.size) return { ...base, status: 'pass', measured: Number.isFinite(worst) ? worst : undefined, limit: min, unit: 'label height / frame height', coverage, detail: 'Every visible label is readable at delivery size.' };
           return { ...base, status: 'fail', measured: worst, limit: min, unit: 'label height / frame height', worstAt, coverage, detail: `Too small to read at delivery size (under ${(min * 100).toFixed(1)}% of the frame height): ${[...small].slice(0, 8).map(([id, t]) => `${id} at ${t.toFixed(1)} s`).join(', ')}${small.size > 8 ? ', …' : ''}.` };
         }
