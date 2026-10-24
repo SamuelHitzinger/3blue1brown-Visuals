@@ -3,12 +3,13 @@
   "kit": "molecular",
   "shows": [
     "dynamic DNA with a trimmed single-stranded segment",
-    "dna.carry: an enzyme riding the resection front",
+    "dna.carry(enzyme, { register }): an enzyme riding the resection front in its deposited binding register",
     "binding-mode dock (RPA as in PDB 4GNX) behind the front",
     "footprint spacing and slack rules",
     "debris for released nucleotides",
     "s.parallel lanes",
-    "world units (nm) vs \u00c5"
+    "world units (nm) vs Å",
+    "s.mark names moments; recipe.json bindings map them to target events"
   ],
   "targets": [
     "wehi-hr/06-nucleotide-closeup"
@@ -26,6 +27,53 @@
   "knownIssues": [
     "Axis strain reaches ~2.2x for about 0.5 s while the second RPA grips (ropeIntegrity on the bare DNA fails in that window).",
     "The binding dock's staged approach swings the protein out along the site normal before settling: peak speed ~22 nm/s (smooth maxSpeed 20 fails); approach paths are a library gap (capability: molecular.approach-path, partial).",
-    "Exo1 is carried at the front, not registered to its catalytic site: its speed spikes (to ~50 nm/s) when the strand re-routes near the front, and its pose does not show strand entry (capability: molecular.enzyme-register, missing)."
-  ]
+    "Exo1 is placed by its deposited duplex (register) but the generated duplex's groove phase at the front differs from the deposited one, so atoms overlap ~0.37 nm (exo1-at-front fails the -0.15 nm clash floor); a moving duplex hand-off is not implemented (capability molecular.enzyme-register: partial)."
+  ],
+  "bindings": {
+    "wehi-hr/06-nucleotide-closeup": {
+      "roles": {
+        "dna": "dna",
+        "retained": "dna@strand1:0-159",
+        "exo1": "exo1",
+        "rpa-a": "rpa0",
+        "rpa-a-footprint": "dna@strand1:128-152",
+        "rpa-b": "rpa1",
+        "rpa-b-footprint": "dna@strand1:78-102"
+      },
+      "events": {
+        "resection": [
+          "mark:resection-start",
+          "mark:resection-end"
+        ],
+        "rpa-a-bound": [
+          "mark:rpa-a-docked",
+          "end"
+        ],
+        "rpa-b-bound": [
+          "mark:rpa-b-docked",
+          "end"
+        ]
+      }
+    },
+    "wehi-hr/05-resection": {
+      "roles": {
+        "dna": "dna",
+        "retained": "dna@strand1:0-159",
+        "mrn": "TODO: this recipe has no MRN head",
+        "exo1": "exo1",
+        "rpa-a": "rpa0",
+        "rpa-a-footprint": "dna@strand1:128-152"
+      },
+      "events": {
+        "resection": [
+          "mark:resection-start",
+          "mark:resection-end"
+        ],
+        "rpa-a-bound": [
+          "mark:rpa-a-docked",
+          "end"
+        ]
+      }
+    }
+  }
 }

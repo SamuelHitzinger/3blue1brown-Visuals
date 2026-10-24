@@ -1,7 +1,7 @@
 {
   "schemaVersion": "animlib.target/1",
   "id": "wehi-hr/05-resection",
-  "revision": 1,
+  "revision": 2,
   "title": "MRN holds the end; Exo1 resects; RPA lands behind the front",
   "reference": {
     "film": "DNA Break Repair by Homologous Recombination (Drew Berry, WEHI 2024)",
@@ -28,7 +28,8 @@
     },
     {
       "id": "molecular.enzyme-register",
-      "status": "missing"
+      "status": "partial",
+      "note": "dna.carry(enzyme, { key, register: { chains } }) places the enzyme by its deposited duplex at the front (EXO1 3QEB chains A/B); atoms still overlap ~0.37 nm because the generated duplex's groove phase differs (no moving duplex hand-off yet)"
     },
     {
       "id": "molecular.approach-path",

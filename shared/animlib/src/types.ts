@@ -414,6 +414,8 @@ export interface CompiledScene {
   reactiveBindings?: ReactiveBinding[];
   /** Time represented by retained callback outputs; absent for control-only scenes. */
   reactiveTime?: number;
+  /** Named times from `s.mark(name)` (scene seconds), for tools that refer to moments by name. */
+  marks?: Record<string, number>;
 }
 
 export type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };

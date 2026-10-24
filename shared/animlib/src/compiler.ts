@@ -164,6 +164,7 @@ export function validateCompiledScene(scene: CompiledScene, catalog: AssetDescri
 function validateScene(scene: CompiledScene, catalog: AssetDescriptor[]): void {
   validateAssetCatalog(catalog);
   check(scene && typeof scene === "object", "Source must default-export a scene() definition");
+  if (scene.marks !== undefined) check(scene.marks && typeof scene.marks === 'object' && Object.entries(scene.marks).length <= 1000 && Object.entries(scene.marks).every(([k, v]) => /^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(k) && typeof v === 'number' && Number.isFinite(v) && v >= 0), 'Invalid scene marks');
   number(scene.duration, "scene duration"); check(scene.duration >= 0 && scene.duration <= 86400, "Scene duration must be between 0 and 24 hours");
   check(scene.options && ["2d", "3d"].includes(scene.options.mode) && ["hold", "advance"].includes(scene.options.end), "Invalid scene options");
   check(typeof scene.options.orbit === "boolean" && typeof scene.options.background === "string" && scene.options.background.length <= 128, "Invalid scene display options");

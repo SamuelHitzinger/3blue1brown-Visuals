@@ -18,8 +18,22 @@ export interface ShotConfig {
   target?: string;
   /** Target role → element id or atom selection (`dna@strand2:0-40`). */
   roles: Record<string, string>;
-  /** Target event → [start, end] seconds in this scene. */
-  events: Record<string, [number, number]>;
+  /**
+   * Target event → [start, end]: seconds, `"end"` (the scene's end) or `"mark:<name>"` / `"mark:<name>+0.5"` (a time
+   * the scene recorded with `s.mark(name)`, optionally offset) — marks stay right when the scene is retimed.
+   */
+  events: Record<string, [EventTime, EventTime]>;
+}
+export type EventTime = number | string;
+const EVENT_TIME = /^(end|mark:[A-Za-z][A-Za-z0-9_-]{0,63}([+-]\d+(\.\d+)?)?)$/;
+
+/** Seconds of an event time, given the scene's marks and duration; undefined names are reported by the caller. */
+export function resolveEventTime(v: EventTime, marks: Record<string, number>, duration: number): number | undefined {
+  if (typeof v === 'number') return v;
+  if (v === 'end') return duration;
+  const m = /^mark:([A-Za-z][A-Za-z0-9_-]*)([+-]\d+(?:\.\d+)?)?$/.exec(v);
+  if (!m || marks[m[1]] === undefined) return undefined;
+  return marks[m[1]] + (m[2] ? Number(m[2]) : 0);
 }
 
 export class InputError extends Error {}
@@ -60,8 +74,10 @@ export function validateConfig(raw: unknown, file?: string): ShotConfig {
   if (o.roles !== undefined) { if (typeof o.roles !== 'object' || !o.roles || !Object.values(o.roles).every(v => typeof v === 'string')) fail('roles must map role ids to element ids or selections'); c.roles = o.roles as Record<string, string>; }
   if (o.events !== undefined) {
     const e = o.events as Record<string, unknown>;
-    if (typeof e !== 'object' || !e || !Object.values(e).every(v => Array.isArray(v) && v.length === 2 && v.every(n => typeof n === 'number' && Number.isFinite(n)) && (v as number[])[1] > (v as number[])[0])) fail('events must map event ids to [start, end] seconds with end > start');
-    c.events = e as Record<string, [number, number]>;
+    const time = (n: unknown) => (typeof n === 'number' && Number.isFinite(n) && n >= 0) || (typeof n === 'string' && EVENT_TIME.test(n));
+    if (typeof e !== 'object' || !e || !Object.values(e).every(v => Array.isArray(v) && v.length === 2 && v.every(time))) fail('events must map event ids to [start, end]: seconds, "end", or "mark:<name>" (optionally "mark:<name>+0.5")');
+    for (const [k, v] of Object.entries(e) as [string, number[]][]) if (typeof v[0] === 'number' && typeof v[1] === 'number' && !(v[1] > v[0])) fail(`event ${k} must end after it starts`);
+    c.events = e as Record<string, [EventTime, EventTime]>;
   }
   return c;
 }

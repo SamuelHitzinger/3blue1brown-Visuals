@@ -97,6 +97,31 @@ describe('binding-mode docking on a deposited strand', () => {
   });
 });
 
+describe('carry in register (an enzyme riding a front as in its deposited complex)', () => {
+  const resection = (carry: string) => `export default scene({ mode: '3d', orbit: false }, s => {
+    const st = molecularStage(s, { crowd: false, thermal: false });
+    const dna = st.dna('dna', { basePairs: 60, segments: [{ from: 10, to: 59, state: 'single', keep: 1, trim: {} }], dynamic: { flexibility: 'single', step: 1, holds: [{ basePair: 0, target: [-8, 0, 0] }] } });
+    const p = st.structure('p', { asset: 'clamp', chains: ['A'], position: [12, 4, 0] });
+    st.play([dna.trim(1), dna.carry(p, { key: 'resection', ${carry} })], { duration: 4, ease: 'linear' });
+  });`;
+  it('names the deposited DNA chains when given a protein chain', async () => {
+    const { compileSource } = await import('../src/core.js');
+    const registry = await registryOf();
+    await expect(compileSource(resection(`register: { chains: ['A'] }`), { assetCatalog: registry.catalog }, { executionLimitMs: 5000 })).rejects.toThrow(/register needs \{ chains \}.*DNA\/RNA chains: K/);
+  });
+  it('keeps the enzyme on the DNA and moving smoothly while the front advances', async () => {
+    const { withOfflineScene } = await import('../src/core.js');
+    const { evaluateAssertions } = await import('../src/verify/assertions.js');
+    const registry = await registryOf();
+    const results = await withOfflineScene(resection(`register: { chains: ['K'] }`), {}, sampler => evaluateAssertions([
+      { kind: 'near', a: 'p', b: 'dna', during: [1, 4], maxGap: 0 },
+      { kind: 'moves', id: 'p', during: [1, 4], minDistance: 3 },
+      { kind: 'smooth', ids: ['p'], during: [0, 4], maxSpeed: 30 },
+    ], { sample: t => sampler.sample(t), duration: sampler.scene.duration, assetGeometry: sampler.assetGeometry, scene: sampler.scene }), { modelAssets: registry });
+    expect(results.map(r => r.status)).toEqual(['pass', 'pass', 'pass']);
+  });
+});
+
 describe('seated and vacated centreline warps', () => {
   /** Two rigid units at radius 5 around a straight axis, one atom each side of the unit centroid. */
   const axis = [0, 0, 0, 10, 0, 0, 20, 0, 0], rest = Float32Array.from([5, 4, 0, 5, 6, 0, 15, -4, 0, 15, -6, 0]), units = [0, 0, 1, 1];

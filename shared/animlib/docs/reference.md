@@ -1213,10 +1213,9 @@ s.keep(assembly);
 To open an assembly: hold it intact, move one part relative to its parent, hold
 the exposed mechanism, restore from recorded positions.
 
-**`publish_model` tool:** the backend gives scene agents `publish_model`, taking a
-public HTTPS GLB URL or a `generated` JSON string of named mesh parts. It stores
-immutable bytes, records source/license/attribution, and returns the model ID
-and inventory for `s.model`. Up to 16 published models per lesson; downloading
+**Model assets:** a model is a prepared package (manifest + immutable bytes, with
+source, license and attribution) listed in the scene's assets (`shot.json` →
+`assets` for the CLI); its id and part inventory are what `s.model` uses. Up to 16 published models per lesson; downloading
 does not grant reuse rights, so supply the license and attribution. Accepted
 GLBs: static triangle glTF 2.0 with embedded buffers/images (PNG/JPEG); no
 skins, morph targets, animations or external URIs; ≤ 32 MB, 200,000
@@ -1604,7 +1603,7 @@ surroundings, thermal motion, and choreographed approach, docking and assembly.
 export default scene({ mode: '3d', orbit: false }, s => {
   // Stage: cinematic look, crowd and thermal motion are defaults; keep them.
   const st = molecularStage(s, { camera: { target: [0, 2, 0], distance: 60, yaw: 0.35, pitch: 0.15 } });
-  // Real molecules: the asset id publish_model returned (representation "atoms").
+  // Real molecules: a prepared structure (structures/polymerase.aatm in shot.json assets → id 'polymerase').
   const pol = st.structure('polymerase', { asset: 'example-protein', color: Color.TEAL, position: [-14, 8, 0] });
   const dna = st.dna('dna', { basePairs: 60, segments: [{ from: 10, to: 50, state: 'single', fill: {} }] });
   st.label('DNA polymerase', { for: pol });              // one label at a time, beside its referent
@@ -1630,8 +1629,8 @@ export default scene({ mode: '3d', orbit: false }, s => {
 - Helpers (each returns a handle):
   - `st.structure(id, { asset, chains, colorBy, color, chainColors, position,
     rotation, sites: { name: { position, normal, up } } })` — a real structure
-    prepared with `publish_model` (`representation: 'atoms'`); use the returned
-    id as `asset` and its chain IDs.
+    prepared as an `.aatm` atoms file (listed in shot.json `assets`; the id is the
+    file name) — use that id as `asset` and its chain IDs (`s.atomsInfo(id)`).
   - `st.dna(id, { path, basePairs | length, sequence, segments: [{ from, to,
     state: 'paired' | 'open' | 'single' }], invasion: { from, to, path },
     topology: 'duplex' | 'junction', junction, representation: 'atoms' | 'rope',
@@ -1698,7 +1697,16 @@ export default scene({ mode: '3d', orbit: false }, s => {
     `{ at, radius, angle }`. `dna.debris({ key, count, color, life, speed,
     incoming })` — removed nucleotides fly off a trim front (or, `incoming`,
     free nucleotides arrive at a synthesis front). `carry(…, { side })` keeps a
-    large enzyme on one side of the strand. `invasion.loopDirection` arches the
+    large enzyme on one side of the strand (following the strand's bending,
+    not the helical twist). `carry(enzyme, { key, register: { chains } })`
+    places a structure as in its deposited protein–DNA complex while it rides
+    the front: `chains` are the asset's deposited DNA chains (e.g. EXO1, PDB
+    3QEB: `['A', 'B']`); their duplex lies on this DNA's duplex side of the
+    front with the end nearest the protein body (the working end) at the front,
+    the body toward `side` (default: where the enzyme is when the carry starts).
+    Atoms can still overlap the generated duplex (~0.4 nm: its groove phase
+    differs from the deposited one). Riders latch on over `settle` seconds
+    (default 1). `invasion.loopDirection` arches the
     displaced strand into an open D-loop.
   - `st.filament(id, { on: dna, from, to, … })` rides a dynamic rope (helix axis
     on its rest axis; protomers bend rigidly). `st.junctionArms(id, { holder,

@@ -32,6 +32,7 @@ class DependencyError extends Error {}
 interface Artifact { id: string; kind: string; mimeType: string; path: string; absolutePath: string; sha256: string; bytes: number; width?: number; height?: number; tiles?: { rectPx: [number, number, number, number]; time: number; frame?: number }[] }
 
 const sha = (b: string | Buffer | Uint8Array) => createHash('sha256').update(b).digest('hex');
+const slash = (p: string) => p.replace(/\\/g, '/');
 
 function parseArgs(argv: string[]) {
   const positional: string[] = [], flags: Record<string, string | true> = {};
@@ -169,11 +170,30 @@ async function run(command: string, positional: string[], flags: Record<string, 
         if (await stat(target).then(() => true, () => false)) throw new InputError(`${target} exists; choose an empty directory.`);
         await copyFile(join(from, f), target); written.push(target.replace(/\\/g, '/'));
       }
+      // shot.json: target bindings from the recipe (or placeholders that fail clearly), and asset paths that resolve.
+      const shotPath = join(dir, 'shot.json'), cfg = JSON.parse(await readFile(shotPath, 'utf8').catch(() => '{"schemaVersion":"animlib.shot/1"}'));
+      const meta = JSON.parse(await readFile(join(from, 'recipe.json'), 'utf8').catch(() => '{}')) as { bindings?: Record<string, { roles: Record<string, string>; events: Record<string, unknown> }> };
+      let binding: string | undefined;
       if (flags.target) {
-        const shot = join(dir, 'shot.json'), cfg = JSON.parse(await readFile(shot, 'utf8').catch(() => '{"schemaVersion":"animlib.shot/1"}'));
-        cfg.target = str(flags.target, 'target'); await writeFile(shot, JSON.stringify(cfg, null, 2) + '\n');
+        const id = str(flags.target, 'target')!, t = (await loadTargets(join(ROOT, 'targets'))).find(x => x.id === id);
+        if (!t) throw new InputError(`Unknown target ${id}; see \`animlib target list\`.`);
+        cfg.target = id;
+        const given = meta.bindings?.[id];
+        cfg.roles = given?.roles ?? Object.fromEntries(Object.entries(t.roles).map(([k, r]) => [k, `TODO: ${r.description}`]));
+        cfg.events = given?.events ?? Object.fromEntries(Object.keys(t.events).map(k => [k, [`mark:${k}-start`, `mark:${k}-end`]]));
+        binding = given ? 'from the recipe' : 'placeholders: bind every role to an element id or selection, and record each event with s.mark(name) in the scene';
       }
-      return { result: { recipe, files: written, next: `animlib compile ${join(dir, 'scene.js')} --config ${join(dir, 'shot.json')}` } };
+      const assets: { file: string; found: boolean }[] = [];
+      cfg.assets = await Promise.all((cfg.assets ?? []).map(async (a: string) => {
+        const name = basename(a), here = resolve(dir, a);
+        const candidates = [here, join(process.cwd(), 'structures', name), join(dir, 'structures', name), join(dir, '..', 'structures', name), join(process.cwd(), name)];
+        for (const c of candidates) if (await stat(c).then(() => true, () => false)) { assets.push({ file: slash(c), found: true }); return slash(relative(resolve(dir), c)); }
+        assets.push({ file: slash(here), found: false }); return a;
+      }));
+      await writeFile(shotPath, JSON.stringify(cfg, null, 2) + '\n');
+      const missing = assets.filter(a => !a.found);
+      return { result: { recipe, files: written, assets, ...(binding ? { binding } : {}),
+        next: missing.length ? `Prepare ${missing.map(m => basename(m.file)).join(', ')} (see the recipe's assets) and put them in ./structures, then fix "assets" in ${slash(shotPath)}.` : `animlib compile ${slash(join(dir, 'scene.js'))} --config ${slash(shotPath)}` } };
     }
     case 'compile': {
       const scene = await readScene(positional[0] ?? (await loadConfig(configPath)).scene), config = await loadConfig(configPath);
@@ -228,7 +248,7 @@ async function run(command: string, positional: string[], flags: Record<string, 
       const config = await loadConfig(configPath), scene = await readScene(positional[2] ?? config.scene);
       if (!configPath) throw new InputError('target check needs --config shot.json binding the target roles and events.');
       const wb = await bench(config), report = await compiled(wb, scene.source, config);
-      const bound = bindTarget(t, config, report.duration!);
+      const bound = bindTarget(t, config, report.duration!, report.marks ?? {});
       const results = await wb.check(scene.source, bound.map(b => b.assertion));
       const checks = bound.map((b, i) => shapeResult(b.id, b.assertion, results[i], b.required));
       const verdict = machineVerdict(bound.map((b, i) => ({ required: b.required, result: results[i] })));

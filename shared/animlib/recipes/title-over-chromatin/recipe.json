@@ -1,1 +1,31 @@
-{ "title": "Title over drifting chromatin", "kit": "molecular", "shows": ["st.chromatin with dynamic writhe at three depths", "haze via recede and crowd", "slow camera drift (st.camera.focus)", "screen-space title fade in / hold / out", "s.parallel lanes"], "targets": ["wehi-hr/01-title-chromatin"], "assets": [] }
+{
+  "title": "Title over drifting chromatin",
+  "kit": "molecular",
+  "shows": [
+    "st.chromatin with dynamic writhe at three depths",
+    "haze via recede and crowd",
+    "slow camera drift (st.camera.focus)",
+    "screen-space title fade in / hold / out",
+    "s.parallel lanes"
+  ],
+  "targets": [
+    "wehi-hr/01-title-chromatin"
+  ],
+  "assets": [],
+  "bindings": {
+    "wehi-hr/01-title-chromatin": {
+      "roles": {
+        "title": "title",
+        "fibre-near": "fibre-near",
+        "fibre-mid": "fibre-mid",
+        "fibre-far": "fibre-far"
+      },
+      "events": {
+        "title-hold": [
+          "mark:title-shown",
+          "mark:title-hiding"
+        ]
+      }
+    }
+  }
+}

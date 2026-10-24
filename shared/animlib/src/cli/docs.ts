@@ -44,7 +44,26 @@ export async function loadTopics(docsDir: string): Promise<Topic[]> {
   return topics;
 }
 
-export interface DocsResult { query?: string; topics: { id: string; title: string; source: string; hostOnly: boolean; chars: number; text: string; truncated: boolean }[]; more: { id: string; title: string }[]; index?: { id: string; title: string; source: string; hostOnly: boolean }[] }
+/**
+ * Passages of a section that mention any term: blocks split at blank lines and at top-level list items (code fences
+ * kept whole), each with the section heading first. Read the whole section with its id.
+ */
+function excerpt(body: string, terms: string[]): string | undefined {
+  const lines = body.split('\n'), heading = lines[0], blocks: string[] = [];
+  let current: string[] = [], fence = false;
+  const flush = () => { if (current.length) blocks.push(current.join('\n')); current = []; };
+  for (const line of lines.slice(1)) {
+    if (line.startsWith('```')) fence = !fence;
+    if (!fence && (line.trim() === '' || /^- /.test(line))) { flush(); if (line.trim() === '') continue; }
+    current.push(line);
+  }
+  flush();
+  // Prose and list items first; code examples (usually long) after them.
+  const hits = blocks.filter(b => terms.some(term => b.toLowerCase().includes(term))).sort((a, b) => Number(a.startsWith('```')) - Number(b.startsWith('```')));
+  if (!hits.length) return undefined;
+  return `${heading}\n(passages mentioning ${terms.join(' ')}; the whole section is \`animlib docs <id>\`)\n\n${hits.join('\n\n')}\n`;
+}
+export interface DocsResult { query?: string; topics: { id: string; title: string; source: string; hostOnly: boolean; chars: number; text: string; truncated: boolean; excerpt?: boolean }[]; more: { id: string; title: string }[]; index?: { id: string; title: string; source: string; hostOnly: boolean }[] }
 
 /**
  * No query: the index of topic ids and titles. A query: an exact id/number/slug match, else the topics ranked by
@@ -77,10 +96,14 @@ export function lookup(topics: Topic[], query: string | undefined, limit = 6000,
   }
   const out: DocsResult['topics'] = [];
   let budget = limit;
+  const terms = q.split(/\s+/).filter(Boolean);
   for (const t of ranked.slice(0, maxTopics)) {
     if (budget <= 0) break;
-    const text = t.body.length > budget ? t.body.slice(0, budget) : t.body;
-    out.push({ id: t.id, title: t.title, source: t.source, hostOnly: t.hostOnly, chars: t.body.length, text, truncated: text.length < t.body.length });
+    // A searched (not exact) long section returns its passages that mention the terms, under its heading.
+    const passages = !exact.length && t.body.length > 1500 ? excerpt(t.body, terms) : undefined;
+    const body = passages ?? t.body;
+    const text = body.length > budget ? body.slice(0, budget) : body;
+    out.push({ id: t.id, title: t.title, source: t.source, hostOnly: t.hostOnly, chars: t.body.length, text, truncated: text.length < body.length, ...(passages ? { excerpt: true } : {}) });
     budget -= text.length;
   }
   return { query, topics: out, more: ranked.slice(out.length, out.length + 12).map(t => ({ id: t.id, title: t.title })) };

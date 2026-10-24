@@ -142,7 +142,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
       progress: Record<string, number>; sites: Record<string, Site>; clearance: () => { center: KVec3; radius: number; shell?: number }[];
       api: MolecularHandle; dna?: { points: KVec3[]; mode: 'catmull-rom' | 'polyline'; count: number; phase: number; up?: KVec3; frames?: any;
         /** Fill / trim ranges (rank j at bp start + step·j) and the played progress tracks, for `front`. */
-        fills: { key: string; start: number; step: number; M: number }[]; log: { start: number; duration: number; ease: string; to: Record<string, number> }[] };
+        fills: { key: string; start: number; step: number; M: number; trim?: boolean }[]; log: { start: number; duration: number; ease: string; to: Record<string, number> }[] };
       filament?: { poses?: Pose[]; spec: AnyRecord; subunitRadius: number };
       thermal?: { amplitude: number; rotation: number; frequency: number; seed: number };
       /** Shares this element's rendered thermal jitter as one rigid body (domain parts of one structure). */
@@ -689,6 +689,47 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
           return handle;
         };
         /** Motion: `mover` rides the front of `key` through this play (an initial offset eases away), `offset` Å along its major-groove normal. */
+        /**
+         * Carry in register: the enzyme rides the front as in its deposited complex. Its deposited duplex (the
+         * asset's DNA chains, e.g. EXO1 3QEB chains A/B) lies on this DNA's duplex side of the front, with the duplex
+         * end nearest the protein body (where the enzyme works) at the front, and the body on `side` (world
+         * direction; default: where the enzyme is when the carry starts). Follows the strand's bending, not the
+         * helical twist; latches on over `settle` seconds.
+         */
+        const carryRegistered = (mover: Element, key: string, o: AnyRecord) => {
+          const info = (mover as Element & { structureInfo?: { asset: string; chains?: string[] } }).structureInfo;
+          if (!info || typeof s.atomsInfo !== 'function') throw new Error(`${el.id}.carry register needs a structure (st.structure) with an atoms asset`);
+          const wanted: string[] = Array.isArray(o.register?.chains) ? o.register.chains : [];
+          const all: AnyRecord[] = s.atomsInfo(info.asset).chains, nucleic = all.filter(c => c.axis);
+          const chains = wanted.map(id => nucleic.find(c => c.id === id));
+          if (!wanted.length || chains.some(c => !c)) throw new Error(`${el.id}.carry register needs { chains }: the deposited DNA chain ids of ${info.asset} (DNA/RNA chains: ${nucleic.map(c => c.id).join(', ') || 'none'})`);
+          const shown = all.filter(c => (info.chains ? info.chains.includes(c.id) : true) && !c.axis && c.center && c.atomCount > 0);
+          if (!shown.length) throw new Error(`${el.id}.carry register: no protein chains shown`);
+          const fill = el.dna!.fills.find(f => f.key === key)!;
+          const total = shown.reduce((n, c) => n + c.atomCount, 0), body = [0, 1, 2].map(i => shown.reduce((n, c) => n + c.center[i] * c.atomCount, 0) / total) as KVec3;
+          // Deposited duplex axis: the chains' centres and directions (antiparallel strands flipped to agree).
+          const d0 = kit.normalize(vec(chains[0]!.axis.direction, 'register axis'));
+          const dir = kit.normalize(chains.reduce<KVec3>((acc, c) => { const d = kit.normalize(vec(c!.axis.direction, 'register axis')); return kit.add(acc, kit.dot(d, d0) >= 0 ? d : kit.scale(d, -1)); }, [0, 0, 0] as KVec3), d0);
+          const centre = kit.scale(chains.reduce<KVec3>((acc, c) => kit.add(acc, vec(c!.axis.center, 'register centre')), [0, 0, 0] as KVec3), 1 / chains.length);
+          const half = Math.max(...chains.map(c => c!.axis.length)) / 2, towardBody = kit.dot(kit.sub(body, centre), dir) >= 0 ? 1 : -1;
+          const end = kit.add(centre, kit.scale(dir, half * towardBody)), inward = kit.scale(dir, -towardBody);
+          const perp = (v: KVec3, axis: KVec3) => kit.normalize(kit.sub(v, kit.scale(axis, kit.dot(v, axis))), kit.perpendicular(axis));
+          const frame = (x: KVec3, y: KVec3): KQuat => kit.qFromBasis(x, y, kit.cross(x, y));
+          const assetQ = frame(inward, perp(kit.sub(body, centre), inward));
+          // Duplex side of the front: ahead of a resection front (it moves into the duplex), behind a synthesis front.
+          const sign = fill.trim ? 1 : -1;
+          return motion(mover, (start, duration) => addSegment(mover, { start, duration, frame: null, make: from => {
+            const f0 = api.front(key, start), sideW = o.side !== undefined ? vec(o.side, `${el.id}.carry side`) : kit.sub(from.position, f0.position);
+            const target = (t: number): Pose => {
+              const f = api.front(key, t), win = kit.scale(kit.normalize(f.tangent, [1, 0, 0]), sign);
+              const q = kit.qMul(frame(win, perp(sideW, win)), kit.qConj(assetQ));
+              return { position: kit.sub(f.position, kit.qRotate(q, kit.scale(end, scale))), rotation: q };
+            };
+            const p0 = target(start), lag = kit.sub(from.position, p0.position), settleFor = Math.min(duration, o.settle ?? 1);
+            const settle = (u: number) => settleFor > 0 ? kit.smooth(Math.min(1, (u * duration) / settleFor)) : 1;
+            return u => { const p = target(start + u * duration), w = settle(u); return { position: kit.add(p.position, kit.scale(lag, 1 - w)), rotation: kit.qSlerp(from.rotation, p.rotation, w) }; };
+          } }));
+        };
         api.carry = (target: any, o: AnyRecord = {}) => {
           const mover = resolve(target), key = o.key ?? 'synthesis';
           api.front(key);
@@ -700,13 +741,21 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
             const tn = kit.normalize(f.tangent, [1, 0, 0]), dir = side ? kit.normalize(kit.sub(side, kit.scale(tn, kit.dot(side, tn))), f.normal) : f.normal;
             return kit.add(f.position, kit.scale(dir, o.offset * scale));
           };
+          if (o.register !== undefined) return carryRegistered(mover, key, o);
           return motion(mover, (start, duration) => addSegment(mover, { start, duration, frame: null, make: from => {
-            const lag = kit.sub(from.position, at(start));
-            if (!isRope(el)) return u => ({ position: kit.add(at(start + u * duration), kit.scale(lag, 1 - kit.smooth(u))), rotation: from.rotation });
-            // On a dynamic rope the rider keeps its orientation relative to the bending material at the front.
+            // The rider latches on over `settle` seconds (default min(1, duration)), not over the whole carry.
+            const lag = kit.sub(from.position, at(start)), settleFor = Math.min(duration, o.settle ?? 1);
+            const settle = (u: number) => settleFor > 0 ? kit.smooth(Math.min(1, (u * duration) / settleFor)) : 1;
+            if (!isRope(el)) return u => ({ position: kit.add(at(start + u * duration), kit.scale(lag, 1 - settle(u))), rotation: from.rotation });
+            // On a dynamic rope the rider keeps its orientation relative to the bending material at the front. With a
+            // fixed `side` it follows only the strand's bending (not the helical twist), so it does not spin in place.
+            if (side) {
+              const tangentAt = (t: number) => kit.normalize(api.front(key, t).tangent, [1, 0, 0]), t0 = tangentAt(start);
+              return u => { const t = start + u * duration; return { position: kit.add(at(t), kit.scale(lag, 1 - settle(u))), rotation: kit.qMul(ropeKit!.qBetween(t0, tangentAt(t)) as KQuat, from.rotation) }; };
+            }
             const frameRot = (t: number) => ropeFrame(el, api.front(key, t).basePair * RISE * scale, t).rotation;
             const rel = kit.qMul(kit.qConj(frameRot(start)), from.rotation);
-            return u => { const t = start + u * duration; return { position: kit.add(at(t), kit.scale(lag, 1 - kit.smooth(u))), rotation: kit.qMul(frameRot(t), rel) }; };
+            return u => { const t = start + u * duration; return { position: kit.add(at(t), kit.scale(lag, 1 - settle(u))), rotation: kit.qMul(frameRot(t), rel) }; };
           } }));
         };
       }
@@ -901,7 +950,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         if (count === undefined) count = points ? Math.max(1, Math.floor(kit.polyline(points, mode).length / RISE) + 1) : 24;
         if (!points) points = [[-(count - 1) * RISE / 2, 0, 0], [(count - 1) * RISE / 2, 0, 0]];
       }
-      const keys: string[] = [], fills: { key: string; start: number; step: number; M: number }[] = [];
+      const keys: string[] = [], fills: { key: string; start: number; step: number; M: number; trim?: boolean }[] = [];
       for (const seg of params.segments ?? []) {
         if (seg.state === 'open') keys.push(seg.progress ?? 'opening');
         const dyn = seg.state === 'single' ? seg.fill ?? seg.trim : undefined;
@@ -909,7 +958,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
         // Mirrors the generator: the removed strand changes from its 5' end unless `from` says otherwise.
         const key = dyn.progress ?? (seg.fill ? 'synthesis' : 'resection'), a = Math.max(0, seg.from), b = Math.min((count ?? 1) - 1, seg.to);
         const fromStart = (dyn.from ?? ((seg.keep ?? 1) === 1 ? 'end' : 'start')) === 'start';
-        keys.push(key); if (a <= b) fills.push({ key, start: fromStart ? a : b, step: fromStart ? 1 : -1, M: b - a + 1 });
+        keys.push(key); if (a <= b) fills.push({ key, start: fromStart ? a : b, step: fromStart ? 1 : -1, M: b - a + 1, ...(seg.fill ? {} : { trim: true }) });
       }
       if (params.invasion) keys.push('invasion');
       const invFill = params.invasion?.fill;
@@ -971,7 +1020,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
      * onto the rope solved per frame. `path` is the target shape (Å, element frame) the rope relaxes toward;
      * `dynamic: { flexibility: 'duplex' | 'single', step, stiffness, iterations, writhe, holds, avoid }`.
      */
-    const dynamicDna = (id: string, o: AnyRecord, params: AnyRecord, keys: string[], fills: { key: string; start: number; step: number; M: number }[], progress: Record<string, number>, N: number, points: KVec3[], mode: 'catmull-rom' | 'polyline') => {
+    const dynamicDna = (id: string, o: AnyRecord, params: AnyRecord, keys: string[], fills: { key: string; start: number; step: number; M: number; trim?: boolean }[], progress: Record<string, number>, N: number, points: KVec3[], mode: 'catmull-rom' | 'polyline') => {
       if (!ropeKit) throw new Error('dynamic DNA needs the rope kit');
       const fibre = params.topology === 'chromatin';
       if (!fibre && (params.topology ?? 'duplex') !== 'duplex') throw new Error(`dna(${id}) dynamic supports duplex and chromatin topology`);

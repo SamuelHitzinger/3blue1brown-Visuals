@@ -8,7 +8,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { validateAssertion } from '../verify/assertions.js';
 import type { Assertion, AssertionResult } from '../verify/assertions.js';
-import { InputError } from './config.js';
+import { InputError, resolveEventTime } from './config.js';
 import type { ShotConfig } from './config.js';
 
 export interface TargetRequirement { id: string; required: boolean; why?: string; assertion: Record<string, unknown> }
@@ -78,15 +78,26 @@ export async function loadTargets(root: string): Promise<Target[]> {
 }
 
 /** Binds a target's assertion templates to a scene's roles and events; every problem is an input error. */
-export function bindTarget(t: Target, config: ShotConfig, duration: number): { id: string; required: boolean; why?: string; assertion: Assertion }[] {
+export function bindTarget(t: Target, config: ShotConfig, duration: number, marks: Record<string, number> = {}): { id: string; required: boolean; why?: string; assertion: Assertion }[] {
   const problems: string[] = [];
-  for (const role of Object.keys(t.roles)) if (!config.roles[role]) problems.push(`role "${role}" (${t.roles[role].description}) is not bound in shot.json roles`);
+  for (const role of Object.keys(t.roles)) {
+    const bound = config.roles[role];
+    if (!bound) problems.push(`role "${role}" (${t.roles[role].description}) is not bound in shot.json roles`);
+    else if (/^TODO:/.test(bound)) problems.push(`role "${role}" (${t.roles[role].description}) is still a placeholder ("${bound}")`);
+  }
+  // Event spans resolved to seconds (marks recorded by the scene with s.mark, "end", or numbers).
+  const spans: Record<string, [number, number]> = {};
   for (const [id, e] of Object.entries(t.events)) {
-    const span = config.events[id];
-    if (!span) { problems.push(`event "${id}" (${e.description}) is not bound in shot.json events`); continue; }
+    const raw = config.events[id];
+    if (!raw) { problems.push(`event "${id}" (${e.description}) is not bound in shot.json events`); continue; }
+    const r = raw.map(v => resolveEventTime(v, marks, duration));
+    if (r.some(v => v === undefined)) { problems.push(`event "${id}" refers to ${raw.filter((_, i) => r[i] === undefined).join(', ')}, which the scene does not define (marks: ${Object.keys(marks).join(', ') || 'none — record one with s.mark(name)'})`); continue; }
+    const span = r as [number, number];
+    if (!(span[1] > span[0])) { problems.push(`event "${id}" resolves to [${span[0].toFixed(2)}, ${span[1].toFixed(2)}] s, which is empty`); continue; }
+    spans[id] = span;
     if (span[0] < 0 || span[1] > duration + 1e-6) problems.push(`event "${id}" [${span[0]}, ${span[1]}] lies outside the scene (0–${duration.toFixed(2)} s)`);
     if (e.minSeconds !== undefined && span[1] - span[0] < e.minSeconds - 1e-6) problems.push(`event "${id}" lasts ${(span[1] - span[0]).toFixed(2)} s; the target needs at least ${e.minSeconds} s`);
-    if (e.after && config.events[e.after] && span[0] < config.events[e.after][0]) problems.push(`event "${id}" must start after "${e.after}"`);
+    if (e.after && spans[e.after] && span[0] < spans[e.after][0]) problems.push(`event "${id}" must start after "${e.after}"`);
   }
   if (t.duration && (duration < t.duration[0] - 1e-6 || duration > t.duration[1] + 1e-6)) problems.push(`scene lasts ${duration.toFixed(2)} s; the target asks for ${t.duration[0]}–${t.duration[1]} s`);
   if (problems.length) throw new InputError(`Target ${t.id} cannot be checked:\n- ${problems.join('\n- ')}`);
@@ -95,7 +106,7 @@ export function bindTarget(t: Target, config: ShotConfig, duration: number): { i
       if (v === '$whole') return [0, duration];
       const m = /^\$(role|event):(.+)$/.exec(v);
       if (!m) return v;
-      if (m[1] === 'event') return config.events[m[2]];
+      if (m[1] === 'event') return spans[m[2]];
       const [role, sel] = m[2].split('@'), bound = config.roles[role];
       return sel ? `${bound.split('@')[0]}@${sel}` : bound;
     }

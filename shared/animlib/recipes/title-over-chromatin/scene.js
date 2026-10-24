@@ -23,6 +23,7 @@ export default scene({ mode: '3d', orbit: false }, s => {
   // The camera drifts slowly (a few tens of Å) for the whole shot while the title fades in, holds, and fades out.
   s.parallel(
     () => st.play(st.camera.focus([40, 10, 0], { distance: 240, yaw: 0.05, pitch: 0.06 }), { duration: 6, ease: 'linear' }),
-    () => { st.wait(0.8); st.play(title.fadeIn(), { duration: 0.8 }); st.wait(2.6); st.play(title.fadeOut(), { duration: 0.8 }); st.wait(1); },
+    // s.mark names moments, so shot.json can bind target events to them and stay right when the timing changes.
+    () => { st.wait(0.8); st.play(title.fadeIn(), { duration: 0.8 }); s.mark('title-shown'); st.wait(2.6); s.mark('title-hiding'); st.play(title.fadeOut(), { duration: 0.8 }); st.wait(1); },
   );
 });

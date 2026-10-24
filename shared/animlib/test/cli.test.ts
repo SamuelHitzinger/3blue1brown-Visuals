@@ -50,6 +50,12 @@ describe('targets', () => {
     const bound = bindTarget(t, ok, 6);
     expect(bound.find(b => b.id === 'fibres-present')!.assertion).toMatchObject({ ids: ['a', 'b', 'c'], during: [0, 6] });
     expect(() => bindTarget(t, ok, 12)).toThrow(/asks for 4–8 s/);
+    // Events by marks: resolved against the scene's marks; unknown marks and placeholders are input errors.
+    const marked = validateConfig({ schemaVersion: 'animlib.shot/1', roles: { title: 't', 'fibre-near': 'a', 'fibre-mid': 'b', 'fibre-far': 'c' }, events: { 'title-hold': ['mark:shown', 'mark:shown+2.5'] } });
+    expect(bindTarget(t, marked, 6, { shown: 1 }).find(b => b.id === 'title-on-screen')!.assertion.during).toEqual([1, 3.5]);
+    expect(() => bindTarget(t, marked, 6, { other: 1 })).toThrow(/refers to mark:shown.*marks: other/);
+    const todo = validateConfig({ schemaVersion: 'animlib.shot/1', roles: { title: 'TODO: the title text element', 'fibre-near': 'a', 'fibre-mid': 'b', 'fibre-far': 'c' }, events: { 'title-hold': [1, 4] } });
+    expect(() => bindTarget(t, todo, 6)).toThrow(/role "title".*still a placeholder/);
     expect(() => validateTarget({ ...t, machineRequirements: [{ id: 'x', required: true, assertion: { kind: 'exists', ids: ['$role:ghost'], during: [0, 1] } }] }, 'x')).toThrow(/unknown role ghost/);
   });
   it('failure outranks unknown; optional requirements never decide', () => {
@@ -72,12 +78,15 @@ describe('unknown API names', () => {
 describe('recipes', () => {
   it('the title recipe compiles and passes its target machine checks', async () => {
     const dir = join(ROOT, 'recipes', 'title-over-chromatin');
-    const source = await readFile(join(dir, 'scene.js'), 'utf8'), config = validateConfig(JSON.parse(await readFile(join(dir, 'shot.json'), 'utf8')), join(dir, 'shot.json'));
+    // shot.json as `animlib new --target` writes it: the recipe's own bindings for the target (events by s.mark).
+    const meta = JSON.parse(await readFile(join(dir, 'recipe.json'), 'utf8'));
+    const source = await readFile(join(dir, 'scene.js'), 'utf8'), config = validateConfig({ ...JSON.parse(await readFile(join(dir, 'shot.json'), 'utf8')), ...meta.bindings['wehi-hr/01-title-chromatin'] }, join(dir, 'shot.json'));
     const wb = new Workbench(undefined, { width: config.viewport[0], height: config.viewport[1] }, { seed: config.input.seed });
     const report = await wb.compile(source);
     expect(report.ok).toBe(true);
     const t = (await loadTargets(join(ROOT, 'targets'))).find(x => x.id === 'wehi-hr/01-title-chromatin')!;
-    const bound = bindTarget(t, config, report.duration!);
+    expect(Object.keys(report.marks!)).toEqual(expect.arrayContaining(['title-shown', 'title-hiding']));
+    const bound = bindTarget(t, config, report.duration!, report.marks);
     const results = await wb.check(source, bound.map(b => b.assertion));
     expect(machineVerdict(bound.map((b, i) => ({ required: b.required, result: results[i] })))).toBe('pass');
   }, 120_000);
