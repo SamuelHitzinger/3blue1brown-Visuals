@@ -142,6 +142,13 @@ export function buildCues(
         }
       }
 
+      // Never strand one or two words of a beat on a cue of their own: split the rest in balanced halves instead.
+      const rest = words.length - j;
+      if (rest > 0 && rest < 3) {
+        const k = i + Math.ceil((words.length - i) / 2);
+        if (k > i && k < j && wrapTwoLines(tokens.slice(k)) !== null) j = k;
+      }
+
       const lines = wrapTwoLines(tokens.slice(i, j)) ?? [tokens.slice(i, j).join(' ')];
       cues.push({
         start: words[i]!.start,

@@ -1618,7 +1618,7 @@ export default scene({ mode: '3d', orbit: false }, s => {
   st.label('DNA polymerase', { for: pol });              // one label at a time, beside its referent
   st.play([pol.moveTo(dna.front().position), st.camera.focus(dna.front().position, { distance: 30 })], { duration: 2 });
   st.play([dna.fill(1), dna.carry(pol, { offset: 18 })], { duration: 6, ease: 'linear' });
-  st.wait(10 - st.now());                                // real scenes: __narration.durationSec - st.now()
+  st.wait(10 - st.now());                                // narrated scenes: st.wait(__narration.duration - st.now())
 });
 ```
 

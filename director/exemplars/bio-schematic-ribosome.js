@@ -57,6 +57,8 @@ export default scene({ mode: '2d', look: 'schematic' }, s => {
   s.mark('ribosome');
   s.play([ribosome.animate({ opacity: 1 }), riboLabel.fadeIn()], { duration: 1.0 });
   s.wait(0.8);
+  // Named, then retired: the incoming tRNAs pass where the label stood.
+  s.play(riboLabel.fadeOut(), { duration: 0.4 });
   // The initiator tRNA sits in the P site, its anticodon on AUG.
   s.mark('initiator');
   arrive(t1, 1.2);

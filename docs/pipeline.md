@@ -47,7 +47,7 @@ Every finding was reproduced against the code before it was fixed (commit `070de
 | Captions split `3.14` and `1,000` | Number separators stay inside the token |
 | Predecessor identity hashed the source without its narration | Hashes the source as evaluated |
 | A best-effort scene that missed its review was reused forever | Retried |
-| Burned captions could cover labels | Captions mode: `safeArea` keeps labels above the bottom 17% |
+| Burned captions could cover labels | Captions mode: `safeArea` keeps labels above the bottom 18% |
 | `FILM_DEBUG` printed raw provider errors | Redacted (keys, tokens, e-mail, query strings) |
 | Look check matched source text (comments) | Reads the compiled scene's declared look |
 | Infeasible lengths accepted | 480 s narrated / 600 s silent |
@@ -55,6 +55,27 @@ Every finding was reproduced against the code before it was fixed (commit `070de
 The critic was too lenient on framing (pivots cropped, half the frame empty, still scored 4). It now receives the
 host's composition samples as binding evidence: camera 4 is rejected over measured framing problems, and
 persistent ones need a finding (commit `0173929a`).
+
+### Second round: Neon and Opus code reviews, Neon full-playback review
+
+Neon and Opus confirmed most of the round above independently. What they added, and what changed:
+
+- **Narration cut by a short scene** (both): the compile tolerance let a narrated scene end up to 5% early, and
+  the clip length came from the video, so the last words were dropped. A narrated scene now fails compile if it
+  ends before its narration; the clip is never shorter than its audio (last frame held); cues past a clip's end
+  are dropped.
+- **`__narration.word` with curly apostrophes, numbers; `at('constructor')`** — fixed in the prelude.
+- **ElevenLabs `normalized_alignment`** was preferred over `alignment` (the original text), so subtitles showed
+  "two hundred five" for "205". `alignment` first; beat cache version 2.
+- **Exemplars failed the host checks at 1080p** (ribosome label overlap, math readout too small and outside the
+  margin): fixed, and `test/exemplars.test.ts` keeps them passing.
+- Subtitles published only after the encode succeeds; superseded subtitles tracked; title card sized to fit and
+  without a question that points at a picture; a skipped title no longer forces a fade; `fileURLToPath`; damaged
+  cache entries are re-synthesised; prompts state the real sampling rates and `legible` samples transitions.
+- **Playback review** (scores 2–4; correctness 4/4 in all three films): captions band raised to 18% and no cue of
+  one or two stranded words; planner, author, editor and critic rules for same-stage cuts (no dip), referenced
+  parts ≥ ~45 px at 1080p (illustrative enlargement when true scale is too small), containers with drawn openings,
+  coloured terms only while their referent is on screen, moving parts never sweeping through labels.
 
 ### Proof films
 

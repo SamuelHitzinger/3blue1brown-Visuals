@@ -22,7 +22,7 @@ export interface BeatTiming {
 
 /** Beat ids: a letter, then letters or digits (no hyphens, so "b2-1" always means one second before b2). */
 /** Captions mode burns up to two subtitle lines into the bottom of the frame (fraction of its height): labels stay above. */
-export const CAPTION_BAND = 0.17;
+export const CAPTION_BAND = 0.18;
 export const BEAT_ID = /^[a-z][a-z0-9]{0,15}$/;
 /** The one anchor grammar: validation, resolution and the sandbox prelude all use this source. */
 const ANCHOR_SOURCE = String.raw`^(?:(start|end)|([a-z][a-z0-9]{0,15})(\.end)?)\s*(?:([+-])\s*(\d+(?:\.\d+)?))?$`;
@@ -82,12 +82,12 @@ export function narrationPrelude(beats: BeatTiming[], duration: number): string 
   if (!beats.length) return '';
   const r = (t: number) => Math.round(t * 1000) / 1000;
   const data = { duration: r(duration), beats: beats.map(b => ({ id: b.id, say: b.say, start: r(b.start), speechEnd: r(b.speechEnd), end: r(b.end), words: b.words.map(w => [w.text, r(w.start), r(w.end)]) })) };
-  return `const __narration = (() => { const d = ${JSON.stringify(data)}; const byId = Object.fromEntries(d.beats.map(b => [b.id, b])); `
-    + `const norm = w => String(w).toLowerCase().replace(/[^\\p{L}\\p{N}'-]+/gu, ''); `
+  return `const __narration = (() => { const d = ${JSON.stringify(data)}; const byId = new Map(d.beats.map(b => [b.id, b])); `
+    + `const norm = w => String(w).toLowerCase().replace(/[’‘]/g, "'").replace(/^[^\\p{L}\\p{N}]+|[^\\p{L}\\p{N}\\p{M}]+$/gu, '').replace(/[^\\p{L}\\p{N}\\p{M}'.,-]+/gu, ''); `
     + `const at = ref => { if (typeof ref === 'number') return ref; const m = new RegExp(${JSON.stringify(ANCHOR_SOURCE)}).exec(String(ref).trim()); if (!m) throw new Error('__narration.at: bad anchor ' + ref); `
-    + `let t; if (m[1] === 'start') t = 0; else if (m[1] === 'end') t = d.duration; else { const b = byId[m[2]]; if (!b) throw new Error('__narration.at: no beat ' + m[2]); t = m[3] ? b.speechEnd : b.start; } `
+    + `let t; if (m[1] === 'start') t = 0; else if (m[1] === 'end') t = d.duration; else { const b = byId.get(m[2]); if (!b) throw new Error('__narration.at: no beat ' + m[2]); t = m[3] ? b.speechEnd : b.start; } `
     + `return m[4] ? t + (m[4] === '-' ? -1 : 1) * Number(m[5]) : t; }; `
-    + `const word = (beat, w) => { const b = byId[beat]; if (!b) throw new Error('__narration.word: no beat ' + beat); const x = b.words.find(v => norm(v[0]) === norm(w)); if (!x) throw new Error('__narration.word: "' + w + '" is not spoken in ' + beat); return x[1]; }; `
+    + `const word = (beat, w) => { const b = byId.get(beat); if (!b) throw new Error('__narration.word: no beat ' + beat); const x = b.words.find(v => norm(v[0]) === norm(w)); if (!x) throw new Error('__narration.word: "' + w + '" is not spoken in ' + beat); return x[1]; }; `
     + `return Object.freeze({ duration: d.duration, beats: Object.freeze(d.beats.map(b => Object.freeze({ id: b.id, say: b.say, start: b.start, speechEnd: b.speechEnd, end: b.end }))), at, word }); })(); `;
 }
 

@@ -9,7 +9,7 @@ describes a finite timeline; every frame is a pure function of time.
 - Hit the planned duration (end with `s.wait(...)` to fill the remaining time).
 - Implement the planned events at the planned times, overlapping where the plan overlaps them.
 - The planned assertions plus the host's label checks (glyph size, safe margins, no overlapping labels) are
-  sampled about 30 times per second; `check` runs them. You cannot submit a candidate with failing assertions.
+  sampled (motion assertions about 30 times per second, label checks 8–10 times per second plus the start, middle and end of every transition); `check` runs them. You cannot submit a candidate with failing assertions.
   If an assertion is impossible as written, use `dispute` with the reason, then satisfy the rest; the reviewer
   decides.
 
@@ -52,6 +52,13 @@ and labels (colour LaTeX terms to match the objects they describe). Prefer the p
   swing or path, not just the start). The subject group spans at least about 60% of the frame's width or height;
   if the subject is naturally compact, use the free side for the equation or readout band rather than leaving it
   empty. The `look` result reports the measured span and any entity at the edge or off-screen: fix those first.
+- **Visible at delivery size.** Every part the narration refers to (a vector component, an angle wedge, a gap,
+  a bracket) is at least ~45 px at 1080p; if the plan's true scale is smaller, exaggerate it in an inset or at an
+  illustrative angle and say so with a label. Moving parts never sweep through labels or leader lines: move or
+  dim the label first.
+- **Solid outlines are walls.** Actors enter and leave a container (ribosome, cell, chamber) through a drawn
+  opening — a channel, pore, tunnel or cut-away side — never through its outline. A coloured equation term keeps
+  its coloured referent on screen while it is shown.
   `s.camera.follow([handles], { margin })` keeps chosen elements framed while they move; molecular stages use
   `st.camera.focus`.
 - **Truth.** Use the plan's numbers and equations exactly. Do not invent API: if unsure, call `docs`. Check that

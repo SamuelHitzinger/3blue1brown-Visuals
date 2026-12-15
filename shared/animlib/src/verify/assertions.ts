@@ -561,7 +561,7 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
           let unmeasured = '';
           // With `ids`, those labels themselves must be visible text throughout — a missing title is not "legible".
           const named = a.ids ? new Set(a.ids) : undefined;
-          for (const t of times(a.during, sampler.duration, 8)) {
+          for (const t of transitionTimes(a.during, sampler.duration, 8, sampler.scene)) {
             const f = frameAt(t), space = new SpatialFrame(f);
             const effOpacity = (id: string) => space.chain(id).reduce((p, x) => p * x.opacity, 1);
             for (const id of named ?? []) {

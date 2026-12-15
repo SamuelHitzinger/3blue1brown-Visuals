@@ -18,7 +18,10 @@ export class SceneBench {
   full(source: string) { return withNarration(source, this.scene); }
   /** The look a kit renders in must be the one the scene declares (fades and backgrounds assume it), read from the compiled scene. */
   async compile(source: string, expected?: { ids?: string[]; duration?: number }) {
-    const report = await this.bench.compile(this.full(source), expected);
+    let report = await this.bench.compile(this.full(source), expected);
+    // A narrated scene may not end before its narration: the clip would cut the last words.
+    if (report.ok && this.scene.beats.length && report.duration! < this.scene.duration - 0.02)
+      report = { ...report, warnings: [...report.warnings, `The scene ends at ${report.duration!.toFixed(2)} s but its narration runs to ${this.scene.duration.toFixed(2)} s: end with s.wait to __narration.at('end') so the last words are not cut.`] };
     if (!report.ok || !this.scene.kit || lookFor(this.scene.kit) !== 'schematic') return report; // molecular stages set the cinematic look themselves
     const want = lookFor(this.scene.kit), got = report.look;
     return got === want ? report : { ...report, warnings: [...report.warnings, `Declare look: '${want}' in the scene options (kit ${this.scene.kit}${got ? `, not '${got}'` : ''}).`] };

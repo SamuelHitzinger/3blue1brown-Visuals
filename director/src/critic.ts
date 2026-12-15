@@ -141,7 +141,7 @@ export async function reviewScene(input: { llm: Llm; bench: SceneBench; plan: Fi
     `Film: "${input.plan.title}" — question: ${input.plan.question} Answer shown on screen: ${input.plan.answer}`,
     `Claims the film makes (with their basis; judge whether the scene shows them correctly):\n${input.plan.claims.map(c => `- ${c.id}: ${c.text} (basis: ${c.basis})`).join('\n')}`,
     `Scene plan:\n${JSON.stringify(scene, null, 1)}`,
-    `Host assertion evidence (each assertion sampled about 30 times per second over its interval; textClear 4 per second; geometric proxies, not proof of molecular contact or identity):\n${evidenceText(input.checks, disputes)}`,
+    `Host assertion evidence (motion assertions about 30 times per second, label checks 8–10 times per second plus the start, middle and end of every transition; geometric proxies, not proof of molecular contact or identity):\n${evidenceText(input.checks, disputes)}`,
     composition ? `Measured composition of the planned entities at the sheet times (frame fractions):\n${composition}` : '',
     continuity ? `Previous scene "${input.previous!.scene.id}" ended: ${input.previous!.scene.endState}\nMeasured continuity at the boundary (${scene.transition}; ids shared with the previous scene's last frame):\n${continuity}\nJudge continuity against the plan's continuity statement: ${scene.continuity}` : '',
     disputes.length ? `Author disputes — rule on each in "rulings" ("upheld" only if the assertion is inappropriate as written AND its purpose is visibly met on screen):\n${disputes.map(d => `#${d.index}: ${d.reason}`).join('\n')}` : '',

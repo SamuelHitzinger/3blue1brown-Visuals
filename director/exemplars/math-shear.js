@@ -21,10 +21,11 @@ export default scene({ mode: '2d', look: 'schematic' }, s => {
   const e2 = s.latex('e2-label', { tex: String.raw`\hat{\jmath}`, position: [-0.35, 0.6], fontSize: 0.45, fill: Color.RED });
   // The ĵ label rides the sheared tip of e2: bound to the same k(t).
   s.bind(e2, [s.time], t => ({ position: [k(t) - 0.35, 0.6, 0] }));
-  // A readout that must survive camera moves lives in screen space (CSS px), pinned to a safe corner.
+  // A readout that must survive camera moves lives in screen space (1080p px), pinned inside the 4% safe margin
+  // and large enough to read (glyph height ≥ 2.8% of the frame: ≥ ~32 px).
   const det = s.latex('det', { tex: String.raw`\det\begin{bmatrix}1 & \animnum{k}\\0 & 1\end{bmatrix} = 1`, numbers: { k: 0 }, numberFormat: { decimals: 2, digits: 1 },
-    space: 'screen', fontSize: 30 });
-  s.pin(det, 'upLeft', { margin: 40 });
+    space: 'screen', fontSize: 40 });
+  s.pin(det, 'upLeft', { margin: 100 });
   s.play([e1.fadeIn(), e2.fadeIn(), det.fadeIn()], { duration: 0.8 });
   s.play(det.countTo({ k: 1 }), { duration: 3.2 });
   s.wait(2.5);

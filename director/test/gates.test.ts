@@ -181,3 +181,48 @@ describe('look check reads the compiled scene', () => {
     void withNarration;
   });
 });
+
+describe('second review round (Neon, Opus, playback)', () => {
+  const words = (id: string, say: string, start: number, step = 0.4) => say.split(' ').map((w, i) => ({ id: `${id}.w${i}`, text: w, start: start + i * step, end: start + (i + 1) * step - 0.05 }));
+  const beats: BeatTiming[] = [{ id: 'b1', say: 'Don’t forget 3.14, Newton’s value.', start: 0.8, speechEnd: 2.8, end: 3.2, words: words('b1', 'Don’t forget 3.14, Newton’s value.', 0.8) }];
+  const at = new Function(`${narrationPrelude(beats, 4.4)}; return __narration;`)() as { word: (b: string, w: string) => number; at: (v: string) => number };
+
+  it('word() matches curly and straight apostrophes and whole numbers; beat lookup ignores Object.prototype', () => {
+    expect(at.word('b1', "don't")).toBeCloseTo(0.8, 6);
+    expect(at.word('b1', "Newton's")).toBeCloseTo(0.8 + 3 * 0.4, 6);
+    expect(at.word('b1', '3.14')).toBeCloseTo(0.8 + 2 * 0.4, 6);
+    expect(() => at.at('constructor')).toThrow(/no beat/);
+    expect(() => at.word('toString', 'x')).toThrow(/no beat/);
+  });
+
+  it('a narrated scene that ends before its narration does not pass compile', async () => {
+    const bench = new SceneBench(new Workbench(undefined), { beats, duration: 4.4, kit: 'math' });
+    const short = await bench.compile(`export default scene({ mode: '2d', look: 'schematic' }, s => { s.circle('c', { radius: 1 }); s.wait(3); });`);
+    expect(short.warnings.join(' ')).toMatch(/narration runs to 4\.40 s/);
+    const full = await bench.compile(`export default scene({ mode: '2d', look: 'schematic' }, s => { s.circle('c', { radius: 1 }); s.wait(__narration.at('end')); });`);
+    expect(full.warnings).toEqual([]);
+  });
+
+  it('captions never strand one or two words of a beat on their own cue', async () => {
+    const say = 'The heavier swing takes a few milliseconds longer than the gentle one, and that tiny gap grows only slowly, a little longer.';
+    const audio = await narrateScene({ sceneId: 's', beats: [{ id: 'b1', say, pauseAfter: 0 }], leadIn: 0.5, tail: 0.5, mode: 'captions', cacheDir: tmpdir(), outDir: tmpdir() });
+    expect(audio.captions.length).toBeGreaterThan(1);
+    for (const c of audio.captions) expect(c.text.split(/\s+/).length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('the title card leaves out a question that points at a picture and fits long titles', async () => {
+    const { titleCard } = await import('../src/film.ts');
+    expect(titleCard({ title: 'Sine', question: 'Here, how fast does the height change?' })).not.toContain('question');
+    expect(titleCard({ title: 'Sine', question: 'How fast does the height change?' })).toContain("s.text('question'");
+    const long = titleCard({ title: 'A'.repeat(100), question: '' });
+    expect(Number(/fontSize: (\d+)/.exec(long)![1])).toBeLessThan(72);
+  });
+
+  it('a failed encode leaves no subtitle file under its published name', async () => {
+    const { assemble } = await import('../src/film.ts');
+    const out = await mkdtemp(join(tmpdir(), 'srt-'));
+    await expect(assemble([{ path: join(out, 'missing.mp4'), frames: 10, fadeIn: false, background: '0x0D1117', cues: [{ start: 0, end: 0.5, text: 'hello there friend' }] }],
+      join(out, 'film.mp4'), { ffmpeg: process.env.FFMPEG ?? 'ffmpeg', fps: 10, narration: 'captions', subtitles: join(out, 'film.srt'), work: out })).rejects.toThrow();
+    expect(await readdir(out)).toEqual([]);
+  });
+});

@@ -264,7 +264,7 @@ describe('narrateScene (voice mode)', () => {
           voiceId: TEST_VOICE,
           modelId: 'eleven_multilingual_v2',
           settings: { stability: 0.5, similarity_boost: 0.75, style: 0.2, use_speaker_boost: true, speed: 1.0 },
-          version: 1,
+          version: 2,
         }),
       )
       .digest('hex');

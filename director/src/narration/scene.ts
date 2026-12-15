@@ -8,7 +8,7 @@ import { settingsFromEnv } from './env.ts';
 import { NarrationError } from './types.ts';
 import type { Alignment, Beat, BeatTime, NarrateSceneInput, SceneAudio, SpeechSettings, WordTime } from './types.ts';
 
-const CACHE_VERSION = 1 as const;
+const CACHE_VERSION = 2 as const; // 2: alignment of the original text, not the normalized one
 
 function validateInput(input: NarrateSceneInput): void {
   if (typeof input.sceneId !== 'string' || !input.sceneId.trim()) {
@@ -78,6 +78,8 @@ async function readCachedBeat(cacheDir: string, key: string): Promise<{ pcm: Uin
     return { pcm, alignment };
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined;
+    // A damaged cache entry (truncated write, bad alignment) is treated as a miss and replaced.
+    if (error instanceof SyntaxError || (error instanceof NarrationError && error.code === 'ALIGNMENT_INVALID')) return undefined;
     throw error;
   }
 }

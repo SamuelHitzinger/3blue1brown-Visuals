@@ -50,7 +50,7 @@ topic ─► plan: script beats + visual plan ─► editor (≤ 3 revisions, fa
    `edit`, `check`, `look`, `docs`, `dispute`, `submit`. Submission is gated: it compiles, creates every planned
    entity, hits the duration, declares its kit's look, and passes every undisputed assertion — the plan's plus the
    host's on every scene, measured at the delivery size: glyph height (`legible`), 4% safe margins (`safeArea`; in
-   captions mode labels also stay above the bottom 17% caption band), no overlapping
+   captions mode labels also stay above the bottom 18% caption band), no overlapping
    labels including mid-fade (`textClear`), no expression drawn over a visible one (`noOverprint`), state kept
    across cuts (`cutHolds`).
 6. **Review** (`critic.ts`). A separate session judges gate-passing candidates from 2×640 px frames with the words

@@ -20,7 +20,8 @@ it). Knowing a formula is not understanding it. Put the learner model in `audien
 - **Name the parts first.** Introduce and label the components of a mechanism before it runs, so the process
   gets the viewer's full attention.
 - **One specific question** the setting makes natural (a prediction, comparison or estimate). Answer it when
-  the answer is earned; that answer is the film's `answer`.
+  the answer is earned; that answer is the film's `answer`. The `question` is shown alone on the title card before
+  any picture, so it must stand alone: no "here", "this" or "these" pointing at something not yet shown.
 - **One causal thread.** Each beat adds one idea and one new demand; each result motivates the next step.
 - **Concrete before abstract**: example → need → idea → name → symbol → formula, skipping stages that add
   nothing. Define symbols through the example and read results back in plain words.
@@ -69,7 +70,15 @@ the scene author designs the exact shapes and moves.
   detached copy. Nothing important within 5% of the frame edge. At most ~3 simultaneously important changes.
 - **Continuity**: a scene is one continuously evaluated system; several camera shots inside a scene show the
   same process from different framings. Between scenes say exactly what carries over; never reset what the
-  previous scene established. Objects keep their id, meaning and colour across scenes.
+  previous scene established. Objects keep their id, meaning and colour across scenes. A scene that continues on
+  the same stage (same diagram, same apparatus) uses `transition: 'cut'`; `fade` is for a change of setting.
+- **Visible at delivery size**: every part the narration refers to — a vector component, an angle, a gap — must
+  be at least ~45 px at 1080p. When the true scale is too small to see (a 6° force triangle, a 4 ms difference),
+  derive the relation at a larger illustrative angle or in a zoomed inset, then say that the small case follows.
+- **Containers have openings**: a structure drawn as a solid outline (a ribosome, a cell, a chamber) gets the
+  channels, pores or cut-away sides its actors enter and leave through; nothing passes through a solid wall.
+- **Colour keeps its referent**: a term coloured to match a diagram element is only shown while that element is
+  on screen (or bring it back for the summary).
 - **Self-consistency**: compute times from the plan's own numbers (periods, distances ÷ speeds) and make
   assertions agree with both.
 
@@ -100,7 +109,7 @@ nucleotide ranges in assertions with selections (`dna@strand2:40-70`), never as 
 structures in `structures` (real entries matching species, assembly, conformation; fetch them first).
 
 ## 7. Assertions
-Each scene lists checkable assertions the scene's code is tested against (sampled about 30 times per second).
+Each scene lists checkable assertions the scene's code is tested against (motion assertions about 30 times per second, label checks 8–10 times per second plus the start, middle and end of every transition).
 They are your contract with the author: write the ones that would catch a *wrong* mechanism — a contact that
 never happens, a quantity that doesn't follow its equation, a focal subject that leaves the frame, a thing that
 must move but doesn't — not cosmetic ones (the host already checks every label's size, margins and overlaps).

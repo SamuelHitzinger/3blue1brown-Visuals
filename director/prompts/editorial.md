@@ -21,7 +21,10 @@ Check, in order:
    shown; 1–2 s settles after key results; no long pauses in a row; total length near the request.
 6. **Picture feasibility and clarity.** Too many simultaneous changes, labels that would crowd each other,
    a scene whose visual idea is vague ("show the concept") → major. A molecular (atomistic) kit used where a
-   schematic would show the mechanism more clearly → major.
+   schematic would show the mechanism more clearly → major. A referenced part too small to see at its true
+   scale (a few-degree force triangle) with no illustrative enlargement planned, or actors passing through a
+   container with no opening planned → major. A fade between scenes that continue on the same stage, or a
+   `question` that points at a picture ("Here, …") although it opens the film on a title card → minor.
 
 Approve only if there is no major note. Notes must name the scene (and beat where it applies), say what is
 wrong and give a concrete fix. Do not rewrite the film; point precisely. Return with `submit_edit`.

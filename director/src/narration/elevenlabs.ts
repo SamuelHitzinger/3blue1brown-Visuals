@@ -101,7 +101,9 @@ export async function synthesizeBeat(
 
   const pcm = new Uint8Array(Buffer.from(data.audio_base64, 'base64'));
   const duration = sampleCount(pcm) / SAMPLE_RATE;
-  const rawAlignment = data.normalized_alignment ?? data.alignment;
+  // `alignment` times the characters of the text we sent (the script); `normalized_alignment` those of the
+  // provider's rewritten text ("205" spelled out), which would not match the beat or the captions.
+  const rawAlignment = data.alignment ?? data.normalized_alignment;
   validateAlignment(rawAlignment, duration);
 
   return {

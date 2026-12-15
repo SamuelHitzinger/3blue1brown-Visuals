@@ -13,10 +13,11 @@
  *   const result = await makeFilm({ topic: 'Why the derivative of sin is cos', seconds: 75, narration: 'voice' }, { out: 'films/sin' });
  */
 import { execFile } from 'node:child_process';
-import { mkdir, readdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { authorScene, passing } from './author.ts';
 import type { Candidate } from './author.ts';
@@ -102,9 +103,10 @@ const EXPORTS = ['film.mp4', 'film.draft.mp4', 'film.srt', 'film.draft.srt'];
 export async function makeFilm(request: FilmRequest, options: FilmOptions): Promise<FilmResult> {
   const dir = resolve(options.out), manifestPath = join(dir, 'manifest.json'), started = new Date().toISOString();
   await mkdir(dir, { recursive: true });
-  const prior = await readJson<{ media?: { file?: string } } & Record<string, unknown>>(manifestPath);
+  const prior = await readJson<{ media?: { file?: string; subtitles?: string } } & Record<string, unknown>>(manifestPath);
   const moved = options.until ? [] : await supersede(dir, EXPORTS);
-  const previous = prior ? { ...prior, ...(prior.media ? { media: { ...prior.media, file: moved.find(m => m.from === prior.media!.file)?.to ?? prior.media.file } } : {}) } : undefined;
+  const renamed = (f?: string) => f && (moved.find(m => m.from === f)?.to ?? f);
+  const previous = prior ? { ...prior, ...(prior.media ? { media: { ...prior.media, file: renamed(prior.media.file), ...(prior.media.subtitles ? { subtitles: renamed(prior.media.subtitles) } : {}) } } : {}) } : undefined;
   if (!options.until) await atomicWrite(manifestPath, JSON.stringify({ status: 'running', started, previous }, null, 2));
   try {
     return await produceFilm(request, options, { started, previous });
@@ -265,12 +267,13 @@ async function produceFilm(request: FilmRequest, options: FilmOptions, revision:
     if (usable.length) {
       const ffmpeg = options.ffmpeg ?? process.env.FFMPEG ?? 'ffmpeg';
       const clips: Clip[] = [];
+      let titled = false;
       if (options.title !== false) {
-        const source = titleCard(plan), titleBench = new SceneBench(bench, { beats: [], duration: 0 }), compiled = await titleBench.compile(source);
+        const source = titleCard(plan, [width, height]), titleBench = new SceneBench(bench, { beats: [], duration: 0 }), compiled = await titleBench.compile(source);
         if (compiled.ok) {
           const path = join(dir, 'renders', `title-${hash(`${source}\0${await engineIdentity(runId)}`)}-${width}x${height}@${fps}.mp4`);
           if (!await exists(path)) await atomically(path, tmp => titleBench.render(source, tmp, { width, height, fps, ffmpeg }));
-          clips.push({ path, frames: Math.round(compiled.duration! * fps), fadeIn: false, background: BACKGROUND.schematic, cues: [] });
+          clips.push({ path, frames: Math.round(compiled.duration! * fps), fadeIn: false, background: BACKGROUND.schematic, cues: [] }); titled = true;
         } else emit({ type: 'title-skipped', reason: compiled.error });
       }
       for (const { scene, index } of usable) {
@@ -280,8 +283,9 @@ async function produceFilm(request: FilmRequest, options: FilmOptions, revision:
           emit({ type: 'render', scene: scene.id });
           await atomically(path, tmp => sb.render(source, tmp, { width, height, fps, ffmpeg, onProgress: (i, n) => { if (i % (fps * 5) === 0) emit({ type: 'render-progress', scene: scene.id, done: i, total: n }); } }));
         }
-        const rendered = (await sb.compile(source)).duration!;
-        clips.push({ path, frames: Math.round(rendered * fps), fadeIn: scene.transition === 'fade' || clips.length === 1 && options.title !== false,
+        // A narrated clip is never shorter than its audio: the last frame is held over any remainder.
+        const rendered = (await sb.compile(source)).duration!, length = scene.beats.length ? Math.max(rendered, scene.duration) : rendered;
+        clips.push({ path, frames: Math.round(length * fps), fadeIn: scene.transition === 'fade' || clips.length === 1 && titled,
           background: BACKGROUND[lookFor(scene.kit)], wav: timings[index].wav, cues: timings[index].cues });
       }
       // Only a film whose every scene is accepted is the film; anything else is an explicitly labelled draft.
@@ -352,7 +356,7 @@ async function produceScene(input: { llm: Llm; bench: SceneBench; plan: FilmPlan
 async function treeHash(dirs: URL[]): Promise<string> {
   const files: string[] = [];
   const walk = async (d: string) => { for (const e of await readdir(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isDirectory()) { if (e.name !== 'node_modules' && e.name !== 'out') await walk(p); } else files.push(p); } };
-  for (const d of dirs) await walk(resolve(new URL(d).pathname.replace(/^\/([A-Za-z]:)/, '$1')));
+  for (const d of dirs) await walk(fileURLToPath(d));
   files.sort();
   const parts: string[] = [];
   for (const f of files) parts.push(`${f.replace(/\\/g, '/').split('/3yellow3white/').pop()}\0${hash(await readFile(f, 'latin1'))}`);
@@ -378,12 +382,18 @@ export async function evaluationContract(scene: ScenePlan, context: { plan: Film
   return hash(JSON.stringify({ engine: await engineIdentity(run), scene, film, previous: context.previous ? hash(context.previous) : null, size: context.size ?? null, assets, policy: context.policy }));
 }
 
-/** Host-made opening title: the film title, and the question if it fits on one line. */
-export function titleCard(plan: { title: string; question: string }): string {
-  const question = plan.question.length <= 72 ? plan.question : '';
+/**
+ * Host-made opening title: the film title, and the question if it fits on one line and stands alone (a question
+ * that points at a picture — "Here, …", "This …" — is left out). Sizes are 1080p pixels scaled to the frame and
+ * shrunk so a long title still fits its width.
+ */
+export function titleCard(plan: { title: string; question: string }, size: [number, number] = [1920, 1080]): string {
+  const question = plan.question.length <= 72 && !/^(here|this|these|those|that|now|so)\b/i.test(plan.question.trim()) ? plan.question : '';
+  const k = size[1] / 1080, fit = (px: number, text: string) => Math.max(12, Math.round(Math.min(px * k, 0.9 * size[0] / (0.56 * Math.max(1, text.length)))));
+  const titleSize = fit(72, plan.title), questionSize = fit(38, question);
   return `export default scene({ mode: '2d', look: 'schematic' }, s => {
-  const title = s.text('title', { text: ${JSON.stringify(plan.title)}, space: 'screen', position: [0, ${question ? 40 : 0}], fontSize: 72 });
-  ${question ? `const question = s.text('question', { text: ${JSON.stringify(question)}, space: 'screen', position: [0, -50], fontSize: 38, fill: Color.GREY_B });` : ''}
+  const title = s.text('title', { text: ${JSON.stringify(plan.title)}, space: 'screen', position: [0, ${question ? Math.round(40 * k) : 0}], fontSize: ${titleSize} });
+  ${question ? `const question = s.text('question', { text: ${JSON.stringify(question)}, space: 'screen', position: [0, ${Math.round(-50 * k)}], fontSize: ${questionSize}, fill: Color.GREY_B });` : ''}
   s.play([title.fadeIn()${question ? ', question.fadeIn()' : ''}], { duration: 0.8 });
   s.wait(2.4);
   s.play([title.fadeOut()${question ? ', question.fadeOut()' : ''}], { duration: 0.6 });
@@ -440,19 +450,21 @@ export async function assemble(clips: Clip[], out: string, opts: { ffmpeg: strin
   // Video: exact frame counts, dips at fade boundaries, concatenated.
   const parts = clips.map((c, i) => {
     const len = seconds(c.frames), d = Math.min(DIP, len / 3), fadeOut = clips[i + 1]?.fadeIn;
-    return `[${i}:v]fps=${fps},tpad=stop_mode=clone:stop=${Math.ceil(fps)},trim=end_frame=${c.frames},setpts=PTS-STARTPTS`
+    return `[${i}:v]fps=${fps},tpad=stop_mode=clone:stop=-1,trim=end_frame=${c.frames},setpts=PTS-STARTPTS`
       + (c.fadeIn ? `,fade=t=in:st=0:d=${d.toFixed(3)}:color=${c.background}` : '')
       + (fadeOut ? `,fade=t=out:st=${(len - d).toFixed(4)}:d=${d.toFixed(3)}:color=${c.background}` : '') + `[c${i}]`;
   });
   let graph = `${parts.join(';')};${clips.map((_, i) => `[c${i}]`).join('')}concat=n=${clips.length}:v=1:a=0[v]`;
   // Subtitles: every cue shifted by its clip's start; one list for the sidecar, the soft track and burn-in.
-  const cues: Cue[] = clips.flatMap((c, i) => c.cues.map(q => ({ ...q, start: q.start + seconds(starts[i]), end: Math.min(q.end, seconds(c.frames)) + seconds(starts[i]) })));
+  const cues: Cue[] = clips.flatMap((c, i) => c.cues.filter(q => q.start < seconds(c.frames) - 0.05).map(q => ({ ...q, start: q.start + seconds(starts[i]), end: Math.min(q.end, seconds(c.frames)) + seconds(starts[i]) })));
   const args = ['-hide_banner', '-loglevel', 'error', '-y', ...clips.flatMap(c => ['-i', c.path])];
   const maps = ['-map', '[v]'];
-  if (opts.subtitles && cues.length) await atomicWrite(opts.subtitles, srt(cues));
-  if (opts.narration === 'captions' && opts.subtitles && cues.length) {
+  // The sidecar is written under a partial name and published only once the film is encoded.
+  const pendingSrt = opts.subtitles && cues.length ? opts.subtitles.replace(/(\.srt)?$/i, `.partial-${process.pid}.srt`) : undefined;
+  if (pendingSrt) await atomicWrite(pendingSrt, srt(cues));
+  if (opts.narration === 'captions' && pendingSrt) {
     // libass is given a path relative to the working directory (Windows drive colons break filter arguments).
-    graph += `;[v]subtitles=${basename(opts.subtitles)}:force_style='FontName=Arial,FontSize=13,PrimaryColour=&H00FFFFFF,OutlineColour=&H90000000,BorderStyle=1,Outline=1.4,Shadow=0,MarginV=18'[vs]`;
+    graph += `;[v]subtitles=${basename(pendingSrt)}:force_style='FontName=Arial,FontSize=13,PrimaryColour=&H00FFFFFF,OutlineColour=&H90000000,BorderStyle=1,Outline=1.4,Shadow=0,MarginV=18'[vs]`;
     maps[1] = '[vs]';
   }
   let audioInput: string | undefined;
@@ -470,15 +482,18 @@ export async function assemble(clips: Clip[], out: string, opts: { ffmpeg: strin
     args.push('-i', audioInput);
     maps.push('-map', `${clips.length}:a`);
   }
-  if (opts.narration === 'voice' && opts.subtitles && cues.length) {
-    args.push('-i', opts.subtitles);
+  if (opts.narration === 'voice' && pendingSrt) {
+    args.push('-i', pendingSrt);
     maps.push('-map', `${clips.length + (audioInput ? 1 : 0)}:s`);
   }
-  await run(opts.ffmpeg, [...args, '-filter_complex', graph, ...maps,
-    '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(fps),
-    ...(audioInput ? ['-c:a', 'aac', '-b:a', '192k'] : []),
-    ...(opts.narration === 'voice' && opts.subtitles && cues.length ? ['-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng'] : []),
-    '-movflags', '+faststart', resolve(out)], { maxBuffer: 16 << 20, cwd: opts.subtitles ? dirname(opts.subtitles) : undefined });
+  try {
+    await run(opts.ffmpeg, [...args, '-filter_complex', graph, ...maps,
+      '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(fps),
+      ...(audioInput ? ['-c:a', 'aac', '-b:a', '192k'] : []),
+      ...(opts.narration === 'voice' && pendingSrt ? ['-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng'] : []),
+      '-movflags', '+faststart', resolve(out)], { maxBuffer: 16 << 20, cwd: pendingSrt ? dirname(pendingSrt) : undefined });
+  } catch (error) { if (pendingSrt) await rm(pendingSrt, { force: true }); throw error; }
+  if (pendingSrt) await rename(pendingSrt, opts.subtitles!);
   if (audioInput) await rename(audioInput, `${audioInput}.done`).catch(() => {});
   return seconds(total);
 }
