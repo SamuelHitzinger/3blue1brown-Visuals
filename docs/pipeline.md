@@ -31,6 +31,31 @@ The README describes the stages; this section records why the pieces were chosen
   the subtitles and the video share one integer-frame edit list.
 - Cut for now: reference-image routing, supersampling, dual-aspect checks, other TTS providers, interactive export.
 
+### Code review round (Astra 6.3) and what changed
+
+Every finding was reproduced against the code before it was fixed (commit `070defc7`, tests in
+`director/test/gates.test.ts`):
+
+| Finding | Fix |
+|---|---|
+| Editorial gate failed open (editor error or a third "revise" still proceeded; resume skipped it) | Fails closed: ≤ 3 revisions, then the run stops before narration; `editorial/approval.json` binds the request and the plan hash, re-checked on resume |
+| A different request in the same `--out` reused the old plan | Refused with a clear error |
+| Checks ran at 1280×720 while films deliver 1080p | The workbench measures at the delivery size; size is part of the evaluation contract |
+| Run-local narration never reused | `audio/<scene>.json` + WAV reused while script and voice are unchanged |
+| `end.end`, `b2-1` accepted by one parser and not the other | One anchor grammar for plans and the in-scene prelude; beat ids cannot be `start`/`end` or contain `-` |
+| Beat start included the provider's leading silence | A beat starts at its first word |
+| Captions split `3.14` and `1,000` | Number separators stay inside the token |
+| Predecessor identity hashed the source without its narration | Hashes the source as evaluated |
+| A best-effort scene that missed its review was reused forever | Retried |
+| Burned captions could cover labels | Captions mode: `safeArea` keeps labels above the bottom 17% |
+| `FILM_DEBUG` printed raw provider errors | Redacted (keys, tokens, e-mail, query strings) |
+| Look check matched source text (comments) | Reads the compiled scene's declared look |
+| Infeasible lengths accepted | 480 s narrated / 600 s silent |
+
+The critic was too lenient on framing (pivots cropped, half the frame empty, still scored 4). It now receives the
+host's composition samples as binding evidence: camera 4 is rejected over measured framing problems, and
+persistent ones need a finding (commit `0173929a`).
+
 ### Proof films
 
 See "Proof runs" below (math, physics and cell biology; captions first, then voice).
