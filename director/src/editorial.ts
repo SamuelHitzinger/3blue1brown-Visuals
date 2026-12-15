@@ -50,7 +50,12 @@ export async function editDraft(input: { llm: Llm; draft: FilmDraft; seconds: nu
   const prompt = [`Requested length: about ${input.seconds} s. Narration: ${input.draft.narration}.`,
     narrated ? 'Read the beats aloud in your head at a calm pace: that is the film’s soundtrack, and the picture lines describe what is on screen at that moment.' : 'This film is labels-only: judge the visual plan and labels.',
     scriptText(input.draft), 'Call submit_edit.'].join('\n\n');
-  await input.llm.run({ system: await readFile(new URL('../prompts/editorial.md', import.meta.url), 'utf8'), prompt, tools: [tool], maxTurns: 4, thinking: 'high', signal: input.signal });
-  if (!edit) throw new Error('The editor did not submit a verdict.');
+  const system = await readFile(new URL('../prompts/editorial.md', import.meta.url), 'utf8');
+  // A session that ends without calling submit_edit is asked once more; a second miss fails the gate.
+  for (let attempt = 0; attempt < 2 && !edit; attempt++)
+    await input.llm.run({ system, prompt: attempt ? `${prompt}
+
+Your previous session ended without a verdict. Review the plan and call submit_edit exactly once.` : prompt, tools: [tool], maxTurns: 4, thinking: 'high', signal: input.signal });
+  if (!edit) throw new Error('The editor did not submit a verdict (two sessions).');
   return edit;
 }

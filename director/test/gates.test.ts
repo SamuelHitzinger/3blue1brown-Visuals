@@ -226,3 +226,17 @@ describe('second review round (Neon, Opus, playback)', () => {
     expect(await readdir(out)).toEqual([]);
   });
 });
+
+describe('editor session without a verdict', () => {
+  it('is asked once more, and a second miss fails the gate', async () => {
+    const { editDraft } = await import('../src/editorial.ts');
+    const { validateDraft } = await import('../src/plan.ts');
+    const draft = validateDraft(plan, 'none');
+    let sessions = 0;
+    const flaky: Llm = { label: 'flaky', run: async task => { sessions++; if (sessions === 2) await task.tools!.find(t => t.name === 'submit_edit')!.execute({ verdict: 'approve', notes: [], summary: 'ok' }, new AbortController().signal); return { text: '', turns: [] }; } };
+    expect((await editDraft({ llm: flaky, draft, seconds: 8 })).verdict).toBe('approve');
+    expect(sessions).toBe(2);
+    const silent: Llm = { label: 'silent', run: async () => ({ text: '', turns: [] }) };
+    await expect(editDraft({ llm: silent, draft, seconds: 8 })).rejects.toThrow(/did not submit a verdict/);
+  });
+});
