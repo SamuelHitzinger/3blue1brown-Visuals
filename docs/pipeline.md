@@ -1,9 +1,46 @@
 # Topic → film pipeline
 
-Status 2026-10-23. Branch `film-pipeline`. Generation model: `openai-codex/gpt-6-astra` through pi-coding-agent
+## Unified pipeline (2026-12, branch `unified-pipeline`)
+
+One pipeline replaces the three ways films were made before: the Aha! narrated lessons (`main`: script →
+ElevenLabs → scene generation, 3Blue1Brown-schematic), the director's labels-only films (`film-pipeline`: typed
+plan → gated author → critic, WEHI-style) and the Manim Explanation Studio (archived as `archive/explanation-studio`).
+The README describes the stages; this section records why the pieces were chosen.
+
+### What the visual review found (Neon, frames and full playback)
+
+| Source | Clarity / style / motion / composition / labels (0–4) | Kept | Dropped |
+|---|---|---|---|
+| Aha! lessons, schematic (`main`) | ≈ 3.5 / 3.5 / 3.5 / 3.0 / 3.0, narration fit 3.5 | narration core, pedagogy prompt, beat timing, schematic biology | free-form scene generation without host checks |
+| Manim Explanation Studio | 3.6 / 3.5 / 3.2 / 3.3 / 3.3 | slate-navy look, colour-linked geometry ↔ equations, layout zones, insets | Manim runtime, local TTS models |
+| Director films (`film-pipeline`) | 2.5 / 1.8 / 2.6 / 1.9 / 1.6 | typed plan, gated author tools, assertions, critic, resume, renders | pure-black look, labels-only, box-based legibility, sharing one clock between plan and picture |
+| Multiscale molecular cinema | ≈ 1.5–2.5 | `molecularStage` as an opt-in kit | as the default for biology (crowds hide mechanisms and labels; 10–48 M tokens per lesson) |
+| WEHI reconstruction (hand-made) | 2.7 / 3.0 / 3.2 / 2.8 / 1.2 | reference for mechanism and concurrency | labels over bright atoms |
+
+### Design decisions (planning partners: gpt-6.3-astra and gemini-4-neon, converged)
+
+- **Beats are the clock.** The planner writes narration beats and anchors everything visual on them; the host
+  turns anchors into seconds after narration exists, so the author never reconciles two clocks and an anchor
+  error is caught before any audio is paid for. Timing after narration never fails: out-of-range anchors are
+  clamped and short labels extended, each reported (`timing-adjusted`).
+- **The editor is the spending boundary.** Script problems are cheapest before narration and animation.
+- **Schematic by default, molecular by choice.** Schematic biology read far clearer than atomistic scenes.
+- **Deterministic label checks, judged sync.** Glyph height, margins, overlaps and overprinting are measured by
+  the host; text over geometry, sync and teaching are the critic's (it sees the spoken words per frame).
+- **No overlapping transitions.** Dip fades sit inside each scene's silent lead-in and tail, so the audio track,
+  the subtitles and the video share one integer-frame edit list.
+- Cut for now: reference-image routing, supersampling, dual-aspect checks, other TTS providers, interactive export.
+
+### Proof films
+
+See "Proof runs" below (math, physics and cell biology; captions first, then voice).
+
+## History: the labels-only film pipeline (2026-10, branch `film-pipeline`)
+
+Status 2026-10-23. Generation model then: `openai-codex/gpt-6-astra` through pi-coding-agent
 (existing Pi login), labels-only output, CLI + TypeScript SDK.
 
-## Architecture
+### Architecture (then)
 
 ```
 topic ──► planner (LLM) ──► plan.json ──► for each scene:
@@ -23,7 +60,7 @@ topic ──► planner (LLM) ──► plan.json ──► for each scene:
 | Accept | `film.ts` | Accepted = gate passes AND explicit accept, nothing "insufficient", no blocker/major, all scores ≥ 3, every dispute upheld. Best attempt chosen lexicographically. A film with any non-accepted scene is written as `film.draft.mp4`. |
 | Resume | `film.ts` | Every artifact reused only under the same evaluation contract (engine build tree, director code/prompts/exemplars, scene plan, film claims, predecessor scene, structure bytes, review policy); atomic writes; renders keyed by contract + size + fps. |
 
-## Library additions (shared/animlib)
+### Library additions (shared/animlib)
 
 - **One scheduler:** `s.parallel`, `s.at`, `s.mark`, `s.stagger`, `s.now`; chronological normalization for every
   scene (start states from the timeline, hierarchical channel ownership, time-aware lifetimes); the molecular stage
@@ -42,7 +79,7 @@ topic ──► planner (LLM) ──► plan.json ──► for each scene:
   footprint); the strand's own material — the measurement ledger — keeps every nucleotide. Requires
   `dynamic.step: 1`; the hand-off is permanent for the shot (no release).
 
-## Measurements
+### Measurements
 
 Per-frame sandbox update (median, 960×540, 45 frames from t=6 s; Astra-reproduced): shot 05 11.6 → 3.5 ms (3.3×),
 09 25.6 → 1.7 ms (15×), 16 567 → 19 ms (30×). Native vs sandbox solver: max centreline difference 4.7×10⁻¹⁰ Å
@@ -58,7 +95,7 @@ The contact assertion's default clash floor is therefore −0.15 nm. Docked, eac
 position lies within 0.39 nm of its deposited residue (mean 0.09–0.18 nm; material is laid at the deposited
 strand's mean spacing, which drifts against its uneven residue spacing).
 
-## What the evidence layer certifies
+### What the evidence layer certifies
 
 - `contact`: exact closest-atom surface gap over all present atoms (10 Hz samples), bounded below by `minGap`
   (default −0.15 nm). A DNA selection includes deposited residues only for hand-offs the host verifies from the
@@ -77,7 +114,7 @@ strand's mean spacing, which drifts against its uneven residue spacing).
   pass and a narrow digit can fail (Astra r5); occlusion by geometry is not measured.
 - World-atom measurements omit shader-level per-atom wiggle; no check samples every delivered frame.
 
-## Review history (Astra, gpt-6-astra)
+### Review history (Astra, gpt-6-astra)
 
 1. Design critique → phase order: thin end-to-end slice first; systems contract; one scheduler; typed evidence.
 2. Design review → rejected general call replay; chose a native rope kernel; found scheduler and gate holes (fixed).
@@ -94,7 +131,7 @@ strand's mean spacing, which drifts against its uneven residue spacing).
    geometry/two-sided motion/missing targets, per-run content hashing, revision-based publication with failure
    records. Still open: legibility measures boxes, biology mechanism (below).
 
-## Generated films so far
+### Generated films so far
 
 All generated end to end by `gpt-6-astra` (plan, author, review, repair, render), no manual edits.
 
@@ -113,7 +150,7 @@ All generated end to end by `gpt-6-astra` (plan, author, review, repair, render)
 | q-bio-kinesin | kinesin walking (90 s) | draft — causal / camera / labels at 2 |
 | pilot-* | first pilots (earlier, permissive gate) | superseded by the reruns above |
 
-## The library as an agent-operable package (2026-10-24)
+### The library as an agent-operable package (2026-10-24)
 
 `shared/animlib` is installable on its own (`npm pack`, verified by installing the tarball into an empty directory
 and running every command there). Agents drive it through the `animlib` CLI: `doctor`, `docs`, `recipes`, `new`,
@@ -134,7 +171,7 @@ What still blocks full targets is mechanism, not tooling: transient strand strai
 budget), enzyme register overlap (~0.4 nm), binding release and per-region stiffness (07, 08), continuous invasion
 and D-loop material (10–14).
 
-## Known limits
+### Known limits
 
 - Planners prefer one continuous scene per film; multi-scene handoffs beyond camera cuts are not yet exercised.
 - Camera framing and label legibility are the most frequent reasons scenes stay drafts.

@@ -1,70 +1,101 @@
 # Explanatory film generator
 
-Topic in, film out: an LLM agent plans, writes, checks, reviews and renders short, labels-only explanatory
-animation films for any field — molecular and cell biology, mathematics, physics. The quality bar is the
-WEHI / Drew Berry style of molecular film applied everywhere: whole systems moving together, continuously and
-plausibly, with purposeful camera work and short labels beside what they name.
+Topic in, film out: one pipeline plans, narrates, animates, checks, reviews and renders short explanatory films
+for any field — mathematics, physics, cell and molecular biology. Visuals carry the reasoning (in the spirit of
+3Blue1Brown), mechanisms are seen happening (the WEHI lesson), and the picture shows what the narration says at
+the moment it says it (the Aha! lessons' pedagogy). Every model step runs on `gpt-6.3-astra`.
 
 ```sh
 npm ci && npm run build
-node director/src/cli.ts make "Why a shear transformation preserves area" --seconds 40 --size 1920x1080
-node director/src/cli.ts resume films/why-a-shear-transformation-preserves-area   # continue a run
-node director/src/cli.ts check                                                    # verify the model login
+node director/src/cli.ts make "Why the derivative of sin is cos" --seconds 75                       # voice-over (default)
+node director/src/cli.ts make "How a ribosome reads mRNA" --seconds 75 --narration captions        # burned-in captions, no audio
+node director/src/cli.ts make "…" --until plan                                                     # stop after the approved script
+node director/src/cli.ts resume films/<slug>                                                       # continue a run
+node director/src/cli.ts check                                                                     # model login + voice key
 ```
 
 Requirements: a Pi login (`~/.pi/agent`, provider `openai-codex`; model `gpt-6.3-astra`, override with
-`FILM_PROVIDER` / `FILM_MODEL` / `FILM_THINKING`), ffmpeg (`$FFMPEG` or on `PATH`), a native WebGPU adapter.
+`FILM_PROVIDER` / `FILM_MODEL` / `FILM_THINKING`); ffmpeg with libass (`$FFMPEG` or on `PATH`); a native WebGPU
+adapter; for voice, `ELEVENLABS_API_KEY` / `ELEVENLABS_VOICE_ID` in the environment or `backend/.env.local`
+(read from this checkout or the repository's main checkout; never printed).
 
 ## How a film is made (`director/`)
 
-1. **Plan** (`planner.ts`, `plan.ts`): a typed plan — question and visible answer, sourced claims, and scenes.
-   A scene is one continuously evaluated system (camera cuts inside it keep state) with entities, overlapping
-   events (what changes, what causes it, what keeps moving), camera shots, labels with reading time, continuity,
-   and **assertions** checked on sampled scene state (10–30 samples per second depending on the check; see
-   `animlib docs assertions`). Molecular scenes choose real PDB structures before committing.
-2. **Author** (`author.ts`): a model session writes the scene against the animlib API with host tools on
-   immutable candidates — `compile`, `edit`, `check` (assertions), `look` (event-aligned frames + motion strips),
-   `docs`, `dispute`, `submit`. Submission is gated: it must compile, create every planned entity, hit the
-   duration and pass every undisputed assertion.
-3. **Review** (`critic.ts`): a separate session judges the rendered frames and evidence (causality, concurrency,
-   motion, camera, labels, completeness); up to two repair rounds; the best gate-passing candidate is kept.
-4. **Render and assemble** (`film.ts`): content-hashed renders on native WebGPU, crossfades or cuts between
-   scenes, `film.mp4` plus `report.json`. Every stage is resumable from the run directory.
+```
+topic ─► plan: script beats + visual plan ─► editor (≤ 2 revisions) ─► narration ─► resolve beats to seconds
+      ─► per scene: author ⇄ host checks ─► critic ─► ≤ 2 repairs ─► render ─► frame-accurate assembly
+      ─► film.mp4 (+ film.srt) or film.draft.mp4
+```
 
-SDK: `import { makeFilm } from './director/src/film.ts'` — `makeFilm({ topic, seconds }, { out, onEvent })`.
+1. **Plan** (`planner.ts`, `plan.ts`). Each scene (one sub-idea, 15–40 s) is a list of narration **beats** —
+   what is said, the pause after it, what the picture shows meanwhile — plus entities, events, camera shots,
+   labels and checkable assertions placed on those beats (`"b2"`, `"b2.end"`, `"b2+1.5"`, `"end-1"`). The prompt
+   merges the lesson pedagogy (learner model, concrete before abstract, parts named before the process, one idea
+   per beat, participation pauses), 3Blue1Brown craft (one colour per concept, labels on referents, equations
+   staged and retired) and WEHI mechanism rules (what changes, what causes it, what keeps moving).
+2. **Editor** (`editorial.ts`). A separate session reads the script as a teacher and editor — truth, teaching,
+   picture/word sync, speakability, pacing, feasibility — before anything is spent. Major notes go back to the
+   planner (at most two revisions).
+3. **Narration** (`narration/`). `voice`: ElevenLabs per beat (`with-timestamps`, PCM 24 kHz, neighbouring text
+   for prosody), word times from the character alignment, cached per beat in `~/.cache/film-narration`
+   (`FILM_NARRATION_CACHE`), never retried after a request was sent. `captions`: the same timing from a reading
+   clock, no audio. `none`: a labels-only film on numeric times.
+4. **Resolve** (`timing.ts`). Beat anchors become seconds; the scene's length is its narration (0.8 s lead-in,
+   beats and pauses, 1.2 s tail). Scene sources get a read-only `__narration` object on their first line
+   (`__narration.at('b3')`, `__narration.word('b3', 'tangent')`) so the picture is timed to the words.
+5. **Author** (`author.ts`). A session writes the scene through host tools on immutable candidates — `compile`,
+   `edit`, `check`, `look`, `docs`, `dispute`, `submit`. Submission is gated: it compiles, creates every planned
+   entity, hits the duration, declares its kit's look, and passes every undisputed assertion — the plan's plus the
+   host's on every scene: glyph height at delivery size (`legible`), 4% safe margins (`safeArea`), no overlapping
+   labels including mid-fade (`textClear`), no expression drawn over a visible one (`noOverprint`), state kept
+   across cuts (`cutHolds`).
+6. **Review** (`critic.ts`). A separate session judges gate-passing candidates from 2×640 px frames with the words
+   being spoken at each frame: causal, concurrency, motion, camera, labels, completeness, teaching, sync (0–4).
+   Accepted = no blocker/major and every score ≥ 3; candidates that fail the host checks go straight back to the
+   author.
+7. **Assemble** (`film.ts`). Clips are cut to exact frame counts and joined end to end; `fade` boundaries dip
+   through the background inside the scenes' silent lead-in and tail. One edit list places the audio
+   (sample-exact) and the subtitles: soft track + `film.srt` for voice, burned in for captions.
+
+**Looks.** Every kit but `molecular` renders in the flat **schematic** look (slate-navy `#0D1117`, no AO / fog /
+depth of field): `math`, `physics`, `bio-schematic` (cell biology as clear diagrams — see
+`director/exemplars/bio-schematic-ribosome.js`) and `general`. `molecular` (atomistic PDB structures, flexible
+DNA, the cinematic look) is opt-in for scenes where the atomic structure itself is the point.
+
+Resumable: the approved script (`plan.json`), timed narration (`audio/`), accepted scenes (under an evaluation
+contract that covers the plan, narration, predecessor, assets, policy, engine and director) and renders are reused;
+earlier exports are renamed aside and `manifest.json` records each revision.
+
+SDK: `import { makeFilm } from './director/src/film.ts'` — `makeFilm({ topic, seconds, narration }, { out, onEvent })`.
 
 ## The animation library (`shared/animlib`)
 
 A standalone, installable package (`npm pack` in `shared/animlib`) that any agent drives through the `animlib`
 CLI — `compile`, `check`, `look`, `render`, `docs`, `recipes`, `target` — with one JSON object per command and
-typed exit codes; see [shared/animlib/AGENTS.md](shared/animlib/AGENTS.md). Shot targets from the WEHI reference
-live in `shared/animlib/targets`; runnable starting points in `shared/animlib/recipes`. The director uses the same
-services through `animlib/verify` and `animlib/workbench`.
+typed exit codes; see [shared/animlib/AGENTS.md](shared/animlib/AGENTS.md). The director uses the same services
+through `animlib/verify` and `animlib/workbench`.
 
 Scenes are sandboxed JavaScript (`export default scene(options, s => …)`) describing a finite, seekable
 timeline: every frame is a pure function of time. [API reference](shared/animlib/docs/reference.md).
 
-- **Concurrency:** `s.parallel(...)` lanes, `s.at(time | mark, …)`, `s.mark`, `s.stagger` — processes overlap
-  freely; each animation starts from the state the timeline has at its start.
+- **Concurrency:** `s.parallel(...)` lanes, `s.at(time | mark, …)`, `s.mark`, `s.stagger`.
 - **Math:** planes and maps (one transformation drives every dependent visual), LaTeX with part morphs and
-  counters, graphs, surfaces.
-- **Physics:** `s.bind(…, [s.time], …)` state functions driving bodies, springs, traces and readouts; meshes,
-  solids, tubes, lighting.
-- **Molecular:** `molecularStage` — real structures as atom spacefill, flexible dynamic DNA (holds, routes,
-  slides, stretch, resection/synthesis fronts), filaments, membranes, crowds, cinematic look.
+  counters (TeX errors fail compilation, naming the label), graphs, surfaces.
+- **Physics:** `s.bind(…, [s.time], …)` and `s.simulate` state driving bodies, springs, traces and readouts.
+- **Biology:** schematic shapes, nucleic acids and the translation cycle; `molecularStage` for atomistic scenes
+  (real structures, flexible dynamic DNA, filaments, membranes, crowds).
+- **Looks:** `look: 'schematic'` or `'cinematic'` (or options). 3D labels render on top of geometry by default.
 - **Offline rendering:** `animlib/offline` (`openGpu`, `renderScene` → frames, stills, contact sheets, MP4).
-- **Tools:** `tools/render-film.mjs` (scene → MP4), `tools/bench-frame.mjs` (where frame time goes),
-  `tools/check-rope.mjs` (rope continuity), `director/tools/sheet.ts` (contact sheet).
 
 ## Repository
 
 | Path | Contents |
 |---|---|
-| `director` | The generation pipeline: plan, author, check, review, render, assemble; CLI and SDK |
-| `shared/animlib` | Engine: sandboxed scene compiler, scheduler, timeline, WebGPU/WebGL2 renderer, kits |
+| `director` | The pipeline: plan, editor, narration, author, check, review, render, assemble; CLI and SDK |
+| `shared/animlib` | Engine: sandboxed scene compiler, scheduler, timeline, WebGPU/WebGL2 renderer, kits, checks |
 | `structures` | wwPDB download and AATM preparation |
 | `film` | The hand-made WEHI reconstruction (8 shots) used as a molecular reference and fixture set |
-| `docs` | Reference analysis, research notes, development goals |
+| `docs` | Pipeline notes and history, reference analysis, research notes, the local package map |
 
 ```sh
 npm run check       # build, typecheck, tests (animlib, structures, director)
