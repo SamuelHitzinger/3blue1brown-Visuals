@@ -21,7 +21,7 @@ export class SceneBench {
   full(source: string) { return withNarration(source, this.scene); }
   async compile(source: string, expected?: { ids?: string[]; duration?: number }) {
     const report = await this.bench.compile(this.full(source), expected);
-    if (!report.ok || !this.scene.kit) return report;
+    if (!report.ok || !this.scene.kit || lookFor(this.scene.kit) !== 'schematic') return report; // molecular stages set the cinematic look themselves
     const want = lookFor(this.scene.kit), got = LOOK.exec(source)?.[2];
     return got === want ? report : { ...report, warnings: [...report.warnings, `Declare look: '${want}' in the scene options (kit ${this.scene.kit}${got ? `, not '${got}'` : ''}).`] };
   }
