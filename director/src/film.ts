@@ -337,8 +337,8 @@ export async function evaluationContract(scene: ScenePlan, context: { plan: Film
 export function titleCard(plan: { title: string; question: string }): string {
   const question = plan.question.length <= 72 ? plan.question : '';
   return `export default scene({ mode: '2d', look: 'schematic' }, s => {
-  const title = s.text('title', { text: ${JSON.stringify(plan.title)}, space: 'screen', position: [0, ${question ? 30 : 0}], fontSize: 54 });
-  ${question ? `const question = s.text('question', { text: ${JSON.stringify(question)}, space: 'screen', position: [0, -40], fontSize: 28, fill: Color.GREY_B });` : ''}
+  const title = s.text('title', { text: ${JSON.stringify(plan.title)}, space: 'screen', position: [0, ${question ? 40 : 0}], fontSize: 72 });
+  ${question ? `const question = s.text('question', { text: ${JSON.stringify(question)}, space: 'screen', position: [0, -50], fontSize: 38, fill: Color.GREY_B });` : ''}
   s.play([title.fadeIn()${question ? ', question.fadeIn()' : ''}], { duration: 0.8 });
   s.wait(2.4);
   s.play([title.fadeOut()${question ? ', question.fadeOut()' : ''}], { duration: 0.6 });
