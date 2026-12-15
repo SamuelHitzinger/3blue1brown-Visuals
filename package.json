@@ -16,7 +16,8 @@
     "test": "npm test -w animlib && npm test -w @molfilm/structures && npm test -w @molfilm/director",
     "check": "npm run build && npm run typecheck && npm test",
     "structure": "npm run fetch -w @molfilm/structures --",
-    "film": "node director/src/cli.ts"
+    "film": "node director/src/cli.ts",
+    "map": "node docs/repo-map/build.mjs"
   },
   "devDependencies": {
     "bun": "1.4.2"

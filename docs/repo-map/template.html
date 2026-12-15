@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3yellow3white — repository map</title>
+<style>
+  :root {
+    --bg: #0b0f14; --panel: #121820; --panel2: #0f141b; --line: #263040; --text: #d3dae3; --muted: #8592a3; --dim: #5b6676;
+    --accent: #6cb6ff; --radius: 10px;
+    --sans: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.45 var(--sans); overflow: hidden; }
+  button { font: inherit; color: inherit; }
+  #map { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; display: block; }
+  #map.panning { cursor: grabbing; }
+  #map text { font-family: var(--sans); pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-linejoin: round; }
+
+  /* header */
+  #top { position: absolute; left: 0; right: 0; top: 0; height: 58px; display: flex; align-items: center; gap: 16px; padding: 0 16px;
+         background: linear-gradient(var(--bg) 60%, transparent); pointer-events: none; z-index: 5; }
+  #top > * { pointer-events: auto; }
+  #brand { display: flex; flex-direction: column; min-width: 190px; }
+  #brand b { font-size: 14px; letter-spacing: .2px; }
+  #brand span { color: var(--muted); font-size: 11px; }
+  #crumbs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; flex: 1; min-width: 0; }
+  .crumb { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel);
+           cursor: pointer; white-space: nowrap; font-size: 12px; }
+  .crumb:hover { border-color: var(--accent); }
+  .crumb.cur { border-color: var(--accent); background: #16263a; }
+  .crumb .lv { font: 600 10px var(--mono); color: var(--muted); }
+  .sep { color: var(--dim); }
+  #search { position: relative; width: 300px; }
+  #search input { width: 100%; padding: 8px 12px 8px 30px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; outline: none; }
+  #search input:focus { border-color: var(--accent); }
+  #search::before { content: "⌕"; position: absolute; left: 11px; top: 6px; color: var(--muted); font-size: 15px; }
+  #results { position: absolute; top: 38px; left: 0; right: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: none;
+             box-shadow: 0 12px 30px #0008; max-height: 60vh; overflow-y: auto; }
+  #results div { padding: 7px 12px; cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+  #results div.on, #results div:hover { background: #1a2433; }
+  #results small { color: var(--muted); font-family: var(--mono); font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbtn { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 6px 11px; cursor: pointer; white-space: nowrap; }
+  .topbtn:hover, .topbtn.on { border-color: var(--accent); }
+
+  /* side panels */
+  aside { position: absolute; top: 64px; bottom: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; z-index: 4;
+          display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 40px #0007; }
+  #panel { right: 12px; width: 380px; }
+  #flows { left: 12px; width: 330px; }
+  aside.closed { display: none; }
+  .phead { padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+  .pbody { padding: 12px 16px 18px; overflow-y: auto; flex: 1; }
+  .ptitle { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 600; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .chip { font: 10.5px var(--mono); padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .path { font: 11px var(--mono); color: var(--muted); word-break: break-all; margin-top: 6px; }
+  .desc { margin: 10px 0 0; color: #c4ccd6; }
+  .note { margin: 8px 0 0; color: var(--muted); font-size: 12px; border-left: 2px solid var(--line); padding-left: 8px; }
+  h4 { margin: 18px 0 7px; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); font-weight: 600; }
+  .row { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
+  .row:hover { background: #1a2433; }
+  .row .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .n { font: 10.5px var(--mono); color: var(--muted); }
+  .bar { height: 4px; border-radius: 2px; background: #2c3a4d; flex: none; }
+  .kind { width: 9px; height: 3px; border-radius: 2px; flex: none; }
+  .names { font: 10.5px var(--mono); color: var(--dim); padding: 0 6px 4px 23px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .btns { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--line); background: var(--panel2); border-radius: 7px; padding: 5px 10px; cursor: pointer; font-size: 12px; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: #16304d; border-color: #2f5f93; }
+  .stats { display: flex; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .stats b { color: var(--text); font-weight: 600; }
+  .close { margin-left: auto; cursor: pointer; color: var(--muted); border: 0; background: none; font-size: 16px; }
+
+  /* flows */
+  .flow { padding: 9px 10px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; margin-bottom: 4px; }
+  .flow:hover { background: #1a2433; }
+  .flow b { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .flow p { margin: 3px 0 0 18px; color: var(--muted); font-size: 12px; }
+  .steps { counter-reset: s; }
+  .step { display: flex; gap: 9px; padding: 7px 8px; border-radius: 8px; cursor: pointer; }
+  .step:hover { background: #1a2433; }
+  .step.on { background: #18283a; outline: 1px solid #2f5f93; }
+  .step .num { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font: 600 10.5px var(--mono); background: #223044; }
+  .step.on .num { color: #000; }
+  .step .who { font-weight: 600; font-size: 12px; }
+  .step .what { color: var(--muted); font-size: 12px; }
+  .player { display: flex; align-items: center; gap: 6px; padding: 8px 0; position: sticky; top: -12px; background: var(--panel); z-index: 2; border-bottom: 1px solid var(--line); }
+  .player label { margin-left: auto; color: var(--muted); font-size: 12px; display: flex; gap: 5px; align-items: center; cursor: pointer; }
+
+  /* legend */
+  #legend { position: absolute; bottom: 12px; left: 12px; z-index: 3; background: #121820ee; border: 1px solid var(--line);
+            border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; width: 230px; font-size: 11.5px; color: var(--muted); }
+  #legend.min > :not(.lhead) { display: none; }
+  #legend .lhead { display: flex; justify-content: space-between; cursor: pointer; color: var(--text); font-weight: 600; }
+  body.flows-open #legend { left: 354px; }
+  body.flows-open #legend:not(.pinned) > :not(.lhead) { display: none; }
+  #legend .item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  #legend .item.off { opacity: .35; }
+  #legend .toggle { cursor: pointer; user-select: none; }
+  #legend .sw { width: 16px; height: 0; border-top: 2px solid; }
+  #legend .sw.dash { border-top-style: dashed; }
+  #legend .grp { display: flex; flex-direction: column; gap: 3px; }
+  #legend .ttl { font-weight: 600; color: var(--text); }
+
+  /* caption + tooltip */
+  #caption { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; max-width: min(720px, calc(100% - 760px)); min-width: 380px;
+             background: #121820f2; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; display: none; box-shadow: 0 10px 30px #0008; }
+  #caption .cap-h { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+  #caption .cap-t { color: #c4ccd6; margin-top: 3px; }
+  #tip { position: absolute; z-index: 10; pointer-events: none; background: #0f141bf5; border: 1px solid var(--line); border-radius: 9px; padding: 8px 11px;
+         max-width: 380px; font-size: 12px; display: none; box-shadow: 0 8px 24px #000a; }
+  #tip b { font-size: 12.5px; }
+  #tip .t-path { font: 10.5px var(--mono); color: var(--muted); }
+  #tip .t-desc { color: #b9c2cd; margin-top: 4px; }
+  #tip .t-l { font: 10.5px var(--mono); color: var(--muted); }
+
+  /* help */
+  #help { position: absolute; inset: 0; z-index: 20; display: none; place-items: center; background: #05080cb0; }
+  #help.on { display: grid; }
+  #help .card { width: min(620px, 92vw); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 26px; box-shadow: 0 20px 60px #000; }
+  #help h2 { margin: 0 0 6px; font-size: 18px; }
+  #help ul { padding-left: 18px; margin: 10px 0; }
+  #help li { margin: 5px 0; color: #c4ccd6; }
+  #help kbd { font: 11px var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--panel2); }
+
+  /* svg states */
+  .node { cursor: pointer; }
+  .node .shape { transition: stroke-width .15s; }
+  .node:hover .shape { stroke-width: 3; }
+  .edge { fill: none; }
+  .edge-hit { fill: none; stroke: transparent; stroke-width: 14; cursor: help; }
+  svg.focusing .node, svg.focusing .edge, svg.focusing .flowseg { opacity: .13; transition: opacity .15s; }
+  svg.focusing .node.hl, svg.focusing .edge.hl { opacity: 1; }
+  svg.focusing .node.hl2 { opacity: .9; }
+  .node.sel .shape { stroke: #fff !important; stroke-width: 3; }
+  .pulse { fill: none; stroke-width: 3; animation: pulse 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+  .flowseg { fill: none; stroke-linecap: round; }
+  .flowseg.cur { stroke-dasharray: 10 9; animation: dash 0.9s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -19; } }
+  .fade-in { animation: fadein .45s ease-out both; }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+</style>
+</head>
+<body>
+<svg id="map" xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs"></defs>
+  <g id="camera"><g id="L-bound"></g><g id="L-edges"></g><g id="L-flow"></g><g id="L-nodes"></g><g id="L-badges"></g></g>
+</svg>
+
+<div id="top">
+  <div id="brand"><b>3yellow3white · repository map</b><span id="meta"></span></div>
+  <div id="crumbs"></div>
+  <button class="topbtn" id="btn-flows" title="Pipelines (F)">⟿ Pipelines</button>
+  <div id="search"><input id="q" placeholder="Search files, modules…  ( / )" autocomplete="off" spellcheck="false"><div id="results"></div></div>
+  <button class="topbtn" id="btn-panel" title="Details panel (D)">☰ Details</button>
+  <button class="topbtn" id="btn-help" title="Help (?)">?</button>
+</div>
+
+<aside id="flows" class="closed"><div class="phead"><div class="ptitle">Pipelines <button class="close" data-close="flows">✕</button></div>
+  <div style="color:var(--muted);font-size:12px;margin-top:4px">How work flows through the code. Pick one, then step through it at any zoom level.</div></div>
+  <div class="pbody" id="flowbody"></div></aside>
+<aside id="panel"><div class="phead" id="phead"></div><div class="pbody" id="pbody"></div></aside>
+<div id="legend"></div>
+<div id="caption"></div>
+<div id="tip"></div>
+<div id="help"><div class="card">
+  <h2>Reading the map</h2>
+  <div style="color:var(--muted)">A web of the repository at increasing levels of detail: <b>Level 0</b> is the whole architecture; every circle with dots inside is a section you can zoom into, down to single files and their connections.</div>
+  <ul>
+    <li><b>Zoom into a section:</b> scroll up over it, or double-click it. <b>Zoom out a level:</b> scroll down, <kbd>Esc</kbd>, or click a level in the breadcrumb.</li>
+    <li>Inside a section, its parts sit in the large circle; <b>the sections it connects to</b> sit on the ring outside, at the coarsest level that still separates them.</li>
+    <li>Arrows read <b>A → B: A uses B</b> (imports, reads, spawns, installs into the sandbox, calls a service, writes an artifact). Thickness = number of file-level links. Hover an arrow for the exact files and imported names.</li>
+    <li>Zoom into a <b>file</b> to see everything it uses (right) and everything that uses it (left).</li>
+    <li><b>⟿ Pipelines</b> trace real flows (topic → film, compile → frame, frame → MP4, PDB → atoms…) step by step; turn on <i>Follow</i> to travel through the levels with each step.</li>
+    <li>Click anything for details; <kbd>/</kbd> searches; tests and type-only imports can be toggled in the legend.</li>
+  </ul>
+  <div class="btns"><button class="btn primary" id="help-ok">Start exploring</button></div>
+</div></div>
+
+<script>const DATA = /*__DATA__*/null;</script>
+<script>
+'use strict';
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// Index
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+const N = new Map(DATA.nodes.map(n => [n.id, n]));
+const KIDS = new Map();
+for (const n of DATA.nodes) if (n.parent) { if (!KIDS.has(n.parent)) KIDS.set(n.parent, []); KIDS.get(n.parent).push(n.id); }
+for (const [, list] of KIDS) list.sort((a, b) => (N.get(b).lines || 0) - (N.get(a).lines || 0) || a.localeCompare(b));
+const ANC = new Map();
+function anc(id) { // root … id
+  let a = ANC.get(id); if (a) return a;
+  const n = N.get(id); a = n && n.parent ? [...anc(n.parent), id] : [id]; ANC.set(id, a); return a;
+}
+const depth = id => anc(id).length - 1;
+const isGroup = id => KIDS.has(id);
+const inside = (x, g) => x === g || anc(x).includes(g);
+const OUT = new Map(), IN = new Map();
+DATA.edges.forEach((e, i) => { e.i = i; (OUT.get(e.s) || OUT.set(e.s, []).get(e.s)).push(e); (IN.get(e.t) || IN.set(e.t, []).get(e.t)).push(e); });
+
+const KINDS = {
+  import:  { color: '#8aa4c8', label: 'import', rank: 3 },
+  type:    { color: '#5f6e84', label: 'type-only import', rank: 1, dash: '5 5' },
+  dynamic: { color: '#56d4dd', label: 'dynamic import', rank: 4, dash: '7 4' },
+  tests:   { color: '#6b7686', label: 'tested by', rank: 2, dash: '2 4' },
+  reads:   { color: '#e3c25b', label: 'reads at runtime', rank: 5 },
+  writes:  { color: '#f0883e', label: 'writes artifact', rank: 6 },
+  spawns:  { color: '#ff7b72', label: 'spawns process / worker', rank: 8 },
+  installs:{ color: '#c297ff', label: 'installed in sandbox', rank: 9 },
+  service: { color: '#7ee0a3', label: 'calls service / device', rank: 7 },
+};
+const S = { tests: false, types: true, libs: true, artifacts: true };
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// State
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+const state = { focus: 'repo', sel: null, flow: null, step: 0, follow: false, playing: null, busy: false };
+const svg = document.getElementById('map'), cam = document.getElementById('camera');
+const L = { bound: document.getElementById('L-bound'), edges: document.getElementById('L-edges'), flow: document.getElementById('L-flow'), nodes: document.getElementById('L-nodes'), badges: document.getElementById('L-badges') };
+const camera = { x: 0, y: 0, k: 1 };
+let view = null; // current view model with layout
+
+const testy = id => anc(id).some(a => { const n = N.get(a); return n.kind === 'tests' || n.groupKind === 'tests' || n.fileKind === 'test'; });
+function hidden(id) {
+  if (!S.tests && testy(id) && !testy(state.focus)) return true;
+  if (!S.libs && inside(id, 'ext.npm') && !inside(state.focus, 'ext.npm')) return true;
+  if (!S.artifacts && inside(id, 'outputs') && !inside(state.focus, 'outputs')) return true;
+  return false;
+}
+const edgeShown = e => (S.types || e.k !== 'type') && (S.tests || e.k !== 'tests' || testy(state.focus)) && !hidden(e.s) && !hidden(e.t);
+
+/** Where node x appears in the view of group F: one of F's children (inner) or the coarsest outside section that separates it. */
+function rep(x, F) {
+  const ax = anc(x), aF = anc(F);
+  let i = 0; while (i < ax.length && i < aF.length && ax[i] === aF[i]) i++;
+  if (i === aF.length) return i < ax.length ? { id: ax[i], inner: true } : null;
+  if (i === ax.length) return null; // x contains F
+  return { id: ax[i], inner: false };
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// View models
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+function dominant(kinds) {
+  let best = 'import', r = -1;
+  for (const k in kinds) if (KINDS[k].rank > r && !(k === 'type' && Object.keys(kinds).length > 1)) { best = k; r = KINDS[k].rank; }
+  return best;
+}
+function aggregateEdges(F, mapper) {
+  const agg = new Map(), outer = new Set();
+  for (const e of DATA.edges) {
+    if (!edgeShown(e)) continue;
+    const rs = mapper(e.s), rt = mapper(e.t);
+    if (!rs || !rt || rs.id === rt.id || (!rs.inner && !rt.inner)) continue;
+    if (hidden(rs.id) || hidden(rt.id)) continue;
+    const key = rs.id + '\u0000' + rt.id;
+    let a = agg.get(key);
+    if (!a) { a = { s: rs.id, t: rt.id, n: 0, kinds: {}, links: [] }; agg.set(key, a); }
+    a.n++; a.kinds[e.k] = (a.kinds[e.k] || 0) + 1; a.links.push(e);
+    if (!rs.inner) outer.add(rs.id); if (!rt.inner) outer.add(rt.id);
+  }
+  for (const a of agg.values()) { a.kind = dominant(a.kinds); a.typeOnly = Object.keys(a.kinds).every(k => k === 'type'); }
+  return { edges: [...agg.values()], outer };
+}
+function buildGroupView(F) {
+  const inner = (KIDS.get(F) || []).filter(id => !hidden(id));
+  const { edges, outer } = aggregateEdges(F, x => rep(x, F));
+  if (state.flow) for (const st of flowById(state.flow).steps) { const r = rep(st.node, F); if (r && !r.inner && !hidden(r.id)) outer.add(r.id); }
+  return { type: 'group', F, inner, outer: [...outer], edges };
+}
+function buildEgoView(F) {
+  const deps = new Map(), users = new Map();
+  const collect = (list, side, other) => { for (const e of list || []) { if (!edgeShown(e)) continue; const o = e[other]; if (o === F || hidden(o)) continue; let a = side.get(o); if (!a) side.set(o, a = { links: [], kinds: {} }); a.links.push(e); a.kinds[e.k] = (a.kinds[e.k] || 0) + 1; } };
+  collect(OUT.get(F), deps, 't'); collect(IN.get(F), users, 's');
+  const edges = [];
+  for (const [o, a] of deps) edges.push({ s: F, t: o, n: a.links.length, kinds: a.kinds, kind: dominant(a.kinds), typeOnly: Object.keys(a.kinds).every(k => k === 'type'), links: a.links });
+  for (const [o, a] of users) edges.push({ s: o, t: F, n: a.links.length, kinds: a.kinds, kind: dominant(a.kinds), typeOnly: Object.keys(a.kinds).every(k => k === 'type'), links: a.links });
+  return { type: 'ego', F, deps: [...deps.keys()], users: [...users.keys()], edges };
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// Layout
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+const R = 400;
+let LBL = 1.4; // world units per screen pixel of label text at the fitted zoom (set per layout from the viewport)
+function expectedLabelScale() { const vp = viewport(), k = Math.min(vp.w / (2 * (R + 285)), vp.h / (2 * (R + 135))); return Math.pow(k, -0.9); }
+function labelMetrics(id, outward) {
+  const n = N.get(id), lines = wrap(n.label, outward ? 24 : 15), grp = isGroup(id), fs = (grp ? 13 : 12) * LBL;
+  const sub = grp || n.lines ? 1 : 0;
+  return { w: Math.max(...lines.map(l => l.length), sub ? 10 : 0) * fs * 0.56, h: (lines.length + sub) * fs * 1.2 };
+}
+function hashf(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return ((h >>> 0) % 100000) / 100000; }
+const sizeOf = id => { const n = N.get(id); return Math.sqrt(Math.max(n.code || 0, 30) + 60 * Math.sqrt(n.files || 1)); };
+const innerCache = new Map();
+const flagKey = () => `${S.tests}${S.types}${S.libs}${S.artifacts}`;
+
+function layoutInner(F, inner, edges) {
+  LBL = expectedLabelScale();
+  const key = F + '|' + flagKey() + '|' + LBL.toFixed(2);
+  if (innerCache.has(key)) return innerCache.get(key);
+  const n = inner.length, pos = new Map();
+  if (!n) { innerCache.set(key, pos); return pos; }
+  const sizes = inner.map(sizeOf), smax = Math.max(...sizes);
+  let rmax = Math.min(R * 0.3, R * (n > 12 ? 1.05 : 1.3) / Math.sqrt(n + 0.6)), rmin = Math.min(14, rmax * 0.55);
+  let rs = sizes.map(s => rmin + (rmax - rmin) * Math.pow(s / smax, 0.8));
+  const area = rs.reduce((a, r) => a + (r + 24) ** 2, 0), cap = 0.5 * R * R;
+  if (area > cap) { const f = Math.sqrt(cap / area); rs = rs.map(r => Math.max(8, (r + 24) * f - 24)); }
+  rs = rs.map((r, i) => { if (isGroup(inner[i])) return r; const nd = N.get(inner[i]); return Math.min(r, 9 + 24 * Math.sqrt(Math.min(nd.code || nd.lines || 0, 1500) / 1500)); }); // files are sized by their own length
+  const P = inner.map((id, i) => {
+    const node = N.get(id), h = node.hint;
+    const ang = i * 2.39996 + hashf(id) * 0.5, rad = R * 0.62 * Math.sqrt((i + 0.5) / n);
+    return { id, r: rs[i], x: h ? h[0] * R * 0.7 : Math.cos(ang) * rad, y: h ? h[1] * R * 0.7 : Math.sin(ang) * rad, hx: h ? h[0] * R * 0.7 : null, hy: h ? h[1] * R * 0.7 : null, vx: 0, vy: 0 };
+  });
+  const idx = new Map(P.map((p, i) => [p.id, i]));
+  const springs = edges.filter(e => idx.has(e.s) && idx.has(e.t)).map(e => ({ a: idx.get(e.s), b: idx.get(e.t), w: 1 + Math.log2(e.n) * 0.5 }));
+  const iters = 420;
+  for (let it = 0; it < iters; it++) {
+    const alpha = 1 - it / iters;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const a = P[i], b = P[j]; let dx = b.x - a.x, dy = b.y - a.y; let d2 = dx * dx + dy * dy; if (d2 < 1) { dx = hashf(a.id + b.id) - 0.5; dy = 0.5 - hashf(b.id + a.id); d2 = 1; }
+      const d = Math.sqrt(d2), min = a.r + b.r + 46;
+      const f = (5200 * (0.7 + (a.r + b.r) / 70)) / d2 + (d < min ? (min - d) * 0.25 : 0);
+      const fx = dx / d * f, fy = dy / d * f; a.vx -= fx; a.vy -= fy; b.vx += fx; b.vy += fy;
+    }
+    for (const s of springs) {
+      const a = P[s.a], b = P[s.b], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, target = a.r + b.r + 110;
+      const f = (d - target) * 0.0025 * s.w; a.vx += dx / d * f; a.vy += dy / d * f; b.vx -= dx / d * f; b.vy -= dy / d * f;
+    }
+    for (const p of P) {
+      if (p.hx !== null) { p.vx += (p.hx - p.x) * 0.05; p.vy += (p.hy - p.y) * 0.05; }
+      p.vx -= p.x * 0.0025; p.vy -= p.y * 0.0025;
+      p.x += p.vx * (0.25 + alpha * 0.6); p.y += p.vy * (0.25 + alpha * 0.6); p.vx *= 0.55; p.vy *= 0.55;
+      const lim = R - p.r - 34, d = Math.hypot(p.x, p.y); if (d > lim) { p.x *= lim / d; p.y *= lim / d; }
+    }
+  }
+  // hard collision resolve on boxes that include each label (below the node)
+  for (const p of P) { const m = labelMetrics(p.id, false); p.hw = Math.max(p.r, m.w / 2) + 6; p.top = p.r + 4; p.bot = p.r + 6 + m.h; }
+  for (let pass = 0; pass < 320; pass++) {
+    let moved = false;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+      const a = P[i], b = P[j];
+      const ox = Math.min(a.x + a.hw, b.x + b.hw) - Math.max(a.x - a.hw, b.x - b.hw);
+      const oy = Math.min(a.y + a.bot, b.y + b.bot) - Math.max(a.y - a.top, b.y - b.top);
+      if (ox > 0 && oy > 0) {
+        moved = true;
+        if (ox * 1.2 < oy) { const m = ox / 2 + 0.5, sgn = b.x >= a.x ? 1 : -1; a.x -= sgn * m; b.x += sgn * m; }
+        else { const m = oy / 2 + 0.5, sgn = b.y >= a.y ? 1 : -1; a.y -= sgn * m; b.y += sgn * m; }
+      }
+    }
+    for (const p of P) { // keep the node and its label inside the boundary
+      const lim = R - 24; const ex = Math.abs(p.x) + p.hw, ey = p.y > 0 ? p.y + p.bot : p.y - p.top;
+      const d = Math.hypot(ex, ey); if (d > lim) { const dc = Math.hypot(p.x, p.y) || 1, f = Math.max(0, dc - (d - lim)) / dc; p.x *= f; p.y *= f; }
+    }
+    if (!moved) break;
+  }
+  for (const p of P) pos.set(p.id, { x: p.x, y: p.y, r: p.r });
+  innerCache.set(key, pos);
+  return pos;
+}
+function layoutOuter(outer, inner, edges) {
+  const pos = new Map(); if (!outer.length) return { pos, ring: R };
+  const lines = outer.map(id => N.get(id).lines || 0), lmax = Math.max(1, ...lines);
+  const items = outer.map((id, i) => {
+    let sx = 0, sy = 0;
+    for (const e of edges) { const o = e.s === id ? e.t : e.t === id ? e.s : null; const p = o && inner.get(o); if (p) { sx += p.x * e.n; sy += p.y * e.n; } }
+    const a = sx || sy ? Math.atan2(sy, sx) : hashf(id) * Math.PI * 2;
+    const m = labelMetrics(id, true), r = 13 + 13 * Math.sqrt(lines[i] / lmax);
+    return { id, a, t: a, r, w: r * 2 + Math.min(m.w, 150) * 0.55 + 30 };
+  });
+  items.push({ id: '@title', a: -Math.PI / 2, t: -Math.PI / 2, r: 0, w: 240, pin: true });
+  let ring = R + 95;
+  const need = items.reduce((s, it) => s + it.w, 0);
+  if (need > 2 * Math.PI * ring) ring = need / (2 * Math.PI);
+  items.sort((p, q) => p.a - q.a);
+  for (let it = 0; it < 200; it++) {
+    for (let i = 0; i < items.length; i++) {
+      const p = items[i], q = items[(i + 1) % items.length];
+      let gap = q.a - p.a; if (i === items.length - 1) gap += Math.PI * 2;
+      const min = (p.w + q.w) / 2 / ring;
+      if (items.length > 1 && gap < min) { const m = (min - gap) / (p.pin || q.pin ? 1 : 2); if (!p.pin) p.a -= m; if (!q.pin) q.a += m; }
+    }
+    for (const p of items) { if (p.pin) continue; let d = p.t - p.a; d = Math.atan2(Math.sin(d), Math.cos(d)); p.a += d * 0.02; }
+    items.sort((p, q) => p.a - q.a);
+  }
+  for (const p of items) if (!p.pin) pos.set(p.id, { x: Math.cos(p.a) * ring, y: Math.sin(p.a) * ring, r: p.r, a: p.a });
+  return { pos, ring };
+}
+function layoutEgo(v) {
+  const pos = new Map(); pos.set(v.F, { x: 0, y: 0, r: 34 });
+  const order = list => list.slice().sort((a, b) => (anc(a).slice(1, -1).join('/') + N.get(a).label).localeCompare(anc(b).slice(1, -1).join('/') + N.get(b).label));
+  const place = (list, side) => {
+    const items = order(list), n = items.length; if (!n) return;
+    const perArc = 16, arcs = Math.ceil(n / perArc);
+    items.forEach((id, i) => {
+      const arc = arcs > 1 ? i % arcs : 0, k = arcs > 1 ? Math.floor(i / arcs) : i, m = arcs > 1 ? Math.ceil((n - arc) / arcs) : n;
+      const span = Math.min(150, 26 + m * 9) * Math.PI / 180, t = m === 1 ? 0 : (k / (m - 1) - 0.5) * span;
+      const rad = 330 + arc * 150, a = side > 0 ? t : Math.PI - t;
+      pos.set(id, { x: Math.cos(a) * rad, y: Math.sin(a) * rad, r: isGroup(id) ? 15 : 10, a });
+    });
+  };
+  place(v.deps, 1); place(v.users.filter(u => !v.deps.includes(u)), -1);
+  return pos;
+}
+function layout(v) {
+  if (v.type === 'ego') { v.pos = layoutEgo(v); v.ring = 0; v.bound = 500 + (Math.ceil(Math.max(v.deps.length, v.users.length) / 16) - 1) * 150; v.boundX = v.bound + 230; return v; }
+  const inner = layoutInner(v.F, v.inner, v.edges);
+  const { pos: outer, ring } = layoutOuter(v.outer, inner, v.edges);
+  v.pos = new Map([...inner, ...outer]); v.ring = v.outer.length ? ring : 0;
+  v.bound = v.outer.length ? ring + 40 : R + 40; v.boundX = v.outer.length ? ring + 190 : R + 40;
+  return v;
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// Drawing helpers
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function h(tag, attrs, ...kids) { const e = document.createElement(tag); for (const k in attrs || {}) { if (k === 'class') e.className = attrs[k]; else if (k === 'style') e.style.cssText = attrs[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); } for (const c of kids.flat()) if (c !== null && c !== undefined && c !== false) e.append(c.nodeType ? c : String(c)); return e; }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = n => n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + 'k' : String(n);
+function shapeKind(id) {
+  const n = N.get(id);
+  if (id.startsWith('ext:')) return 'hex';
+  if (id.startsWith('out:')) return 'diamond';
+  if (isGroup(id)) return 'circle';
+  if (n.fileKind === 'doc' || n.fileKind === 'data' || n.fileKind === 'config') return 'square';
+  return 'circle';
+}
+function shapePath(kind, r) {
+  if (kind === 'hex') { let d = ''; for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; d += (i ? 'L' : 'M') + (Math.cos(a) * r * 1.08).toFixed(1) + ',' + (Math.sin(a) * r * 1.08).toFixed(1); } return d + 'Z'; }
+  if (kind === 'diamond') { const q = r * 1.2; return `M0,${-q}L${q},0L0,${q}L${-q},0Z`; }
+  if (kind === 'square') { const q = r * 0.9, c = r * 0.3; return `M${-q + c},${-q}H${q - c}Q${q},${-q} ${q},${-q + c}V${q - c}Q${q},${q} ${q - c},${q}H${-q + c}Q${-q},${q} ${-q},${q - c}V${-q + c}Q${-q},${-q} ${-q + c},${-q}Z`; }
+  return `M${-r},0A${r},${r} 0 1,0 ${r},0A${r},${r} 0 1,0 ${-r},0Z`;
+}
+function wrap(label, max = 22) {
+  const words = String(label).split(/(?<=[\s/·_-])/); const lines = ['']; for (const w of words) { if ((lines[lines.length - 1] + w).length > max && lines[lines.length - 1]) lines.push(w.trimStart()); else lines[lines.length - 1] += w; }
+  return lines.slice(0, 3).map(s => s.trim());
+}
+function curve(a, b, bend = 0.14, padA = 0, padB = 0) {
+  const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+  const sx = a.x + ux * padA, sy = a.y + uy * padA, ex = b.x - ux * padB, ey = b.y - uy * padB;
+  const mx = (sx + ex) / 2 - uy * d * bend, my = (sy + ey) / 2 + ux * d * bend;
+  return { d: `M${sx.toFixed(1)},${sy.toFixed(1)}Q${mx.toFixed(1)},${my.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`, mx: (sx + 2 * mx + ex) / 4, my: (sy + 2 * my + ey) / 4, ex, ey, cx: mx, cy: my };
+}
+function arrowHead(c, size, color, parent, cls) {
+  const ang = Math.atan2(c.ey - c.cy, c.ex - c.cx), s = size;
+  const p = [[c.ex, c.ey], [c.ex - Math.cos(ang - 0.42) * s, c.ey - Math.sin(ang - 0.42) * s], [c.ex - Math.cos(ang + 0.42) * s, c.ey - Math.sin(ang + 0.42) * s]];
+  return el('path', { d: `M${p[0]}L${p[1]}L${p[2]}Z`, fill: color, class: cls }, parent);
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// Render
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+const labelEls = [];
+function render() {
+  for (const k in L) L[k].replaceChildren();
+  labelEls.length = 0;
+  const v = view, F = N.get(v.F);
+  // boundary
+  if (v.type === 'group') {
+    el('circle', { r: R, fill: F.color, 'fill-opacity': 0.035, stroke: F.color, 'stroke-opacity': 0.35, 'stroke-width': 1.5 }, L.bound);
+    if (v.ring) el('circle', { r: v.ring, fill: 'none', stroke: '#2a3443', 'stroke-dasharray': '2 7', 'stroke-width': 1 }, L.bound);
+    const t = el('text', { y: -R, 'text-anchor': 'middle', fill: F.color, 'font-weight': 700, 'stroke-width': 6, 'letter-spacing': '.3' }, L.bound);
+    t.textContent = `${F.id === 'repo' ? 'Repository' : F.label}  ·  L${depth(F.id)}`;
+    labelEls.push({ el: t, base: 15, y: -R, dy: 5 });
+  } else {
+    const t = el('text', { x: -330, y: -470, 'text-anchor': 'middle', fill: '#8592a3', 'stroke-width': 3 }, L.bound); t.textContent = v.users.length ? `used by (${v.users.length})` : 'nothing uses this file';
+    const t2 = el('text', { x: 330, y: -470, 'text-anchor': 'middle', fill: '#8592a3', 'stroke-width': 3 }, L.bound); t2.textContent = v.deps.length ? `uses (${v.deps.length})` : 'uses nothing tracked';
+    labelEls.push({ el: t, base: 12, y: -470, dy: 0 }, { el: t2, base: 12, y: -470, dy: 0 });
+  }
+  // edges
+  const maxN = Math.max(1, ...v.edges.map(e => e.n));
+  for (const e of v.edges) {
+    const a = v.pos.get(e.s), b = v.pos.get(e.t); if (!a || !b) continue;
+    const K = KINDS[e.kind], w = 1.2 + 3.2 * Math.log2(1 + e.n) / Math.log2(1 + maxN);
+    const outerEdge = v.type === 'group' && (!v.inner.includes(e.s) || !v.inner.includes(e.t));
+    const c = curve(a, b, v.type === 'ego' ? 0.06 : 0.13, a.r + 3, b.r + 6);
+    const g = el('g', { class: 'edge', 'data-s': e.s, 'data-t': e.t }, L.edges);
+    el('path', { d: c.d, stroke: K.color, 'stroke-width': w, 'stroke-opacity': outerEdge ? 0.5 : 0.7, 'stroke-dasharray': e.typeOnly ? KINDS.type.dash : K.dash, fill: 'none' }, g);
+    arrowHead(c, 6 + w * 1.4, K.color, g).setAttribute('fill-opacity', outerEdge ? 0.6 : 0.85);
+    const hit = el('path', { d: c.d, class: 'edge-hit' }, g);
+    hit.addEventListener('mousemove', ev => showTip(ev, edgeTip(e)));
+    hit.addEventListener('mouseleave', hideTip);
+    hit.addEventListener('mouseenter', () => focusOn([e.s, e.t], g));
+    hit.addEventListener('mouseout', () => unfocus());
+    hit.addEventListener('click', ev => { ev.stopPropagation(); select(e.t === v.F ? e.s : e.t); });
+  }
+  // nodes
+  const ids = [...v.pos.keys()];
+  for (const id of ids) drawNode(id, v.pos.get(id), v);
+  drawFlow();
+  applyCamera();
+  markSelection();
+}
+function drawNode(id, p, v) {
+  const n = N.get(id), center = id === v.F, inner = v.type === 'group' ? v.inner.includes(id) : center;
+  const g = el('g', { class: 'node fade-in', transform: `translate(${p.x.toFixed(1)},${p.y.toFixed(1)})`, 'data-id': id }, L.nodes);
+  const kind = shapeKind(id), grp = isGroup(id);
+  const fillOp = grp ? (inner ? 0.14 : 0.22) : (n.fileKind === 'test' ? 0.25 : 0.55);
+  if (grp && inner) {
+    el('path', { class: 'shape', d: shapePath(kind, p.r), fill: n.color, 'fill-opacity': fillOp, stroke: n.color, 'stroke-width': 1.6 }, g);
+    drawPreview(id, p.r, g, n.color);
+  } else {
+    el('path', { class: 'shape', d: shapePath(kind, p.r), fill: n.color, 'fill-opacity': fillOp + (grp ? 0 : 0.1), stroke: n.color, 'stroke-width': 1.5, 'stroke-dasharray': n.fileKind === 'test' ? '3 3' : null }, g);
+    if (grp) el('circle', { r: p.r * 0.45, fill: n.color, 'fill-opacity': 0.5 }, g);
+  }
+  // labels
+  const outward = v.type === 'group' ? !inner : !center;
+  let anchor = 'middle', lx = 0, ly = p.r, side = 'below';
+  if (outward && p.a !== undefined) {
+    const c = Math.cos(p.a), s = Math.sin(p.a);
+    if (v.type === 'ego') { anchor = c >= 0 ? 'start' : 'end'; side = c >= 0 ? 'right' : 'left'; }
+    else if (Math.abs(c) > 0.35) { anchor = c > 0 ? 'start' : 'end'; side = c > 0 ? 'right' : 'left'; }
+    else { side = s > 0 ? 'below' : 'above'; }
+  }
+  const lines = wrap(n.label, outward ? 24 : 15);
+  const sub = grp ? (n.files ? `${n.files} file${n.files === 1 ? '' : 's'}` : `${n.items} items`) : outward && v.type === 'ego' ? sectionOf(id) : (n.lines ? `${fmt(n.lines)} lines` : '');
+  const t = el('text', { 'text-anchor': anchor, fill: '#dfe6ee', 'stroke-width': 4, 'font-weight': grp || center ? 600 : 500 }, g);
+  lines.forEach((ln, i) => { const ts = el('tspan', { x: 0, dy: i ? '1.15em' : 0 }, t); ts.textContent = ln; });
+  let st = null;
+  if (sub) { st = el('tspan', { x: 0, dy: '1.25em', fill: '#7d8a9b', 'font-weight': 400, class: 'sub' }, t); st.textContent = sub; }
+  labelEls.push({ el: t, node: true, r: p.r, side, lines: lines.length + (sub ? 1 : 0), base: center ? 16 : grp ? 13 : 12 });
+  g.addEventListener('mouseenter', ev => { focusOn([id]); showTip(ev, nodeTip(id)); });
+  g.addEventListener('mousemove', ev => moveTip(ev));
+  g.addEventListener('mouseleave', () => { unfocus(); hideTip(); });
+  g.addEventListener('click', ev => { ev.stopPropagation(); select(id); });
+  g.addEventListener('dblclick', ev => { ev.stopPropagation(); open(id); });
+}
+function sectionOf(id) { const a = anc(id); return a.slice(1, -1).map(x => N.get(x).label).slice(-2).join(' › '); }
+function drawPreview(id, r, g, color) {
+  const v = buildGroupView(id), inner = layoutInner(id, v.inner, v.edges), s = (r * 0.8) / R;
+  const pg = el('g', { opacity: 0.85 }, g);
+  for (const e of v.edges) { const a = inner.get(e.s), b = inner.get(e.t); if (a && b) el('line', { x1: a.x * s, y1: a.y * s, x2: b.x * s, y2: b.y * s, stroke: color, 'stroke-opacity': 0.28, 'stroke-width': 0.8 }, pg); }
+  for (const [cid, p] of inner) el('path', { d: shapePath(shapeKind(cid), Math.max(1.6, p.r * s)), transform: `translate(${(p.x * s).toFixed(1)},${(p.y * s).toFixed(1)})`, fill: N.get(cid).color, 'fill-opacity': 0.75 }, pg);
+}
+function applyCamera() {
+  cam.setAttribute('transform', `translate(${camera.x.toFixed(2)},${camera.y.toFixed(2)}) scale(${camera.k.toFixed(4)})`);
+  const k = camera.k, f = Math.pow(k, -0.9);
+  for (const lb of labelEls) {
+    const fs = lb.base * f; lb.el.setAttribute('font-size', fs.toFixed(2)); lb.el.setAttribute('stroke-width', (3.5 * f).toFixed(2));
+    if (lb.node) {
+      const gap = 5 * f, lh = fs * 1.18;
+      let x = 0, y;
+      if (lb.side === 'below') y = lb.r + gap + fs * 0.85;
+      else if (lb.side === 'above') y = -lb.r - gap - lh * (lb.lines - 1) - fs * 0.25;
+      else { x = (lb.r + gap * 1.5) * (lb.side === 'right' ? 1 : -1); y = -lh * (lb.lines - 1) / 2 + fs * 0.35; }
+      lb.el.setAttribute('y', y.toFixed(2));
+      for (const ts of lb.el.children) ts.setAttribute('x', x.toFixed(2));
+    } else if (lb.dy !== undefined) lb.el.setAttribute('y', (lb.y + lb.dy * f).toFixed(2));
+  }
+  for (const b of L_badges()) b();
+  declutter();
+}
+let declutterQueued = false;
+/** Greedy label placement: the focus, selected, hovered and larger nodes keep their labels; colliding lower-priority labels hide until zoom makes room. */
+function declutter() {
+  if (declutterQueued) return; declutterQueued = true;
+  requestAnimationFrame(() => {
+    declutterQueued = false;
+    if (!view) return;
+    const items = [];
+    for (const g of L.nodes.children) {
+      const t = g.querySelector('text'); if (!t) continue;
+      const id = g.dataset.id, p = view.pos.get(id) || { r: 0 };
+      const pri = (id === state.sel ? 1e9 : 0) + (g.classList.contains('hl') ? 5e8 : 0) + (g.classList.contains('hl2') ? 1e8 : 0) + (id === view.F ? 1e9 : 0) + (isGroup(id) ? 1e6 : 0) + p.r * 1000 + (N.get(id).lines || 0);
+      t.style.visibility = 'visible';
+      items.push({ t, pri, box: t.getBoundingClientRect() });
+    }
+    items.sort((a, b) => b.pri - a.pri);
+    const kept = [];
+    for (const it of items) {
+      const b = it.box, hit = kept.some(k => b.left < k.right - 2 && b.right > k.left + 2 && b.top < k.bottom - 1 && b.bottom > k.top + 1);
+      if (hit) it.t.style.visibility = 'hidden'; else kept.push(b);
+    }
+  });
+}
+let badgeUpdaters = [];
+const L_badges = () => badgeUpdaters;
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// Camera & navigation
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+function viewport() {
+  const W = svg.clientWidth, H = svg.clientHeight;
+  const left = document.getElementById('flows').classList.contains('closed') ? 0 : 352;
+  const right = document.getElementById('panel').classList.contains('closed') ? 0 : 402;
+  return { W, H, cx: (left + W - right) / 2, cy: (60 + H - 14) / 2, w: Math.max(200, W - left - right - 20), h: Math.max(200, H - 60 - 24) };
+}
+function fitCamera(v = view) { const vp = viewport(), k = Math.min(vp.w / (2 * (v.boundX || v.bound)), vp.h / (2 * v.bound)); return { x: vp.cx, y: vp.cy, k }; }
+let anim = null;
+/** Stops the camera animation and the navigation transition riding on it (its completion callback is dropped). */
+function cancelAnim() { cancelAnimationFrame(anim); anim = null; state.busy = false; }
+function tween(to, ms = 450, done) {
+  cancelAnim(); const from = { ...camera }, t0 = performance.now();
+  const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const stepf = now => {
+    const t = Math.min(1, (now - t0) / ms), e = ease(t);
+    // interpolate in log-scale for k
+    camera.k = Math.exp(Math.log(from.k) + (Math.log(to.k) - Math.log(from.k)) * e);
+    camera.x = from.x + (to.x - from.x) * e; camera.y = from.y + (to.y - from.y) * e;
+    applyCamera();
+    if (t < 1) anim = requestAnimationFrame(stepf); else { anim = null; if (done) done(); }
+  };
+  anim = requestAnimationFrame(stepf);
+}
+function setView(F, opts = {}) {
+  state.focus = F;
+  view = layout(isGroup(F) ? buildGroupView(F) : buildEgoView(F));
+  if (state.sel && state.sel !== F && !view.pos.has(state.sel)) state.sel = null;
+  render();
+  renderCrumbs();
+  if (opts.camera) { Object.assign(camera, opts.camera); applyCamera(); }
+  const fit = fitCamera();
+  if (opts.instant) { Object.assign(camera, fit); applyCamera(); } else tween(fit, opts.ms || 520);
+  if (!opts.keepHash) writeHash();
+  renderPanel();
+}
+/** Zoom into a node: groups open as their own web, files open as their connection view. */
+function open(id) {
+  if (state.busy || id === state.focus) return;
+  if (!N.has(id)) return;
+  const p = view.pos.get(id);
+  const isChild = view.type === 'group' && view.inner.includes(id);
+  if (p && isChild && isGroup(id)) {
+    // fly into the preview, then swap to the child's web exactly where the preview dots were
+    const vp = viewport(), s = (p.r * 0.8) / R;
+    const k1 = Math.min(vp.w, vp.h) / (2 * R * s) * 0.92;
+    tween({ x: vp.cx - p.x * k1, y: vp.cy - p.y * k1, k: k1 }, 380, () => {
+      state.busy = false;
+      const start = { x: camera.x + p.x * camera.k, y: camera.y + p.y * camera.k, k: camera.k * s };
+      setView(id, { camera: start, ms: 420 });
+    });
+    state.busy = true;
+    return;
+  }
+  if (p) {
+    const vp = viewport(), k1 = camera.k * 2.2;
+    tween({ x: vp.cx - p.x * k1, y: vp.cy - p.y * k1, k: k1 }, 300, () => { state.busy = false; setView(id, { ms: 450 }); });
+    state.busy = true;
+    return;
+  }
+  setView(id);
+}
+function up() {
+  if (state.busy || state.focus === 'repo') return;
+  const child = state.focus, parent = N.get(child).parent;
+  const pv = layout(isGroup(parent) ? buildGroupView(parent) : buildEgoView(parent));
+  const p = pv.pos.get(child);
+  if (p && isGroup(child) && view.type === 'group') {
+    // start the parent view zoomed so the child sits where the old boundary was, then zoom out
+    const s = (p.r * 0.8) / R, k0 = camera.k / s;
+    const sx = camera.x - p.x * k0, sy = camera.y - p.y * k0;
+    state.sel = child;
+    setView(parent, { camera: { x: sx, y: sy, k: k0 }, ms: 520 });
+  } else { state.sel = child; setView(parent); }
+}
+function reveal(id, opts = {}) {
+  if (!N.has(id)) return;
+  const n = N.get(id);
+  const target = opts.open ? id : (n.parent || 'repo');
+  state.sel = id;
+  if (state.focus !== target) setView(target); else { renderPanel(); markSelection(); writeHash(); }
+}
+
+// wheel & pan
+let lastLevelChange = 0;
+svg.addEventListener('wheel', ev => {
+  ev.preventDefault();
+  if (state.busy) return;
+  const f = Math.exp(-ev.deltaY * (ev.ctrlKey ? 0.01 : 0.0016));
+  const rect = svg.getBoundingClientRect(), mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+  const wx = (mx - camera.x) / camera.k, wy = (my - camera.y) / camera.k;
+  cancelAnim();
+  camera.k *= f; camera.x = mx - wx * camera.k; camera.y = my - wy * camera.k;
+  applyCamera();
+  const fit = fitCamera(), now = performance.now();
+  if (now - lastLevelChange < 650) return;
+  if (camera.k > fit.k * 2.6) {
+    // the node under the cursor, or the one nearest the screen centre
+    const vp = viewport(), cx = (vp.cx - camera.x) / camera.k, cy = (vp.cy - camera.y) / camera.k;
+    let best = null, bd = Infinity;
+    for (const [id, p] of view.pos) {
+      if (id === view.F) continue;
+      const dc = Math.hypot(p.x - wx, p.y - wy);
+      if (dc < p.r * 1.25) { best = id; break; }
+      const d = Math.hypot(p.x - cx, p.y - cy) / p.r; if (d < bd && d < 2.2) { bd = d; best = id; }
+    }
+    if (best) { lastLevelChange = now; open(best); }
+  } else if (camera.k < fit.k * 0.55 && state.focus !== 'repo') { lastLevelChange = now; up(); }
+}, { passive: false });
+let drag = null;
+svg.addEventListener('mousedown', ev => { if (ev.button !== 0) return; drag = { x: ev.clientX, y: ev.clientY, cx: camera.x, cy: camera.y, moved: false }; });
+window.addEventListener('mousemove', ev => {
+  if (!drag) return;
+  const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+  if (Math.abs(dx) + Math.abs(dy) > 3) { drag.moved = true; svg.classList.add('panning'); }
+  if (drag.moved) { cancelAnim(); camera.x = drag.cx + dx; camera.y = drag.cy + dy; applyCamera(); }
+});
+window.addEventListener('mouseup', () => { setTimeout(() => { drag = null; }, 0); svg.classList.remove('panning'); });
+svg.addEventListener('click', () => { if (drag && drag.moved) return; state.sel = null; markSelection(); renderPanel(); writeHash(); });
+svg.addEventListener('dblclick', ev => { if (ev.target === svg) up(); });
+window.addEventListener('resize', () => { clearTimeout(window.__rz); window.__rz = setTimeout(() => setView(state.focus, { keepHash: true, instant: true }), 200); });
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// Highlight, selection, tooltips
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+/** Highlight nodes `ids` and, unless one edge is given, every edge touching them and the nodes at their other ends. */
+function focusOn(ids, edgeEl) {
+  svg.classList.add('focusing');
+  const focus = new Set(ids), neighbours = new Set();
+  for (const g of L.edges.children) {
+    const on = edgeEl ? g === edgeEl : focus.has(g.dataset.s) || focus.has(g.dataset.t);
+    g.classList.toggle('hl', on);
+    if (on) { neighbours.add(g.dataset.s); neighbours.add(g.dataset.t); }
+  }
+  for (const g of L.nodes.children) { const id = g.dataset.id; g.classList.toggle('hl', focus.has(id)); g.classList.toggle('hl2', neighbours.has(id) && !focus.has(id)); }
+  declutter();
+}
+function unfocus() { svg.classList.remove('focusing'); for (const g of svg.querySelectorAll('.hl,.hl2')) g.classList.remove('hl', 'hl2'); declutter(); }
+function select(id) { state.sel = id; markSelection(); renderPanel(); writeHash(); if (document.getElementById('panel').classList.contains('closed')) togglePanel(true); }
+function markSelection() {
+  for (const g of L.nodes.children) {
+    g.classList.toggle('sel', g.dataset.id === state.sel);
+    const old = g.querySelector('.pulse'); if (old) old.remove();
+    if (g.dataset.id === state.sel) { const p = view.pos.get(state.sel); el('path', { class: 'pulse', d: shapePath(shapeKind(state.sel), p.r + 4), stroke: '#fff' }, g); }
+  }
+  declutter(); // a newly selected label always wins its place
+}
+const tip = document.getElementById('tip');
+function showTip(ev, html) { tip.innerHTML = html; tip.style.display = 'block'; moveTip(ev); }
+function moveTip(ev) { const W = innerWidth, H = innerHeight, r = tip.getBoundingClientRect(); let x = ev.clientX + 16, y = ev.clientY + 14; if (x + r.width > W - 8) x = ev.clientX - r.width - 16; if (y + r.height > H - 8) y = ev.clientY - r.height - 14; tip.style.left = x + 'px'; tip.style.top = y + 'px'; }
+function hideTip() { tip.style.display = 'none'; }
+function nodeTip(id) {
+  const n = N.get(id), grp = isGroup(id);
+  const stats = grp ? `${n.files} files · ${fmt(n.lines)} lines` : n.lines ? `${fmt(n.lines)} lines` : '';
+  const hint = grp ? 'double-click or scroll to zoom in' : id.startsWith('ext:') || id.startsWith('out:') ? 'double-click to see what uses it' : 'double-click to see its connections';
+  return `<b>${esc(n.label)}</b><div class="t-path">${esc(n.path || anc(id).slice(1, -1).map(x => N.get(x).label).join(' › '))}</div>${n.desc ? `<div class="t-desc">${esc(n.desc.length > 260 ? n.desc.slice(0, 257) + '…' : n.desc)}</div>` : ''}<div class="t-l" style="margin-top:5px">${stats}${stats ? ' · ' : ''}${hint}</div>`;
+}
+function edgeTip(e) {
+  const kinds = Object.entries(e.kinds).sort((a, b) => KINDS[b[0]].rank - KINDS[a[0]].rank).map(([k, c]) => `<span style="color:${KINDS[k].color}">${c} ${KINDS[k].label}</span>`).join(' · ');
+  const links = e.links.slice(0, 12).map(l => `<div class="t-l">${esc(short(l.s))} → ${esc(short(l.t))}${l.names && l.names.length ? ` <span style="color:#6b7686">{${esc(l.names.slice(0, 5).join(', '))}${l.names.length > 5 ? ', …' : ''}}</span>` : ''}${l.note ? ` <span style="color:#9aa6b5">— ${esc(l.note)}</span>` : ''}</div>`).join('');
+  return `<b>${esc(N.get(e.s).label)} → ${esc(N.get(e.t).label)}</b><div style="margin:3px 0 5px">${kinds}</div>${links}${e.links.length > 12 ? `<div class="t-l">… ${e.links.length - 12} more</div>` : ''}`;
+}
+const short = id => { const n = N.get(id); return n.kind === 'file' ? (n.path || id).replace(/^shared\/animlib\//, 'animlib/') : n.label; };
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// Breadcrumbs, legend, panel
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+function renderCrumbs() {
+  const box = document.getElementById('crumbs'); box.replaceChildren();
+  const path = anc(state.focus);
+  path.forEach((id, i) => {
+    if (i) box.append(h('span', { class: 'sep' }, '›'));
+    const n = N.get(id);
+    box.append(h('span', { class: 'crumb' + (id === state.focus ? ' cur' : ''), onclick: () => { if (id !== state.focus) { state.sel = path[i + 1] || null; setView(id); } }, title: n.desc || '' },
+      h('span', { class: 'lv' }, `L${i}`), id === 'repo' ? 'Repository' : n.label));
+  });
+  if (!isGroup(state.focus)) box.append(h('span', { class: 'chip', style: 'margin-left:6px' }, 'file connections'));
+}
+function renderLegend() {
+  const box = document.getElementById('legend'); box.replaceChildren();
+  const shapes = h('div', { class: 'grp' }, h('span', { class: 'ttl' }, 'Nodes'),
+    ...[['circle', 'section / code file'], ['square', 'doc · data · config'], ['hex', 'external'], ['diamond', 'runtime artifact']].map(([k, l]) => {
+      const s = document.createElementNS(NS, 'svg'); s.setAttribute('width', 14); s.setAttribute('height', 14); s.setAttribute('viewBox', '-8 -8 16 16'); el('path', { d: shapePath(k, 6), fill: '#8aa4c8', 'fill-opacity': 0.5, stroke: '#8aa4c8' }, s);
+      return h('span', { class: 'item' }, s, l);
+    }));
+  const edges = h('div', { class: 'grp' }, h('span', { class: 'ttl' }, 'A → B: A uses B'),
+    ...Object.entries(KINDS).filter(([k]) => !['type', 'tests'].includes(k)).map(([k, K]) => h('span', { class: 'item' }, h('span', { class: 'sw' + (K.dash ? ' dash' : ''), style: `border-color:${K.color}` }), K.label)));
+  const tog = (key, label, sw) => h('span', { class: 'item toggle' + (S[key] ? '' : ' off'), title: 'click to toggle', onclick: () => { S[key] = !S[key]; innerCache.clear(); renderLegend(); setView(state.focus, { keepHash: true, ms: 300 }); } }, sw, (S[key] ? '☑ ' : '☐ ') + label);
+  const toggles = h('div', { class: 'grp' }, h('span', { class: 'ttl' }, 'Show'),
+    tog('types', 'type-only imports', h('span', { class: 'sw dash', style: `border-color:${KINDS.type.color}` })),
+    tog('tests', 'tests', h('span', { class: 'sw dash', style: `border-color:${KINDS.tests.color}` })),
+    tog('libs', 'npm libraries', null), tog('artifacts', 'artifacts', null));
+  const head = h('div', { class: 'lhead', onclick: () => { if (document.body.classList.contains('flows-open')) box.classList.toggle('pinned'); else box.classList.toggle('min'); } }, 'Legend', h('span', {}, box.classList.contains('min') ? '▸' : '▾'));
+  box.append(head, shapes, edges, toggles);
+}
+function togglePanel(open) { const p = document.getElementById('panel'); p.classList.toggle('closed', open === undefined ? !p.classList.contains('closed') : !open); document.getElementById('btn-panel').classList.toggle('on', !p.classList.contains('closed')); }
+function toggleFlows(open) { const p = document.getElementById('flows'); p.classList.toggle('closed', open === undefined ? !p.classList.contains('closed') : !open); document.getElementById('btn-flows').classList.toggle('on', !p.classList.contains('closed')); document.body.classList.toggle('flows-open', !p.classList.contains('closed')); }
+
+function connectionsOf(id) {
+  // edges crossing the node's boundary, grouped by the other side's section (files: by file)
+  const out = new Map(), inn = new Map(), grp = isGroup(id);
+  for (const e of DATA.edges) {
+    if (!edgeShown(e)) continue;
+    const sIn = inside(e.s, id), tIn = inside(e.t, id);
+    if (sIn === tIn) continue;
+    const other = sIn ? e.t : e.s;
+    const key = grp ? (rep(other, id) || { id: other }).id : other;
+    const m = sIn ? out : inn;
+    let a = m.get(key); if (!a) m.set(key, a = { id: key, links: [], kinds: {} });
+    a.links.push(e); a.kinds[e.k] = (a.kinds[e.k] || 0) + 1;
+  }
+  const sort = m => [...m.values()].sort((a, b) => b.links.length - a.links.length);
+  return { out: sort(out), inn: sort(inn) };
+}
+function flowsThrough(id) {
+  const res = [];
+  for (const f of DATA.flows) { const steps = f.steps.map((s, i) => inside(s.node, id) ? i : -1).filter(i => i >= 0); if (steps.length) res.push({ f, steps }); }
+  return res;
+}
+function renderPanel() {
+  const id = state.sel || state.focus, n = N.get(id), grp = isGroup(id);
+  const head = document.getElementById('phead'), body = document.getElementById('pbody');
+  const kindLabel = id === 'repo' ? 'repository' : id.startsWith('ext:') ? (n.kind || 'external') : id.startsWith('out:') ? 'runtime artifact' : grp ? (n.kind === 'group' ? 'section' : n.kind) : (n.fileKind || 'file');
+  head.replaceChildren(
+    h('div', { class: 'ptitle' }, h('span', { class: 'dot', style: `background:${n.color || '#8592a3'}` }), id === 'repo' ? 'Repository (3yellow3white)' : n.label, h('button', { class: 'close', onclick: () => togglePanel(false) }, '✕')),
+    h('div', { class: 'chips' }, h('span', { class: 'chip' }, kindLabel), h('span', { class: 'chip' }, `level ${depth(id)}`), id === state.focus ? h('span', { class: 'chip', style: 'color:var(--accent)' }, 'current view') : null),
+    n.path ? h('div', { class: 'path' }, n.path) : (id !== 'repo' ? h('div', { class: 'path' }, anc(id).slice(1).map(x => N.get(x).label).join(' › ')) : ''));
+  body.replaceChildren();
+  if (n.desc) body.append(h('p', { class: 'desc' }, n.desc));
+  if (n.note) body.append(h('p', { class: 'note' }, 'From the file: ' + n.note));
+  body.append(h('div', { class: 'stats' },
+    grp ? h('span', {}, h('b', {}, fmt(n.files)), ' files') : null, n.lines ? h('span', {}, h('b', {}, fmt(n.lines)), ' lines') : null,
+    n.bytes && !grp ? h('span', {}, h('b', {}, (n.bytes / 1024).toFixed(1)), ' KB') : null, n.exports ? h('span', {}, h('b', {}, n.exports.length), ' exports') : null));
+  const btns = h('div', { class: 'btns' });
+  if (id !== state.focus) btns.append(h('button', { class: 'btn primary', onclick: () => { if (!view.pos.has(id)) reveal(id, { open: true }); else open(id); } }, grp ? 'Zoom into this section' : 'Show its connections'));
+  if (id !== 'repo') btns.append(h('button', { class: 'btn', onclick: () => reveal(id) }, 'Show in its section'));
+  if (state.focus !== 'repo') btns.append(h('button', { class: 'btn', onclick: up }, '↑ Up a level'));
+  body.append(btns);
+  if (grp) {
+    const kids = KIDS.get(id), max = Math.max(1, ...kids.map(k => N.get(k).lines || 0));
+    body.append(h('h4', {}, `Contains (${kids.length})`));
+    for (const k of kids) { const c = N.get(k); body.append(h('div', { class: 'row', onclick: () => select2(k), ondblclick: () => reveal(k, { open: true }), title: c.desc || '' },
+      h('span', { class: 'dot', style: `background:${c.color};width:8px;height:8px` }), h('span', { class: 'grow' }, c.label + (isGroup(k) ? ' ›' : '')),
+      h('span', { class: 'bar', style: `width:${Math.max(2, 60 * (c.lines || 0) / max)}px` }), h('span', { class: 'n' }, fmt(c.lines || 0)))); }
+  }
+  if (n.exports && n.exports.length) body.append(h('h4', {}, 'Exports'), h('div', { class: 'chips' }, ...n.exports.slice(0, 40).map(x => h('span', { class: 'chip' }, x)), n.exports.length > 40 ? h('span', { class: 'chip' }, `+${n.exports.length - 40}`) : null));
+  if (n.sections && n.sections.length) body.append(h('h4', {}, 'Sections'), ...n.sections.map(s => h('div', { class: 'row', style: 'cursor:default' }, '§ ', h('span', { class: 'grow' }, s))));
+  if (n.testTitles && n.testTitles.length) body.append(h('h4', {}, 'Test cases (first)'), ...n.testTitles.map(s => h('div', { class: 'names', style: 'padding-left:6px;white-space:normal' }, '• ' + s)));
+  const fl = flowsThrough(id);
+  if (fl.length) {
+    body.append(h('h4', {}, 'Part of pipelines'));
+    for (const { f, steps } of fl) body.append(h('div', { class: 'row', onclick: () => startFlow(f.id, steps[0]) }, h('span', { class: 'dot', style: `background:${f.color};width:8px;height:8px` }), h('span', { class: 'grow' }, f.title), h('span', { class: 'n' }, steps.length > 4 ? `${steps.length} of ${f.steps.length} steps` : 'step ' + steps.map(s => s + 1).join(', '))));
+  }
+  const { out, inn } = connectionsOf(id);
+  const list = (title, items) => {
+    if (!items.length) return;
+    body.append(h('h4', {}, `${title} (${items.length})`));
+    for (const a of items.slice(0, 60)) {
+      const o = N.get(a.id), k = dominant(a.kinds);
+      body.append(h('div', { class: 'row', onclick: () => reveal(a.id), title: o.desc || '' }, h('span', { class: 'kind', style: `background:${KINDS[k].color}` }), h('span', { class: 'grow' }, short(a.id)), h('span', { class: 'n' }, a.links.length > 1 ? `×${a.links.length}` : KINDS[k].label)));
+      if (!grp) { const names = a.links.flatMap(l => l.names || []), notes = a.links.map(l => l.note).filter(Boolean); if (names.length || notes.length) body.append(h('div', { class: 'names', title: [...names, ...notes].join(', ') }, names.length ? `{ ${[...new Set(names)].join(', ')} }` : notes.join('; '))); }
+    }
+    if (items.length > 60) body.append(h('div', { class: 'names' }, `… ${items.length - 60} more`));
+  };
+  list(grp ? 'Uses (outside this section)' : 'Uses', out);
+  list(grp ? 'Used by (outside this section)' : 'Used by', inn);
+}
+function select2(id) { if (view.pos.has(id)) select(id); else reveal(id); }
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// Flows
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+const flowById = id => DATA.flows.find(f => f.id === id);
+function renderFlows() {
+  const body = document.getElementById('flowbody'); body.replaceChildren();
+  if (!state.flow) {
+    for (const f of DATA.flows) body.append(h('div', { class: 'flow', onclick: () => startFlow(f.id, 0) }, h('b', {}, h('span', { class: 'dot', style: `background:${f.color}` }), f.title), h('p', {}, f.summary, ` (${f.steps.length} steps)`)));
+    return;
+  }
+  const f = flowById(state.flow);
+  body.append(h('div', { class: 'flow', style: 'cursor:default;padding-left:0' }, h('b', {}, h('span', { class: 'dot', style: `background:${f.color}` }), f.title), h('p', {}, f.summary)));
+  const followBox = h('input', { type: 'checkbox' }); followBox.checked = state.follow; followBox.addEventListener('change', () => { state.follow = followBox.checked; if (state.follow) goStep(state.step); });
+  body.append(h('div', { class: 'player' },
+    h('button', { class: 'btn', onclick: () => goStep(state.step - 1), title: '← previous' }, '◀'),
+    h('button', { class: 'btn', onclick: togglePlay, title: 'play / pause' }, state.playing ? '❚❚' : '▶ play'),
+    h('button', { class: 'btn', onclick: () => goStep(state.step + 1), title: '→ next' }, '▶'),
+    h('button', { class: 'btn', onclick: stopFlow }, 'close'),
+    h('label', { title: 'Travel through the levels so each step is shown up close' }, followBox, 'Follow')));
+  const steps = h('div', { class: 'steps', style: 'margin-top:10px' });
+  f.steps.forEach((s, i) => {
+    const n = N.get(s.node);
+    const row = h('div', { class: 'step' + (i === state.step ? ' on' : ''), onclick: () => goStep(i) },
+      h('span', { class: 'num', style: i === state.step ? `background:${f.color}` : '' }, i + 1),
+      h('div', {}, h('div', { class: 'who' }, n ? short(s.node) : s.node), h('div', { class: 'what' }, s.text)));
+    steps.append(row);
+  });
+  body.append(steps);
+  const cur = steps.children[state.step]; if (cur) cur.scrollIntoView({ block: 'nearest' });
+}
+function startFlow(id, step = 0) { stopPlay(); state.flow = id; toggleFlows(true); innerCache.clear(); goStep(step, true); }
+function stopFlow() { stopPlay(); state.flow = null; document.getElementById('caption').style.display = 'none'; renderFlows(); setView(state.focus, { keepHash: true, ms: 300 }); }
+function goStep(i, rebuild) {
+  const f = flowById(state.flow); if (!f) return;
+  state.step = Math.max(0, Math.min(f.steps.length - 1, i));
+  const node = f.steps[state.step].node;
+  renderFlows();
+  if (state.follow) {
+    const target = isGroup(node) && node !== 'repo' ? N.get(node).parent : (N.get(node).parent || 'repo');
+    state.sel = node;
+    if (target !== state.focus) { setView(target, { keepHash: true }); showCaption(); return; }
+  }
+  if (rebuild || (view && view.type === 'group' && !rep(node, view.F) && node !== view.F)) setView(state.focus, { keepHash: true, ms: 300 });
+  else { drawFlow(); applyCamera(); }
+  if (state.follow) { state.sel = node; markSelection(); renderPanel(); }
+  showCaption();
+}
+function showCaption() {
+  const f = flowById(state.flow), s = f.steps[state.step], box = document.getElementById('caption');
+  box.style.display = 'block';
+  box.replaceChildren(h('div', { class: 'cap-h' }, h('span', { class: 'dot', style: `background:${f.color}` }), `${f.title} — step ${state.step + 1} / ${f.steps.length}: `, h('span', { style: 'color:' + f.color }, short(s.node))), h('div', { class: 'cap-t' }, s.text));
+}
+function togglePlay() { if (state.playing) stopPlay(); else { state.playing = setInterval(() => { const f = flowById(state.flow); if (!f || state.step >= f.steps.length - 1) { stopPlay(); return; } goStep(state.step + 1); }, state.follow ? 3200 : 2400); renderFlows(); } }
+function stopPlay() { if (state.playing) clearInterval(state.playing); state.playing = null; renderFlows(); }
+function flowRep(node) {
+  const v = view;
+  if (v.type === 'ego') return v.pos.has(node) ? node : null;
+  if (node === v.F || anc(v.F).includes(node)) return '@boundary';
+  const r = rep(node, v.F); return r && v.pos.has(r.id) ? r.id : null;
+}
+function drawFlow() {
+  L.flow.replaceChildren(); L.badges.replaceChildren(); badgeUpdaters = [];
+  if (!state.flow || !view) return;
+  const f = flowById(state.flow), reps = f.steps.map(s => flowRep(s.node));
+  const pt = id => id === '@boundary' ? { x: 0, y: -R, r: 6 } : view.pos.get(id);
+  // segments between consecutive distinct steps
+  for (let i = 1; i < reps.length; i++) {
+    const a = reps[i - 1], b = reps[i]; if (!a || !b || a === b) continue;
+    const cur = i === state.step, past = i < state.step;
+    const c = curve(pt(a), pt(b), 0.22, pt(a).r + 4, pt(b).r + 8);
+    el('path', { d: c.d, class: 'flowseg' + (cur ? ' cur' : ''), stroke: f.color, 'stroke-width': cur ? 5 : 2.5, 'stroke-opacity': cur ? 1 : past ? 0.55 : 0.22 }, L.flow);
+    if (cur) arrowHead(c, 16, f.color, L.flow);
+  }
+  // badges with step numbers
+  const byRep = new Map();
+  reps.forEach((r, i) => { if (!r) return; if (!byRep.has(r)) byRep.set(r, []); byRep.get(r).push(i); });
+  for (const [r, steps] of byRep) {
+    const p = pt(r), isCur = steps.includes(state.step);
+    const g = el('g', { class: 'fade-in' }, L.badges);
+    if (isCur) { const pg = el('g', { transform: `translate(${p.x.toFixed(1)},${p.y.toFixed(1)})` }, g); el('path', { d: shapePath(r === '@boundary' ? 'circle' : shapeKind(r), p.r + 9), fill: 'none', stroke: f.color, 'stroke-width': 3, class: 'pulse' }, pg); }
+    const label = steps.length > 4 ? `${steps[0] + 1}…${steps[steps.length - 1] + 1}` : steps.map(s => s + 1).join('·');
+    const bg = el('rect', { rx: 8, fill: isCur ? f.color : '#1a2433', stroke: f.color, 'stroke-width': 1.2 }, g);
+    const t = el('text', { 'text-anchor': 'middle', fill: isCur ? '#0b0f14' : f.color, 'font-weight': 700, 'stroke-width': 0 }, g);
+    t.textContent = label;
+    const upd = () => { const k = Math.pow(camera.k, -0.9), fs = 11 * k, w = (label.length * 6.6 + 10) * k, hh = 16 * k, x = p.x + p.r * 0.75, y = p.y - p.r * 0.75;
+      bg.setAttribute('x', x - w / 2); bg.setAttribute('y', y - hh / 2); bg.setAttribute('width', w); bg.setAttribute('height', hh); bg.setAttribute('rx', hh / 2);
+      t.setAttribute('x', x); t.setAttribute('y', y + fs * 0.36); t.setAttribute('font-size', fs); };
+    badgeUpdaters.push(upd);
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// Search
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+const q = document.getElementById('q'), results = document.getElementById('results');
+let hits = [], hi = 0;
+q.addEventListener('input', () => {
+  const s = q.value.trim().toLowerCase(); hi = 0;
+  if (!s) { results.style.display = 'none'; return; }
+  const toks = s.split(/\s+/);
+  hits = DATA.nodes.filter(n => n.id !== 'repo').map(n => {
+    const hay = `${n.label} ${n.path || ''} ${n.id}`.toLowerCase(), lab = n.label.toLowerCase();
+    if (!toks.every(t => hay.includes(t))) return null;
+    return { n, score: (lab.startsWith(s) ? 0 : lab.includes(s) ? 1 : 2) + (isGroup(n.id) ? -0.5 : 0) + depth(n.id) * 0.05 };
+  }).filter(Boolean).sort((a, b) => a.score - b.score).slice(0, 14).map(x => x.n);
+  results.replaceChildren(...hits.map((n, i) => h('div', { class: i === hi ? 'on' : '', onmousedown: ev => { ev.preventDefault(); pick(i); } }, h('span', { class: 'dot', style: `background:${n.color};width:8px;height:8px` }), n.label + (isGroup(n.id) ? ' ›' : ''), h('small', {}, n.path || anc(n.id).slice(1, -1).map(x => N.get(x).label).join(' › ')))));
+  results.style.display = hits.length ? 'block' : 'none';
+});
+q.addEventListener('keydown', ev => {
+  if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); hi = (hi + (ev.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; [...results.children].forEach((c, i) => c.classList.toggle('on', i === hi)); }
+  else if (ev.key === 'Enter' && hits.length) pick(hi);
+  else if (ev.key === 'Escape') { q.blur(); results.style.display = 'none'; }
+});
+q.addEventListener('blur', () => setTimeout(() => { results.style.display = 'none'; }, 100));
+function pick(i) { const n = hits[i]; results.style.display = 'none'; q.value = ''; q.blur(); if (!n) return; reveal(n.id); togglePanel(true); }
+
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// Keyboard, hash, boot
+// ════════════════════════════════════════════════════════════════════════════════════════════════════════════
+window.addEventListener('keydown', ev => {
+  if (ev.target === q) return;
+  if (ev.key === '/') { ev.preventDefault(); q.focus(); }
+  else if (ev.key === 'Escape' || ev.key === 'Backspace') { if (document.getElementById('help').classList.contains('on')) closeHelp(); else up(); }
+  else if (ev.key === 'ArrowRight' && state.flow) goStep(state.step + 1);
+  else if (ev.key === 'ArrowLeft' && state.flow) goStep(state.step - 1);
+  else if (ev.key === 'Enter' && state.sel && state.sel !== state.focus) open(state.sel);
+  else if (ev.key === '?') openHelp();
+  else if (ev.key === 'f' || ev.key === 'F') toggleFlows();
+  else if (ev.key === 'd' || ev.key === 'D') { togglePanel(); }
+  else if (ev.key === '0') { Object.assign(camera, fitCamera()); applyCamera(); }
+});
+function writeHash() { const s = '#' + encodeURIComponent(state.focus) + (state.sel ? '~' + encodeURIComponent(state.sel) : ''); if (location.hash !== s) history.replaceState(null, '', s); }
+const safeDecode = s => { try { return decodeURIComponent(s); } catch { return ''; } };
+function readHash() { const [f, s] = location.hash.slice(1).split('~').map(safeDecode); return { focus: N.has(f) ? f : 'repo', sel: s && N.has(s) ? s : null }; }
+window.addEventListener('hashchange', () => { const h = readHash(); if (h.focus === state.focus && h.sel === state.sel) return; state.sel = h.sel; if (h.focus !== state.focus) setView(h.focus, { keepHash: true }); else { markSelection(); renderPanel(); } });
+function openHelp() { document.getElementById('help').classList.add('on'); }
+function closeHelp() { document.getElementById('help').classList.remove('on'); try { localStorage.setItem('repomap-help', '1'); } catch {} }
+document.getElementById('help-ok').addEventListener('click', closeHelp);
+document.getElementById('help').addEventListener('click', ev => { if (ev.target.id === 'help') closeHelp(); });
+document.getElementById('btn-help').addEventListener('click', openHelp);
+document.getElementById('btn-panel').addEventListener('click', () => { togglePanel(); Object.assign(camera, fitCamera()); applyCamera(); });
+document.getElementById('btn-flows').addEventListener('click', () => { toggleFlows(); Object.assign(camera, fitCamera()); applyCamera(); });
+document.addEventListener('click', ev => { const c = ev.target.closest('[data-close]'); if (c) { if (c.dataset.close === 'flows') { toggleFlows(false); } } });
+
+document.getElementById('meta').textContent = `${DATA.meta.branch} @ ${DATA.meta.commit} · ${DATA.meta.trackedFiles} tracked files · ${DATA.edges.length} links`;
+renderLegend(); renderFlows(); togglePanel(true);
+const start = readHash(); state.sel = start.sel;
+setView(start.focus, { instant: true, keepHash: true });
+try { if (!localStorage.getItem('repomap-help')) openHelp(); } catch { openHelp(); }
+</script>
+</body>
+</html>
