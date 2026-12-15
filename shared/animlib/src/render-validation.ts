@@ -16,9 +16,15 @@ export function validateRenderableScene(scene: CompiledScene, hostPalette?: Colo
     if (geometry.kind === 'latex') layoutLatexGeometry(geometry);
     if (geometry.kind === 'text') layoutLatex(textTex(geometry.text ?? ''));
   };
+  const withId = (id: string, fn: () => void): void => {
+    try { fn(); } catch (error) {
+      const m = (error as Error).message ?? String(error);
+      throw new Error(m.startsWith(`${id}:`) || m.includes(`(${id})`) ? m : `${id}: ${m}`);
+    }
+  };
   const palette = paletteResolver(hostPalette ?? scene.options.palette);
   const prepareElement = (element: ElementState): void => {
-    prepareGeometry(element.geometry); palette.resolve(element.fill); palette.resolve(element.stroke);
+    withId(element.id, () => prepareGeometry(element.geometry)); palette.resolve(element.fill); palette.resolve(element.stroke);
   };
   palette.resolve(scene.options.background);
   if (scene.options.lighting && scene.options.lighting !== 'studio' && scene.options.lighting.receiver) {
@@ -26,14 +32,14 @@ export function validateRenderableScene(scene: CompiledScene, hostPalette?: Colo
   }
   for (const element of [...scene.initial, ...scene.lifecycle.flatMap(event => event.elements ?? [])]) prepareElement(element);
   for (const track of scene.tracks) {
-    if (track.action.geometry) prepareGeometry(track.action.geometry);
+    if (track.action.geometry) withId(track.action.ids[0] ?? 'morph', () => prepareGeometry(track.action.geometry!));
     const properties = track.action.properties as Partial<ElementState> | undefined;
     if (properties?.fill) palette.resolve(properties.fill);
     if (properties?.stroke) palette.resolve(properties.stroke);
     for (const state of Object.values(track.from)) {
       prepareElement(state);
       if (track.action.type === 'morph' && track.action.geometry?.kind === 'latex' && state.geometry.kind === 'latex') {
-        validateLatexMap(layoutLatexGeometry(state.geometry), layoutLatexGeometry(track.action.geometry), track.action.map);
+        withId(state.id, () => validateLatexMap(layoutLatexGeometry(state.geometry), layoutLatexGeometry(track.action.geometry!), track.action.map));
       } else if (track.action.map && Object.keys(track.action.map).length) throw new Error('Part mappings require a LaTeX-to-LaTeX morph.');
     }
   }

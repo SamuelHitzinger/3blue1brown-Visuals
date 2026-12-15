@@ -140,6 +140,8 @@ export class CanvasRenderer {
   private focusCameras:GPUBuffer[]=[];
   private pipelineDescriptor:GPURenderPipelineDescriptor|undefined;
   private depthOnlyPipeline:GPURenderPipeline|undefined;
+  private noDepthPipeline:GPURenderPipeline|undefined;
+  private noDepthBindGroups=new WeakMap<GPUBuffer,GPUBindGroup>();
   private uniform:GPUBuffer|undefined;
   private bindGroup:GPUBindGroup|undefined;
   private vertices:GPUBuffer|undefined;
@@ -187,7 +189,7 @@ export class CanvasRenderer {
     this.gpuRetained?.dispose();this.gpuRetained=undefined;
     this.gpuImages?.dispose();this.gpuImages=undefined;this.imagePipeline=undefined;this.imageTransparentPipeline=undefined;this.imageDepthPipeline=undefined;this.imageDescriptor=undefined;this.imageCameras.clear();
     this.compositor?.dispose();this.compositor=undefined;
-    this.depthOnlyPipeline=undefined;this.pipelineDescriptor=undefined;
+    this.depthOnlyPipeline=undefined;this.noDepthPipeline=undefined;this.noDepthBindGroups=new WeakMap();this.pipelineDescriptor=undefined;
     for(const resource of this.viewResources.values())resource.uniform.destroy();this.viewResources.clear();
     this.vertices?.destroy();this.uniform?.destroy();this.depthTexture?.destroy();this.colorTexture?.destroy();
     const device=this.device;this.device=undefined;
@@ -374,6 +376,9 @@ export class CanvasRenderer {
     const transparentPipeline=await device.createRenderPipelineAsync({...descriptor,depthStencil:{...descriptor.depthStencil!,depthWriteEnabled:false}});
     if(this.disposed)throw new Error('Renderer is disposed.');
     this.transparentPipeline=transparentPipeline;
+    const noDepthPipeline=await device.createRenderPipelineAsync({...descriptor,depthStencil:{...descriptor.depthStencil!,depthWriteEnabled:false,depthCompare:'always'}});
+    if(this.disposed)throw new Error('Renderer is disposed.');
+    this.noDepthPipeline=noDepthPipeline;
     const imageModule=device.createShaderModule({code:imageShader});
     const imageInfo=await imageModule.getCompilationInfo();
     if(this.disposed)throw new Error('Renderer is disposed.');
@@ -508,10 +513,11 @@ export class CanvasRenderer {
     let offset=0;
     for(const batch of ordered)for(const item of batch.items){data.set(item.vertices,offset);offset+=item.vertices.length;}
     this.retained.endFrame();
-    const clear=parseColor(palette.resolve(options.background));
+    const clear=ordered[0]?.look?[...ordered[0].look.background,1]:parseColor(palette.resolve(options.background));
     const atomFrame=collectAtomFrame(frame,ordered,this.atomStore,palette.palette,this.canvas.width/Math.max(1e-6,width));
     if(this.gl){this.gl.render(data,ordered,clear,this.canvas.width,this.canvas.height,atomFrame,frame.time??0);this.frameRendered();return;}
-    if((atomFrame||ordered.some(b=>b.look))&&(!this.gpuAtoms||ordered.some(b=>b.look)&&!this.gpuPost))throw new Error('Molecular rendering was not prepared for this scene.');
+    const needsPost=ordered.some((b,i)=>Boolean(b.look&&(atomFrame?.draws[i]?.length||b.rect)));
+    if((atomFrame&&!this.gpuAtoms)||(needsPost&&!this.gpuPost))throw new Error('Molecular rendering was not prepared for this scene.');
     this.gpuAtoms?.beginFrame(atomFrame);
     const device=this.device!;
     this.modelTextures??=new GPUModelTextures(device,this.models?.images??new Map());
@@ -539,8 +545,8 @@ export class CanvasRenderer {
       let descriptor:GPURenderPassDescriptor={colorAttachments:[{view:colorView,resolveTarget:target,clearValue:{r:clear[0],g:clear[1],b:clear[2],a:1},loadOp:index===0?'clear':'load',storeOp:'store'}],depthStencilAttachment:{view:depthView,depthClearValue:1,depthLoadOp:'clear',depthStoreOp:'store'}};
       const loaded=(d:GPURenderPassDescriptor):GPURenderPassDescriptor=>({...d,colorAttachments:[...d.colorAttachments].map(a=>a?{...a,loadOp:'load' as const}:a),depthStencilAttachment:{...d.depthStencilAttachment!,depthLoadOp:'load'}});
       const atomsHere=Boolean(this.gpuAtoms?.hasDraws(index));
-      if(batch.look) {
-        // Cinematic: atoms → single-sample HDR/normal/depth targets → post chain → this view's canvas pass (color + depth).
+      if(batch.look&&(atomsHere||batch.rect)) {
+        // Post chain: atoms → single-sample HDR/normal/depth targets → post chain → this view's canvas pass (color + depth).
         const rect=batch.rect??[0,0,this.canvas.width,this.canvas.height],scene=this.gpuPost!.scenePass(encoder,rect,this.canvas.width,this.canvas.height);
         if(atomsHere)this.gpuAtoms!.draw(scene,index,resources.uniform,'cinematic');
         scene.end();
@@ -554,18 +560,33 @@ export class CanvasRenderer {
         if(batch.rect){const [x,y,w,h]=batch.rect;pass.setViewport(x,y,w,h,0,1);pass.setScissorRect(x,y,w,h);}
         this.gpuAtoms!.draw(pass,index,resources.uniform,'direct');pass.end();descriptor=loaded(descriptor);
       }
+      const noDepth=(uniform:GPUBuffer)=>{
+        const pipeline=this.noDepthPipeline!;
+        let bindGroup=this.noDepthBindGroups.get(uniform);
+        if(!bindGroup){bindGroup=device.createBindGroup({layout:pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:uniform}}]});this.noDepthBindGroups.set(uniform,bindGroup);}
+        return {pipeline,bindGroup};
+      };
       if(batch.commands.some(command=>'children' in command)) {
         this.compositor??=new GPUCompositor(device,this.format!);
         this.depthOnlyPipeline??=device.createRenderPipeline({...this.pipelineDescriptor!,fragment:{...this.pipelineDescriptor!.fragment!,targets:[{format:this.format!,writeMask:0}]}});
         const depthBindGroup=device.createBindGroup({layout:this.depthOnlyPipeline.getBindGroupLayout(0),entries:[{binding:0,resource:{buffer:resources.uniform}}]});
         this.compositor.render(encoder,batch.commands,descriptor,batch.rect,this.canvas.width,this.canvas.height,(pass,command,depthOnly)=>{
-          pass.setPipeline(depthOnly?this.depthOnlyPipeline!:command.opaque?this.pipeline!:this.transparentPipeline!);pass.setBindGroup(0,depthOnly?depthBindGroup:command.opaque?resources!.bindGroup:resources!.transparentBindGroup);
-          this.drawGPU(pass,command,resources!.uniform,depthOnly?this.depthOnlyPipeline!:command.opaque?this.pipeline!:this.transparentPipeline!,Boolean(depthOnly));
+          if(depthOnly&&command.noDepthTest)return;
+          const overlay=!depthOnly&&command.noDepthTest?noDepth(resources!.uniform):undefined;
+          const pipeline=depthOnly?this.depthOnlyPipeline!:overlay?overlay.pipeline:command.opaque?this.pipeline!:this.transparentPipeline!;
+          const bindGroup=depthOnly?depthBindGroup:overlay?overlay.bindGroup:command.opaque?resources!.bindGroup:resources!.transparentBindGroup;
+          pass.setPipeline(pipeline);pass.setBindGroup(0,bindGroup);
+          this.drawGPU(pass,command,resources!.uniform,pipeline,Boolean(depthOnly));
         });
       } else {
         const pass=encoder.beginRenderPass(descriptor);
         if(batch.rect){const [x,y,w,h]=batch.rect;pass.setViewport(x,y,w,h,0,1);pass.setScissorRect(x,y,w,h);}
-        for(const command of batch.commands)if('first' in command){pass.setPipeline(command.opaque?this.pipeline!:this.transparentPipeline!);pass.setBindGroup(0,command.opaque?resources.bindGroup:resources.transparentBindGroup);this.drawGPU(pass,command,resources.uniform,command.opaque?this.pipeline!:this.transparentPipeline!,false);}
+        for(const command of batch.commands)if('first' in command){
+          const overlay=command.noDepthTest?noDepth(resources.uniform):undefined;
+          const pipeline=overlay?overlay.pipeline:command.opaque?this.pipeline!:this.transparentPipeline!;
+          pass.setPipeline(pipeline);pass.setBindGroup(0,overlay?overlay.bindGroup:command.opaque?resources.bindGroup:resources.transparentBindGroup);
+          this.drawGPU(pass,command,resources.uniform,pipeline,false);
+        }
         pass.end();
       }
       };

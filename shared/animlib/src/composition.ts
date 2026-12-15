@@ -18,11 +18,13 @@ export interface LayerEffect {
 }
 /** Shared draw order for the two native graphics backends. */
 export type RenderCommand =
-  | { first: number; count: number; opaque: boolean; modelMaterial?: ModelMaterial; mesh?: RetainedMesh; instances?: Float32Array[]; imageBinding?: ImageBinding }
+  | { first: number; count: number; opaque: boolean; noDepthTest?: boolean; modelMaterial?: ModelMaterial; mesh?: RetainedMesh; instances?: Float32Array[]; imageBinding?: ImageBinding }
   | ({ children: RenderCommand[]; opacity: number; opaque: boolean } & LayerEffect);
 export interface DrawItem {
   modelMaterial?: ModelMaterial;
   depth: number; vertices: Float32Array; transparent: boolean; screen: boolean;
+  /** Draw after depth-tested geometry with depth test disabled (3D world-space labels by default). */
+  noDepthTest?: boolean;
   /** Requires world-space packing after the effective camera is known. */
   cameraDependentGeometry?: boolean;
   mesh?: RetainedMesh; instance?: Float32Array;
@@ -47,7 +49,7 @@ export function composeItems(items: DrawItem[], first: number): { commands: Rend
       return [images.get(image),sampling];
     })]);materialKeys.set(material,key);return key;
   };
-  interface Unit extends LayerEffect { depth: number; transparent: boolean; item?: DrawItem; children?: Unit[]; opacity: number; }
+  interface Unit extends LayerEffect { depth: number; transparent: boolean; noDepthTest?: boolean; item?: DrawItem; children?: Unit[]; opacity: number; }
   const root: Unit[] = [], groups = new Map<string, Unit>();
   for (const item of items) {
     let children = root;
@@ -58,7 +60,7 @@ export function composeItems(items: DrawItem[], first: number): { commands: Rend
       unit.transparent ||= item.transparent;
       children = unit.children!;
     }
-    children.push({ depth: item.depth, transparent: item.transparent, item, opacity: 1 });
+    children.push({ depth: item.depth, transparent: item.transparent, ...(item.noDepthTest ? { noDepthTest: true } : {}), item, opacity: 1 });
   }
   const ordered: DrawItem[] = [];
   const build = (units: Unit[]): RenderCommand[] => {
@@ -68,7 +70,9 @@ export function composeItems(items: DrawItem[], first: number): { commands: Rend
     const transparent = (unit: Unit): boolean => unit.receiverLight === undefined
       && (unit.transparent || Boolean(unit.children?.some(transparent)));
     for (const unit of units) unit.transparent = transparent(unit);
-    units.sort((a,b) => Number(a.transparent)-Number(b.transparent) || b.depth-a.depth);
+    // Draw noDepthTest items (default 3D labels + halos) after all depth-tested geometry, back-to-front by depth.
+    units.sort((a,b) => Number(Boolean(a.noDepthTest))-Number(Boolean(b.noDepthTest))
+      || (a.noDepthTest ? b.depth-a.depth : Number(a.transparent)-Number(b.transparent) || b.depth-a.depth));
     const merged: RenderCommand[] = [];
     for (const unit of units) {
       if (unit.children) {
@@ -78,6 +82,7 @@ export function composeItems(items: DrawItem[], first: number): { commands: Rend
       const item=unit.item!,count=item.vertices.length/VERTEX_FLOATS,previous=merged.at(-1);
       ordered.push(item);
       const compatible=previous && 'first' in previous && previous.opaque===!item.transparent
+        && Boolean(previous.noDepthTest)===Boolean(item.noDepthTest)
         && materialKey(previous.modelMaterial)===materialKey(item.modelMaterial)
         && imageBindingKey(previous.imageBinding)===imageBindingKey(item.imageBinding);
       // Transparent models can contain thousands of adjacent triangles with the
@@ -85,7 +90,7 @@ export function composeItems(items: DrawItem[], first: number): { commands: Rend
       // and instances array for every triangle after the global depth sort.
       if(compatible && 'first' in previous && previous.mesh && previous.mesh===item.mesh && previous.instances!.length<MAX_INSTANCES)previous.instances!.push(item.instance!);
       else if(compatible && 'first' in previous && !previous.mesh && !item.mesh && previous.first+previous.count===first)previous.count+=count;
-      else merged.push({first,count,opaque:!item.transparent,...(item.imageBinding?{imageBinding:item.imageBinding}:{}),...(item.modelMaterial?{modelMaterial:item.modelMaterial}:{}),...(item.mesh?{mesh:item.mesh,instances:[item.instance!]}:{})});
+      else merged.push({first,count,opaque:!item.transparent,...(item.noDepthTest?{noDepthTest:true}:{}),...(item.imageBinding?{imageBinding:item.imageBinding}:{}),...(item.modelMaterial?{modelMaterial:item.modelMaterial}:{}),...(item.mesh?{mesh:item.mesh,instances:[item.instance!]}:{})});
       first+=count;
     }
     return merged;

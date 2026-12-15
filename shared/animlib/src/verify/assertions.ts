@@ -4,7 +4,9 @@
  * pass. Assertions come from the plan (planner session) and host templates, not from the shot author.
  */
 import { AtomStore, atomGap, getScreenBounds, getWorldBounds, detectOverlaps, worldAtoms } from '../core.js';
-import type { AssetGeometryResolver, AtomSelect, Bounds3D, CompiledScene, Frame, ElementState } from '../core.js';
+import type { AssetGeometryResolver, AtomSelect, Bounds3D, CompiledScene, Frame, ElementState, Geometry, Vec3 } from '../core.js';
+import { project, rotate } from '../geometry.js';
+import { SpatialFrame } from '../spatial.js';
 
 /**
  * Atom selections: `id`, `id@bp:a-b` (both DNA strands over base pairs a–b), `id@strand1:a-b`, `id@strand2:a-b`,
@@ -114,13 +116,32 @@ export type Assertion =
   | { kind: 'follows'; id: string; during: Interval; axis: 'x' | 'y' | 'z'; expr: string; tolerance: number; why?: string }
   | { kind: 'areaRatio'; id: string; during: Interval; expr: string; tolerance: number; why?: string }
   | { kind: 'textClear'; during: Interval; why?: string }
+  | { kind: 'noOverprint'; during: Interval; maxOverlap?: number; why?: string }
   | { kind: 'contact'; a: string; b: string; during: Interval; maxGap: number; minGap?: number; why?: string }
   | { kind: 'ropeIntegrity'; id: string; during: Interval; maxStretch?: number; maxContour?: number; why?: string }
   | { kind: 'cutHolds'; ids: string[]; during: Interval; why?: string }
   | { kind: 'legible'; during: Interval; minHeight?: number; ids?: string[]; why?: string }
+  | { kind: 'safeArea'; during: Interval; margin?: number; ids?: string[]; why?: string }
   | { kind: 'strandIntegrity'; id: string; during: Interval; whole?: boolean; why?: string };
 
-export const ASSERTION_KINDS = ['exists', 'onScreen', 'moves', 'still', 'near', 'apart', 'smooth', 'follows', 'areaRatio', 'textClear', 'contact', 'ropeIntegrity', 'strandIntegrity', 'cutHolds', 'legible'] as const;
+export const ASSERTION_KINDS = ['exists', 'onScreen', 'moves', 'still', 'near', 'apart', 'smooth', 'follows', 'areaRatio', 'textClear', 'noOverprint', 'contact', 'ropeIntegrity', 'strandIntegrity', 'cutHolds', 'legible', 'safeArea'] as const;
+
+/** Default minimum projected glyph (em) height as a fraction of frame height (~30 px at 1080p). */
+export const DEFAULT_LEGIBLE_MIN_HEIGHT = 0.028;
+/** Default inset fraction on each frame edge for safeArea. */
+export const DEFAULT_SAFE_AREA_MARGIN = 0.04;
+/** Opacity above which a label counts as visible for safeArea, textClear and noOverprint. */
+export const LABEL_VISIBLE_OPACITY = 0.05;
+/** Default maximum allowed box-overlap fraction of the smaller label for noOverprint. */
+export const DEFAULT_NO_OVERPRINT_MAX_OVERLAP = 0.3;
+
+/** Host-added whole-scene label quality assertions (legible + safeArea). */
+export function hostSceneAssertions(duration: number): Assertion[] {
+  return [
+    { kind: 'legible', during: [0, duration], why: 'host: every label is readable at delivery size' },
+    { kind: 'safeArea', during: [0, duration], why: 'host: every label stays inside the safe area' },
+  ];
+}
 
 /** Prompt-facing description (planner and author see the same contract). */
 export const ASSERTION_DOC = `Assertions (scene-local seconds; ids are scene element ids; world units unless noted):
@@ -133,8 +154,10 @@ export const ASSERTION_DOC = `Assertions (scene-local seconds; ids are scene ele
 - {"kind":"smooth","ids","during","maxSpeed"} — no frame-to-frame jump faster than maxSpeed (units/s) at 30 fps.
 - {"kind":"follows","id","during","axis":"x"|"y"|"z","expr","tolerance"} — bounds-centre coordinate stays within tolerance of expr(t); expr uses t (scene seconds), + - * / ^, sin cos exp sqrt abs min max clamp, pi.
 - {"kind":"areaRatio","id","during","expr","tolerance"} — area of a closed path (its points, local units) divided by its area at during[0] stays within tolerance (relative) of expr(t).
-- {"kind":"textClear","during"} — no two text/LaTeX labels overlap on screen.
-- {"kind":"legible","during","minHeight"?:0.018,"ids"?:[...]} — every visible label is at least minHeight of the frame tall (host adds this for the whole scene); with ids, those labels must also be present, text and visible throughout (a missing title fails).
+- {"kind":"textClear","during"} — no two visible (opacity > 0.05) text/LaTeX labels overlap on screen, including mid-fade during transitions.
+- {"kind":"noOverprint","during","maxOverlap"?:0.3} — no visible (opacity > 0.05) text/LaTeX label overprints another label (> maxOverlap of the smaller label's screen box) or performs a visible unmapped whole-expression morph on one id; fade out completely before replacing or use named \\animpart morphs.
+- {"kind":"legible","during","minHeight"?:0.028,"ids"?:[...]} — every visible label's projected glyph (em) height is at least minHeight of the frame height (~30 px at 1080p; base font size scale, not the multiline/fraction box; host adds this for the whole scene); with ids, those labels must also be present, text and visible throughout (a missing title fails).
+- {"kind":"safeArea","during","margin"?:0.04,"ids"?:[...]} — every visible (opacity > 0.05) text/LaTeX label's screen box lies inside the frame inset by margin on every side (host adds this for the whole scene).
 - {"kind":"contact","a","b","during","maxGap"} — molecular (atoms) elements: the closest atom surfaces of a and b stay within maxGap world units (molecular scenes: 1 unit = 1 nm, so 0.3 = 3 Å) — real contact, not bounding boxes; only atoms still present count. a / b may select atoms of an element: "dna@bp:40-70" (both strands), "dna@strand1:40-70", "dna@strand2:40-70", "rpa@chain:A", "x@group:a-b". "minGap" bounds interpenetration: atom surfaces may not overlap deeper than that (default -0.15: deposited complexes touch at about -0.1 with these radii; anything deeper is a clash). Sampled 10 times per second.
 - {"kind":"ropeIntegrity","id","during","maxStretch"?:1.2,"maxContour"?:1.08} — two checks in one kind. With a bare id (a dynamic DNA / flexible strand): axis strain — no segment stretched beyond maxStretch × its rest length and total contour within maxContour of rest. With a strand or base-pair selection ("dna@strand2:0-219"): material — every selected nucleotide is present in the strand's own material and consecutive nucleotide centroids stay within 0.9 nm (maxStretch / maxContour do not apply). Base pairs are 0-based.
 - {"kind":"strandIntegrity","id":"dna@strand1:0-159","during","whole"?:false} — the selected strand material: every selected nucleotide present in the strand's own material and consecutive nucleotide centroids within 0.9 nm (a hand-off display never stands in for material); requires a strand or base-pair selection; with whole: true the selection must cover the entire molecule.
@@ -173,8 +196,10 @@ export function validateAssertion(a: unknown, path: string): Assertion {
     case 'follows': str('id'); if (!['x', 'y', 'z'].includes(x.axis as string)) throw new Error(`${path}.axis must be x, y or z.`); str('expr'); num('tolerance'); compileExpression(x.expr as string, ['t']); break;
     case 'areaRatio': str('id'); str('expr'); num('tolerance'); compileExpression(x.expr as string, ['t']); break;
     case 'textClear': break;
+    case 'noOverprint': if (x.maxOverlap !== undefined) { num('maxOverlap', 0); if ((x.maxOverlap as number) > 1) throw new Error(`${path}.maxOverlap must be ≤ 1.`); } break;
     case 'contact': str('a'); str('b'); num('maxGap'); if (x.minGap !== undefined && (typeof x.minGap !== 'number' || !Number.isFinite(x.minGap))) throw new Error(`${path}.minGap must be a number (negative = allowed interpenetration).`); parseTarget(x.a as string); parseTarget(x.b as string); break;
     case 'legible': if (x.minHeight !== undefined) num('minHeight'); if (x.ids !== undefined && (!Array.isArray(x.ids) || !x.ids.length || !x.ids.every(i => typeof i === 'string' && i.trim()))) throw new Error(`${path}.ids must list label element ids.`); break;
+    case 'safeArea': if (x.margin !== undefined) { num('margin', 0); if ((x.margin as number) >= 0.5) throw new Error(`${path}.margin must be < 0.5.`); } if (x.ids !== undefined && (!Array.isArray(x.ids) || !x.ids.length || !x.ids.every(i => typeof i === 'string' && i.trim()))) throw new Error(`${path}.ids must list label element ids.`); break;
     case 'strandIntegrity': str('id'); if (!/@(strand1|strand2|bp):\d+-\d+$/.test(x.id as string)) throw new Error(`${path}.id must select strand material, e.g. "dna@strand1:0-159" (strandIntegrity checks nucleotides, not the rope axis).`); parseTarget(x.id as string); if (x.whole !== undefined && typeof x.whole !== 'boolean') throw new Error(`${path}.whole must be a boolean.`); break;
     case 'cutHolds': if (!Array.isArray(x.ids) || !x.ids.length) throw new Error(`${path}.ids must list element ids.`); break;
     case 'ropeIntegrity': str('id'); parseTarget(x.id as string); if (x.maxStretch !== undefined) num('maxStretch', 1); if (x.maxContour !== undefined) num('maxContour', 1); break;
@@ -187,6 +212,107 @@ function times([t0, t1]: Interval, duration: number, fps = FPS): number[] {
   const n = Math.max(1, Math.round((b - a) * fps));
   return Array.from({ length: n + 1 }, (_, i) => a + (b - a) * i / n);
 }
+
+/** Regular grid plus lifecycle boundaries and interior points of active tracks (catches short fades and transitions). */
+function transitionTimes([t0, t1]: Interval, duration: number, fps: number, scene?: CompiledScene): number[] {
+  const a = Math.max(0, Math.min(duration, t0)), b = Math.max(a, Math.min(duration, t1));
+  const set = new Set<number>();
+  const add = (t: number) => {
+    if (t >= a - 1e-9 && t <= b + 1e-9) set.add(Math.round(Math.max(a, Math.min(b, t)) * 1e6) / 1e6);
+  };
+  for (const t of times([t0, t1], duration, fps)) add(t);
+  if (scene) {
+    for (const ev of scene.lifecycle) add(ev.time);
+    for (const tr of scene.tracks) {
+      if (tr.start + tr.duration < a - 1e-9 || tr.start > b + 1e-9) continue;
+      for (const f of [0, 0.1, 0.25, 0.5, 0.75, 0.9, 1]) add(tr.start + tr.duration * f);
+    }
+  }
+  return [...set].sort((x, y) => x - y);
+}
+
+const isLabelGeometry = (g: Geometry | undefined): boolean => g?.kind === 'text' || g?.kind === 'latex';
+const isLabelElement = (e: ElementState): boolean =>
+  e.morph ? (isLabelGeometry(e.morph.from) || isLabelGeometry(e.morph.to)) : isLabelGeometry(e.geometry);
+const isBlankLabel = (e: ElementState): boolean => {
+  const blank = (g: Geometry) => (g.kind === 'text' && !(g.text ?? '').trim()) || (g.kind === 'latex' && !(g.tex ?? '').trim());
+  if (e.morph && e.morph.progress > 0 && e.morph.progress < 1) return blank(e.morph.from) && blank(e.morph.to);
+  return blank(e.geometry);
+};
+const defaultFontSize = (g: Geometry, space: 'world' | 'screen'): number =>
+  g.fontSize ?? (space === 'screen' ? (g.kind === 'text' ? 16 : 24) : (g.kind === 'text' ? 0.4 : 0.6));
+
+/**
+ * Projected glyph (1-em) height of a text or LaTeX element as a fraction of frame height.
+ * Uses the base fontSize scale (not the multiline or fraction bounding box) projected through the
+ * element's ancestor transform chain, billboard orientation, and active camera.
+ */
+export function labelGlyphHeight(frame: Frame, id: string, viewport: { width: number; height: number }): number | undefined {
+  const space = new SpatialFrame(frame);
+  const e = space.elements.get(id);
+  if (!e || !isLabelElement(e)) return undefined;
+  let em: number;
+  if (e.morph && e.morph.progress > 0 && e.morph.progress < 1) {
+    const { from, to, progress: t } = e.morph;
+    if (from.kind === 'text' && to.kind === 'text' && (from.text ?? '') === (to.text ?? '')) {
+      em = defaultFontSize(from, e.space) * (1 - t) + defaultFontSize(to, e.space) * t;
+    } else {
+      const sizes: number[] = [];
+      if (isLabelGeometry(from)) sizes.push(defaultFontSize(from, e.space));
+      if (isLabelGeometry(to)) sizes.push(defaultFontSize(to, e.space));
+      if (!sizes.length) return undefined;
+      em = Math.min(...sizes);
+    }
+  } else {
+    em = defaultFontSize(e.geometry, e.space);
+  }
+  const chain = space.chain(id);
+  const scale = chain.reduce((p, x) => p * x.scale, 1);
+  if (em <= 0 || scale === 0) return 0;
+  const applyTransforms = (point: Vec3): Vec3 => {
+    let p = point;
+    for (const state of chain) {
+      p = rotate(p.map(v => v * state.scale) as Vec3, state.rotation);
+      p = p.map((v, i) => v + state.position[i]) as Vec3;
+    }
+    return p;
+  };
+  if (e.space === 'screen') {
+    const o = applyTransforms([0, 0, 0]), u = applyTransforms([0, 1, 0]);
+    return em * Math.hypot(u[0] - o[0], u[1] - o[1]) / viewport.height;
+  }
+  const region = e.view === undefined ? undefined : frame.views?.find(v => v.id === e.view);
+  const camera = e.view === undefined ? frame.camera : region?.camera;
+  if (!camera) return undefined;
+  const [, , rw, rh] = region?.rect ?? [0, 0, 1, 1];
+  const viewWidth = rw * viewport.width, viewHeight = rh * viewport.height;
+  if (!(viewWidth > 0 && viewHeight > 0)) return undefined;
+  const world = (point: Vec3): Vec3 => {
+    if (!e.billboard) return applyTransforms(point);
+    const ctr = applyTransforms([0, 0, 0]);
+    let local = rotate(point.map(v => v * scale) as Vec3, [0, 0, e.rotation[2]]);
+    const offset = e.billboardOffset ?? [0, 0, 0];
+    local = [local[0] + (offset[0] ?? 0), local[1] + (offset[1] ?? 0), local[2] + (offset[2] ?? 0)];
+    local = rotate(local, [camera.pitch, camera.yaw, 0]);
+    return [local[0] + ctr[0], local[1] + ctr[1], local[2] + ctr[2]];
+  };
+  const origin = world([0, 0, 0]);
+  const p0 = project(origin, camera, viewWidth, viewHeight);
+  if (!p0.visible) return undefined;
+  const upWorld = world([0, 1, 0]);
+  const deltaW: Vec3 = [upWorld[0] - origin[0], upWorld[1] - origin[1], upWorld[2] - origin[2]];
+  const [dx, dy, dz] = rotate(rotate(deltaW, [0, -camera.yaw, 0]), [-camera.pitch, 0, 0]);
+  const [cx, cy] = rotate(rotate([origin[0] - camera.target[0], origin[1] - camera.target[1], origin[2] - camera.target[2]], [0, -camera.yaw, 0]), [-camera.pitch, 0, 0]);
+  const persp = Math.min(1, Math.max(0, camera.perspective));
+  const divisor = (1 - persp) + persp * p0.depth / camera.distance;
+  const k = persp / (camera.distance * divisor);
+  const dX = (dx + cx * dz * k) * p0.scale;
+  const dY = -(dy + cy * dz * k) * p0.scale;
+  return em * Math.hypot(dX, dY) / viewport.height;
+}
+
+const isLatexRenderError = (error: unknown): boolean =>
+  error instanceof Error && /Invalid LaTeX|vector glyph|LaTeX|numeric slot|\\animpart/i.test(error.message);
 
 function polygonArea(points: number[][]): number {
   let s = 0;
@@ -429,39 +555,127 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
           return { ...base, status: worst <= 1 ? 'pass' : 'fail', measured: worst, limit: 1, unit: 'state change across the cut / expected from motion', worstAt: c, coverage, detail: worst <= 1 ? `State holds across the cut at ${c.toFixed(2)} s (${present} entities).` : `${who} changes ${worst.toFixed(1)}× faster across the cut than its motion just before (${c.toFixed(2)} s).` };
         }
         case 'legible': {
-          // Every visible label (text / LaTeX at opacity ≥ 0.5) is at least minHeight of the frame tall on screen.
-          const min = a.minHeight ?? 0.018, small = new Map<string, number>();
+          // Every visible label (text / LaTeX at effective opacity ≥ 0.5) has projected glyph (em) height ≥ minHeight of the frame.
+          const min = a.minHeight ?? DEFAULT_LEGIBLE_MIN_HEIGHT, small = new Map<string, number>();
           let worst = Infinity, worstAt = ts[0];
           let unmeasured = '';
           // With `ids`, those labels themselves must be visible text throughout — a missing title is not "legible".
           const named = a.ids ? new Set(a.ids) : undefined;
           for (const t of times(a.during, sampler.duration, 8)) {
-            const f = frameAt(t);
+            const f = frameAt(t), space = new SpatialFrame(f);
+            const effOpacity = (id: string) => space.chain(id).reduce((p, x) => p * x.opacity, 1);
             for (const id of named ?? []) {
-              const e = f.elements.find(x => x.id === id);
-              if (!e || (e.geometry.kind !== 'text' && e.geometry.kind !== 'latex')) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${id} is ${e ? `a ${e.geometry.kind}, not a text label` : 'not present'} at ${t.toFixed(2)} s.` };
-              if (e.opacity < 0.5) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${id} is not visible (opacity ${e.opacity.toFixed(2)}) at ${t.toFixed(2)} s.` };
+              const e = space.elements.get(id);
+              if (!e || !isLabelElement(e)) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${id} is ${e ? `a ${e.geometry.kind}, not a text label` : 'not present'} at ${t.toFixed(2)} s.` };
+              const op = effOpacity(id);
+              if (op < 0.5) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${id} is not visible (opacity ${op.toFixed(2)}) at ${t.toFixed(2)} s.` };
             }
             for (const e of f.elements) {
-              if ((e.geometry.kind !== 'text' && e.geometry.kind !== 'latex') || e.opacity < 0.5 || (named && !named.has(e.id))) continue;
-              let b; try { b = getScreenBounds(f, e.id, { ...opts, clip: false }); } catch { unmeasured ||= `${e.id} at ${t.toFixed(2)} s`; continue; }
-              if (!b || !(b.bottom > b.top) || !(b.right > b.left)) { unmeasured ||= `${e.id} at ${t.toFixed(2)} s`; continue; }
-              // Glyph extent of a one-line label: the smaller box side (a rotated label's height is its box width).
-              const h = Math.min(b.bottom - b.top, b.right - b.left) / viewport.height;
+              if (!isLabelElement(e) || effOpacity(e.id) < 0.5 || (named && !named.has(e.id))) continue;
+              if (isBlankLabel(e) && !named) continue;
+              const h = labelGlyphHeight(f, e.id, viewport);
+              if (h === undefined || !Number.isFinite(h)) { unmeasured ||= `${e.id} at ${t.toFixed(2)} s`; continue; }
               if (h < worst) { worst = h; worstAt = t; }
               if (h < min && !small.has(e.id)) small.set(e.id, t);
             }
           }
-          if (!small.size && unmeasured) return { ...base, status: 'unknown', coverage, detail: `A visible label could not be measured (${unmeasured}): its screen box could not be projected — usually it is behind the camera or straddles the camera plane. Move it in front of the camera (or use a screen-space label) so its size can be checked.` };
-          if (!small.size) return { ...base, status: 'pass', measured: Number.isFinite(worst) ? worst : undefined, limit: min, unit: 'label height / frame height', coverage, detail: 'Every visible label is readable at delivery size.' };
-          return { ...base, status: 'fail', measured: worst, limit: min, unit: 'label height / frame height', worstAt, coverage, detail: `Too small to read at delivery size (under ${(min * 100).toFixed(1)}% of the frame height): ${[...small].slice(0, 8).map(([id, t]) => `${id} at ${t.toFixed(1)} s`).join(', ')}${small.size > 8 ? ', …' : ''}.` };
+          if (!small.size && unmeasured) return { ...base, status: 'unknown', coverage, detail: `A visible label could not be measured (${unmeasured}): its glyph height could not be projected — usually it is behind the camera or straddles the camera plane. Move it in front of the camera (or use a screen-space label) so its size can be checked.` };
+          if (!small.size) return { ...base, status: 'pass', measured: Number.isFinite(worst) ? worst : undefined, limit: min, unit: 'glyph height / frame height', coverage, detail: 'Every visible label is readable at delivery size.' };
+          return { ...base, status: 'fail', measured: worst, limit: min, unit: 'glyph height / frame height', worstAt, coverage, detail: `Glyphs too small to read at delivery size (under ${(min * 100).toFixed(1)}% of the frame height): ${[...small].slice(0, 8).map(([id, t]) => `${id} at ${t.toFixed(1)} s`).join(', ')}${small.size > 8 ? ', …' : ''}.` };
+        }
+        case 'safeArea': {
+          const margin = a.margin ?? DEFAULT_SAFE_AREA_MARGIN;
+          const named = a.ids ? new Set(a.ids) : undefined;
+          const violations = new Map<string, { t: number; edge: string; clearance: number }>();
+          const seenNamed = new Set<string>();
+          let worst = Infinity, worstAt = ts[0], unmeasured = '';
+          for (const t of transitionTimes(a.during, sampler.duration, 8, sampler.scene)) {
+            const f = frameAt(t), space = new SpatialFrame(f);
+            const effOpacity = (id: string) => space.chain(id).reduce((p, x) => p * x.opacity, 1);
+            for (const id of named ?? []) {
+              const e = space.elements.get(id);
+              if (e && !isLabelElement(e)) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${id} is a ${e.geometry.kind}, not a text label at ${t.toFixed(2)} s.` };
+            }
+            for (const e of f.elements) {
+              if (!isLabelElement(e) || effOpacity(e.id) <= LABEL_VISIBLE_OPACITY || (named && !named.has(e.id))) continue;
+              if (isBlankLabel(e)) continue;
+              if (named) seenNamed.add(e.id);
+              let b;
+              try { b = getScreenBounds(f, e.id, { ...opts, clip: false }); }
+              catch (err) { if (isLatexRenderError(err)) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${e.id}: ${(err as Error).message}` }; unmeasured ||= `${e.id} at ${t.toFixed(2)} s`; continue; }
+              if (!b || !(b.bottom > b.top) || !(b.right > b.left)) { unmeasured ||= `${e.id} at ${t.toFixed(2)} s`; continue; }
+              const edges: [string, number][] = [
+                ['left', b.left / viewport.width],
+                ['right', (viewport.width - b.right) / viewport.width],
+                ['top', b.top / viewport.height],
+                ['bottom', (viewport.height - b.bottom) / viewport.height],
+              ];
+              let clearance = Infinity, edge = 'left';
+              for (const [name, value] of edges) if (value < clearance) { clearance = value; edge = name; }
+              if (clearance < worst) { worst = clearance; worstAt = t; }
+              if (clearance < margin && !violations.has(e.id)) violations.set(e.id, { t, edge, clearance });
+            }
+          }
+          if (named) {
+            const missing = [...named].filter(id => !seenNamed.has(id));
+            if (missing.length && !violations.size && !unmeasured) return { ...base, status: 'unknown', coverage, detail: `Named label(s) were never visible during the interval: ${missing.join(', ')}.` };
+          }
+          if (!violations.size && unmeasured) return { ...base, status: 'unknown', coverage, detail: `A visible label could not be measured (${unmeasured}): its screen box could not be projected.` };
+          if (!violations.size) return { ...base, status: 'pass', measured: Number.isFinite(worst) ? worst : undefined, limit: margin, unit: 'edge clearance / frame dimension', ...(Number.isFinite(worst) ? { worstAt } : {}), coverage, detail: `Every visible label stays inside the ${(margin * 100).toFixed(1)}% safe-area margin.` };
+          return { ...base, status: 'fail', measured: worst, limit: margin, unit: 'edge clearance / frame dimension', worstAt, coverage, detail: `Label outside ${(margin * 100).toFixed(1)}% safe area: ${[...violations].slice(0, 8).map(([id, v]) => `${id} (${v.edge} clearance ${(v.clearance * 100).toFixed(1)}% at ${v.t.toFixed(2)} s)`).join(', ')}${violations.size > 8 ? ', …' : ''}.` };
         }
         case 'textClear': {
-          for (const t of times(a.during, sampler.duration, 4)) {
-            const found = detectOverlaps(frameAt(t), { width: viewport.width, height: viewport.height, assetGeometry: sampler.assetGeometry });
+          const sampleTimes = transitionTimes(a.during, sampler.duration, 10, sampler.scene);
+          for (const t of sampleTimes) {
+            const found = detectOverlaps(frameAt(t), { width: viewport.width, height: viewport.height, assetGeometry: sampler.assetGeometry, minOpacity: LABEL_VISIBLE_OPACITY + 1e-9 });
             if (found.length) return { ...base, status: 'fail', worstAt: t, coverage, detail: `Text overlaps at ${t.toFixed(2)} s: ${found.slice(0, 3).map(o => o.elements.join(' × ')).join('; ')}.` };
           }
-          return { ...base, status: 'pass', coverage, detail: 'No label overlaps at 4 samples/s.' };
+          return { ...base, status: 'pass', coverage, detail: 'No visible (opacity > 0.05) label overlaps, including transitions.' };
+        }
+        case 'noOverprint': {
+          const maxOverlap = a.maxOverlap ?? DEFAULT_NO_OVERPRINT_MAX_OVERLAP;
+          const sampleTimes = transitionTimes(a.during, sampler.duration, 10, sampler.scene);
+          let worst = 0, worstAt = ts[0], worstDetail = '';
+          for (const t of sampleTimes) {
+            const f = frameAt(t), space = new SpatialFrame(f);
+            const effOpacity = (id: string) => space.chain(id).reduce((p, x) => p * x.opacity, 1);
+            const boxes: { id: string; left: number; top: number; right: number; bottom: number; area: number }[] = [];
+            for (const e of f.elements) {
+              if (!isLabelElement(e)) continue;
+              const op = effOpacity(e.id);
+              if (op <= LABEL_VISIBLE_OPACITY) continue;
+              // 1) Visible single-ID unmapped whole-expression morph (paints old and new expression on top of each other).
+              if (e.morph && e.morph.progress > 0 && e.morph.progress < 1
+                && isLabelGeometry(e.morph.from) && isLabelGeometry(e.morph.to)
+                && !Object.keys(e.morph.map ?? {}).length
+                && !(e.morph.from.kind === 'text' && e.morph.to.kind === 'text' && (e.morph.from.text ?? '') === (e.morph.to.text ?? ''))
+                && op * (1 - e.morph.progress) > LABEL_VISIBLE_OPACITY && op * e.morph.progress > LABEL_VISIBLE_OPACITY) {
+                return { ...base, status: 'fail', measured: 1, limit: maxOverlap, unit: 'overlap fraction of smaller label box', worstAt: t, coverage,
+                  detail: `Visible whole-expression overprint on ${e.id} at ${t.toFixed(2)} s (unmapped morph paints old and new text simultaneously; fade out first, change at zero opacity, or map conserved \\animpart parts).` };
+              }
+              if (isBlankLabel(e)) continue;
+              let b;
+              try { b = getScreenBounds(f, e.id, { ...opts, clip: false }); }
+              catch (err) { if (isLatexRenderError(err)) return { ...base, status: 'fail', worstAt: t, coverage, detail: `${e.id}: ${(err as Error).message}` }; continue; }
+              if (!b || !(b.right > b.left) || !(b.bottom > b.top)) continue;
+              boxes.push({ id: e.id, ...b, area: (b.right - b.left) * (b.bottom - b.top) });
+            }
+            // 2) Distinct visible labels substantially overlapping (> maxOverlap of the smaller label's screen box).
+            for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+              const A = boxes[i], B = boxes[j];
+              const ix = Math.max(0, Math.min(A.right, B.right) - Math.max(A.left, B.left));
+              const iy = Math.max(0, Math.min(A.bottom, B.bottom) - Math.max(A.top, B.top));
+              const inter = ix * iy;
+              if (inter <= 0) continue;
+              const frac = inter / Math.min(A.area, B.area);
+              if (frac > worst) { worst = frac; worstAt = t; worstDetail = `${A.id} × ${B.id} (${(frac * 100).toFixed(0)}% of smaller box at ${t.toFixed(2)} s)`; }
+            }
+          }
+          if (worst > maxOverlap) {
+            return { ...base, status: 'fail', measured: worst, limit: maxOverlap, unit: 'overlap fraction of smaller label box', worstAt, coverage,
+              detail: `Label overprint (> ${(maxOverlap * 100).toFixed(0)}% of smaller box): ${worstDetail}. Fade out or remove the old label before showing the new one.` };
+          }
+          return { ...base, status: 'pass', measured: worst, limit: maxOverlap, unit: 'overlap fraction of smaller label box', ...(worst > 0 ? { worstAt } : {}), coverage, detail: 'No text/LaTeX overprinting detected.' };
         }
       }
     } catch (error) {

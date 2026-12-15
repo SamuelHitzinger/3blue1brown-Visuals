@@ -71,6 +71,21 @@ function remember<T>(map:Map<string,T>,key:string,limit:number,value?:T):T|undef
   if(map.size>=limit)map.delete(map.keys().next().value!);
   map.set(key,value);return value;
 }
+function findMjxError(node: unknown): string | undefined {
+  const err = adaptor.getAttribute(node as never, 'data-mjx-error');
+  if (err) return err;
+  if (adaptor.getAttribute(node as never, 'data-mml-node') === 'merror') {
+    const text = adaptor.textContent(node as never).trim();
+    if (text) return text;
+  }
+  for (const child of adaptor.childNodes(node as never)) {
+    const k = adaptor.kind(child);
+    if (k === '#text' || k === '#comment') continue;
+    const found = findMjxError(child);
+    if (found) return found;
+  }
+  return undefined;
+}
 const cache=new Map<string,LatexLayout>();
 export function layoutLatex(source:string): LatexLayout {
   const existing=remember(cache,source,256);if(existing)return existing;
@@ -78,7 +93,10 @@ export function layoutLatex(source:string): LatexLayout {
   const {tex,parts}=rewriteParts(source);
   const root=document.convert(tex,{display:true,em:16,ex:8,containerWidth:80*16});
   const markup=adaptor.outerHTML(root);
-  if(markup.includes('data-mjx-error') || markup.includes('data-mml-node="merror"')) throw new Error(`Invalid LaTeX: ${source}`);
+  if(markup.includes('data-mjx-error') || markup.includes('data-mml-node="merror"')) {
+    const texError = findMjxError(root);
+    throw new Error(texError ? `Invalid LaTeX (${texError}): ${source}` : `Invalid LaTeX: ${source}`);
+  }
   const svg=adaptor.tags(root,'svg')[0];
   if(!svg)throw new Error('MathJax did not produce SVG.');
   const box=(adaptor.getAttribute(svg,'viewBox')??'0 0 1000 1000').split(/\s+/).map(Number);

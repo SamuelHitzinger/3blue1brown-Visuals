@@ -119,7 +119,8 @@ async function writeArtifact(outDir: string, name: string, kind: string, png: Bu
 function shapeResult(id: string, a: Assertion, r: AssertionResult, required = true) {
   const limitations: string[] = [];
   if (a.kind === 'contact' || a.kind === 'ropeIntegrity') limitations.push('World-atom measurement; shader-level per-atom wiggle is not included.');
-  if (a.kind === 'legible') limitations.push('Measures the smaller side of the screen box, not glyph height; occlusion is not measured.');
+  if (a.kind === 'legible') limitations.push('Measures projected glyph (em) height, not visual contrast or occlusion.');
+  if (a.kind === 'safeArea') limitations.push('Measures projected screen bounding boxes against the inset frame.');
   if (a.kind === 'onScreen' || a.kind === 'exists') limitations.push('Occlusion by other geometry is not measured.');
   if (a.kind === 'smooth') limitations.push('Tracks the bounding-box centre; local deformation and rotation are not measured.');
   return { id, kind: a.kind, required, status: r.status, during: a.during, coverage: r.coverage,

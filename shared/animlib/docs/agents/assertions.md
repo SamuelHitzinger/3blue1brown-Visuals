@@ -40,7 +40,11 @@ Evidence measured on the scene's own sampled state (not pixels). Every result is
 
 ## textClear
 
-{"kind":"textClear","during"} — no two text/LaTeX labels overlap on screen.
+{"kind":"textClear","during"} — no two visible (opacity > 0.05) text/LaTeX labels overlap on screen, including mid-fade during transitions.
+
+## noOverprint
+
+{"kind":"noOverprint","during","maxOverlap"?:0.3} — no visible (opacity > 0.05) text/LaTeX label overprints another label (> maxOverlap of the smaller label's screen box) or performs a visible unmapped whole-expression morph on one id; fade out completely before replacing or use named `\animpart` morphs.
 
 ## contact
 
@@ -60,4 +64,8 @@ Evidence measured on the scene's own sampled state (not pixels). Every result is
 
 ## legible
 
-{"kind":"legible","during","minHeight"?:0.018,"ids"?:[...]} — every visible label is at least minHeight of the frame tall (host adds this for the whole scene); with ids, those labels must also be present, text and visible throughout (a missing title fails).
+{"kind":"legible","during","minHeight"?:0.028,"ids"?:[...]} — every visible label's projected glyph (em) height is at least minHeight of the frame height (~30 px at 1080p; base font size scale, not the multiline/fraction box; host adds this for the whole scene); with ids, those labels must also be present, text and visible throughout (a missing title fails).
+
+## safeArea
+
+{"kind":"safeArea","during","margin"?:0.04,"ids"?:[...]} — every visible (opacity > 0.05) text/LaTeX label's screen box lies inside the frame inset by margin on every side (host adds this for the whole scene).

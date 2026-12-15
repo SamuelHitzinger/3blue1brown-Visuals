@@ -1,4 +1,4 @@
-/** Scene `look`: cinematic post stack settings. Authored values are stored; defaults resolve per camera at render time. */
+/** Scene `look`: background and post stack settings. Authored values are stored; defaults resolve per camera at render time. */
 import type { CameraState, ColorPalette, PaletteColor } from './types.js';
 import { paletteResolver, parseColor } from './palette.js';
 
@@ -19,7 +19,7 @@ export interface LookOptions {
   exposure?: number;
   toneMap?: 'aces' | 'none';
 }
-export type SceneLook = 'cinematic' | LookOptions;
+export type SceneLook = 'cinematic' | 'schematic' | LookOptions;
 export interface ResolvedLook {
   background: [number, number, number];
   ao?: { radius: number; strength: number };
@@ -29,6 +29,7 @@ export interface ResolvedLook {
   aces: boolean;
 }
 export const CINEMATIC_BACKGROUND = '#050b16';
+export const SCHEMATIC_BACKGROUND = '#0D1117';
 
 function lookColor(value: unknown, label: string): void {
   if (typeof value !== 'string' || !(/^#[0-9a-fA-F]{6}$/.test(value) || /^[A-Z][A-Z_]*$/.test(value))) throw new Error(`look ${label} must be a Color token or #rrggbb`);
@@ -41,7 +42,7 @@ const keys = (value: object, allowed: string[], label: string) => {
 };
 /** Host validation of the authored look (crosses the VM boundary). */
 export function validateLook(look: unknown, palette?: ColorPalette): void {
-  if (look === undefined || look === 'cinematic') return;
+  if (look === undefined || look === 'cinematic' || look === 'schematic') return;
   keys(look as object, ['background', 'ambientOcclusion', 'fog', 'depthOfField', 'exposure', 'toneMap'], 'options');
   const l = look as LookOptions, resolver = paletteResolver(palette);
   const color = (value: unknown, label: string) => {
@@ -71,7 +72,9 @@ function rgb(value: LookColor, palette?: ColorPalette): [number, number, number]
 /** Defaults that depend on the camera (fog distances, focus) resolve here, every frame. */
 export function resolveLook(look: SceneLook | undefined, camera: CameraState, palette?: ColorPalette): ResolvedLook | undefined {
   if (look === undefined) return;
-  const l: LookOptions = look === 'cinematic' ? {} : look;
+  const l: LookOptions = look === 'cinematic' ? {}
+    : look === 'schematic' ? { background: SCHEMATIC_BACKGROUND, ambientOcclusion: false, fog: false, depthOfField: false, exposure: 1, toneMap: 'none' }
+    : look;
   const background = rgb(l.background ?? CINEMATIC_BACKGROUND, palette);
   const focusDistance = camera.focus?.distance ?? camera.distance;
   const ao = l.ambientOcclusion === false ? undefined : { radius: l.ambientOcclusion?.radius ?? 0.5, strength: l.ambientOcclusion?.strength ?? 0.9 };

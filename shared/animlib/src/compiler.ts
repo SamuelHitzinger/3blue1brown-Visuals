@@ -20,6 +20,7 @@ import { ATOM_LIMITS, atomGeneratorVersions } from './molecular-resources.js';
 import { createRopeHost } from './molecular/rope-host.js';
 import { validateThermal } from './thermal.js';
 import { validateLook } from './look.js';
+import { layoutLatexGeometry, validateLatexMap } from './latex.js';
 import './molecular-generators.js';
 import { molecularStageSource } from './molecular/index.js';
 
@@ -77,6 +78,7 @@ function geometry(g: Geometry, catalog: AssetDescriptor[] = []) {
       check(Math.abs(Number(value.toFixed(decimals))) < 10 ** digits, `Numeric slot ${id} exceeds its reserved digit width`);
     }
   }
+  if (g.kind === "latex") layoutLatexGeometry(g);
   if (g.d !== undefined || g.curve !== undefined) check(g.kind === "path", "Only paths support d or curve");
   if (g.kind === "path") validatePath(g);
   if (g.kind === "line" || g.kind === "arrow") check((g.points?.length ?? 0) >= 2, "Line/arrow requires at least two points");
@@ -356,13 +358,26 @@ function validateScene(scene: CompiledScene, catalog: AssetDescriptor[]): void {
         if (a.type === "morph") {
           check(!from.geometry.asset&&!a.geometry?.asset,'Referenced model assets cannot morph');
           check(from.geometry.kind !== 'model' && a.geometry?.kind !== 'model', 'Model geometry cannot be morphed');
-          geometry(a.geometry!,catalog);
+          try {
+            geometry(a.geometry!,catalog);
+            if (from.geometry.kind === "latex" && a.geometry!.kind === "latex") {
+              validateLatexMap(layoutLatexGeometry(from.geometry), layoutLatexGeometry(a.geometry!), a.map);
+            }
+          } catch (error) {
+            const m = (error as Error).message ?? String(error);
+            throw new Error(m.startsWith(`${id}:`) || m.includes(`(${id})`) ? m : `${id}: ${m}`);
+          }
           validatePathStroke(from, a.geometry!.kind);
           if (a.map) check(typeof a.map === "object" && Object.entries(a.map).every(([x, y]) => typeof x === "string" && typeof y === "string"), "Invalid morph map");
         } else if (a.type === "numbers") {
           check(from.geometry.kind === "latex" && from.geometry.numbers && a.values && typeof a.values === "object" && !Array.isArray(a.values), "countTo requires LaTeX numeric slots and values");
           check(Object.keys(a.values).every(key => Object.hasOwn(from.geometry.numbers!,key)), "Unknown numeric slot in countTo");
-          geometry({ ...from.geometry, numbers: { ...from.geometry.numbers, ...a.values } },catalog);
+          try {
+            geometry({ ...from.geometry, numbers: { ...from.geometry.numbers, ...a.values } },catalog);
+          } catch (error) {
+            const m = (error as Error).message ?? String(error);
+            throw new Error(m.startsWith(`${id}:`) || m.includes(`(${id})`) ? m : `${id}: ${m}`);
+          }
         } else {
           check(Object.keys(a.properties ?? {}).every(key => animatedKeys.has(key)), "Unknown animatable property");
           const { progress, ...properties } = (a.properties ?? {}) as Partial<ElementState> & { progress?: unknown };
