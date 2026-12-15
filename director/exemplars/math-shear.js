@@ -4,7 +4,7 @@
 // child follows), a quiet unmapped copy for comparison, a smooth time profile in the map, short labels
 // beside their referents (bound to the same profile when the referent moves), a camera cut to a closer
 // framing inside the same scene (state carries over).
-export default scene({ mode: '2d' }, s => {
+export default scene({ mode: '2d', look: 'schematic' }, s => {
   const opts = { xRange: [-4, 4], yRange: [-3, 3], ticks: false };
   // Reference copy: never mapped.
   s.plane('rest', { ...opts, grid: { stroke: Color.GREY, opacity: 0.15 }, axes: { stroke: Color.GREY, opacity: 0.4 } });

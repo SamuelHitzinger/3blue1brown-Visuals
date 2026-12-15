@@ -5,7 +5,7 @@
 // physics. Patterns: state(t) as a pure function; s.bind(handle, [s.time], …) for positions and geometry
 // ('points' of fixed count); fixed-count history traces; labels placed once beside their referents;
 // readouts in screen space; a camera move inside the same scene.
-export default scene({ mode: '2d' }, s => {
+export default scene({ mode: '2d', look: 'schematic' }, s => {
   // Physics (SI-like units, 1 world unit = 1 m). Normal modes of equal masses m, wall springs k, coupling kc.
   const m = 1, k = 4, kc = 0.6, a = 0.8;
   const w1 = Math.sqrt(k / m), w2 = Math.sqrt((k + 2 * kc) / m);
