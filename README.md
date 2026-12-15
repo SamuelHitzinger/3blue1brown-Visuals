@@ -12,7 +12,7 @@ node director/src/cli.ts resume films/why-a-shear-transformation-preserves-area 
 node director/src/cli.ts check                                                    # verify the model login
 ```
 
-Requirements: a Pi login (`~/.pi/agent`, provider `openai-codex`; model `gpt-6-astra`, override with
+Requirements: a Pi login (`~/.pi/agent`, provider `openai-codex`; model `gpt-6.3-astra`, override with
 `FILM_PROVIDER` / `FILM_MODEL` / `FILM_THINKING`), ffmpeg (`$FFMPEG` or on `PATH`), a native WebGPU adapter.
 
 ## How a film is made (`director/`)

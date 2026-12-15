@@ -1,6 +1,6 @@
 /**
  * LLM access through pi-coding-agent on an existing Pi login (default: openai-codex OAuth in ~/.pi/agent,
- * model gpt-6-astra). One fresh in-memory conversation per task; host tools only (no file, shell or web
+ * model gpt-6.3-astra). One fresh in-memory conversation per task; host tools only (no file, shell or web
  * tools unless a task adds them); bounded turns; provider errors reduced to fixed messages.
  */
 import { homedir } from 'node:os';
@@ -17,7 +17,7 @@ export function llmConfig(env: Record<string, string | undefined> = process.env)
   if (!['off', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'].includes(thinking)) throw new LlmError('CONFIG', 'FILM_THINKING must be off|minimal|low|medium|high|xhigh|max.');
   return {
     provider: env.FILM_PROVIDER ?? 'openai-codex',
-    model: env.FILM_MODEL ?? 'gpt-6-astra',
+    model: env.FILM_MODEL ?? 'gpt-6.3-astra',
     thinking,
     agentDir: resolve(env.PI_CODING_AGENT_DIR ?? join(homedir(), '.pi', 'agent')),
   };

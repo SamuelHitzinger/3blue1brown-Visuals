@@ -4,7 +4,7 @@
  *                       [--repairs 2] [--no-review]
  *   film resume <dir>        continue a run (same request)
  *   film check              verify the model login and catalogue (one tiny request)
- * Model: FILM_PROVIDER (openai-codex) / FILM_MODEL (gpt-6-astra) / FILM_THINKING (high); Pi login in ~/.pi/agent.
+ * Model: FILM_PROVIDER (openai-codex) / FILM_MODEL (gpt-6.3-astra) / FILM_THINKING (high); Pi login in ~/.pi/agent.
  * ffmpeg: $FFMPEG or ffmpeg on PATH.
  */
 import { readFile } from 'node:fs/promises';
