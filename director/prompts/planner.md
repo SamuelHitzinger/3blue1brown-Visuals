@@ -49,7 +49,13 @@ the scene purpose.
   scene. Hit the requested length by choosing how much to explain, not by padding or rushing.
 - In captions mode the same beats are shown as subtitles: write them exactly as for a voice.
 
-## 4. Picture: make the visuals do the reasoning
+## 4. Scenes
+A scene is one sub-idea told in one continuous picture: **15–40 s, about 3–8 beats, at most ~12 events and
+~8 labels**. A 60–90 s film is usually 2–4 scenes; each hands its state to the next (same ids, colours, layout),
+so splitting costs no continuity. Write `focus` lines as what the viewer sees, in one or two plain sentences —
+the scene author designs the exact shapes and moves.
+
+## 5. Picture: make the visuals do the reasoning
 - **Systems, not slides.** For each event say what changes, what causes it, and what keeps moving meanwhile.
   One quantity drives every visual that depends on it. Overlapping events are the concurrent processes; a
   continuous process is one long event with others inside it.
@@ -67,7 +73,7 @@ the scene purpose.
 - **Self-consistency**: compute times from the plan's own numbers (periods, distances ÷ speeds) and make
   assertions agree with both.
 
-## 5. Kits and look
+## 6. Kits and look
 Choose the kit per scene. Every kit except `molecular` renders in the **schematic look**: a flat slate-navy
 background, crisp shapes and lines, a consistent colour palette, real LaTeX. This is the default for every field
 — including biology — because it is the clearest.
@@ -93,7 +99,7 @@ it; released nucleotides are its `debris`. Proteins are PDB structures or blobs 
 nucleotide ranges in assertions with selections (`dna@strand2:40-70`), never as separate entities. List the PDB
 structures in `structures` (real entries matching species, assembly, conformation; fetch them first).
 
-## 6. Assertions
+## 7. Assertions
 Each scene lists checkable assertions the scene's code is tested against (sampled about 30 times per second).
 They are your contract with the author: write the ones that would catch a *wrong* mechanism — a contact that
 never happens, a quantity that doesn't follow its equation, a focal subject that leaves the frame, a thing that

@@ -92,22 +92,22 @@ function scene(value: unknown, path: string, narrated: boolean): SceneDraft {
   unique(beats.map(b => b.id), `${path} beat ids`);
   if (beats.some(b => b.id === 'start' || b.id === 'end')) throw new Error(`${path}: "start" and "end" are reserved; name beats like "b1".`);
   const duration = narrated ? undefined : num(o.duration, `${path}.duration`, 4, 120);
-  if (narrated) { const est = estimateSeconds(beats); if (est > 120) throw new Error(`${path}: its narration runs about ${est.toFixed(0)} s; keep a scene under 120 s (split it).`); }
+  if (narrated) { const est = estimateSeconds(beats); if (est > 45) throw new Error(`${path}: its narration runs about ${est.toFixed(0)} s; a scene is one sub-idea of 15–40 s — split it into scenes that hand over their state.`); }
   const ctx = { beats: new Set(beats.map(b => b.id)), duration, narrated };
   const time = (v: unknown, p: string) => checkTime(v, p, ctx);
-  const entities = list(o.entities, `${path}.entities`, 1, 40).map((e, i) => { const x = obj(e, `${path}.entities[${i}]`); return { id: elementId(x.id, `${path}.entities[${i}].id`), meaning: text(x.meaning, `${path}.entities[${i}].meaning`, 600), look: text(x.look, `${path}.entities[${i}].look`, 600) }; });
+  const entities = list(o.entities, `${path}.entities`, 1, 24).map((e, i) => { const x = obj(e, `${path}.entities[${i}]`); return { id: elementId(x.id, `${path}.entities[${i}].id`), meaning: text(x.meaning, `${path}.entities[${i}].meaning`, 600), look: text(x.look, `${path}.entities[${i}].look`, 600) }; });
   unique(entities.map(e => e.id), `${path} entity ids`);
   const known = new Set(entities.map(e => e.id));
   const ref = (v: unknown, p: string) => { const s = elementId(v, p); if (!known.has(s)) throw new Error(`${p} "${s}" is not one of this scene's entities (${[...known].join(', ')}).`); return s; };
   const ordered = (a: TimeRef, b: TimeRef, p: string) => { if (typeof a === 'number' && typeof b === 'number' && b < a) throw new Error(`${p}: end (${b}) is before start (${a}).`); };
-  const events = list(o.events, `${path}.events`, 1, 30).map((e, i) => {
+  const events = list(o.events, `${path}.events`, 1, 14).map((e, i) => {
     const p = `${path}.events[${i}]`, x = obj(e, p), start = time(x.start, `${p}.start`), end = time(x.end, `${p}.end`);
     ordered(start, end, p);
     return { id: id(x.id, `${p}.id`), start, end, what: text(x.what, `${p}.what`, 1000), cause: text(x.cause, `${p}.cause`, 600), continues: text(x.continues, `${p}.continues`, 600), actors: list(x.actors, `${p}.actors`, 1, 12).map((a, j) => ref(a, `${p}.actors[${j}]`)) };
   });
   const shots = list(o.shots, `${path}.shots`, 1, 8).map((v, i) => { const p = `${path}.shots[${i}]`, x = obj(v, p); return { start: time(x.start, `${p}.start`), camera: text(x.camera, `${p}.camera`, 400) }; });
   if (shots[0].start !== 0 && shots[0].start !== 'start') throw new Error(`${path}.shots[0].start must be 0.`);
-  const labels = list(o.labels ?? [], `${path}.labels`, 0, 20).map((v, i) => {
+  const labels = list(o.labels ?? [], `${path}.labels`, 0, 10).map((v, i) => {
     const p = `${path}.labels[${i}]`, x = obj(v, p), start = time(x.start, `${p}.start`), end = time(x.end, `${p}.end`);
     ordered(start, end, p);
     const label = text(x.text, `${p}.text`, 80);

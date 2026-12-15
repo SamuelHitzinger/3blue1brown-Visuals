@@ -32,7 +32,6 @@ import { narrationOf, planFilm } from './planner.ts';
 import type { FilmRequest } from './planner.ts';
 import { defaultLibrary, listLibrary, registryFor, catalog } from './assets.ts';
 import type { AssetLibrary } from './assets.ts';
-import { ASSERTION_KINDS } from './assertions.ts';
 import { Workbench, hash } from './workbench.ts';
 import { SceneBench } from './scene-bench.ts';
 import { LEAD_IN, TAIL } from './timing.ts';
@@ -158,11 +157,11 @@ async function timeNarration(script: FilmDraft, options: FilmOptions, ctx: { dir
 function withHostChecks(scene: ScenePlan): ScenePlan {
   const whole: [number, number] = [0, scene.duration];
   const cuts = scene.shots.filter(s => s.start > 0.05 && s.start < scene.duration - 0.05);
-  const has = (k: string) => (ASSERTION_KINDS as readonly string[]).includes(k);
   return { ...scene, assertions: [...scene.assertions,
     { kind: 'legible' as const, during: whole, why: 'host: every label is readable at delivery size' },
     { kind: 'textClear' as const, during: whole, why: 'host: no two labels overlap, including during transitions' },
-    ...(has('safeArea') ? [{ kind: 'safeArea', during: whole, why: 'host: labels stay inside the safe area' } as unknown as ScenePlan['assertions'][number]] : []),
+    { kind: 'safeArea' as const, during: whole, why: 'host: labels stay inside the safe area' },
+    { kind: 'noOverprint' as const, during: whole, why: 'host: an expression is replaced by a morph or fade, never drawn over a visible one' },
     ...cuts.map(s => ({ kind: 'cutHolds' as const, ids: scene.entities.map(e => e.id), during: [s.start, s.start] as [number, number], why: `host: state is preserved across the cut at ${s.start} s` }))] };
 }
 
