@@ -47,6 +47,11 @@ and labels (colour LaTeX terms to match the objects they describe). Prefer the p
   in frame (camera moves are actions in the same `play` as the motion they follow). Planned cuts are
   zero-duration camera changes inside the scene. Size the camera so the subject fills most of the frame — no
   dead bands, nothing important against an edge or too small to read; check with `look`.
+- **Framing rules the reviewer enforces.** Every part of a subject the narration refers to — pivots, supports,
+  anchors, the ends of curves and axes, labels — stays wholly inside the frame with a margin (frame the whole
+  swing or path, not just the start). The subject group spans at least about 60% of the frame's width or height;
+  if the subject is naturally compact, use the free side for the equation or readout band rather than leaving it
+  empty. The `look` result reports the measured span and any entity at the edge or off-screen: fix those first.
   `s.camera.follow([handles], { margin })` keeps chosen elements framed while they move; molecular stages use
   `st.camera.focus`.
 - **Truth.** Use the plan's numbers and equations exactly. Do not invent API: if unsure, call `docs`. Check that

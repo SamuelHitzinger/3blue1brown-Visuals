@@ -12,6 +12,7 @@ import { pngImage } from './llm.ts';
 import type { FilmPlan, ScenePlan } from './plan.ts';
 import type { AssertionResult } from './assertions.ts';
 import { compositionText, continuityText, eventTimes } from './workbench.ts';
+import type { CompositionSample } from './workbench.ts';
 import type { SceneBench } from './scene-bench.ts';
 import { beatAt } from './timing.ts';
 
@@ -63,6 +64,18 @@ export function witnessTimes(scene: ScenePlan, checks: AssertionResult[], disput
   return out.sort((a, b) => a - b);
 }
 
+/**
+ * Framing problems the host measured: planned entities cut by or crowding the frame edge, mostly off-screen, or
+ * text too small at delivery size. A reviewer may not score camera 4 over them, and must address them when they persist.
+ */
+export function framingIssues(samples: CompositionSample[]): { time: number; what: string }[] {
+  return samples.flatMap(c => {
+    const what = [c.offscreen.length ? `mostly off-screen: ${c.offscreen.join(', ')}` : '', c.edge.length ? `cut by or crowding the frame edge: ${c.edge.join(', ')}` : '',
+      c.small.length ? `text too small: ${c.small.join(', ')}` : ''].filter(Boolean).join('; ');
+    return what ? [{ time: c.time, what }] : [];
+  });
+}
+
 export async function reviewScene(input: { llm: Llm; bench: SceneBench; plan: FilmPlan; scene: ScenePlan; source: string; checks: AssertionResult[]; disputes: Dispute[]; dir: string; round: number; signal?: AbortSignal; previous?: { scene: ScenePlan; source: string } }): Promise<Review> {
   const { scene, disputes } = input;
   /** Each frame time with the words being spoken then (narrated films). */
@@ -77,6 +90,9 @@ export async function reviewScene(input: { llm: Llm; bench: SceneBench; plan: Fi
   const look = await input.bench.look(input.source, times, strips, { columns: 2, cellWidth: 640 });
   await writeFile(join(input.dir, `review${input.round}.sheet.png`), look.sheet);
   for (const [i, s] of look.strips.entries()) await writeFile(join(input.dir, `review${input.round}.strip${i}.png`), s.image);
+  const samples = await input.bench.composition(input.source, scene.entities.map(e => e.id), times).catch(() => [] as CompositionSample[]);
+  const composition = samples.length ? compositionText(samples) : '', framing = framingIssues(samples);
+  const persistent = framing.length >= Math.max(2, Math.ceil(samples.length / 3));
   let review: Review | undefined, looks = 0;
   // The scene source is evidence (what drives each visual), not the author's reasoning: it settles questions such
   // as "is this readout computed from the live state?" that frames cannot.
@@ -115,11 +131,12 @@ export async function reviewScene(input: { llm: Llm; bench: SceneBench; plan: Fi
       const missing = disputes.filter(d => !rulings.some(x => x.assertion === d.index));
       if (missing.length) return { text: `Rule on every disputed assertion (missing: ${missing.map(d => `#${d.index}`).join(', ')}): "upheld" if the assertion is inappropriate as written AND its purpose is visibly met on screen, else "rejected".`, error: true };
       if (args.verdict === 'accept' && !reviewPasses(args, disputes)) return { text: 'Inconsistent: "accept" requires no blocker/major findings, nothing under "insufficient", every score ≥ 3, and every dispute upheld. Fix the verdict or the review.', error: true };
+      if (framing.length && args.scores.camera > 3) return { text: `The host measured framing problems (${framing.slice(0, 3).map(f => `t=${f.time.toFixed(2)} s ${f.what}`).join(' | ')}): camera cannot score 4. Re-score, and judge whether they matter.`, error: true };
+      if (persistent && !args.findings.some(f => framing.some(x => Math.abs(f.time - x.time) <= 1.5))) return { text: `The host measured framing problems in ${framing.length} of ${samples.length} samples (${framing.slice(0, 4).map(f => `t=${f.time.toFixed(2)} s ${f.what}`).join(' | ')}). Add a finding at one of those times: major if a subject the narration refers to is cut off, cramped or unreadable, minor if it is harmless (say why).`, error: true };
       review = args; return { text: 'Review recorded.', terminate: true };
     },
   };
   const continuity = input.previous ? await input.bench.continuity(input.previous, input.source).then(x => continuityText(x, scene.transition), () => '') : '';
-  const composition = await input.bench.composition(input.source, scene.entities.map(e => e.id), times).then(compositionText, () => '');
   const prompt = [
     `Film: "${input.plan.title}" — question: ${input.plan.question} Answer shown on screen: ${input.plan.answer}`,
     `Claims the film makes (with their basis; judge whether the scene shows them correctly):\n${input.plan.claims.map(c => `- ${c.id}: ${c.text} (basis: ${c.basis})`).join('\n')}`,

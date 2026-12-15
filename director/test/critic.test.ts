@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compareKeys, reviewKey, reviewPasses, witnessTimes } from '../src/critic.ts';
+import { compareKeys, reviewKey, reviewPasses, witnessTimes, framingIssues } from '../src/critic.ts';
 import type { Review } from '../src/critic.ts';
 
 const review = (over: Partial<Review> = {}): Review => ({ verdict: 'accept', scores: { causal: 3, concurrency: 3, motion: 3, camera: 3, labels: 3, completeness: 3, teaching: 3, sync: 3 }, findings: [], insufficient: [], summary: '', rulings: [], ...over });
@@ -34,5 +34,16 @@ describe('dispute rulings (review round 3)', () => {
     const disputes = [{ index: 0, reason: 'r' }];
     expect(reviewPasses(review({ rulings: [{ assertion: 0, ruling: 'upheld', reason: 'a' }, { assertion: 0, ruling: 'rejected', reason: 'b' }] }), disputes)).toBe(false);
     expect(reviewPasses(review({ rulings: [{ assertion: 0, ruling: 'upheld', reason: 'a' }, { assertion: 0, ruling: 'upheld', reason: 'b' }] }), disputes)).toBe(false);
+  });
+});
+
+describe('framing evidence binds the review', () => {
+  it('lists measured edge, off-screen and small-text problems per sample', () => {
+    const sample = (time: number, extra: Partial<{ offscreen: string[]; edge: string[]; small: string[] }> = {}) => ({ time, span: [0.5, 0.5] as [number, number], offset: [0, 0] as [number, number], offscreen: [], edge: [], small: [], ...extra });
+    expect(framingIssues([sample(0), sample(1, { edge: ['pivot'] }), sample(2, { small: ['lbl'], offscreen: ['bob'] })])).toEqual([
+      { time: 1, what: 'cut by or crowding the frame edge: pivot' },
+      { time: 2, what: 'mostly off-screen: bob; text too small: lbl' },
+    ]);
+    expect(framingIssues([sample(0)])).toEqual([]);
   });
 });

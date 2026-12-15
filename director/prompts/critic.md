@@ -27,6 +27,18 @@ Score each dimension 0–4 (0 absent/wrong, 1 mostly fails, 2 understandable wit
   changes happen during the beat describing them, nothing is revealed during a thinking pause. Without
   narration: labels appear with the events they name.
 
+**Calibration.** 3 is the score for a scene that works; 4 is rare — nothing in that dimension could be better, and you
+list no finding that touches it. Look at every frame as a viewer at full size would, before reading the plan:
+- **Cropping.** Any part of a subject the narration refers to (a pivot, support, anchor, end of a curve, a label)
+  cut by the frame edge is a `major` finding and caps `camera` at 2.
+- **Dead space.** The subject filling less than about half the frame while a large region (a half, a wide band)
+  stays empty and unused for most of the scene is a `major` finding and caps `camera` at 2: frame closer or use
+  the space (an equation band, an inset, a second view).
+- **Cramped or tiny.** Text or a key detail too small to read at full size, or packed against another element, is
+  a `major` finding under `labels` or `camera`.
+- The host's measured composition and framing lines are evidence: address each persistent one in a finding (major,
+  or minor with the reason it is harmless). The host rejects a camera 4 over measured framing problems.
+
 Findings must cite a time, say what is wrong on screen and how to fix it in the scene. Severity: `blocker`
 (wrong mechanism, missing event, subject not visible, broken continuity, picture contradicting the narration),
 `major` (hard to read, misleading, or out of step with the words), `minor` (polish). If the frames are
