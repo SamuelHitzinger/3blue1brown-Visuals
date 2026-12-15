@@ -1,0 +1,472 @@
+{
+  "status": "prepared_no_encoded_acceptance",
+  "target": "output/divergence-boundary-context",
+  "source_interval_seconds": [
+    304,
+    358
+  ],
+  "local_time_relation": "source seconds = local frame / 60 + 304",
+  "expected_frames": 3240,
+  "fps": 60,
+  "raw_source_interval_seconds": [
+    303.7,
+    374
+  ],
+  "raw_expected_frames": 4218,
+  "trim_half_open_frames": [
+    18,
+    3258
+  ],
+  "independent_samples": 68,
+  "frames": [
+    0,
+    180,
+    359,
+    360,
+    390,
+    450,
+    510,
+    539,
+    540,
+    570,
+    600,
+    630,
+    659,
+    660,
+    690,
+    732,
+    780,
+    828,
+    876,
+    924,
+    959,
+    960,
+    990,
+    1032,
+    1080,
+    1140,
+    1200,
+    1260,
+    1319,
+    1320,
+    1344,
+    1380,
+    1416,
+    1452,
+    1500,
+    1560,
+    1620,
+    1679,
+    1680,
+    1704,
+    1740,
+    1770,
+    1799,
+    1800,
+    1830,
+    1860,
+    1890,
+    1919,
+    1920,
+    1980,
+    2040,
+    2100,
+    2160,
+    2219,
+    2220,
+    2280,
+    2370,
+    2460,
+    2579,
+    2580,
+    2700,
+    2879,
+    2880,
+    2881,
+    2910,
+    3000,
+    3120,
+    3239
+  ],
+  "selections": [
+    {
+      "source_seconds": 304,
+      "local_frame": 0,
+      "purpose": "accepted_volume_sum_lead"
+    },
+    {
+      "source_seconds": 307,
+      "local_frame": 180,
+      "purpose": "accepted_volume_sum_lead"
+    },
+    {
+      "source_seconds": 309.983333,
+      "local_frame": 359,
+      "purpose": "accepted_volume_sum_lead"
+    },
+    {
+      "source_seconds": 310,
+      "local_frame": 360,
+      "purpose": "new_region_and_patch_ownership"
+    },
+    {
+      "source_seconds": 310.5,
+      "local_frame": 390,
+      "purpose": "new_region_and_patch_ownership"
+    },
+    {
+      "source_seconds": 311.5,
+      "local_frame": 450,
+      "purpose": "new_region_and_patch_ownership"
+    },
+    {
+      "source_seconds": 312.5,
+      "local_frame": 510,
+      "purpose": "new_region_and_patch_ownership"
+    },
+    {
+      "source_seconds": 312.983333,
+      "local_frame": 539,
+      "purpose": "new_region_and_patch_ownership"
+    },
+    {
+      "source_seconds": 313,
+      "local_frame": 540,
+      "purpose": "new_region_and_patch_ownership"
+    },
+    {
+      "source_seconds": 313.5,
+      "local_frame": 570,
+      "purpose": "new_region_and_patch_ownership"
+    },
+    {
+      "source_seconds": 314,
+      "local_frame": 600,
+      "purpose": "new_region_and_patch_ownership"
+    },
+    {
+      "source_seconds": 314.5,
+      "local_frame": 630,
+      "purpose": "new_region_and_patch_ownership"
+    },
+    {
+      "source_seconds": 314.983333,
+      "local_frame": 659,
+      "purpose": "new_region_and_patch_ownership"
+    },
+    {
+      "source_seconds": 315,
+      "local_frame": 660,
+      "purpose": "new_region_and_patch_ownership"
+    },
+    {
+      "source_seconds": 315.5,
+      "local_frame": 690,
+      "purpose": "positive_face_areas_and_sum"
+    },
+    {
+      "source_seconds": 316.2,
+      "local_frame": 732,
+      "purpose": "positive_face_areas_and_sum"
+    },
+    {
+      "source_seconds": 317,
+      "local_frame": 780,
+      "purpose": "positive_face_areas_and_sum"
+    },
+    {
+      "source_seconds": 317.8,
+      "local_frame": 828,
+      "purpose": "positive_face_areas_and_sum"
+    },
+    {
+      "source_seconds": 318.6,
+      "local_frame": 876,
+      "purpose": "positive_face_areas_and_sum"
+    },
+    {
+      "source_seconds": 319.4,
+      "local_frame": 924,
+      "purpose": "positive_face_areas_and_sum"
+    },
+    {
+      "source_seconds": 319.983333,
+      "local_frame": 959,
+      "purpose": "positive_face_areas_and_sum"
+    },
+    {
+      "source_seconds": 320,
+      "local_frame": 960,
+      "purpose": "positive_face_areas_and_sum"
+    },
+    {
+      "source_seconds": 320.5,
+      "local_frame": 990,
+      "purpose": "fixed_h_refinement"
+    },
+    {
+      "source_seconds": 321.2,
+      "local_frame": 1032,
+      "purpose": "fixed_h_refinement"
+    },
+    {
+      "source_seconds": 322,
+      "local_frame": 1080,
+      "purpose": "fixed_h_refinement"
+    },
+    {
+      "source_seconds": 323,
+      "local_frame": 1140,
+      "purpose": "fixed_h_refinement"
+    },
+    {
+      "source_seconds": 324,
+      "local_frame": 1200,
+      "purpose": "fixed_h_refinement"
+    },
+    {
+      "source_seconds": 325,
+      "local_frame": 1260,
+      "purpose": "fixed_h_refinement"
+    },
+    {
+      "source_seconds": 325.983333,
+      "local_frame": 1319,
+      "purpose": "fixed_h_refinement"
+    },
+    {
+      "source_seconds": 326,
+      "local_frame": 1320,
+      "purpose": "fixed_h_refinement"
+    },
+    {
+      "source_seconds": 326.4,
+      "local_frame": 1344,
+      "purpose": "curved_tangent_shrink_and_local_flux"
+    },
+    {
+      "source_seconds": 327,
+      "local_frame": 1380,
+      "purpose": "curved_tangent_shrink_and_local_flux"
+    },
+    {
+      "source_seconds": 327.6,
+      "local_frame": 1416,
+      "purpose": "curved_tangent_shrink_and_local_flux"
+    },
+    {
+      "source_seconds": 328.2,
+      "local_frame": 1452,
+      "purpose": "curved_tangent_shrink_and_local_flux"
+    },
+    {
+      "source_seconds": 329,
+      "local_frame": 1500,
+      "purpose": "curved_tangent_shrink_and_local_flux"
+    },
+    {
+      "source_seconds": 330,
+      "local_frame": 1560,
+      "purpose": "curved_tangent_shrink_and_local_flux"
+    },
+    {
+      "source_seconds": 331,
+      "local_frame": 1620,
+      "purpose": "curved_tangent_shrink_and_local_flux"
+    },
+    {
+      "source_seconds": 331.983333,
+      "local_frame": 1679,
+      "purpose": "curved_tangent_shrink_and_local_flux"
+    },
+    {
+      "source_seconds": 332,
+      "local_frame": 1680,
+      "purpose": "curved_tangent_shrink_and_local_flux"
+    },
+    {
+      "source_seconds": 332.4,
+      "local_frame": 1704,
+      "purpose": "return_same_surface_across_beat_boundary"
+    },
+    {
+      "source_seconds": 333,
+      "local_frame": 1740,
+      "purpose": "return_same_surface_across_beat_boundary"
+    },
+    {
+      "source_seconds": 333.5,
+      "local_frame": 1770,
+      "purpose": "return_same_surface_across_beat_boundary"
+    },
+    {
+      "source_seconds": 333.983333,
+      "local_frame": 1799,
+      "purpose": "return_same_surface_across_beat_boundary"
+    },
+    {
+      "source_seconds": 334,
+      "local_frame": 1800,
+      "purpose": "return_same_surface_across_beat_boundary"
+    },
+    {
+      "source_seconds": 334.5,
+      "local_frame": 1830,
+      "purpose": "return_same_surface_across_beat_boundary"
+    },
+    {
+      "source_seconds": 335,
+      "local_frame": 1860,
+      "purpose": "return_same_surface_across_beat_boundary"
+    },
+    {
+      "source_seconds": 335.5,
+      "local_frame": 1890,
+      "purpose": "return_same_surface_across_beat_boundary"
+    },
+    {
+      "source_seconds": 335.983333,
+      "local_frame": 1919,
+      "purpose": "return_same_surface_across_beat_boundary"
+    },
+    {
+      "source_seconds": 336,
+      "local_frame": 1920,
+      "purpose": "return_same_surface_across_beat_boundary"
+    },
+    {
+      "source_seconds": 337,
+      "local_frame": 1980,
+      "purpose": "same_region_integrals_and_equality"
+    },
+    {
+      "source_seconds": 338,
+      "local_frame": 2040,
+      "purpose": "same_region_integrals_and_equality"
+    },
+    {
+      "source_seconds": 339,
+      "local_frame": 2100,
+      "purpose": "same_region_integrals_and_equality"
+    },
+    {
+      "source_seconds": 340,
+      "local_frame": 2160,
+      "purpose": "same_region_integrals_and_equality"
+    },
+    {
+      "source_seconds": 340.983333,
+      "local_frame": 2219,
+      "purpose": "same_region_integrals_and_equality"
+    },
+    {
+      "source_seconds": 341,
+      "local_frame": 2220,
+      "purpose": "same_region_integrals_and_equality"
+    },
+    {
+      "source_seconds": 342,
+      "local_frame": 2280,
+      "purpose": "same_region_integrals_and_equality"
+    },
+    {
+      "source_seconds": 343.5,
+      "local_frame": 2370,
+      "purpose": "same_region_integrals_and_equality"
+    },
+    {
+      "source_seconds": 345,
+      "local_frame": 2460,
+      "purpose": "same_region_integrals_and_equality"
+    },
+    {
+      "source_seconds": 346.983333,
+      "local_frame": 2579,
+      "purpose": "same_region_integrals_and_equality"
+    },
+    {
+      "source_seconds": 347,
+      "local_frame": 2580,
+      "purpose": "same_region_integrals_and_equality"
+    },
+    {
+      "source_seconds": 349,
+      "local_frame": 2700,
+      "purpose": "same_region_integrals_and_equality"
+    },
+    {
+      "source_seconds": 351.983333,
+      "local_frame": 2879,
+      "purpose": "same_region_integrals_and_equality"
+    },
+    {
+      "source_seconds": 352,
+      "local_frame": 2880,
+      "purpose": "explicit_radial_switch"
+    },
+    {
+      "source_seconds": 352.016667,
+      "local_frame": 2881,
+      "purpose": "explicit_radial_switch"
+    },
+    {
+      "source_seconds": 352.5,
+      "local_frame": 2910,
+      "purpose": "explicit_radial_switch"
+    },
+    {
+      "source_seconds": 354,
+      "local_frame": 3000,
+      "purpose": "explicit_radial_switch"
+    },
+    {
+      "source_seconds": 356,
+      "local_frame": 3120,
+      "purpose": "explicit_radial_switch"
+    },
+    {
+      "source_seconds": 357.983333,
+      "local_frame": 3239,
+      "purpose": "explicit_radial_switch"
+    }
+  ],
+  "native_detail_source_times": [
+    310.5,
+    312.5,
+    314,
+    316.2,
+    318.6,
+    321.2,
+    325,
+    327.6,
+    331,
+    333.5,
+    335.5,
+    338,
+    345,
+    349,
+    352.5
+  ],
+  "metadata_checks": [
+    "Hash final trimmed delivery and frozen source identity after independent source gate",
+    "Fully decode final film:3240frames1920x1080at60fps,noaudio,exacti/60PTS",
+    "Verify raw/trim provenance and first/last encoded source states; no accidental setup or shortened tail"
+  ],
+  "visual_checks": [
+    "Old cube totals clear before new S/D; whole region visibly closed by sides/floor",
+    "One marked q owns original roof footprint before linked \u00d73 copy; q is not former p",
+    "Guides terminate on corresponding boundaries without crossing glyphs; whole-region context stays useful",
+    "Each coordinate-face family earns positive area times signed normal; common-scale sum retains finite mismatch",
+    "Fixed-h N refinement separate from shrinking h; actual curved and tangent patches remain distinct",
+    "Original footprint and detail use same h through shrink; field/normal samples support local approximation",
+    "Return removes duplicate detail while preserving same S/D/q across334; local patch not mistaken for whole boundary",
+    "Interior and complete outward boundary receive corresponding integrals before equality; assumptions readable",
+    "Explicit new radial F and sphere transition preserves original tail"
+  ],
+  "limits": {
+    "source_audit": "separate reviewer; not inferred from pixels",
+    "continuous_playback": "unverified unless actually reviewed",
+    "audio": "deferred",
+    "creator_similarity": "separate judgment; no certification from focus"
+  }
+}

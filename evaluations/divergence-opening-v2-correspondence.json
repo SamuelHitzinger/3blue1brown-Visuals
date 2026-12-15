@@ -1,0 +1,188 @@
+{
+  "passed": true,
+  "signed_tests": [
+    {
+      "dot": 1,
+      "readout_absent_through_motion": true,
+      "settled_field_error": 0.0
+    },
+    {
+      "dot": 0,
+      "readout_absent_through_motion": true,
+      "settled_field_error": 0.0
+    },
+    {
+      "dot": -1,
+      "readout_absent_through_motion": true,
+      "settled_field_error": 0.0
+    }
+  ],
+  "scope": "actual CPU Manim animation interpolation and geometry; no rendered pixel verdict",
+  "normal_return_vertex_error": 0.0,
+  "transitions": [
+    {
+      "old_h": 1.0,
+      "new_h": 0.8,
+      "intermediate_samples": [
+        {
+          "alpha": 0.1,
+          "h": 0.9977106840922605,
+          "wire_vertex_error": 4.440892098500626e-16,
+          "normal_vertex_error": 8.881784197001252e-16,
+          "patch_vertex_error": 4.440892098500626e-16,
+          "field_and_readout_absent": true
+        },
+        {
+          "alpha": 0.5,
+          "h": 0.9,
+          "wire_vertex_error": 4.440892098500626e-16,
+          "normal_vertex_error": 2.7755575615628914e-17,
+          "patch_vertex_error": 4.440892098500626e-16,
+          "field_and_readout_absent": true
+        },
+        {
+          "alpha": 0.9,
+          "h": 0.8022893159077396,
+          "wire_vertex_error": 2.220446049250313e-16,
+          "normal_vertex_error": 8.881784197001252e-16,
+          "patch_vertex_error": 2.7755575615628914e-16,
+          "field_and_readout_absent": true
+        },
+        {
+          "alpha": 1.0,
+          "h": 0.8,
+          "wire_vertex_error": 0.0,
+          "normal_vertex_error": 0.0,
+          "patch_vertex_error": 0.0,
+          "field_and_readout_absent": true
+        }
+      ],
+      "settled_field_vertex_error": 0.0,
+      "settled_readout": "h=0.8:\\quad\\Phi_x/h^3=2.8"
+    },
+    {
+      "old_h": 0.8,
+      "new_h": 0.4,
+      "intermediate_samples": [
+        {
+          "alpha": 0.1,
+          "h": 0.795421368184521,
+          "wire_vertex_error": 2.220446049250313e-16,
+          "normal_vertex_error": 8.881784197001252e-16,
+          "patch_vertex_error": 2.220446049250313e-16,
+          "field_and_readout_absent": true
+        },
+        {
+          "alpha": 0.5,
+          "h": 0.6000000000000001,
+          "wire_vertex_error": 4.440892098500626e-16,
+          "normal_vertex_error": 8.881784197001252e-16,
+          "patch_vertex_error": 4.440892098500626e-16,
+          "field_and_readout_absent": true
+        },
+        {
+          "alpha": 0.9,
+          "h": 0.4045786318154791,
+          "wire_vertex_error": 6.661338147750939e-16,
+          "normal_vertex_error": 4.440892098500626e-16,
+          "patch_vertex_error": 6.661338147750939e-16,
+          "field_and_readout_absent": true
+        },
+        {
+          "alpha": 1.0,
+          "h": 0.4,
+          "wire_vertex_error": 0.0,
+          "normal_vertex_error": 0.0,
+          "patch_vertex_error": 0.0,
+          "field_and_readout_absent": true
+        }
+      ],
+      "settled_field_vertex_error": 0.0,
+      "settled_readout": "h=0.4:\\quad\\Phi_x/h^3=2.4"
+    },
+    {
+      "old_h": 0.4,
+      "new_h": 0.2,
+      "intermediate_samples": [
+        {
+          "alpha": 0.1,
+          "h": 0.3977106840922605,
+          "wire_vertex_error": 7.771561172376096e-16,
+          "normal_vertex_error": 8.881784197001252e-16,
+          "patch_vertex_error": 7.771561172376096e-16,
+          "field_and_readout_absent": true
+        },
+        {
+          "alpha": 0.5,
+          "h": 0.30000000000000004,
+          "wire_vertex_error": 3.3306690738754696e-16,
+          "normal_vertex_error": 8.881784197001252e-16,
+          "patch_vertex_error": 3.3306690738754696e-16,
+          "field_and_readout_absent": true
+        },
+        {
+          "alpha": 0.9,
+          "h": 0.20228931590773955,
+          "wire_vertex_error": 2.220446049250313e-16,
+          "normal_vertex_error": 8.881784197001252e-16,
+          "patch_vertex_error": 2.220446049250313e-16,
+          "field_and_readout_absent": true
+        },
+        {
+          "alpha": 1.0,
+          "h": 0.2,
+          "wire_vertex_error": 0.0,
+          "normal_vertex_error": 0.0,
+          "patch_vertex_error": 0.0,
+          "field_and_readout_absent": true
+        }
+      ],
+      "settled_field_vertex_error": 0.0,
+      "settled_readout": "h=0.2:\\quad\\Phi_x/h^3=2.2"
+    },
+    {
+      "old_h": 0.2,
+      "new_h": 0.1,
+      "intermediate_samples": [
+        {
+          "alpha": 0.1,
+          "h": 0.19885534204613026,
+          "wire_vertex_error": 3.885780586188048e-16,
+          "normal_vertex_error": 1.3322676295501878e-15,
+          "patch_vertex_error": 3.885780586188048e-16,
+          "field_and_readout_absent": true
+        },
+        {
+          "alpha": 0.5,
+          "h": 0.15000000000000002,
+          "wire_vertex_error": 3.3306690738754696e-16,
+          "normal_vertex_error": 8.881784197001252e-16,
+          "patch_vertex_error": 3.3306690738754696e-16,
+          "field_and_readout_absent": true
+        },
+        {
+          "alpha": 0.9,
+          "h": 0.10114465795386977,
+          "wire_vertex_error": 3.885780586188048e-16,
+          "normal_vertex_error": 4.440892098500626e-16,
+          "patch_vertex_error": 3.3306690738754696e-16,
+          "field_and_readout_absent": true
+        },
+        {
+          "alpha": 1.0,
+          "h": 0.1,
+          "wire_vertex_error": 0.0,
+          "normal_vertex_error": 0.0,
+          "patch_vertex_error": 0.0,
+          "field_and_readout_absent": true
+        }
+      ],
+      "settled_field_vertex_error": 0.0,
+      "settled_readout": "h=0.1:\\quad\\Phi_x/h^3=2.1"
+    }
+  ],
+  "hashes": {
+    "prelude.py": "4e5f5e311798f31dc2bc0657b3b436d58e85a9e8bde04bacf9e5b54d04fcea53",
+    "scene.py": "4ae0bcb4d05a5fcecf267b43febbf5a15d0364b536225b37aea855e2a4e0345b"
+  }
+}

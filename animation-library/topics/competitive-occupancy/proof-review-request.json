@@ -1,0 +1,10 @@
+{
+  "topic": "competitive-occupancy",
+  "candidate": "proof",
+  "skillVersion": "v2",
+  "sourceSha256": "bc2497f842ad4b82aaaec06094eca81606066ab8008e6f5760a85e1e8509a285",
+  "url": "http://127.0.0.1:5175/?topic=competitive-occupancy&mode=proof",
+  "duration": 8,
+  "independentReviewer": "/root",
+  "status": "awaiting live review"
+}

@@ -1,0 +1,15 @@
+# Euler step error — proof contract, v6
+
+The requested first artifact is an original silent 8-second native animlib proof. The full lesson is withheld until four independent gates pass. Only this topic directory is author-owned. The batch plan already authorizes the mathematical construction and routine scene decisions.
+
+I read both copied skills and review gate, verified their exact handoff SHA256s, and actually viewed approved-components.png, approved-derivative.png and rejected-chart-template.png on 2026-10-10. The approved images give a continuous mathematical world, persistent reference vectors, local components and restrained color. The rejected image has a bounded middle chart and detached explanatory footer. No reference pixels enter this scene. Reference temporal similarity is unverified; evidence is the three stills and recorded baseline mechanisms.
+
+The zoomed coordinate world owns the frame. The y=1 horizontal guide is explicitly marked; the lower horizontal bracket denotes the common x interval, not a falsely placed y=0 axis. The same initial point, intermediate approximate point, coarse endpoint and final fine endpoint remain identifiable. Thin neutral grid; neutral mathematical syntax; orange coarse step, teal short Euler steps, blue exact solution. The second step rises farther because its slope is recalculated at y=1.25. Its direction is not claimed to be tangent to the original e^x curve at that approximate point.
+
+Persistent IDs: initial-point, coarse-segment, coarse-end, fine-first, fine-midpoint, fine-second, fine-end, interval, shared-x-guide. Components start at their actual segment anchor. Domain map is X=260+1180x, Y=520-480(y-1). Point labels and leaders use the same map. Endpoint labels occupy three separated lanes, connected to their endpoint; the remaining gap lies vertically between fine and exact at x=.5.
+
+The hard motion grows a first h=.25 step from the initial point, then a second h=.25 step from the new approximate point with slope 1.25. The coarse long step remains dimly visible. Horizontal/rise components establish each operation. Exact e^x then appears and the residual gap holds. Common formula operators do not morph; no crossfaded formula layers. The result remains geometry, not a recap card.
+
+Delivery: unchanged output/methanol-astra/vendor/shared/animlib/dist; export default scene(options,s=>...); native silent seeker, no MP4. Camera 2D height720, target0, canonical1280x720, navigation y0–44, transport y640–720. Existing host uniformly scales an iframe to fit1530x1039. No fullscreen verification claim.
+
+Reject: wrong second slope; differing comparison intervals; exact curve falsely passing through the approximate midpoint; endpoint labels grouped ambiguously; hidden origin/coarse result; overlapping glyph layers; labels touched by rise/leader strokes; substitute renderer; uninspected source-bound images. Native checks establish relations and occupied bounds but cannot accept appearance. Central source-bound captures will be personally viewed before the inspection receipt; independent parent owns all verdicts.

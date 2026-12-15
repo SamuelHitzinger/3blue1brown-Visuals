@@ -1,0 +1,51 @@
+{
+  "topic": "competitive-occupancy",
+  "sha256": "13d40a25f395b4c4b93eef23edbf1bab7386281c673cf97d7bfc1489ae061c68",
+  "duration": 72,
+  "skillVersion": "v2",
+  "reviewer": "/root",
+  "status": "accepted full lesson",
+  "verdicts": {
+    "visual_readability": "ready",
+    "technical_delivery": "ready",
+    "reasoning": "ready",
+    "reference_style": "ready"
+  },
+  "parentCorrectiveCycles": 1,
+  "authorRenderReceipt": "../topics/competitive-occupancy/scene-author-inspection.json",
+  "method": "Source, native subject/runtime checks, source-matched author still receipt, live browser seeks across every explanatory stage and screenshots sampled during playback; not continuous all-frame inspection.",
+  "viewport": "Natural1530x1039 fitted canonical1280x720 stage; unchanged shared host. Author source-bound captures at both.",
+  "seekTimes": [
+    25,
+    42,
+    44.5,
+    0,
+    9,
+    14,
+    17.5,
+    31.5,
+    38,
+    58,
+    64.5,
+    54,
+    8,
+    72
+  ],
+  "playbackSampleTimes": [
+    42.256,
+    45.144,
+    54.249,
+    58.323,
+    8.216,
+    15.45
+  ],
+  "evidence": [
+    "enzyme-full-v2-r1-alternatives.png",
+    "enzyme-full-v2-r1-end.png"
+  ],
+  "reasoning": "Single-site exclusion, independent I departure, S-to-P lineage and I rebinding preserved. Low-S encounter pair and high-S fan share same I/site geometry; added S alternatives now visibly support qualitative competition inference. Paths explicitly are not probabilities; selected event timing does not measure rates. Fixed free inhibitor concentration and binding chemistry visible. No equal binding constants, numerical odds, forced ejection or simultaneous occupation asserted.",
+  "style": "One persistent enzyme/site world owns frame; color follows identity, possible encounter links attach to molecules and vanish before chosen motion. Retained products and local endpoint conclusion continue construction. No disconnected summary card or generic chart template.",
+  "readability": "Labels, subscripts and optional encounter paths legible in sampled interiors; scope notes and objects clear of player controls. Thin path fan intentionally converges at one site without passing through unrelated molecule labels.",
+  "technical": "Exact immutable source hash verified; native4321sample subject checks and deterministic runtime report inspected. Play/pause, backward/forward seeks and72s endpoint observed.",
+  "limits": "Sampled live playback and still inspection; uninterrupted all-frame pacing and actual OS fullscreen unverified."
+}

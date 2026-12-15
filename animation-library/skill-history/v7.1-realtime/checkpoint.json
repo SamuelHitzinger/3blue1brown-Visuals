@@ -1,0 +1,9 @@
+{
+  "version": "v7.1-realtime",
+  "base": "v7",
+  "reason": "Explicit user request to add interaction guidance to ANI1 and ORCH1",
+  "validationReport": "animation-library/reviews/realtime-skill-update/README.md",
+  "release": "output/final-skills-v7.1-realtime",
+  "scope": "Skills and portable package only; no runtime implementation changes",
+  "separateFrom": "animation-library/reviews/batch-08-checkpoint-proposal.json"
+}

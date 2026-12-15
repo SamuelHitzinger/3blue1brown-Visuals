@@ -1,0 +1,22 @@
+{
+  "topic": "multiplicity-count",
+  "candidate": "proof",
+  "sha256": "5a7bd07cc036325982dfcb70802c55ea1fc97c255393941190d6e6ec10ce0890",
+  "duration": 8,
+  "skillVersion": "v3",
+  "reviewer": "/root",
+  "status": "independent review ready; current author inspection receipt pending",
+  "verdicts": {"reasoning":"ready","visual_readability":"ready","reference_style":"ready","technical_delivery":"ready"},
+  "parentCorrectiveCycles": 0,
+  "independentSeekTimes": [0.4,2.325,8],
+  "playbackSampleTimes": [0.607,3.308,5.733,2.539],
+  "pauseObservedTime": 6.263,
+  "method": "Independent native player tab4, source link matching immutable candidate, source and native verifier coverage inspected. Separate tab6 assisted production still capture at 0,.4,1.525,2.325,3.925,5.525,6,8 canonical plus settled tall endpoint; author receipt required separately.",
+  "reasoning": "Six distinct identity-preserving L/R assignments each contain two particles per side. Rigid translation groups alternatives without depicting physical transitions between arrangements. Growing bracket spans arrived assignments; multiplicity six appears after sixth arrival. This proof does not yet establish equiprobability or all sixteen states.",
+  "style": "Manipulable arrangements own frame. Repeated rectangles represent the actual two-compartment systems, not decorative cards. Stable colored identity glyphs remain within circles throughout transfer. Common bracket and local Omega formula name earned grouping; endpoint preserves all six alternatives. Topic warrants discrete arrangements instead of Euler grid/vectors. Empty source column records completed classification, not a recap panel.",
+  "readability": "Identity glyphs remain clear of their own circular enclosures, dividers and neighboring rows. During sampled transfer the moving row remains distinct. Formula and bracket clear seeker. Canonical captures and settled tall endpoint fit verified; transient resize frame excluded.",
+  "technical": "Inspected 961-sample verifier coverage: exact rendered assignment identities, per-row two/two split, coherent offsets, current bracket ownership, critical compiled text, own-enclosure and other stroke clearance. Source enumeration checked independently against sixteen Cartesian assignments. Native play, pause, backward/forward seek and automatic endpoint stop observed.",
+  "evidence": ["multiplicity-proof-v3-r0-end.png","../production-captures/multiplicity-count/proof-5a7bd07cc036/capture-manifest.json"],
+  "fullExpansionRequirements": "Earn complete sixteen-assignment enumeration, class counts 1,4,6,4,1 and probability through explicit equiprobable model. Distinguish alternative assignments from deterministic time evolution. Preserve identity and causal counting construction; entropy optional only after earned count.",
+  "limits": "Sampled playback screenshots and seeks, not uninterrupted every-frame review. Browser fullscreen API unverified. No full-lesson acceptance. Expansion held until current author receipt inspected."
+}

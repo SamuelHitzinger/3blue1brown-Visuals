@@ -1,0 +1,76 @@
+{
+  "acceptedCount": 12,
+  "acceptedSeconds": 864.6999999999999,
+  "sources": [
+    {
+      "topic": "basis-images",
+      "sha256": "9761937fbd7518ae63edd07d6d78517fafe9a51943480b10e5b150bc85627617",
+      "seconds": 68
+    },
+    {
+      "topic": "neuron-gradient",
+      "sha256": "69bdba6bb0111fadb2954cfdb6c7676c66d3f854d9fd104d97f25c2f24fed0aa",
+      "seconds": 68
+    },
+    {
+      "topic": "membrane-diffusion",
+      "sha256": "843c6cb57a53d0f684d07e12cfa102db0b9803a8e20d5b4674896a1476297b75",
+      "seconds": 72
+    },
+    {
+      "topic": "sn2-inversion",
+      "sha256": "4d8783a1408e3b71d5b119ce1688a1d3d70c8910ab809df554eac84837b268d4",
+      "seconds": 68
+    },
+    {
+      "topic": "wave-superposition",
+      "sha256": "a67fcf1875f9f062687673e5119e47b9f25882f0d0edac7807b3099ac4980b65",
+      "seconds": 68
+    },
+    {
+      "topic": "bayes-evidence",
+      "sha256": "57a6cfc3b3e221ca5a6fe6b423e928ad4327ed8289b3edddc51c5505816b5365",
+      "seconds": 72
+    },
+    {
+      "topic": "merge-invariant",
+      "sha256": "53e2a56058cf765ee2f6833afcf936d2a30998eef305e9e1bddc5cc3732c15f3",
+      "seconds": 74
+    },
+    {
+      "topic": "competitive-occupancy",
+      "sha256": "13d40a25f395b4c4b93eef23edbf1bab7386281c673cf97d7bfc1489ae061c68",
+      "seconds": 72
+    },
+    {
+      "topic": "gradient-projection",
+      "sha256": "36ce19748504a910f2cbb8a163570273c4c13c7b9568e62ee6ab6edb85a12a7a",
+      "seconds": 78.00000000000018
+    },
+    {
+      "topic": "attention-mixture",
+      "sha256": "d87dc41e4ad5bef341b6531e6092cdad4257e5a7780475d4d77324ff6586459c",
+      "seconds": 74.99999999999966
+    },
+    {
+      "topic": "replication-direction",
+      "sha256": "7a76e325e2d4be6fa1990080c5944b91e38747817ca4236ecd55ee1773d76c5c",
+      "seconds": 63.49999999999997
+    },
+    {
+      "topic": "multiplicity-count",
+      "sha256": "b732ab0074633943ccc2717afcdc254eccfa24f17149db6afcb3ced09e4f198e",
+      "seconds": 86.20000000000007
+    }
+  ],
+  "batch4AcceptedCount": 3,
+  "originalsUnchanged": true,
+  "collectionMp4Count": 0,
+  "relativeLinksVerified": [
+    "animation-library\\skills\\ani1\\references\\visual-baseline.md",
+    "animation-library\\skills\\ani1\\references\\review-gate.md",
+    "animation-library\\skills\\ani1\\references\\..\\assets\\approved-components.png",
+    "animation-library\\skills\\ani1\\references\\..\\assets\\approved-derivative.png",
+    "animation-library\\skills\\ani1\\references\\..\\assets\\rejected-chart-template.png"
+  ]
+}

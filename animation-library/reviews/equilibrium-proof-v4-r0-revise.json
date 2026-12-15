@@ -1,0 +1,48 @@
+{
+  "topic": "dynamic-equilibrium",
+  "candidate": "proof",
+  "sha256": "eabbe54a28b6ff3516b0f2cc99298eaffbff179093b6800cab89f3be7eff4514",
+  "duration": 8,
+  "skillVersion": "v4",
+  "reviewer": "/root",
+  "status": "revise; author-found obsolete-rail association confirmed",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "revise",
+    "reference_style": "revise",
+    "technical_delivery": "unverified"
+  },
+  "playbackSamples": [
+    0.725,
+    3.573,
+    5.126,
+    2.243
+  ],
+  "seekTimes": [
+    7.999,
+    0.5,
+    4.85,
+    2
+  ],
+  "restartObservedTime": 0.198,
+  "technicalLimit": "Playback, seeks, endpoint stop and restart observed; explicit pause was not confirmed on this candidate because attempted click occurred after auto-stop and restarted. Recheck controls on repair.",
+  "finding": {
+    "object": "common-end and particle-10",
+    "time": 6.64,
+    "issue": "Pulsing current particle visually joins the historical sum comparison rail, suggesting a false current-particle to rate-endpoint connection.",
+    "requiredCorrection": "Retire comparison rails after their equality hold and before illustrative conversions; inspect all event pulses in current-source rendering."
+  },
+  "discoveryProvenance": "Author reported specific6.64 rail contact before parent inspected that canonical image. Parent confirmed after cue. Parent earlier considered reference/current scope but had not independently recorded this contact. Count author-triggered1,parent-cued0.",
+  "authorRenderReceipt": "../topics/dynamic-equilibrium/proof-author-inspection.md",
+  "reasoning": "Eight40px and four80px per-particle contributions translate into equal320px sums. Separate unsynchronized illustrative events preserve12 identities and update current counts7/5,8/4,9/3; reference equations explicitly remain8/4. No measured event-rate claim. Full initial-to-balance explanation remains pending.",
+  "style": "Persistent particles and actual contribution segments earn comparison; exact sums and color identities support spatial argument. Formula-to-geometry gap is wider than baseline, but aligned rows and reference label retain association. Top assumptions and timing cue have scientific roles. Retire obsolete rail because contact undermines object ownership.",
+  "scopeObservation": "Reference/current distinction is sufficient in sampled states, though full expansion should keep equations and reference geometry locally associated. No unrelated composition redesign required.",
+  "method": "Read full frozen source,961-sample native verifier and model assumptions. Independent tall native playback/seek screenshots, source-bound capture assistance, canonical6.64 after author cue. Independent model oracle and Gillespie source support propensity interpretation.",
+  "evidence": [
+    "../production-captures/dynamic-equilibrium/proof-eabbe54a28b6/capture-manifest.json",
+    "equilibrium-independent-oracle.json"
+  ],
+  "limits": "Sampled playback and stills, not continuous every-frame review. Full lesson and browser fullscreen API unverified.",
+  "authorRepairCycles": 1,
+  "parentCorrectiveCycles": 0
+}

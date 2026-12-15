@@ -1,0 +1,106 @@
+{
+  "source": "scene.js",
+  "source_sha256": "aa8f99c09f744c5a9226ba76fbc828787299c2ac83b9eac64c8a221cdf95e8ac",
+  "duration": 78,
+  "status": "awaiting live review",
+  "setup": [
+    0,
+    0.3,
+    3,
+    8,
+    12,
+    14,
+    20
+  ],
+  "hardestInterior": [
+    22.5,
+    25,
+    27,
+    32,
+    35,
+    38,
+    40,
+    44,
+    46,
+    49,
+    50.5,
+    54,
+    56.5,
+    60.75,
+    63,
+    65,
+    67
+  ],
+  "transitions": [
+    37,
+    47.5,
+    52
+  ],
+  "result": [
+    58,
+    68,
+    74,
+    78
+  ],
+  "closestGlyphApproach": {
+    "time": 39,
+    "a": "unweighted",
+    "b": "one-frontier-exhausted",
+    "distance": 0.12950000000000017,
+    "pixels": 11.655000000000015
+  },
+  "closestGlyphStrokeApproach": {
+    "time": 0.26666666666666666,
+    "label": "vertex-S",
+    "stroke": "node-S",
+    "distance": 0.048928894042968754,
+    "pixels": 4.403600463867188
+  },
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "controls": {
+    "canonical": [
+      1280,
+      720
+    ],
+    "navigation": [
+      0,
+      44
+    ],
+    "transport": [
+      640,
+      720
+    ],
+    "host": [
+      1530,
+      1039
+    ],
+    "space": "all graph and labels in world space; uniform host fit",
+    "fullscreen": "unverified"
+  },
+  "visibleRelations": [
+    "Seen/frontier/unseen roles introduced locally before discovery layer labels",
+    "Initial both1 marks denote one edge despite unequal finite geometric lengths",
+    "Root exhaustion and every-one-edge-endpoint note precede t discovery",
+    "c parent equation co-visible with orange duplicate note; both identify c and original parent",
+    "Duplicate c annotation and full leader removed before b-t operation",
+    "Lower-bound label removed when settled exact discovery/parent label appears",
+    "Saved-parent equations remain immutable during teal recovery and orange alternative",
+    "No LaTeX morph objects or overlapping internal old/new glyph layers"
+  ],
+  "request": "Native source-bound JPEG witnesses, including duplicate state, smaller-layer exhaustion, lower-bound-to-discovery transitions, route interiors, alternative count and result. Author will personally inspect every supplied current image and save exact receipt; full independent gate required.",
+  "topic": "bfs-frontier",
+  "candidate": "scene",
+  "skillVersion": "v7",
+  "sourceSha256": "aa8f99c09f744c5a9226ba76fbc828787299c2ac83b9eac64c8a221cdf95e8ac",
+  "url": "http://127.0.0.1:5175/?topic=bfs-frontier",
+  "independentReviewer": "/root"
+}

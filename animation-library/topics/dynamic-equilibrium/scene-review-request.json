@@ -1,0 +1,61 @@
+{
+  "source": "scene.js",
+  "source_sha256": "0ddad06153e737e087c0319f9b4480349bb799dc968eb0264a1b0088f8193d45",
+  "duration": 72,
+  "status": "awaiting live review",
+  "setup": [
+    0.8,
+    5.6
+  ],
+  "hardestInterior": [
+    11.6,
+    13.5,
+    21.7,
+    24.12,
+    27.12,
+    29.5,
+    34.2,
+    36,
+    42.5,
+    48.4,
+    53.3,
+    54.12,
+    59.52,
+    64.82
+  ],
+  "result": [
+    67.3,
+    71.999
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "closestGlyphApproach": {
+    "time": 42.03333333333333,
+    "labels": [
+      "event-note",
+      "expected-conservation"
+    ],
+    "gap": 6
+  },
+  "closestParticleStroke": {
+    "time": 35.725,
+    "particle": "particle-8",
+    "stroke": "common-start",
+    "gap": 5.75
+  },
+  "request": "Native source-bound captures with controls. Check both summations, initial ghost comparison, meaning at conditional-to-expected boundary, fluctuating counts and all later event pulses. Author must view every supplied PNG.",
+  "topic": "dynamic-equilibrium",
+  "candidate": "scene",
+  "skillVersion": "v4",
+  "sourceSha256": "0ddad06153e737e087c0319f9b4480349bb799dc968eb0264a1b0088f8193d45",
+  "url": "http://127.0.0.1:5175/?topic=dynamic-equilibrium",
+  "independentReviewer": "/root"
+}

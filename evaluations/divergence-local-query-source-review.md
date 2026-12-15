@@ -1,0 +1,79 @@
+# Local-query independent mathematical and source review
+
+Reviewer: rotation_transfer. Scope: numerical and source correspondence; no native pixel or playback verdict. This review alone does not establish full-film integration quality; separately reviewed integration follows study acceptance.
+
+## Design review
+
+Read `output/divergence-local-query/PLAN.md`. The proposed 24-second centered-cube query is mathematically suitable. For F=(1+x²,y,z), side h=0.8 and center (c,0,0), each face has positive area 0.64 and the volume is 0.512. The outward signed x-face products are −0.64[1+(c−0.4)²] and +0.64[1+(c+0.4)²]. Their sum divided by volume is exactly 2c. Each y/z face contributes +0.256; each transverse pair contributes +1 after division by volume. Thus total flux/volume is 2c+2 throughout the motion, with results −2, 0, 4 at c=−2, −1, 1.
+
+This finite centered-cube equality is special to the chosen field; it is not a general midpoint identity. At c=−1 the zero arises from signed cancellation, despite a nonzero field. Offsetting sample points within each face is legitimate because the corresponding normal component is constant on that face. The bright x-component arrows must still point right on both x faces; outward signs encode inflow versus outflow separately.
+
+The plan explicitly distinguishes a moving measuring query from material motion. It also identifies the final cube as [0.6,1.4]×[−0.4,0.4]², rather than claiming continuity with the earlier B=[1,2]×[0,1]². Normalized units, one common field/component arrow scale, and a continuous source parameter are stated.
+
+## Implementation review status
+
+Implementation is still being authored. Preliminary source inspection found correct component-vector semantics and face products in `model.py`. The rounded moving x-pair readout needs the same approximation disclosure as the center and net readouts. The plan's sequential y-then-z presentation also differs from the current simultaneous source presentation; the author was notified to reconcile the description and actual treatment. Neither item is an endpoint arithmetic defect.
+
+Formal frozen-source hashes, dense independent numerical checks, and execution of the actual intermediate geometry updater are pending the author's stable-source notification. No encoded visual acceptance is claimed here.
+
+## Stable-source audit completed
+
+Reviewed scene SHA-256 `6d969329e181135820437378aaae8c3233b5ee39d1e6e3f52c0dbfd23985ba71` and model SHA-256 `a377e48f7d45d1f5e3f466d347d84ff36e376c6b87412dea550c3a2bf7cc3d4e`. The author added the approximation mark to the changing x readout and reconciled the plan with the simultaneous four-second y/z derivation. The final source also moves the temporary derivations away from retained readouts; actual pixel separation remains the visual reviewer's responsibility.
+
+Independent calculations at 1,001 centers in [−2,1] reconstructed the six sample positions, component endpoints and signed area products. Maximum difference from the model's total was 1.78×10⁻¹⁵. Areas remain positive; offsets remain on their actual faces. All x components point right, whereas outward signs supply the negative left-face term. Both transverse pairs remain exactly +1. Background full-field arrows and selected component arrows use the same disclosed 0.32 factor before the common 2.15 spatial transform.
+
+The actual Manim ValueTracker animation, `update_query`, `geometry`, and `place_readouts` were executed on the CPU with the OpenGL mesh classes. Fourteen samples include both transition endpoints and progress 0.1, 0.25, 0.5, 0.75 and 0.9 in each transition. All actual arrow and wire vertices match independently reconstructed current-state geometry within 10⁻¹⁰. Center, x-pair and net DecimalNumber values agree with c, 2c and 2c+2 at every sample. This directly rules out endpoint-only linear interpolation of the nonlinear x arrows in the tested updates. All visible moving readouts pass the source's frame-bounds guard. No GPU render was performed for this check.
+
+The authored holds and transitions cover 0–2, 2–6, 6–9, 9–12, 12–15, 15–19 and 19–24 seconds, targeting 1,440 frames at 60 Hz. Source semantics preserve a stationary background field and a moving measurement query. The final centered cube is correctly identified separately from the earlier B. The equality is qualified as specific to this field. These source clock checks do not replace the planned encoded frame-count and timestamp checks.
+
+No material mathematical or runtime-correspondence finding remains in these reviewed files. Native legibility, projected arrow overlap, retained-record association and motion quality remain outside this verdict. Reproduction: `.runtime/audit_local_query.py`; machine-readable results: `evaluations/divergence-local-query-source-evidence.json`.
+
+### Final fixed-glyph correction
+
+The author subsequently identified that DecimalNumber replaces glyph children during `set_value`, requiring `fix_in_frame()` to be reapplied. Re-ran the entire independent audit on final scene SHA-256 `9c4320614708b3f35e3d4d5f78abd7195a227e0945bf4e7f10eb5a92624d731b` with the unchanged model above. Added assertions that every member of all three numeric glyph families has `is_fixed_in_frame == 1` after every actual updater sample. All 1,001 numerical and 14 actual-updater samples pass, including this glyph-state assertion. The evidence JSON now binds this final source hash. The bounded source verdict remains clear; native visual acceptance remains separate.
+
+## Repaired native-v2 source review
+
+Re-ran independent arithmetic and actual animation/updater checks on scene `ce3cbc0a5bfac93fb6df47446a99a56e8053e1a4d1bc28a0b4faffa569f71d5a` and model `ef99a043e2ee47c08677a5029a46c57d31dc03aa0a0bcabff92b3456c524c66f`. Changes to the uniform world transform, camera and disclosed common arrow factor 0.4 preserve mathematical correspondence. All 1,001 numerical cases and 14 actual updater samples pass, including mesh vertices, nonlinear arrow endpoints and fixed-in-frame numeric glyph flags.
+
+Sequential y then z construction now occupies 2–5 and 5–8 seconds. The leader-linked ±0.4 values are coordinate components of the actual selected arrows. The minus sign on the lower coordinate component is correctly converted to positive outward flux by the opposite outward normal in the displayed difference. Later intervals are 8–11, 11–14, 14–17, 17–21 and 21–26 seconds. These agree with `prepare_v2.py`, targeting 1,560 frames; this is source evidence, not an encoded count claim. Persistent V=h³ and arrow-scale definitions are present.
+
+Measured readout bounds at 121 positions show numeric pair gaps of 0.16, zero bottom-alignment error, transverse horizontal gap 0.32, and retained history gaps 0.24634 and 2.51072, exceeding the author's 0.12 assertion. One bounded layout risk was sent to the author: the y/z row and net/V row envelopes overlap vertically by 0.01491 scene units. This is an actual bounding-envelope observation, not a claim of intersecting rendered glyph pixels. The upper x-to-transverse row gap is 0.04017. Source spacing closure is pending; arithmetic and geometry remain sound. Reproduction: `.runtime/audit_local_query_v2.py`; evidence: `evaluations/divergence-local-query-v2-source-evidence.json`.
+
+### V2 spacing closure
+
+Final reviewed scene SHA-256 `a885de1b21b6911da00902b37742363c8939d4465a0e57a6ab9c354193198a12`, with model `ef99a043e2ee47c08677a5029a46c57d31dc03aa0a0bcabff92b3456c524c66f`. The author adjusted the camera to theta −35°, phi 80° and separated the moving rows. Re-ran the complete audit with this actual camera, world transform and source: all 1,001 numerical cases, 14 animation/updater mesh and glyph-state samples, and 121 measured layout positions pass. Minimum lower-row clearance is 0.09509 units; minimum clearance above the actual Arial 25-point first-caption envelopes is 0.16466 units. Numeric horizontal gaps remain 0.16, transverse gap 0.32, and retained-history gaps 0.24634/2.51072. The earlier bounding-envelope finding is closed. The evidence JSON binds these final hashes. No material source/math finding remains; the encoded visual reviewer still evaluates legibility, shaft visibility and temporal reading quality.
+
+## Native-v3 bounded repairs
+
+Scene `37bab5f8a5025c16340de1872880510898a8f12f904e27e99cef7d4fdc2874bf`, unchanged model `ef99a043e2ee47c08677a5029a46c57d31dc03aa0a0bcabff92b3456c524c66f`: repeated numerical and actual updater checks pass. Persistent center=(c,0,0) correctly defines the query parameter. The contribution items now share one measured row. At 121 centers, x-to-y and y-to-z gaps remain 0.32; minimum arrow-tip-to-row clearance is 0.23358; row-to-net clearance is 0.13509; net-to-caption clearance is 0.33466. Frame bounds pass throughout the sweep.
+
+Actual callout leaders terminate on the 0.08-expanded measured label rectangles, with every tested segment point outside the corresponding original label rectangle. The upper z callout label itself clears the center row horizontally by 0.71460. However its connector crosses the center numeric-readout bounding envelope over segment fractions 0.09–0.44. This is a source envelope finding, not a rendered-ink assertion. The author was notified to adjust that connector route before source closure. Evidence `evaluations/divergence-local-query-v3-source-evidence.json` explicitly records this pending finding; reproduction `.runtime/audit_local_query_v3.py`. Arithmetic, state, and the 26-second clock are unchanged.
+
+### V3 connector closure
+
+The author shifted the attached center readout 0.75 units left. Final scene SHA-256 `1ef3a3434719563763c7ad41b8e5ebad5a1a11a59d91d070a68c62cca9087894`, model unchanged. Re-ran the entire audit: 1,001 numerical cases, 14 actual animation/updater samples, and 121 swept layout positions pass. The upper z tip and complete straight leader now have horizontal clearance 0.24911 from the center-readout envelope. Segment samples avoid both the center prefix and regenerated numeric bounds; all four leaders preserve the 0.08 padding at their own labels. All readouts remain inside reserved frame bounds across the sweep. Lower-z-tip, contribution-row, net-row and caption clearances remain as recorded above. The evidence JSON now binds the final hashes and records no remaining leader finding. No material source/math finding remains; native visual acceptance is separate.
+
+### Final temporary quotient placement
+
+Final render source `2140e8f69efe394d7cd6da49e71251130346e5886a5bc48362af37df07b30abd` changes only the temporary transverse quotient's x coordinate from −0.05 to +0.30. Reversing exactly that byte substitution reproduces the previously audited `1ef3a343…7894` hash, so the prior model, state, camera, timing and updater conclusions remain applicable without repeating unchanged tests. Independently measured the actual lower-z callout right edge at −1.30292285 and quotient left edge at −1.17833028, giving horizontal clearance 0.12459257; both frame bounds pass. This closes the author's additional near-contact finding. Evidence: `evaluations/divergence-local-query-v3-quotient-evidence.json`; reproduction: `.runtime/audit_local_query_v3_quotient.py`. Source review is clear for the planned native-v3 review.
+
+## Integration design handoff
+
+Read `output/divergence-local-query/INTEGRATION-NOTES.md` against the accepted prelude's `three-pairs` and `meaning-and-units` passages and the mechanism's B reuse. No material correction is needed. Direct execution of both mathematical models confirms that B=[1,2]×[0,1]² has lower-corner divergence 4, center divergence 5, and finite total flux/volume 5. The separate h=0.8 query centered at (1,0,0) has bounds [0.6,1.4]×[−0.4,0.4]² and finite quotient 4. The notes preserve these distinct identities and require the original B state for the subsequent ±2 shared-face accounting.
+
+The proposed insertion follows the derivative definition and preserves the conditional velocity/inverse-time interpretation, tiny material-volume expansion meaning, and distinction from mass creation. A translated measuring query is still not a material parcel. Changing visit order, camera mapping and timing requires new integration evidence; the isolated study's acceptance does not establish those joins. This paragraph validates the mathematical design handoff only, not an integrated render.
+
+## V4 simultaneous-annotation coverage and closure
+
+The native-v3 lower-z callout near the retained y:+1 exposed a gap in the previous moving-row audit: it did not execute temporary and retained annotations together. Expanded the review with `.runtime/audit_local_query_phases.py`, which executes the actual authored `construct` on CPU using the actual Manim glyphs and OpenGL mesh classes. It captures hold starts/ends, fade phases and 61 progress positions in each translated-query animation. Add/remove state determines which annotations coexist. No GPU rendering occurs.
+
+The first probe reproduced the temporary −0.4/y:+1 envelope overlap (0.01828 vertically) and found optional retained-location guides crossing the moving center-number envelopes. The author moved the lower-z callout left and removed those optional long guides; coordinate-keyed retained results and world markers remain. This change does not alter mathematical geometry or timing.
+
+Final v4 scene SHA-256 `b0b9eb4e2ce70bcc0adfa8c07a23d03f7cf461880dd68420a126d2f329a51f4f`, model `ef99a043e2ee47c08677a5029a46c57d31dc03aa0a0bcabff92b3456c524c66f`. The phase probe binds source hashes before and after execution and records 154 snapshots spanning the full 26-second clock. It includes all temporary ±0.4 callouts, quotient formulas, retained contributions, center and net readouts, history records, headers, legends, captions and callout leaders present at each sampled phase. No unintended label-envelope overlap or leader-segment intersection with label envelopes remains. The unchanged title/field envelope gap is a positive 0.02552 units and is recorded as near-only, not a material source finding.
+
+Label comparisons operate on top-level formula/Text/DecimalNumber objects; constituent glyphs within intentional mathematical syntax are not compared against one another. Separately positioned prefix/value and contribution records are compared. Shapes and meshes are excluded from text-to-text comparisons; arrow-tip/row and frame-bound checks remain in the dedicated sweep probe. Actual dashed segments, rather than their missing gaps, are used for guide intersections. The diagnostic proximity threshold of 0.06 units helps identify near contacts; it is not a universal aesthetic acceptance threshold. Bounds overestimate glyph ink, and samples cannot prove continuous pixel clearance, occlusion quality or comfortable reading. This is a scene-specific reproducible method, not a generic layout certificate.
+
+Also re-ran `.runtime/audit_local_query_v4.py`: all 1,001 mathematical cases, 14 actual updater mesh/glyph samples and 121 swept layout positions pass. The baseline repair uses an appended MathText zero. Independently compared the actual probe prefix and zero shapes with separately typeset versions after translation: maximum shape difference is below 2.5×10⁻¹⁶. All numeric and contribution records match that zero reference baseline within 2.3×10⁻¹⁶. Minimum arrow-tip/row gap is 0.22629, row/net gap 0.12780, and caption gap 0.33466 units. Fixed glyph state, frame bounds, callout padding, common scale and exact mathematical states remain sound.
+
+Evidence: `evaluations/divergence-local-query-phase-layout-evidence.json` and `evaluations/divergence-local-query-v4-source-evidence.json`. No material source/math finding remains on the final hashes. Independent native review still determines rendered legibility and overall visual quality.

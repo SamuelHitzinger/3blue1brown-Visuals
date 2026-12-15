@@ -1,0 +1,32 @@
+{
+  "reviewer": "/root",
+  "scope": "Independent full-lesson local-restart oracle before full scene source publication",
+  "model": "y prime = y, original y(0)=1",
+  "approximateRestart": {
+    "x": 0.5,
+    "y": 1.5,
+    "currentDerivative": 1.5
+  },
+  "localExactCurve": "y(x)=1.5*exp(x-0.5)",
+  "eulerSecondSegment": "y(x)=1.5+1.5*(x-0.5)",
+  "endpointX": 1,
+  "endpointValues": {
+    "originalExact": 2.718281828459045,
+    "restartedExact": 2.4730819060501923,
+    "coarseEuler": 2.25
+  },
+  "errorDecomposition": {
+    "global": 0.4682818284590451,
+    "propagatedPriorError": 0.2451999224088531,
+    "oneStepLocalError": 0.2230819060501923
+  },
+  "geometricRequirements": [
+    "Local restarted exact curve and second Euler segment begin at the SAME approximate point(0.5,1.5). Both have derivative1.5 there.",
+    "Original exact curve starts at(0,1), passes through(0.5,exp(0.5)), does not pass through restart anchor.",
+    "Atx1 local gap is between2.25 and2.47308190605; global gap is between2.25 and2.71828182846. Brackets must use actual appropriate endpoints.",
+    "Incoming error atx.5 is exp(.5)-1.5; atx1 propagated contribution is that error times exp(.5), not unchanged initial gap.",
+    "Use local-error convention as one-step endpoint difference; if defining normalized truncation error divide byh and identify that convention.",
+    "An inherited slopeUsed field in a stored step describes slope of preceding segment, not derivative at its endpoint. At approximate restart derivative is1.5."
+  ],
+  "limits": "Direct solution/recurrence derivation; no authored geometry verified here."
+}

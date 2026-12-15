@@ -1,0 +1,165 @@
+{
+  "skillVersion": "v2",
+  "reviewer": "/root",
+  "method": "Separate reasoning, readability, reference-style and technical verdicts; exact candidate evidence per entry.",
+  "accepted": [
+    {
+      "topic": "competitive-occupancy",
+      "sha256": "13d40a25f395b4c4b93eef23edbf1bab7386281c673cf97d7bfc1489ae061c68",
+      "duration": 72,
+      "skillVersion": "v2",
+      "reviewer": "/root",
+      "status": "accepted full lesson",
+      "verdicts": {
+        "visual_readability": "ready",
+        "technical_delivery": "ready",
+        "reasoning": "ready",
+        "reference_style": "ready"
+      },
+      "parentCorrectiveCycles": 1,
+      "authorRenderReceipt": "../topics/competitive-occupancy/scene-author-inspection.json",
+      "method": "Source, native subject/runtime checks, source-matched author still receipt, live browser seeks across every explanatory stage and screenshots sampled during playback; not continuous all-frame inspection.",
+      "viewport": "Natural1530x1039 fitted canonical1280x720 stage; unchanged shared host. Author source-bound captures at both.",
+      "seekTimes": [
+        25,
+        42,
+        44.5,
+        0,
+        9,
+        14,
+        17.5,
+        31.5,
+        38,
+        58,
+        64.5,
+        54,
+        8,
+        72
+      ],
+      "playbackSampleTimes": [
+        42.256,
+        45.144,
+        54.249,
+        58.323,
+        8.216,
+        15.45
+      ],
+      "evidence": [
+        "enzyme-full-v2-r1-alternatives.png",
+        "enzyme-full-v2-r1-end.png"
+      ],
+      "reasoning": "Single-site exclusion, independent I departure, S-to-P lineage and I rebinding preserved. Low-S encounter pair and high-S fan share same I/site geometry; added S alternatives now visibly support qualitative competition inference. Paths explicitly are not probabilities; selected event timing does not measure rates. Fixed free inhibitor concentration and binding chemistry visible. No equal binding constants, numerical odds, forced ejection or simultaneous occupation asserted.",
+      "style": "One persistent enzyme/site world owns frame; color follows identity, possible encounter links attach to molecules and vanish before chosen motion. Retained products and local endpoint conclusion continue construction. No disconnected summary card or generic chart template.",
+      "readability": "Labels, subscripts and optional encounter paths legible in sampled interiors; scope notes and objects clear of player controls. Thin path fan intentionally converges at one site without passing through unrelated molecule labels.",
+      "technical": "Exact immutable source hash verified; native4321sample subject checks and deterministic runtime report inspected. Play/pause, backward/forward seeks and72s endpoint observed.",
+      "limits": "Sampled live playback and still inspection; uninterrupted all-frame pacing and actual OS fullscreen unverified."
+    },
+    {
+      "topic": "gradient-projection",
+      "sha256": "36ce19748504a910f2cbb8a163570273c4c13c7b9568e62ee6ab6edb85a12a7a",
+      "duration": 78,
+      "skillVersion": "v2",
+      "reviewer": "/root",
+      "status": "accepted full lesson",
+      "verdicts": {
+        "visual_readability": "ready",
+        "technical_delivery": "ready",
+        "reasoning": "ready",
+        "reference_style": "ready"
+      },
+      "parentCorrectiveCycles": 1,
+      "authorRenderReceipt": "../topics/gradient-projection/candidates/scene-36ce19748504-author-inspection.json",
+      "method": "Source/diff, native2341sample checks, exact source hash and current9-image author receipt, independent browser seeks across full stages and screenshots during playback. No continuous every-frame inspection.",
+      "viewport": "Natural1530x1039 uniformly fitted canonical1280x720 stage; unchanged shared host.",
+      "seekTimes": [
+        0,
+        12,
+        21,
+        24.62,
+        27,
+        38,
+        43,
+        49,
+        54,
+        60,
+        67,
+        78
+      ],
+      "playbackSampleTimes": [
+        27.212,
+        31.807,
+        54.209,
+        58.982
+      ],
+      "pauseObservedTimes": [
+        37.579,
+        65.377
+      ],
+      "evidence": [
+        "gradient-full-v2-r1-negative-secant.png",
+        "gradient-full-v2-r1-end.png"
+      ],
+      "reasoning": "Fixed p=(1,1), f=x^2+2y^2, unit u=(3,1)/sqrt10. Actual positive/negative increments and secants converge to sqrt10; repaired drawn secant contains origin and sample for either sign. Transition hides quotient at h=0. Local linear model explicitly separates unit-run rise from actual finite change. Partial components2,4 build gradient; perpendicular projection and local rate remain linked while direction rotates. Tangent zero first-order rate coexists with visible actual6h^2/5 remainder.",
+      "style": "Persistent point/direction/level contour and actual slice develop into gradient and projection; local leaders follow geometry, colors preserve roles, transform earns named relation. Final comparison stays in same mathematical world; no recap card.",
+      "readability": "Compiled expressions and matching native glyphs readable; sampled transitions/rotations show no material label or control collision. Negative rate and blue actual remainder distinct.",
+      "technical": "Native norm, projection, finite difference and newly added finite-segment incidence checks inspected; exact source hash matched live source link. Play/pause, backward/forward seeking and78s endpoint observed.",
+      "limits": "Sampled native playback/stills. No uninterrupted whole-film or every-frame pacing claim; actual OS fullscreen unverified."
+    },
+    {
+      "topic": "merge-invariant",
+      "sha256": "53e2a56058cf765ee2f6833afcf936d2a30998eef305e9e1bddc5cc3732c15f3",
+      "duration": 74,
+      "skillVersion": "v2",
+      "reviewer": "/root",
+      "status": "accepted full lesson",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "parentCorrectiveCycles": 0,
+      "authorFullPreSubmissionRepairs": 1,
+      "authorRenderReceipt": "../topics/merge-invariant/scene-author-inspection.json",
+      "method": "Exact immutable source/hash, native verification and verifier coverage, source-bound ten-image author receipt; independent native browser seeks across all stages and screenshots sampled during playback.",
+      "viewport": "Natural1530x1039 uniformly fitting canonical1280x720 stage. Current author captures include canonical and tall result. Shared host unchanged.",
+      "seekTimes": [
+        0,
+        4.5,
+        7,
+        16,
+        22,
+        29.65,
+        36,
+        44,
+        47,
+        52,
+        55,
+        59,
+        60,
+        63,
+        74
+      ],
+      "playbackSampleTimes": [
+        36.249,
+        38.685,
+        59.232,
+        61.95,
+        66.31
+      ],
+      "pauseObservedTimes": [
+        43.316,
+        67.321
+      ],
+      "evidence": [
+        "merge-full-v2-r1-exhaustion.png",
+        "merge-full-v2-r1-end.png"
+      ],
+      "reasoning": "Specific input halves explicitly already sorted. Adjacent inequalities and head bounds earn exposed-head comparison. Each minimum head moves into a growing sorted prefix; remaining-head bounds stay consistent. Stable equal-key choice p2 before p5 preserves original order, with persistent identity badges and ghost input evidence. Exhausted right run leaves only8, appended correctly. Small final merge join connects the same runs/output; no unearned recursive-sorting or complexity claim.",
+      "style": "Persistent token world owns frame, meaningful comparison rings/leaders and transport, invariant notation beside current prefix, fixed run-origin colors and retained input. Result remains actual construction rather than recap card. Discrete comparisons and placements suit algorithm topic.",
+      "readability": "Own-token badges fit, sampled transports and glyphs remain clear. Repaired exhausted-state label has no obsolete comparison connector. Controls do not obscure explanation. Quiet original evidence remains secondary.",
+      "technical": "Published source hash matches inspected source and live Source link. Native8881samples check identities, own-enclosure glyph containment, head choices, sorted-prefix bounds, stable tie and absence of exhausted-state connector. Deterministic compile/seek report inspected. Browser play/pause, backward/forward seeks and74s end state observed.",
+      "limits": "Sampled live playback/stills, not uninterrupted every-frame perceptual coverage. Numerical glyph bounds exclude general comparison connectors; actual sampled display reviewed separately. Browser fullscreen API unverified."
+    }
+  ]
+}

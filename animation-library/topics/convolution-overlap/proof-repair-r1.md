@@ -1,0 +1,9 @@
+# Proof repair r1 — explicit integration domain
+
+Original source `09016e6daa96ad2baaafac6c2102891f42fff9744e61c1b951a1419e005f5c57` and its eleven-image r0 inspection receipt remain preserved. The author identified the missing limits during actual native-image review. The parent later reported independently finding the same domain omission **before receiving the author's finding**, with no prior cue to the author. This is convergent independent discovery; the submitted repair was triggered by the author's receipt. This note adds corroboration without changing the original receipt.
+
+The only scene-source change adds lower `−∞` and upper `+∞` limits to the displayed convolution integral. The resulting native string is `y(x)=\int_{-\infty}^{\infty} f(\tau)h(x-\tau)\,d\tau`. It is now a definite whole-real-line integral; `tau` is bound, while `x` selects the output position.
+
+Duration, camera, every position, every other object and all area/width/output operations are unchanged. The native equivalence script compares937 evaluated frames at120Hz, allowing only the exact authorized TeX string change. The full subject verifier again checks913 established-scene frames, glyph pairs, complete stroke routes, current combined meanings and control footprint. The new formula remains in the same position with10.435px minimum glyph separation from the nearby output name. No font or layout repair was required.
+
+New frozen SHA256: `007328a4c3473197504e4449eb4ff1b825cfc8a06e0d4876fdd909eb549bde8e`. Native checks pass; **new source is visually uninspected**. Requested new images: setup0.8, closest transfer1.525, settled mapping1.7, plateau4.25, shrinking5.45, near-end7.799 at1280×720; final7.799 at1530×1039. The author will inspect every supplied current-source PNG and create a new receipt before independent review. No full lesson has been authored.

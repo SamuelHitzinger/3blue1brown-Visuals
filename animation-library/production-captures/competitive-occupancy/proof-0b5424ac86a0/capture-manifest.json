@@ -1,0 +1,106 @@
+{
+  "sourceSha256": "0b5424ac86a0f25fe4b915053914035a42de28155b8f1a9c98aefe1051a70fa1",
+  "modality": "native player screenshots after direct URL seek; no playback inspected",
+  "captures": [
+    {
+      "time": 0,
+      "source": "/artifact/topics/competitive-occupancy/candidates/proof-0b5424ac86a0.js",
+      "sample": "0.00 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-0b5424ac86a0/t0.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 1.6,
+      "source": "/artifact/topics/competitive-occupancy/candidates/proof-0b5424ac86a0.js",
+      "sample": "1.60 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-0b5424ac86a0/t1.60-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 2.45,
+      "source": "/artifact/topics/competitive-occupancy/candidates/proof-0b5424ac86a0.js",
+      "sample": "2.45 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-0b5424ac86a0/t2.45-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 2.65,
+      "source": "/artifact/topics/competitive-occupancy/candidates/proof-0b5424ac86a0.js",
+      "sample": "2.65 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-0b5424ac86a0/t2.65-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 3.4,
+      "source": "/artifact/topics/competitive-occupancy/candidates/proof-0b5424ac86a0.js",
+      "sample": "3.40 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-0b5424ac86a0/t3.40-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 4.4,
+      "source": "/artifact/topics/competitive-occupancy/candidates/proof-0b5424ac86a0.js",
+      "sample": "4.40 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-0b5424ac86a0/t4.40-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 5.2,
+      "source": "/artifact/topics/competitive-occupancy/candidates/proof-0b5424ac86a0.js",
+      "sample": "5.20 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-0b5424ac86a0/t5.20-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 6.4,
+      "source": "/artifact/topics/competitive-occupancy/candidates/proof-0b5424ac86a0.js",
+      "sample": "6.40 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-0b5424ac86a0/t6.40-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 6.4,
+      "source": "/artifact/topics/competitive-occupancy/candidates/proof-0b5424ac86a0.js",
+      "sample": "6.40 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-0b5424ac86a0/t6.40-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 6.4,
+      "source": "/artifact/topics/competitive-occupancy/candidates/proof-0b5424ac86a0.js",
+      "sample": "6.40 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-0b5424ac86a0/t6.40-1530x1039.jpg",
+      "viewport": [
+        1530,
+        1039
+      ]
+    }
+  ]
+}

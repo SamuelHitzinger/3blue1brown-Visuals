@@ -1,0 +1,914 @@
+{
+  "source_sha256": "4d8783a1408e3b71d5b119ce1688a1d3d70c8910ab809df554eac84837b268d4",
+  "duration": 68,
+  "objects": 43,
+  "tracks": 3630,
+  "audio": "none",
+  "modality": "Unmodified native compileSource/evaluateScene + native MathJax contours and camera projection. No author visual pass.",
+  "correction1": {
+    "failure": "Two single source backslashes were interpreted as JavaScript tab escapes. Exact evaluated TeX assertions now catch this.",
+    "intendedTex": {
+      "opposite-side-note": "\\text{opposite the leaving group}",
+      "frozen-instant-note": "\\text{frozen instant for inspection}"
+    },
+    "geometryCameraTimingUnchanged": true,
+    "priorSourceSha256": "c85536e04c901b3f9bcb72696ef6b590e2abd6e3adca096f57e161a0b3737c90"
+  },
+  "sampleCount": 1361,
+  "samples": [
+    {
+      "time": 0,
+      "orientation": 12.764348426378838,
+      "signedTetrahedralVolume": 2.127391404396473,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            -0.85,
+            2.4041630560342613,
+            1.4721252956003385e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            -0.85,
+            -1.2020815280171309,
+            -2.082066281365701
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            -0.85,
+            -1.2020815280171318,
+            2.0820662813657003
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -5.25,
+        0,
+        0
+      ],
+      "lg": [
+        2.55,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        0,
+        1
+      ]
+    },
+    {
+      "time": 4,
+      "orientation": 12.764348426378838,
+      "signedTetrahedralVolume": 2.127391404396473,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            -0.85,
+            2.4041630560342613,
+            1.4721252956003385e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            -0.85,
+            -1.2020815280171309,
+            -2.082066281365701
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            -0.85,
+            -1.2020815280171318,
+            2.0820662813657003
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -5.25,
+        0,
+        0
+      ],
+      "lg": [
+        2.55,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        0,
+        1
+      ]
+    },
+    {
+      "time": 6,
+      "orientation": 12.764348426378838,
+      "signedTetrahedralVolume": 2.127391404396473,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            -0.85,
+            2.4041630560342613,
+            1.4721252956003385e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            -0.85,
+            -1.2020815280171309,
+            -2.082066281365701
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            -0.85,
+            -1.2020815280171318,
+            2.0820662813657003
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -5.25,
+        0,
+        0
+      ],
+      "lg": [
+        2.55,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        0,
+        1
+      ]
+    },
+    {
+      "time": 8,
+      "orientation": 12.764348426378838,
+      "signedTetrahedralVolume": 2.127391404396473,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            -0.85,
+            2.4041630560342613,
+            1.4721252956003385e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            -0.85,
+            -1.2020815280171309,
+            -2.082066281365701
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            -0.85,
+            -1.2020815280171318,
+            2.0820662813657003
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -5.25,
+        0,
+        0
+      ],
+      "lg": [
+        2.55,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        0,
+        1
+      ]
+    },
+    {
+      "time": 12,
+      "orientation": 12.764348426378838,
+      "signedTetrahedralVolume": 2.127391404396473,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            -0.85,
+            2.4041630560342613,
+            1.4721252956003385e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            -0.85,
+            -1.2020815280171309,
+            -2.082066281365701
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            -0.85,
+            -1.2020815280171318,
+            2.0820662813657003
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -4.4,
+        0,
+        0
+      ],
+      "lg": [
+        2.55,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        0,
+        1
+      ]
+    },
+    {
+      "time": 16,
+      "orientation": 12.764348426378838,
+      "signedTetrahedralVolume": 2.127391404396473,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            -0.85,
+            2.4041630560342613,
+            1.4721252956003385e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            -0.85,
+            -1.2020815280171309,
+            -2.082066281365701
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            -0.85,
+            -1.2020815280171318,
+            2.0820662813657003
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -3.55,
+        0,
+        0
+      ],
+      "lg": [
+        2.55,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        0,
+        1
+      ]
+    },
+    {
+      "time": 22,
+      "orientation": 12.764348426378838,
+      "signedTetrahedralVolume": 2.127391404396473,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            -0.85,
+            2.4041630560342613,
+            1.4721252956003385e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            -0.85,
+            -1.2020815280171309,
+            -2.082066281365701
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            -0.85,
+            -1.2020815280171318,
+            2.0820662813657003
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -3.55,
+        0,
+        0
+      ],
+      "lg": [
+        2.55,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        0,
+        1
+      ]
+    },
+    {
+      "time": 26,
+      "orientation": 12.764348426378838,
+      "signedTetrahedralVolume": 2.127391404396473,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            -0.85,
+            2.4041630560342613,
+            1.4721252956003385e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            -0.85,
+            -1.2020815280171309,
+            -2.082066281365701
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            -0.85,
+            -1.2020815280171318,
+            2.0820662813657003
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -3.55,
+        0,
+        0
+      ],
+      "lg": [
+        2.55,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        0,
+        1
+      ]
+    },
+    {
+      "time": 31,
+      "orientation": 6.980503045675927,
+      "signedTetrahedralVolume": 1.1634171742793211,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            -0.425,
+            2.5143339078173366,
+            1.5395854860980786e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            -0.425,
+            -1.2571669539086685,
+            -2.177477037766414
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            -0.425,
+            -1.2571669539086694,
+            2.1774770377664137
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -3.3,
+        0,
+        0
+      ],
+      "lg": [
+        3.2249999999999996,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        0.25,
+        0.75
+      ]
+    },
+    {
+      "time": 35,
+      "orientation": 0.40204195005885174,
+      "signedTetrahedralVolume": 0.0670069916764753,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            -0.02380000000000002,
+            2.5498889309144426,
+            1.5613566587128193e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            -0.02380000000000002,
+            -1.2749444654572215,
+            -2.2082685910006505
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            -0.02380000000000002,
+            -1.2749444654572224,
+            2.20826859100065
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -3.064,
+        0,
+        0
+      ],
+      "lg": [
+        3.8621999999999996,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        0.486,
+        0.514
+      ]
+    },
+    {
+      "time": 36,
+      "orientation": 0,
+      "signedTetrahedralVolume": 0,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            0,
+            2.55,
+            1.5614246689128752e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            0,
+            -1.2750000000000001,
+            -2.208364779650318
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            0,
+            -1.275000000000001,
+            2.2083647796503176
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -3.05,
+        0,
+        0
+      ],
+      "lg": [
+        3.9,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "time": 39,
+      "orientation": 0,
+      "signedTetrahedralVolume": 0,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            0,
+            2.55,
+            1.5614246689128752e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            0,
+            -1.2750000000000001,
+            -2.208364779650318
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            0,
+            -1.275000000000001,
+            2.2083647796503176
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -3.05,
+        0,
+        0
+      ],
+      "lg": [
+        3.9,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "time": 42,
+      "orientation": 0,
+      "signedTetrahedralVolume": 0,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            0,
+            2.55,
+            1.5614246689128752e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            0,
+            -1.2750000000000001,
+            -2.208364779650318
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            0,
+            -1.275000000000001,
+            2.2083647796503176
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -3.05,
+        0,
+        0
+      ],
+      "lg": [
+        3.9,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "time": 47,
+      "orientation": -6.980503045675927,
+      "signedTetrahedralVolume": -1.1634171742793211,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            0.425,
+            2.5143339078173366,
+            1.5395854860980786e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            0.425,
+            -1.2571669539086685,
+            -2.177477037766414
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            0.425,
+            -1.2571669539086694,
+            2.1774770377664137
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -2.8,
+        0,
+        0
+      ],
+      "lg": [
+        4.575,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        0.75,
+        0.25
+      ]
+    },
+    {
+      "time": 52,
+      "orientation": -12.764348426378838,
+      "signedTetrahedralVolume": -2.127391404396473,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            0.85,
+            2.4041630560342613,
+            1.4721252956003385e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            0.85,
+            -1.2020815280171309,
+            -2.082066281365701
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            0.85,
+            -1.2020815280171318,
+            2.0820662813657003
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -2.55,
+        0,
+        0
+      ],
+      "lg": [
+        5.25,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        1,
+        0
+      ]
+    },
+    {
+      "time": 58,
+      "orientation": -12.764348426378838,
+      "signedTetrahedralVolume": -2.127391404396473,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            0.85,
+            2.4041630560342613,
+            1.4721252956003385e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            0.85,
+            -1.2020815280171309,
+            -2.082066281365701
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            0.85,
+            -1.2020815280171318,
+            2.0820662813657003
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -2.55,
+        0,
+        0
+      ],
+      "lg": [
+        5.25,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        1,
+        0
+      ]
+    },
+    {
+      "time": 62,
+      "orientation": -12.764348426378838,
+      "signedTetrahedralVolume": -2.127391404396473,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            0.85,
+            2.4041630560342613,
+            1.4721252956003385e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            0.85,
+            -1.2020815280171309,
+            -2.082066281365701
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            0.85,
+            -1.2020815280171318,
+            2.0820662813657003
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -2.55,
+        0,
+        0
+      ],
+      "lg": [
+        5.25,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        1,
+        0
+      ]
+    },
+    {
+      "time": 68,
+      "orientation": -12.764348426378838,
+      "signedTetrahedralVolume": -2.127391404396473,
+      "groups": [
+        {
+          "id": "hydrogen",
+          "position": [
+            0.85,
+            2.4041630560342613,
+            1.4721252956003385e-16
+          ],
+          "fill": "#F0F2F8"
+        },
+        {
+          "id": "methyl-group",
+          "position": [
+            0.85,
+            -1.2020815280171309,
+            -2.082066281365701
+          ],
+          "fill": "#7EA8FF"
+        },
+        {
+          "id": "ethyl-group",
+          "position": [
+            0.85,
+            -1.2020815280171318,
+            2.0820662813657003
+          ],
+          "fill": "#C7A0FF"
+        }
+      ],
+      "nu": [
+        -2.55,
+        0,
+        0
+      ],
+      "lg": [
+        5.25,
+        0,
+        0
+      ],
+      "axialBondOrderProxy": [
+        1,
+        0
+      ]
+    }
+  ],
+  "maxRetainedLengthError": 0.000049204499833699344,
+  "minFinalLabelGap": 73.74968309218002,
+  "minTextPairGap": 7.788255295872432,
+  "visibleLabelSamples": 12991,
+  "overlapEvents": [],
+  "checks": [
+    "Corrected annotation payloads equal the intended TeX exactly, begin with character 92, and all LaTeX payloads are free of accidental JavaScript tab/newline control escapes. Reversing only these two escapes reproduces the rejected source hash.",
+    "Carbon, camera, retained IDs/colors, initial reference coordinates remain fixed where specified across every sample.",
+    "Retained center-to-group lengths stay 2.55 within measured interpolation tolerance; labels retain their exact group-center anchors.",
+    "Executed retained-bond endpoints remain on the carbon-to-group vector with correct surface offsets; axial segments remain on the correct side and the x axis. Both tetrahedral endpoints have all six pairwise cosines equal to −1/3.",
+    "Nu–C–LG stays collinear on x with Nu and LG on opposite sides.",
+    "Six segments per axial bond share the same bond-order proxy; entering + departing proxy equals one at every sample. This is explanatory bookkeeping, not calculated quantum bond order.",
+    "Both axial bonds remain partial throughout the exchange; no frame has five full bonds.",
+    "36–42 seconds: retained groups and carbon exactly planar, two axial bond proxies exactly 0.5; no-intermediate qualifier is fully visible throughout, frozen-instant annotation fully visible 36.4–41.6.",
+    "Signed tetrahedral volume changes sign with camera fixed; initial and final retained y/z coordinates match and x reverses.",
+    "Every visible label contour bound stays within x30–1250, y55–620 at 1280×720; no visible label bounding boxes overlap.",
+    "Exact settled end state at 62 and 68 seconds; deterministic evaluated seeks checked in out-of-order sequence."
+  ],
+  "seekOrder": [
+    68,
+    0,
+    39,
+    12,
+    52,
+    26,
+    39,
+    68
+  ],
+  "visual_status": "unverified; independent full live review pending",
+  "chemistry": "One idealized concerted SN2 pathway; no charge/electron-flow glyphs, no R/S inference, no rate or reaction-condition prediction."
+}

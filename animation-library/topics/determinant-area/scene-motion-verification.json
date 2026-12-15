@@ -1,0 +1,25 @@
+{
+  "source_sha256": "8644f95649a3a7acb200f33effb2c6916116c3ff9135af8f0f8e5c7a901f723c",
+  "sampleRateHz": 120,
+  "sampleCount": 9121,
+  "metrics": {
+    "maxVertexMapError": 2.2737367544323206e-13,
+    "maxMeshMapError": 2.2737367544323206e-13,
+    "maxSignedAreaError": 1.9984014443252818e-15,
+    "maxSliceWidthError": 6.661338147750939e-16,
+    "maxSliceIncidenceError": 1.9328852131274408e-13,
+    "maxTileSumError": 2.220446049250313e-15,
+    "maxSingularDistance": 0,
+    "maxBasisIncidenceError": 2.2737367544323206e-13
+  },
+  "visibleRelations": [
+    "all material vertices and all sixteen mesh tiles follow current M_(a,s) with native vertex interpolation, including zero and reflection",
+    "four image outline edges connect the actual current corners without outline rematching",
+    "selected and scaffold slice endpoints remain on image boundary edges; their current unsigned lengths equal |a|",
+    "each basis arrow tip meets its identified current corner; zero first basis is actually length zero",
+    "common tiled region collapses into one line for49–52s, with every tile having exactly zero area",
+    "counterclockwise and clockwise order arcs start on the current first basis and end on the current second basis, and are absent at singularity",
+    "numeric matrix, area factors, area result and signed determinant agree with the same actual current geometry"
+  ],
+  "zeroScaleRotation": "Horizontal primitive rotation switches only at52s while every affected scale is exactly zero; actual transformed endpoints verified through all samples."
+}

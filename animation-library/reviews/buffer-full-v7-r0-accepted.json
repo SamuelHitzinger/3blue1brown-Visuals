@@ -1,0 +1,88 @@
+{
+  "topic": "buffer-proton-transfer",
+  "candidate": "scene",
+  "sourceSha256": "31aeb29c0c6bde1e85e1649887fcd3be84159f77e5583405f5c78d4345580678",
+  "duration": 78,
+  "skillVersion": "v7",
+  "reviewer": "/root",
+  "status": "accepted complete lesson",
+  "verdicts": {
+    "reasoning": "ready",
+    "visualReadability": "ready",
+    "referenceStyle": "ready",
+    "technicalDelivery": "ready"
+  },
+  "captureManifest": "../production-captures/buffer-proton-transfer/scene-31aeb29c0c6b/captures.json",
+  "parentExtra": "../production-captures/buffer-proton-transfer/scene-31aeb29c0c6b/parent-extra.json",
+  "imagesViewed": 37,
+  "canonicalTimes": [
+    0,
+    1,
+    7.75,
+    8.3,
+    10,
+    12.15,
+    13.5,
+    14.2,
+    14.7,
+    14.85,
+    18,
+    20.8,
+    23.9,
+    24.8,
+    27,
+    34.6,
+    35.6,
+    36.3,
+    37.8,
+    38.4,
+    41,
+    45,
+    47.2,
+    47.55,
+    49,
+    51.7,
+    54,
+    56.7,
+    57.1,
+    60,
+    63.7,
+    68,
+    78,
+    31
+  ],
+  "tallTimes": [
+    36.3,
+    57.1,
+    78
+  ],
+  "reasoningEvidence": [
+    "Independent pre-author acid/base oracle and full-expansion amount/log oracle agree with selected reaction and10/10 to9/11 analytical amounts after1mmolOH. A is explicitly unchanged acid group, not atom.",
+    "1 buffer pair introduced;7.75 background conjugate group leaves before8.3 selected encounter enters.10/12.15/13.5/14.2/14.7/14.85/18 preserve same goldH/O/originalwhiteH and explicit selected-system charge-1. Product labels wait for complete bond change.",
+    "20.8/23.9 explicitly announce model change and disclose molecule drawings are not millimole counts;24.8/27 amounts enter. Extra31 directly shows add1mmolOH and oneHA becomes oneA-.34.6 selects slice;35.6/36.3 transit;37.8 arrives;38.4/41 settle approximate9/11. Persistent A-group total20 includes transit, not merely named-species subtotal.",
+    "45 both concentrations share finalV;47.2 old ratio exits,47.55/49 ratio11/9 withVcancel.51.7/54 dilute/activity and small-adjustment assumptions accompany pH-pKa log10(11/9);56.7 old operand exits,57.1 new.087,60 smallpositivechange. Equalinitialratio supplies comparison, not absolute pH.",
+    "63.7/68/78 bracket finite9mmolHA with further-consumption/depletion cue. No claim next9mmol keeps pH constant, no HH extrapolation to zeroHA, no kinetic-rate claim."
+  ],
+  "visualEvidence": [
+    "Native molecular identity/bond change earns one-to-one conversion. Explicit representation switch carries inference into actual proportional amount slice, which is moved and retained; resulting9/11 bars remain beside related algebra.",
+    "Geometry and local labels own stage. Sparse model heading and local numeric calculation do not substitute for operation. Same retained two reservoirs, selected slice, commonvolume and stablepH lhs carry successive steps.",
+    "All36providedactualJPEGs plus parentextra31 personally viewed. Old/new species and operands do not compete; label clearing does not imply stable intermediate. Hleader remains on selectedH; atom glyphs clear bonds.",
+    "Tall36.3/57.1/78 preserve fit. Finite-reserve bracket belongs toHA, no clipping/control collision. Brief faded entries/exits are transitions, not reading holds."
+  ],
+  "technicalEvidence": [
+    "Immutable source and2345state report SHA checked; complete source/verifier read. Molecular identity/clipped-bond checks, area-derived9+10+1=20 conservation, compiled equations and semantic transit total independently assessed. Native report maxAmountError0, no collisions/semanticconcerns; numerical checks not visual proof.",
+    "All36captureJPEGs/hash/dims/AX source/time verified; parentextra31 separately bound without changing author manifest.",
+    "Live backwardseek57.1/play observed57.337 then natural78/Play; backwardseek35.6/play/manualpause35.911/Play."
+  ],
+  "issues": [],
+  "limits": "Independent verdict and 37-image review saved before author receipt read. Author inspected 36 bound stills; parent extra31 covers dose cue. Sparse stills and sampled playback, not uninterrupted perceptual coverage. Minor fading-sphere transparency banding, no material sampled defect.",
+  "authorReceipt": "../topics/buffer-proton-transfer/candidates/scene-31aeb29c0c6b-author-inspection.json",
+  "authorNarrative": "../topics/buffer-proton-transfer/candidates/scene-31aeb29c0c6b-author-inspection.md",
+  "publishedCorrectiveCycles": 0,
+  "receiptChecks": {
+    "completeNarrativeRead": true,
+    "verifiedCaptures": 36,
+    "manifestSha256": "550652648be6cb6cb0450053eb743355ad8ddf02e163be7122f19dab33602a38",
+    "sourceSha256": "31aeb29c0c6bde1e85e1649887fcd3be84159f77e5583405f5c78d4345580678"
+  }
+}

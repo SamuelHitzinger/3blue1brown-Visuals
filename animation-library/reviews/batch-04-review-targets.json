@@ -1,0 +1,47 @@
+{
+  "batch": 4,
+  "status": "Review targets prepared; candidates not yet reviewed",
+  "delivery": "Native live silent canvas; no MP4",
+  "topics": [
+    {
+      "id": "attention-mixture",
+      "source": "https://arxiv.org/html/1706.03762v7",
+      "sourceEvidence": "Read original paper section3.2.1: query/key dot products divided bysqrt(dk), softmax yields weights on values.",
+      "checks": [
+        "Query/key dimensions match; same positive sqrt(dk) scale for each score.",
+        "All finite softmax weights positive, sum1; drawn share lengths and labels agree.",
+        "Weighted vectors preserve original value identities; head-to-tail endpoints compute same output as algebra.",
+        "Turning query changes scores, normalization and mixture continuously. Key/value spaces distinguishable.",
+        "Do not conflate score, probability weight, value or model causal importance."
+      ]
+    },
+    {
+      "id": "multiplicity-count",
+      "source": "https://openstax.org/books/chemistry-2e/pages/16-2-entropy",
+      "sourceEvidence": "Read publisher's four-particle/two-box example. Independent combinatorial enumeration:16 binary assignments; classcounts1,4,6,4,1; P(nLeft=2)=6/16 given equiprobable assignments.",
+      "checks": [
+        "Four distinct persistent identities and exactly16 unique assignments.",
+        "Classification preserves all identities; two-leftclass has six unordered subsets, not ordered-pair duplicates.",
+        "Equal assignment weight is stated model assumption; probability reflects multiplicity.",
+        "If entropy used, distinguish macrostate multiplicity from single microstate; no deterministic trajectory or universal equal-probability claim.",
+        "Count graphics must stay legible; classification operation earns count before formula."
+      ]
+    },
+    {
+      "id": "replication-direction",
+      "sources": [
+        "https://www.ncbi.nlm.nih.gov/books/NBK26850/",
+        "https://njc.rockefeller.edu/pdf3/OkazakiSuginoPNAS1968.pdf"
+      ],
+      "sourceEvidence": "NCBI publisher-indexed text supports5-to3 fragment synthesis and later joining; direct book open hit challenge, not full chapter read. Original1968 paper introduction read for historical discontinuous-chain rationale, not treated as complete modern mechanism.",
+      "checks": [
+        "Template strands antiparallel; labels tied to actual orientation.",
+        "New nucleotides added at new-strand3primeend, making5to3growth; reading template opposite.",
+        "Fork motion and chain extension separately visible. Leading extension follows fork, each lagging fragment grows away locally.",
+        "Each fragment starts with primer; identities/directions stable through split/growth.",
+        "If processing shown, primer replacement distinct from ligase sealing nick; generic mechanism does not mix organism-specific enzymes."
+      ]
+    }
+  ],
+  "limits": "Targets guide independent review; not candidate acceptance or fully verified implementation. No source artwork copied."
+}

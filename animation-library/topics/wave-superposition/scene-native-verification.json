@@ -1,0 +1,52 @@
+{
+  "topic": "wave-superposition",
+  "candidate": "scene",
+  "sourceSha256": "a67fcf1875f9f062687673e5119e47b9f25882f0d0edac7807b3099ac4980b65",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\wave-superposition\\candidates\\scene-a67fcf1875f9.js",
+  "skillVersion": "v1",
+  "skillHashes": {
+    "ani1": "314f6db06660330480f73eeea0846193ba0160dd082f6440d0070e7abd3c114e",
+    "orch1": "9040ac36fadcea8cbccec5865722c5fe9df9bb25012f19cc03a10859e87427a2"
+  },
+  "nativeDuration": 68,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 62,
+      "stateSha256": "bb8c2d3412ba477cc5e911c5671e8267a23482c4527a2f2082c85fcb66e60bb9"
+    },
+    {
+      "time": 0.25,
+      "objects": 62,
+      "stateSha256": "bb8c2d3412ba477cc5e911c5671e8267a23482c4527a2f2082c85fcb66e60bb9"
+    },
+    {
+      "time": 17,
+      "objects": 69,
+      "stateSha256": "dff61e81f45a1eb41ad46fa3659fff77d1847a562c6a43a280b2db9f364e5cff"
+    },
+    {
+      "time": 34,
+      "objects": 83,
+      "stateSha256": "25b70680216e65108441c06d4f2beaae39f385b07f854185bcc1324fa99ac67a"
+    },
+    {
+      "time": 51,
+      "objects": 83,
+      "stateSha256": "e3c134d3d574bb82e1d490f59aa9972cee2be1bb10195c8b0e12723924ad1015"
+    },
+    {
+      "time": 68,
+      "objects": 83,
+      "stateSha256": "ef38a4f7541958ff0b3db6dc7245c65663c33838d0f2004300be611a065c5443"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

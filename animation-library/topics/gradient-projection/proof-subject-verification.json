@@ -1,0 +1,253 @@
+{
+  "source_sha256": "b99fa72e49f62af45d7db8fcb5549e56b107b31ae817dcc35b049d3c989f2040",
+  "duration": 7.799999999999985,
+  "engine": "unchanged native dist/core.js plus native latex layout",
+  "status": "native checks passed; visually uninspected",
+  "sampleCount": 937,
+  "exactCompiledCriticalTextChecks": {
+    "field": "f(x,y)=x^2+2y^2",
+    "gradient-label": "\\nabla f(p)=(2,4)",
+    "unit-label": "\\|u\\|=1",
+    "point-label": "p=(1,1)",
+    "local-model": "\\text{local linear change}",
+    "projection-name": "\\text{signed projection}",
+    "rise-name": "\\text{signed rise}",
+    "run-label": "h=1"
+  },
+  "metrics": {
+    "maxNormError": 8.881784197001252e-16,
+    "maxProjectionError": 0.00017930780219620705,
+    "maxRiseError": 0.00013792695154890566,
+    "maxPerpendicularError": 0.0001793022719197429,
+    "maxFiniteDifferenceError": 9.642460441217082e-13
+  },
+  "signedSamples": [
+    {
+      "time": 0,
+      "rate": 3.162277660168379,
+      "rise": 3.162277660168379
+    },
+    {
+      "time": 3.5,
+      "rate": 1.5543122344752192e-15,
+      "rise": 6.661338147750939e-16
+    },
+    {
+      "time": 6.3,
+      "rate": -4.472135954999579,
+      "rise": -4.47213595499958
+    },
+    {
+      "time": 7.8,
+      "rate": -4.472135954999579,
+      "rise": -4.47213595499958
+    }
+  ],
+  "glyphBounds": [
+    {
+      "id": "field",
+      "boundsWorld": [
+        -5.511686,
+        2.857237,
+        -2.89890738,
+        3.24275008
+      ],
+      "boundsPixels": [
+        143.94826,
+        68.1524928,
+        379.09833580000003,
+        102.84866999999997
+      ]
+    },
+    {
+      "id": "level-label",
+      "boundsWorld": [
+        -6.0842,
+        -2.01375,
+        -5.5127999999999995,
+        -1.78625
+      ],
+      "boundsPixels": [
+        92.42200000000003,
+        520.7625,
+        143.84800000000007,
+        541.2375
+      ]
+    },
+    {
+      "id": "gradient-label",
+      "boundsWorld": [
+        -2.599871,
+        2.595,
+        -0.7153189999999999,
+        2.905
+      ],
+      "boundsPixels": [
+        406.01161,
+        98.55000000000001,
+        575.62129,
+        126.44999999999999
+      ]
+    },
+    {
+      "id": "point-label",
+      "boundsWorld": [
+        -4.1998940000000005,
+        -2.695,
+        -3.0389660000000003,
+        -2.405
+      ],
+      "boundsPixels": [
+        262.00953999999996,
+        576.45,
+        366.49305999999996,
+        602.55
+      ]
+    },
+    {
+      "id": "unit-label",
+      "boundsWorld": [
+        -6.3055319999999995,
+        1.055,
+        -5.377358,
+        1.345
+      ],
+      "boundsPixels": [
+        72.5021200000001,
+        238.95,
+        156.03778,
+        265.05
+      ]
+    },
+    {
+      "id": "projection-name",
+      "boundsWorld": [
+        -1.336855,
+        1.8765,
+        0.3412250000000001,
+        2.0835
+      ],
+      "boundsPixels": [
+        519.68305,
+        172.485,
+        670.71025,
+        191.115
+      ]
+    },
+    {
+      "id": "projection-value",
+      "boundsWorld": [
+        -0.65436,
+        1.44324,
+        -0.07907999999999998,
+        1.67716
+      ],
+      "boundsPixels": [
+        581.1076,
+        209.0556,
+        632.8828,
+        230.1084
+      ]
+    },
+    {
+      "id": "local-model",
+      "boundsWorld": [
+        2.42612,
+        3.1605,
+        4.8729499999999994,
+        3.4395
+      ],
+      "boundsPixels": [
+        858.3507999999999,
+        50.44499999999999,
+        1078.5655,
+        75.555
+      ]
+    },
+    {
+      "id": "local-zero",
+      "boundsWorld": [
+        0.8814700000000001,
+        -0.32911999999999997,
+        0.9783000000000001,
+        -0.17088
+      ],
+      "boundsPixels": [
+        719.3323,
+        375.3792,
+        728.047,
+        389.6208
+      ]
+    },
+    {
+      "id": "h-label",
+      "boundsWorld": [
+        4.2352,
+        0.10482500000000002,
+        4.37209,
+        0.295175
+      ],
+      "boundsPixels": [
+        1021.168,
+        333.43425,
+        1033.4881,
+        350.56575
+      ]
+    },
+    {
+      "id": "run-label",
+      "boundsWorld": [
+        4.137664,
+        -0.54559,
+        4.755586,
+        -0.35524
+      ],
+      "boundsPixels": [
+        1012.38976,
+        391.9716,
+        1068.00274,
+        409.1031
+      ]
+    },
+    {
+      "id": "rise-name",
+      "boundsWorld": [
+        4.6696,
+        1.8719999999999999,
+        5.7313600000000005,
+        2.088
+      ],
+      "boundsPixels": [
+        1060.2640000000001,
+        172.07999999999998,
+        1155.8224,
+        191.52
+      ]
+    },
+    {
+      "id": "rise-value",
+      "boundsWorld": [
+        5.045640000000001,
+        1.44324,
+        5.62092,
+        1.67716
+      ],
+      "boundsPixels": [
+        1094.1076,
+        209.0556,
+        1145.8827999999999,
+        230.1084
+      ]
+    }
+  ],
+  "labelStrokeCollisions": [],
+  "limits": "Native projected glyph-bound checks and mathematical checks only. No native render inspected yet; awaiting centralized source-bound screenshot witness. Linear geometry interpolation error tolerances 0.001 world units.",
+  "reviewTimes": [
+    0,
+    1.65,
+    2.25,
+    3.5,
+    5.4,
+    7.8
+  ]
+}

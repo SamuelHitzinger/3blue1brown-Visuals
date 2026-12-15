@@ -1,0 +1,8 @@
+{
+  "sourceSha256": "31aeb29c0c6bde1e85e1649887fcd3be84159f77e5583405f5c78d4345580678",
+  "time": 31,
+  "image": "parent-extra-31.jpg",
+  "imageSha256": "eece3f5cac0045dc53dbdfe7f83c502b7c36b4ef2c7313da850cf447e3f3b0df",
+  "axSha256": "ccf77609810e490b9c887e76a023c50f992ae86a2a3a5a955ce33e6925f7c58e",
+  "purpose": "Parent additional dose/one-to-one operation witness; not in original36image author manifest."
+}

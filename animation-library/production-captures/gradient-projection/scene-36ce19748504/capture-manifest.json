@@ -1,0 +1,96 @@
+{
+  "sourceSha256": "36ce19748504a910f2cbb8a163570273c4c13c7b9568e62ee6ab6edb85a12a7a",
+  "modality": "native player screenshots after direct URL seek; no playback inspected",
+  "captures": [
+    {
+      "requestedTime": 0,
+      "actualSliderTime": 0,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t0.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 24.62,
+      "actualSliderTime": 24.62,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t24.62-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 27,
+      "actualSliderTime": 27,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t27.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 30,
+      "actualSliderTime": 30,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t30.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 32,
+      "actualSliderTime": 32,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t32.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 35.5,
+      "actualSliderTime": 35.5,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t35.50-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 38,
+      "actualSliderTime": 38,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t38.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 78,
+      "actualSliderTime": 78,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t78.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 78,
+      "actualSliderTime": 78,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t78.00-1530x1039.jpg",
+      "viewport": [
+        1530,
+        1039
+      ]
+    }
+  ]
+}

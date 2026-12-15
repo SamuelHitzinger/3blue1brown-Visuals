@@ -1,0 +1,137 @@
+{
+  "source_sha256": "3db45226a014c5fa39923fb1c8ea12f1698c1621b42c2aac87e1fc3ea59b381c",
+  "duration": 76,
+  "engine": "actual unchanged native dist/core.js + latex.js",
+  "sampleCount": 4561,
+  "status": "native subject checks pass; visually uninspected",
+  "units": 120,
+  "identityAndMembership": "All actual evaluated IDs, dimensions, fills, strokes preserved at every 60Hz sample",
+  "populations": {
+    "A": {
+      "easy": 10,
+      "hard": 50,
+      "success": 29,
+      "total": 60
+    },
+    "B": {
+      "easy": 50,
+      "hard": 10,
+      "success": 43,
+      "total": 60
+    }
+  },
+  "compiledCriticalText": {
+    "synthetic": "\\text{Synthetic counts}",
+    "legend": "\\text{filled = success; outline = failure}",
+    "easier-comparison": "\\text{A vs B, easier: }90\\%>80\\%",
+    "harder-comparison": "\\text{harder: }40\\%>30\\%",
+    "A-aggregate": "\\frac{29}{60}",
+    "B-aggregate": "\\frac{43}{60}",
+    "easy-each-ten": "\\text{each ten: }\\frac{8}{10}",
+    "hard-each-ten": "\\text{each ten: }\\frac{4}{10}",
+    "easy-local-comparison": "\\frac{9}{10}>\\frac{8}{10}",
+    "hard-local-comparison": "\\frac{4}{10}>\\frac{3}{10}",
+    "A-population": "10+50=60",
+    "B-population": "50+10=60",
+    "A-easy-weight": "\\text{easier weight: }\\frac{10}{60}",
+    "B-easy-weight": "\\text{easier weight: }\\frac{50}{60}",
+    "A-complete": "\\frac{9+20}{10+50}=\\frac{29}{60}",
+    "B-complete": "\\frac{40+3}{50+10}=\\frac{43}{60}",
+    "causal-limit": "\\text{These synthetic comparisons alone do not identify a causal effect.}",
+    "A-easy-fraction": "\\frac{9}{10}=90\\%",
+    "A-hard-fraction": "\\frac{20}{50}=40\\%",
+    "B-easy-fraction": "\\frac{40}{50}=80\\%",
+    "B-hard-fraction": "\\frac{3}{10}=30\\%",
+    "reversal-name": "\\text{Simpson's reversal}"
+  },
+  "minUnitGap": {
+    "distance": 0.019999999999998685,
+    "time": 40.016666666666666,
+    "objects": [
+      "unit-A-hard-0",
+      "unit-A-hard-1"
+    ]
+  },
+  "minLabelUnit": {
+    "distance": 0.11142000000000007,
+    "time": 32.05,
+    "objects": [
+      "A-easy-sample-n",
+      "unit-A-hard-2"
+    ]
+  },
+  "minLabelLabel": {
+    "distance": 0.19240000000000002,
+    "time": 23.333333333333332,
+    "objects": [
+      "B-easy-fraction",
+      "B-hard-fraction"
+    ]
+  },
+  "issues": [],
+  "internalGlyphLayers": {
+    "morphs": 0,
+    "method": "All evaluated LaTeX objects inspected for morph layers at 60Hz; no formula morphs; stable labels retain one original glyph layer. Operand changes are separate static subgroup versus aggregate objects with disjoint visibility intervals."
+  },
+  "combinedMeaning": "Local denominators 10/50 belong to initial subgroups. Aggregate fractions enter only after same 60 units combine. Denominator bracket spans all 60 equally spaced units; numerator bracket spans only the final success run. Mixture identity remains in every unit color.",
+  "limits": "State and glyph geometry are native checks only; actual browser captures and author inspection still required.",
+  "localBatchChecks": {
+    "method": "Actual evaluated x positions at28s grouped into ten-position blocks; each block checked for10 actual units and prescribed filled count",
+    "A_easy": [
+      9,
+      10
+    ],
+    "B_easy": [
+      8,
+      10,
+      5
+    ],
+    "A_hard": [
+      4,
+      10,
+      5
+    ],
+    "B_hard": [
+      3,
+      10
+    ]
+  },
+  "exactArithmetic": {
+    "localComparisonCrossProducts": [
+      [
+        450,
+        400
+      ],
+      [
+        200,
+        150
+      ]
+    ],
+    "aggregateCounts": [
+      29,
+      43
+    ],
+    "denominators": [
+      60,
+      60
+    ],
+    "weightedIdentities": [
+      "(10/60)(9/10)+(50/60)(20/50)=29/60",
+      "(50/60)(40/50)+(10/60)(3/10)=43/60"
+    ],
+    "unweightedMeansExplicitlyRejected": true
+  },
+  "proofMembershipComparison": "All120 actual unit IDs, fill, stroke and final position equal accepted proof endpoint",
+  "deterministicSeekChecks": [
+    0,
+    14,
+    28,
+    35,
+    48.7,
+    76,
+    42.7,
+    5,
+    64
+  ],
+  "textReplacementSemantics": "Population sum clears by56.3 before easier weight enters; weight clears by61.3 before complete ratio enters. Static common aggregate fractions remain anchored. Title clears by67.3 before reversal name enters; no duplicate glyph layers."
+}

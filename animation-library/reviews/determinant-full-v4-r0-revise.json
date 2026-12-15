@@ -1,0 +1,57 @@
+{
+  "topic": "determinant-area",
+  "candidate": "scene",
+  "sha256": "bb2077e1f227aa4486c45635538982736ba0edb50d20558d0ec7a6e4718d9410",
+  "duration": 76,
+  "skillVersion": "v4",
+  "reviewer": "/root",
+  "status": "revise; author-triggered internal formula overprint independently corroborated",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "revise",
+    "reference_style": "revise",
+    "technical_delivery": "ready"
+  },
+  "playbackSamples": [
+    10.196,
+    18.153,
+    23.207,
+    44.204,
+    55.198,
+    67.403
+  ],
+  "pauseObservedTime": 44.792,
+  "seekTimes": [
+    76,
+    10,
+    23,
+    44,
+    50,
+    55,
+    67.2
+  ],
+  "canonicalImagesViewed": [
+    35,
+    67.5
+  ],
+  "finding": {
+    "id": "DET-FULL-R0-01",
+    "times": "67\u201368s; observed live67.403 and canonical67.5",
+    "object": "image-area latex morph",
+    "issue": "Final transform preserves only area glyph. Unmatched old and new right-hand sides crossfade on top of each other: multiplication, determinant magnitude, equality and two displaced copies of unchanged1.50 overlap. Geometry is already settled, so this is avoidable annotation crowding rather than a geometric construction intermediate. Stable numeric result loses its visual identity.",
+    "requiredCorrection": "Preserve the area label, equality and unchanged result1.50 as stable matching parts. Change only the product operand into determinant magnitude through explicit correspondence or a brief non-overlapping replacement. Keep original geometry, timing and long final reading hold. Reinspect native interior67.2\u201367.8 and settled68.",
+    "severity": "localized readability and stable-term correspondence; not a mathematics or whole-composition failure"
+  },
+  "reasoning": "Persistent unit square and mapped tiled region show equal horizontal widths under shear, then changed widths at fixed height. Region collapses to a line at a=0; reflected material regains positive area with opposite ordered-basis orientation. The family M=[[a,s],[0,1]] earns signed scaling and |det| without pretending to derive general ad-bc.",
+  "style": "World and connected geometric operations dominate; retained input, meaningful tile correspondence, local width labels, matrix and area relation, stable basis colors. No generic title/chart/footer sequence. Only final unmatched algebra replacement needs repair.",
+  "technical": "Read full source and complete native verifier implementation. 9121 native states check mesh vertex interpolation, outline/basis/slice incidence, signed tile sums, singular collapse, text strings, label/stroke/arrowhead clearance, control region. These checks omit overlapping unmatched glyph layers inside one latex morph; native pass does not clear that rendered finding. Immutable source SHA and live link verified.",
+  "discoveryProvenance": "Convergent independent discovery: parent saved review before receiving author finding, and author reported original12-image finding before any parent cue. No wall-clock priority claim. Author initiated narrow repair; parent corroborated and requested stable common result as repair constraint.",
+  "evidence": [
+    "../production-captures/determinant-area/scene-bb2077e1f227/capture-manifest.json"
+  ],
+  "limits": "Sampled native playback/screenshots, not uninterrupted every-frame viewing. Browser fullscreen API unverified. Author current full-source receipt pending.",
+  "authorRepairCycles": 1,
+  "parentCorrectiveCycles": 0,
+  "authorRenderReceipt": "../topics/determinant-area/candidates/scene-bb2077e1f227-author-inspection.json",
+  "authorInspection": "Read complete12-image Markdown receipt: author independently identified same internal formula overprint at67.5, prior source untouched; other samples coherent. Author distinguishes rounded-nearzero48.8/52.2 from exact native zero50. Still-only author review."
+}

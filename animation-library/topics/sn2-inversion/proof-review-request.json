@@ -1,0 +1,10 @@
+{
+  "topic": "sn2-inversion",
+  "candidate": "proof",
+  "skillVersion": "v1",
+  "sourceSha256": "afbf6a0a4858912fe0f119d43ddba6c0781a79c47d15edf8ef9c6ea8ba04295d",
+  "url": "http://127.0.0.1:5175/?topic=sn2-inversion&mode=proof",
+  "duration": 7.799999999999988,
+  "independentReviewer": "/root",
+  "status": "awaiting live review"
+}

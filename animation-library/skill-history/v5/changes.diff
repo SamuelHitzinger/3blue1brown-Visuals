@@ -1,0 +1,42 @@
+--- animation-library\skill-history\v4\ANI1.md
++++ animation-library\skills\ani1\SKILL.md
+@@ -147,6 +147,14 @@
+ interpolates. Check the settled result; distinguish those targets from labels
+ asserting the current measured state.
+ 
++For a formula morph, inspect the old and new glyph layers inside the same object
++at an interior time; inter-object bounds can miss their superposition. Preserve
++common operators and unchanged results at stable anchors. Map the changing
++operand when its correspondence explains the operation; when no such mapping
++exists, replace that operand without overlapping both expressions. A brief empty
++operand slot can belong to an explicit transition, but the settled relation must
++be complete. Meaningful glyph morphs remain useful; this is not a blanket fade rule.
++
+ **Run a separate style gate.** Use [review-gate.md](references/review-gate.md).
+ When delegation exists, an independent reviewer must inspect the actual proof and
+ reference, not just its source or a self-score. Mathematical correctness,
+--- animation-library\skill-history\v4\ORCH1.md
++++ animation-library\skills\orch1\SKILL.md
+@@ -71,6 +71,10 @@
+ values and clear glyphs do not prove a truthful combined display. Separate
+ construction targets during motion from assertions of the current state; inspect
+ operation boundaries and settled holds without forbidding explanatory transforms.
++For formula transitions, request an interior witness of the actual old/new glyph
++layers, including common operators and unchanged results. Whole-element collision
++checks cannot certify internal-layer readability. Keep meaningful operand mapping
++available; require non-overlapping replacement only where correspondence is absent.
+ 
+ Publish an immutable candidate source snapshot for each review, identified by hash
+ or equivalent revision. The live player must load that snapshot while the author
+--- animation-library\skill-history\v4\ani1-references\review-gate.md
++++ animation-library\skills\ani1\references\review-gate.md
+@@ -66,3 +66,9 @@
+ misidentify a subtotal as a finished result? Inspect boundaries and holds as well
+ as individual values. Distinguish target-operation labels during construction
+ from assertions of current measurements; check equality when construction settles.
++
++During formula morphs, inspect internal old/new glyph layers as well as neighboring
++objects. Check that common operators and unchanged results retain their anchors;
++an element-level bounding box can hide duplicated operands inside it. Judge a
++transitional empty operand by its construction context and complete settled result,
++not as a reason to ban meaningful glyph morphs.

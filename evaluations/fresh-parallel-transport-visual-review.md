@@ -1,0 +1,55 @@
+# Fresh parallel transport: independent native review
+
+**Current V3 verdict: accepted within the silent sampled review scope.** Both material V1 findings are now closed in encoded pixels. The historical V1/V2 findings below are preserved; the V3 section records the current artifact and limits. Creator-level similarity remains uncertified.
+
+**V1 verdict: revise.** The local derivative mechanism and continuous spherical example are substantially explanatory. Two bounded changes remain: clear the cyan direction label, and make the exact final right angle inspectable. This is a selected-frame review of a complete silent film, not continuous playback or creator-level certification.
+
+## Artifact and evidence
+
+Reviewed `output/fresh-parallel-transport/native-v1/film.mp4`, SHA256 `c500d3aa4702e12de87266cbe4bdb48de9d6115f38332a8e6aa6be7e16cca192`. Independent hashing and complete decoding confirmed 3,600 frames, 60 seconds, 1920×1080 at 60 fps, exact frame-index/60 timestamps and no audio. All 26 recorded frozen input hashes match. Frozen scene SHA256: `081974140663805d424adcfd268145244491d96f54c108b848bf54078a75419a`.
+
+The reviewer selected and inspected 45 encoded frames spanning every phase and both sides of the 6, 10, 12, 19, 22, 29, 32, 39, 42 and 51 second changes. Twelve were additionally inspected at native size: 3, 8, 10.1, 15, 17, 19, 30.5, 34, 40.5, 46.5, 52.5 and 57 seconds. Exact indices, independent metadata, PNGs and five contact sheets are in `.runtime/parallel-transport-critic/native-v1/`. Source and MODEL.md corroborate intended quantities; they do not substitute for pixels.
+
+## Material findings
+
+1. **10–14 seconds: cyan annotation intersects the quantity it identifies.** Native 10.1 seconds (frame 606) shows the cyan arrowhead crossing “next direction,” beside the pink difference endpoint. Nearby selected frames reproduce the crowded sweep; it clears later as the step shrinks. Move only the annotation beyond the complete arrowhead and difference-vector envelope, or use a short unambiguous leader. Validate intermediate poses, not just the settled limit. Root and author independently found the same defect; a repair was already being prepared when this report was saved.
+
+2. **51–60 seconds: the mismatch is earned, but its exact 90° is still mostly asserted.** Native 52.5 and 57 seconds show both actual arrows at N on the same tangent patch. That successfully makes comparison legitimate. Their oblique projection looks obtuse, however, and the small white curved arc has no visible right-angle marker or perpendicular coordinate reference. Large “90 degrees” text carries the metric conclusion. This is not incorrect world geometry; it is a teaching gap at the payoff. In the existing final interval, use a clearly linked face-on view of that same tangent plane and the same saved/returned arrows, keeping the globe visible. Reveal the right-angle mark before or with the number. Preserve identities, relative directions and world lengths; do not deform the world view to manufacture a screen right angle. This bounded explanatory change is more valuable than enlarging the title, adding more captions or adding decorative camera motion.
+
+## What the film actually explains
+
+The 12–22 second inset is a useful local witness for the declared audience, who know vectors and basic derivatives. Upper current/next directions share a tail. As their difference shrinks, the lower “direction change / angular step” arrow remains finite and approaches the normal line. At 19 seconds the remaining rate is normal, rather than merely vanishing. Together with the visible tangent line and the three-second conclusion hold, this earns the intended absence of tangential turning for the first meridian. It is a worked local example, not a derivation of a general connection or a proof for arbitrary surfaces.
+
+The sphere stays present while the inset refers to the paused gold point. The saved gray start remains at N, the moving gold arrow retains its identity, and the moving green patch shows why a tangent direction may tilt in space. Samples around X at 28.983/29/30.5/31.983/32 seconds and Y at 38.983/39/40.5/41.983/42 seconds support continuity of the vector while the route changes direction. The equator samples at 34 and 37 seconds make the fixed world direction inspectable.
+
+The return at 42–47 seconds uses the first meridian construction by analogy. The geometry supports that analogy, but the caption “its change is only normal” is not independently demonstrated by a second quotient inset. That is an explicit evidence limit, not a demand to repeat the full lesson. A short reminder connecting this meridian to the already established construction would help more than an additional formal equation. The current film is an illustrated exact example, not a fully derived general theorem.
+
+## Craft judgment and reference limits
+
+The persistent sphere, route, saved direction and moving tangent plane give this study sustained spatial reasoning. The inset answers a specific question about the very object still on screen. This is a material strength over an explanation made of disconnected formula panels. Seven seconds of quotient refinement followed by a readable limit hold is purposeful; selected frames and authored clocks do not establish continuous easing quality.
+
+For comparison, the reviewer re-inspected the actual saved 3Blue1Brown eigenvector frames `03-01-536.png` and `04-21-536.png` under `research/frames/eigen-2026-10-06/`. The former makes invariant directions inspectable in one shared grid; the latter makes the distinguished spatial axis the main visible referent. These are browser captures displaying about 854×480 video pixels, not native reference frames or continuous playback. They support a functional comparison about visible geometric evidence, not a parallel-transport-specific reference claim. The candidate's final exact-angle conclusion remains less visually earned than its own local derivative passage. That is the highest-value craft repair identified here.
+
+**Creator-level similarity: not certified, and not yet supported as “extremely similar.”** The film has a coherent spatial mechanism, but the final payoff still depends on asserted text and the available reference evidence is sparse. Audio is deferred. No new issue is inferred merely from the use of silent captions, a fixed camera or a persistent heading.
+
+## V2: narrow label repair closure
+
+Reviewed `native-v2/film.mp4`, SHA256 `3f9c1470bb3859fed98eb73cf933b05e8bdf06864470d017d9cd63b7c59b1a6a`. Independently hashed and fully decoded all 3,600 frames: 60 seconds, 1920×1080, 60 fps, exact timestamps, no audio. All 29 recorded frozen file hashes match; scene SHA256 is `4dca363a8a5add960a7ee985e41bd3ad3e06b8c711fddcccabfab95d5b490f13`. Independent scene diff confirms the sole scene change is the next-direction label's horizontal coordinate, 4.4 to 5.9.
+
+Native encoded frames at 10.1, 11.9, 13.5, 18.9 and 19.1 seconds show the label clear of the cyan and pink endpoints through the tested shrink poses, with a visible right margin. Its cyan identity remains unambiguous. The reviewer independently decoded those exact frames and confirmed the viewed author PNGs are pixel-identical to the delivery frames. An additional native 52.5-second regression frame confirms the unresolved final-angle presentation is unchanged. Metadata and decoded PNGs are in `.runtime/parallel-transport-critic/native-v2/`.
+
+**Label finding closed within sampled scope. Overall verdict remains revise for the final-angle teaching gap.** Root has authorized a bounded face-on same-plane comparison for V3. That future design is not accepted until its encoded pixels are reviewed. No additional mechanism revision is requested here.
+
+## V3: same-plane exact-angle witness accepted
+
+Reviewed `output/fresh-parallel-transport/native-v3/film.mp4`, SHA256 `56928f02a2ed291e9bacb4a38c7f63bb9120fa78e69713560e701976cbc18b96`. Independent hashing and complete decoding again confirm 3,600 frames, 60 seconds, 1920×1080 at 60 fps, exact frame-index/60 timestamps, no audio. All 33 frozen input hashes match. Scene SHA256: `60e1e8e51267b51d201ba626ef0acd485e6256d9db17b859b846afbae6b20d8c`.
+
+Executed the prepared 23-frame selection, including six earlier regression poses and 17 ending/boundary poses from 50.9833 through 59.9833 seconds. All were inspected in four contact sheets; native-size inspection additionally covered 10.1, 51, 53, 55 and 57 seconds. Exact indices, decoded PNGs and verification metadata are in `.runtime/parallel-transport-critic/native-v3/`.
+
+At 51 seconds the actual globe, gray saved arrow, gold returned arrow and green patch remain. A thin continuous leader joins the actual N to the face-on view's common origin, and the heading explicitly identifies the same plane. Gray and gold retain their identities. At 53 seconds the gold direction appears perpendicular to the retained gray direction in that one face-on plane. At 55 seconds a clear white right-angle marker is visible. The 54.9833/55 and 56.9833/57 boundary pairs confirm the marker precedes both the numerical claim and its caption by two seconds. At 57 seconds “90 degrees in this plane” names a relationship the viewer can already inspect. The two-second stages and final three-second hold provide a readable progression within the unchanged total clock.
+
+This closes the exact-angle finding: the film no longer asks the learner to read an oblique screen angle as the intrinsic tangent-plane angle. The visible link, same point name, common origin and consistent colors make this a second view of the comparison, not another transport or an unexplained change of vector. No clipping, ambiguous leader endpoint, new text/geometry collision or material loss of globe context was found in the tested final states. Earlier sampled inset, corner and return states show no regression; the cyan label remains clear at the formerly failing pose.
+
+**Acceptance conditions satisfied:** completed artifact identity and clock verified; both reported repairs visible; same-world referents retained; geometric witness precedes the exact numerical conclusion; relevant earlier sampled mechanisms preserved. No further material repair is requested for this study on the present evidence.
+
+**Separate craft verdict:** this is a coherent, geometry-led worked example with sustained spatial identity, a useful local derivative demonstration and an earned final comparison. Those are substantive successes, not just layout closure. They do not certify the broader requested “extremely similar to 3Blue1Brown” standard. The return-leg normal-only statement still relies on analogy to the first meridian, the final view uses discrete staged reveals, and neither continuous playback nor audio has been reviewed. These are limits of explanation and evidence, not newly imposed revision gates. The inspected reference states support the functional value of showing an invariant in a shared geometric frame; they cannot certify pacing or comprehensive creator parity.

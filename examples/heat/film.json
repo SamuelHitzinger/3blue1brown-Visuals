@@ -1,0 +1,791 @@
+{
+  "title": "Why fine temperature ripples disappear first",
+  "audience": "Knows functions, sine waves and basic arithmetic; no PDEs, eigenfunctions or calculus assumed.",
+  "assumed": [
+    "functions",
+    "sine_waves",
+    "basic_arithmetic"
+  ],
+  "scope": "Derive and solve a supplied finite Fourier temperature profile on a uniform thin insulated ring; explain n-squared decay. No theorem of Fourier completeness or coefficient-recovery algorithm promised.",
+  "status": "scene_implemented_silent_smoke_rendered_measured_narration_ready_review_pending",
+  "sources": [
+    {
+      "id": "original-notes",
+      "url": "local:examples/heat/notes.md",
+      "coverage": [
+        "ring_model",
+        "periodic_seam",
+        "mean_conservation",
+        "frequency_squared",
+        "worked_profile",
+        "prediction"
+      ],
+      "note": "Original deliberately incomplete teaching input. Section N3's gap must be repaired, not repeated."
+    },
+    {
+      "id": "mit-physical-model",
+      "url": "https://math.mit.edu/~poonen/03/notes.pdf",
+      "coverage": [
+        "local_exchange",
+        "flux_balance",
+        "second_difference",
+        "heat_equation"
+      ],
+      "note": "Section 29.1, PDF pages 194-196: Fourier-law/local-balance derivation and curvature interpretation; book example has fixed ends, not ring."
+    },
+    {
+      "id": "strang-mode-decay",
+      "url": "https://math.mit.edu/~gs/cse/websections/cse41.pdf",
+      "coverage": [
+        "mode_curvature",
+        "frequency_squared",
+        "exponential_decay",
+        "superposition"
+      ],
+      "note": "Section 4.1, printed page 329 / PDF page 13: substituting a sine gives b'=-n^2*b and exponential coefficients. Ring scaling and periodic conditions derived here, not attributed to fixed-end example."
+    },
+    {
+      "id": "original-ring-derivation",
+      "type": "original checked derivation extending verified local law to periodic ring",
+      "coverage": [
+        "shifted_sine_identity",
+        "small_angle_bridge",
+        "mode_eigenfunction",
+        "fourier_recipe",
+        "scale_and_limits"
+      ],
+      "note": "x=R*theta; periodic integer sine/cosine modes; exact finite example checked numerically. No copied source narration."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "ring_model",
+      "requires": [
+        "functions"
+      ]
+    },
+    {
+      "id": "local_exchange",
+      "requires": [
+        "ring_model"
+      ]
+    },
+    {
+      "id": "mean_conservation",
+      "requires": [
+        "local_exchange"
+      ]
+    },
+    {
+      "id": "periodic_seam",
+      "requires": [
+        "ring_model",
+        "sine_waves"
+      ]
+    },
+    {
+      "id": "spatial_slope",
+      "requires": [
+        "functions"
+      ]
+    },
+    {
+      "id": "flux_balance",
+      "requires": [
+        "local_exchange",
+        "spatial_slope"
+      ]
+    },
+    {
+      "id": "second_difference",
+      "requires": [
+        "flux_balance"
+      ]
+    },
+    {
+      "id": "heat_equation",
+      "requires": [
+        "second_difference"
+      ]
+    },
+    {
+      "id": "shifted_sine_identity",
+      "requires": [
+        "sine_waves"
+      ]
+    },
+    {
+      "id": "small_angle_bridge",
+      "requires": [
+        "shifted_sine_identity"
+      ]
+    },
+    {
+      "id": "mode_curvature",
+      "requires": [
+        "second_difference",
+        "shifted_sine_identity",
+        "small_angle_bridge"
+      ]
+    },
+    {
+      "id": "frequency_squared",
+      "requires": [
+        "mode_curvature",
+        "heat_equation"
+      ]
+    },
+    {
+      "id": "exponential_decay",
+      "requires": [
+        "frequency_squared"
+      ]
+    },
+    {
+      "id": "mode_eigenfunction",
+      "requires": [
+        "mode_curvature",
+        "exponential_decay"
+      ]
+    },
+    {
+      "id": "superposition",
+      "requires": [
+        "heat_equation",
+        "mode_eigenfunction"
+      ]
+    },
+    {
+      "id": "fourier_recipe",
+      "requires": [
+        "superposition",
+        "periodic_seam"
+      ]
+    },
+    {
+      "id": "worked_profile",
+      "requires": [
+        "fourier_recipe"
+      ]
+    },
+    {
+      "id": "scale_and_limits",
+      "requires": [
+        "worked_profile",
+        "frequency_squared"
+      ]
+    },
+    {
+      "id": "prediction",
+      "requires": [
+        "worked_profile",
+        "exponential_decay",
+        "mean_conservation"
+      ]
+    }
+  ],
+  "visual_system": {
+    "semantic_colors": {
+      "temperature": "fixed calibrated cool-to-warm scale",
+      "mean": "white",
+      "broad_mode": "cyan",
+      "fine_mode": "amber",
+      "heat_flux": "white directional arrows",
+      "tracked_material_point": "magenta"
+    },
+    "persistent_world": "One physical ring and its linked unwrapped temperature graph; mathematical instruments emerge from and return to that world.",
+    "coordinate_contract": "theta is dimensionless angle; x=R*theta is arc length; graph height is temperature, not physical deformation; tau=kappa*t/R^2.",
+    "no_ornamental_3d": "Physical domain is one-dimensional closed wire. 2D ring plus linked plots are sufficient; no high-dimensional claim.",
+    "formula": "T(theta,t)=20+6*exp(-kappa*t/R^2)*cos(theta)+2*exp(-16*kappa*t/R^2)*sin(4*theta)"
+  },
+  "beats": [
+    {
+      "id": "ring-question",
+      "narration": "A thin metal ring has one warm region, with small hot-and-cold ripples riding on top. We remove the heater and insulate the ring from its surroundings. Heat can move around the ring, but cannot escape. Which part of this uneven temperature pattern disappears first? We will track the same ring throughout. Height in the graph means temperature, not the metal bending.",
+      "requires": [
+        "functions"
+      ],
+      "teaches": [
+        "ring_model"
+      ],
+      "visual": "Before: uniform thin ring with fixed material marker. Operation: set T(theta,0)=20+6*cos(theta)+2*sin(4*theta), wrap color from the same computed samples around ring, and draw linked temperature graph. Consequence: broad warm region plus fine ripples. Claim earned: a spatial temperature function is the state; physical ring stays rigid.",
+      "objects": [
+        "ring",
+        "material-marker",
+        "temperature-profile",
+        "time-clock",
+        "temperature-legend"
+      ],
+      "dimension": "physical",
+      "cues": [
+        {
+          "phrase": "Height in the graph",
+          "action": "Reveal linked graph without moving ring geometry",
+          "fraction": 0.68
+        }
+      ],
+      "pause_after": 1.2,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "neighbor-exchange",
+      "narration": "Zoom into three neighboring pieces. Heat crosses each shared edge from the warmer piece to the cooler one. Our highlighted piece can gain heat on one side and lose it on the other. Its temperature changes according to the difference between those transfers. We assume the same material and thickness all around the ring, so equal pieces store heat in the same way.",
+      "requires": [
+        "ring_model"
+      ],
+      "teaches": [
+        "local_exchange"
+      ],
+      "visual": "Before: fixed ring and profile. Operation: magnify three adjacent material cells; compute transfer arrows from temperature differences, reversing signs when appropriate. Consequence: highlight center gain/loss as incoming minus outgoing; update both sides of each interface oppositely. Claim earned: local balance, not a command that every point cools.",
+      "objects": [
+        "ring",
+        "temperature-profile",
+        "cell-left",
+        "cell-center",
+        "cell-right",
+        "interface-flux-arrows"
+      ],
+      "dimension": "physical",
+      "cues": [
+        {
+          "phrase": "gain heat on one side",
+          "action": "Show center receiving and losing heat simultaneously",
+          "fraction": 0.35
+        }
+      ],
+      "pause_after": 1.2,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "mean-stays",
+      "narration": "Add up all those exchanges around the ring. Every amount lost by one piece is gained by another. Nothing crosses the insulation, so the total stays fixed. For our uniform ring, that also fixes the average temperature. Some points warm up while others cool down. When the pattern finally becomes flat, it settles at its original average: twenty degrees, not zero.",
+      "requires": [
+        "local_exchange"
+      ],
+      "teaches": [
+        "mean_conservation"
+      ],
+      "visual": "Before: local exchange model. Operation: pair every signed edge transfer with its opposite; accumulate temperature sum and mean from all samples as exact solution evolves. Consequence: moving temperatures but fixed mean line at 20. Claim earned: heat redistribution conserves mean for this uniform insulated model.",
+      "objects": [
+        "ring",
+        "temperature-profile",
+        "interface-flux-arrows",
+        "mean-line",
+        "mean-readout"
+      ],
+      "dimension": "physical",
+      "cues": [
+        {
+          "phrase": "Every amount lost",
+          "action": "Pair equal opposite transfers around closed ring",
+          "fraction": 0.15
+        }
+      ],
+      "pause_after": 1.5,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "seam-test",
+      "narration": "Cut the drawing at our marker and unwrap one trip around the ring. The two ends of this graph are the same physical location. Temperature and its direction of change must join smoothly there. A sine wave making one, two, or four complete cycles fits. One and a half cycles generally leaves a mismatch. Whole-number frequencies belong naturally on this closed ring.",
+      "requires": [
+        "ring_model",
+        "sine_waves"
+      ],
+      "teaches": [
+        "periodic_seam"
+      ],
+      "visual": "Before: linked ring and curve. Operation: unwrap coordinate labels theta from 0 to 2*pi while keeping seam endpoints linked; sweep n through integers and noninteger 1.5. Show both value and slope mismatches; for sin(1.5 theta) values match at zero but slopes oppose. Consequence: integer modes join in value and slope. Claim earned: periodic boundary requires both conditions, not only matching endpoint height.",
+      "objects": [
+        "ring",
+        "material-marker",
+        "temperature-profile",
+        "seam-link",
+        "test-wave"
+      ],
+      "dimension": "2d",
+      "cues": [
+        {
+          "phrase": "direction of change",
+          "action": "Display opposing seam tangent directions for noninteger sine",
+          "fraction": 0.3
+        }
+      ],
+      "pause_after": 1.5,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "slope-tool",
+      "narration": "To measure flow, compare temperature at two nearby positions and divide by the distance between them. This gives a slope: temperature change per unit length. Move the little ruler along our graph. Where the curve rises steeply, its slope is positive; where it falls, negative. Shrinking the ruler gives the local slope, rather than an average across a large section.",
+      "requires": [
+        "functions"
+      ],
+      "teaches": [
+        "spatial_slope"
+      ],
+      "visual": "Before: profile with linked tracked position. Operation: move a secant over fixed curve; show delta-T and h and their quotient, then shrink h without changing y-axis scale. Consequence: secant approaches tangent. Claim earned: slope as local rate of spatial change, no assumed calculus.",
+      "objects": [
+        "temperature-profile",
+        "material-marker",
+        "secant-ruler",
+        "slope-readout"
+      ],
+      "dimension": "2d",
+      "cues": [
+        {
+          "phrase": "Shrinking the ruler",
+          "action": "Shrink spatial ruler and converge secant to tangent",
+          "fraction": 0.75
+        }
+      ],
+      "pause_after": 1.2,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "flux-tool",
+      "narration": "Heat flows down that slope. In this model, doubling the temperature drop across the same distance doubles the heat flow. Now compare flow at the left and right edges of our small piece. Their difference is the heat retained. Divide by the piece's size because a larger piece needs more heat for the same temperature rise. We have divided by distance twice: once to measure flow, and once to measure its imbalance.",
+      "requires": [
+        "local_exchange",
+        "spatial_slope"
+      ],
+      "teaches": [
+        "flux_balance"
+      ],
+      "visual": "Before: slope tool above center cell. Operation: make two edge rulers compute flux proportional to -slope; subtract outgoing from incoming, then divide by center cell length. Consequence: center warming depends on how slope changes, with two factors of 1/h. Claim earned: origin of second spatial difference and sign.",
+      "objects": [
+        "temperature-profile",
+        "cell-center",
+        "edge-slopes",
+        "interface-flux-arrows",
+        "balance-readout"
+      ],
+      "dimension": "2d",
+      "cues": [
+        {
+          "phrase": "divided by distance twice",
+          "action": "Trace one h denominator from each physical operation",
+          "fraction": 0.79
+        }
+      ],
+      "pause_after": 1.8,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "curvature-tool",
+      "narration": "For equally spaced samples, this becomes: left temperature, minus twice the center, plus right temperature, divided by the square of their spacing. It compares the center with its neighbors. A peak loses heat; a valley gains it. But a straight sloping section has equal flow entering and leaving, so its temperature does not change locally. Steepness alone is not enough. The change in steepness matters.",
+      "requires": [
+        "flux_balance"
+      ],
+      "teaches": [
+        "second_difference"
+      ],
+      "visual": "Before: center stencil and flux balance. Operation: move stencil across peak, valley and an exactly linear local test segment; compute (Tleft-2*Tcenter+Tright)/h^2 live. Consequence: negative, positive and zero rates, even nonzero slope in third case. Claim earned: second difference measures curvature and rules out steepness-only misconception.",
+      "objects": [
+        "temperature-profile",
+        "cell-left",
+        "cell-center",
+        "cell-right",
+        "second-difference-readout",
+        "linear-test-segment"
+      ],
+      "dimension": "2d",
+      "cues": [
+        {
+          "phrase": "straight sloping section",
+          "action": "Show equal boundary flux and zero net temperature rate",
+          "fraction": 0.57
+        }
+      ],
+      "pause_after": 1.8,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "name-equation",
+      "narration": "Let the spacing shrink. The second-difference measurement approaches what mathematicians call the second spatial derivative. The heat equation says that temperature's time rate of change equals this measurement times a positive material constant, called diffusivity. We use distance along the wire here. Later we will translate that distance into angle around the ring. The equation is just our local heat balance in compact form.",
+      "requires": [
+        "second_difference"
+      ],
+      "teaches": [
+        "heat_equation"
+      ],
+      "visual": "Before: computed stencil. Operation: show converging stencil values while h shrinks, then connect rate arrow to kappa*T_xx. Keep explicit words beside symbols and x as arc length. Consequence: symbol T_xx names an operation already observed. Claim earned: PDE without black-box notation.",
+      "objects": [
+        "temperature-profile",
+        "second-difference-readout",
+        "heat-equation",
+        "spacing-ruler"
+      ],
+      "dimension": "2d",
+      "cues": [
+        {
+          "phrase": "just our local heat balance",
+          "action": "Connect each term to its already visible physical operation",
+          "fraction": 0.84
+        }
+      ],
+      "pause_after": 1.5,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "shifted-waves",
+      "narration": "Now isolate one sine-shaped temperature difference. To apply our three-point measurement, we need the values a little left and a little right. Here is a way to combine them. Represent sine as the vertical coordinate of a point moving around a unit circle. Turn that point by equal small angles in opposite directions. The two vertical coordinates add to twice the original sine height, multiplied by the cosine of that small angle.",
+      "requires": [
+        "sine_waves"
+      ],
+      "teaches": [
+        "shifted_sine_identity"
+      ],
+      "visual": "Before: single sine trace linked to rotating unit-circle point; graph height is deviation from mean. Operation: rotate copies by plus/minus delta; add vertical components with head-to-tail segments; symmetric horizontal-to-base components cancel. Consequence: sin(a-delta)+sin(a+delta)=2*sin(a)*cos(delta). Claim earned: shifted-sine identity demonstrated with circle symmetry, not assumed.",
+      "objects": [
+        "single-mode",
+        "phase-point",
+        "unit-circle",
+        "shift-left",
+        "shift-right",
+        "component-sum"
+      ],
+      "dimension": "2d",
+      "cues": [
+        {
+          "phrase": "Now isolate one sine-shaped temperature difference.",
+          "action": "Complete simple circle and radius within 1.6 seconds, then hold",
+          "fraction": 0
+        },
+        {
+          "phrase": "Represent sine as the vertical coordinate of a point moving around a unit circle.",
+          "action": "Reveal the original vertical sine height within 1.1 seconds",
+          "fraction": 0.37
+        },
+        {
+          "phrase": "Turn that point by equal small angles in opposite directions.",
+          "action": "Construct symmetric vectors, projection triangle and neighbor heights within 2.3 seconds, then hold",
+          "fraction": 0.55
+        },
+        {
+          "phrase": "The two vertical coordinates add to twice the original sine height, multiplied by the cosine of that small angle.",
+          "action": "Stack both neighbor heights beside two copies of the retained average height within 2 seconds; hold completed equality",
+          "fraction": 0.69
+        }
+      ],
+      "pause_after": 1.8,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "small-angle",
+      "narration": "Subtract twice the center height. What remains is the original sine height times twice the difference between cosine delta and one. For a tiny angle, that last factor is approximately minus delta squared. Why squared? On the unit circle, the horizontal gap is one minus cosine delta, and the vertical gap is sine delta. Adding their squares gives the squared chord length: two times one minus cosine delta. As the angle shrinks, that chord approaches the arc, whose length is delta in radians. Their squared lengths therefore approach the same value.",
+      "requires": [
+        "shifted_sine_identity"
+      ],
+      "teaches": [
+        "small_angle_bridge"
+      ],
+      "visual": "Before: circle and shifted sum. Operation: draw chord, arc and right-triangle projection; verify chord^2=2*(1-cos(delta)) from coordinates; shrink delta through 0.8,0.4,0.2,0.1 with chord/delta converging to 1. Consequence: 2*(cos(delta)-1)/delta^2 tends to -1. Claim earned: square-law small-angle bridge; finite h remains approximation.",
+      "objects": [
+        "unit-circle",
+        "phase-point",
+        "chord",
+        "arc",
+        "small-angle-ratio",
+        "component-sum"
+      ],
+      "dimension": "2d",
+      "cues": [
+        {
+          "phrase": "that chord approaches the arc",
+          "action": "Shrink angle and show normalized chord ratio approaching one",
+          "fraction": 0.66
+        }
+      ],
+      "pause_after": 2,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "square-bridge",
+      "narration": "For a wave that makes n cycles around a ring of radius R, moving a short distance h advances the wave's angle by n times h divided by R. Put that angle into the squared factor. Our second difference is divided by h squared, so the h squared cancels. What survives is minus n squared over R squared, multiplied by the original wave. Doubling frequency gives four times the curvature at the same wave height.",
+      "requires": [
+        "second_difference",
+        "shifted_sine_identity",
+        "small_angle_bridge"
+      ],
+      "teaches": [
+        "mode_curvature"
+      ],
+      "visual": "Before: single mode, physical ring, h ruler and circle delta. Operation: use delta=n*h/R, insert into exact finite-difference factor 2*(cos(n*h/R)-1)/h^2, shrink h, highlight cancellation, compare n=1 and n=2 at matched phase and amplitude. Consequence: T_xx=-(n/R)^2*T for the deviation mode. Claim earned: missing n-squared derivation repaired, and physical radius accounted for.",
+      "objects": [
+        "ring",
+        "single-mode",
+        "spacing-ruler",
+        "phase-point",
+        "small-angle-ratio",
+        "curvature-factor"
+      ],
+      "dimension": "2d",
+      "cues": [
+        {
+          "phrase": "the h squared cancels",
+          "action": "Cancel only shared h squared while retaining n squared and R squared",
+          "fraction": 0.46
+        }
+      ],
+      "pause_after": 2,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "decay-law",
+      "narration": "Return to heat balance. For this sine-shaped difference, the curvature is a negative constant times the shape itself. Every point changes in exactly the proportion needed to shrink the wave without changing its shape. If its amplitude is A, the amplitude's rate is minus diffusivity times n squared over R squared, times A. That is the missing reason the fine ripples disappear faster. They have a larger fractional decay rate, not necessarily a larger absolute temperature change.",
+      "requires": [
+        "mode_curvature",
+        "heat_equation"
+      ],
+      "teaches": [
+        "frequency_squared"
+      ],
+      "visual": "Before: curvature factor and heat equation. Operation: show equal normalized rate at every nonzero point and zero rate at mode zero crossings; evolve amplitude through local law while preserving phase. Consequence: same shape with shrinking magnitude and A'=-(kappa*n^2/R^2)*A. Claim earned: PDE reduces to a single amplitude law; distinguish fractional from absolute rate.",
+      "objects": [
+        "single-mode",
+        "heat-equation",
+        "curvature-factor",
+        "amplitude-handle",
+        "rate-field"
+      ],
+      "dimension": "2d",
+      "cues": [
+        {
+          "phrase": "shrink the wave without changing its shape",
+          "action": "Advance all mode points by mathematically proportional rates",
+          "fraction": 0.32
+        }
+      ],
+      "pause_after": 1.8,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "exponential",
+      "narration": "A constant fractional decay rate means the same fraction disappears in each equal time interval. It does not mean subtracting the same number of degrees each second. Approximate the shrinkage with short steps: in each, remove rate times step length times the current amplitude. Smaller steps converge to a smooth curve. We call it exponential decay, written as initial amplitude times e to the minus rate times time. Define a time unit as radius squared divided by diffusivity. After one unit, the one-cycle amplitude retains about thirty-seven percent. The four-cycle amplitude is multiplied by e to the minus sixteen.",
+      "requires": [
+        "frequency_squared"
+      ],
+      "teaches": [
+        "exponential_decay"
+      ],
+      "visual": "Before: same mode coefficient drives profile amplitude and an amplitude-history graph. Operation: show equal-time multiplicative shrinkage against an incorrect constant-degree decrement; refine Euler steps A_next=A*(1-lambda*dt) with positive dt below 1/lambda from 8 to 32 to 128 subdivisions per decay time, visibly converging to A0*exp(-lambda*t). Label exponential as the continuous limit rather than assuming e is familiar. Restore one shared smooth tracker, define tau=kappa*t/R^2, compare n=1 and n=4. Consequence: equal fractional rate produces curved amplitude history, not a straight line. Claim earned: exponential decay and calibrated time scale.",
+      "objects": [
+        "single-mode",
+        "amplitude-handle",
+        "amplitude-history",
+        "time-clock",
+        "fraction-readout"
+      ],
+      "dimension": "2d",
+      "cues": [
+        {
+          "phrase": "same fraction disappears",
+          "action": "Advance equal clock intervals and show multiplicative amplitude ratios",
+          "fraction": 0.13
+        }
+      ],
+      "pause_after": 1.8,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "name-mode",
+      "narration": "We have found a special shape. The spatial heat operator changes its size and sign, but produces no new shape. That makes this sine wave an eigenfunction of the operator; its multiplier is the eigenvalue. You do not need that vocabulary to use the result. A cosine is a shifted sine, so it has the same decay rate at the same frequency. Different starting phases do not change how quickly a mode fades.",
+      "requires": [
+        "mode_curvature",
+        "exponential_decay"
+      ],
+      "teaches": [
+        "mode_eigenfunction"
+      ],
+      "visual": "Before: single sine and its curvature image. Operation: align scaled negative curvature curve with original; shift phase continuously to cosine without changing multiplier. Consequence: invariant shape family under operator. Claim earned: eigenfunction named after operation and phase independence.",
+      "objects": [
+        "single-mode",
+        "operator-image",
+        "curvature-factor",
+        "phase-handle"
+      ],
+      "dimension": "2d",
+      "cues": [
+        {
+          "phrase": "A cosine is a shifted sine",
+          "action": "Sweep phase by quarter turn while maintaining decay factor",
+          "fraction": 0.58
+        }
+      ],
+      "pause_after": 1.2,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "sum-law",
+      "narration": "Our starting pattern was not one sine wave. Why may we add solutions? Take two temperature differences and run our neighbor measurement on their sum. Subtraction and multiplication distribute: measuring the sum gives the sum of the two measurements. Their time rates add as well. Therefore two separately evolving solutions add to another solution of this linear heat equation. This depends on our uniform, constant-diffusivity model; it is not a rule for every heat problem.",
+      "requires": [
+        "heat_equation",
+        "mode_eigenfunction"
+      ],
+      "teaches": [
+        "superposition"
+      ],
+      "visual": "Before: broad cosine and fine sine on shared theta axis. Operation: show three stencil samples for each then pointwise sums, compute L(f+g)=Lf+Lg using same h, and compare time-rate sums. Consequence: equality at tracked point then all sample points. Claim earned: superposition follows linearity rather than visual resemblance.",
+      "objects": [
+        "temperature-profile",
+        "broad-mode",
+        "fine-mode",
+        "sum-tracer",
+        "second-difference-readout"
+      ],
+      "dimension": "2d",
+      "cues": [
+        {
+          "phrase": "measuring the sum gives the sum",
+          "action": "Apply same stencil to both sides and match resulting rate",
+          "fraction": 0.39
+        }
+      ],
+      "pause_after": 1.8,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "fourier-recipe",
+      "narration": "A Fourier description writes a periodic temperature pattern as an average plus sine and cosine modes with whole-number frequencies. The coefficients say how much of each mode is present. Our example already supplies those coefficients, so we do not need to recover them from measurements. For sufficiently regular periodic profiles, Fourier series extend this recipe to many modes. Proving that representation theorem and computing coefficients from arbitrary data would be a separate lesson.",
+      "requires": [
+        "superposition",
+        "periodic_seam"
+      ],
+      "teaches": [
+        "fourier_recipe"
+      ],
+      "visual": "Before: broad and fine modes plus sum. Operation: show persistent coefficient handles at n=0,1,4; each handle drives actual component and sum. Briefly add finite additional modes as a schematic extension, clearly not claiming arbitrary exact fit. Consequence: coefficients are amplitudes; finite supplied sum has exact representation. Claim earned: scoped Fourier recipe with explicit completeness limit.",
+      "objects": [
+        "temperature-profile",
+        "broad-mode",
+        "fine-mode",
+        "mean-line",
+        "coefficient-handles",
+        "sum-tracer"
+      ],
+      "dimension": "2d",
+      "cues": [
+        {
+          "phrase": "already supplies those coefficients",
+          "action": "Highlight supplied 20, 6 and 2 handles and reconnect to original profile",
+          "fraction": 0.35
+        }
+      ],
+      "pause_after": 1.3,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "solve-profile",
+      "narration": "Now restore our exact initial pattern: twenty, plus six times cosine theta, plus two times sine four theta. The average twenty stays. The broad cosine coefficient becomes six times e to the minus tau. The fine sine coefficient becomes two times e to the minus sixteen tau. Add those three contributions at every position. This is the whole evolving profile, not a sequence of unrelated pictures. The same time control drives the ring, the curve, and both amplitudes.",
+      "requires": [
+        "fourier_recipe"
+      ],
+      "teaches": [
+        "worked_profile"
+      ],
+      "visual": "Before: supplied coefficients and fixed theta grid. Operation: advance one tau tracker; compute T=20+6*exp(-tau)*cos(theta)+2*exp(-16*tau)*sin(4*theta) at all views; weighted reconstruction stalks at tracked theta expose pointwise sum. Consequence: exact initial state restored at tau=0 and continuous evolution. Claim earned: full solution for notes' example.",
+      "objects": [
+        "ring",
+        "temperature-profile",
+        "broad-mode",
+        "fine-mode",
+        "mean-line",
+        "coefficient-handles",
+        "time-clock",
+        "sum-tracer"
+      ],
+      "dimension": "physical",
+      "cues": [
+        {
+          "phrase": "same time control drives",
+          "action": "Move one tau tracker and update every linked representation",
+          "fraction": 0.84
+        }
+      ],
+      "pause_after": 1.8,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "limits",
+      "narration": "Two cautions make the prediction precise. Four cycles have sixteen times the fractional decay rate, even if we start that mode with a different amplitude. And a larger ring takes longer: doubling its radius makes each physical wavelength twice as long, so its decay rate is divided by four. We have ignored heat leaking to the room, changing material properties, and variation across the wire's thickness. Those changes require a different model.",
+      "requires": [
+        "worked_profile",
+        "frequency_squared"
+      ],
+      "teaches": [
+        "scale_and_limits"
+      ],
+      "visual": "Before: computed mode curves. Operation: separately change amplitude while normalizing decay traces, then compare radius R and 2R at equal physical time with same angular pattern. Keep tau distinguished from seconds. Consequence: amplitude does not change fractional rate; radius changes time scale. Claim earned: scope and dimensional consistency.",
+      "objects": [
+        "ring",
+        "comparison-ring",
+        "amplitude-history",
+        "radius-ruler",
+        "time-clock",
+        "rate-readout"
+      ],
+      "dimension": "physical",
+      "cues": [
+        {
+          "phrase": "doubling its radius",
+          "action": "Double physical ring radius at fixed diffusivity and physical time",
+          "fraction": 0.48
+        }
+      ],
+      "pause_after": 1.5,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    },
+    {
+      "id": "answer",
+      "narration": "Pause and predict the profile after tau equals one eighth. The broad mode should retain about eighty-eight percent of its starting amplitude. The four-cycle ripple should retain only about fourteen percent. Watch the reconstruction: the small wiggles almost vanish while the broad warm region remains. Wait longer and that broad variation also fades, leaving twenty degrees everywhere. Fine details disappear first because two spatial differences turn frequency into frequency squared; Fourier modes let us track that process independently.",
+      "requires": [
+        "worked_profile",
+        "exponential_decay",
+        "mean_conservation"
+      ],
+      "teaches": [
+        "prediction"
+      ],
+      "visual": "Before: original ring and formula. Operation: pause clock at zero for prediction, then move to tau=0.125 with computed retained ratios and amplitudes 5.294981... and 0.270670...; finally show larger tau with residual deviations and exact mean. Consequence: opening question answered from derived mechanism. Claim earned: transfer prediction; asymptotic flattening, not false finite-time exact equality.",
+      "objects": [
+        "ring",
+        "temperature-profile",
+        "broad-mode",
+        "fine-mode",
+        "mean-line",
+        "time-clock",
+        "fraction-readout"
+      ],
+      "dimension": "physical",
+      "cues": [
+        {
+          "phrase": "Watch the reconstruction",
+          "action": "Advance to tau=1/8 after explicit prediction hold",
+          "fraction": 0.48
+        }
+      ],
+      "pause_after": 2.5,
+      "delivery": "Conversational, precise; allow interpretation time after new operations. Read symbols by meaning, not punctuation."
+    }
+  ],
+  "timing_plan": {
+    "basis": "provisional_only; final timings require measured narration",
+    "target_minutes": [
+      10,
+      14
+    ],
+    "difficult_beats": [
+      "flux-tool",
+      "curvature-tool",
+      "shifted-waves",
+      "small-angle",
+      "square-bridge",
+      "sum-law"
+    ],
+    "instruction": "Do not compress hard inference to meet target. Pause prediction before time evolution; fractions require phrase alignment."
+  },
+  "reviews": {
+    "voice_review": "am_michael_selected_by_user; full_film_listening_review_pending",
+    "motion_review": "19_second_silent_smoke_rendered_and_sampled; measured_duration_film_not_yet_reviewed",
+    "reference_similarity": "not_assessed"
+  }
+}

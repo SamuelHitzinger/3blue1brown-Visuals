@@ -1,0 +1,50 @@
+{
+  "topic": "attention-mixture",
+  "candidate": "proof",
+  "skillVersion": "v3",
+  "source": "proof.js",
+  "source_sha256": "abab3d8c4f1993529d92702122d1a4ec316e68f126524971bcaa4d6b157093af",
+  "sourceSha256": "abab3d8c4f1993529d92702122d1a4ec316e68f126524971bcaa4d6b157093af",
+  "duration": 7.800000000000001,
+  "status": "awaiting live review",
+  "setup": [
+    0.6,
+    1.3
+  ],
+  "hardestInterior": [
+    1.8,
+    2.8,
+    3.442,
+    3.725,
+    4.5
+  ],
+  "result": [
+    5.2,
+    7.8
+  ],
+  "closestGlyphStrokeApproach": {
+    "time": 1.3,
+    "label": "weighted-label-3",
+    "object": "weighted-3",
+    "clearancePixels": 10.258374214172363
+  },
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "visibleRelations": [
+    "Each original retains fixed origin, endpoint, identity and color.",
+    "Each weighted copy retains direction and paired weight/color during scaling and translation.",
+    "After assembly first tip equals second tail and second tip equals third tail exactly.",
+    "Output starts at first tail and ends at third tip; displacement equals weighted sum."
+  ],
+  "request": "Capture current immutable source at requested native times with navigation and seeker. Author must view every supplied current-source image before independent gate.",
+  "url": "http://127.0.0.1:5175/?topic=attention-mixture&mode=proof",
+  "independentReviewer": "/root"
+}

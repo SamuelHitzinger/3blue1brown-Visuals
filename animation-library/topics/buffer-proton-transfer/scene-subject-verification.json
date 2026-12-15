@@ -1,0 +1,5958 @@
+{
+  "sourceSha256": "31aeb29c0c6bde1e85e1649887fcd3be84159f77e5583405f5c78d4345580678",
+  "duration": 78,
+  "sampleCount": 2345,
+  "chemistry": {
+    "components": {
+      "reactants": {
+        "Agroup": 1,
+        "H": 2,
+        "O": 1,
+        "charge": -1
+      },
+      "products": {
+        "Agroup": 1,
+        "H": 2,
+        "O": 1,
+        "charge": -1
+      }
+    },
+    "stoich": [
+      9,
+      11
+    ],
+    "total": 20,
+    "ratio": 1.2222222222222223,
+    "pHShift": 0.0871501757189002,
+    "assumptions": [
+      "favorable strong-base neutralization",
+      "same final volume",
+      "dilute activity approximation",
+      "small equilibrium adjustment",
+      "unchanged pKa/temperature"
+    ],
+    "finiteReserve": "9 mmol HA remains; further base consumes it; no HH extrapolation to depletion"
+  },
+  "metrics": {
+    "maxSurfaceError": 0.000026192494602450545,
+    "maxAmountError": 0,
+    "minGlyph": {
+      "distance": 15.984499999999997,
+      "time": 8.066666666666666,
+      "labels": [
+        "selected-event",
+        "schematic-note"
+      ]
+    },
+    "minStroke": {
+      "distance": 5.558286643054008,
+      "time": 14.7,
+      "label": "atom-transferred-H-label",
+      "stroke": "new-O-H-bond"
+    },
+    "minBar": {
+      "distance": 23.25999999999999,
+      "time": 24.7,
+      "label": "initial-HA-amount",
+      "rectangle": "converted-amount-slice"
+    }
+  },
+  "compiledCriticalText": {
+    "reactant-HA": "\\mathrm{HA}",
+    "reactant-OH": "\\mathrm{OH}^{-}",
+    "product-A": "\\mathrm A^{-}",
+    "product-water": "\\mathrm H_2\\mathrm O",
+    "initial-conjugate-name": "\\mathrm A^{-}",
+    "initial-HA-amount": "10\\ \\mathrm{mmol}",
+    "initial-A-amount": "10\\ \\mathrm{mmol}",
+    "final-HA-amount": "\\approx9\\ \\mathrm{mmol}",
+    "final-A-amount": "\\approx11\\ \\mathrm{mmol}",
+    "volume-ratio": "\\frac{[\\mathrm A^-]}{[\\mathrm{HA}]}\\approx\\frac{11/V}{9/V}",
+    "remaining-ratio": "\\frac{[\\mathrm A^-]}{[\\mathrm{HA}]}\\approx\\frac{11}{9}",
+    "pH-stable-lhs": "\\mathrm{pH}-\\mathrm pK_a\\approx",
+    "pH-log-operand": "\\log_{10}(11/9)",
+    "pH-shift": "0.087"
+  },
+  "collisions": [],
+  "semanticConcerns": [],
+  "samples": [
+    {
+      "time": 0,
+      "visibleLabels": [],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            -1.75,
+            0,
+            0.15
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 1,
+      "visibleLabels": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            458.11818879508826,
+            374.8300230237912,
+            478.031373752878,
+            394.2873983115886
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "reactant-HA",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            323,
+            484.68,
+            380.68,
+            513.3199999999999
+          ]
+        },
+        {
+          "id": "initial-conjugate-A",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            828.1421809744779,
+            374.4710286156226,
+            847.8074555297758,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "initial-conjugate-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            808.6179999999999,
+            486.86400000000003,
+            858.28432,
+            515.504
+          ]
+        },
+        {
+          "id": "buffer-pair-context",
+          "tex": "\\text{a weak acid and its conjugate base}",
+          "opacity": 1,
+          "bounds": [
+            260.01,
+            92.5,
+            700.14,
+            119.5
+          ]
+        },
+        {
+          "id": "buffer-pair-reserve",
+          "tex": "\\text{a buffer contains appreciable amounts of both}",
+          "opacity": 1,
+          "bounds": [
+            245.10000000000002,
+            142.7625,
+            735.4,
+            165.2375
+          ]
+        },
+        {
+          "id": "weak-acid-name",
+          "tex": "\\text{weak acid}",
+          "opacity": 1,
+          "bounds": [
+            301.76800000000003,
+            539.54,
+            402.15999999999997,
+            556.46
+          ]
+        },
+        {
+          "id": "conjugate-name",
+          "tex": "\\text{conjugate base}",
+          "opacity": 1,
+          "bounds": [
+            759.748,
+            537.2,
+            910.3720000000001,
+            558.8
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            -1.75,
+            0,
+            0.15
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 7.75,
+      "visibleLabels": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            458.11818879508826,
+            374.8300230237912,
+            478.031373752878,
+            394.2873983115886
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "reactant-HA",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            323,
+            484.68,
+            380.68,
+            513.3199999999999
+          ]
+        },
+        {
+          "id": "initial-conjugate-A",
+          "tex": "\\mathrm A",
+          "opacity": 0.5,
+          "bounds": [
+            828.1421809744779,
+            374.4710286156226,
+            847.8074555297758,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "initial-conjugate-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 0.5,
+          "bounds": [
+            808.6179999999999,
+            486.86400000000003,
+            858.28432,
+            515.504
+          ]
+        },
+        {
+          "id": "buffer-pair-context",
+          "tex": "\\text{a weak acid and its conjugate base}",
+          "opacity": 0.5,
+          "bounds": [
+            260.01,
+            92.5,
+            700.14,
+            119.5
+          ]
+        },
+        {
+          "id": "buffer-pair-reserve",
+          "tex": "\\text{a buffer contains appreciable amounts of both}",
+          "opacity": 0.5,
+          "bounds": [
+            245.10000000000002,
+            142.7625,
+            735.4,
+            165.2375
+          ]
+        },
+        {
+          "id": "weak-acid-name",
+          "tex": "\\text{weak acid}",
+          "opacity": 0.5,
+          "bounds": [
+            301.76800000000003,
+            539.54,
+            402.15999999999997,
+            556.46
+          ]
+        },
+        {
+          "id": "conjugate-name",
+          "tex": "\\text{conjugate base}",
+          "opacity": 0.5,
+          "bounds": [
+            759.748,
+            537.2,
+            910.3720000000001,
+            558.8
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            -1.75,
+            0,
+            0.15
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 8.3,
+      "visibleLabels": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            458.11818879508826,
+            374.8300230237912,
+            478.031373752878,
+            394.2873983115886
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 0.5000000000000018,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 0.5000000000000018,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 0.5000000000000018,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 0.5000000000000018,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 0.5000000000000018,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "reactant-HA",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            323,
+            484.68,
+            380.68,
+            513.3199999999999
+          ]
+        },
+        {
+          "id": "reactant-OH",
+          "tex": "\\mathrm{OH}^{-}",
+          "opacity": 0.5000000000000018,
+          "bounds": [
+            824.018,
+            487.246,
+            903.8443199999999,
+            516.326
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 0.5000000000000018,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            -1.75,
+            0,
+            0.15
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0.5000000000000018
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0.5000000000000018
+        }
+      ],
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 10,
+      "visibleLabels": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            458.11818879508826,
+            374.8300230237912,
+            478.031373752878,
+            394.2873983115886
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "reactant-HA",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            323,
+            484.68,
+            380.68,
+            513.3199999999999
+          ]
+        },
+        {
+          "id": "reactant-OH",
+          "tex": "\\mathrm{OH}^{-}",
+          "opacity": 1,
+          "bounds": [
+            824.018,
+            487.246,
+            903.8443199999999,
+            516.326
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            -1.75,
+            0,
+            0.15
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 1
+        }
+      ],
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 12.15,
+      "visibleLabels": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            458.11818879508826,
+            374.8300230237912,
+            478.031373752878,
+            394.2873983115886
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "reactant-HA",
+          "tex": "\\mathrm{HA}",
+          "opacity": 0.4999999999999982,
+          "bounds": [
+            323,
+            484.68,
+            380.68,
+            513.3199999999999
+          ]
+        },
+        {
+          "id": "reactant-OH",
+          "tex": "\\mathrm{OH}^{-}",
+          "opacity": 0.4999999999999982,
+          "bounds": [
+            824.018,
+            487.246,
+            903.8443199999999,
+            516.326
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            -1.75,
+            0,
+            0.15
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 1
+        }
+      ],
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 12.9,
+      "visibleLabels": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            502.24882412028137,
+            366.10818266482664,
+            522.1064468502357,
+            385.51126753543997
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            -1.3046875000000113,
+            0.08861162946691713,
+            0.09531250000000137
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 1
+        }
+      ],
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 13.5,
+      "visibleLabels": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            598.474645030423,
+            367.88300202839685,
+            618.2111156186583,
+            387.1677079107498
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            -0.32500000000003093,
+            0.07000000000000726,
+            -0.024999999999996185
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 1
+        }
+      ],
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 14.2,
+      "visibleLabels": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            705.6524128481867,
+            420.684859587921,
+            725.2539423572713,
+            439.8377131711896
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            0.7804470486110773,
+            -0.47660989824282346,
+            -0.1607566550925884
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 1
+        }
+      ],
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 14.7,
+      "visibleLabels": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            736.3618999748679,
+            442.12378989695895,
+            755.9247650163356,
+            461.2388640361899
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.0999999999999988,
+            -0.6999999999999991,
+            -0.19999999999999982
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 1
+        }
+      ],
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 14.85,
+      "visibleLabels": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            736.361899974868,
+            442.123789896959,
+            755.9247650163358,
+            461.23886403618997
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "product-A",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 0.3164062499998763,
+          "bounds": [
+            325.618,
+            486.86400000000003,
+            375.28432,
+            515.504
+          ]
+        },
+        {
+          "id": "product-water",
+          "tex": "\\mathrm H_2\\mathrm O",
+          "opacity": 0.3164062499998763,
+          "bounds": [
+            796.708,
+            481.9,
+            872.052,
+            516.1
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        },
+        {
+          "id": "retained-bookkeeping",
+          "tex": "\\text{same A group, two H, one O}",
+          "opacity": 0.3164062499998763,
+          "bounds": [
+            529.298,
+            560.014,
+            842.104,
+            583.986
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 1
+        }
+      ],
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 18,
+      "visibleLabels": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            736.361899974868,
+            442.123789896959,
+            755.9247650163358,
+            461.23886403618997
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "product-A",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            325.618,
+            486.86400000000003,
+            375.28432,
+            515.504
+          ]
+        },
+        {
+          "id": "product-water",
+          "tex": "\\mathrm H_2\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            796.708,
+            481.9,
+            872.052,
+            516.1
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        },
+        {
+          "id": "retained-bookkeeping",
+          "tex": "\\text{same A group, two H, one O}",
+          "opacity": 1,
+          "bounds": [
+            529.298,
+            560.014,
+            842.104,
+            583.986
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 1
+        }
+      ],
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 20.8,
+      "visibleLabels": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            736.361899974868,
+            442.123789896959,
+            755.9247650163358,
+            461.23886403618997
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "product-A",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            325.618,
+            486.86400000000003,
+            375.28432,
+            515.504
+          ]
+        },
+        {
+          "id": "product-water",
+          "tex": "\\mathrm H_2\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            796.708,
+            481.9,
+            872.052,
+            516.1
+          ]
+        },
+        {
+          "id": "representation-switch",
+          "tex": "\\text{Now change representation: amounts}",
+          "opacity": 0.5000000000000018,
+          "bounds": [
+            254.27599999999995,
+            94.94999999999999,
+            715.434,
+            121.05000000000001
+          ]
+        },
+        {
+          "id": "representation-disclosure",
+          "tex": "\\text{molecular drawings are not millimole counts}",
+          "opacity": 0.5000000000000018,
+          "bounds": [
+            257.68399999999997,
+            140.2,
+            712.076,
+            161.8
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 1
+        }
+      ],
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 23.9,
+      "visibleLabels": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 0.5000000000000027,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 0.5000000000000027,
+          "bounds": [
+            736.361899974868,
+            442.123789896959,
+            755.9247650163358,
+            461.23886403618997
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 0.5000000000000027,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 0.5000000000000027,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "product-A",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 0.5000000000000027,
+          "bounds": [
+            325.618,
+            486.86400000000003,
+            375.28432,
+            515.504
+          ]
+        },
+        {
+          "id": "product-water",
+          "tex": "\\mathrm H_2\\mathrm O",
+          "opacity": 0.5000000000000027,
+          "bounds": [
+            796.708,
+            481.9,
+            872.052,
+            516.1
+          ]
+        },
+        {
+          "id": "representation-switch",
+          "tex": "\\text{Now change representation: amounts}",
+          "opacity": 1,
+          "bounds": [
+            254.27599999999995,
+            94.94999999999999,
+            715.434,
+            121.05000000000001
+          ]
+        },
+        {
+          "id": "representation-disclosure",
+          "tex": "\\text{molecular drawings are not millimole counts}",
+          "opacity": 1,
+          "bounds": [
+            257.68399999999997,
+            140.2,
+            712.076,
+            161.8
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0.5000000000000027
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0.5000000000000027
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0.5000000000000027
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0.5000000000000027
+        }
+      ],
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 24.8,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 0.3935860058308978,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 0.3935860058308978,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "initial-HA-amount",
+          "tex": "10\\ \\mathrm{mmol}",
+          "opacity": 0.3935860058308978,
+          "bounds": [
+            247.07999999999998,
+            280.26,
+            354.96,
+            301.74
+          ]
+        },
+        {
+          "id": "initial-A-amount",
+          "tex": "10\\ \\mathrm{mmol}",
+          "opacity": 0.3935860058308978,
+          "bounds": [
+            527.08,
+            280.26,
+            634.96,
+            301.74
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 0.3935860058308978,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 0.3935860058308978,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "initial-equal-ratio",
+          "tex": "\\frac{n(\\mathrm A^-)}{n(\\mathrm{HA})}=\\frac{10}{10}=1",
+          "opacity": 0.3935860058308978,
+          "bounds": [
+            865.88095,
+            307.8806,
+            1105.5760500000001,
+            382.9006
+          ]
+        },
+        {
+          "id": "initial-pH",
+          "tex": "\\text{initial pH}\\approx\\mathrm pK_a",
+          "opacity": 0.3935860058308978,
+          "bounds": [
+            876.1510000000001,
+            424.68,
+            1092.6412599999999,
+            451.32
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -340,
+          25,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.3935860058308978,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 27,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "initial-HA-amount",
+          "tex": "10\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            247.07999999999998,
+            280.26,
+            354.96,
+            301.74
+          ]
+        },
+        {
+          "id": "initial-A-amount",
+          "tex": "10\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            527.08,
+            280.26,
+            634.96,
+            301.74
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "initial-equal-ratio",
+          "tex": "\\frac{n(\\mathrm A^-)}{n(\\mathrm{HA})}=\\frac{10}{10}=1",
+          "opacity": 1,
+          "bounds": [
+            865.88095,
+            307.8806,
+            1105.5760500000001,
+            382.9006
+          ]
+        },
+        {
+          "id": "initial-pH",
+          "tex": "\\text{initial pH}\\approx\\mathrm pK_a",
+          "opacity": 1,
+          "bounds": [
+            876.1510000000001,
+            424.68,
+            1092.6412599999999,
+            451.32
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -340,
+          25,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 31,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "initial-HA-amount",
+          "tex": "10\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            247.07999999999998,
+            280.26,
+            354.96,
+            301.74
+          ]
+        },
+        {
+          "id": "initial-A-amount",
+          "tex": "10\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            527.08,
+            280.26,
+            634.96,
+            301.74
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "initial-equal-ratio",
+          "tex": "\\frac{n(\\mathrm A^-)}{n(\\mathrm{HA})}=\\frac{10}{10}=1",
+          "opacity": 1,
+          "bounds": [
+            865.88095,
+            307.8806,
+            1105.5760500000001,
+            382.9006
+          ]
+        },
+        {
+          "id": "initial-pH",
+          "tex": "\\text{initial pH}\\approx\\mathrm pK_a",
+          "opacity": 1,
+          "bounds": [
+            876.1510000000001,
+            424.68,
+            1092.6412599999999,
+            451.32
+          ]
+        },
+        {
+          "id": "added-OH-amount",
+          "tex": "\\text{add }1\\ \\mathrm{mmol\\ OH}^{-}",
+          "opacity": 1,
+          "bounds": [
+            344.0135,
+            185.1845,
+            563.72324,
+            206.9945
+          ]
+        },
+        {
+          "id": "one-to-one",
+          "tex": "\\text{one HA becomes one A}^{-}",
+          "opacity": 1,
+          "bounds": [
+            327.47375,
+            231.65375,
+            586.4902,
+            249.82875
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -340,
+          25,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 34.6,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "converting-amount",
+          "tex": "1\\ \\mathrm{mmol}\\ \\text{being converted}",
+          "opacity": 0.5000000000000107,
+          "bounds": [
+            318.4475,
+            181.85,
+            593.2265,
+            206.15
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -340,
+          25,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 35.6,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "converting-amount",
+          "tex": "1\\ \\mathrm{mmol}\\ \\text{being converted}",
+          "opacity": 1,
+          "bounds": [
+            318.4475,
+            181.85,
+            593.2265,
+            206.15
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -290.8859259259204,
+          73.01325033708746,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 36.3,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "converting-amount",
+          "tex": "1\\ \\mathrm{mmol}\\ \\text{being converted}",
+          "opacity": 1,
+          "bounds": [
+            318.4475,
+            181.85,
+            593.2265,
+            206.15
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -199.99999999998806,
+          120.00000000000063,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 37.8,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "converting-amount",
+          "tex": "1\\ \\mathrm{mmol}\\ \\text{being converted}",
+          "opacity": 1,
+          "bounds": [
+            318.4475,
+            181.85,
+            593.2265,
+            206.15
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -60,
+          45,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 38.4,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "final-HA-amount",
+          "tex": "\\approx9\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            237.90300000000002,
+            299.26,
+            363.297,
+            320.74
+          ]
+        },
+        {
+          "id": "final-A-amount",
+          "tex": "\\approx11\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            510.403,
+            260.44,
+            650.797,
+            281.56
+          ]
+        },
+        {
+          "id": "stoichiometric-assumption",
+          "tex": "\\text{after neutralization; small equilibrium shifts neglected}",
+          "opacity": 1,
+          "bounds": [
+            334.98699999999997,
+            142.97899999999998,
+            845.299,
+            163.02100000000002
+          ]
+        },
+        {
+          "id": "added-OH-history",
+          "tex": "1\\ \\mathrm{mmol\\ OH}^{-}\\ \\text{added}",
+          "opacity": 1,
+          "bounds": [
+            884.3868,
+            204.9476,
+            1085.1012,
+            222.3956
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -60,
+          45,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 41,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "final-HA-amount",
+          "tex": "\\approx9\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            237.90300000000002,
+            299.26,
+            363.297,
+            320.74
+          ]
+        },
+        {
+          "id": "final-A-amount",
+          "tex": "\\approx11\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            510.403,
+            260.44,
+            650.797,
+            281.56
+          ]
+        },
+        {
+          "id": "stoichiometric-assumption",
+          "tex": "\\text{after neutralization; small equilibrium shifts neglected}",
+          "opacity": 1,
+          "bounds": [
+            334.98699999999997,
+            142.97899999999998,
+            845.299,
+            163.02100000000002
+          ]
+        },
+        {
+          "id": "added-OH-history",
+          "tex": "1\\ \\mathrm{mmol\\ OH}^{-}\\ \\text{added}",
+          "opacity": 1,
+          "bounds": [
+            884.3868,
+            204.9476,
+            1085.1012,
+            222.3956
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -60,
+          45,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 45,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "final-HA-amount",
+          "tex": "\\approx9\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            237.90300000000002,
+            299.26,
+            363.297,
+            320.74
+          ]
+        },
+        {
+          "id": "final-A-amount",
+          "tex": "\\approx11\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            510.403,
+            260.44,
+            650.797,
+            281.56
+          ]
+        },
+        {
+          "id": "stoichiometric-assumption",
+          "tex": "\\text{after neutralization; small equilibrium shifts neglected}",
+          "opacity": 1,
+          "bounds": [
+            334.98699999999997,
+            142.97899999999998,
+            845.299,
+            163.02100000000002
+          ]
+        },
+        {
+          "id": "added-OH-history",
+          "tex": "1\\ \\mathrm{mmol\\ OH}^{-}\\ \\text{added}",
+          "opacity": 1,
+          "bounds": [
+            884.3868,
+            204.9476,
+            1085.1012,
+            222.3956
+          ]
+        },
+        {
+          "id": "common-volume",
+          "tex": "\\text{same final solution volume }V",
+          "opacity": 1,
+          "bounds": [
+            844.4159999999999,
+            277.276,
+            1142.376,
+            294.724
+          ]
+        },
+        {
+          "id": "volume-ratio",
+          "tex": "\\frac{[\\mathrm A^-]}{[\\mathrm{HA}]}\\approx\\frac{11/V}{9/V}",
+          "opacity": 1,
+          "bounds": [
+            885.9238,
+            325.2884,
+            1100.0762,
+            407.5684
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -60,
+          45,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 47.2,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "final-HA-amount",
+          "tex": "\\approx9\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            237.90300000000002,
+            299.26,
+            363.297,
+            320.74
+          ]
+        },
+        {
+          "id": "final-A-amount",
+          "tex": "\\approx11\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            510.403,
+            260.44,
+            650.797,
+            281.56
+          ]
+        },
+        {
+          "id": "stoichiometric-assumption",
+          "tex": "\\text{after neutralization; small equilibrium shifts neglected}",
+          "opacity": 1,
+          "bounds": [
+            334.98699999999997,
+            142.97899999999998,
+            845.299,
+            163.02100000000002
+          ]
+        },
+        {
+          "id": "added-OH-history",
+          "tex": "1\\ \\mathrm{mmol\\ OH}^{-}\\ \\text{added}",
+          "opacity": 1,
+          "bounds": [
+            884.3868,
+            204.9476,
+            1085.1012,
+            222.3956
+          ]
+        },
+        {
+          "id": "common-volume",
+          "tex": "\\text{same final solution volume }V",
+          "opacity": 1,
+          "bounds": [
+            844.4159999999999,
+            277.276,
+            1142.376,
+            294.724
+          ]
+        },
+        {
+          "id": "volume-ratio",
+          "tex": "\\frac{[\\mathrm A^-]}{[\\mathrm{HA}]}\\approx\\frac{11/V}{9/V}",
+          "opacity": 0.39358600583089176,
+          "bounds": [
+            885.9238,
+            325.2884,
+            1100.0762,
+            407.5684
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -60,
+          45,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 47.55,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "final-HA-amount",
+          "tex": "\\approx9\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            237.90300000000002,
+            299.26,
+            363.297,
+            320.74
+          ]
+        },
+        {
+          "id": "final-A-amount",
+          "tex": "\\approx11\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            510.403,
+            260.44,
+            650.797,
+            281.56
+          ]
+        },
+        {
+          "id": "stoichiometric-assumption",
+          "tex": "\\text{after neutralization; small equilibrium shifts neglected}",
+          "opacity": 1,
+          "bounds": [
+            334.98699999999997,
+            142.97899999999998,
+            845.299,
+            163.02100000000002
+          ]
+        },
+        {
+          "id": "added-OH-history",
+          "tex": "1\\ \\mathrm{mmol\\ OH}^{-}\\ \\text{added}",
+          "opacity": 1,
+          "bounds": [
+            884.3868,
+            204.9476,
+            1085.1012,
+            222.3956
+          ]
+        },
+        {
+          "id": "common-volume",
+          "tex": "\\text{same final solution volume }V",
+          "opacity": 1,
+          "bounds": [
+            844.4159999999999,
+            277.276,
+            1142.376,
+            294.724
+          ]
+        },
+        {
+          "id": "remaining-ratio",
+          "tex": "\\frac{[\\mathrm A^-]}{[\\mathrm{HA}]}\\approx\\frac{11}{9}",
+          "opacity": 0.6064139941690784,
+          "bounds": [
+            907.4968,
+            325.2884,
+            1078.5032,
+            407.5684
+          ]
+        },
+        {
+          "id": "volume-cancels",
+          "tex": "V\\ \\text{cancels}",
+          "opacity": 0.6064139941690784,
+          "bounds": [
+            1094.2875,
+            421.766,
+            1186.1035000000002,
+            438.234
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -60,
+          45,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 49,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "final-HA-amount",
+          "tex": "\\approx9\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            237.90300000000002,
+            299.26,
+            363.297,
+            320.74
+          ]
+        },
+        {
+          "id": "final-A-amount",
+          "tex": "\\approx11\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            510.403,
+            260.44,
+            650.797,
+            281.56
+          ]
+        },
+        {
+          "id": "stoichiometric-assumption",
+          "tex": "\\text{after neutralization; small equilibrium shifts neglected}",
+          "opacity": 1,
+          "bounds": [
+            334.98699999999997,
+            142.97899999999998,
+            845.299,
+            163.02100000000002
+          ]
+        },
+        {
+          "id": "added-OH-history",
+          "tex": "1\\ \\mathrm{mmol\\ OH}^{-}\\ \\text{added}",
+          "opacity": 1,
+          "bounds": [
+            884.3868,
+            204.9476,
+            1085.1012,
+            222.3956
+          ]
+        },
+        {
+          "id": "common-volume",
+          "tex": "\\text{same final solution volume }V",
+          "opacity": 1,
+          "bounds": [
+            844.4159999999999,
+            277.276,
+            1142.376,
+            294.724
+          ]
+        },
+        {
+          "id": "remaining-ratio",
+          "tex": "\\frac{[\\mathrm A^-]}{[\\mathrm{HA}]}\\approx\\frac{11}{9}",
+          "opacity": 1,
+          "bounds": [
+            907.4968,
+            325.2884,
+            1078.5032,
+            407.5684
+          ]
+        },
+        {
+          "id": "volume-cancels",
+          "tex": "V\\ \\text{cancels}",
+          "opacity": 1,
+          "bounds": [
+            1094.2875,
+            421.766,
+            1186.1035000000002,
+            438.234
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -60,
+          45,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 51.7,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "final-HA-amount",
+          "tex": "\\approx9\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            237.90300000000002,
+            299.26,
+            363.297,
+            320.74
+          ]
+        },
+        {
+          "id": "final-A-amount",
+          "tex": "\\approx11\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            510.403,
+            260.44,
+            650.797,
+            281.56
+          ]
+        },
+        {
+          "id": "added-OH-history",
+          "tex": "1\\ \\mathrm{mmol\\ OH}^{-}\\ \\text{added}",
+          "opacity": 1,
+          "bounds": [
+            884.3868,
+            204.9476,
+            1085.1012,
+            222.3956
+          ]
+        },
+        {
+          "id": "remaining-ratio",
+          "tex": "\\frac{[\\mathrm A^-]}{[\\mathrm{HA}]}\\approx\\frac{11}{9}",
+          "opacity": 1,
+          "bounds": [
+            907.4968,
+            325.2884,
+            1078.5032,
+            407.5684
+          ]
+        },
+        {
+          "id": "pH-assumptions",
+          "tex": "\\text{dilute solution; activities}\\approx\\text{concentrations}",
+          "opacity": 0.5000000000000107,
+          "bounds": [
+            389.1444,
+            143.232,
+            790.8335999999999,
+            162.768
+          ]
+        },
+        {
+          "id": "small-adjustment-note",
+          "tex": "\\text{small equilibrium adjustment}",
+          "opacity": 0.5000000000000107,
+          "bounds": [
+            839.9045,
+            261.6615,
+            1129.5665,
+            282.3385
+          ]
+        },
+        {
+          "id": "pH-stable-lhs",
+          "tex": "\\mathrm{pH}-\\mathrm pK_a\\approx",
+          "opacity": 0.5000000000000107,
+          "bounds": [
+            797.60865,
+            456.2835,
+            953.34735,
+            481.7165
+          ]
+        },
+        {
+          "id": "pH-log-operand",
+          "tex": "\\log_{10}(11/9)",
+          "opacity": 0.5000000000000107,
+          "bounds": [
+            1005.69145,
+            453.39305,
+            1152.16955,
+            484.608624
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -60,
+          45,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 54,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "final-HA-amount",
+          "tex": "\\approx9\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            237.90300000000002,
+            299.26,
+            363.297,
+            320.74
+          ]
+        },
+        {
+          "id": "final-A-amount",
+          "tex": "\\approx11\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            510.403,
+            260.44,
+            650.797,
+            281.56
+          ]
+        },
+        {
+          "id": "added-OH-history",
+          "tex": "1\\ \\mathrm{mmol\\ OH}^{-}\\ \\text{added}",
+          "opacity": 1,
+          "bounds": [
+            884.3868,
+            204.9476,
+            1085.1012,
+            222.3956
+          ]
+        },
+        {
+          "id": "remaining-ratio",
+          "tex": "\\frac{[\\mathrm A^-]}{[\\mathrm{HA}]}\\approx\\frac{11}{9}",
+          "opacity": 1,
+          "bounds": [
+            907.4968,
+            325.2884,
+            1078.5032,
+            407.5684
+          ]
+        },
+        {
+          "id": "pH-assumptions",
+          "tex": "\\text{dilute solution; activities}\\approx\\text{concentrations}",
+          "opacity": 1,
+          "bounds": [
+            389.1444,
+            143.232,
+            790.8335999999999,
+            162.768
+          ]
+        },
+        {
+          "id": "small-adjustment-note",
+          "tex": "\\text{small equilibrium adjustment}",
+          "opacity": 1,
+          "bounds": [
+            839.9045,
+            261.6615,
+            1129.5665,
+            282.3385
+          ]
+        },
+        {
+          "id": "pH-stable-lhs",
+          "tex": "\\mathrm{pH}-\\mathrm pK_a\\approx",
+          "opacity": 1,
+          "bounds": [
+            797.60865,
+            456.2835,
+            953.34735,
+            481.7165
+          ]
+        },
+        {
+          "id": "pH-log-operand",
+          "tex": "\\log_{10}(11/9)",
+          "opacity": 1,
+          "bounds": [
+            1005.69145,
+            453.39305,
+            1152.16955,
+            484.608624
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -60,
+          45,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 56.7,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "final-HA-amount",
+          "tex": "\\approx9\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            237.90300000000002,
+            299.26,
+            363.297,
+            320.74
+          ]
+        },
+        {
+          "id": "final-A-amount",
+          "tex": "\\approx11\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            510.403,
+            260.44,
+            650.797,
+            281.56
+          ]
+        },
+        {
+          "id": "added-OH-history",
+          "tex": "1\\ \\mathrm{mmol\\ OH}^{-}\\ \\text{added}",
+          "opacity": 1,
+          "bounds": [
+            884.3868,
+            204.9476,
+            1085.1012,
+            222.3956
+          ]
+        },
+        {
+          "id": "remaining-ratio",
+          "tex": "\\frac{[\\mathrm A^-]}{[\\mathrm{HA}]}\\approx\\frac{11}{9}",
+          "opacity": 1,
+          "bounds": [
+            907.4968,
+            325.2884,
+            1078.5032,
+            407.5684
+          ]
+        },
+        {
+          "id": "pH-assumptions",
+          "tex": "\\text{dilute solution; activities}\\approx\\text{concentrations}",
+          "opacity": 1,
+          "bounds": [
+            389.1444,
+            143.232,
+            790.8335999999999,
+            162.768
+          ]
+        },
+        {
+          "id": "small-adjustment-note",
+          "tex": "\\text{small equilibrium adjustment}",
+          "opacity": 1,
+          "bounds": [
+            839.9045,
+            261.6615,
+            1129.5665,
+            282.3385
+          ]
+        },
+        {
+          "id": "pH-stable-lhs",
+          "tex": "\\mathrm{pH}-\\mathrm pK_a\\approx",
+          "opacity": 1,
+          "bounds": [
+            797.60865,
+            456.2835,
+            953.34735,
+            481.7165
+          ]
+        },
+        {
+          "id": "pH-log-operand",
+          "tex": "\\log_{10}(11/9)",
+          "opacity": 0.39358600583089176,
+          "bounds": [
+            1005.69145,
+            453.39305,
+            1152.16955,
+            484.608624
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -60,
+          45,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 57.1,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "final-HA-amount",
+          "tex": "\\approx9\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            237.90300000000002,
+            299.26,
+            363.297,
+            320.74
+          ]
+        },
+        {
+          "id": "final-A-amount",
+          "tex": "\\approx11\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            510.403,
+            260.44,
+            650.797,
+            281.56
+          ]
+        },
+        {
+          "id": "added-OH-history",
+          "tex": "1\\ \\mathrm{mmol\\ OH}^{-}\\ \\text{added}",
+          "opacity": 1,
+          "bounds": [
+            884.3868,
+            204.9476,
+            1085.1012,
+            222.3956
+          ]
+        },
+        {
+          "id": "remaining-ratio",
+          "tex": "\\frac{[\\mathrm A^-]}{[\\mathrm{HA}]}\\approx\\frac{11}{9}",
+          "opacity": 1,
+          "bounds": [
+            907.4968,
+            325.2884,
+            1078.5032,
+            407.5684
+          ]
+        },
+        {
+          "id": "pH-assumptions",
+          "tex": "\\text{dilute solution; activities}\\approx\\text{concentrations}",
+          "opacity": 1,
+          "bounds": [
+            389.1444,
+            143.232,
+            790.8335999999999,
+            162.768
+          ]
+        },
+        {
+          "id": "small-adjustment-note",
+          "tex": "\\text{small equilibrium adjustment}",
+          "opacity": 1,
+          "bounds": [
+            839.9045,
+            261.6615,
+            1129.5665,
+            282.3385
+          ]
+        },
+        {
+          "id": "pH-stable-lhs",
+          "tex": "\\mathrm{pH}-\\mathrm pK_a\\approx",
+          "opacity": 1,
+          "bounds": [
+            797.60865,
+            456.2835,
+            953.34735,
+            481.7165
+          ]
+        },
+        {
+          "id": "pH-shift",
+          "tex": "0.087",
+          "opacity": 0.8017492711370262,
+          "bounds": [
+            1042.6,
+            457.134,
+            1118.216,
+            480.866
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -60,
+          45,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 60,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "final-HA-amount",
+          "tex": "\\approx9\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            237.90300000000002,
+            299.26,
+            363.297,
+            320.74
+          ]
+        },
+        {
+          "id": "final-A-amount",
+          "tex": "\\approx11\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            510.403,
+            260.44,
+            650.797,
+            281.56
+          ]
+        },
+        {
+          "id": "added-OH-history",
+          "tex": "1\\ \\mathrm{mmol\\ OH}^{-}\\ \\text{added}",
+          "opacity": 1,
+          "bounds": [
+            884.3868,
+            204.9476,
+            1085.1012,
+            222.3956
+          ]
+        },
+        {
+          "id": "remaining-ratio",
+          "tex": "\\frac{[\\mathrm A^-]}{[\\mathrm{HA}]}\\approx\\frac{11}{9}",
+          "opacity": 1,
+          "bounds": [
+            907.4968,
+            325.2884,
+            1078.5032,
+            407.5684
+          ]
+        },
+        {
+          "id": "pH-assumptions",
+          "tex": "\\text{dilute solution; activities}\\approx\\text{concentrations}",
+          "opacity": 1,
+          "bounds": [
+            389.1444,
+            143.232,
+            790.8335999999999,
+            162.768
+          ]
+        },
+        {
+          "id": "small-adjustment-note",
+          "tex": "\\text{small equilibrium adjustment}",
+          "opacity": 1,
+          "bounds": [
+            839.9045,
+            261.6615,
+            1129.5665,
+            282.3385
+          ]
+        },
+        {
+          "id": "pH-stable-lhs",
+          "tex": "\\mathrm{pH}-\\mathrm pK_a\\approx",
+          "opacity": 1,
+          "bounds": [
+            797.60865,
+            456.2835,
+            953.34735,
+            481.7165
+          ]
+        },
+        {
+          "id": "pH-shift",
+          "tex": "0.087",
+          "opacity": 1,
+          "bounds": [
+            1042.6,
+            457.134,
+            1118.216,
+            480.866
+          ]
+        },
+        {
+          "id": "positive-change",
+          "tex": "\\text{a small increase from the equal-ratio buffer}",
+          "opacity": 1,
+          "bounds": [
+            732.205,
+            519.111,
+            1135.9270000000001,
+            538.889
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -60,
+          45,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 63.7,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "final-HA-amount",
+          "tex": "\\approx9\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            237.90300000000002,
+            299.26,
+            363.297,
+            320.74
+          ]
+        },
+        {
+          "id": "final-A-amount",
+          "tex": "\\approx11\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            510.403,
+            260.44,
+            650.797,
+            281.56
+          ]
+        },
+        {
+          "id": "remaining-ratio",
+          "tex": "\\frac{[\\mathrm A^-]}{[\\mathrm{HA}]}\\approx\\frac{11}{9}",
+          "opacity": 1,
+          "bounds": [
+            907.4968,
+            325.2884,
+            1078.5032,
+            407.5684
+          ]
+        },
+        {
+          "id": "pH-assumptions",
+          "tex": "\\text{dilute solution; activities}\\approx\\text{concentrations}",
+          "opacity": 1,
+          "bounds": [
+            389.1444,
+            143.232,
+            790.8335999999999,
+            162.768
+          ]
+        },
+        {
+          "id": "small-adjustment-note",
+          "tex": "\\text{small equilibrium adjustment}",
+          "opacity": 1,
+          "bounds": [
+            839.9045,
+            261.6615,
+            1129.5665,
+            282.3385
+          ]
+        },
+        {
+          "id": "pH-stable-lhs",
+          "tex": "\\mathrm{pH}-\\mathrm pK_a\\approx",
+          "opacity": 1,
+          "bounds": [
+            797.60865,
+            456.2835,
+            953.34735,
+            481.7165
+          ]
+        },
+        {
+          "id": "pH-shift",
+          "tex": "0.087",
+          "opacity": 1,
+          "bounds": [
+            1042.6,
+            457.134,
+            1118.216,
+            480.866
+          ]
+        },
+        {
+          "id": "positive-change",
+          "tex": "\\text{a small increase from the equal-ratio buffer}",
+          "opacity": 1,
+          "bounds": [
+            732.205,
+            519.111,
+            1135.9270000000001,
+            538.889
+          ]
+        },
+        {
+          "id": "finite-reserve",
+          "tex": "\\text{finite HA reserve}",
+          "opacity": 0.5000000000000107,
+          "bounds": [
+            199.156,
+            229.276,
+            372.772,
+            246.724
+          ]
+        },
+        {
+          "id": "further-base",
+          "tex": "\\text{more OH}^{-}\\ \\text{consumes more HA}",
+          "opacity": 0.5000000000000107,
+          "bounds": [
+            291.62375,
+            186.37875,
+            618.17625,
+            204.82875
+          ]
+        },
+        {
+          "id": "depletion-limit",
+          "tex": "\\text{as HA is depleted, pH resistance fails}",
+          "opacity": 0.5000000000000107,
+          "bounds": [
+            768.99,
+            201.535,
+            1130.987,
+            222.465
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -60,
+          45,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 68,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "final-HA-amount",
+          "tex": "\\approx9\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            237.90300000000002,
+            299.26,
+            363.297,
+            320.74
+          ]
+        },
+        {
+          "id": "final-A-amount",
+          "tex": "\\approx11\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            510.403,
+            260.44,
+            650.797,
+            281.56
+          ]
+        },
+        {
+          "id": "remaining-ratio",
+          "tex": "\\frac{[\\mathrm A^-]}{[\\mathrm{HA}]}\\approx\\frac{11}{9}",
+          "opacity": 1,
+          "bounds": [
+            907.4968,
+            325.2884,
+            1078.5032,
+            407.5684
+          ]
+        },
+        {
+          "id": "pH-assumptions",
+          "tex": "\\text{dilute solution; activities}\\approx\\text{concentrations}",
+          "opacity": 1,
+          "bounds": [
+            389.1444,
+            143.232,
+            790.8335999999999,
+            162.768
+          ]
+        },
+        {
+          "id": "small-adjustment-note",
+          "tex": "\\text{small equilibrium adjustment}",
+          "opacity": 1,
+          "bounds": [
+            839.9045,
+            261.6615,
+            1129.5665,
+            282.3385
+          ]
+        },
+        {
+          "id": "pH-stable-lhs",
+          "tex": "\\mathrm{pH}-\\mathrm pK_a\\approx",
+          "opacity": 1,
+          "bounds": [
+            797.60865,
+            456.2835,
+            953.34735,
+            481.7165
+          ]
+        },
+        {
+          "id": "pH-shift",
+          "tex": "0.087",
+          "opacity": 1,
+          "bounds": [
+            1042.6,
+            457.134,
+            1118.216,
+            480.866
+          ]
+        },
+        {
+          "id": "positive-change",
+          "tex": "\\text{a small increase from the equal-ratio buffer}",
+          "opacity": 1,
+          "bounds": [
+            732.205,
+            519.111,
+            1135.9270000000001,
+            538.889
+          ]
+        },
+        {
+          "id": "finite-reserve",
+          "tex": "\\text{finite HA reserve}",
+          "opacity": 1,
+          "bounds": [
+            199.156,
+            229.276,
+            372.772,
+            246.724
+          ]
+        },
+        {
+          "id": "further-base",
+          "tex": "\\text{more OH}^{-}\\ \\text{consumes more HA}",
+          "opacity": 1,
+          "bounds": [
+            291.62375,
+            186.37875,
+            618.17625,
+            204.82875
+          ]
+        },
+        {
+          "id": "depletion-limit",
+          "tex": "\\text{as HA is depleted, pH resistance fails}",
+          "opacity": 1,
+          "bounds": [
+            768.99,
+            201.535,
+            1130.987,
+            222.465
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -60,
+          45,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    },
+    {
+      "time": 78,
+      "visibleLabels": [
+        {
+          "id": "amount-HA-name",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            274.625,
+            555.47,
+            325.095,
+            580.53
+          ]
+        },
+        {
+          "id": "amount-A-name",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            556.91575,
+            557.381,
+            600.37378,
+            582.441
+          ]
+        },
+        {
+          "id": "amount-total",
+          "tex": "\\text{A-group total: }20\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            847.388,
+            576.936,
+            1089.02,
+            599.064
+          ]
+        },
+        {
+          "id": "amount-model-title",
+          "tex": "\\text{amount model}\\quad(\\mathrm{mmol})",
+          "opacity": 1,
+          "bounds": [
+            194.9395,
+            91.5,
+            493.29150000000004,
+            120.5
+          ]
+        },
+        {
+          "id": "final-HA-amount",
+          "tex": "\\approx9\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            237.90300000000002,
+            299.26,
+            363.297,
+            320.74
+          ]
+        },
+        {
+          "id": "final-A-amount",
+          "tex": "\\approx11\\ \\mathrm{mmol}",
+          "opacity": 1,
+          "bounds": [
+            510.403,
+            260.44,
+            650.797,
+            281.56
+          ]
+        },
+        {
+          "id": "remaining-ratio",
+          "tex": "\\frac{[\\mathrm A^-]}{[\\mathrm{HA}]}\\approx\\frac{11}{9}",
+          "opacity": 1,
+          "bounds": [
+            907.4968,
+            325.2884,
+            1078.5032,
+            407.5684
+          ]
+        },
+        {
+          "id": "pH-assumptions",
+          "tex": "\\text{dilute solution; activities}\\approx\\text{concentrations}",
+          "opacity": 1,
+          "bounds": [
+            389.1444,
+            143.232,
+            790.8335999999999,
+            162.768
+          ]
+        },
+        {
+          "id": "small-adjustment-note",
+          "tex": "\\text{small equilibrium adjustment}",
+          "opacity": 1,
+          "bounds": [
+            839.9045,
+            261.6615,
+            1129.5665,
+            282.3385
+          ]
+        },
+        {
+          "id": "pH-stable-lhs",
+          "tex": "\\mathrm{pH}-\\mathrm pK_a\\approx",
+          "opacity": 1,
+          "bounds": [
+            797.60865,
+            456.2835,
+            953.34735,
+            481.7165
+          ]
+        },
+        {
+          "id": "pH-shift",
+          "tex": "0.087",
+          "opacity": 1,
+          "bounds": [
+            1042.6,
+            457.134,
+            1118.216,
+            480.866
+          ]
+        },
+        {
+          "id": "positive-change",
+          "tex": "\\text{a small increase from the equal-ratio buffer}",
+          "opacity": 1,
+          "bounds": [
+            732.205,
+            519.111,
+            1135.9270000000001,
+            538.889
+          ]
+        },
+        {
+          "id": "finite-reserve",
+          "tex": "\\text{finite HA reserve}",
+          "opacity": 1,
+          "bounds": [
+            199.156,
+            229.276,
+            372.772,
+            246.724
+          ]
+        },
+        {
+          "id": "further-base",
+          "tex": "\\text{more OH}^{-}\\ \\text{consumes more HA}",
+          "opacity": 1,
+          "bounds": [
+            291.62375,
+            186.37875,
+            618.17625,
+            204.82875
+          ]
+        },
+        {
+          "id": "depletion-limit",
+          "tex": "\\text{as HA is depleted, pH resistance fails}",
+          "opacity": 1,
+          "bounds": [
+            768.99,
+            201.535,
+            1130.987,
+            222.465
+          ]
+        }
+      ],
+      "selectedObjects": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ],
+          "opacity": 0
+        }
+      ],
+      "amountSlice": {
+        "id": "converted-amount-slice",
+        "geometry": {
+          "kind": "rectangle",
+          "width": 90,
+          "height": 20
+        },
+        "position": [
+          -60,
+          45,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 1,
+        "space": "screen",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      "internalGlyphMorphCount": 0
+    }
+  ],
+  "limits": "Native geometry/meaning checks only. Author current-source image inspection and independent parent full gate still required."
+}

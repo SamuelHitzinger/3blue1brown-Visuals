@@ -1,0 +1,35 @@
+{
+  "topic": "euler-step-error",
+  "candidate": "scene",
+  "sourceSha256": "7793f0536d0a21f2a4c1ebe80aa280b6e009198319a07826a267a20707b0b597",
+  "duration": 76,
+  "skillVersion": "v6",
+  "reviewer": "/root",
+  "status": "accepted complete lesson",
+  "verdicts": {
+    "reasoning": "ready",
+    "visualReadability": "ready",
+    "referenceStyle": "ready",
+    "technicalDelivery": "ready"
+  },
+  "review": "euler-full-v6-r1-review.json",
+  "baselineReview": "euler-full-v6-r0-review.json",
+  "authorReceipt": "../topics/euler-step-error/candidates/scene-7793f0536d0a-author-inspection.json",
+  "authorNarrative": "../topics/euler-step-error/candidates/scene-7793f0536d0a-author-inspection.md",
+  "receiptChecks": {
+    "completeNarrativeRead": true,
+    "imagesVerified": 13,
+    "baselineImagesVerified": 27,
+    "sourceMatches": true,
+    "actualImageFormatDimensionsAndAXTimes": true
+  },
+  "publishedFullCorrections": 1,
+  "resolved": [
+    "A01 old/new rise grouping"
+  ],
+  "nonblocking": [
+    "A02 distinct thin colored leader crosses original exact curve but terminates at own emphasized point"
+  ],
+  "provenance": "Author first discovered A01; parent initially underweighted, then confirmed. Only third-rise opacity timing changed; other executed fields preserved in9121-state comparison.",
+  "limits": "Fresh13-frame repair review plus prior27-frame full review and exact scoped preservation. No uninterrupted perceptual playback or fullscreen API claim. Silent native live lesson, no encoded media."
+}

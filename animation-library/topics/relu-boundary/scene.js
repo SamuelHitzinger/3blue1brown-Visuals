@@ -1,0 +1,84 @@
+export default scene({mode:'2d',end:'hold',background:'#080D18'},s=>{
+  const C={ink:'#F0F2F8',input:'#FFAC66',activation:'#47D7C8',boundary:'#7EA8FF',score:'#C7A0FF',grid:'#405875'};
+  const X=x=>1.5+1.7*x,Y=y=>-1.8+1.3*y,A=-5.65,B=-1.6;
+  const initial=[];
+  const line=(id,points,color=C.ink,width=.016,opacity=1)=>{const e=s.line(id,{points,stroke:color,strokeWidth:width,opacity:0});initial.push([e,opacity]);return e;};
+  const label=(id,tex,position,color=C.ink,fontSize=.29)=>{const e=s.latex(id,{tex,position,fill:color,stroke:'none',fontSize,opacity:0});initial.push([e,1]);return e;};
+  const number=(id,tex,n,position,color)=>{const e=s.latex(id,{tex,numbers:n,numberFormat:{digits:1,decimals:1},position,fill:color,stroke:'none',fontSize:.32,opacity:0});initial.push([e,1]);return e;};
+  s.play(s.camera.to2D({height:8,target:[0,0,0]}),{duration:0});
+  for(let x=-7;x<=7;x+=.5)line('grid-x-'+x,[[x,-3.05],[x,3.45]],C.grid,.006,.1);
+  for(let y=-3;y<=3.4;y+=.5)line('grid-y-'+y,[[-7.1,y],[7.1,y]],C.grid,.006,.1);
+  line('feature-x-axis',[[X(-2.35),Y(0)],[X(2.6),Y(0)]],C.ink,.016,.55);
+  line('feature-y-axis',[[X(0),Y(-.3)],[X(0),Y(2.65)]],C.ink,.016,.55);
+  label('feature-x','x',[X(2.82),Y(0)],C.input,.33);
+  label('feature-y','y',[X(0),Y(2.88)],C.ink,.33);
+  label('feature-origin','0',[X(0)-.22,Y(0)-.27],C.ink,.23);
+  label('feature-space',String.raw`\text{feature space}`, [3.85,2.3],C.ink,.27);
+  for(const x of [-2,-1,1,2]){line('tick-x-'+x,[[X(x),Y(0)-.045],[X(x),Y(0)+.045]],C.ink,.012,.6);label('tick-label-'+x,String(x),[X(x),Y(0)-.28],C.ink,.22);}
+  line('baseline',[[X(-2.2),Y(.5)],[X(2.4),Y(.5)]],C.ink,.013,.42);
+  label('baseline-label',String.raw`\frac12`,[X(2.67),Y(.5)],C.ink,.32);
+  label('activation-formula',String.raw`a=\max(0,x)`,[-5.15,2.9],C.activation,.35);
+  label('activation-name',String.raw`\text{activation magnitude}`,[-5.15,2.35],C.ink,.245);
+  line('activation-scale',[[A-.35,B],[A-.35,B+2.75]],C.ink,.012,.25);
+  for(const a of [0,1,2])line('activation-tick-'+a,[[A-.42,B+1.3*a],[A-.28,B+1.3*a]],C.ink,.012,.45);
+  label('activation-zero','0',[A-.65,B],C.ink,.22);
+  label('activation-two','2',[A-.65,B+2.6],C.ink,.22);
+  const activation=line('activation-original',[[A,B],[A,B]],C.activation,.06);
+  const actTop=s.circle('activation-tip',{position:[A,B],radius:.052,fill:C.activation,stroke:'none',opacity:0});initial.push([actTop,1]);
+  const input=s.circle('selected-input',{position:[X(-2),Y(0)],radius:.065,fill:C.input,stroke:'none',opacity:0});initial.push([input,1]);
+  const point=s.circle('boundary-point',{position:[X(-2),Y(.5)],radius:.065,fill:C.input,stroke:'none',opacity:0});initial.push([point,1]);
+  const guide=line('selected-guide',[[X(-2),Y(0)],[X(-2),Y(.5)]],C.input,.012,.45);
+  const horizontal=line('horizontal-piece',[[X(-2),Y(.5)],[X(-2),Y(.5)]],C.boundary,.038);
+  const xValue=number('selected-x-value',String.raw`x=\animnum{x}`,{x:-2},[-5.2,-2.35],C.input);
+  label('same-input',String.raw`\text{selected input}`,[-5.2,-2.8],C.ink,.24);
+  label('score',String.raw`f(x,y)=y-\frac12-\frac12a`,[2.5,3.10],C.ink,.35);
+  s.play(initial.map(([e,opacity])=>e.animate({opacity})),{duration:1});s.wait(3);
+  const sweep=(from,to,duration,mode)=>{const n=Math.round(duration*30);for(let i=1;i<=n;i++){
+    const x=from+(to-from)*i/n,a=Math.max(0,x),ys=.5+.5*a;
+    const acts=[input.moveTo([X(x),Y(0)]),guide.morphTo({kind:'line',points:[[X(x),Y(0)],[X(x),Y(.5)]]}),activation.morphTo({kind:'line',points:[[A,B],[A,B+1.3*a]]}),actTop.moveTo([A,B+1.3*a]),xValue.countTo({x})];
+    if(mode==='flat')acts.push(point.moveTo([X(x),Y(.5)]),horizontal.morphTo({kind:'line',points:[[X(-2),Y(.5)],[X(x),Y(.5)]]}));
+    if(mode==='weighted')acts.push(copy.moveTo([X(x),Y(.5)]),copy.morphTo({kind:'line',points:[[0,0],[0,1.3*.5*a]]}),point.moveTo([X(x),Y(ys)]));
+    if(mode==='weighted'&&to===0)acts.push(slope.morphTo({kind:'line',points:[[X(2),Y(1.5)],[X(x),Y(ys)]]}));
+    if(mode==='retained')acts.push(copy.moveTo([X(x),Y(.5)]),copy.morphTo({kind:'line',points:[[0,0],[0,1.3*.5*a]]}),point.moveTo([X(x),Y(ys)]));
+    s.play(acts,{duration:duration/n,ease:'linear'});
+  }};
+  sweep(-2,0,4,'flat');s.wait(2);
+  s.play(point.animate({opacity:0}),{duration:0});
+  sweep(0,2,4,'activation');s.wait(2);
+  const copy=s.line('weighted-copy',{points:[[0,0],[0,2.6]],position:[-4.35,B],stroke:C.activation,strokeWidth:.06});
+  const half=s.latex('halve-operation',{tex:String.raw`\times\frac12`,position:[-4.35,1.5],fill:C.ink,stroke:'none',fontSize:.34});
+  s.play(copy.morphTo({kind:'line',points:[[0,0],[0,1.3]]}),{duration:2,ease:'smooth'});s.wait(1);
+  s.play(half.fadeOut(),{duration:.5});
+  s.play(copy.moveTo([X(2),Y(.5)]),{duration:2.5,ease:'smooth'});
+  s.play(point.moveTo([X(2),Y(1.5)]),{duration:0});
+  const boundary=s.latex('boundary-equation',{tex:String.raw`f=0:\quad y=\frac12+\frac12a`,position:[3.55,1.65],fill:C.boundary,stroke:'none',fontSize:.34,opacity:0});
+  const slope=s.line('sloped-piece',{points:[[X(2),Y(1.5)],[X(2),Y(1.5)]],stroke:C.boundary,strokeWidth:.038});
+  s.play([point.animate({opacity:1}),boundary.fadeIn()],{duration:1});s.wait(3);
+  sweep(2,0,5,'weighted');s.wait(2);sweep(0,2,3,'retained');s.wait(3);
+
+  // One linear y contribution: change y while the entire rectified branch stays fixed.
+  const test=s.circle('test-point',{position:[X(2),Y(1.5)],radius:.06,fill:C.ink,stroke:'none',opacity:0});
+  const rawY=s.arrow('test-y-ordinate',{points:[[X(2)+.3,Y(0)],[X(2)+.3,Y(1.5)]],stroke:C.ink,strokeWidth:.018,opacity:0});
+  const yValue=s.latex('test-y-value',{tex:String.raw`y=\animnum{y}`,numbers:{y:1.5},numberFormat:{digits:1,decimals:2},position:[6.08,.34],fontSize:.25,fill:C.ink,stroke:'none',opacity:0});
+  const linearY=s.latex('linear-y-label',{tex:String.raw`\text{linear }y`,position:[5.9,1.10],fontSize:.27,fill:C.ink,stroke:'none',opacity:0});
+  const residual=s.arrow('signed-residual',{points:[[X(2),Y(1.5)],[X(2),Y(1.5)]],stroke:C.score,strokeWidth:.035,opacity:0});
+  const scoreName=s.latex('signed-score-name',{tex:String.raw`\text{signed vertical difference}`,position:[-1.9,-2.77],fontSize:.22,fill:C.score,stroke:'none',opacity:0});
+  const evaluation=s.latex('evaluated-score',{tex:String.raw`f=\animnum{y}-0.5-\frac12\cdot\animnum{a}=\animnum{f}`,numbers:{y:1.5,a:2,f:0},numberFormat:{digits:1,decimals:2},position:[2.9,-2.77],fontSize:.29,fill:C.score,stroke:'none',opacity:0});
+  const testObjects=[test,rawY,yValue,linearY,residual,scoreName,evaluation];
+  s.play(testObjects.map(e=>e.fadeIn()),{duration:1.2});
+  const varyY=(x,from,to,duration,showRaw)=>{const n=Math.round(duration*30),a=Math.max(0,x),yb=.5+.5*a;for(let i=1;i<=n;i++){
+    const y=from+(to-from)*i/n,acts=[test.moveTo([X(x),Y(y)]),residual.morphTo({kind:'arrow',points:[[X(x),Y(yb)],[X(x),Y(y)]]}),evaluation.countTo({y,a,f:y-.5-.5*a})];
+    if(showRaw)acts.push(rawY.morphTo({kind:'arrow',points:[[X(x)+.3,Y(0)],[X(x)+.3,Y(y)]]}),yValue.countTo({y}),yValue.moveTo([6.08,Y(y)+.19]));
+    s.play(acts,{duration:duration/n,ease:'linear'});
+  }};
+  varyY(2,1.5,1.8,3,true);s.wait(3);
+  varyY(2,1.8,1.2,3,true);s.wait(3);
+  s.play(testObjects.map(e=>e.fadeOut()),{duration:.8});
+  sweep(2,0,3,'retained');sweep(0,-1,1.5,'retained');
+  // Zero rectified contribution leaves the same score test about y=1/2.
+  s.play([test.moveTo([X(-1),Y(.8)]),residual.morphTo({kind:'arrow',points:[[X(-1),Y(.5)],[X(-1),Y(.8)]]}),evaluation.countTo({y:.8,a:0,f:.3})],{duration:0});
+  s.play([test,residual,scoreName,evaluation].map(e=>e.fadeIn()),{duration:1});s.wait(3);
+  varyY(-1,.8,.2,3,false);s.wait(3);
+  s.play([test,residual,scoreName,evaluation].map(e=>e.fadeOut()),{duration:.8});
+  sweep(-1,0,1,'retained');sweep(0,2,2,'retained');s.wait(3.7);
+});

@@ -1,0 +1,44 @@
+{
+  "source": "proof.js",
+  "source_sha256": "04cf1b28c9f6b59bc0736c40e9af58627731015eac2d3086a5ef53dc1739200c",
+  "duration": 8,
+  "viewport": [
+    1280,
+    720
+  ],
+  "controls": {
+    "nav": [
+      0,
+      44
+    ],
+    "transport": [
+      640,
+      720
+    ]
+  },
+  "status": "author current-source still inspection complete; ready for independent live gate",
+  "witness_times": {
+    "setup": 0.5,
+    "hardest_interior": 2.3,
+    "tie_comparison": 3.4,
+    "tie_emission": 4.325,
+    "result": 7.2
+  },
+  "native_verifier": "verify.mjs",
+  "native_report": "proof-subject-verification.json",
+  "executed_endpoint": "proof-endpoint.json",
+  "required_inspection": [
+    "white rings own exposed heads only",
+    "value and original-position badge travel together",
+    "closest p1/p2 token approach at 2.3 seconds",
+    "equal fives remain distinguishable and p2 emits first",
+    "sorted prefix remains at its output slots",
+    "local order text and transport controls remain clear"
+  ],
+  "topic": "merge-invariant",
+  "candidate": "proof",
+  "skillVersion": "v2",
+  "sourceSha256": "04cf1b28c9f6b59bc0736c40e9af58627731015eac2d3086a5ef53dc1739200c",
+  "url": "http://127.0.0.1:5175/?topic=merge-invariant&mode=proof",
+  "independentReviewer": "/root"
+}

@@ -1,0 +1,47 @@
+{
+  "scene": "s03",
+  "duration": 40,
+  "revision_note": "Revision1: final water-count label moved from[3.2,-.35,0] to[3.2,.05,0] to clear the upper hydrogen sphere; no other scene behavior changes.",
+  "author_scope": "Only s03.js and s03-contract.json",
+  "dependency": {
+    "predecessor": "s02",
+    "generated_source_sha256": "f8dbfd662bd74c20a9a6e8bfece16ef393d9f92c6f33198482825a2f346f51ad",
+    "accepted_s01_sha256": "74a2a6149b19c30121f43a39ba2184f4d430d3f886cd6d2adaad335822dc57df",
+    "actual_endpoint_image_viewed": "output/methanol-astra/scenes/s02/endpoint.png",
+    "actual_endpoint_state_read": "output/methanol-astra/scenes/s02/endpoint-state.json",
+    "reconstruction": "Compile and evaluate accepted s01 then s02 prefixes; supply persistent evaluated endpoint to s03. Runtime and native animation library unchanged."
+  },
+  "entry": "Exact accepted s02 endpoint; .3 s hold before positive-duration fading of inherited s01 annotations. No inherited state rewrites at t=0.",
+  "cues": [
+    {"time": [0, 4.2], "action": "Fade s01 labels; identify Complete combustion, explicitly qualify Atom accounting: schematic, not one collision, and show C:2 H:8 O:8 in fixed element colors."},
+    {"time": [4.2, 5], "action": "Fade all 16 reactant bond rods, including both rods of every oxygen double bond."},
+    {"time": [5, 13], "action": "Move the original 18 native spheres and attached symbols to exact runtime products() positions; preserve ID, color, size, opacity1."},
+    {"time": [13, 16], "action": "Reveal paired CO2 rods and single water bonds; local counts identify two linear CO2 and four bent H2O(g). Hold product recognition."},
+    {"time": [16, 20], "action": "Earn the balanced equation 2CH3OH+3O2 -> 2CO2+4H2O(g) above the visible groups while conserved counts and schematic qualifier remain."},
+    {"time": [20, 22], "action": "Translate each intact product molecule rigidly into the lower shared world; move group labels with them; fade prior accounting notation to free the upper world."},
+    {"time": [22, 27], "action": "Label Qualitative bond-energy bookkeeping; grow upward cost arrow from y2.2 to3.85 with a token and Breaking bonds costs energy; hold."},
+    {"time": [27, 33], "action": "Carry the same token across the upper level and down a visibly longer release arrow to y.45; Forming bonds releases more; final level remains below initial."},
+    {"time": [33, 35], "action": "Grow net-drop arrow between the same initial and final levels beside Energy to surroundings."},
+    {"time": [35, 40], "action": "Settled hold on all products, group counts, and earned net-exothermic ledger. No recap card."}
+  ],
+  "scientific_limits": [
+    "Regrouping is schematic atom accounting, not dynamics or a concerted five-molecule event; assignment of oxygen atoms is not an isotope mechanism.",
+    "Linear CO2 has double paired rods; water uses runtime geometry approximately105degrees and is labeled gas.",
+    "Energy ledger is qualitative bond-energy bookkeeping, not a literal all-bonds-broken flame pathway or activation barrier; no numerical enthalpy or quantitative ratio is asserted.",
+    "The energy token is an abstract diagram marker, not an extra atom."
+  ],
+  "exit": {
+    "atom_ids": ["C1", "C2", "H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "O1", "O2", "O3", "O4", "O5", "O6", "O7", "O8"],
+    "layout": "runtime products() with rigid per-molecule offsets: C1/O1/O2 [-1,-3.55,0]; C2/O3/O4 [-1,-1.25,0]; top two waters [-.6,-3.5,0]; bottom two waters [-.6,-1.5,0]. All18 atom and symbol opacities1, stable base colors and radii.",
+    "positions": {"C1":[-5,-1.3,0],"C2":[-5,-3.5,0],"O1":[-6.16,-1.3,0],"O2":[-3.84,-1.3,0],"O3":[-6.16,-3.5,0],"O4":[-3.84,-3.5,0],"O5":[1.5,-1.4,0],"O6":[4.9,-1.4,0.35],"O7":[1.5,-3.6,0],"O8":[4.9,-3.6,0.35],"H1":[0.741,-0.812,0],"H2":[2.259,-0.812,0],"H3":[4.141,-0.812,0.35],"H4":[5.659,-0.812,0.35],"H5":[0.741,-3.012,0],"H6":[2.259,-3.012,0],"H7":[4.141,-3.012,0.35],"H8":[5.659,-3.012,0.35]},
+    "bond_ids": ["s03-product-bond-0-0","s03-product-bond-0-1","s03-product-bond-1-0","s03-product-bond-1-1","s03-product-bond-2-0","s03-product-bond-2-1","s03-product-bond-3-0","s03-product-bond-3-1","s03-product-bond-4-0","s03-product-bond-5-0","s03-product-bond-6-0","s03-product-bond-7-0","s03-product-bond-8-0","s03-product-bond-9-0","s03-product-bond-10-0","s03-product-bond-11-0"],
+    "bond_transform": "Product rods morph world-space mesh vertices to final atom endpoints plus paired offsets. Handle.position stays[0,0,0]; no additional translation transform is needed.",
+    "product_bonds": "s03-product-bond-i-j, 16 visible rods: i0..3 paired offsets y+/-.075 radius.045, i4..11 single radius.075; translated coherently with corresponding molecule.",
+    "camera": {"target": [0,0,0], "height": 10.8, "distance": 26, "yaw": 0.12, "pitch": 0.12, "perspective": 1},
+    "visible_annotations": ["s03-co2-count", "s03-water-count", "s03-ledger-qualifier", "s03-initial-label", "s03-final-label", "s03-cost-a", "s03-cost-b", "s03-release-a", "s03-release-b", "s03-net-a", "s03-net-b"],
+    "visible_label_positions": {"s03-co2-count":[-5,-.35,0],"s03-water-count":[3.2,.05,0]},
+    "hidden": "All inherited s01 annotations, all s02 objects, all r-bond and r-double rods; s03 accounting qualifier, invariant counters, complete combustion label, linear/bent labels, balanced equation.",
+    "energy": "Initial y2.2; upper y3.85; final y.45. Cost rises1.65, formation descends3.4, net descends1.75. Display lengths are illustrative, not measured enthalpies. Token ends at[.5,.45,.08].",
+    "settled_from": 35
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "source": "proof.js",
+  "source_sha256": "007328a4c3473197504e4449eb4ff1b825cfc8a06e0d4876fdd909eb549bde8e",
+  "duration": 7.799999999999985,
+  "status": "awaiting live review",
+  "setup": [
+    0.8
+  ],
+  "hardestInterior": [
+    1.525,
+    1.7,
+    4.25,
+    5.45
+  ],
+  "result": [
+    7.799
+  ],
+  "closestGlyphApproach": {
+    "time": 0.2,
+    "a": "output-name",
+    "b": "output-area-relation",
+    "distance": 10.434844000000005
+  },
+  "closestGlyphStrokeApproach": {
+    "time": 1.525,
+    "label": "height-value-1",
+    "stroke": "output-ordinate",
+    "distance": 6.0533623695373535
+  },
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "visibleRelations": [
+    "fixed f support remains [0,3]",
+    "h(x-tau) support is [x-2,x]",
+    "product edges meet actual intersection coordinates",
+    "unit-height product width equals geometric area",
+    "initial copied width rotates rigidly into the same persistent output ordinate",
+    "after transfer, ordinate top, output sample and trail endpoint coincide",
+    "area connector starts at current product midpoint and ends at current output sample",
+    "zero-overlap geometry and role-expired guides/connector are removed"
+  ],
+  "request": "Native source-bound PNGs with controls. Author will inspect every provided current-source image and write receipt before independent gate. Do not expand full lesson yet.",
+  "previousSourceSha256": "09016e6daa96ad2baaafac6c2102891f42fff9744e61c1b951a1419e005f5c57",
+  "repairEvidence": [
+    "proof-repair-r1.md",
+    "proof-r1-equivalence.json"
+  ],
+  "topic": "convolution-overlap",
+  "candidate": "proof",
+  "skillVersion": "v4",
+  "sourceSha256": "007328a4c3473197504e4449eb4ff1b825cfc8a06e0d4876fdd909eb549bde8e",
+  "url": "http://127.0.0.1:5175/?topic=convolution-overlap&mode=proof",
+  "independentReviewer": "/root"
+}

@@ -1,0 +1,35 @@
+{
+  "skill_version": "v0",
+  "reviewer": "/root",
+  "modality": "Live browser native canvas. Playback started; discrete screenshots observed during playback and additional direct seeks. Not continuous video perception.",
+  "candidates": [
+    {
+      "topic": "basis-images",
+      "hash": "a8c6f06ad4b460dad7998b9edeabafb2bd6da9fdf679f137d9ad8cff712136e2",
+      "url": "http://127.0.0.1:5175/?topic=basis-images&mode=proof",
+      "times": [0, 2.341, 3.7, 6.651],
+      "verdicts": {"reasoning":"ready","visual_readability":"revise","reference_style":"ready","technical_delivery":"ready"},
+      "observations": [
+        "Full coordinate world, meaningful colored basis components, retained original vector and origin; orange e2 shears then translates into head-to-tail sum.",
+        "Final original-vector and transformed-vector formulas overlap. Orange Ae2 lies across diagonal rod."
+      ],
+      "requested_repair": "Separate label occupied bounds and maintain clear local associations through translation and final hold.",
+      "evidence": "basis-proof-v0-r1-end.png"
+    },
+    {
+      "topic": "neuron-gradient",
+      "hash": "b5dd07733f6b405edc3a5970139c4b9f8c8fb2307f1910afcf154137e1b3e0ca",
+      "url": "http://127.0.0.1:5175/?topic=neuron-gradient&mode=proof",
+      "times": [0, 2.997, 6.464],
+      "verdicts": {"reasoning":"ready","visual_readability":"revise","reference_style":"ready","technical_delivery":"ready"},
+      "observations": [
+        "Three connected same-unit scalar constructions encode w, z, a; retained initial lengths and two teal increment pieces expose factor two while residual shrinks.",
+        "Initial residual number overlaps t-a; activation value intersects residual rod. Final z value touches teal increment and computation edge.",
+        "Full lesson must earn the backward sensitivity relation on these same objects; proof only covers forward perturbation."
+      ],
+      "requested_repair": "Reserve separate gutters for scalar readouts, delta copies and residual annotations; check swept label bounds and connecting arrows.",
+      "evidence": "gradient-proof-v0-r1-end.png"
+    }
+  ],
+  "batch_status": "In progress; do not revise skill copies until all three complete animation evaluations are available."
+}

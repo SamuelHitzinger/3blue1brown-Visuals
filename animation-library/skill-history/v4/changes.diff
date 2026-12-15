@@ -1,0 +1,61 @@
+--- animation-library\skill-history\v3\ANI1.md
++++ animation-library\skills\ani1\SKILL.md
+@@ -76,6 +76,9 @@
+ comparative claim, make the changed opportunities or constraints visible in a
+ shared context. Added objects plus a conclusion label do not establish causation.
+ Use only checks relevant to the scene; do not add universal geometry scaffolding.
++Choose repeated marks by their depicted meaning, not authoring chunk boundaries.
++Inspect whether spacing, size, or density implies an unintended quantity; preserve
++variation when that variation carries the intended explanation.
+ 
+ ## Production sequence
+ 
+@@ -109,6 +112,8 @@
+ comparison connectors also occupy space; remove them when their role ends, and
+ recheck transitions from two participants to one or none. Preserve intentional
+ annotation-to-object contact while preventing strokes from crossing glyphs.
++Trace the whole connector route past nearby competing referents. Reaching the
++right endpoint is insufficient if the route visually assigns it to another label.
+ 
+ **Render one representative 3–8 second motion proof first.** Include setup, the
+ hard explanatory transformation, endpoint, and hold at delivery aspect ratio.
+@@ -134,6 +139,13 @@
+ control characters. For live delivery, check both the authored aspect and the
+ actual host viewport. Preserve world geometry and screen-space labels together
+ when fitting the composition; camera changes alone may not do that.
++
++Read each complete displayed relation at operation boundaries and holds. Identify
++what each side denotes now; distinguish subtotal, incoming contribution, and
++completed quantity so an included contribution is not counted twice. During an
++explicit construction, coefficients may identify target operations while geometry
++interpolates. Check the settled result; distinguish those targets from labels
++asserting the current measured state.
+ 
+ **Run a separate style gate.** Use [review-gate.md](references/review-gate.md).
+ When delegation exists, an independent reviewer must inspect the actual proof and
+--- animation-library\skill-history\v3\ORCH1.md
++++ animation-library\skills\orch1\SKILL.md
+@@ -66,6 +66,11 @@
+ the finite geometry shown. Record who first found each defect and whether a
+ parent cue preceded author inspection; repair counts alone are not evidence of
+ independent detection or improved generation.
++In rendered review, include combined expression meaning, whole connector routes,
++and the meaning of repeated-mark spacing where relevant. Correct individual
++values and clear glyphs do not prove a truthful combined display. Separate
++construction targets during motion from assertions of the current state; inspect
++operation boundaries and settled holds without forbidding explanatory transforms.
+ 
+ Publish an immutable candidate source snapshot for each review, identified by hash
+ or equivalent revision. The live player must load that snapshot while the author
+--- animation-library\skill-history\v3\ani1-references\review-gate.md
++++ animation-library\skills\ani1\references\review-gate.md
+@@ -60,3 +60,9 @@
+ mechanisms, identify what visibly changed under the shared conditions; added
+ objects and a final assertion alone do not earn the claim. Record defect discovery
+ provenance separately from who performed the repair.
++
++Read the combined display: does a connector route suggest a competing referent,
++does repeated spacing imply an unintended quantity, or does a complete expression
++misidentify a subtotal as a finished result? Inspect boundaries and holds as well
++as individual values. Distinguish target-operation labels during construction
++from assertions of current measurements; check equality when construction settles.

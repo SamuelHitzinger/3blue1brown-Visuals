@@ -1,0 +1,3285 @@
+{
+  "source_sha256": "13d40a25f395b4c4b93eef23edbf1bab7386281c673cf97d7bfc1489ae061c68",
+  "duration": 72,
+  "engine": "unchanged vendor animlib dist/core.js",
+  "samples": 4321,
+  "critical_text_checks": {
+    "model-scope": "classical same-site model",
+    "event-scope": "selected events; time is illustrative",
+    "shape-scope": "shapes mark identity, not chemical recognition",
+    "enzyme-label": "enzyme",
+    "site-label": "one active site",
+    "inhibitor-glyph": "I",
+    "inhibitor-label": "inhibitor",
+    "substrate-glyph": "S",
+    "substrate-label": "substrate",
+    "product-glyph": "P",
+    "product-label": "product",
+    "inhibitor-condition": "fixed free inhibitor concentration",
+    "reservoir-scope": "same reservoir; binding chemistry fixed",
+    "low-availability": "lower substrate",
+    "high-availability": "higher substrate",
+    "no-ejection": "adding S does not eject I",
+    "opportunities": "encounter alternatives",
+    "open-condition": "paths are not probabilities",
+    "inhibitor-can-rebind": "I can still bind",
+    "average-scope": "average behavior",
+    "average-consequence": "less inhibition at higher S",
+    "rate-scope": "these events do not measure a rate",
+    "low-choice": "encounter alternatives",
+    "low-choice-scope": "paths are not probabilities"
+  },
+  "measured": {
+    "minBodyGap": 0.11156097709406981,
+    "minAnnotationGap": 0.18362499999999993,
+    "minAnnotationBodyGap": 0.2575874988492964,
+    "minExternalOutlineGap": 0.031659512663450545,
+    "closest": {
+      "time": 42,
+      "ids": [
+        "inhibitor",
+        "substrate-product-3"
+      ]
+    }
+  },
+  "swept_annotation_bounds_world": {
+    "model-scope": {
+      "l": -4.98149,
+      "r": -1.9130000000000003,
+      "b": 2.877775,
+      "t": 3.0822249999999998
+    },
+    "event-scope": {
+      "l": -5.1382,
+      "r": -1.76088,
+      "b": 2.4478799999999996,
+      "t": 2.65212
+    },
+    "shape-scope": {
+      "l": -5.30396,
+      "r": -0.8918599999999999,
+      "b": -2.729,
+      "t": -2.5309999999999997
+    },
+    "enzyme-label": {
+      "l": -3.02053,
+      "r": -1.67989,
+      "b": -0.13692,
+      "t": 0.13692
+    },
+    "site-label": {
+      "l": -3.04448,
+      "r": -1.3558000000000001,
+      "b": -0.9752000000000001,
+      "t": -0.7847999999999999
+    },
+    "inhibitor-label": {
+      "l": 0.7090050000000001,
+      "r": 4.390415,
+      "b": 0.697775,
+      "t": 2.602225
+    },
+    "substrate-label": {
+      "l": 0.9775400000000001,
+      "r": 6.37362,
+      "b": -0.822225,
+      "t": -0.617775
+    },
+    "product-label": {
+      "l": 1.063815,
+      "r": 6.275745,
+      "b": -1.29876,
+      "t": -0.59124
+    },
+    "inhibitor-condition": {
+      "l": 2.00476,
+      "r": 5.3981200000000005,
+      "b": 2.8940799999999998,
+      "t": 3.06592
+    },
+    "reservoir-scope": {
+      "l": 1.85233,
+      "r": 5.5503100000000005,
+      "b": 2.45979,
+      "t": 2.66021
+    },
+    "low-availability": {
+      "l": 3.6814999999999998,
+      "r": 5.31775,
+      "b": 1.851875,
+      "t": 2.0281249999999997
+    },
+    "rate-scope": {
+      "l": 2.152825,
+      "r": 5.244865,
+      "b": -2.8940249999999996,
+      "t": -2.745975
+    },
+    "low-choice": {
+      "l": -3.54371,
+      "r": -1.0581099999999997,
+      "b": 0.8483499999999999,
+      "t": 1.03165
+    },
+    "low-choice-scope": {
+      "l": -3.5413499999999996,
+      "r": -1.0619499999999997,
+      "b": 0.44232000000000005,
+      "t": 0.63768
+    },
+    "high-availability": {
+      "l": 3.6325,
+      "r": 5.3665,
+      "b": 1.8275,
+      "t": 2.0524999999999998
+    },
+    "no-ejection": {
+      "l": -3.6534299999999997,
+      "r": -0.9434499999999997,
+      "b": 0.7015699999999999,
+      "t": 0.93843
+    },
+    "opportunities": {
+      "l": -3.54371,
+      "r": -1.0581099999999997,
+      "b": 0.8483499999999999,
+      "t": 1.03165
+    },
+    "open-condition": {
+      "l": -3.5413499999999996,
+      "r": -1.0619499999999997,
+      "b": 0.44232000000000005,
+      "t": 0.63768
+    },
+    "inhibitor-can-rebind": {
+      "l": -3.15848,
+      "r": -1.4415199999999997,
+      "b": 0.7212999999999999,
+      "t": 0.9187
+    },
+    "average-scope": {
+      "l": -3.2055,
+      "r": -1.3929999999999998,
+      "b": 0.8374999999999999,
+      "t": 1.0625
+    },
+    "average-consequence": {
+      "l": -3.6567499999999997,
+      "r": -0.9507499999999998,
+      "b": 0.42612500000000003,
+      "t": 0.653875
+    }
+  },
+  "invariants": [
+    "At most one molecule at active site across all4321 samples",
+    "All molecule bodies retain unique IDs and colors; same I never converts",
+    "I bound and stationary while higher substrate arrives from30–40",
+    "Stationary waitingS throughout first and second inhibitor departure",
+    "One fixed enzyme and free inhibitor condition; representative molecules are not a finite-box count model",
+    "P glyph replaces matchingS only after bound turnover; three product lineages retained",
+    "All glyph centers match their body; external annotations clear all bodies and external labels sampled against enzyme outline",
+    "No displayed numerical rate, chance, Km or Vmax; final average trend is a sourced qualitative statement, not inferred from shown event count",
+    "Settled67–72 ending"
+  ],
+  "modality": "Native compile/evaluate states and native MathJax contour sweeps, not visual inspection",
+  "visual_status": "uninspected full lesson; proof acceptance does not transfer",
+  "samples_one_second": [
+    {
+      "time": 0,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            4.4,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 1,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            4.4,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 2,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            4.4,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 3,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            4.4,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 4,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            3.2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 5,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 6,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 7,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 8,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 9,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            1.05,
+            0.8500000000000011,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 10,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 11,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 12,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 13,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            1.075,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 14,
+      "bound": [
+        "substrate-product"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 15,
+      "bound": [
+        "substrate-product"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 16,
+      "bound": [
+        "substrate-product"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 17,
+      "bound": [
+        "substrate-product"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 18,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            2.275,
+            -0.225,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 19,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            4.4,
+            -0.45,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 20,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            4.4,
+            -0.45,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 21,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            4.4,
+            -0.45,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 22,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            4.4,
+            -0.45,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 23,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            4.9,
+            -1.3250000000000002,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 24,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.4,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 25,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.4,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.4,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 27,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.4,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 28,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            1.05,
+            1.666550925925925,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.4,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 29,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            1.05,
+            0.03344907407407316,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.4,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 30,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.4,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 31,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.4,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            4,
+            0.85,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            5.4,
+            0.85,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            5.4,
+            -0.35,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 32,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.4,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            4,
+            0.85,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            5.4,
+            0.85,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            5.4,
+            -0.35,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 33,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.4,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            4,
+            0.85,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            5.4,
+            0.85,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            5.4,
+            -0.35,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 34,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            3.777777777777778,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            3.688888888888889,
+            0.8629629629629629,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            5.037037037037037,
+            0.8629629629629629,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            5.037037037037037,
+            -0.36296296296296293,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 35,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            2.6222222222222227,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            3.111111111111111,
+            0.8870370370370371,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4.362962962962963,
+            0.8870370370370371,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4.362962962962963,
+            -0.38703703703703707,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 36,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 37,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 38,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 39,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 40,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 41,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            1.05,
+            0.8499999999999954,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 42,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 43,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 44,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 45,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 46,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            1.075,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 47,
+      "bound": [
+        "substrate-product-2"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 48,
+      "bound": [
+        "substrate-product-2"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 49,
+      "bound": [
+        "substrate-product-2"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 50,
+      "bound": [
+        "substrate-product-2"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 51,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            1.4,
+            -0.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 52,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 53,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 54,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 55,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            1.05,
+            0.8500000000000045,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 56,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 57,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 58,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 59,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 60,
+      "bound": [
+        "inhibitor"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 61,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            1.05,
+            0.8499999999999954,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 62,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2.8,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 63,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 64,
+      "bound": [
+        "substrate-product-3"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 65,
+      "bound": [
+        "substrate-product-3"
+      ],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            0.15,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 66,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            1.4,
+            -0.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 67,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            3.65,
+            -2.05,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 68,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            3.65,
+            -2.05,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 69,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            3.65,
+            -2.05,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 70,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            3.65,
+            -2.05,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 71,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            3.65,
+            -2.05,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 72,
+      "bound": [],
+      "representatives": [
+        {
+          "id": "inhibitor",
+          "position": [
+            2.75,
+            1.7,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product",
+          "position": [
+            5.4,
+            -2.2,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-2",
+          "position": [
+            4.8,
+            -1.6,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-3",
+          "position": [
+            3.65,
+            -2.05,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-4",
+          "position": [
+            4,
+            0.9,
+            0
+          ]
+        },
+        {
+          "id": "substrate-product-5",
+          "position": [
+            4,
+            -0.4,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "encounter_alternatives": {
+    "lowAt25": {
+      "substrateLinks": 1,
+      "inhibitorLinks": 1
+    },
+    "highAt44": {
+      "substrateLinks": 4,
+      "inhibitorLinks": 1
+    },
+    "sameInhibitorLinkGeometry": true,
+    "optionSamples": 1161,
+    "minOptionUnrelatedBodyGap": 0.08238648595974314,
+    "minOptionAnnotationGap": 0.75079,
+    "checks": [
+      "Alternative links exist only while active site is empty",
+      "Every link starts at its corresponding visible molecule edge and ends at same site",
+      "No link crosses an unrelated molecule or any annotation",
+      "Each added S identity receives one additional categorical link; no path width/count is interpreted as odds or rates",
+      "Fixed binding chemistry means constants for each species remain unchanged, not that S and I have equal constants"
+    ]
+  }
+}

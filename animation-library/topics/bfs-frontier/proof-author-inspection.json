@@ -1,0 +1,422 @@
+{
+  "sourcePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/topics/bfs-frontier/proof.js",
+  "sourceSha256": "d386b11848dba5e1d238ab998900acc96205e2ec9f3826fc6d877a62bf435264",
+  "manifestPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/captures.json",
+  "manifestSha256": "e55954ab118dbfc2b4c0c2cd918132bf3f8187b3bd2d06d8f02b9b466b523fcf",
+  "author": "bfs_author_v7",
+  "inspectionDate": "2026-10-10",
+  "imageCount": 16,
+  "modality": "Personal visual inspection of all 16 native JPEG stills with image tool; manifest/AX/source binding independently hashed and checked. No author browser operation or uninterrupted playback.",
+  "images": [
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-0.jpg",
+      "imageSha256": "d7c7a3ab940c946f2db9475f9f41aff021c9bd1cba91102b838431cad19a48cb",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-0.txt",
+      "axSha256": "eeb5beb3623f663a0dd92d148a700eb47398b157d8732dcc3d5544f3844ae9e5",
+      "requestedTime": 0,
+      "actualTime": 0,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG (SOI and SOF inspected)",
+      "sourceLink": "/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js",
+      "personallyViewed": true,
+      "viewMethod": "functions view_image, original supplied bytes; no substitute renderer",
+      "finding": "Empty dark canvas with visible navigation and transport. No inherited graph or annotation is visible; the initial state matches the declared empty entry."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-0.233.jpg",
+      "imageSha256": "c73b062304f5ab6d87bf695910c9ac3fcb55e1037f327c4f62f8c35354669e59",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-0.233.txt",
+      "axSha256": "1ad5e6c9225d0b83089b8e2e8723095087abba5457c46a05e17f6ecc228936d0",
+      "requestedTime": 0.233,
+      "actualTime": 0.2329999953508377,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG (SOI and SOF inspected)",
+      "sourceLink": "/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js",
+      "personallyViewed": true,
+      "viewMethod": "functions view_image, original supplied bytes; no substitute renderer",
+      "finding": "Very faint initial graph during the deliberate fade-in. S and the zero-edge label are just beginning to emerge. This is a transition witness, not a reading hold; controls remain distinct."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-0.65.jpg",
+      "imageSha256": "ccb521724b883b75e47742e746d685780c419892663b427089b8d41e223efd0b",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-0.65.txt",
+      "axSha256": "0f415d0f92284188ac13fa703ceac36e2cd37a7f5a6b5957388668395287ba79",
+      "requestedTime": 0.65,
+      "actualTime": 0.6499999761581421,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG (SOI and SOF inspected)",
+      "sourceLink": "/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js",
+      "personallyViewed": true,
+      "viewMethod": "functions view_image, original supplied bytes; no substitute renderer",
+      "finding": "All six nodes and seven undirected scaffold edges are readable; two orange offers leave the same S toward a and b. S has one blue seen ring. Zero-edge label is local to S. No duplicate vertices."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-1.3.jpg",
+      "imageSha256": "7e65820341b3e66f7bf9ad64f86bd4e5124e0eecf29484489c9f0ed7b65e2d3c",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-1.3.txt",
+      "axSha256": "adf37714271abebfc5546e7087df52a80bd57c083d6c065dbad16bfd12498de3",
+      "requestedTime": 1.3,
+      "actualTime": 1.2999999523162842,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG (SOI and SOF inspected)",
+      "sourceLink": "/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js",
+      "personallyViewed": true,
+      "viewMethod": "functions view_image, original supplied bytes; no substitute renderer",
+      "finding": "a and b have blue seen rings and violet frontier rings. One violet bracket groups that pair. Blue arrows run backward from a and b toward S. The bracket crosses the parent strokes, but its thin violet vertical route and endpoint hooks distinguish grouping from the blue parent arrows; no glyph is crossed."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-2.jpg",
+      "imageSha256": "6b7fa62ec42166e1318cae5f3592371d056a3d8ad7287b3e4b4b0db2fb4b95d2",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-2.txt",
+      "axSha256": "589b11de68e1a4a208ba9cee6babfa87e29c876477ec2b0d43340f0e0e071356",
+      "requestedTime": 2,
+      "actualTime": 2,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG (SOI and SOF inspected)",
+      "sourceLink": "/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js",
+      "personallyViewed": true,
+      "viewMethod": "functions view_image, original supplied bytes; no substitute renderer",
+      "finding": "Orange offer sits midway on a-c while the same a,b violet frontier remains. c is still gray. Existing a-to-S and b-to-S parent arrows remain visible. This establishes the particular current frontier used for expansion."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-2.35.jpg",
+      "imageSha256": "d2b8337998467e46924f142b513029687c04d61d2db104faba34c98d9a6b863c",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-2.35.txt",
+      "axSha256": "e40f2eae001605982897e242c8c397e15d15a07e51b73d44516869625797a08b",
+      "requestedTime": 2.35,
+      "actualTime": 2.3499999046325684,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG (SOI and SOF inspected)",
+      "sourceLink": "/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js",
+      "personallyViewed": true,
+      "viewMethod": "functions view_image, original supplied bytes; no substitute renderer",
+      "finding": "c has gained one blue ring and a blue arrow pointing to a. parent(c)=a sits directly above c, below the two-edge column label. The expressions are separate and readable. t remains gray and has no parent arrow yet."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-2.5.jpg",
+      "imageSha256": "66a3d337e8b2b4eceacd9b1aef3bd6846442e1f18a4e72fea36472098c5b8dc0",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-2.5.txt",
+      "axSha256": "0f60c26c776d1a31781abeb01be3b71e42704f46509b8c2ea9e042954df32394",
+      "requestedTime": 2.5,
+      "actualTime": 2.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG (SOI and SOF inspected)",
+      "sourceLink": "/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js",
+      "personallyViewed": true,
+      "viewMethod": "functions view_image, original supplied bytes; no substitute renderer",
+      "finding": "Settled c discovery repeats the same single c, parent a and persistent a,b frontier. The parent expression and two-edge label remain distinct. The two-edge heading labels the new column while t is still visibly unseen; the full lesson should teach the ring/status convention before relying on this distinction."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-3.jpg",
+      "imageSha256": "cecbe286de12a3d481bc672d3ceb7b12538505d23c83d4209d9395437b8b4cb3",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-3.txt",
+      "axSha256": "216bf1dbca6bfbbb74df6bc9aea6343036874c6d708566a842626e513c4f183c",
+      "requestedTime": 3,
+      "actualTime": 3,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG (SOI and SOF inspected)",
+      "sourceLink": "/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js",
+      "personallyViewed": true,
+      "viewMethod": "functions view_image, original supplied bytes; no substitute renderer",
+      "finding": "The orange duplicate offer is partway along b-c. c and its original c-to-a arrow remain unchanged. The diagonal offer route is visibly an existing undirected edge, and the parent expression still names a."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-3.6.jpg",
+      "imageSha256": "92095788dfc2c9bd3f5d4d02800ca36494c7f35eef8f4b83e39f199e2b5a0e56",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-3.6.txt",
+      "axSha256": "50a4e38641198e84331e8eaddbf0237b632a76efe06db84c89332c727d7bfc48",
+      "requestedTime": 3.6,
+      "actualTime": 3.5999999046325684,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG (SOI and SOF inspected)",
+      "sourceLink": "/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js",
+      "personallyViewed": true,
+      "viewMethod": "functions view_image, original supplied bytes; no substitute renderer",
+      "finding": "Duplicate rejected by an orange cross outside c on the b-c approach. There is exactly one c. The orange seen: keep parent annotation has a thin leader ending at c above-right, with no competing target. Blue parent(c)=a and orange rejection text are co-visible but describe the same c state/operation; the blue c-to-a arrow remains. No glyph collision."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-4.25.jpg",
+      "imageSha256": "babbc65dc87e2a57bdc1ecd2c716308a0f97d66637ee75adcccc0050b73c08ae",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-4.25.txt",
+      "axSha256": "c7f093ab2993b6ce22eb8dc1081bd4f5ce8705d372b96d86d82b2154fc32a97d",
+      "requestedTime": 4.25,
+      "actualTime": 4.25,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG (SOI and SOF inspected)",
+      "sourceLink": "/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js",
+      "personallyViewed": true,
+      "viewMethod": "functions view_image, original supplied bytes; no substitute renderer",
+      "finding": "The entire duplicate note, cross and leader are gone. A new orange offer is on b-t, while a,b remain the violet frontier. c retains parent a. Outgoing and incoming operation ownership is clean in this sampled state."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-4.8.jpg",
+      "imageSha256": "0fed598ffa5b71b0dff0aae28261a0ef16cd989c825ee8a12284809ba5fc731e",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-4.8.txt",
+      "axSha256": "0e80e33523929852780580b85c46892b871730c9f6cca076181f309ca46a1ad7",
+      "requestedTime": 4.8,
+      "actualTime": 4.800000190734863,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG (SOI and SOF inspected)",
+      "sourceLink": "/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js",
+      "personallyViewed": true,
+      "viewMethod": "functions view_image, original supplied bytes; no substitute renderer",
+      "finding": "t has gained a blue ring and its blue parent arrow points to b. parent(t)=b is local below t. Frontier bracket/rings have cleared. The c parent and t parent expressions remain separately owned, and d remains gray."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-5.35.jpg",
+      "imageSha256": "74b7cea14b8f34eacd10fa7e391eade60adc6df6dc27b3e9018ad9cf2c965cc5",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-5.35.txt",
+      "axSha256": "bb7da87b2f27725bbcb060d724738cb9cd2e21d5e8415f4c7419b01898531913",
+      "requestedTime": 5.35,
+      "actualTime": 5.349999904632568,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG (SOI and SOF inspected)",
+      "sourceLink": "/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js",
+      "personallyViewed": true,
+      "viewMethod": "functions view_image, original supplied bytes; no substitute renderer",
+      "finding": "Teal trace covers the right half of the existing t-b edge, growing backward from t; blue parent arrow still points to b. The teal ring belongs only to t so far. There is no shortcut or extra graph edge."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-6.05.jpg",
+      "imageSha256": "44e8d08297c8f18e53b94b2ac2175a5c55459cd22f2284cfdd28e5852de40ef9",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-6.05.txt",
+      "axSha256": "f4d4ed8039aefe268469d401283d5502b4f20d34785e8267158124d48e5aae7f",
+      "requestedTime": 6.05,
+      "actualTime": 6.050000190734863,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG (SOI and SOF inspected)",
+      "sourceLink": "/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js",
+      "personallyViewed": true,
+      "viewMethod": "functions view_image, original supplied bytes; no substitute renderer",
+      "finding": "t-b is fully teal and b-S is partly teal, with b and t circled. The uncovered blue portion still points toward S. The sample shows retained-link traversal rather than an unrelated highlighted path. Parent labels remain intact."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-8.jpg",
+      "imageSha256": "3f2d47c9e439f36c434666a82f4aed1460ef4fa9c3ee31849c009e20c285a321",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/canonical-8.txt",
+      "axSha256": "7a9113af6f0c4e62d3673d02e0a34ae23ba6a05b6c653e6b825fa4910c151181",
+      "requestedTime": 8,
+      "actualTime": 8,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG (SOI and SOF inspected)",
+      "sourceLink": "/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js",
+      "personallyViewed": true,
+      "viewMethod": "functions view_image, original supplied bytes; no substitute renderer",
+      "finding": "Completed teal path joins S,b,t and the three matching teal rings. The local expression S → b → t: 2 edges agrees with the two segments and sits below that route, clear of parent(t)=b and transport. c remains once with parent a, while d remains gray. The graph is the principal construction; no recap card replaces it."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/tall-3.6.jpg",
+      "imageSha256": "e3e39bf0ccdd5a81d6f627558a5ae4afafc01259ee27ab61923ed9880b75550b",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/tall-3.6.txt",
+      "axSha256": "8313ef022a87635a3d84de0d34f72423058615ee72b5f11c623a24af64e1e8cd",
+      "requestedTime": 3.6,
+      "actualTime": 3.5999999046325684,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "actualDimensions": [
+        1530,
+        1039
+      ],
+      "actualEncoding": "JPEG (SOI and SOF inspected)",
+      "sourceLink": "/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js",
+      "personallyViewed": true,
+      "viewMethod": "functions view_image, original supplied bytes; no substitute renderer",
+      "finding": "Uniformly fitted canonical stage with black top/bottom margins. Graph, world labels, rejection cross and c leader preserve their relationships. The co-visible blue parent and orange rejection remain clear. Navigation and transport are visible and separate; no crop or aspect distortion is visible."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/tall-8.jpg",
+      "imageSha256": "977f429735d1d6011124ecc9d5b58d16b3d5f464bdd5bbdf1f3c4fb6a1facde4",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/proof-d386b11848db/tall-8.txt",
+      "axSha256": "ced6f5413034d26ff3af98474ed7bed57e862d8e8c31866ee8e963501f00baa4",
+      "requestedTime": 8,
+      "actualTime": 8,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "actualDimensions": [
+        1530,
+        1039
+      ],
+      "actualEncoding": "JPEG (SOI and SOF inspected)",
+      "sourceLink": "/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js",
+      "personallyViewed": true,
+      "viewMethod": "functions view_image, original supplied bytes; no substitute renderer",
+      "finding": "Uniform tall-host fit retains all six nodes, the two teal route segments, local route expression, both parent labels and controls. The result stays clear above the seeker. Letterboxing is visible; this is not evidence of browser fullscreen."
+    }
+  ],
+  "combinedAssessment": {
+    "materialVisualDefectsObserved": [],
+    "identity": "All sampled appearances preserve six graph identities and the chosen parent for c. Duplicate cross and leader stay outside the c glyph and belong to its rejected incoming offer.",
+    "finiteRelation": "The blue c→a arrow remains while the b→c offer is rejected; the trace is on retained t→b and b→S links. Two-edge final expression agrees with the depicted segments.",
+    "annotationOwnership": "The c parent equation and duplicate instruction are related co-visible annotations, not competing current operations. The duplicate cue is absent before the b-t offer sample. No internal glyph morph layers occur in this source.",
+    "referenceStyle": "The large persistent graph and local parent expressions carry the explanation. It transfers stable color/object relationships and a visible operation from the approved component baseline. No arbitrary axes or formula-replacement chart template. The small unweighted-graph cue is low-contrast supporting context, not the main inference.",
+    "controls": "All sampled labels and geometry remain outside native navigation/transport at both sizes. Tall images show uniform letterboxed fitting; fullscreen not verified.",
+    "reasoningLimit": "The eight-second proof gives the local frontier/duplicate/parent operation and shorter-layer context. It is not a complete lesson on why exhaustion guarantees minimality; that must be developed explicitly in the full lesson after the independent proof gate."
+  },
+  "uncovered": {
+    "canonicalIntervals": [
+      [
+        0,
+        0.233
+      ],
+      [
+        0.233,
+        0.65
+      ],
+      [
+        0.65,
+        1.3
+      ],
+      [
+        1.3,
+        2
+      ],
+      [
+        2,
+        2.35
+      ],
+      [
+        2.35,
+        2.5
+      ],
+      [
+        2.5,
+        3
+      ],
+      [
+        3,
+        3.6
+      ],
+      [
+        3.6,
+        4.25
+      ],
+      [
+        4.25,
+        4.8
+      ],
+      [
+        4.8,
+        5.35
+      ],
+      [
+        5.35,
+        6.05
+      ],
+      [
+        6.05,
+        8
+      ]
+    ],
+    "tallCoverage": "Only3.6 and8; all other times uninspected in tall host.",
+    "limitations": [
+      "Stills do not certify continuous movement, subjective pacing, end-hold duration, play/pause behavior or backward/forward seeking.",
+      "No screenshot exactly at3.9 transition; source/native checks establish removal ordering, but this is not direct visual evidence for every intermediate instant.",
+      "Native finite-geometry verification is separate from this visual inspection.",
+      "No desired parent verdict supplied; this receipt does not replace independent four-part gate."
+    ]
+  },
+  "sourceEditedAfterInspection": false,
+  "next": "Yield with source preserved; full expansion remains gated."
+}

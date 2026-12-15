@@ -1,0 +1,149 @@
+{
+  "originalSourceSha256": "aa8f99c09f744c5a9226ba76fbc828787299c2ac83b9eac64c8a221cdf95e8ac",
+  "repairedSourceSha256": "4dead36eb4c8d74e61954171049814f9d94211ecd9f331eef6e03a4caa823d54",
+  "allowedDifferences": [
+    {
+      "id": "alternate-count-1",
+      "field": "geometry.tex"
+    },
+    {
+      "id": "alternate-count-2",
+      "field": "geometry.tex"
+    },
+    {
+      "id": "alternate-count-3",
+      "field": "geometry.tex"
+    },
+    {
+      "id": "alternate-count-4",
+      "field": "geometry.tex"
+    }
+  ],
+  "actualChanges": [
+    {
+      "line": 70,
+      "before": " trace('alternate-S-a','S','a',C.offer,1.5);lab('alternate-count-1','1',[-3.6,1.25],C.offer,.28);",
+      "after": " trace('alternate-S-a','S','a',C.offer,1.5);lab('alternate-count-1',String.raw`\\text{step }1`,[-3.6,1.25],C.offer,.28);"
+    },
+    {
+      "line": 71,
+      "before": " at(62);trace('alternate-a-c','a','c',C.offer,1.5);lab('alternate-count-2','2',[-.6,1.99],C.offer,.28);",
+      "after": " at(62);trace('alternate-a-c','a','c',C.offer,1.5);lab('alternate-count-2',String.raw`\\text{step }2`,[-.6,1.99],C.offer,.28);"
+    },
+    {
+      "line": 72,
+      "before": " at(64);trace('alternate-c-d','c','d',C.offer,1.5);lab('alternate-count-3','3',[3.1,1.35],C.offer,.28);",
+      "after": " at(64);trace('alternate-c-d','c','d',C.offer,1.5);lab('alternate-count-3',String.raw`\\text{step }3`,[3.1,1.35],C.offer,.28);"
+    },
+    {
+      "line": 73,
+      "before": " at(66);trace('alternate-d-t','d','t',C.offer,1.5);lab('alternate-count-4','4',[3.1,-1.15],C.offer,.28);",
+      "after": " at(66);trace('alternate-d-t','d','t',C.offer,1.5);lab('alternate-count-4',String.raw`\\text{step }4`,[3.1,-1.15],C.offer,.28);"
+    }
+  ],
+  "compiledEquivalence": "exact deep equality after excluding only geometry.tex of the four labels; even positions unchanged",
+  "executedEquivalence": {
+    "samples": 9361,
+    "domain": [
+      0,
+      78
+    ],
+    "sampling": "120Hz plus every lifecycle boundary",
+    "allOtherFrameFieldsEqual": true,
+    "oldNormalizedFrameDigest": "6e8149e5889c0ff965ff771aee0e068094fe06c712fdd7e5f24f849949541698",
+    "newNormalizedFrameDigest": "6e8149e5889c0ff965ff771aee0e068094fe06c712fdd7e5f24f849949541698"
+  },
+  "affectedGlyphChecks": {
+    "samples": 1981,
+    "domain": [
+      61.5,
+      78
+    ],
+    "sampling": "120Hz",
+    "labelBounds": [
+      {
+        "id": "alternate-count-1",
+        "tex": "\\text{step }1",
+        "position": [
+          -3.6,
+          1.25,
+          0
+        ],
+        "bounds": [
+          -3.94538,
+          1.1296,
+          -3.26582,
+          1.3704
+        ]
+      },
+      {
+        "id": "alternate-count-2",
+        "tex": "\\text{step }2",
+        "position": [
+          -0.6,
+          1.99,
+          0
+        ],
+        "bounds": [
+          -0.94538,
+          1.8696,
+          -0.25965999999999995,
+          2.1104
+        ]
+      },
+      {
+        "id": "alternate-count-3",
+        "tex": "\\text{step }3",
+        "position": [
+          3.1,
+          1.35,
+          0
+        ],
+        "bounds": [
+          2.75462,
+          1.22974,
+          3.44258,
+          1.4702600000000001
+        ]
+      },
+      {
+        "id": "alternate-count-4",
+        "tex": "\\text{step }4",
+        "position": [
+          3.1,
+          -1.15,
+          0
+        ],
+        "bounds": [
+          2.75462,
+          -1.2719399999999998,
+          3.4465000000000003,
+          -1.02806
+        ]
+      }
+    ],
+    "closestGlyphApproach": {
+      "time": 67.5,
+      "a": "alternate-count-4",
+      "b": "parent-d-text",
+      "distance": 0.19161574824632757,
+      "pixels": 17.245417342169482
+    },
+    "closestGlyphStrokeApproach": {
+      "time": 61.5,
+      "label": "alternate-count-1",
+      "stroke": "alternate-S-a",
+      "distance": 0.05916311645507813,
+      "pixels": 5.324680480957031
+    },
+    "collisions": []
+  },
+  "provenance": {
+    "issue": "author-full-01",
+    "firstDiscovery": "author native current-source inspection",
+    "parentRole": "confirmed after the author's cue, having initially underweighted the ambiguity; authorized the narrow repair; not independent discovery",
+    "repairExecutor": "same BFS author",
+    "publishedCorrectiveCycle": 1
+  },
+  "limits": "Executed equivalence and glyph geometry are not visual acceptance; repaired source awaits fresh native images."
+}

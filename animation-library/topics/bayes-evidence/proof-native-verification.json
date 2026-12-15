@@ -1,0 +1,52 @@
+{
+  "topic": "bayes-evidence",
+  "candidate": "proof",
+  "sourceSha256": "7297661170bbdc631796e629c63a70efb89fd0deb094ca88a5893dbcff3836b2",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\bayes-evidence\\candidates\\proof-7297661170bb.js",
+  "skillVersion": "v1",
+  "skillHashes": {
+    "ani1": "314f6db06660330480f73eeea0846193ba0160dd082f6440d0070e7abd3c114e",
+    "orch1": "9040ac36fadcea8cbccec5865722c5fe9df9bb25012f19cc03a10859e87427a2"
+  },
+  "nativeDuration": 8,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 105,
+      "stateSha256": "e7fda40a9bcecededdd84bdd62e6bebfccfba644a4526390991599a85bc53da4"
+    },
+    {
+      "time": 0.25,
+      "objects": 105,
+      "stateSha256": "e7fda40a9bcecededdd84bdd62e6bebfccfba644a4526390991599a85bc53da4"
+    },
+    {
+      "time": 2,
+      "objects": 122,
+      "stateSha256": "c55a6110fe02f57761f43e625d0d7a5527d4717a904c89b23ed9a85e108e5535"
+    },
+    {
+      "time": 4,
+      "objects": 126,
+      "stateSha256": "82c499c96da67a1fc3f4d22f633382d88a86db6d542a9d6ef17e8defef4004a9"
+    },
+    {
+      "time": 6,
+      "objects": 131,
+      "stateSha256": "76cd977840571bca6ad7999fdc4a78889ab478f2f4c7e3b05b2d5d62745cb47f"
+    },
+    {
+      "time": 8,
+      "objects": 131,
+      "stateSha256": "76cd977840571bca6ad7999fdc4a78889ab478f2f4c7e3b05b2d5d62745cb47f"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

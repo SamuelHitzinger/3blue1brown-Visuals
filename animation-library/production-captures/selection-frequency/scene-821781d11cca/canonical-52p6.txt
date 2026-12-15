@@ -1,0 +1,20 @@
+Browser tab: 6, Title: "Unequal contributions change frequency · Animation library", URL: "http://127.0.0.1:5175/?topic=selection-frequency".
+0 AXWebArea Unequal contributions change frequency · Animation library, URL: 127.0.0.1:5175/?topic=selection-frequency
+	1 container Unequal contributions change frequency animation player
+		2 AXWebArea Unequal contributions change frequency · Animation library, URL: 127.0.0.1:5175/?topic=selection-frequency&embedded=1
+			3 container viewer
+				4 image Description: Unequal contributions change frequency, ID: canvas
+				5 container viewer-nav
+					6 link Description: Library, Value: 127.0.0.1:5175/
+					7 text Unequal contributions change frequency
+					8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/selection-frequency/candidates/scene-821781d11cca.js, ID: source-link
+					9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/selection-frequency/scene-review-request.json, ID: review-link
+				10 container
+					11 button Description: Play, ID: play
+					12 text Animation progress
+					13 slider (settable, float) Description: Animation progress, Value: 52.599998474121094, Details: 52.6, ID: scrubber
+					17 text 0:52 / 1:22
+					15 button Description: Fullscreen, ID: fullscreen
+				16 container Scene controls
+
+The focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 52.599998474121094, Details: 52.6, ID: scrubber

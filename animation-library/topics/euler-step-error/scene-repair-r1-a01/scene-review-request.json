@@ -1,0 +1,151 @@
+{
+  "source": "scene.js",
+  "source_sha256": "6326c309ed588d0803f97f71addb487151609e9e3f736f9e9f6c3d69ab054dfc",
+  "duration": 76.00000000000003,
+  "status": "awaiting live review",
+  "setup": [
+    0,
+    2,
+    4,
+    7,
+    10
+  ],
+  "hardestInterior": [
+    13,
+    16,
+    19.5,
+    30.75,
+    35.5,
+    41,
+    43,
+    45.5,
+    57.5,
+    64,
+    71
+  ],
+  "result": [
+    27,
+    48,
+    52,
+    61,
+    67,
+    74,
+    76
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "controls": {
+    "navigation": [
+      0,
+      44
+    ],
+    "transport": [
+      640,
+      720
+    ]
+  },
+  "closestGlyphStrokeApproaches": [
+    {
+      "label": "x-value-0.75",
+      "object": "x-tick-0.75",
+      "gap": 12.024000000000024,
+      "time": 32.11666666666667
+    },
+    {
+      "label": "x-value-0",
+      "object": "x-tick-0",
+      "gap": 12.144000000000029,
+      "time": 0.21666666666666667
+    },
+    {
+      "label": "x-value-0.25",
+      "object": "x-tick-0.25",
+      "gap": 12.144000000000029,
+      "time": 0.21666666666666667
+    },
+    {
+      "label": "x-value-0.5",
+      "object": "x-tick-0.5",
+      "gap": 12.144000000000029,
+      "time": 0.21666666666666667
+    },
+    {
+      "label": "x-value-1",
+      "object": "x-tick-1",
+      "gap": 12.408000000000039,
+      "time": 32.11666666666667
+    },
+    {
+      "label": "fourth-h",
+      "object": "coarse-second",
+      "gap": 14.479978203348027,
+      "time": 44.416666666666664
+    },
+    {
+      "label": "y-name",
+      "object": "y-axis",
+      "gap": 17.62300000000001,
+      "time": 0.23333333333333334
+    },
+    {
+      "label": "first-h",
+      "object": "coarse-run",
+      "gap": 19.012000000000036,
+      "time": 12.283333333333333
+    },
+    {
+      "label": "y-value-1.25",
+      "object": "y-tick-1.25",
+      "gap": 19.125999999999998,
+      "time": 0.21666666666666667
+    },
+    {
+      "label": "y-value-1.75",
+      "object": "y-tick-1.75",
+      "gap": 19.125999999999998,
+      "time": 0.21666666666666667
+    }
+  ],
+  "nativeRelations": [
+    "same origin and existing approximate points remain continuous through reframe",
+    "each finite Euler segment has its own approximate-anchor slope",
+    "growing run/rise components meet the moving endpoint",
+    "step counts2 and4 end at the same x1",
+    "original exp(x) path vertices checked independently",
+    "restarted exact curve starts at(.5,1.5), distinct from original exp(.5)",
+    "local and global brackets span their stated native endpoint ordinates",
+    "fine endpoint hidden while local exact endpoint is nearby; local leader gone before full global bracket enters"
+  ],
+  "competingReferents": [
+    {
+      "time": 52,
+      "group": "exact/fine/coarse endpoint labels",
+      "rule": "separate colored leader lanes; fine global gap lies strictly above fine leader; inspect actual grouping without leaders too"
+    },
+    {
+      "time": 61,
+      "group": "local endpoint / original exact endpoint / coarse endpoint",
+      "rule": "violet restart equation and anchor identify its own IVP; fine point/value hidden because native vertical separation from restart is only7.60px"
+    },
+    {
+      "time": 67,
+      "group": "coarse accumulated error",
+      "rule": "violet local value and endpoint leader hidden before taller bracket; compare original blue solution to same orange Euler endpoint"
+    }
+  ],
+  "request": "Publish immutable full-scene source and supply source-bound native JPEG witnesses with actual AX times, including construction interiors, reframing, exact restart, local/global switch, final and tall aspect. Author must view every supplied image; four independent full-scene gates remain required.",
+  "topic": "euler-step-error",
+  "candidate": "scene",
+  "skillVersion": "v6",
+  "sourceSha256": "6326c309ed588d0803f97f71addb487151609e9e3f736f9e9f6c3d69ab054dfc",
+  "url": "http://127.0.0.1:5175/?topic=euler-step-error",
+  "independentReviewer": "/root"
+}

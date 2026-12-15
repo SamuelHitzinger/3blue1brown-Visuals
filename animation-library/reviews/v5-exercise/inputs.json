@@ -1,0 +1,27 @@
+{
+  "caseA": {
+    "image": "case-a.jpg",
+    "time": 67.5,
+    "context": "Area expression changing from numeric product to determinant magnitude. Geometry has already settled. Native inter-element bounds passed."
+  },
+  "caseB": {
+    "images": [
+      "case-b1.jpg",
+      "case-b2.jpg",
+      "case-b3.jpg",
+      "case-b4.jpg"
+    ],
+    "times": [
+      67.2,
+      67.5,
+      67.8,
+      68
+    ],
+    "context": "Same intended area-expression change; these are ordered stills, not playback."
+  },
+  "caseC": {
+    "image": "case-c.jpg",
+    "time": 14,
+    "context": "Finite pulse is halfway through reflection about tau=0. A tag identifies original u=.5. Original h(u) is retained."
+  }
+}

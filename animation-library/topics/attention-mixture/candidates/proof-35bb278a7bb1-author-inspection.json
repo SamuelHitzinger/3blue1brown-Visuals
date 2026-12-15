@@ -1,0 +1,197 @@
+{
+  "remainingObservations": [
+    {
+      "times": [
+        2.3,
+        2.8,
+        3.442
+      ],
+      "severity": "minor",
+      "object": "violet-coefficient-leader",
+      "finding": "The initial leader detour is long and passes around the teal coefficient area. Its thin weight, violet color and actual endpoint preserve traceability; no glyph crossing was observed."
+    },
+    {
+      "severity": "minor",
+      "object": "value-label-1",
+      "finding": "Original teal label remains farther above the tip than ideal; isolated long teal vector and stable color retain association. No further change made."
+    }
+  ],
+  "author": "/root/animation_library_orchestrator/attention_author_v3",
+  "limits": [
+    "No author playback or temporal pacing claim.",
+    "Stills do not cover every instant.",
+    "Tall manifest provides requested endpoint7.8 but no separate actual slider readout; no precision invented.",
+    "Independent four-part gate remains outstanding.",
+    "Full lesson remains gated."
+  ],
+  "modality": "Eleven native stills individually viewed with view_image. No playback observed by author.",
+  "resolvedFindings": [
+    {
+      "discovery": "Author-originated source concern confirmed by r0 images; repaired before independent gate. Parent capture assistance is not acceptance.",
+      "id": "AM-PROOF-LABEL-01",
+      "priorSource": "84d5129192df59d99b0f020a49741e4c8c907b104d2c625ceadacd23a720cdf7",
+      "resolution": "Thin violet leader and midpoint anchor make the coefficient-to-vector association traceable. Current-source views at2.3,2.8,3.442,3.725,4.5,5.2,7.8 and tall7.8 inspected."
+    }
+  ],
+  "sourceSha256": "35bb278a7bb14f55d7d139452b39aede4cf31fd5711ddc17cf385505b3ba6cc8",
+  "source": "animation-library/topics/attention-mixture/proof.js",
+  "priorReceipt": "proof-author-inspection-r0.md/json",
+  "candidate": "animation-library/topics/attention-mixture/candidates/proof-35bb278a7bb1.js",
+  "status": "All eleven current-source stills inspected; no unresolved material author finding; ready for independent gate",
+  "captures": [
+    {
+      "viewed": true,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/0.600-1280x720.png",
+      "captureNote": null,
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 0.6000000238418579,
+      "finding": "Setup unchanged and readable; original vectors/colors and exact normalized fractions clear.",
+      "requestedTime": 0.6,
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "viewed": true,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/1.300-1280x720.png",
+      "captureNote": null,
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 1.2999999523162842,
+      "finding": "Scale action begins with persistent identity labels; no leader yet, as intended.",
+      "requestedTime": 1.3,
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "viewed": true,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/1.800-1280x720.png",
+      "captureNote": null,
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 1.7999999523162842,
+      "finding": "Scaling interior unchanged; no glyph interference; original copies remain visible.",
+      "requestedTime": 1.8,
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "viewed": true,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/2.300-1280x720.png",
+      "captureNote": null,
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 2.299999952316284,
+      "finding": "New leader visible on scaled violet midpoint, routed above its coefficient and around teal coefficient; glyphs remain clear.",
+      "requestedTime": 2.3,
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "viewed": true,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/2.800-1280x720.png",
+      "captureNote": null,
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 2.799999952316284,
+      "finding": "Leader connects violet coefficient to violet vector; initial long detour is visible but traceable.",
+      "requestedTime": 2.8,
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "viewed": true,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/3.442-1280x720.png",
+      "captureNote": null,
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 3.441999912261963,
+      "finding": "Closest leader/teal-label passage remains separated. Leader is visually lighter than value vectors and its violet endpoint remains on the violet segment.",
+      "requestedTime": 3.442,
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "viewed": true,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/3.725-1280x720.png",
+      "captureNote": null,
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 3.7249999046325684,
+      "finding": "Leader follows moving violet midpoint; no glyph collision seen. Chain pieces retain their directions and identities.",
+      "requestedTime": 3.725,
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "viewed": true,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/4.500-1280x720.png",
+      "captureNote": null,
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 4.5,
+      "finding": "Settled teal-violet-orange head-to-tail incidence is visible. Shortened leader gives explicit violet association without passing through coefficient glyphs.",
+      "requestedTime": 4.5,
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "viewed": true,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/5.200-1280x720.png",
+      "captureNote": null,
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 5.199999809265137,
+      "finding": "White output meets final orange tip; leader supplies the formerly missing violet label connection.",
+      "requestedTime": 5.2,
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "viewed": true,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/7.800-1280x720.png",
+      "captureNote": null,
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 7.800000190734863,
+      "finding": "Final chain, original vectors, normalized weights, output and leader remain readable with controls.",
+      "requestedTime": 7.8,
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "viewed": true,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/7.800-1530x1039.png",
+      "captureNote": "Tall endpoint from independent tab4; production tab6 retained1280x720.",
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": null,
+      "finding": "Tall fitted stage preserves geometry and labels together; leader still reaches violet segment; controls and content have clear separation.",
+      "requestedTime": 7.8,
+      "viewport": [
+        1530,
+        1039
+      ]
+    }
+  ],
+  "verifiedFromStills": [
+    "Retained original and scaled-copy identities remain visible.",
+    "Head-to-tail order1,3,2 has actual touching endpoints.",
+    "Output reaches final chain endpoint from its origin.",
+    "Violet leader meets its current segment throughout supplied leader-active samples.",
+    "Displayed labels and normalized fractions remain legible.",
+    "No new glyph/stroke overlap seen.",
+    "Canonical and tall stage fit preserve labels and geometry with controls clear."
+  ],
+  "captureManifest": "animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/capture-manifest.json",
+  "sourceEditedDuringInspection": false
+}

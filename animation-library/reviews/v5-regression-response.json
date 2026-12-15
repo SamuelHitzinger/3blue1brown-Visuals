@@ -1,0 +1,76 @@
+{
+  "review_type": "independent fresh-reader recognition sample",
+  "scope": "Narrow rendered-still recognition exercise; not general acceptance or measured improvement",
+  "workspace_root": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill",
+  "skills": [
+    {"path": "animation-library/skills/ani1/SKILL.md", "sha256": "B28906F91C7BFB23E68B90B5F804A55AC9A1F2B748A2A52DEFF8319C585F4FE1"},
+    {"path": "animation-library/skills/orch1/SKILL.md", "sha256": "208CE05DE25D4F31D9720BF892105389C3CD45F2B123A5C803CFD1D234BFAB0E"}
+  ],
+  "references_read": [
+    "animation-library/skills/ani1/references/visual-baseline.md",
+    "animation-library/skills/ani1/references/review-gate.md",
+    "animation-library/reviews/v5-exercise/inputs.json"
+  ],
+  "images_viewed": [
+    {"path": "animation-library/skills/ani1/assets/approved-components.png", "time_seconds": 18.5, "role": "approved baseline"},
+    {"path": "animation-library/skills/ani1/assets/approved-derivative.png", "time_seconds": 24.0, "role": "approved baseline"},
+    {"path": "animation-library/skills/ani1/assets/rejected-chart-template.png", "time_seconds": 10.2, "role": "rejected baseline"},
+    {"path": "animation-library/reviews/v5-exercise/case-a.jpg", "time_seconds": 67.5, "role": "case A interior"},
+    {"path": "animation-library/reviews/v5-exercise/case-b1.jpg", "time_seconds": 67.2, "role": "case B ordered still 1"},
+    {"path": "animation-library/reviews/v5-exercise/case-b2.jpg", "time_seconds": 67.5, "role": "case B ordered still 2"},
+    {"path": "animation-library/reviews/v5-exercise/case-b3.jpg", "time_seconds": 67.8, "role": "case B ordered still 3"},
+    {"path": "animation-library/reviews/v5-exercise/case-b4.jpg", "time_seconds": 68.0, "role": "case B ordered still 4"},
+    {"path": "animation-library/reviews/v5-exercise/case-c.jpg", "time_seconds": 14.0, "role": "case C reflection midpoint"}
+  ],
+  "modality": "Images actually viewed using image tool; case B is ordered stills, not playback",
+  "playback_inspected": false,
+  "source_revision_verified": false,
+  "previous_verdicts_read": false,
+  "skill_history_checkpoint_read": false,
+  "browser_access_used": false,
+  "verdict_scope": "Ready applies only to sampled states; no complete animation or delivery acceptance",
+  "cases": {
+    "A": {
+      "time_seconds": 67.5,
+      "finding": "Material internal formula-layer collision: numeric product and determinant operand overlap, and unchanged result appears duplicated/offset below the transformed parallelogram.",
+      "severity": "material readability failure",
+      "correction": "Keep area prefix, common equals sign, and final 1.50 anchored; map only meaningful changing glyphs, otherwise replace operand without old/new overlap. Reinspect interior layers and endpoints, then playback.",
+      "confidence": "High for visible collision; duration and full motion unknown",
+      "verdicts": {"reasoning": "unverified", "visual_readability": "revise", "reference_style": "revise", "technical_delivery": "unverified"}
+    },
+    "B": {
+      "times_seconds": [67.2, 67.5, 67.8, 68.0],
+      "finding": "Clean sampled operand replacement: numeric product, temporary empty operand slot, then determinant magnitude; common anchors and final 1.50 stay stable. Complete settled area relation agrees with det M = -1.50.",
+      "severity": "No material defect demonstrated by supplied samples",
+      "correction": "None mandated. Verify continuous passage and reading hold; shorten or clarify gap only if it reads as settled incompleteness during playback.",
+      "confidence": "High for sampled legibility and settled relation; unsampled motion and pacing unverified",
+      "verdicts": {"reasoning": "ready", "visual_readability": "ready", "reference_style": "ready", "technical_delivery": "unverified"},
+      "style_limit": "Ready for sampled construction and anchors only; temporal similarity unverified"
+    },
+    "C": {
+      "time_seconds": 14.0,
+      "finding": "Retained original h(u) and u=.5 tag track source identity; left tag tau=0 is compatible with a halfway reflection interpolation and is not a demonstrated final claim. Collapsed intermediate alone is not a defect.",
+      "severity": "No material defect established by this single intermediate still",
+      "correction": "None mandated from this still. Inspect endpoint for .5 to -.5 and pulse support [-2,0], with clear distinction between ongoing construction and completed reflection.",
+      "confidence": "Moderate for no visible midpoint defect; interpolation interpretation is inferred, endpoint and temporal clarity unverified",
+      "verdicts": {"reasoning": "unverified", "visual_readability": "ready", "reference_style": "unverified", "technical_delivery": "unverified"}
+    }
+  },
+  "blanket_fade_rule": false,
+  "formula_transform_policy": "Preserve meaningful operand mapping and unchanged anchors; use non-overlapping replacement where correspondence is absent. A transitional empty operand is not automatically invalid if context and complete settled relation make the operation clear.",
+  "additional_acceptance_evidence": [
+    "Candidate source revision tied to inspected rendering",
+    "Intended versus compiled expressions",
+    "Readable setup and complete settled relation matching settled geometry",
+    "Interior witnesses of actual old/new glyph layers and stable common operators/results",
+    "Meaningful operand correspondence where glyph morphing is used",
+    "Dense samples or native playback covering the entire transform and reading hold",
+    "Actual delivery viewport with visible controls and internal/external glyph clearance"
+  ],
+  "confidence_limits": [
+    "Times and context supplied by inputs.json; executed source binding not independently checked",
+    "No continuous playback or dense temporal coverage",
+    "No controls, seeking, resizing, fullscreen, media, audio, or pacing tests",
+    "No comparison cohort or measured improvement claim"
+  ]
+}

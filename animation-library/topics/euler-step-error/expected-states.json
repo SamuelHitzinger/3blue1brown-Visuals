@@ -1,0 +1,5 @@
+{
+  "status":"expectations, not executed evidence",
+  "initial":{"time":0,"background":"#080D18","elements":[],"camera":{"mode":"2d","height":720,"target":[0,0,0]}},
+  "endpoint":{"time":8,"initialPoint":[0,1],"fineMidpoint":[0.25,1.25],"coarseEndpoint":[0.5,1.5],"fineEndpoint":[0.5,1.5625],"exactEndpoint":[0.5,1.6487212707001282],"coarseRetained":true,"sameXInterval":[0,0.5],"remainingGap":0.08622127070012819,"temporaryComponentsHidden":true}
+}

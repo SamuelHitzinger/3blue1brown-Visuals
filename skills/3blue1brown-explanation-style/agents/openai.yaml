@@ -1,0 +1,6 @@
+interface:
+  display_name: "3Blue1Brown Explanation Style"
+  short_description: "Geometry-led animation with reference style checks"
+  default_prompt: "Use $3blue1brown-explanation-style to create a continuous, geometry-led explanation video in my approved visual style."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,181 @@
+{
+  "title": "Why divergence counts local volume change: a linear-field study",
+  "audience": "Learner knows coordinates, rectangular volume, exponentials and derivatives",
+  "mode": "silent-visual-study",
+  "duration_seconds": 36,
+  "narration_override": "User explicitly requested visuals only. Narration fields are schema-required silent editorial descriptions; never synthesize them.",
+  "scope": "A diagonal constant linear velocity field. Demonstrates the mechanism exactly; does not prove the nonlinear or general matrix case.",
+  "assumed": [
+    "coordinates",
+    "rectangular-volume",
+    "exponentials",
+    "derivative",
+    "divergence-definition"
+  ],
+  "sources": [
+    {
+      "id": "mit-material-volume",
+      "url": "https://ocw.mit.edu/courses/res-tll-004-stem-concept-videos-fall-2013/a70a54d5fecaa8b36a414ace76a9c257_MITRES_TLL-004F13_Div_IG.pdf",
+      "coverage": [
+        "material-volume-rate"
+      ]
+    },
+    {
+      "id": "original-analytic-model",
+      "url": "local:scene.py",
+      "coverage": [
+        "exact-diagonal-flow",
+        "volume-product",
+        "finite-vs-instantaneous"
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "exact-diagonal-flow",
+      "requires": [
+        "coordinates",
+        "exponentials"
+      ]
+    },
+    {
+      "id": "volume-product",
+      "requires": [
+        "exact-diagonal-flow",
+        "rectangular-volume"
+      ]
+    },
+    {
+      "id": "finite-vs-instantaneous",
+      "requires": [
+        "volume-product",
+        "derivative"
+      ]
+    },
+    {
+      "id": "material-volume-rate",
+      "requires": [
+        "finite-vs-instantaneous",
+        "divergence-definition"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "material-box",
+      "start": 0,
+      "end": 4,
+      "narration": "Silent: identify one material neighborhood and the stated velocity field.",
+      "requires": [
+        "coordinates"
+      ],
+      "teaches": [],
+      "visual": "A small open-mesh cube and 27 persistent particles appear. A modest orbit reveals three distinct extents. Fixed field equation stays screen-stable.",
+      "objects": [
+        "material-boundary",
+        "p-000-through-p-222",
+        "world-axes",
+        "field-formula"
+      ],
+      "dimension": "3d",
+      "cues": [],
+      "pause_after": 0
+    },
+    {
+      "id": "opposing-contributions",
+      "start": 4,
+      "end": 12,
+      "narration": "Silent: two directions expand while one contracts, all under the same exact flow.",
+      "requires": [
+        "coordinates",
+        "exponentials"
+      ],
+      "teaches": [
+        "exact-diagonal-flow"
+      ],
+      "visual": "The identical native surface points flow by exp(tA), t=0 to .8. Colored face-center velocity arrows show outward x/z motion and inward y motion. Dim initial cube remains. Corresponding side-length multiplier labels use the same three colors.",
+      "objects": [
+        "material-boundary",
+        "p-000-through-p-222",
+        "initial-boundary",
+        "face-velocity-arrows",
+        "length-factors"
+      ],
+      "dimension": "3d",
+      "cues": [],
+      "pause_after": 0
+    },
+    {
+      "id": "multiply-volumes",
+      "start": 12,
+      "end": 24,
+      "narration": "Silent: multiply all three lengths to obtain the exact volume factor.",
+      "requires": [
+        "exact-diagonal-flow",
+        "rectangular-volume"
+      ],
+      "teaches": [
+        "volume-product"
+      ],
+      "visual": "Hold the same endpoint at t=.8. Copy the gold, pink, then green exponential from each existing length expression into a stable V(t)/V0 product anchor, emphasizing its corresponding edge family without further physical deformation. Orbit with the colored product complete; then combine the exponents and simplify to exp(.6t).",
+      "objects": [
+        "material-boundary",
+        "p-000-through-p-222",
+        "initial-boundary",
+        "length-factors",
+        "volume-product-formula"
+      ],
+      "dimension": "3d",
+      "cues": [],
+      "pause_after": 0
+    },
+    {
+      "id": "fresh-short-trials",
+      "start": 24,
+      "end": 32,
+      "narration": "Silent: restart the same box for successively shorter intervals; the finite fractional rate approaches a limit.",
+      "requires": [
+        "volume-product",
+        "derivative"
+      ],
+      "teaches": [
+        "finite-vs-instantaneous"
+      ],
+      "visual": "Explicit restart title. Fade the material box briefly, reset it to the SAME original vertices and tracer IDs, then flow forward for h=.4, .1, .02. The finite quotient appears only after each trial reaches its endpoint. No continuous backwards flow and no quotient shown at h=0.",
+      "objects": [
+        "material-boundary",
+        "p-000-through-p-222",
+        "initial-boundary",
+        "trial-interval",
+        "finite-rate",
+        "limit-arrow"
+      ],
+      "dimension": "3d",
+      "cues": [],
+      "pause_after": 0
+    },
+    {
+      "id": "name-the-limit",
+      "start": 32,
+      "end": 36,
+      "narration": "Silent: the instantaneous fractional volume rate equals the sum of the three diagonal rates, which is divergence for this field.",
+      "requires": [
+        "finite-vs-instantaneous",
+        "divergence-definition"
+      ],
+      "teaches": [
+        "material-volume-rate"
+      ],
+      "visual": "Keep the final tiny deformation against the initial cube; display the derivative .8-.5+.3=.6 and identify divergence. State constant linear-field scope explicitly.",
+      "objects": [
+        "material-boundary",
+        "p-000-through-p-222",
+        "initial-boundary",
+        "divergence-identity"
+      ],
+      "dimension": "3d",
+      "cues": [],
+      "pause_after": 0
+    }
+  ]
+}

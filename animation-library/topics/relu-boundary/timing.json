@@ -1,0 +1,7 @@
+{
+  "phase":"proof",
+  "duration":7.8,
+  "initial":{"background":"#080D18","camera":{"height":8,"target":[0,0,0]},"visibleObjects":0},
+  "intervals":[[0,0.45,"establish"],[0.45,0.9,"setup hold"],[0.9,1.9,"negative sweep and horizontal trace"],[1.9,2.9,"positive activation grows"],[2.9,3.2,"read activation"],[3.2,3.85,"halve copied activation"],[3.85,4.1,"read half"],[4.1,4.85,"transfer onto baseline"],[4.85,5.05,"complete boundary relation"],[5.05,6.05,"sweep back to hinge"],[6.05,6.65,"return on sloped piece"],[6.65,7.8,"result hold"]],
+  "exitExpected":{"input":2,"activation":2,"weightedContribution":1,"featurePoint":[2,1.5],"horizontalInterval":[-2,0],"slopedInterval":[0,2]}
+}

@@ -1,0 +1,285 @@
+{
+  "source_sha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+  "workingSource": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/topics/selection-frequency/proof.js",
+  "immutableSnapshot": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/topics/selection-frequency/candidates/proof-772c7662f6d4.js",
+  "binding": {
+    "workingAndImmutableSnapshotHashesMatch": true,
+    "captureManifestHashMatches": true,
+    "allAXSourceLinksMatchImmutableSnapshot": true,
+    "allImageHashesAndJPEGFrameDimensionsIndependentlyChecked": true,
+    "limit": "Source binding uses supplied capture manifest, local immutable source hashes and AX source links; author did not independently interact with the browser."
+  },
+  "images": [
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-0.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-0.txt",
+      "source_sha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+      "sha256": "1dcbfee3720c91611b11494a4ab4eb3340068d0b2b880a0504499304f04be0d2",
+      "actualFormat": "JPEG",
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "requestedTime": 0,
+      "observedAXSliderTime": 0,
+      "viewed": true,
+      "modality": "Personally viewed full source-bound native JPEG using view_image",
+      "findings": "Empty dark scene behind visible navigation and transport. No topic object prematurely visible."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-1p2.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-1p2.txt",
+      "source_sha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+      "sha256": "87464131ef664d8b5867eb208fb5badd37081e1dfd8362e61fc328a510c72d7a",
+      "actualFormat": "JPEG",
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "requestedTime": 1.2,
+      "observedAXSliderTime": 1.2000000476837158,
+      "viewed": true,
+      "modality": "Personally viewed full source-bound native JPEG using view_image",
+      "findings": "Four teal A parent circles and eight orange a parent circles are equally sized and separately labeled. Weights sit above their own groups; p=4/(4+8)=1/3 reads correctly. Expected contribution label is already visible below the empty future pool. Parent glyphs clear their own rings."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-2p25.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-2p25.txt",
+      "source_sha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+      "sha256": "43d7cfe0ba7daf8dd5b9d7b009785df50a31bcd6bba540440592266dba19aca1",
+      "actualFormat": "JPEG",
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "requestedTime": 2.25,
+      "observedAXSliderTime": 2.25,
+      "viewed": true,
+      "modality": "Personally viewed full source-bound native JPEG using view_image",
+      "findings": "One square is visibly descending from each original parent, with matching allele color and continuous local connector. Neither parent letters nor genotype colors change; descending first units remain distinct."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-3.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-3.txt",
+      "source_sha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+      "sha256": "4ff2bcef1f13dc7a77e858a34b1250d0335003fca59fef3eb7beb12e69af834c",
+      "actualFormat": "JPEG",
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "requestedTime": 3,
+      "observedAXSliderTime": 3,
+      "viewed": true,
+      "modality": "Personally viewed full source-bound native JPEG using view_image",
+      "findings": "The first twelve units approach their destination; teal first units leave alternate slots for second contributions. Orange group has eight equally spaced units. Parent-to-unit links preserve ordered families without a competing allele referent."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-3p5.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-3p5.txt",
+      "source_sha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+      "sha256": "c56bbebe15a2f5da6ea1cf002b79f6093b031e78161f0e7b23787246c3d690b4",
+      "actualFormat": "JPEG",
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "requestedTime": 3.5,
+      "observedAXSliderTime": 3.5,
+      "viewed": true,
+      "modality": "Personally viewed full source-bound native JPEG using view_image",
+      "findings": "Four second teal units appear below the same four A parents while first units remain below. Each family has two inherited-color branches; a same-family connector may run near its new sibling unit, but no branch assigns that unit to another parent. Parent labels remain unobscured."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-4p141.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-4p141.txt",
+      "source_sha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+      "sha256": "4ad2dae35c227f30cbaf9d428cf078d6756f7e9c299b2a9c583af0830a393c0f",
+      "actualFormat": "JPEG",
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "requestedTime": 4.141,
+      "observedAXSliderTime": 4.140999794006348,
+      "viewed": true,
+      "modality": "Personally viewed full source-bound native JPEG using view_image",
+      "findings": "Closest-approach lower neighbor sample: second A units sit just above and to the right of first units. A4 squares remain two distinct marks separated by dark space; their connector paths return to A4. No collision with parent labels or nearby formula."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-4p142.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-4p142.txt",
+      "source_sha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+      "sha256": "54df28ea59978e0ed6b96f176043229313060493234b1352715d5bad989dfb5c",
+      "actualFormat": "JPEG",
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "requestedTime": 4.142,
+      "observedAXSliderTime": 4.142000198364258,
+      "viewed": true,
+      "modality": "Personally viewed full source-bound native JPEG using view_image",
+      "findings": "Closest-approach upper neighbor sample: the same A4 unit pair remains distinct. No new local grouping ambiguity relative to4.141s. The one-millisecond pair brackets requested4.141667 rather than claiming that exact time was accepted."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-4p5.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-4p5.txt",
+      "source_sha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+      "sha256": "8169f48ee3d0b4bf9002ee9899296ae695a89d470c787b1c5dcda81c9761e13e",
+      "actualFormat": "JPEG",
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "requestedTime": 4.5,
+      "observedAXSliderTime": 4.5,
+      "viewed": true,
+      "modality": "Personally viewed full source-bound native JPEG using view_image",
+      "findings": "All sixteen units are settled on one line at equal spacing. Eight teal and eight orange units are countable; original twelve parent identities remain. There is no visible genotype conversion. Quantitative subtotal labels have not appeared yet."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-5p55.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-5p55.txt",
+      "source_sha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+      "sha256": "ae9a87a564020b15a243f02724121760ad689e039cb47146494dd8eaaac84cd6",
+      "actualFormat": "JPEG",
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "requestedTime": 5.55,
+      "observedAXSliderTime": 5.550000190734863,
+      "viewed": true,
+      "modality": "Personally viewed full source-bound native JPEG using view_image",
+      "findings": "Teal bracket spans eight teal units with4·2=8; orange bracket spans eight orange units with8·1=8. No premature completed fraction is visibly asserted at this operation boundary. Labels are local to their own group and avoid the fan connectors."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-6p4.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-6p4.txt",
+      "source_sha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+      "sha256": "1086e68f701ed833d0efb829c651efe8065661c1f0b011a7352fde8e503b1b57",
+      "actualFormat": "JPEG",
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "requestedTime": 6.4,
+      "observedAXSliderTime": 6.400000095367432,
+      "viewed": true,
+      "modality": "Personally viewed full source-bound native JPEG using view_image",
+      "findings": "White total bracket covers both eight-unit subgroups. Complete normalized relation p′=8/(8+8)=1/2 sits beneath the expected-contribution label. The retained p=1/3 belongs to the original parent row above. No double counting of original parents occurs in the denominator. Result fraction clears transport."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-7p999.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/canonical-7p999.txt",
+      "source_sha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+      "sha256": "1c05430ad703b24e8e0061d0e65298e1e36baaf54c7b2650fe0af89a4d5ed499",
+      "actualFormat": "JPEG",
+      "actualDimensions": [
+        1280,
+        720
+      ],
+      "viewport": [
+        1280,
+        720
+      ],
+      "requestedTime": 7.999,
+      "observedAXSliderTime": 7.999000072479248,
+      "viewed": true,
+      "modality": "Personally viewed full source-bound native JPEG using view_image",
+      "findings": "Settled-hold result is unchanged and readable: complete sixteen-unit pool, separate local subtotals, original fraction retained. Controls remain visible and do not obscure the result. This is within the endpoint hold, not a separately observed exact8s seek."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/tall-7p999.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/selection-frequency/proof-772c7662f6d4/tall-7p999.txt",
+      "source_sha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+      "sha256": "bc4d04bbcb07ad10a82c6b6ba52c5df2dd202d0d67a7de4fefe361ab9c3fdfd4",
+      "actualFormat": "JPEG",
+      "actualDimensions": [
+        1530,
+        1039
+      ],
+      "viewport": [
+        1530,
+        1039
+      ],
+      "requestedTime": 7.999,
+      "observedAXSliderTime": 7.999000072479248,
+      "viewed": true,
+      "modality": "Personally viewed full source-bound native JPEG using view_image",
+      "findings": "Uniformly fitted canonical world remains coherent at1530x1039. Parent letters, fan connections, counts and both fractions scale together. Letterboxing is visible; navigation and transport are within the fitted stage. No clipping or detached label placement observed."
+    }
+  ],
+  "materialFindings": [],
+  "summary": "No material readability or subject-relation problem found in these sampled images. Every supplied image was viewed; no source edits made after inspection.",
+  "subjectReading": "Same4 A plus8 a parents visibly contribute8 A plus8 a expected units. All16 weighted units are enclosed by complete denominator bracket. Alleles are inherited without genotype changes; initial1/3 and normalized1/2 remain distinct. Model and expected-contribution labels prevent a claim of exact realized finite offspring count.",
+  "referenceComparison": "Construction owns most of frame and preserves originals while copies earn local algebra, matching approved component mechanism. Topic uses family fan geometry in place of meaningful vectors/axes. The top model context and lower fraction accompany the construction rather than operating as an unrelated recap card. No temporal similarity verdict from stills.",
+  "coverage": {
+    "modality": "12 native still images only, with source/native-state inspection",
+    "canonicalTimes": [
+      0,
+      1.2000000476837158,
+      2.25,
+      3,
+      3.5,
+      4.140999794006348,
+      4.142000198364258,
+      4.5,
+      5.550000190734863,
+      6.400000095367432,
+      7.999000072479248
+    ],
+    "tallTimes": [
+      7.999000072479248
+    ],
+    "exactClosestTimeNotObserved": 4.141666666666667,
+    "closestTimeBracket": [
+      4.141,
+      4.142
+    ],
+    "uncoveredIntervals": "All open intervals between listed samples; initial fade and subtotal/total reveal interiors; tall-aspect interior motion; continuous playback, auditory absence in playback, seek interactions and fullscreen behavior not personally observed.",
+    "endNote": "7.999s is inside the settled final hold. Native compiled duration is7.999999999999989."
+  },
+  "independentGate": "Pending; this author receipt is not independent acceptance."
+}

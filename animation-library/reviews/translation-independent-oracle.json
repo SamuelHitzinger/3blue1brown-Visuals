@@ -1,0 +1,71 @@
+{
+  "topic": "translation-frame",
+  "reviewer": "/root",
+  "scope": "Independent subject expectations for schematic elongation; source-derived values kept distinct from biological constraints.",
+  "sources": [
+    {
+      "url": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis",
+      "read": "Publisher text read in preceding continuation",
+      "supports": "mRNA direction, tRNA role, peptide transfer and translocation."
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi",
+      "read": "Standard code table read this continuation",
+      "supports": "Standard-code amino acid mapping; published table uses T in place of RNA U."
+    }
+  ],
+  "sequence": {
+    "RNA5to3": [
+      "GCU",
+      "UUU",
+      "GGU",
+      "AAA",
+      "UCU"
+    ],
+    "aminoAcids": [
+      "Ala",
+      "Phe",
+      "Gly",
+      "Lys",
+      "Ser"
+    ],
+    "canonicalAnticodonsDisplayed3to5": [
+      "CGA",
+      "AAA",
+      "CCA",
+      "UUU",
+      "AGA"
+    ],
+    "model": "Canonical base-pair examples; not exhaustive wobble or organism-specific tRNA catalogue."
+  },
+  "biologicalInvariants": [
+    "mRNA5prime to3prime decoding; peptide grows N toward C.",
+    "Charged tRNA in A receives entire existing chain from P before translocation.",
+    "Chain identity persists; old P ester attachment ends and new peptide bond joins incoming residue whose tRNA attachment remains.",
+    "Fixed ribosome coordinate frame: mRNA and paired tRNAs move one codon left, equivalent to ribosome advancing toward mRNA3prime.",
+    "Empty former P tRNA moves to E; peptidyl former A tRNA moves to P; next intact codon reaches empty A.",
+    "Schematic displacement and acceptor-arm bending are pedagogical geometry, not molecular kinetics or atomistic trajectories."
+  ],
+  "independentPairingCheck": {
+    "complement": {
+      "A": "U",
+      "U": "A",
+      "C": "G",
+      "G": "C"
+    },
+    "rule": "Opposite displayed orientations require direct per-column complement. Reverse only if anticodon is written in same5to3 orientation as codon."
+  },
+  "observedR0Defect": {
+    "sha256": "9e10322f2843964908895f6b75e212bcaa74665c23daecaf0e7de3a3a89b3b71",
+    "finding": "Displayed3prime CCU5prime above5prime GGU3prime creates U/U last pair.",
+    "discoverer": "production orchestrator source preflight, before author image inspection",
+    "parentEvidence": "Viewed source and native1.5s witness after receiving finding. Not independent discovery.",
+    "repair": "CCA in displayed3to5 orientation, plus independent complement oracle rather than preserving author literals."
+  },
+  "fullLessonChecks": [
+    "Two cycles must conserve growing chain identities and intact reading frame.",
+    "If peptide endpoint names are added, reconcile displayed sequence and residue order; avoid detached summary overriding geometry.",
+    "Observe actual attachment switch, not only endpoint counts.",
+    "Semantic color follows tRNA/residue identity, not chapter changes."
+  ]
+}

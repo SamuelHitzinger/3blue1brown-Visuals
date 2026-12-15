@@ -1,0 +1,52 @@
+{
+  "topic": "replication-direction",
+  "candidate": "proof",
+  "sourceSha256": "d63c463eba939d1699dd54f89ec57b9d7db55e74f66c1c3dac4c149ccc6a97cf",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\replication-direction\\candidates\\proof-d63c463eba93.js",
+  "skillVersion": "v3",
+  "skillHashes": {
+    "ani1": "e9e3170b707b5d38cc2bafe65af0ba0ba2449b34e7e5c700a17410bed198fd88",
+    "orch1": "71f27a4d2e738e39ee7e83c0509b7d6c482998135135f64610cd6359df6c02dd"
+  },
+  "nativeDuration": 7.599999999999998,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 0,
+      "stateSha256": "2a97559e51ef74564fcce3ebc79e16d8060d2d43a8a4190237de466729186be2"
+    },
+    {
+      "time": 0.25,
+      "objects": 46,
+      "stateSha256": "fccc1af0c076fae912087bd2ba644314207f3ab02b320b72607d15c2ace74ce8"
+    },
+    {
+      "time": 1.8999999999999995,
+      "objects": 51,
+      "stateSha256": "82107b43e235035a846229af2ff7f5bd81a03004cc75e41db41bac95bcac19fa"
+    },
+    {
+      "time": 3.799999999999999,
+      "objects": 72,
+      "stateSha256": "125f17256fffb91712fd0bcbd451e5fa3d32e6ef76d095b48b47d2d88a041ca4"
+    },
+    {
+      "time": 5.699999999999998,
+      "objects": 90,
+      "stateSha256": "060711b283528016e25ef0698d0f2e3a12bc3e9df295081e01bb38289b214202"
+    },
+    {
+      "time": 7.599999999999998,
+      "objects": 94,
+      "stateSha256": "b890649432c2a7c3c5a9ac9636113d4cd1a13a6e5f8fc211014f7a650222ad67"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

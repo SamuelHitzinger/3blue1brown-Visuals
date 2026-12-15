@@ -1,0 +1,167 @@
+{
+  "sourceSha256": "8e8631e5e78e494545b689a4ff1353f488360bce77cdcae659cb125ba89d6b83",
+  "captures": [
+    {
+      "requestedTime": 0.8,
+      "image": "canonical-0p8.jpg",
+      "ax": "canonical-0p8.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "5e931c2729c78d7e1eb38da2d62a749900fdf70db126a7e655dce3fb99cca5b4",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 0.800000011920929
+    },
+    {
+      "requestedTime": 1.7,
+      "image": "canonical-1p7.jpg",
+      "ax": "canonical-1p7.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "d5cb8db279cb0420c2ec80bd764b389bd2bad33718950fb71e8741aacdc7363a",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 1.7000000476837158
+    },
+    {
+      "requestedTime": 2.2,
+      "image": "canonical-2p2.jpg",
+      "ax": "canonical-2p2.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "346b8210c0900f7d65db2ff930ca75f71b27933ee7c0a088275e1f8c76edd484",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 2.200000047683716
+    },
+    {
+      "requestedTime": 2.7,
+      "image": "canonical-2p7.jpg",
+      "ax": "canonical-2p7.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "77d0301b9356dc26a0fe7b90d68962a694b3d40a505477e7e2be93f4a0a70408",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 2.700000047683716
+    },
+    {
+      "requestedTime": 3.2,
+      "image": "canonical-3p2.jpg",
+      "ax": "canonical-3p2.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "f6895b173c469d4c0f9ccd0bd1739e6cf7519a9ec23662c08ceade80c8253cb0",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 3.200000047683716
+    },
+    {
+      "requestedTime": 3.4,
+      "image": "canonical-3p4.jpg",
+      "ax": "canonical-3p4.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "a502b673c4293125ad53c3b68d00cb53af7785b5d84afaa6945ae77128936ef9",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 3.4000000953674316
+    },
+    {
+      "requestedTime": 4.1,
+      "image": "canonical-4p1.jpg",
+      "ax": "canonical-4p1.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "3cc53e63a04e4163687a601ec2c01058d1ade344d1d107bdfc7cc3950e0848db",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 4.099999904632568
+    },
+    {
+      "requestedTime": 5.5,
+      "image": "canonical-5p5.jpg",
+      "ax": "canonical-5p5.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "daf122c4b64b1a672cdba329d585de18bea0932616df47ebef9daf64fdb970df",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 5.5
+    },
+    {
+      "requestedTime": 7.799,
+      "image": "canonical-7p799.jpg",
+      "ax": "canonical-7p799.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "note": "7.8 rejected by range because compiled duration is7.799999999999992; final hold sampled at7.799.",
+      "sha256": "1144565935c566163ab4630ba16e61a92e2a063c743496edc1cdad2858dc2eed",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 7.798999786376953
+    },
+    {
+      "requestedTime": 7.799,
+      "image": "tall-7p799.jpg",
+      "ax": "tall-7p799.txt",
+      "viewport": [
+        1530,
+        1039
+      ],
+      "sha256": "dd24fd68a60afb0d08ff398e081be97c4d4c517f22b3ceba1e3ba13b284f93e7",
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 7.798999786376953
+    }
+  ],
+  "verified": true
+}

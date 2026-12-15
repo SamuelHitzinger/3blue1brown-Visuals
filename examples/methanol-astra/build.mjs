@@ -1,0 +1,10 @@
+import{readFile,writeFile,mkdir,readdir}from'node:fs/promises';
+import{createHash}from'node:crypto';
+import{compileSource}from'../../output/methanol-astra/vendor/shared/animlib/dist/compiler.js';
+import{evaluateScene}from'../../output/methanol-astra/vendor/shared/animlib/dist/timeline.js';
+const root=new URL('./',import.meta.url),out=new URL('../../output/methanol-astra/',import.meta.url),proof=process.argv.includes('--proof');
+await mkdir(new URL('generated/',root),{recursive:true});
+const runtime=await readFile(new URL('runtime.js',root),'utf8');
+const files=proof?['proof.js']:(await readdir(new URL('authors/',root))).filter(x=>/^s\d\d\.js$/.test(x)).sort();
+const manifest=[];let previous;
+for(const file of files){const id=file.slice(0,-3),body=await readFile(new URL('authors/'+file,root),'utf8');const inherited=previous?previous.elements.filter(e=>e.persistent).map(e=>e.id):[];const source=runtime+'\n'+body.replace('export default function author','function author')+'\nexport default scene({mode:"3d",end:"advance",background:"#080D18"},s=>author(makeAPI(s,'+JSON.stringify(inherited)+')));\n';const compiled=await compileSource(source,{previous,seed:1},{executionLimitMs:60000});previous=evaluateScene(compiled,compiled.duration);await writeFile(new URL('generated/'+file,root),source);await writeFile(new URL(id+'-executed-endpoint.json',out),JSON.stringify(previous,null,2));const info={id,file,duration:compiled.duration,tracks:compiled.tracks.length,objects:previous.elements.length,source_sha256:createHash('sha256').update(source).digest('hex')};manifest.push(info);console.log(JSON.stringify(info));}await writeFile(new URL('generated/'+(proof?'proof-manifest':'manifest')+'.json',root),JSON.stringify(manifest,null,2));

@@ -1,0 +1,438 @@
+{
+  "sourceSha256": "6326c309ed588d0803f97f71addb487151609e9e3f736f9e9f6c3d69ab054dfc",
+  "captures": [
+    {
+      "requestedTime": 0,
+      "image": "canonical-0.jpg",
+      "ax": "canonical-0.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "2e3c9d4766b1f61df71c5418f24b129bd3dd9a5368d9b5773e58d4bc9fe890a5",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 0.0
+    },
+    {
+      "requestedTime": 2,
+      "image": "canonical-2.jpg",
+      "ax": "canonical-2.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "370529cfca9216f0c516efa8e53dca27a0cd3941ea4053d244fb5443ea8774ba",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 2.0
+    },
+    {
+      "requestedTime": 4,
+      "image": "canonical-4.jpg",
+      "ax": "canonical-4.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "0a2cccc668c9d3440989911e53e1c45e5d62fedafedd3a29efa41b93512d3d4e",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 4.0
+    },
+    {
+      "requestedTime": 7,
+      "image": "canonical-7.jpg",
+      "ax": "canonical-7.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "ac2b0e220b6e8da82fe0ea88b7c87d9153736d06c765a1440189a6112c6eca28",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 7.0
+    },
+    {
+      "requestedTime": 10,
+      "image": "canonical-10.jpg",
+      "ax": "canonical-10.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "db22aeed74405b4c58368d62803263e381a05ca6d071bafeced62eae2ebe47aa",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 10.0
+    },
+    {
+      "requestedTime": 13,
+      "image": "canonical-13.jpg",
+      "ax": "canonical-13.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "6b28fa7b97646da4b6e5ae80d468372d7af4756def675328c226d7c20f4d4d4a",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 13.0
+    },
+    {
+      "requestedTime": 16,
+      "image": "canonical-16.jpg",
+      "ax": "canonical-16.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "2d850aca9f857d44e69f9f931463e280db71d77448c5f07722e05ee6f79360b7",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 16.0
+    },
+    {
+      "requestedTime": 19.5,
+      "image": "canonical-19p5.jpg",
+      "ax": "canonical-19p5.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "c4ccb82685d95a1ba65939561b41a8aabc3e55a5c9a4b6712840d735345cafeb",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 19.5
+    },
+    {
+      "requestedTime": 27,
+      "image": "canonical-27.jpg",
+      "ax": "canonical-27.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "f9e11842d1fe87986df6a9ba88ce94bf0939ace5f0b4a6021d0cdf9d4ce91465",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 27.0
+    },
+    {
+      "requestedTime": 30.75,
+      "image": "canonical-30p75.jpg",
+      "ax": "canonical-30p75.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "fe044fab81cc059e82841b594820c3cd10f6c9b38c441eccae25968e37a09617",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 30.75
+    },
+    {
+      "requestedTime": 35.5,
+      "image": "canonical-35p5.jpg",
+      "ax": "canonical-35p5.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "56bd9cd32165ba0583b84c6b233f046ca72fe03bc79448879a167f7a3000e6ed",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 35.5
+    },
+    {
+      "requestedTime": 41,
+      "image": "canonical-41.jpg",
+      "ax": "canonical-41.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "a5f0c99a22ee0b224f53c6e2318c2835962efa8393d51d606da587be6ceae41b",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 41.0
+    },
+    {
+      "requestedTime": 43,
+      "image": "canonical-43.jpg",
+      "ax": "canonical-43.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "8d9d3a10c4a72e9cf2a59ea95b236a675ce78e84309cb56a191f63654184063d",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 43.0
+    },
+    {
+      "requestedTime": 45.5,
+      "image": "canonical-45p5.jpg",
+      "ax": "canonical-45p5.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "807dbedc9a36178b88dff5a65ca52cc3754b8f214cdee74cf21c8414677d1946",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 45.5
+    },
+    {
+      "requestedTime": 48,
+      "image": "canonical-48.jpg",
+      "ax": "canonical-48.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "8bb33fa8a6f4001489cad77db28df10d63cf7893c49c7e60475cfb044bdeb9dd",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 48.0
+    },
+    {
+      "requestedTime": 52,
+      "image": "canonical-52.jpg",
+      "ax": "canonical-52.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "410a3a97ffd47b57a32021004c283e19253c8888e11627a0e1ad169c20a2ee78",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 52.0
+    },
+    {
+      "requestedTime": 55,
+      "image": "canonical-55.jpg",
+      "ax": "canonical-55.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "7cf77941b026c4eb96f875a90accaa526ee6843d75c5899d304526661f859299",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 55.0
+    },
+    {
+      "requestedTime": 57.5,
+      "image": "canonical-57p5.jpg",
+      "ax": "canonical-57p5.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "989046acd41c9a9cf6dc93c3614e4d8ff239480270b31e215eeeeaf21d776fee",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 57.5
+    },
+    {
+      "requestedTime": 61,
+      "image": "canonical-61.jpg",
+      "ax": "canonical-61.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "a7e6056625ab0c596ebba6b2c0faea2496e208993a2c84147f40f4ca8b5a28bd",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 61.0
+    },
+    {
+      "requestedTime": 64,
+      "image": "canonical-64.jpg",
+      "ax": "canonical-64.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "9da75b305a8603911af803dc6a0d3ab09bf4ee116f4c30804d2922e4ed1e6157",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 64.0
+    },
+    {
+      "requestedTime": 67,
+      "image": "canonical-67.jpg",
+      "ax": "canonical-67.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "1f1401cf6e88f14a65aa15f8653b3a3012e7db2d2229e265ec7e7c8a6c8d346f",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 67.0
+    },
+    {
+      "requestedTime": 71,
+      "image": "canonical-71.jpg",
+      "ax": "canonical-71.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "f1166f4081a4ebbde740e21e47d7b12f9bcfa7279d49f6bfae9514649149a277",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 71.0
+    },
+    {
+      "requestedTime": 74,
+      "image": "canonical-74.jpg",
+      "ax": "canonical-74.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "7055832a24867a141305bca98efb2def6a209fb3b6136849a605ebb18d367e19",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 74.0
+    },
+    {
+      "requestedTime": 76,
+      "image": "canonical-76.jpg",
+      "ax": "canonical-76.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "67d0f048203b5d044e5dc77daaa540e9989b76cf02ba704932f998d8492c4508",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 76.0
+    },
+    {
+      "requestedTime": 52,
+      "image": "tall-52.jpg",
+      "ax": "tall-52.txt",
+      "viewport": [
+        1530,
+        1039
+      ],
+      "sha256": "fbb2a869809c8b983fd2be4b5eb0d7cc1b3c0af25d553b56049a9ff3aa7d8576",
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 52.0
+    },
+    {
+      "requestedTime": 61,
+      "image": "tall-61.jpg",
+      "ax": "tall-61.txt",
+      "viewport": [
+        1530,
+        1039
+      ],
+      "sha256": "c908b1a3cebd396580f70ea7163ccaacaeb44dc3203d683fc18cbba3048d70ff",
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 61.0
+    },
+    {
+      "requestedTime": 76,
+      "image": "tall-76.jpg",
+      "ax": "tall-76.txt",
+      "viewport": [
+        1530,
+        1039
+      ],
+      "sha256": "a6c7f1575b213ea337f14cbb01f11792ccda1b6fbe2c634aaff79336d77753f9",
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 76.0
+    }
+  ],
+  "verified": true
+}

@@ -1,0 +1,68 @@
+{
+  "source": "proof.js",
+  "source_sha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+  "duration": 7.999999999999989,
+  "status": "awaiting live review",
+  "setup": [
+    0,
+    1.2
+  ],
+  "hardestInterior": [
+    2.25,
+    3,
+    3.5,
+    4.141666666666667,
+    4.5
+  ],
+  "result": [
+    5.55,
+    6.4,
+    8
+  ],
+  "closestApproaches": {
+    "parentGlyphOwnCircle": 0.07082500972260591,
+    "unitEdgeGap": 0.043201943703689794,
+    "visibleRelations": [
+      "each connector routes from fixed parent lower circle edge to its own moving unit top edge",
+      "original allele labels and parent identities persist",
+      "A second units fill alternate slots in complete pool",
+      "complete bracket covers all sixteen equal units"
+    ],
+    "units": {
+      "time": 4.141666666666667,
+      "pair": [
+        "unit-A4-1",
+        "unit-A4-2"
+      ],
+      "gapWorld": 0.043201943703689794,
+      "gapCanonicalPixels": 3.888174933332081
+    }
+  },
+  "controls": {
+    "navigationY": [
+      0,
+      44
+    ],
+    "transportY": [
+      640,
+      720
+    ]
+  },
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "request": "Capture actual native unchanged-engine current-source JPEG images with controls visible. Author will actually inspect every supplied image and save source-bound receipt before independent gate.",
+  "topic": "selection-frequency",
+  "candidate": "proof",
+  "skillVersion": "v6",
+  "sourceSha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+  "url": "http://127.0.0.1:5175/?topic=selection-frequency&mode=proof",
+  "independentReviewer": "/root"
+}

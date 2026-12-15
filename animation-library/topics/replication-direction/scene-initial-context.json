@@ -1,0 +1,62 @@
+{
+  "predecessor": null,
+  "source_sha256": "7a76e325e2d4be6fa1990080c5944b91e38747817ca4236ecd55ee1773d76c5c",
+  "entry": {
+    "background": "#080D18",
+    "objects": [],
+    "camera": {
+      "mode": "2d",
+      "height": 720,
+      "target": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "expectedSetup": {
+    "upperPolarity": "5-prime left to 3-prime right",
+    "fork": [
+      690,
+      350
+    ],
+    "lowerPolarity": "3-prime left to 5-prime right"
+  },
+  "expectedExit": {
+    "fragmentA": {
+      "end3": [
+        280,
+        285
+      ],
+      "start5": [
+        505,
+        285
+      ]
+    },
+    "fragmentB": {
+      "end3": [
+        550,
+        285
+      ],
+      "start5": [
+        775,
+        285
+      ]
+    },
+    "leading": {
+      "end3": [
+        930,
+        435
+      ],
+      "start5": [
+        175,
+        435
+      ]
+    },
+    "fork": [
+      1070,
+      350
+    ]
+  },
+  "note": "Expected specification only; scene-initial, scene-setup, scene-endpoint are actual evaluated native states."
+}

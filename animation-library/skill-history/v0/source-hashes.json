@@ -1,0 +1,22 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "593EEE81CA32C7DFD79A00B7618ADC6706A258FBEC343BEBC56F7F44B3CD9647",
+    "Path": "C:\\Users\\samue\\Downloads\\SKILL(ANI1).md"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "A8F8DC1E4884FD6F5FCFD534EB460916499FE7C19C314B8BBE127185A3826890",
+    "Path": "C:\\Users\\samue\\Downloads\\SKILL(Orch1).md"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "593EEE81CA32C7DFD79A00B7618ADC6706A258FBEC343BEBC56F7F44B3CD9647",
+    "Path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\skills\\ani1\\SKILL.md"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "A8F8DC1E4884FD6F5FCFD534EB460916499FE7C19C314B8BBE127185A3826890",
+    "Path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\skills\\orch1\\SKILL.md"
+  }
+]

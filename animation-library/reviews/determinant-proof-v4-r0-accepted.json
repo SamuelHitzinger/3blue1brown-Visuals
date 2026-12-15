@@ -1,0 +1,43 @@
+{
+  "topic": "determinant-area",
+  "candidate": "proof",
+  "sha256": "cc98194d2d6662d9d08766e0154456944ff4b45f4f09b85740d2ed8c7baf49ff",
+  "duration": 8,
+  "skillVersion": "v4",
+  "reviewer": "/root",
+  "status": "accepted after independent live review",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "ready",
+    "reference_style": "ready",
+    "technical_delivery": "ready"
+  },
+  "method": "Read frozen source, native verifier implementation/report and contract; matched immutable source link. Independent tab4 playback/seek screenshots; parent assisted seven source-bound author captures separately. Reopened approved component reference for direct comparison.",
+  "playbackSamples": [
+    0.891,
+    3.318,
+    2.196
+  ],
+  "pauseObservedTime": 5.11,
+  "seekTimes": [
+    8,
+    0.7,
+    2
+  ],
+  "endpointStopObserved": 8,
+  "canonicalImagesViewed": [
+    3
+  ],
+  "reasoning": "Horizontal slices keep endpoints on their sheared boundaries and preserve width1 over shared unchanged height1; tiled material transforms consistently. Initial square retained. Area formula appears after geometry settles. Demonstration earns shear preservation; signed area and general determinant remain full-lesson work.",
+  "style": "Large connected geometric comparison, stable semantic basis colors, quiet grid, locally anchored lengths and matrix, persistent original and transformed objects. No heading/chart/footer template or detached conclusion card. Shared height bracket denotes perpendicular extent, not slanted edge.",
+  "readability": "Observed moving slice-length and basis labels clear geometry and controls; canonical and tall fitting preserve geometry and labels together. Result below image stays local.",
+  "technical": "Native verifier reads actual morphOutline and glyph geometry;961 samples check same-map vertices, slice endpoints, tile adjacency, basis incidence, immutable input IDs and current-s values. Runtime playback, explicit pause, backward seek and settled endpoint observed. All7 PNG dimensions/times verified.",
+  "limits": "Sampled playback/screenshots, not uninterrupted every-frame review. Browser fullscreen API unverified. No full determinant lesson accepted.",
+  "evidence": [
+    "../production-captures/determinant-area/proof-cc98194d2d66/capture-manifest.json"
+  ],
+  "parentCorrectiveCycles": 0,
+  "authorRenderReceipt": "../topics/determinant-area/candidates/proof-cc98194d2d66-author-inspection.json",
+  "authorInspection": "Parent read full current7-image receipt; author actually viewed all captures with image hashes verified, no prior defect cue, source unchanged. No material finding.",
+  "authorRepairCycles": 0
+}

@@ -1,0 +1,7 @@
+# Sources and scope
+
+Authoritative source read 2026-10-10: [OpenStax Chemistry 2e, §16.2, Entropy and Microstates, Figure 16.8](https://openstax.org/books/chemistry-2e/pages/16-2-entropy). It explicitly enumerates 16 assignments of four distinguishable particles between two compartments, groups them by population, and describes the six assignments in the two/two class. It also gives 6/16 as that class's probability in the stated model. This supports our combinatorial construction; no source imagery is used in output.
+
+Explicit model assumptions for full lesson: A–D are distinguishable labels; each is independently assigned L or R with probability 1/2; each complete four-bit assignment consequently has probability 1/16. The equal compartments motivate the illustrative model, but equality of volume alone is not offered as a universal proof of equiprobability. Microstates here are coarse assignment states, not a claim to enumerate continuous positions, momenta, or quantum states of a gas.
+
+The proof is deliberately restricted to the n_L=2 class and earns six distinct members. Its movement means organizing possible assignments, not particles crossing walls over physical time. The native checker additionally enumerates all sixteen binary assignments and verifies class counts 1,4,6,4,1; that full enumeration is not claimed to have been taught by this short proof. No thermodynamic trajectory, second law, deterministic equilibration, or entropy-as-messiness claim. The full lesson need not introduce S=k_B ln Ω to meet the brief.

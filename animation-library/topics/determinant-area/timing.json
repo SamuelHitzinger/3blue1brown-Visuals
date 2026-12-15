@@ -1,0 +1,38 @@
+{
+  "proofDuration": 8,
+  "proofSchedule": [
+    {"start":0,"end":0.1,"action":"empty dark canvas; declared fixed camera"},
+    {"start":0.1,"end":0.6,"action":"establish input, coincident-local image, slices, tiles, bases, common height, local matrix"},
+    {"start":0.6,"end":1.4,"action":"hold setup; both unit slices have length 1"},
+    {"start":1.4,"end":4.6,"action":"smooth shear 0 to 0.7; all image objects follow same map; s is current measurement"},
+    {"start":4.6,"end":5.0,"action":"hold unchanged slice lengths and common height"},
+    {"start":5.0,"end":5.4,"action":"reveal local earned image area expression"},
+    {"start":5.4,"end":8.0,"action":"result reading hold"}
+  ],
+  "fullDuration":76,
+  "fullSchedule":[
+    {"start":0,"end":0.1,"action":"empty dark declared camera"},
+    {"start":0.1,"end":0.8,"action":"establish unit figures, mapped bases, tiles and identity matrix"},
+    {"start":0.8,"end":4.8,"action":"unit and identity reading hold"},
+    {"start":4.8,"end":5.4,"action":"reveal horizontal slices and common perpendicular height"},
+    {"start":5.4,"end":9.4,"action":"inspect unit widths and height"},
+    {"start":9.4,"end":15.4,"action":"shear s from0 to0.7 with a=1"},
+    {"start":15.4,"end":17.4,"action":"hold visible area correspondence"},
+    {"start":17.4,"end":18,"action":"reveal earned current area product"},
+    {"start":18,"end":22,"action":"read shear consequence"},
+    {"start":22,"end":28,"action":"independent horizontal scale a from1 to1.5"},
+    {"start":28,"end":33,"action":"hold current multiplier1.5"},
+    {"start":33,"end":34,"action":"withdraw small slice glyphs, repetitive scaffold and height guide"},
+    {"start":34,"end":35,"action":"reveal counterclockwise ordered-basis arc and signed determinant"},
+    {"start":35,"end":40,"action":"read positive orientation"},
+    {"start":40,"end":40.6,"action":"withdraw angular witness before singular transition"},
+    {"start":40.6,"end":49,"action":"continuously shrink a from1.5 to0"},
+    {"start":49,"end":52,"action":"exact zero-area line; both area and determinant0"},
+    {"start":52,"end":60.4,"action":"continue continuously from a=0 to a=-1.5"},
+    {"start":60.4,"end":61,"action":"reveal clockwise ordered-basis arc and minus sign"},
+    {"start":61,"end":67,"action":"compare positive geometric area and negative signed determinant"},
+    {"start":67,"end":67.5,"action":"retain area, both equalities and result1.50 while the product operand fades out"},
+    {"start":67.5,"end":68,"action":"retain the same stable terms while the determinant-magnitude operand appears in the reserved slot"},
+    {"start":68,"end":76,"action":"retained geometric result and reading hold"}
+  ]
+}

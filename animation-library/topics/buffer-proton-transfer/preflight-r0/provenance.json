@@ -1,0 +1,19 @@
+{
+  "sourceSha256": "6435c73ba7063f3554fa1ada2d3a0cefe8dfa0899311c835c84d46a8d53d0111",
+  "discoveredBy": "original author",
+  "parentCue": false,
+  "stage": "first full-scene native preflight, before publication",
+  "issues": [
+    {
+      "id": "escaped-tex",
+      "evidence": "First verifier run failed initial-conjugate-name: compiled actual \"mathrm A^{-}\" rather than TeX command. Generator ordinary string interpolation consumed backslashes and text commands generated control characters.",
+      "repair": "Double TeX backslashes inside generator quoted literal segments; generated scene retains String.raw TeX."
+    },
+    {
+      "id": "amount-total-semantics",
+      "evidence": "Author preflight reasoning independently noticed n(HA)+n(A−)=20 is incomplete while1mmol is explicitly labeled being converted outside reservoirs.",
+      "repair": "Name conserved A-group material total, including in-transit slice, rather than settled-species sum."
+    }
+  ],
+  "visualImagesInspected": false
+}

@@ -1,0 +1,36 @@
+{
+  "revision": "r1",
+  "source_sha256": "412f9f5c2f9412d78b88d444d872c408e7e2e610dcb4550036b4bc77383a015c",
+  "prior_source_sha256": "eabbe54a28b6ff3516b0f2cc99298eaffbff179093b6800cab89f3be7eff4514",
+  "duration": 7.999999999999999,
+  "status": "native narrow repair and unaffected equivalence verified; new-source visual inspection pending",
+  "mutation": "Remove common-start and common-end at4.6s; no other source behavior changed.",
+  "sampleCount": 961,
+  "preRepairIdenticalFrameSamples": 552,
+  "unaffectedExactElementComparisons": 49617,
+  "originalParticleGuideClosest": {
+    "time": 6.65,
+    "particle": "particle-10",
+    "stroke": "common-end",
+    "gap": -0.09999999999999787
+  },
+  "repairedParticleStrokeClosest": {
+    "time": 5.841666666666667,
+    "particle": "particle-9",
+    "stroke": "join-B-2",
+    "gap": 60.05149534179241
+  },
+  "checks": [
+    "Complete native frames identical before4.6s.",
+    "Every non-rail native element and all camera/frame metadata identical at961 samples.",
+    "Both comparison rails absent from4.6 through8s.",
+    "All visible particle-to-stroke clearances exceed2px throughout event phase.",
+    "Duration and event boundary times unchanged."
+  ],
+  "provenance": {
+    "authorDiscovery": "Original r0 receipt identified rail contact from6.64s native image before parent cue.",
+    "parentConfirmation": "animation-library/reviews/equilibrium-proof-v4-r0-revise.json confirms after author cue; author-triggered1,parent-cued0.",
+    "originalReceiptPreserved": true
+  },
+  "limits": "Native state/equivalence and geometric clearance only. New-source raster images and playback not inspected."
+}

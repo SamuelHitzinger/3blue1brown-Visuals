@@ -1,0 +1,149 @@
+{
+  "skillVersion": "v5",
+  "reviewer": "/root",
+  "accepted": [
+    {
+      "topic": "aggregation-reversal",
+      "candidate": "proof",
+      "sha256": "e643ff363d99cc228dfd7da11d32b45b2c2473a2722d203035ab2b06f3142be2",
+      "duration": 8,
+      "skillVersion": "v5",
+      "reviewer": "/root",
+      "status": "accepted after independent native proof review",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "playbackSamples": [
+        2.683,
+        4.421,
+        3.513
+      ],
+      "pauseObservedTime": 4.229,
+      "seekTimes": [
+        2.5,
+        4.2,
+        3.3,
+        8
+      ],
+      "canonicalImagesViewed": [
+        0.8,
+        8
+      ],
+      "reasoning": "Actual120 equal observations retain group, condition and success identity. Subgroups concatenate into60 per group, then success and failure units separate into distinct lanes before sorting and recombining. Same29/43 successes earn aggregate fractions; unchanged local90>80 and40>30 references expose reversal. Condition colors reveal differing mixtures. No unweighted percentage average or causal interpretation claimed.",
+      "style": "Persistent component populations transform into complete sums. Numerator and denominator brackets attach to actual occupied runs; geometry earns result. Color tracks condition and fill tracks outcome throughout. Large functional construction replaces a detached chart/caption explanation. Full lesson still must establish each local fraction at readable pace.",
+      "readability": "Unit outlines and filled successes remain distinct at canonical and tall views. Sorting avoids visual crossings; aggregate numerators enter after sorting settles. Complete sum and60-observation label legible, controls clear. Native underbrace under10+50/50+10 looks segmented; supplementary denominator bracket and text still unambiguous. This minor typography issue is not a material proof failure; note for full-stage refinement.",
+      "technical": "Read complete source, verify.mjs and hash-bound native report.961 samples verify all120 actual IDs/dimensions/styles, pairwise unit separation, critical compiled labels, glyph/control and stroke clearances, final ranks and exact numerator/denominator bracket endpoints. Observed live play, explicit pause, backward and forward seeks. Nine captures verified by actual JPEG encoding,dimensions,time,source and hash.",
+      "authorRepairCycles": 0,
+      "parentCorrectiveCycles": 0,
+      "evidence": [
+        "../production-captures/aggregation-reversal/proof-e643ff363d99/capture-manifest.json",
+        "aggregation-independent-oracle.json"
+      ],
+      "limits": "Representative8s proof, not complete lesson. Sampled live states and stills do not establish every-frame perceptual coverage. Fullscreen API unverified. No claim v5 caused first-pass quality.",
+      "authorRenderReceipt": "../topics/aggregation-reversal/candidates/proof-e643ff363d99-author-inspection.json",
+      "authorInspection": "Read complete nine-image narrative receipt. Author actually viewed every current-source image, verified JPEG content/hashes/dimensions, reported no material finding and kept unsampled onset/intervals and playback unverified. No parent verdict supplied, source unchanged."
+    },
+    {
+      "topic": "angular-momentum-radius",
+      "candidate": "proof",
+      "sha256": "60cb8edf5b5536d746076285c550706bdfc60b977be639b77c469740bdf2284c",
+      "duration": 7.8,
+      "skillVersion": "v5",
+      "reviewer": "/root",
+      "status": "accepted after independent native proof review",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "playbackSamples": [
+        2.718,
+        4.217
+      ],
+      "pauseObservedTime": 5.183,
+      "seekTimes": [
+        2.5,
+        4,
+        7.799
+      ],
+      "canonicalImagesViewed": [
+        1,
+        2.742,
+        7.799
+      ],
+      "tallResultObserved": 7.799,
+      "reasoning": "Fixed axis, equal opposite masses, actual radial and perpendicular tangential vectors form adjacent sides of a constant-area product rectangle. Radius halves while tangential momentum doubles. Integrated phase and physical clock support increasing equal-time bearing gaps. Freeze cue distinguishes endpoint hold from ongoing physical rotation. Full lesson must earn second radius factor and angular-rate relation.",
+      "style": "Continuous masses, initial-radius ghost, local vector labels, attached product area and bearing marks perform operation. Restrained semantic color and local algebra transfer approved component-construction mechanism. Right-hand static explanatory cluster acceptable in proof; full expansion must develop from objects rather than counters or detached prose.",
+      "readability": "Sampled interior vector labels clear geometry; area label intentionally inside product fill. Tall endpoint retains circular geometry and clear controls. No material collision or competing old/new formula layers observed.",
+      "technical": "Read complete frozen source and verifier in preceding review continuation; revalidated source SHA and current native report. 937 evaluated states: maximum relative area error4.91e-5, phase error2.70e-10rad, radius error.00274px; endpoint incidence0. Authored60Hz, evaluated120Hz. Observed play/pause and seeks; nine source-bound JPEG captures checked. Fullscreen API not verified.",
+      "authorRenderReceipt": "../topics/angular-momentum-radius/candidates/proof-60cb8edf5b55-author-inspection.json",
+      "authorInspection": "Read complete nine-image narrative receipt. Author viewed all supplied current-source images; reported no material finding and no scene change. Author still-image inspection does not establish playback. Parent interior and canonical views preceded receipt; final tall endpoint confirmation followed receipt.",
+      "provenance": "No published-candidate corrective cycle. Earlier source preflight artifact exists but not audited here; do not infer zero preflight revisions. Orchestrator clarified60Hz wording corrected before freeze, not new defect in frozen scene.",
+      "evidence": [
+        "../production-captures/angular-momentum-radius/proof-60cb8edf5b55/capture-manifest.json",
+        "angular-momentum-independent-oracle.json"
+      ],
+      "limits": "Representative motion proof, not complete lesson. Sampled perceptual coverage only. Exact7.8 endpoint supported numerically; rendered endpoint sample7.799. No causal claim that copied v5 skill caused result."
+    },
+    {
+      "topic": "translation-frame",
+      "candidate": "proof",
+      "sha256": "2507c2f96213cb8bc6e19267721747af7fd963f2032032ac7e356e2a5bc89f90",
+      "duration": 8,
+      "skillVersion": "v5",
+      "reviewer": "/root",
+      "status": "accepted after independent native proof review",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "canonicalImagesViewed": [
+        1.5,
+        2.89,
+        2.9,
+        5
+      ],
+      "livePlaybackSamples": [
+        1.69,
+        4.546
+      ],
+      "pauseObservedTime": 7.471,
+      "seekTimes": [
+        1.5,
+        2.2,
+        8
+      ],
+      "tallViews": [
+        1.69,
+        4.546,
+        2.2,
+        8
+      ],
+      "reasoning": "Actual displayed5prime GGU3prime pairs with3prime CCA5prime; AAA/UUU also valid. Anticodons remain paired while donor acceptor arm bends. Same three-residue chain loses Gly attachment exactly as fourth-residue bond to incoming Lys appears; Lys attachment persists. Intact transcript and both paired tRNAs then move exactly one codon left within fixed ribosome, ending Gly E, Lys-chain P, UCU empty A. Schematic label prevents atomistic trajectory claim. No kinetics scale implied.",
+      "style": "Large molecular schematic owns frame. Local site letters and nearby tRNA names connect directly to persistent objects. Orange chain continuity and colored tRNA attachment make transfer visible without explanatory footer. Position displacement, surviving triplets, and fixed E/P/A frame earn progression. Native component continuity transfers approved baseline mechanism to biology without artificial axes.",
+      "readability": "Corrected base legible in setup.2.89 and2.9 boundary witnesses distinguish donor linkage removal and new peptide bond. Local labels avoid enclosure and strands. Tall endpoint retains complete transcript and unoccluded controls. No material readability issue found in inspected states.",
+      "technical": "Read complete original source and repaired diff intent, complete updated verifier, bound native metrics and critical compiled labels.961 states assert complement map from actual compiled letters, pairing incidence, triplet spacing, unique chain IDs, ownership switch and190px displacement. Report has no collisions or glyph overlap.11 actual source-bound JPG captures independently checked for format,dimensions,SHA,time. Native play/pause and backward-forward seeks observed.",
+      "repairProvenance": {
+        "productionTriggered": 1,
+        "parentTriggered": 0,
+        "authorIndependentDetection": false,
+        "originalSha256": "9e10322f2843964908895f6b75e212bcaa74665c23daecaf0e7de3a3a89b3b71",
+        "originalDefect": "CCU incorrectly paired to GGU; original literal-preservation test falsely counted as antiparallel-pairing evidence.",
+        "repair": "Single displayed base U\u2192A and independent complement oracle; production report states961-state equivalence outside changedglyph; parent has not independently rerun equivalence."
+      },
+      "evidence": [
+        "../production-captures/translation-frame/proof-2507c2f96213/capture-manifest.json",
+        "translation-independent-oracle.json"
+      ],
+      "limits": "Representative8s proof, not complete lesson. Full must establish decoding setup and second cycle at readable pace. Sampled stills/live playback do not certify everyframe. Fullscreen API unverified. No causal v5 improvement claim.",
+      "authorRenderReceipt": "../topics/translation-frame/candidates/proof-2507c2f96213-author-inspection.json",
+      "authorInspection": "Complete11-image narrative receipt read after independent review saved. Every current-source supplied image actually viewed and hash/dimensions confirmed by author. No new material defect, unchanged source. Author limits clearly distinguish stills from playback and tall endpoint from continuous viewport coverage."
+    }
+  ]
+}

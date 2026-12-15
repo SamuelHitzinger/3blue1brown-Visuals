@@ -1,0 +1,78 @@
+{
+  "sourceSha256": "3ad56fbf9440eb25e0697606b12f0520ef1fc205c43f463e192ad59192aa2469",
+  "modality": "native player screenshots after direct URL seek; no playback inspected",
+  "captures": [
+    {
+      "requestedTime": 0.5,
+      "actualSliderTime": 0.5,
+      "source": "/artifact/topics/merge-invariant/candidates/proof-3ad56fbf9440.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/proof-3ad56fbf9440/t0.500-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 2.3,
+      "actualSliderTime": 2.3,
+      "source": "/artifact/topics/merge-invariant/candidates/proof-3ad56fbf9440.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/proof-3ad56fbf9440/t2.300-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 3.4,
+      "actualSliderTime": 3.4,
+      "source": "/artifact/topics/merge-invariant/candidates/proof-3ad56fbf9440.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/proof-3ad56fbf9440/t3.400-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 4.325,
+      "actualSliderTime": 4.325,
+      "source": "/artifact/topics/merge-invariant/candidates/proof-3ad56fbf9440.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/proof-3ad56fbf9440/t4.325-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 7.2,
+      "actualSliderTime": 7.2,
+      "source": "/artifact/topics/merge-invariant/candidates/proof-3ad56fbf9440.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/proof-3ad56fbf9440/t7.200-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 7.2,
+      "actualSliderTime": 7.2,
+      "source": "/artifact/topics/merge-invariant/candidates/proof-3ad56fbf9440.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/proof-3ad56fbf9440/t7.200-1530x1039.jpg",
+      "viewport": [
+        1530,
+        1039
+      ]
+    }
+  ],
+  "actuallyViewedAllImages": true,
+  "inspectionStatus": "revise",
+  "finding": "Original-position badge contours reach 33.38474071847796px from token center, beyond nominal 33px radius.",
+  "repair": "Badge offset changed from 25px to 20px; new maximum radius 28.68380924563542px; own-token contour assertion added.",
+  "replacementSha256": "07d6e135b9ea90f52cd5026306c10bf4540742279b95f7707ee94263d716469f",
+  "replacementVisualStatus": "uninspected; fresh witness required",
+  "limits": [
+    "stills only",
+    "no playback inspected",
+    "no full expansion",
+    "independent parent gate still required"
+  ]
+}

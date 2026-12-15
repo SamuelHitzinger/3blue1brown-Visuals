@@ -1,0 +1,106 @@
+{
+  "skillVersion": "v1",
+  "reviewer": "/root",
+  "method": "Independent source/content review, native browser seeking and screenshots sampled during playback. Not continuous every-frame inspection.",
+  "accepted": [
+    {
+      "topic": "bayes-evidence",
+      "sha256": "57a6cfc3b3e221ca5a6fe6b423e928ad4327ed8289b3edddc51c5505816b5365",
+      "duration": 72,
+      "fullCorrectiveCycles": 0,
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "seekTimes": [
+        0,
+        8,
+        15,
+        23.6,
+        26,
+        54,
+        72
+      ],
+      "playbackSampleTimes": [
+        38.212,
+        40.697
+      ],
+      "evidence": [
+        "bayes-full-v1-final.png"
+      ],
+      "findings": "Prior100, sensitivity8/10 and false-positive9/90 established before coherent17-positive selection. Class colors and unit identities persist; local8/17 fraction follows selected-set bracket. Upper annotation transition clear at23.6; numerator emphasis retains denominator. Native author evidence covers4321 samples. No material collision observed.",
+      "delivery": "Natural1530x1039 browser with canonical1280x720 player uniformly fitted. Play/pause, seek and72s endpoint observed. Shared host also independently checked at1280x720 on this topic proof. OS fullscreen remains unverified."
+    },
+    {
+      "topic": "sn2-inversion",
+      "sha256": "4d8783a1408e3b71d5b119ce1688a1d3d70c8910ab809df554eac84837b268d4",
+      "duration": 68,
+      "fullCorrectiveCycles": 1,
+      "correctionOrigin": "Production source preflight: two incorrectly escaped TeX strings. Parent visual corrective cycles0.",
+      "verdicts": {
+        "reasoning": "ready",
+        "technical_delivery": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready"
+      },
+      "seekTimes": [
+        0,
+        12,
+        38,
+        50,
+        59,
+        68
+      ],
+      "playbackSampleTimes": [
+        29.211,
+        31.984
+      ],
+      "evidence": [
+        "sn2-full-v1-transition.png",
+        "sn2-full-v1-final.png"
+      ],
+      "findings": "Fixed carbon/camera, opposite approach, concurrent partial bonds, planar transition configuration and retained initial skeleton make inversion visible. Frozen instant and no-intermediate qualifiers correctly rendered. Original group identities stay clear. Minor thin leader proximity to leaving-group text during approach did not materially impair reading.",
+      "delivery": "Canonical1280x720 player fitted at natural1530x1039. Play/pause and seeks observed;68s settled hold. OS fullscreen unverified."
+    },
+    {
+      "topic": "wave-superposition",
+      "sha256": "a67fcf1875f9f062687673e5119e47b9f25882f0d0edac7807b3099ac4980b65",
+      "duration": 68,
+      "fullCorrectiveCycles": 1,
+      "verdicts": {
+        "technical_delivery": "ready",
+        "reasoning": "ready",
+        "reference_style": "ready",
+        "visual_readability": "ready"
+      },
+      "initialSeekTimes": [
+        0,
+        10,
+        17,
+        27.5,
+        36,
+        46,
+        55,
+        68
+      ],
+      "initialPlaybackSampleTimes": [
+        18.709
+      ],
+      "repairSeekTimes": [
+        21,
+        46
+      ],
+      "repairPlaybackSampleTimes": [
+        49.415
+      ],
+      "evidence": [
+        "wave-full-v1-cancellation.png",
+        "wave-full-v1-r2-cancellation.png"
+      ],
+      "findings": "One fixed-material-point head-to-tail sum extends to four points and solid resultant. Persistent traces, identities, local equations and grid support cancellation and departure. New physical-time cue distinguishes instructional freeze from propagation. Exact compiled text and visibility tested at2041 native samples;28 evaluated states unchanged excluding new annotation. No material glyph collision observed.",
+      "delivery": "Canonical1280x720 player fitted at natural1530x1039. Play/pause, backward/forward seeks and68s endpoint observed. OS fullscreen unverified."
+    }
+  ]
+}

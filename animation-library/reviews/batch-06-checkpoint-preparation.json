@@ -1,0 +1,98 @@
+{
+  "checkpointStatus": "Completed after3 full lessons220s; v6 released after independent recognition check.",
+  "skillVersion": "v5",
+  "observations": [
+    {
+      "topic": "aggregation-reversal",
+      "candidate": "proof-e643ff363d99",
+      "verdict": "four gates ready",
+      "materialDefects": [],
+      "minorNotes": [
+        "Native underbrace appears segmented, but complete sum and separate denominator bracket preserve meaning. Nonblocking; no proof repair."
+      ]
+    },
+    {
+      "topic": "angular-momentum-radius",
+      "candidate": "proof-60cb8edf5b55",
+      "verdict": "four gates ready",
+      "materialDefects": [],
+      "limits": "No inference about unaudited preflight cycles.60Hz authored/120Hz evaluated wording is not a frozen-source defect."
+    },
+    {
+      "topic": "translation-frame",
+      "candidate": "proof-9e10322f2843",
+      "verdict": "held for content repair",
+      "materialDefect": "Wrong actual third codon-anticodon pair U/U despite correctly drawn orientation and connectors.",
+      "discovery": "Production source preflight before author image receipt; parent confirmed afterward in native1.5s image.",
+      "verificationGap": "Original native test preserved supplied base literals and aligned them but did not independently enforce complementarity. Updated map adds biochemical relation oracle."
+    },
+    {
+      "topic": "aggregation-reversal",
+      "candidate": "scene-3db45226a014",
+      "verdict": "four full gates ready",
+      "materialDefects": [],
+      "authorInspection": "22 current source-bound images, independent review saved before receipt read.",
+      "style": "Counts and denominators earned through same120 units and ten-unit comparisons; no generic chart template.",
+      "v5Evidence": "Two text-replacement interiors inspected; stable aggregate expressions no old/new duplicate glyph layers. This observational success is not causal evidence."
+    },
+    {
+      "topic": "angular-momentum-radius",
+      "candidate": "scene-c5ff79224862",
+      "verdict": "revise after author finding",
+      "materialDefect": "Arc-length s0 sits closer to physical clock than arc, creating competing referent without glyph overlap.",
+      "discovery": "Author rendered-image inspection before cue; parent initial independent review missed it, then confirmed after author report.",
+      "existingRuleCoverage": "Current skills already request clear referents/local associations and combined displays. Consider better counterexample/recognition coverage, not automatically adding duplicate rule.",
+      "boundaryLimit": "Exact30 cue absent at floating boundary; laterhold visible. No separate material defect inferred."
+    }
+  ],
+  "potentialSkillLesson": {
+    "hypothesis": "Scene-specific checks must derive subject relation independently of scene literals. Continuity/geometry alone can preserve a scientifically wrong model flawlessly.",
+    "alreadyCovered": "v5 asks for visible relations, mathematical/content invariants and meaningful labels.",
+    "decision": "Defer any additional wording until all three full lessons inspected. Prefer narrow clarification of oracle provenance if actual gap remains; do not duplicate entire scientific-review checklist.",
+    "regressionRisk": "Do not require external sourcing for every elementary calculation, nor encyclopedic checking unrelated to scene claim. Do not conflate production interception with author self-detection."
+  },
+  "claimLimits": [
+    "Proofs are not complete lessons.",
+    "Production or reviewer intervention is not evidence of unaided improved generation.",
+    "v5 glyph guidance was exercised in aggregation and angular full transitions; observed clean replacements do not establish causal benefit.",
+    "Parent freeze-cue false positive corrected without changing production source."
+  ],
+  "currentFullAcceptedCount": 3,
+  "currentFullAcceptedSeconds": 220,
+  "translationFullFinding": {
+    "id": "TF-POLARITY-GROUPING",
+    "severity": "material readability/association",
+    "observation": "Neighboring5-prime and3-prime glyphs read as combined5prime3prime between adjacent paired tRNAs, in both cycles, despite nonoverlapping glyph boxes. Parent sees this at25.5/34/51.5/60 and tall transfer interiors.",
+    "provenance": "Author explicitly identified material issue independently during25-image inspection before parent verdict. Parent earlier noticed crowding but had not classified material defect; subsequent confirmation is after author cue.",
+    "scope": "Repair polarity-label grouping only; retain correct bases, orientations, timing and molecular trajectories. Fresh affected-state review needed."
+  },
+  "reviewFalsePositive": {
+    "topic": "angular-momentum-radius",
+    "issue": "Parent freeze-cue absence claim retracted on original-detail image reinspection; author correct, no production edit."
+  },
+  "proposedNarrowChanges": [
+    {
+      "id": "independent-subject-relation",
+      "evidence": "Translation proof preserved wrongCCU while all alignment checks passed; production complement oracle rejected it.",
+      "proposal": "Clarify that a few critical scientific or mathematical expectations must come from definitions, derivation, or primary subject evidence independently of author literals. Compare actual compiled participants against that relation.",
+      "avoid": "No mandatory web citation for every elementary calculation; no encyclopedic audit unrelated to lesson."
+    },
+    {
+      "id": "competing-label-grouping",
+      "evidence": "Angulars0 grouped with clock; translation adjacent5prime/3prime labels read as one expression. Both had clear glyph boxes.",
+      "proposal": "Extend existing annotation rule to direct visual grouping, even without connectors or overlap; inspect intended and competing referents together. Use local spacing/anchoring, not universal pixel thresholds or detached panels.",
+      "avoid": "No blanket minimum-gap rule, no ban on legitimate tight mathematical notation."
+    }
+  ],
+  "prospectiveRecognitionExercise": {
+    "status": "planned only; not dispatched before checkpoint",
+    "inputs": "Fresh reviewer gets revised skill copies, actual baseline and source-bound counterexample/valid images, no desired verdict or previous reviews.",
+    "checks": [
+      "Reject wrong antiparallel base relation even if author expected labels match.",
+      "Recognize competing direct label grouping without collision.",
+      "Accept repaired arc label association.",
+      "Retain meaningful close equation notation and legitimate physical teaching holds."
+    ],
+    "limits": "Recognition test is not controlled generation efficacy."
+  }
+}

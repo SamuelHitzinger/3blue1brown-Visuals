@@ -1,0 +1,65 @@
+{
+  "source_sha256": "d73ab8698bce9724a3748347aa0514f8b8e926595c788464f2da5393f34c40b7",
+  "duration": 7.999999999999989,
+  "engine": "unchanged vendor animlib dist/core.js",
+  "modality": "native compilation and evaluateScene only; no visual self-pass",
+  "sampleCount": 481,
+  "tolerance": {
+    "sum": 1e-8,
+    "fixedX": 1e-8,
+    "endpoint": 1e-8,
+    "analyticTranslation": 0.001
+  },
+  "measured": {
+    "sumError": 2.9327668765732895e-16,
+    "analyticError": 0.000344341635859724,
+    "endpointError": 8.881784197001252e-16,
+    "maxFixedXError": 0,
+    "minOrangeLabelWaveClearanceWorld": 0.12849999999999992,
+    "minOrangeLabelWaveClearancePx": 11.564999999999992
+  },
+  "labelEnvelope": {
+    "center": [
+      2.25,
+      -1.9
+    ],
+    "width": 0.6,
+    "height": 0.5,
+    "scope": "conservative occupied glyph envelope versus all three entire moving curves; pending live glyph inspection"
+  },
+  "criticalIntervals": [
+    [
+      0.8,
+      1.6
+    ],
+    [
+      2,
+      3.2
+    ],
+    [
+      3.2,
+      4.4
+    ],
+    [
+      4.4,
+      6.4
+    ]
+  ],
+  "inspectedNativeTimes": [
+    0,
+    0.8,
+    1.2,
+    1.6,
+    2,
+    2.6,
+    3.2,
+    3.8,
+    4.4,
+    4.9,
+    5.4,
+    5.9,
+    6.4,
+    8
+  ],
+  "tracks": 963
+}

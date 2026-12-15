@@ -1,0 +1,92 @@
+{
+  "duration": 72,
+  "proof_duration": 7.5,
+  "audio": "silent",
+  "beats": [
+    {
+      "start": 0,
+      "end": 10,
+      "operation": "Establish equal-volume regions and six selected solutes. A selected particle rebounds from the bilayer at 4s and the closed gate at 7.5s."
+    },
+    {
+      "start": 10,
+      "end": 18,
+      "operation": "Open the conceptual gate. One left-to-right crossing at 13.5s and one right-to-left crossing at 16.5s restore the 4/2 count."
+    },
+    {
+      "start": 18,
+      "end": 24,
+      "operation": "Excluded species approaches and rebounds; its leader follows. Visible qualifier: fit is schematic and chemistry also selects."
+    },
+    {
+      "start": 24,
+      "end": 33,
+      "operation": "Highlight six persistent particles and potential routes. One k contribution per particle joins the 4k versus 2k mean-rate anchors; net mean 2k follows. Equal per-particle successful crossing rate, well-mixed compartments, and no pore crowding are explicit assumptions."
+    },
+    {
+      "start": 34,
+      "end": 43,
+      "operation": "Selected sample: two left-to-right and one right-to-left crossings. Counts change at the membrane center and finish at 3/3."
+    },
+    {
+      "start": 43.5,
+      "end": 47,
+      "operation": "Equal counts connect to the same mean-rate anchors, now 3k each. The balanced-on-average label follows."
+    },
+    {
+      "start": 47,
+      "end": 53.4,
+      "operation": "Opposing crossings produce a temporary count fluctuation. Mean-rate labels stay hidden until equal counts return."
+    },
+    {
+      "start": 54,
+      "end": 64,
+      "operation": "Passive/no ATP annotation appears beside the pore. Nine selected zigzag steps preserve compartment counts."
+    },
+    {
+      "start": 64,
+      "end": 68.4,
+      "operation": "Further opposing crossings continue. Rate labels remain hidden during the temporary count fluctuation, then return at 3/3."
+    },
+    {
+      "start": 68.4,
+      "end": 72,
+      "operation": "Local particle motion continues, followed by a 1.2-second settled reading hold."
+    }
+  ],
+  "critical_intervals": [
+    [
+      3,
+      5
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      10,
+      18
+    ],
+    [
+      18.4,
+      23
+    ],
+    [
+      24,
+      33
+    ],
+    [
+      34,
+      43
+    ],
+    [
+      44.5,
+      53.4
+    ],
+    [
+      64,
+      72
+    ]
+  ],
+  "model_limits": "Selected illustrative paths, six particles, equal-volume compartments, and no molecular simulation or physical timescale. Mean rates follow an ideal well-mixed model with equal successful crossing rate per particle and no pore crowding; they are not inferred from the scripted crossing counts."
+}

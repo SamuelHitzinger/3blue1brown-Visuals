@@ -1,0 +1,34 @@
+{
+  "topic": "attention-mixture",
+  "candidate": "proof",
+  "sha256": "35bb278a7bb14f55d7d139452b39aede4cf31fd5711ddc17cf385505b3ba6cc8",
+  "reviewer": "/root",
+  "skillVersion": "v3",
+  "status": "revise",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "revise",
+    "reference_style": "revise",
+    "technical_delivery": "ready"
+  },
+  "parentCorrectiveCycles": 1,
+  "method": "Immutable source link and source inspected; native source-bound captures canonical and tall endpoint; independent tab4 seeks1.8,2.8,3.442,7.8 and playback samples1.49,2.994,6.215,7.266. Dense numerical report inspected separately. Current repair author receipt not yet received at independent finding time.",
+  "finding": {
+    "id": "AM-PROOF-LEADER-OWNERSHIP-01",
+    "severity": "material association ambiguity during hard passage",
+    "times": [
+      2.8,
+      2.994,
+      3.442
+    ],
+    "object": "violet-coefficient-leader",
+    "issue": "The added route reaches the violet midpoint, but wraps around the teal coefficient and crosses or nearly touches the teal weighted arrow near its right end while translation begins. At3.442 its right vertical stroke appears attached to the teal arrowhead and its lower stroke underlines0.5v1. This creates a competing teal referent for the violet label. Glyph clearance alone misses this ownership ambiguity.",
+    "evidence": "attention-proof-v3-r1-leader.png",
+    "repair": "Reposition or route violet annotation coherently so it has an unambiguous short connection to the violet segment across scaling and translation, without looping around the teal coefficient or touching the unrelated teal arrowhead. A local label trajectory or coherent spacing change is permitted; preserve weighted-vector values, identity, incidence and timing intent. Inspect the affected native interior after repair.",
+    "discovery": "Parent independently observed and classified current repair as material before receiving author receipt. Receipt later read: author had independently noted long detour around teal coefficient at2.3,2.8,3.442 before routed parent feedback, but rated it minor/traceable. This is differing severity assessment, not absence of author inspection. Original detached-label defect was author-found separately."
+  },
+  "reasoning": "Retained originals, positive weighted copies, tip-to-tail assembly and output displacement agree with weights(.5,.25,.25) and output(1.75,1). Normalized weights explicitly assumed for proof; query/key scoring and normalization remain full-lesson work.",
+  "technical": "Source-bound live rendering and seeks verified. 937-sample subject report establishes lengths, tip-tail incidence, output and leader endpoint; does not establish perceptual ownership. No MP4.",
+  "limits": "Sampled playback, not continuous every-frame perception. Browser fullscreen unverified. No expansion acceptance.",
+  "authorRenderReceipt": "../topics/attention-mixture/candidates/proof-35bb278a7bb1-author-inspection.json"
+}

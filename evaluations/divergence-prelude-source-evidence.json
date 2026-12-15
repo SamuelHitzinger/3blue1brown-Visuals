@@ -1,0 +1,265 @@
+{
+  "passed": true,
+  "scope": "prelude math and nominal clock accepted; three wording/definition findings closed",
+  "projections": [
+    {
+      "vector": [
+        0.8,
+        -1.0,
+        0.35
+      ],
+      "dot": 1.0,
+      "displayed_projection": [
+        0.0,
+        -0.65,
+        0.0
+      ]
+    },
+    {
+      "vector": [
+        1.0,
+        0.0,
+        0.35
+      ],
+      "dot": 0.0,
+      "displayed_projection": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "vector": [
+        0.8,
+        1.0,
+        0.35
+      ],
+      "dot": -1.0,
+      "displayed_projection": [
+        -0.0,
+        0.65,
+        -0.0
+      ]
+    }
+  ],
+  "local_cells": [
+    {
+      "h": 1.0,
+      "area": 1.0,
+      "volume": 1.0,
+      "x_fluxes": [
+        -2.0,
+        5.0
+      ],
+      "x_quotient": 3.0,
+      "corner_divergence": 4.0
+    },
+    {
+      "h": 0.8,
+      "area": 0.6400000000000001,
+      "volume": 0.5120000000000001,
+      "x_fluxes": [
+        -1.2800000000000002,
+        2.7136000000000005
+      ],
+      "x_quotient": 2.8,
+      "corner_divergence": 4.0
+    },
+    {
+      "h": 0.4,
+      "area": 0.16000000000000003,
+      "volume": 0.06399999999999999,
+      "x_fluxes": [
+        -0.32000000000000006,
+        0.4736000000000001
+      ],
+      "x_quotient": 2.400000000000001,
+      "corner_divergence": 4.0
+    },
+    {
+      "h": 0.2,
+      "area": 0.04000000000000001,
+      "volume": 0.007999999999999998,
+      "x_fluxes": [
+        -0.08000000000000002,
+        0.09760000000000002
+      ],
+      "x_quotient": 2.200000000000001,
+      "corner_divergence": 4.0
+    },
+    {
+      "h": 0.1,
+      "area": 0.010000000000000002,
+      "volume": 0.0010000000000000009,
+      "x_fluxes": [
+        -0.020000000000000004,
+        0.022100000000000005
+      ],
+      "x_quotient": 2.099999999999999,
+      "corner_divergence": 4.0
+    },
+    {
+      "h": 1.0,
+      "area": 1.0,
+      "volume": 1.0,
+      "x_fluxes": [
+        -2.0,
+        5.0
+      ],
+      "x_quotient": 3.0,
+      "corner_divergence": 4.0
+    }
+  ],
+  "clock": [
+    {
+      "beat": "enclosed-question",
+      "cue": 0,
+      "slack": 2.88
+    },
+    {
+      "beat": "enclosed-question",
+      "cue": 1,
+      "slack": 4.120000000000001
+    },
+    {
+      "beat": "outward-patch",
+      "cue": 0,
+      "slack": 0.7399999999999984
+    },
+    {
+      "beat": "outward-patch",
+      "cue": 1,
+      "slack": 1.8599999999999994
+    },
+    {
+      "beat": "outward-patch",
+      "cue": 2,
+      "slack": 3.740000000000002
+    },
+    {
+      "beat": "signed-flux",
+      "cue": 0,
+      "slack": 2.039999999999999
+    },
+    {
+      "beat": "signed-flux",
+      "cue": 1,
+      "slack": 1.1000000000000014
+    },
+    {
+      "beat": "signed-flux",
+      "cue": 2,
+      "slack": 0.9200000000000017
+    },
+    {
+      "beat": "signed-flux",
+      "cue": 3,
+      "slack": 2.9399999999999977
+    },
+    {
+      "beat": "measuring-cell",
+      "cue": 0,
+      "slack": 1.5
+    },
+    {
+      "beat": "measuring-cell",
+      "cue": 1,
+      "slack": 2.4000000000000057
+    },
+    {
+      "beat": "measuring-cell",
+      "cue": 2,
+      "slack": 3.299999999999997
+    },
+    {
+      "beat": "opposite-faces",
+      "cue": 0,
+      "slack": 3.719999999999999
+    },
+    {
+      "beat": "opposite-faces",
+      "cue": 1,
+      "slack": 2.719999999999999
+    },
+    {
+      "beat": "opposite-faces",
+      "cue": 2,
+      "slack": 2.719999999999999
+    },
+    {
+      "beat": "opposite-faces",
+      "cue": 3,
+      "slack": 4.840000000000003
+    },
+    {
+      "beat": "local-quotient",
+      "cue": 0,
+      "slack": 3.039999999999992
+    },
+    {
+      "beat": "local-quotient",
+      "cue": 1,
+      "slack": 2.760000000000005
+    },
+    {
+      "beat": "local-quotient",
+      "cue": 2,
+      "slack": 2.8800000000000097
+    },
+    {
+      "beat": "local-quotient",
+      "cue": 3,
+      "slack": 3.039999999999992
+    },
+    {
+      "beat": "three-pairs",
+      "cue": 0,
+      "slack": 2.1999999999999886
+    },
+    {
+      "beat": "three-pairs",
+      "cue": 1,
+      "slack": 2.719999999999999
+    },
+    {
+      "beat": "three-pairs",
+      "cue": 2,
+      "slack": 3.759999999999991
+    },
+    {
+      "beat": "three-pairs",
+      "cue": 3,
+      "slack": 4.800000000000011
+    },
+    {
+      "beat": "meaning-and-units",
+      "cue": 0,
+      "slack": 1.8600000000000136
+    },
+    {
+      "beat": "meaning-and-units",
+      "cue": 1,
+      "slack": 3.4799999999999898
+    },
+    {
+      "beat": "meaning-and-units",
+      "cue": 2,
+      "slack": 3.6599999999999966
+    }
+  ],
+  "restoration_slack_frames": 1,
+  "focus_end": 172,
+  "expected_frames": 10320,
+  "hashes": {
+    "prelude.py": "43dc0e93a5dd98512c72056f0a7b0d3604f5c4fce588869e5a988e4ce53fdfd7",
+    "model.py": "3ae693a626512f608468b117b083f35c3ec70d0e468d008b8f885a2e3f939293",
+    "film.json": "c0e9fd90a7d04bfde9c02d081cac4b14469852217f4e4e075df8823127e3d56a",
+    "timeline.json": "754cbc26a891ed7186f4c0d3d92fff658bb929c11465b7519af4aa477965fef7"
+  },
+  "integration_finding": "Closed: boundary_bridge resets offset/center/scale identically; current camera from mechanism equals standalone late focus",
+  "integration_hashes": {
+    "lesson.py": "e2fad740d0fb49f2e269c99e20bcaf87fbeb2f9e9fd3b3983ceb2335369e908c",
+    "scene.py": "0043bbe2f1bdfca4da36930adc30318aefaaf9a22a733d6aeabade000fb93498",
+    "full_scene.py": "b8b516c996096597202c8b4a67f999df55d9dc76c30c8c22421051fe755a16e3"
+  }
+}

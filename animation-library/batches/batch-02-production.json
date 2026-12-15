@@ -1,0 +1,48 @@
+{
+  "batch": 2,
+  "skillVersion": "v1",
+  "skillHashes": {
+    "ani1": "314f6db06660330480f73eeea0846193ba0160dd082f6440d0070e7abd3c114e",
+    "orch1": "9040ac36fadcea8cbccec5865722c5fe9df9bb25012f19cc03a10859e87427a2"
+  },
+  "status": "three complete lessons independently accepted",
+  "totalSeconds": 208,
+  "collection": {
+    "acceptedLessons": 6,
+    "totalSeconds": 416
+  },
+  "lessons": [
+    {
+      "id": "sn2-inversion",
+      "duration": 68,
+      "sourceSha256": "4d8783a1408e3b71d5b119ce1688a1d3d70c8910ab809df554eac84837b268d4",
+      "proofReadabilityRepairs": 1,
+      "fullIndependentVisualRepairs": 0,
+      "fullProductionSourceRepairs": 1
+    },
+    {
+      "id": "wave-superposition",
+      "duration": 68,
+      "sourceSha256": "a67fcf1875f9f062687673e5119e47b9f25882f0d0edac7807b3099ac4980b65",
+      "proofReadabilityRepairs": 1,
+      "fullIndependentReasoningRepairs": 1,
+      "fullProductionSourceRepairs": 0
+    },
+    {
+      "id": "bayes-evidence",
+      "duration": 72,
+      "sourceSha256": "57a6cfc3b3e221ca5a6fe6b423e928ad4327ed8289b3edddc51c5505816b5365",
+      "proofReadabilityRepairs": 0,
+      "fullIndependentVisualRepairs": 0,
+      "fullProductionSourceRepairs": 0
+    }
+  ],
+  "review": "../reviews/batch-02-full-gates.json",
+  "methods": "batch-02-method-retrospective.md",
+  "integrity": "batch-02-integrity.json",
+  "independentReviewCoverage": "selected native seeks and normal-speed playback samples; not uninterrupted every-frame review",
+  "authorOwnRenderInspection": "none before initial proofs or full submissions; rejected parent screenshots viewed during SN2/wave repairs",
+  "delivery": "live native WebGPU canvas plus seeker; no MP4",
+  "fullscreenApi": "unverified",
+  "next": "Hold dispatch until parent v2 checkpoint and fresh bounded recognition exercise"
+}

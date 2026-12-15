@@ -1,0 +1,594 @@
+{
+  "source_sha256": "5a7bd07cc036325982dfcb70802c55ea1fc97c255393941190d6e6ec10ce0890",
+  "status": "native subject and bounds checks passed; visually uninspected",
+  "duration": 8.000000000000002,
+  "sampleCount": 961,
+  "engine": "unchanged dist/core.js compileSource/evaluateScene and native latex layout",
+  "domainEnumeration": {
+    "method": "execute exact source all/middle declarations separately, compare with independent Cartesian-product oracle; proof runtime checks all six drawn assignments",
+    "all": [
+      {
+        "mask": 0,
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mask": 1,
+        "bits": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "mask": 2,
+        "bits": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "mask": 3,
+        "bits": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "mask": 4,
+        "bits": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "mask": 5,
+        "bits": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "mask": 6,
+        "bits": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "mask": 7,
+        "bits": [
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "mask": 8,
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "mask": 9,
+        "bits": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "mask": 10,
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "mask": 11,
+        "bits": [
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "mask": 12,
+        "bits": [
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "mask": 13,
+        "bits": [
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "mask": 14,
+        "bits": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "mask": 15,
+        "bits": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "binomialCounts": [
+      1,
+      4,
+      6,
+      4,
+      1
+    ],
+    "equiprobableModelProbabilities": [
+      0.0625,
+      0.25,
+      0.375,
+      0.25,
+      0.0625
+    ]
+  },
+  "drawnAssignmentIds": [
+    "assignment-0011",
+    "assignment-0101",
+    "assignment-0110",
+    "assignment-1001",
+    "assignment-1010",
+    "assignment-1100"
+  ],
+  "arrivals": [
+    {
+      "time": 1.85,
+      "assignment": "0011",
+      "classMembers": 1
+    },
+    {
+      "time": 2.6500000000000004,
+      "assignment": "0101",
+      "classMembers": 2
+    },
+    {
+      "time": 3.45,
+      "assignment": "0110",
+      "classMembers": 3
+    },
+    {
+      "time": 4.25,
+      "assignment": "1001",
+      "classMembers": 4
+    },
+    {
+      "time": 5.050000000000001,
+      "assignment": "1010",
+      "classMembers": 5
+    },
+    {
+      "time": 5.85,
+      "assignment": "1100",
+      "classMembers": 6
+    }
+  ],
+  "exactCompiledText": {
+    "enumeration-label": "\\text{classifying assignments}",
+    "same-class-label": "\\text{same macrostate}",
+    "class-counts": "n_L=2,\\quad n_R=2",
+    "source-left": "L",
+    "source-right": "R",
+    "class-left": "L",
+    "class-right": "R",
+    "multiplicity": "\\Omega(n_L=2)=6",
+    "assignment-0011-0-identity": "A",
+    "assignment-0011-1-identity": "B",
+    "assignment-0011-2-identity": "C",
+    "assignment-0011-3-identity": "D",
+    "assignment-0101-0-identity": "A",
+    "assignment-0101-1-identity": "B",
+    "assignment-0101-2-identity": "C",
+    "assignment-0101-3-identity": "D",
+    "assignment-0110-0-identity": "A",
+    "assignment-0110-1-identity": "B",
+    "assignment-0110-2-identity": "C",
+    "assignment-0110-3-identity": "D",
+    "assignment-1001-0-identity": "A",
+    "assignment-1001-1-identity": "B",
+    "assignment-1001-2-identity": "C",
+    "assignment-1001-3-identity": "D",
+    "assignment-1010-0-identity": "A",
+    "assignment-1010-1-identity": "B",
+    "assignment-1010-2-identity": "C",
+    "assignment-1010-3-identity": "D",
+    "assignment-1100-0-identity": "A",
+    "assignment-1100-1-identity": "B",
+    "assignment-1100-2-identity": "C",
+    "assignment-1100-3-identity": "D"
+  },
+  "closestGlyphStroke": {
+    "pixels": 4.003416556002085,
+    "time": 0.10833333333333334,
+    "label": "assignment-0011-2-identity",
+    "stroke": "assignment-0011-2-particle"
+  },
+  "minStageMargin": 23,
+  "snapshots": [
+    {
+      "time": 0,
+      "assignments": []
+    },
+    {
+      "time": 0.4,
+      "assignments": [
+        {
+          "id": "assignment-0011-compartments",
+          "centerPixels": [
+            300,
+            215
+          ]
+        },
+        {
+          "id": "assignment-0101-compartments",
+          "centerPixels": [
+            300,
+            280
+          ]
+        },
+        {
+          "id": "assignment-0110-compartments",
+          "centerPixels": [
+            300,
+            345
+          ]
+        },
+        {
+          "id": "assignment-1001-compartments",
+          "centerPixels": [
+            300,
+            410
+          ]
+        },
+        {
+          "id": "assignment-1010-compartments",
+          "centerPixels": [
+            300,
+            475
+          ]
+        },
+        {
+          "id": "assignment-1100-compartments",
+          "centerPixels": [
+            300,
+            540
+          ]
+        }
+      ]
+    },
+    {
+      "time": 1.525,
+      "assignments": [
+        {
+          "id": "assignment-0011-compartments",
+          "centerPixels": [
+            599.9999999999995,
+            215
+          ]
+        },
+        {
+          "id": "assignment-0101-compartments",
+          "centerPixels": [
+            300,
+            280
+          ]
+        },
+        {
+          "id": "assignment-0110-compartments",
+          "centerPixels": [
+            300,
+            345
+          ]
+        },
+        {
+          "id": "assignment-1001-compartments",
+          "centerPixels": [
+            300,
+            410
+          ]
+        },
+        {
+          "id": "assignment-1010-compartments",
+          "centerPixels": [
+            300,
+            475
+          ]
+        },
+        {
+          "id": "assignment-1100-compartments",
+          "centerPixels": [
+            300,
+            540
+          ]
+        }
+      ]
+    },
+    {
+      "time": 2.325,
+      "assignments": [
+        {
+          "id": "assignment-0011-compartments",
+          "centerPixels": [
+            900,
+            215
+          ]
+        },
+        {
+          "id": "assignment-0101-compartments",
+          "centerPixels": [
+            600.0000000000002,
+            280
+          ]
+        },
+        {
+          "id": "assignment-0110-compartments",
+          "centerPixels": [
+            300,
+            345
+          ]
+        },
+        {
+          "id": "assignment-1001-compartments",
+          "centerPixels": [
+            300,
+            410
+          ]
+        },
+        {
+          "id": "assignment-1010-compartments",
+          "centerPixels": [
+            300,
+            475
+          ]
+        },
+        {
+          "id": "assignment-1100-compartments",
+          "centerPixels": [
+            300,
+            540
+          ]
+        }
+      ]
+    },
+    {
+      "time": 3.925,
+      "assignments": [
+        {
+          "id": "assignment-0011-compartments",
+          "centerPixels": [
+            900,
+            215
+          ]
+        },
+        {
+          "id": "assignment-0101-compartments",
+          "centerPixels": [
+            900,
+            280
+          ]
+        },
+        {
+          "id": "assignment-0110-compartments",
+          "centerPixels": [
+            900,
+            345
+          ]
+        },
+        {
+          "id": "assignment-1001-compartments",
+          "centerPixels": [
+            600.0000000000002,
+            410
+          ]
+        },
+        {
+          "id": "assignment-1010-compartments",
+          "centerPixels": [
+            300,
+            475
+          ]
+        },
+        {
+          "id": "assignment-1100-compartments",
+          "centerPixels": [
+            300,
+            540
+          ]
+        }
+      ]
+    },
+    {
+      "time": 5.525,
+      "assignments": [
+        {
+          "id": "assignment-0011-compartments",
+          "centerPixels": [
+            900,
+            215
+          ]
+        },
+        {
+          "id": "assignment-0101-compartments",
+          "centerPixels": [
+            900,
+            280
+          ]
+        },
+        {
+          "id": "assignment-0110-compartments",
+          "centerPixels": [
+            900,
+            345
+          ]
+        },
+        {
+          "id": "assignment-1001-compartments",
+          "centerPixels": [
+            900,
+            410
+          ]
+        },
+        {
+          "id": "assignment-1010-compartments",
+          "centerPixels": [
+            900,
+            475
+          ]
+        },
+        {
+          "id": "assignment-1100-compartments",
+          "centerPixels": [
+            599.999999999999,
+            540
+          ]
+        }
+      ]
+    },
+    {
+      "time": 6,
+      "assignments": [
+        {
+          "id": "assignment-0011-compartments",
+          "centerPixels": [
+            900,
+            215
+          ]
+        },
+        {
+          "id": "assignment-0101-compartments",
+          "centerPixels": [
+            900,
+            280
+          ]
+        },
+        {
+          "id": "assignment-0110-compartments",
+          "centerPixels": [
+            900,
+            345
+          ]
+        },
+        {
+          "id": "assignment-1001-compartments",
+          "centerPixels": [
+            900,
+            410
+          ]
+        },
+        {
+          "id": "assignment-1010-compartments",
+          "centerPixels": [
+            900,
+            475
+          ]
+        },
+        {
+          "id": "assignment-1100-compartments",
+          "centerPixels": [
+            900,
+            540
+          ]
+        }
+      ]
+    },
+    {
+      "time": 8,
+      "assignments": [
+        {
+          "id": "assignment-0011-compartments",
+          "centerPixels": [
+            900,
+            215
+          ]
+        },
+        {
+          "id": "assignment-0101-compartments",
+          "centerPixels": [
+            900,
+            280
+          ]
+        },
+        {
+          "id": "assignment-0110-compartments",
+          "centerPixels": [
+            900,
+            345
+          ]
+        },
+        {
+          "id": "assignment-1001-compartments",
+          "centerPixels": [
+            900,
+            410
+          ]
+        },
+        {
+          "id": "assignment-1010-compartments",
+          "centerPixels": [
+            900,
+            475
+          ]
+        },
+        {
+          "id": "assignment-1100-compartments",
+          "centerPixels": [
+            900,
+            540
+          ]
+        }
+      ]
+    }
+  ],
+  "visibleRelationChecks": [
+    "each identity glyph remains centered inside its own color circle",
+    "each assignment has exactly two whole identity circles on each side of its own moving divider",
+    "assignment bit identity persists through rigid transfer",
+    "one common bracket spans exactly the arrived prefix; superseded brackets are removed",
+    "six distinct rows each present once; earned multiplicity appears only after all six arrive"
+  ],
+  "limits": "No native image or playback inspected. CPU compiled geometry and subject checks do not certify rendered readability or style. Full 16-state enumeration is source-domain checked, while only the six-member proof class is native-visible."
+}

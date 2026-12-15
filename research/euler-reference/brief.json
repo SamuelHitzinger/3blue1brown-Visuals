@@ -1,0 +1,48 @@
+{
+  "title": "Euler animation reconstruction",
+  "reference": "https://www.youtube.com/watch?v=-j8PzkZ70Lg",
+  "source_start_seconds": 240,
+  "source_end_seconds": 600,
+  "duration_seconds": 360,
+  "audio": "silent, confirmed by user",
+  "completion_target": "newly rendered, frame-identical animation requested; tolerance clarification pending",
+  "source_code": "https://github.com/3b1b/videos/blob/master/_2025/laplace/exponentials.py",
+  "source_license": "CC BY-NC-SA 4.0, copyright 3Blue1Brown",
+  "observations": {
+    "playback": "Observed paused frame at 4:21.587: inset derivative diagram and three blue Pi characters with brown teacher, speech bubble.",
+    "transcript": "Timestamped YouTube transcript available; not evidence of visual continuity.",
+    "reference_export": "Browser video download failed; no local full-frame comparison reference."
+  },
+  "proposed_sequences": [
+    {
+      "from": 240,
+      "to": 259,
+      "visual": "Imaginary coefficient; perpendicular velocity"
+    },
+    {
+      "from": 259,
+      "to": 292,
+      "visual": "Character cutaway and component-wise multiplication by i"
+    },
+    {
+      "from": 292,
+      "to": 348,
+      "visual": "Unit-circle trajectory, position and velocity, pi arc"
+    },
+    {
+      "from": 348,
+      "to": 419,
+      "visual": "Exponential notation and Taylor-series vector sum"
+    },
+    {
+      "from": 419,
+      "to": 568,
+      "visual": "S-plane, output plane and real-part graph; imaginary frequencies and complex decay"
+    },
+    {
+      "from": 568,
+      "to": 600,
+      "visual": "Differential-equation interpretation and transition toward harmonic oscillator"
+    }
+  ]
+}

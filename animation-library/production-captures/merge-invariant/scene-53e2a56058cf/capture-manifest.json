@@ -1,0 +1,106 @@
+{
+  "sourceSha256": "53e2a56058cf765ee2f6833afcf936d2a30998eef305e9e1bddc5cc3732c15f3",
+  "modality": "native player screenshots after direct URL seek; no playback inspected",
+  "captures": [
+    {
+      "requestedTime": 1,
+      "actualSliderTime": 1,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t1.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 16,
+      "actualSliderTime": 16,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t16.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 36,
+      "actualSliderTime": 36,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t36.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 39,
+      "actualSliderTime": 39,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t39.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 59,
+      "actualSliderTime": 59,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t59.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 60,
+      "actualSliderTime": 60,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t60.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 61.9,
+      "actualSliderTime": 61.9,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t61.90-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 63,
+      "actualSliderTime": 63,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t63.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 72,
+      "actualSliderTime": 72,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t72.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 72,
+      "actualSliderTime": 72,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t72.00-1530x1039.jpg",
+      "viewport": [
+        1530,
+        1039
+      ]
+    }
+  ]
+}

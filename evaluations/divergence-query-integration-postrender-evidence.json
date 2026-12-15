@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "scope": "Post-render frozen-source and independently decoded clock verification; no visual acceptance",
+  "delivery_sha256": "4e3598bb0a10d702c4680f3a5fa7570f9570ad2686aee5ac3848d6a56d7e630b",
+  "reviewed_source_hashes": {
+    "query_bridge.py": "f9a032f2a214728bf44a9a19200d5b007728971f26a0f1b57d551b6a44660a77",
+    "prelude.py": "51b4f45179070653fe01666abf5e2e8924948da3981b44ebc1074814931feb32",
+    "query_view.py": "36095eb63367704ecc6b95d34ea0a910797578f73c0d1fbc2e245a8c1f86810a",
+    "query_model.py": "ef99a043e2ee47c08677a5029a46c57d31dc03aa0a0bcabff92b3456c524c66f",
+    "model.py": "3ae693a626512f608468b117b083f35c3ec70d0e468d008b8f885a2e3f939293",
+    "film.json": "b1f043ab4c3488bef824529b9e05dd3e902152e0c8e991c5056ea521d8684b5f",
+    "timeline.json": "a2fe761948c275698755d27cad5bef737acc7ba830cadcedf9ea74234503cad3",
+    "full_scene.py": "d4e72f22cbe49ca7eb9d4212c0a518e8a32fc6ffbf805012867a38c25f1714b1"
+  },
+  "eight_frozen_hashes_match": true,
+  "source_interval": [
+    128,
+    238
+  ],
+  "duration": 110,
+  "frames": 6600,
+  "width": 1920,
+  "height": 1080,
+  "fps": 60,
+  "exact_rational_pts": true,
+  "audio_streams": 0,
+  "renderer_clock_matches_source_audit": true,
+  "render_status": "rendered_not_reviewed"
+}

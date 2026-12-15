@@ -1,0 +1,66 @@
+{
+  "source_sha256": "e643ff363d99cc228dfd7da11d32b45b2c2473a2722d203035ab2b06f3142be2",
+  "duration": 8,
+  "engine": "actual unchanged native dist/core.js + latex.js",
+  "sampleCount": 961,
+  "status": "native subject checks pass; visually uninspected",
+  "units": 120,
+  "identityAndMembership": "All actual evaluated IDs, dimensions, fills, strokes preserved at every 120Hz sample",
+  "populations": {
+    "A": {
+      "easy": 10,
+      "hard": 50,
+      "success": 29,
+      "total": 60
+    },
+    "B": {
+      "easy": 50,
+      "hard": 10,
+      "success": 43,
+      "total": 60
+    }
+  },
+  "compiledCriticalText": {
+    "synthetic": "\\text{Synthetic counts}",
+    "legend": "\\text{filled = success; outline = failure}",
+    "easier-comparison": "\\text{easier: }90\\%>80\\%",
+    "harder-comparison": "\\text{harder: }40\\%>30\\%",
+    "A-aggregate": "\\frac{29}{60}",
+    "B-aggregate": "\\frac{43}{60}",
+    "A-easy-fraction": "\\frac{9}{10}=90\\%",
+    "A-hard-fraction": "\\frac{20}{50}=40\\%",
+    "B-easy-fraction": "\\frac{40}{50}=80\\%",
+    "B-hard-fraction": "\\frac{3}{10}=30\\%"
+  },
+  "minUnitGap": {
+    "distance": 0.019999999999998685,
+    "time": 1.7,
+    "objects": [
+      "unit-B-hard-0",
+      "unit-B-hard-1"
+    ]
+  },
+  "minLabelUnit": {
+    "distance": 0.24213099999999987,
+    "time": 3.85,
+    "objects": [
+      "A-population",
+      "unit-A-hard-20"
+    ]
+  },
+  "minLabelLabel": {
+    "distance": 0.19240000000000002,
+    "time": 0.025,
+    "objects": [
+      "B-easy-fraction",
+      "B-hard-fraction"
+    ]
+  },
+  "issues": [],
+  "internalGlyphLayers": {
+    "morphs": 0,
+    "method": "All evaluated LaTeX objects inspected for morph layers at 120Hz; no formula morphs; stable labels retain one original glyph layer. Operand changes are separate static subgroup versus aggregate objects with disjoint visibility intervals."
+  },
+  "combinedMeaning": "Local denominators 10/50 belong to initial subgroups. Aggregate fractions enter only after same 60 units combine. Denominator bracket spans all 60 equally spaced units; numerator bracket spans only the final success run. Mixture identity remains in every unit color.",
+  "limits": "State and glyph geometry are native checks only; actual browser captures and author inspection still required."
+}

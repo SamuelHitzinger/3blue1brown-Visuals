@@ -1,0 +1,373 @@
+{
+  "topic": "convolution-overlap",
+  "candidate": "scene",
+  "revision": "r0",
+  "source": "scene.js",
+  "sourceSha256": "5c4d1b20de42696f53fc443b877ef851b64b5e7f22fc910617b1b47b87fd5c2e",
+  "duration": 76,
+  "author": "/root/animation_library_orchestrator/convolution_author_v4",
+  "captureManifest": "animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/capture-manifest.json",
+  "inspectionModality": "All24 supplied current-source native PNGs actually viewed via image tool; no author playback",
+  "allSuppliedCurrentImagesViewed": true,
+  "sourceAndImageHashesVerified": true,
+  "images": [
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/0.800-1280x720.png",
+      "sha256": "9253a686153f1c05f78ab40cbb9819bea13b361930b46fbc62d15449c207c59d",
+      "requestedTime": 0.8,
+      "actualAXTime": 0.800000011920929,
+      "observedSliderTime": 0.8,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Initial functions: teal f spans tau0..3 and orange original h spans u0..2 on its own axis. Violet u0.5 tag is asymmetrically placed one quarter of the kernel width from its left endpoint. Both definitions and coordinate names are readable; substantial lower empty space is reserved for the later product/output construction."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/7.500-1280x720.png",
+      "sha256": "5b6e5e19ee613c44c3b35f31fe8c4d0014b8973eaefa68a949221880e8c87505",
+      "requestedTime": 7.5,
+      "actualAXTime": 7.5,
+      "observedSliderTime": 7.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Copy interior: the active orange kernel and violet tag travel together above the tau-axis label. The original right-hand kernel/tag remains faintly visible as retained source evidence. The active copy is separated from nearby definitions at this sampled pose; no current tau formula is prematurely attached during placement."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/9.000-1280x720.png",
+      "sha256": "566e76eee37c282f538899ded3f342d2fb4eb938a5560aca8ef41459c6313da4",
+      "requestedTime": 9,
+      "actualAXTime": 9,
+      "observedSliderTime": 9,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Copy endpoint: orange h(tau) is on the fixed tau axis over0..2, and the violet tag has current tau0.50. The retained original still has u0.5. Complete relation tau=u agrees for the tagged correspondence. Shared top strokes preserve discernible orange and teal edges."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/13.000-1280x720.png",
+      "sha256": "c468512b30cee16bbcffb1858d52957603bc32e0cbd7002ecaba6f3ed959182b",
+      "requestedTime": 13,
+      "actualAXTime": 13,
+      "observedSliderTime": 13,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Reflection interior13s: the orange copy narrows toward tau0; tag readouttau0.34 agrees with its intermediate location. The text names the operation reflect abouttau0. It does not call this intermediate shape the final h(−tau). Original reference still shows the tagged u0.5."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/14.000-1280x720.png",
+      "sha256": "bd9e6a99ab7ecf44c0b0b7a83a07b9a3a5617d6642f480b50132dacab61bbbab",
+      "requestedTime": 14,
+      "actualAXTime": 14,
+      "observedSliderTime": 14,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Reflection midpoint14s: the copied shape is collapsed at tau0 and the current tag reads0.00. The operation label makes this a construction state. It is not presented as a separate signal model or a current final-reflection formula."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/15.000-1280x720.png",
+      "sha256": "f2e665da5a96291e1937dc51964ce3ae0827b30a4d028264dc2007c795362245",
+      "requestedTime": 15,
+      "actualAXTime": 15,
+      "observedSliderTime": 15,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Reflection interior15s: the tag has crossed to negative tau and reads−0.34. The orange copy lies left ofzero while fixed teal f has stayed0..3. The unchanged original positive-u tag makes the reversal perceptible despite rectangular symmetry."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/16.000-1280x720.png",
+      "sha256": "bcf051b1b8cb065b4b8c94b4612d716fee62e703d3c4b3c45b6f96a76aaf5916",
+      "requestedTime": 16,
+      "actualAXTime": 16,
+      "observedSliderTime": 16,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Reflected endpoint16s: orange support is−2..0 and the violet tag is−0.50. The complete tau=−u=−0.5 relation and h(−tau) label agree. The original right-hand h(u) and u0.5 label remain available for comparison."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/20.500-1280x720.png",
+      "sha256": "8e3ceff04180a9e8583d2ed8f1b5050ab2a9443c33e03ac447184ee822683b64",
+      "requestedTime": 20.5,
+      "actualAXTime": 20.5,
+      "observedSliderTime": 20.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Annotation relocation20.5s: the used original reference has disappeared while h definition stays. Reflected kernel/tag and the still-correct tau=−u=−0.5 relation remain unchanged; the h(−tau) annotation and relation occupy separate clear locations while moving."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/23.000-1280x720.png",
+      "sha256": "669c7f16804403ff2653e6ed0a8e110b895ca3bbe55310fed99d90568f3d20e8",
+      "requestedTime": 23,
+      "actualAXTime": 23,
+      "observedSliderTime": 23,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Translation interior23s: currentx0.50 shifts kernel support to−1.5..0.5. Violet tag is attau0.00, agreeing with tau=x−u for the already established u0.5. Text translate byx names the operation; integrationtau, output parameterx and kernelargumentu are not conflated."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/28.000-1280x720.png",
+      "sha256": "29056a565dffe5714401e8a7637ac91247b37c943de8fe9f72bf8d93c6d16f73",
+      "requestedTime": 28,
+      "actualAXTime": 28,
+      "observedSliderTime": 28,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Mapping28s: x1.00, taggedtau0.50 and u=x−tau agree with taggedu0.5. The orange support−1..1 is correctly named h(x−tau). No correlation-style x+tau mapping is shown."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/35.000-1280x720.png",
+      "sha256": "ba7807fec7ebb78565e9a10643c02d936ebeeba20978ff67bd452321799486ff",
+      "requestedTime": 35,
+      "actualAXTime": 35,
+      "observedSliderTime": 35,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Zero product35s: kernel−2..0 only touches f atzero. No positive gold area or width is drawn; area=1×0.00=0.00 is truthful. The currentx readout is0.00. The product label and unit-height scale remain separated from controls and geometry."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/37.500-1280x720.png",
+      "sha256": "7f785a90bbaa232e64aed5be1585f74d0ae60e29a02f1dc6c07e1616b692deaf",
+      "requestedTime": 37.5,
+      "actualAXTime": 37.5,
+      "observedSliderTime": 37.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Growing product37.5s: currentx0.25 produces intersection0..0.25. Thin gold guides align with its boundaries and the gold width ruler matches that interval. The complete area equality1×0.25=0.25 is consistent. No output sample has yet been claimed."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/43.517-1280x720.png",
+      "sha256": "387e72e1939ba5750c5c1b0b251020b26cf7e61927a49e7ff475d3ed7b8cdfeb",
+      "requestedTime": 43.517,
+      "actualAXTime": 43.516998291015625,
+      "observedSliderTime": 43.517,
+      "viewport": [
+        1280,
+        720
+      ],
+      "originalClosestApproachRequest": 43.516666666666666,
+      "nativeSliderStepTime": 43.517,
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Width-transfer closest pose43.517s: original product and ruler remain atwidth0.5, while a copied gold segment approaches the output coordinate system. The segment remains visibly clear of height tick1. A separate zero-output reference is on the output origin; the traveling copy is not yet labeled as a current selected output sample. This capture uses the actual slider-rounded time, not the unrendered requested43.516667."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/44.000-1280x720.png",
+      "sha256": "66208b0df55992a8cf4cf8632abb5cc9b8522512747052e0f4f7aaf366174e25",
+      "requestedTime": 44,
+      "actualAXTime": 44,
+      "observedSliderTime": 44,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Transfer endpoint44s: copied length is the vertical ordinate atx0.5, ending aty0.5 with a gold sample. Product-to-output feed joins the product midpoint to that sample. y(x)=area and area=1×0.50=0.50 agree, and the baseline-aligned equation is legible."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/49.200-1280x720.png",
+      "sha256": "2b236fef7a0c9dc0a3f8265cd80676fea86889cfa9820436c61628d118943918",
+      "requestedTime": 49.2,
+      "actualAXTime": 49.20000076293945,
+      "observedSliderTime": 49.2,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Notation49.2s: selected sample has returned tox0/y0, retaining the previously earned short trace. The wordarea is fading but is the only RHS operand visible. The fixed y(x)= is unchanged; area=0 remains correct and no stale positive-area feed remains visible."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/49.700-1280x720.png",
+      "sha256": "8370a929ffbd13875965af38b819d50fc5416ca469caa0bc80c27f3963dcd279",
+      "requestedTime": 49.7,
+      "actualAXTime": 49.70000076293945,
+      "observedSliderTime": 49.7,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Notation49.7s: the wordarea is absent and the definite integral alone is fading in. Both−∞ and∞ limits are readable. There is no visible old/new operand double exposure, and the equation lhs/equals remain stationary and aligned."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/50.000-1280x720.png",
+      "sha256": "91e84d5fd63c5b1e37907cbcf10a0b977318db322d54fd6dc5d6d1cf61f2efcf",
+      "requestedTime": 50,
+      "actualAXTime": 50,
+      "observedSliderTime": 50,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Notation result50s: the complete bounded integral is fully readable. Currentx0 and output0 agree with zero measure. Coincident product boundaries and a thin feed reappear at the start of the next sweep; they are zero-width construction guides, not a positive-area fill. Their endpoints meet the product/outputzero. The earlier0..0.5 trace is retained as already measured history."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/52.500-1280x720.png",
+      "sha256": "37da129e6da47217be33f9c87075cd794c011f88d459587db2e3dda3d959c48c",
+      "requestedTime": 52.5,
+      "actualAXTime": 52.5,
+      "observedSliderTime": 52.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Rising52.5s: currentx1.00 gives product width/area1 and output height1. The selected sample lies on the rising trace; the original zero reference remains. Actual interval endpoints and guides agree, while the whole-real-line integral retains explicit bounds."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/57.000-1280x720.png",
+      "sha256": "cb2a38e41cb445e87d63c7df115f8ccb4355a74731da37ef69339547a7e05b0b",
+      "requestedTime": 57,
+      "actualAXTime": 57,
+      "observedSliderTime": 57,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Full overlap57s: atx2 the kernel0..2 is contained in f0..3. Product has width2, area2 and outputordinate2. The two colors remain identifiable at shared-height segments, and the feed ends at the selected sample."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/61.000-1280x720.png",
+      "sha256": "fed706b3088f8b2da319b1db2259a9f48410ab93d58a26da9cf594c1a0192fe1",
+      "requestedTime": 61,
+      "actualAXTime": 61,
+      "observedSliderTime": 61,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Plateau61s: x2.50 differs from area2.00. Product interval0.5..2.5 has merely shifted withinf, and sample height remains2 while the trace becomes horizontal. This visible containment earns the plateau; it is not only a changed counter."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/66.000-1280x720.png",
+      "sha256": "06b9b9cd21ef1a2d6e11ed091a6f96260d6c40a6bbf282fe4a515e1533bddb6d",
+      "requestedTime": 66,
+      "actualAXTime": 66,
+      "observedSliderTime": 66,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Shrinking66s: atx4 the kernel2..4 intersectsf over2..3. Product width1, area1 and selected output height1 agree. The descending trace and thin routed feed are visually distinct and no connector crosses the nearby equation or currentx label."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/69.000-1280x720.png",
+      "sha256": "24f708c60bf9839af2bc313a8cd8070fc7c17e9189643af5948e7a33ce40fd42",
+      "requestedTime": 69,
+      "actualAXTime": 69,
+      "observedSliderTime": 69,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Zero endpoint69s: f and translated kernel meet attau3 only. Positive product fill, width ruler and obsolete feed/guides are absent. Area=1×0.00=0.00 agrees with the selected output point atx5,y0. The complete trapezoid retains its earlier zero origin."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/75.999-1280x720.png",
+      "sha256": "dcbbe3133bb217e02c9e3cd534ad16fed7c6ab62c4854a2a28c1b6526947a5f4",
+      "requestedTime": 75.999,
+      "actualAXTime": 75.9990005493164,
+      "observedSliderTime": 75.999,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Canonical final75.999s: the same settledzero construction and earned trapezoidal trace remain. Integral limits, pulse definitions, coordinate names and currentx5.00 remain legible. Navigation and transport do not overlap the mathematical content."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/scene-5c4d1b20de42/75.999-1530x1039.png",
+      "sha256": "068da2d75d9a097b3191b70144c623efead14721ea51f424fdd876ce5da1a354",
+      "requestedTime": 75.999,
+      "actualAXTime": 75.9990005493164,
+      "observedSliderTime": 75.999,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native slider-seek still PNG",
+      "finding": "Tall final75.999s: the canonical scene is uniformly fitted with letterboxing at1530×1039. Text and world geometry remain together; both integral limits and zero endpoint are legible, with controls clear. This establishes the sampled settled fit only, not browser fullscreen or uninterrupted playback."
+    }
+  ],
+  "materialFindings": [],
+  "status": "author still inspection complete; no material defect observed in supplied current-source frames; independent full gate pending",
+  "observations": {
+    "reasoning": "The retained originalu0.5 marker is copied and visibly reflected to taggedtau−0.5. Translation and rearrangement match tau=x−u and u=x−tau. Product support, unit height, area, width transfer, selected ordinate and retained trace agree at observed zero/partial/full/plateau/shrink/zero states. Whole-real-line integral limits are explicit.",
+    "completeRelations": "Reflection tween is named as an operation; final h(−tau) is withheld until settled. The traveling width is a construction copy until the output sample appears. Current area/output values agree. At49–50 only one RHS operand is visible at each inspected transition frame; same lhs/equals remains fixed.",
+    "visualAssociations": "Violet identifies the marked coordinate, orange the original/transformed kernel, teal the fixed input, gold product area and output. Original comparison remains during reflection. Product guides share the true overlap endpoints; feed joins its midpoint to the selected output sample. No sampled competing-label connector route or glyph collision observed.",
+    "referenceStyle": "Original topic-specific objects perform the inference in a continuous asymmetric world. Persistent functions and the retained reference precede each operation. The initial lower half is intentionally sparse, later occupied by product/output reasoning. No title–chart–footer template or recap card is introduced. Independent style verdict is not inferred.",
+    "delivery": "Controls visible in all supplied1280×720 captures; final1530×1039 fit preserves objects and labels. Source remains frozen. These stills do not certify play/pause/seeking behavior or normal-speed pacing."
+  },
+  "preflightProvenance": {
+    "internalRhsHandling": "Preventive sequential RHS handling was production-cued preflight based on a different scene. It was not a published-candidate repair and is not counted as independent author defect discovery.",
+    "copyPathClearance": "Author native bounds preflight found and repaired the copied-kernel/tau-label crossing before initial full-source publication. Current native7.5s still was inspected for the repaired path."
+  },
+  "remainingLimits": [
+    "Discrete current-source stills only; no uninterrupted author playback.",
+    "No author claim of every-frame perceptual readability or normal-speed pacing.",
+    "Settled tall endpoint only; no browser-fullscreen API claim.",
+    "No parent full verdict was read or inherited while producing this receipt.",
+    "No source edits were made during inspection; full acceptance requires the separate independent gate."
+  ]
+}

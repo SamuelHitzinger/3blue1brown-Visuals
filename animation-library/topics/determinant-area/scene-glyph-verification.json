@@ -1,0 +1,3836 @@
+{
+  "source_sha256": "8644f95649a3a7acb200f33effb2c6916116c3ff9135af8f0f8e5c7a901f723c",
+  "criticalCompiledText": {
+    "input-basis-label-e1": "e_1",
+    "input-basis-label-e2": "e_2",
+    "image-basis-label-e1": "M e_1",
+    "image-basis-label-e2": "M e_2",
+    "input-slice-length": "1",
+    "image-slice-length": "\\animnum{w}",
+    "height-one": "1",
+    "height-name": "\\text{height}",
+    "input-unit-name": "\\text{one area unit}",
+    "input-area": "\\text{area}=1",
+    "coordinate-map": "M(x,y)=(ax+sy,y)",
+    "current-matrix": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+    "signed-determinant": "\\det M=\\animnum{d}",
+    "orientation-sign-positive": "+",
+    "orientation-sign-negative": "-",
+    "imageAreaBefore": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\animpart{product}{\\animnum{w}\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+    "imageAreaGap": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\phantom{-0.00\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+    "imageAreaAfter": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\rlap{\\kern0.95em\\animpart{magnitude}{|\\det M|}}\\phantom{-0.00\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}"
+  },
+  "closestGlyphStrokeApproaches": [
+    {
+      "label": "image-slice-length",
+      "object": "image-slice",
+      "clearancePixels": 6.749999999999977,
+      "time": 28
+    },
+    {
+      "label": "input-slice-length",
+      "object": "input-slice",
+      "clearancePixels": 7.075000000000012,
+      "time": 4.883333333333334
+    },
+    {
+      "label": "image-slice-length",
+      "object": "image-row-4",
+      "clearancePixels": 9.1447489277906,
+      "time": 27.641666666666666
+    },
+    {
+      "label": "image-basis-label-e2",
+      "object": "image-basis-e2-arrowhead",
+      "clearancePixels": 9.874500000000008,
+      "time": 0.2
+    },
+    {
+      "label": "input-slice-length",
+      "object": "input-row-4",
+      "clearancePixels": 10.74166666666664,
+      "time": 4.966666666666667
+    },
+    {
+      "label": "orientation-sign-negative",
+      "object": "orientation-negative",
+      "clearancePixels": 13.208460509226871,
+      "time": 60.483333333333334
+    },
+    {
+      "label": "orientation-sign-positive",
+      "object": "orientation-positive",
+      "clearancePixels": 14.090325119998171,
+      "time": 34.141666666666666
+    },
+    {
+      "label": "image-basis-label-e1",
+      "object": "image-vertex-0",
+      "clearancePixels": 15.927499999999963,
+      "time": 46.916666666666664
+    },
+    {
+      "label": "image-basis-label-e1",
+      "object": "image-vertex-1",
+      "clearancePixels": 15.927499999999963,
+      "time": 47
+    },
+    {
+      "label": "image-basis-label-e2",
+      "object": "image-vertex-2",
+      "clearancePixels": 15.954500000000007,
+      "time": 47.61666666666667
+    },
+    {
+      "label": "image-basis-label-e2",
+      "object": "image-vertex-3",
+      "clearancePixels": 15.954500000000007,
+      "time": 0.2
+    },
+    {
+      "label": "image-basis-label-e1",
+      "object": "image-basis-e1",
+      "clearancePixels": 16.877499999999962,
+      "time": 28
+    },
+    {
+      "label": "image-basis-label-e1",
+      "object": "image-basis-e1-arrowhead",
+      "clearancePixels": 17.36391123340969,
+      "time": 54.166666666666664
+    },
+    {
+      "label": "image-basis-label-e1",
+      "object": "image-basis-e2",
+      "clearancePixels": 17.827499999999965,
+      "time": 46.916666666666664
+    },
+    {
+      "label": "image-basis-label-e2",
+      "object": "image-basis-e2",
+      "clearancePixels": 17.85450000000001,
+      "time": 0.2
+    },
+    {
+      "label": "image-basis-label-e1",
+      "object": "image-edge-bottom",
+      "clearancePixels": 18.227499999999964,
+      "time": 28
+    },
+    {
+      "label": "image-basis-label-e2",
+      "object": "image-edge-top",
+      "clearancePixels": 18.254500000000004,
+      "time": 60.4
+    },
+    {
+      "label": "image-basis-label-e1",
+      "object": "image-edge-left",
+      "clearancePixels": 18.727499999999964,
+      "time": 46.916666666666664
+    },
+    {
+      "label": "image-basis-label-e1",
+      "object": "image-edge-right",
+      "clearancePixels": 18.727499999999964,
+      "time": 47
+    },
+    {
+      "label": "image-basis-label-e2",
+      "object": "image-edge-left",
+      "clearancePixels": 18.754500000000007,
+      "time": 0.2
+    },
+    {
+      "label": "image-basis-label-e2",
+      "object": "image-edge-right",
+      "clearancePixels": 18.754500000000007,
+      "time": 47.61666666666667
+    },
+    {
+      "label": "height-one",
+      "object": "common-height",
+      "clearancePixels": 19.621000000000002,
+      "time": 4.9
+    },
+    {
+      "label": "input-basis-label-e2",
+      "object": "input-basis-e2",
+      "clearancePixels": 20.241138999999997,
+      "time": 0.20833333333333334
+    },
+    {
+      "label": "orientation-sign-positive",
+      "object": "image-basis-e1",
+      "clearancePixels": 20.839999999999996,
+      "time": 34.141666666666666
+    },
+    {
+      "label": "input-basis-label-e1",
+      "object": "input-basis-e1",
+      "clearancePixels": 21.10800000000004,
+      "time": 0.20833333333333334
+    },
+    {
+      "label": "input-basis-label-e2",
+      "object": "input-unit-outline",
+      "clearancePixels": 21.141138999999995,
+      "time": 0.23333333333333334
+    },
+    {
+      "label": "input-basis-label-e2",
+      "object": "input-row-2",
+      "clearancePixels": 21.543769883688846,
+      "time": 4.966666666666667
+    },
+    {
+      "label": "input-basis-label-e1",
+      "object": "input-unit-outline",
+      "clearancePixels": 22.008000000000038,
+      "time": 0.23333333333333334
+    },
+    {
+      "label": "orientation-sign-positive",
+      "object": "image-edge-bottom",
+      "clearancePixels": 22.189999999999998,
+      "time": 34.141666666666666
+    },
+    {
+      "label": "orientation-sign-positive",
+      "object": "image-basis-e2",
+      "clearancePixels": 23.544524219400913,
+      "time": 34.141666666666666
+    },
+    {
+      "label": "height-name",
+      "object": "common-height",
+      "clearancePixels": 23.599999999999987,
+      "time": 4.9
+    },
+    {
+      "label": "height-name",
+      "object": "common-height-top",
+      "clearancePixels": 23.599999999999987,
+      "time": 4.9
+    },
+    {
+      "label": "orientation-sign-positive",
+      "object": "image-edge-left",
+      "clearancePixels": 24.44452421940091,
+      "time": 34.141666666666666
+    },
+    {
+      "label": "orientation-sign-positive",
+      "object": "orientation-positive-arrowhead",
+      "clearancePixels": 26.54288278183359,
+      "time": 34.141666666666666
+    },
+    {
+      "label": "input-basis-label-e2",
+      "object": "input-row-1",
+      "clearancePixels": 29.46659072783439,
+      "time": 4.966666666666667
+    },
+    {
+      "label": "orientation-sign-negative",
+      "object": "image-basis-e1",
+      "clearancePixels": 29.575999999999986,
+      "time": 60.483333333333334
+    }
+  ],
+  "collisions": [],
+  "labelLabelCollisions": [],
+  "samples": [
+    {
+      "time": 4,
+      "a": 1,
+      "s": 0,
+      "area": 1,
+      "determinant": 1,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          930,
+          520
+        ],
+        [
+          930,
+          300
+        ],
+        [
+          710,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          710,
+          410
+        ],
+        [
+          930,
+          410
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            794.5714,
+            539.7275,
+            843.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            684.5714,
+            257.7275,
+            734.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": 1,
+            "s": 0
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        }
+      ]
+    },
+    {
+      "time": 8,
+      "a": 1,
+      "s": 0,
+      "area": 1,
+      "determinant": 1,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          930,
+          520
+        ],
+        [
+          930,
+          300
+        ],
+        [
+          710,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          710,
+          410
+        ],
+        [
+          930,
+          410
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            794.5714,
+            539.7275,
+            843.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            684.5714,
+            257.7275,
+            734.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-slice-length",
+          "tex": "1",
+          "boundsPixels": [
+            225.825,
+            384.675,
+            234.425,
+            401.325
+          ]
+        },
+        {
+          "id": "image-slice-length",
+          "tex": "\\animnum{w}",
+          "numbers": {
+            "w": 1
+          },
+          "boundsPixels": [
+            809.575,
+            383.65,
+            850.95,
+            400.85
+          ]
+        },
+        {
+          "id": "height-name",
+          "tex": "\\text{height}",
+          "boundsPixels": [
+            497.924,
+            254.2,
+            561.332,
+            275.8
+          ]
+        },
+        {
+          "id": "height-one",
+          "tex": "1",
+          "boundsPixels": [
+            500.491,
+            436.009,
+            509.779,
+            453.991
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": 1,
+            "s": 0
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        }
+      ]
+    },
+    {
+      "time": 12.4,
+      "a": 1,
+      "s": 0.3500000000000003,
+      "area": 1,
+      "determinant": 1,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          930,
+          520
+        ],
+        [
+          1007,
+          300
+        ],
+        [
+          787,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          748.5,
+          410
+        ],
+        [
+          968.5,
+          410
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            794.5714,
+            539.7275,
+            843.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            761.5714,
+            257.7275,
+            811.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-slice-length",
+          "tex": "1",
+          "boundsPixels": [
+            225.825,
+            384.675,
+            234.425,
+            401.325
+          ]
+        },
+        {
+          "id": "image-slice-length",
+          "tex": "\\animnum{w}",
+          "numbers": {
+            "w": 1
+          },
+          "boundsPixels": [
+            848.075,
+            383.65,
+            889.45,
+            400.85
+          ]
+        },
+        {
+          "id": "height-name",
+          "tex": "\\text{height}",
+          "boundsPixels": [
+            497.924,
+            254.2,
+            561.332,
+            275.8
+          ]
+        },
+        {
+          "id": "height-one",
+          "tex": "1",
+          "boundsPixels": [
+            500.491,
+            436.009,
+            509.779,
+            453.991
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": 1,
+            "s": 0.3500000000000003
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        }
+      ]
+    },
+    {
+      "time": 15.4,
+      "a": 1,
+      "s": 0.7,
+      "area": 1,
+      "determinant": 1,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          930,
+          520
+        ],
+        [
+          1084,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          1007,
+          410
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            794.5714,
+            539.7275,
+            843.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-slice-length",
+          "tex": "1",
+          "boundsPixels": [
+            225.825,
+            384.675,
+            234.425,
+            401.325
+          ]
+        },
+        {
+          "id": "image-slice-length",
+          "tex": "\\animnum{w}",
+          "numbers": {
+            "w": 1
+          },
+          "boundsPixels": [
+            886.575,
+            383.65,
+            927.95,
+            400.85
+          ]
+        },
+        {
+          "id": "height-name",
+          "tex": "\\text{height}",
+          "boundsPixels": [
+            497.924,
+            254.2,
+            561.332,
+            275.8
+          ]
+        },
+        {
+          "id": "height-one",
+          "tex": "1",
+          "boundsPixels": [
+            500.491,
+            436.009,
+            509.779,
+            453.991
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": 1,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        }
+      ]
+    },
+    {
+      "time": 18,
+      "a": 1,
+      "s": 0.7,
+      "area": 1,
+      "determinant": 1,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          930,
+          520
+        ],
+        [
+          1084,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          1007,
+          410
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            794.5714,
+            539.7275,
+            843.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-slice-length",
+          "tex": "1",
+          "boundsPixels": [
+            225.825,
+            384.675,
+            234.425,
+            401.325
+          ]
+        },
+        {
+          "id": "image-slice-length",
+          "tex": "\\animnum{w}",
+          "numbers": {
+            "w": 1
+          },
+          "boundsPixels": [
+            886.575,
+            383.65,
+            927.95,
+            400.85
+          ]
+        },
+        {
+          "id": "height-name",
+          "tex": "\\text{height}",
+          "boundsPixels": [
+            497.924,
+            254.2,
+            561.332,
+            275.8
+          ]
+        },
+        {
+          "id": "height-one",
+          "tex": "1",
+          "boundsPixels": [
+            500.491,
+            436.009,
+            509.779,
+            453.991
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": 1,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\animpart{product}{\\animnum{w}\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "w": 1,
+            "A": 1
+          },
+          "boundsPixels": [
+            721.87,
+            584.47,
+            1037.2508,
+            603.734
+          ]
+        }
+      ]
+    },
+    {
+      "time": 25,
+      "a": 1.25,
+      "s": 0.7,
+      "area": 1.25,
+      "determinant": 1.25,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          985,
+          520
+        ],
+        [
+          1139,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          1062,
+          410
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            822.0714,
+            539.7275,
+            871.127403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-slice-length",
+          "tex": "1",
+          "boundsPixels": [
+            225.825,
+            384.675,
+            234.425,
+            401.325
+          ]
+        },
+        {
+          "id": "image-slice-length",
+          "tex": "\\animnum{w}",
+          "numbers": {
+            "w": 1.25
+          },
+          "boundsPixels": [
+            914.35,
+            383.65,
+            955.45,
+            400.85
+          ]
+        },
+        {
+          "id": "height-name",
+          "tex": "\\text{height}",
+          "boundsPixels": [
+            497.924,
+            254.2,
+            561.332,
+            275.8
+          ]
+        },
+        {
+          "id": "height-one",
+          "tex": "1",
+          "boundsPixels": [
+            500.491,
+            436.009,
+            509.779,
+            453.991
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": 1.25,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\animpart{product}{\\animnum{w}\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "w": 1.25,
+            "A": 1.25
+          },
+          "boundsPixels": [
+            749.37,
+            584.47,
+            1064.7508,
+            603.734
+          ]
+        }
+      ]
+    },
+    {
+      "time": 28,
+      "a": 1.5,
+      "s": 0.7,
+      "area": 1.5,
+      "determinant": 1.5,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          1040,
+          520
+        ],
+        [
+          1194,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          1117,
+          410
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            849.5714,
+            539.7275,
+            898.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-slice-length",
+          "tex": "1",
+          "boundsPixels": [
+            225.825,
+            384.675,
+            234.425,
+            401.325
+          ]
+        },
+        {
+          "id": "image-slice-length",
+          "tex": "\\animnum{w}",
+          "numbers": {
+            "w": 1.5
+          },
+          "boundsPixels": [
+            941.575,
+            383.65,
+            982.95,
+            400.85
+          ]
+        },
+        {
+          "id": "height-name",
+          "tex": "\\text{height}",
+          "boundsPixels": [
+            497.924,
+            254.2,
+            561.332,
+            275.8
+          ]
+        },
+        {
+          "id": "height-one",
+          "tex": "1",
+          "boundsPixels": [
+            500.491,
+            436.009,
+            509.779,
+            453.991
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": 1.5,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\animpart{product}{\\animnum{w}\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "w": 1.5,
+            "A": 1.5
+          },
+          "boundsPixels": [
+            776.87,
+            584.47,
+            1092.2508,
+            603.734
+          ]
+        }
+      ]
+    },
+    {
+      "time": 35,
+      "a": 1.5,
+      "s": 0.7,
+      "area": 1.5,
+      "determinant": 1.5,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          1040,
+          520
+        ],
+        [
+          1194,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          1117,
+          410
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            849.5714,
+            539.7275,
+            898.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": 1.5,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\animpart{product}{\\animnum{w}\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "w": 1.5,
+            "A": 1.5
+          },
+          "boundsPixels": [
+            776.87,
+            584.47,
+            1092.2508,
+            603.734
+          ]
+        },
+        {
+          "id": "orientation-sign-positive",
+          "tex": "+",
+          "boundsPixels": [
+            770.676,
+            477.69,
+            789.324,
+            496.31
+          ]
+        },
+        {
+          "id": "signed-determinant",
+          "tex": "\\det M=\\animnum{d}",
+          "numbers": {
+            "d": 1.5
+          },
+          "boundsPixels": [
+            790.0052000000001,
+            214.136,
+            969.8268,
+            234.184
+          ]
+        }
+      ]
+    },
+    {
+      "time": 40,
+      "a": 1.5,
+      "s": 0.7,
+      "area": 1.5,
+      "determinant": 1.5,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          1040,
+          520
+        ],
+        [
+          1194,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          1117,
+          410
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            849.5714,
+            539.7275,
+            898.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": 1.5,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\animpart{product}{\\animnum{w}\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "w": 1.5,
+            "A": 1.5
+          },
+          "boundsPixels": [
+            776.87,
+            584.47,
+            1092.2508,
+            603.734
+          ]
+        },
+        {
+          "id": "orientation-sign-positive",
+          "tex": "+",
+          "boundsPixels": [
+            770.676,
+            477.69,
+            789.324,
+            496.31
+          ]
+        },
+        {
+          "id": "signed-determinant",
+          "tex": "\\det M=\\animnum{d}",
+          "numbers": {
+            "d": 1.5
+          },
+          "boundsPixels": [
+            790.0052000000001,
+            214.136,
+            969.8268,
+            234.184
+          ]
+        }
+      ]
+    },
+    {
+      "time": 44.8,
+      "a": 0.7500000000000013,
+      "s": 0.7,
+      "area": 0.7500000000000013,
+      "determinant": 0.7500000000000013,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          875.0000000000002,
+          520
+        ],
+        [
+          1029.0000000000002,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          952.0000000000002,
+          410
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            767.0714000000002,
+            539.7275,
+            816.1274030000001,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": 0.7500000000000013,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\animpart{product}{\\animnum{w}\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "w": 0.7500000000000013,
+            "A": 0.7500000000000013
+          },
+          "boundsPixels": [
+            694.3700000000001,
+            584.19,
+            1009.7508,
+            603.734
+          ]
+        },
+        {
+          "id": "signed-determinant",
+          "tex": "\\det M=\\animnum{d}",
+          "numbers": {
+            "d": 0.7500000000000013
+          },
+          "boundsPixels": [
+            790.0052000000001,
+            214.136,
+            969.8268,
+            234.184
+          ]
+        }
+      ]
+    },
+    {
+      "time": 48.8,
+      "a": 0.002510528020732261,
+      "s": 0.7,
+      "area": 0.002510528020732261,
+      "determinant": 0.002510528020732261,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          710.552316164561,
+          520
+        ],
+        [
+          864.552316164561,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          787.5523161645611,
+          410
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            684.8475580822806,
+            539.7275,
+            733.9035610822805,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": 0.002510528020732261,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\animpart{product}{\\animnum{w}\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "w": 0.002510528020732261,
+            "A": 0.002510528020732261
+          },
+          "boundsPixels": [
+            612.1461580822805,
+            584.47,
+            927.5269580822805,
+            603.734
+          ]
+        },
+        {
+          "id": "signed-determinant",
+          "tex": "\\det M=\\animnum{d}",
+          "numbers": {
+            "d": 0.002510528020732261
+          },
+          "boundsPixels": [
+            790.0052000000001,
+            214.136,
+            969.8268,
+            234.184
+          ]
+        }
+      ]
+    },
+    {
+      "time": 49,
+      "a": 0,
+      "s": 0.7,
+      "area": 0,
+      "determinant": 0,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          710,
+          520
+        ],
+        [
+          864,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          787,
+          410
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            684.5714,
+            539.7275,
+            733.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": 0,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\animpart{product}{\\animnum{w}\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "w": 0,
+            "A": 0
+          },
+          "boundsPixels": [
+            611.87,
+            584.47,
+            927.2508,
+            603.734
+          ]
+        },
+        {
+          "id": "signed-determinant",
+          "tex": "\\det M=\\animnum{d}",
+          "numbers": {
+            "d": 0
+          },
+          "boundsPixels": [
+            790.0052000000001,
+            214.136,
+            969.8268,
+            234.184
+          ]
+        }
+      ]
+    },
+    {
+      "time": 50,
+      "a": 0,
+      "s": 0.7,
+      "area": 0,
+      "determinant": 0,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          710,
+          520
+        ],
+        [
+          864,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          787,
+          410
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            684.5714,
+            539.7275,
+            733.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": 0,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\animpart{product}{\\animnum{w}\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "w": 0,
+            "A": 0
+          },
+          "boundsPixels": [
+            611.87,
+            584.47,
+            927.2508,
+            603.734
+          ]
+        },
+        {
+          "id": "signed-determinant",
+          "tex": "\\det M=\\animnum{d}",
+          "numbers": {
+            "d": 0
+          },
+          "boundsPixels": [
+            790.0052000000001,
+            214.136,
+            969.8268,
+            234.184
+          ]
+        }
+      ]
+    },
+    {
+      "time": 52,
+      "a": 0,
+      "s": 0.7,
+      "area": 0,
+      "determinant": 0,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          710,
+          520
+        ],
+        [
+          864,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          787,
+          410
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            684.5714,
+            539.7275,
+            733.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": 0,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\animpart{product}{\\animnum{w}\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "w": 0,
+            "A": 0
+          },
+          "boundsPixels": [
+            611.87,
+            584.47,
+            927.2508,
+            603.734
+          ]
+        },
+        {
+          "id": "signed-determinant",
+          "tex": "\\det M=\\animnum{d}",
+          "numbers": {
+            "d": 0
+          },
+          "boundsPixels": [
+            790.0052000000001,
+            214.136,
+            969.8268,
+            234.184
+          ]
+        }
+      ]
+    },
+    {
+      "time": 52.2,
+      "a": -0.0025105280207321735,
+      "s": 0.7,
+      "area": 0.0025105280207321735,
+      "determinant": -0.0025105280207321735,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          709.447683835439,
+          520
+        ],
+        [
+          863.447683835439,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          786.447683835439,
+          410
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            684.2952419177195,
+            539.7275,
+            733.3512449177194,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": -0.0025105280207321735,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\animpart{product}{\\animnum{w}\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "w": 0.0025105280207321735,
+            "A": 0.0025105280207321735
+          },
+          "boundsPixels": [
+            611.5938419177195,
+            584.47,
+            926.9746419177195,
+            603.734
+          ]
+        },
+        {
+          "id": "signed-determinant",
+          "tex": "\\det M=\\animnum{d}",
+          "numbers": {
+            "d": -0.0025105280207321735
+          },
+          "boundsPixels": [
+            790.0052000000001,
+            214.136,
+            969.8268,
+            234.184
+          ]
+        }
+      ]
+    },
+    {
+      "time": 56.2,
+      "a": -0.7500000000000007,
+      "s": 0.7,
+      "area": 0.7500000000000007,
+      "determinant": -0.7500000000000007,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          544.9999999999999,
+          520
+        ],
+        [
+          698.9999999999999,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          621.9999999999999,
+          410
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            602.0713999999999,
+            539.7275,
+            651.1274029999998,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": -0.7500000000000007,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\animpart{product}{\\animnum{w}\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "w": 0.7500000000000007,
+            "A": 0.7500000000000007
+          },
+          "boundsPixels": [
+            529.3699999999999,
+            584.19,
+            844.7507999999998,
+            603.734
+          ]
+        },
+        {
+          "id": "signed-determinant",
+          "tex": "\\det M=\\animnum{d}",
+          "numbers": {
+            "d": -0.7500000000000007
+          },
+          "boundsPixels": [
+            790.0052000000001,
+            214.136,
+            969.8268,
+            234.184
+          ]
+        }
+      ]
+    },
+    {
+      "time": 60.4,
+      "a": -1.5,
+      "s": 0.7,
+      "area": 1.5,
+      "determinant": -1.5,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          380,
+          520
+        ],
+        [
+          534,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          457,
+          409.99999999999994
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            519.5714,
+            539.7275,
+            568.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": -1.5,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\animpart{product}{\\animnum{w}\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "w": 1.5,
+            "A": 1.5
+          },
+          "boundsPixels": [
+            446.87,
+            584.47,
+            762.2508,
+            603.734
+          ]
+        },
+        {
+          "id": "signed-determinant",
+          "tex": "\\det M=\\animnum{d}",
+          "numbers": {
+            "d": -1.5
+          },
+          "boundsPixels": [
+            790.0052000000001,
+            214.136,
+            969.8268,
+            234.184
+          ]
+        }
+      ]
+    },
+    {
+      "time": 61,
+      "a": -1.5,
+      "s": 0.7,
+      "area": 1.5,
+      "determinant": -1.5,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          380,
+          520
+        ],
+        [
+          534,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          457,
+          409.99999999999994
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            519.5714,
+            539.7275,
+            568.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": -1.5,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\animpart{product}{\\animnum{w}\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "w": 1.5,
+            "A": 1.5
+          },
+          "boundsPixels": [
+            446.87,
+            584.47,
+            762.2508,
+            603.734
+          ]
+        },
+        {
+          "id": "signed-determinant",
+          "tex": "\\det M=\\animnum{d}",
+          "numbers": {
+            "d": -1.5
+          },
+          "boundsPixels": [
+            790.0052000000001,
+            214.136,
+            969.8268,
+            234.184
+          ]
+        },
+        {
+          "id": "orientation-sign-negative",
+          "tex": "-",
+          "boundsPixels": [
+            637.46,
+            486.454,
+            654.54,
+            487.574
+          ]
+        }
+      ]
+    },
+    {
+      "time": 67.2,
+      "a": -1.5,
+      "s": 0.7,
+      "area": 1.5,
+      "determinant": -1.5,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          380,
+          520
+        ],
+        [
+          534,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          457,
+          409.99999999999994
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            519.5714,
+            539.7275,
+            568.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": -1.5,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\animpart{product}{\\animnum{w}\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "w": 1.5,
+            "A": 1.5
+          },
+          "boundsPixels": [
+            446.87,
+            584.47,
+            762.2508,
+            603.734
+          ]
+        },
+        {
+          "id": "signed-determinant",
+          "tex": "\\det M=\\animnum{d}",
+          "numbers": {
+            "d": -1.5
+          },
+          "boundsPixels": [
+            790.0052000000001,
+            214.136,
+            969.8268,
+            234.184
+          ]
+        },
+        {
+          "id": "orientation-sign-negative",
+          "tex": "-",
+          "boundsPixels": [
+            637.46,
+            486.454,
+            654.54,
+            487.574
+          ]
+        }
+      ]
+    },
+    {
+      "time": 67.5,
+      "a": -1.5,
+      "s": 0.7,
+      "area": 1.5,
+      "determinant": -1.5,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          380,
+          520
+        ],
+        [
+          534,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          457,
+          409.99999999999994
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            519.5714,
+            539.7275,
+            568.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": -1.5,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\phantom{-0.00\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "A": 1.5
+          },
+          "boundsPixels": [
+            446.87,
+            582.132,
+            762.2508,
+            610.104
+          ]
+        },
+        {
+          "id": "signed-determinant",
+          "tex": "\\det M=\\animnum{d}",
+          "numbers": {
+            "d": -1.5
+          },
+          "boundsPixels": [
+            790.0052000000001,
+            214.136,
+            969.8268,
+            234.184
+          ]
+        },
+        {
+          "id": "orientation-sign-negative",
+          "tex": "-",
+          "boundsPixels": [
+            637.46,
+            486.454,
+            654.54,
+            487.574
+          ]
+        }
+      ]
+    },
+    {
+      "time": 67.8,
+      "a": -1.5,
+      "s": 0.7,
+      "area": 1.5,
+      "determinant": -1.5,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          380,
+          520
+        ],
+        [
+          534,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          457,
+          409.99999999999994
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            519.5714,
+            539.7275,
+            568.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": -1.5,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\phantom{-0.00\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "A": 1.5
+          },
+          "boundsPixels": [
+            446.87,
+            582.132,
+            762.2508,
+            610.104
+          ]
+        },
+        {
+          "id": "signed-determinant",
+          "tex": "\\det M=\\animnum{d}",
+          "numbers": {
+            "d": -1.5
+          },
+          "boundsPixels": [
+            790.0052000000001,
+            214.136,
+            969.8268,
+            234.184
+          ]
+        },
+        {
+          "id": "orientation-sign-negative",
+          "tex": "-",
+          "boundsPixels": [
+            637.46,
+            486.454,
+            654.54,
+            487.574
+          ]
+        }
+      ]
+    },
+    {
+      "time": 68,
+      "a": -1.5,
+      "s": 0.7,
+      "area": 1.5,
+      "determinant": -1.5,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          380,
+          520
+        ],
+        [
+          534,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          457,
+          409.99999999999994
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            519.5714,
+            539.7275,
+            568.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": -1.5,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\rlap{\\kern0.95em\\animpart{magnitude}{|\\det M|}}\\phantom{-0.00\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "A": 1.5
+          },
+          "boundsPixels": [
+            446.87,
+            582.132,
+            762.2508,
+            610.104
+          ]
+        },
+        {
+          "id": "signed-determinant",
+          "tex": "\\det M=\\animnum{d}",
+          "numbers": {
+            "d": -1.5
+          },
+          "boundsPixels": [
+            790.0052000000001,
+            214.136,
+            969.8268,
+            234.184
+          ]
+        },
+        {
+          "id": "orientation-sign-negative",
+          "tex": "-",
+          "boundsPixels": [
+            637.46,
+            486.454,
+            654.54,
+            487.574
+          ]
+        }
+      ]
+    },
+    {
+      "time": 76,
+      "a": -1.5,
+      "s": 0.7,
+      "area": 1.5,
+      "determinant": -1.5,
+      "imageVertices": [
+        [
+          710,
+          520
+        ],
+        [
+          380,
+          520
+        ],
+        [
+          534,
+          300
+        ],
+        [
+          864,
+          300
+        ]
+      ],
+      "slice": [
+        [
+          787,
+          410
+        ],
+        [
+          457,
+          409.99999999999994
+        ]
+      ],
+      "labels": [
+        {
+          "id": "input-basis-label-e1",
+          "tex": "e_1",
+          "boundsPixels": [
+            218.8679,
+            543.008,
+            239.438903,
+            558.992
+          ]
+        },
+        {
+          "id": "input-basis-label-e2",
+          "tex": "e_2",
+          "boundsPixels": [
+            76.8679,
+            447.008,
+            97.858861,
+            462.992
+          ]
+        },
+        {
+          "id": "image-basis-label-e1",
+          "tex": "M e_1",
+          "boundsPixels": [
+            519.5714,
+            539.7275,
+            568.627403,
+            562.2455
+          ]
+        },
+        {
+          "id": "image-basis-label-e2",
+          "tex": "M e_2",
+          "boundsPixels": [
+            838.5714,
+            257.7275,
+            888.047361,
+            280.2455
+          ]
+        },
+        {
+          "id": "input-unit-name",
+          "tex": "\\text{one area unit}",
+          "boundsPixels": [
+            152.17399999999998,
+            182.48,
+            307.04200000000003,
+            201.52
+          ]
+        },
+        {
+          "id": "input-area",
+          "tex": "\\text{area}=1",
+          "boundsPixels": [
+            179.57760000000002,
+            586.528,
+            279.3304,
+            605.484
+          ]
+        },
+        {
+          "id": "coordinate-map",
+          "tex": "M(x,y)=(ax+sy,y)",
+          "boundsPixels": [
+            710.47695,
+            74.5,
+            967.90305,
+            101.5
+          ]
+        },
+        {
+          "id": "current-matrix",
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": -1.5,
+            "s": 0.7
+          },
+          "boundsPixels": [
+            691.521,
+            129.015,
+            983.229,
+            200.985
+          ]
+        },
+        {
+          "id": "image-area",
+          "tex": "\\animpart{area}{\\text{area}}\\animpart{eq1}{=}\\rlap{\\kern0.95em\\animpart{magnitude}{|\\det M|}}\\phantom{-0.00\\times1}\\animpart{eq2}{=}\\animpart{result}{\\animnum{A}}",
+          "numbers": {
+            "A": 1.5
+          },
+          "boundsPixels": [
+            446.87,
+            582.132,
+            762.2508,
+            610.104
+          ]
+        },
+        {
+          "id": "signed-determinant",
+          "tex": "\\det M=\\animnum{d}",
+          "numbers": {
+            "d": -1.5
+          },
+          "boundsPixels": [
+            790.0052000000001,
+            214.136,
+            969.8268,
+            234.184
+          ]
+        },
+        {
+          "id": "orientation-sign-negative",
+          "tex": "-",
+          "boundsPixels": [
+            637.46,
+            486.454,
+            654.54,
+            487.574
+          ]
+        }
+      ]
+    }
+  ]
+}

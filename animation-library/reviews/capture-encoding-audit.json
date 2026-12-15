@@ -1,0 +1,1825 @@
+{
+  "scope": "Read-only content detection of production capture files with .png names; existing bytes and historical receipts preserved.",
+  "finding": "Browser screenshots may contain JPEG bytes despite .png filename. Earlier image references do not establish PNG encoding; recorded PIL dimension checks detect actual bytes. This does not change scene pixels, hashes, source correspondence or perceptual review.",
+  "counts": {
+    "JPEG": 227
+  },
+  "files": [
+    {
+      "path": "production-captures/attention-mixture/proof-35bb278a7bb1/0.600-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-35bb278a7bb1/1.300-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-35bb278a7bb1/1.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-35bb278a7bb1/2.300-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-35bb278a7bb1/2.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-35bb278a7bb1/3.442-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-35bb278a7bb1/3.725-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-35bb278a7bb1/4.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-35bb278a7bb1/5.200-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-35bb278a7bb1/7.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-35bb278a7bb1/7.800-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-84d5129192df/t0.600-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-84d5129192df/t1.300-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-84d5129192df/t1.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-84d5129192df/t2.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-84d5129192df/t3.725-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-84d5129192df/t4.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-84d5129192df/t5.200-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-84d5129192df/t7.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-84d5129192df/t7.800-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-abab3d8c4f19/0.600-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-abab3d8c4f19/1.300-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-abab3d8c4f19/1.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-abab3d8c4f19/2.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-abab3d8c4f19/3.442-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-abab3d8c4f19/3.725-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-abab3d8c4f19/4.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-abab3d8c4f19/5.200-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-abab3d8c4f19/7.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/proof-abab3d8c4f19/7.800-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/0.700-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/12.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/16.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/20.300-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/23.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/29.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/33.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/38.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/4.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/44.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/48.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/51.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/56.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/59.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/64.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/66.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/67.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/69.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/7.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/74.999-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/attention-mixture/scene-d87dc41e4ad5/74.999-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-007328a4c347/0.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-007328a4c347/1.525-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-007328a4c347/1.700-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-007328a4c347/4.250-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-007328a4c347/5.450-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-007328a4c347/7.799-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-007328a4c347/7.799-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-09016e6daa96/0.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-09016e6daa96/1.350-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-09016e6daa96/1.525-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-09016e6daa96/1.700-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-09016e6daa96/2.650-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-09016e6daa96/3.600-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-09016e6daa96/4.250-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-09016e6daa96/5.450-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-09016e6daa96/6.300-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-09016e6daa96/7.799-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/proof-09016e6daa96/7.799-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/0.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/13.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/14.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/15.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/16.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/20.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/23.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/28.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/35.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/37.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/43.517-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/44.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/49.200-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/49.700-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/50.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/52.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/57.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/61.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/66.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/69.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/7.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/75.999-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/75.999-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/convolution-overlap/scene-5c4d1b20de42/9.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/proof-cc98194d2d66/1.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/proof-cc98194d2d66/1.400-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/proof-cc98194d2d66/3.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/proof-cc98194d2d66/4.600-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/proof-cc98194d2d66/5.400-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/proof-cc98194d2d66/8.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/proof-cc98194d2d66/8.000-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-8644f95649a3/50.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-8644f95649a3/61.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-8644f95649a3/67.200-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-8644f95649a3/67.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-8644f95649a3/67.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-8644f95649a3/68.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-8644f95649a3/76.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-8644f95649a3/76.000-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-8644f95649a3/8.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-bb2077e1f227/12.400-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-bb2077e1f227/25.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-bb2077e1f227/35.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-bb2077e1f227/48.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-bb2077e1f227/50.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-bb2077e1f227/52.200-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-bb2077e1f227/56.200-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-bb2077e1f227/61.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-bb2077e1f227/67.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-bb2077e1f227/76.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-bb2077e1f227/76.000-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/determinant-area/scene-bb2077e1f227/8.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-412f9f5c2f94/0.400-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-412f9f5c2f94/2.350-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-412f9f5c2f94/4.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-412f9f5c2f94/4.850-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-412f9f5c2f94/5.160-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-412f9f5c2f94/5.820-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-412f9f5c2f94/6.640-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-412f9f5c2f94/7.999-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-412f9f5c2f94/7.999-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-eabbe54a28b6/0.400-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-eabbe54a28b6/1.300-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-eabbe54a28b6/2.350-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-eabbe54a28b6/3.200-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-eabbe54a28b6/4.600-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-eabbe54a28b6/5.160-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-eabbe54a28b6/5.820-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-eabbe54a28b6/6.640-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-eabbe54a28b6/7.400-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-eabbe54a28b6/7.999-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/proof-eabbe54a28b6/7.999-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/0.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/11.600-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/13.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/21.700-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/24.120-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/27.120-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/29.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/34.200-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/36.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/42.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/48.400-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/5.600-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/53.300-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/54.120-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/59.520-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/64.820-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/67.300-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/71.999-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/dynamic-equilibrium/scene-0ddad06153e7/71.999-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/proof-5a7bd07cc036/0.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/proof-5a7bd07cc036/0.400-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/proof-5a7bd07cc036/1.525-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/proof-5a7bd07cc036/2.325-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/proof-5a7bd07cc036/3.925-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/proof-5a7bd07cc036/5.525-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/proof-5a7bd07cc036/6.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/proof-5a7bd07cc036/8.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/proof-5a7bd07cc036/8.000-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-b732ab007463/0.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-b732ab007463/10.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-b732ab007463/11.467-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-b732ab007463/57.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-b732ab007463/70.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-b732ab007463/72.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-b732ab007463/73.050-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-b732ab007463/75.200-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-b732ab007463/75.450-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-b732ab007463/76.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-b732ab007463/77.050-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-b732ab007463/78.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-b732ab007463/80.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-b732ab007463/86.200-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-b732ab007463/86.200-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-ff3a0f1dd926/0.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-ff3a0f1dd926/10.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-ff3a0f1dd926/11.467-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-ff3a0f1dd926/12.175-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-ff3a0f1dd926/28.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-ff3a0f1dd926/46.175-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-ff3a0f1dd926/5.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-ff3a0f1dd926/57.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-ff3a0f1dd926/62.650-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-ff3a0f1dd926/70.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-ff3a0f1dd926/72.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-ff3a0f1dd926/75.200-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-ff3a0f1dd926/78.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-ff3a0f1dd926/8.500-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-ff3a0f1dd926/84.200-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/multiplicity-count/scene-ff3a0f1dd926/84.200-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/proof-d63c463eba93/t1.100-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/proof-d63c463eba93/t2.750-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/proof-d63c463eba93/t5.150-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/proof-d63c463eba93/t7.599-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/proof-d63c463eba93/t7.599-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-283efa5fb0cd/16.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-283efa5fb0cd/21.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-283efa5fb0cd/24.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-283efa5fb0cd/3.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-283efa5fb0cd/34.400-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-283efa5fb0cd/43.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-283efa5fb0cd/45.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-283efa5fb0cd/52.200-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-283efa5fb0cd/63.499-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-283efa5fb0cd/63.499-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-283efa5fb0cd/8.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-283efa5fb0cd/9.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-7a76e325e2d4/21.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-7a76e325e2d4/24.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-7a76e325e2d4/34.400-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-7a76e325e2d4/43.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-7a76e325e2d4/45.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-7a76e325e2d4/52.200-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-7a76e325e2d4/63.499-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-7a76e325e2d4/63.499-1530x1039.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-7a76e325e2d4/8.000-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "path": "production-captures/replication-direction/scene-7a76e325e2d4/9.800-1280x720.png",
+      "detectedFormat": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ]
+    }
+  ]
+}

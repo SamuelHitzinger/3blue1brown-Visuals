@@ -1,0 +1,60 @@
+{
+  "sourceSha256": "d63c463eba939d1699dd54f89ec57b9d7db55e74f66c1c3dac4c149ccc6a97cf",
+  "capturedBy": "/root",
+  "reason": "Production agent browser unavailable; parent provided capture assistance in separate tab6.",
+  "modality": "Native slider-seek stills, no playback in this receipt.",
+  "captures": [
+    {
+      "requestedTime": 1.1,
+      "actualSliderTime": 1.100000023841858,
+      "source": "/artifact/topics/replication-direction/candidates/proof-d63c463eba93.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/proof-d63c463eba93/t1.100-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 2.75,
+      "actualSliderTime": 2.75,
+      "source": "/artifact/topics/replication-direction/candidates/proof-d63c463eba93.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/proof-d63c463eba93/t2.750-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 5.15,
+      "actualSliderTime": 5.150000095367432,
+      "source": "/artifact/topics/replication-direction/candidates/proof-d63c463eba93.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/proof-d63c463eba93/t5.150-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 7.6,
+      "actualSliderTime": 7.598999977111816,
+      "source": "/artifact/topics/replication-direction/candidates/proof-d63c463eba93.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/proof-d63c463eba93/t7.599-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ],
+      "note": "Slider End key quantizes to7.599; inside settled final hold."
+    },
+    {
+      "requestedTime": 7.6,
+      "actualSliderTime": 7.598999977111816,
+      "source": "/artifact/topics/replication-direction/candidates/proof-d63c463eba93.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/proof-d63c463eba93/t7.599-1530x1039.png",
+      "viewport": [
+        1530,
+        1039
+      ],
+      "note": "Settled after resize; final hold."
+    }
+  ]
+}

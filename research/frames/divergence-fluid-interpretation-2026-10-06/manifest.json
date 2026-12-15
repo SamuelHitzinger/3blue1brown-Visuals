@@ -1,0 +1,141 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=rB83DpBJQsE",
+  "purpose": "Inspect field-to-imagined-fluid interpretation and local divergence emphasis",
+  "method": "Seven settled paused browser states at five-second seek intervals;1200ms settling after each subsequent seek;no continuous playback/audio review",
+  "excluded_manifest": "fast-unsettled-manifest.json",
+  "frames": [
+    {
+      "paused": true,
+      "readyState": 4,
+      "rect": {
+        "bottom": 559.0000305175781,
+        "height": 491.0000305175781,
+        "left": 16,
+        "right": 889.0000610351562,
+        "top": 68,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 140,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "settled-140-000.png",
+      "sha256": "07519ce0321bdb5b304809150ee89bfdf0d0efd57cb61f6dd1ece56a1fc61158"
+    },
+    {
+      "paused": true,
+      "readyState": 4,
+      "rect": {
+        "bottom": 559.0000305175781,
+        "height": 491.0000305175781,
+        "left": 16,
+        "right": 889.0000610351562,
+        "top": 68,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 145,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "settled-145-000.png",
+      "sha256": "2a610171d8999d2aac01a0614e7b0b63a63664e35fef7622b58beeee433582b1"
+    },
+    {
+      "paused": true,
+      "readyState": 4,
+      "rect": {
+        "bottom": 559.0000305175781,
+        "height": 491.0000305175781,
+        "left": 16,
+        "right": 889.0000610351562,
+        "top": 68,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 150,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "settled-150-000.png",
+      "sha256": "6b57d862a1edf582219ca00620466b687e19053d225f538fce6fd81d4bd3a8d9"
+    },
+    {
+      "paused": true,
+      "readyState": 4,
+      "rect": {
+        "bottom": 559.0000305175781,
+        "height": 491.0000305175781,
+        "left": 16,
+        "right": 889.0000610351562,
+        "top": 68,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 155,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "settled-155-000.png",
+      "sha256": "beca77269e44ede4d17848addfbce22cfcb30bf0b73120ae493d8a2b38408212"
+    },
+    {
+      "paused": true,
+      "readyState": 4,
+      "rect": {
+        "bottom": 559.0000305175781,
+        "height": 491.0000305175781,
+        "left": 16,
+        "right": 889.0000610351562,
+        "top": 68,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 160,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "settled-160-000.png",
+      "sha256": "a46f293c6f553580a53b530ac4e76a7231ea1b8023a42bb349c4ab65617d020d"
+    },
+    {
+      "paused": true,
+      "readyState": 4,
+      "rect": {
+        "bottom": 559.0000305175781,
+        "height": 491.0000305175781,
+        "left": 16,
+        "right": 889.0000610351562,
+        "top": 68,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 165,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "settled-165-000.png",
+      "sha256": "929d649eff18045eb8085310ea644e4150a044eba30f0161a3cf54dcc10c274e"
+    },
+    {
+      "paused": true,
+      "readyState": 4,
+      "rect": {
+        "bottom": 559.0000305175781,
+        "height": 491.0000305175781,
+        "left": 16,
+        "right": 889.0000610351562,
+        "top": 68,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 170,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "settled-170-000.png",
+      "sha256": "7a1d22284444dd4382428ca71e6afe00e37ce0e6bff003fa0032eacb48032925"
+    }
+  ]
+}

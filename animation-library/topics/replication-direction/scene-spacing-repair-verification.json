@@ -1,0 +1,13 @@
+{
+  "source_sha256": "7a76e325e2d4be6fa1990080c5944b91e38747817ca4236ecd55ee1773d76c5c",
+  "predecessor_sha256": "283efa5fb0cd3a453129414ddf7569b8e1591b512c803cc10fcf9545b7c44e38",
+  "duration": 63.49999999999997,
+  "samples": 7621,
+  "spacingPixels": 20,
+  "ownershipChecks": 186450,
+  "equivalenceChecks": 595399,
+  "status": "pass",
+  "preserved": "All non-base/pair object positions, opacity, polyline geometry and duration equivalent to frozen r0 at120Hz; tolerance1e-6 canonical px.",
+  "tickRule": "All new-strand ticks lie on common20px lattice, keep fixed positions, appear only once reached by their owning active end; neighboring ticks differ by20px.",
+  "limits": "Native runtime checks only; repaired source still requires native-image inspection."
+}

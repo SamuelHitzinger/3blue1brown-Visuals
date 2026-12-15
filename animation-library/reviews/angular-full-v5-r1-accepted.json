@@ -1,0 +1,58 @@
+{
+  "topic": "angular-momentum-radius",
+  "candidate": "scene",
+  "sha256": "0d098899912e049fb94bff20cf19b2b5a81a83db431778a46ff809d39504cc37",
+  "duration": 74,
+  "skillVersion": "v5",
+  "reviewer": "/root",
+  "status": "accepted complete lesson after independent native review",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "ready",
+    "reference_style": "ready",
+    "technical_delivery": "ready"
+  },
+  "canonicalImagesViewed": [
+    3,
+    30.02,
+    50,
+    58
+  ],
+  "livePlaybackSamples": [
+    29.934,
+    35.989
+  ],
+  "explicitPauseTime": 35.989,
+  "seekTimes": [
+    30.2,
+    31,
+    29.7
+  ],
+  "tallNearEndpoint": 73.999,
+  "reasoning": "Two equal masses preserve opposite identity and fixed axis. Actual radius/tangential momentum boundaries define product area, so contraction halves radius and doubles tangential momentum; fixed mass connects this to tangential speed. Actual paths record initial and final one-physical-second arcs. A labeled rotated reference preserves initial radius and arclength, while final arc is twice as long on half radius. Its midpoint splits two equal lengths, and delta-theta=s/r then earns4x angle and omega inverse-square. Physical clock and freeze cue distinguish motion from reading/copy alignment. Inward-work qualification avoids energy conservation claim.",
+  "independentContentCheck": "Analytic model in angular-full-independent-oracle.json independently derives totalL1.76, contraction phase1.56, finalphase2.44, initial/final arc lengths.44/.88 and copy rotation2.64rad. Source/verifier agree. Polyline rendering approximations remain explicitly bounded.",
+  "style": "Continuous mass/vector world and attached product area transfer approved component construction. Same world then supports recorded arc comparison; reference rotation has explanatory purpose and physical time stays frozen. Local r,p_t,s0,2s0 labels retain referents and colors, with algebra confirming shown factors. Right-hand statements develop from same objects, without scene cards or decorative camera movement.",
+  "readability": "Clock moved left to x180. Local s0 now sits alone above its white reference arc, no competing clock grouping. Current canonical setup, post-contraction hold, arc comparison, formula and tall near-endpoint remain clear. Current images confirm physical-time-frozen cue.",
+  "technical": "Complete frozen source and verifier read.8881 native120Hz samples of30Hz authored interpolation include actual path outlines, vector endpoints, product area, phase/clock, arc radius/arclength, copy angle, glyph/stroke clearance and internal layers. Max area relative error.000216, arc radius error.112px, arc length relative error.000547, copy-angle error.000541rad. Source-bound25 actual JPGs checked hash,dimensions,encoding,AXtime. Live play/pause/backward-forward seek verified.",
+  "repairProvenance": {
+    "publishedFullCorrectiveCycles": 1,
+    "discovery": "Author identified clock/s0 association in original25-image receipt; parent confirmed after cue. Initial parent pass missed it.",
+    "change": "Only clock x432 to180. Parent directly verified exact single-literal source difference; read8881-state full equivalence implementation and report.",
+    "authorCurrentReceipt": "complete15 current images actually inspected"
+  },
+  "evidence": [
+    "../production-captures/angular-momentum-radius/scene-0d098899912e/capture-manifest.json",
+    "angular-full-v5-r0-review.json",
+    "angular-full-v5-r0-revise.json",
+    "angular-full-independent-oracle.json"
+  ],
+  "limits": "Fresh repair-state images plus inherited unchanged-content review, not every-frame perceptual coverage. Source equivalence checked directly; complete native report read, not rerun by parent. No claim of causal skill improvement.",
+  "priorReview": "angular-full-v5-r0-review.json",
+  "reviewerCorrection": {
+    "suspectedDefect": "Initially reported freeze cue absent at30.02/30.2/31 while reviewing grouped images.",
+    "resolution": "Single-image original-detail reinspection clearly shows cue at canonicalx329\u2013535,y599. Earlier tool screenshots30.2/31 also show it. Parent false positive retracted before any production change.",
+    "productionChangeRequired": false
+  },
+  "authorRenderReceipt": "../topics/angular-momentum-radius/scene-author-inspection.json",
+  "authorInspection": "Read complete15-image current-source narrative after saving independent review. Author correctly saw cue in30.02, fixed clock association and no additional material sampled defect. Parent false-positive absence report retracted after original-detail image reinspection. All scientific content unchanged beyond one clock coordinate."
+}

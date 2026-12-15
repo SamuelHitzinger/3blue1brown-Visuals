@@ -1,0 +1,219 @@
+{
+  "source_sha256": "0d098899912e049fb94bff20cf19b2b5a81a83db431778a46ff809d39504cc37",
+  "status": "evidence reconciled; no additional scene defect established; no source edit",
+  "chronology": [
+    "Author current-r1 image receipt recorded visible frozen cue in supplied30.020 JPEG.",
+    "Parent reported suspected missing cue at30.02/30.2/31; orchestrator relayed and independently initially shared impression. This triggered investigation, not an author source change.",
+    "Author reopened original-detail30.020 and15.000 images and again observed the cue. Native evaluation returned opacity1 at30.02/30.2/31 and throughout hold.",
+    "Parent reopened original-detail image and revisited30.2/31, explicitly retracted suspected defect as visual misread; orchestrator relayed retraction.",
+    "Current source remains unchanged; clock-only association repair remains sole actual published full correction."
+  ],
+  "samples": [
+    {
+      "time": 29.7,
+      "cueOpacity": 0,
+      "cueText": "\\text{physical time frozen}",
+      "cuePosition": [
+        -208,
+        -239,
+        0
+      ],
+      "physicalClock": 7.699999999999618
+    },
+    {
+      "time": 29.999,
+      "cueOpacity": 0,
+      "cueText": "\\text{physical time frozen}",
+      "cuePosition": [
+        -208,
+        -239,
+        0
+      ],
+      "physicalClock": 7.998999999999603
+    },
+    {
+      "time": 30,
+      "cueOpacity": 0,
+      "cueText": "\\text{physical time frozen}",
+      "cuePosition": [
+        -208,
+        -239,
+        0
+      ],
+      "physicalClock": 7.999999999999604
+    },
+    {
+      "time": 30.0000001,
+      "cueOpacity": 1,
+      "cueText": "\\text{physical time frozen}",
+      "cuePosition": [
+        -208,
+        -239,
+        0
+      ],
+      "physicalClock": 8
+    },
+    {
+      "time": 30.001,
+      "cueOpacity": 1,
+      "cueText": "\\text{physical time frozen}",
+      "cuePosition": [
+        -208,
+        -239,
+        0
+      ],
+      "physicalClock": 8
+    },
+    {
+      "time": 30.02,
+      "cueOpacity": 1,
+      "cueText": "\\text{physical time frozen}",
+      "cuePosition": [
+        -208,
+        -239,
+        0
+      ],
+      "physicalClock": 8
+    },
+    {
+      "time": 30.2,
+      "cueOpacity": 1,
+      "cueText": "\\text{physical time frozen}",
+      "cuePosition": [
+        -208,
+        -239,
+        0
+      ],
+      "physicalClock": 8
+    },
+    {
+      "time": 31,
+      "cueOpacity": 1,
+      "cueText": "\\text{physical time frozen}",
+      "cuePosition": [
+        -208,
+        -239,
+        0
+      ],
+      "physicalClock": 8
+    },
+    {
+      "time": 32,
+      "cueOpacity": 1,
+      "cueText": "\\text{physical time frozen}",
+      "cuePosition": [
+        -208,
+        -239,
+        0
+      ],
+      "physicalClock": 8
+    },
+    {
+      "time": 33,
+      "cueOpacity": 1,
+      "cueText": "\\text{physical time frozen}",
+      "cuePosition": [
+        -208,
+        -239,
+        0
+      ],
+      "physicalClock": 8
+    },
+    {
+      "time": 33.999,
+      "cueOpacity": 1,
+      "cueText": "\\text{physical time frozen}",
+      "cuePosition": [
+        -208,
+        -239,
+        0
+      ],
+      "physicalClock": 8
+    },
+    {
+      "time": 34,
+      "cueOpacity": 1,
+      "cueText": "\\text{physical time frozen}",
+      "cuePosition": [
+        -208,
+        -239,
+        0
+      ],
+      "physicalClock": 8
+    },
+    {
+      "time": 34.001,
+      "cueOpacity": 1,
+      "cueText": "\\text{physical time frozen}",
+      "cuePosition": [
+        -208,
+        -239,
+        0
+      ],
+      "physicalClock": 8
+    },
+    {
+      "time": 35.989,
+      "cueOpacity": 1,
+      "cueText": "\\text{physical time frozen}",
+      "cuePosition": [
+        -208,
+        -239,
+        0
+      ],
+      "physicalClock": 8
+    }
+  ],
+  "cueTracks": [
+    {
+      "start": 0.1,
+      "duration": 0.9,
+      "targetOpacity": 1
+    },
+    {
+      "start": 18,
+      "duration": 0,
+      "targetOpacity": 0
+    },
+    {
+      "start": 22.0000000000002,
+      "duration": 0,
+      "targetOpacity": 1
+    },
+    {
+      "start": 26.0000000000002,
+      "duration": 0,
+      "targetOpacity": 0
+    },
+    {
+      "start": 30.000000000000398,
+      "duration": 0,
+      "targetOpacity": 1
+    },
+    {
+      "start": 40.5000000000004,
+      "duration": 0,
+      "targetOpacity": 0
+    },
+    {
+      "start": 41.50000000000034,
+      "duration": 0,
+      "targetOpacity": 1
+    }
+  ],
+  "explanation": "Contraction ends at accumulated native timeline30.000000000000398. A zero-duration cue opacity1 event applies at that start; exact requested30 is infinitesimally before it. Every inspected time at or above30.0000001 is within the marked hold, so exact-boundary floating point does not explain alleged missing cue at31. The latter report was retracted after image reinspection.",
+  "imageEvidence": {
+    "path": "animation-library/production-captures/angular-momentum-radius/scene-0d098899912e/30.020-1280x720.jpg",
+    "sha256": "dbcb4a659cb7496dabb0618c6b6f6ac290f8c78730746f1d88569163e81b4587",
+    "visual": "Author viewed full image again at original detail; physical time frozen visible at approximatelyx329–535,y599.",
+    "pixelCheck": {
+      "method": "Read-only System.Drawing decoded JPEG pixels, no image mutation; count maxRGB>100 inx300:570,y580:620.",
+      "positive15SecondHold": 1036,
+      "negative18_517Motion": 0,
+      "current30_020Hold": 1036,
+      "meaning": "Corroborates nonblank identical-bright-count cue region; text identification comes from direct image inspection, not this count."
+    }
+  },
+  "seekPlaybackSemantics": "Read unchanged native player.js seek: sets time then refresh. Playback sets time from clock then refresh. refresh uses sequence.frame(index,time); sequence.frame calls pure evaluateScene. timeline applies zero-duration event with progress1 when track.start<=time. No source-level seek-vs-play divergence found. No author browser operation or renderer defect claimed.",
+  "limits": "Parent later browser reinspection reported via coordination; author directly inspected supplied JPEG bytes and native evaluator. No new browser captures or playback claimed."
+}

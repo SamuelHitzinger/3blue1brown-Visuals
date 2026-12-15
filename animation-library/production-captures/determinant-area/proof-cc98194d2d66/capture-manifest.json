@@ -1,0 +1,85 @@
+{
+  "topic": "determinant-area",
+  "sourceSha256": "cc98194d2d6662d9d08766e0154456944ff4b45f4f09b85740d2ed8c7baf49ff",
+  "operator": "/root",
+  "modality": "Native live slider-seek PNGs; parent capture assistance, not author inspection or independent acceptance",
+  "captures": [
+    {
+      "requestedTime": 1,
+      "path": "1.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Area keeps track of orientation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area&mode=proof\".\n0 AXWebArea Area keeps track of orientation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&mode=proof\n\t1 container Area keeps track of orientation animation player\n\t\t2 AXWebArea Area keeps track of orientation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&mode=proof&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Area keeps track of orientation \u00b7 motion proof\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/proof-cc98194d2d66.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/proof-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, integer) Description: Animation progress, Value: 1, ID: scrubber\n\t\t\t\t\t17 text 0:01 / 0:08\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, integer) Description: Animation progress, Value: 1, ID: scrubber",
+      "sha256": "a8ef64d636d35d942ca5d29eb7abf96127fa8886743472ba5ff16dc537218d93",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 1.0
+    },
+    {
+      "requestedTime": 1.4,
+      "path": "1.400-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Area keeps track of orientation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area&mode=proof\".\n0 AXWebArea Area keeps track of orientation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&mode=proof\n\t1 container Area keeps track of orientation animation player\n\t\t2 AXWebArea Area keeps track of orientation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&mode=proof&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Area keeps track of orientation \u00b7 motion proof\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/proof-cc98194d2d66.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/proof-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 1.399999976158142, Details: 1.4, ID: scrubber\n\t\t\t\t\t17 text 0:01 / 0:08\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 1.399999976158142, Details: 1.4, ID: scrubber",
+      "sha256": "8ce06e4740a1f53975faeac6340d40de5830115aa8338fd4a71df7e15716d70c",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 1.4
+    },
+    {
+      "requestedTime": 3,
+      "path": "3.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Area keeps track of orientation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area&mode=proof\".\n0 AXWebArea Area keeps track of orientation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&mode=proof\n\t1 container Area keeps track of orientation animation player\n\t\t2 AXWebArea Area keeps track of orientation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&mode=proof&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Area keeps track of orientation \u00b7 motion proof\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/proof-cc98194d2d66.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/proof-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, integer) Description: Animation progress, Value: 3, ID: scrubber\n\t\t\t\t\t17 text 0:03 / 0:08\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, integer) Description: Animation progress, Value: 3, ID: scrubber",
+      "sha256": "14a40fd376e37fae04757cb6d34c26139edcc26915a24e6a2b3220c03303fd59",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 3.0
+    },
+    {
+      "requestedTime": 4.6,
+      "path": "4.600-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Area keeps track of orientation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area&mode=proof\".\n0 AXWebArea Area keeps track of orientation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&mode=proof\n\t1 container Area keeps track of orientation animation player\n\t\t2 AXWebArea Area keeps track of orientation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&mode=proof&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Area keeps track of orientation \u00b7 motion proof\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/proof-cc98194d2d66.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/proof-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 4.599999904632568, Details: 4.6, ID: scrubber\n\t\t\t\t\t17 text 0:04 / 0:08\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 4.599999904632568, Details: 4.6, ID: scrubber",
+      "sha256": "31069bb19019bd4b0e9539f2c3891fd4664589d6d4a2e2f0da4497d91b021653",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 4.6
+    },
+    {
+      "requestedTime": 5.4,
+      "path": "5.400-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Area keeps track of orientation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area&mode=proof\".\n0 AXWebArea Area keeps track of orientation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&mode=proof\n\t1 container Area keeps track of orientation animation player\n\t\t2 AXWebArea Area keeps track of orientation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&mode=proof&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Area keeps track of orientation \u00b7 motion proof\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/proof-cc98194d2d66.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/proof-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 5.400000095367432, Details: 5.4, ID: scrubber\n\t\t\t\t\t17 text 0:05 / 0:08\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 5.400000095367432, Details: 5.4, ID: scrubber",
+      "sha256": "78459b5e8f327f3a3b16b79b9e1751de1e252d13e317e1f53a8e67eecb08f4b7",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 5.4
+    },
+    {
+      "requestedTime": 8,
+      "path": "8.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Area keeps track of orientation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area&mode=proof\".\n0 AXWebArea Area keeps track of orientation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&mode=proof\n\t1 container Area keeps track of orientation animation player\n\t\t2 AXWebArea Area keeps track of orientation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&mode=proof&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Area keeps track of orientation \u00b7 motion proof\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/proof-cc98194d2d66.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/proof-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, integer) Description: Animation progress, Value: 8, ID: scrubber\n\t\t\t\t\t17 text 0:08 / 0:08\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, integer) Description: Animation progress, Value: 8, ID: scrubber",
+      "sha256": "b148eb726386b30e275250ac72315fc6a1ba06e3a8e879e78d20c563729530a3",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 8.0
+    },
+    {
+      "requestedTime": 8,
+      "path": "8.000-1530x1039.png",
+      "ax": "Browser tab: 4, Title: \"Area keeps track of orientation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area&mode=proof&t=8\".\n0 AXWebArea Area keeps track of orientation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&mode=proof&t=8\n\t1 container Area keeps track of orientation animation player\n\t\t2 AXWebArea Area keeps track of orientation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&mode=proof&t=8&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Area keeps track of orientation \u00b7 motion proof\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/proof-cc98194d2d66.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/proof-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, integer) Description: Animation progress, Value: 8, ID: scrubber\n\t\t\t\t\t17 text 0:08 / 0:08\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 0 AXWebArea Area keeps track of orientation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&mode=proof&t=8",
+      "sha256": "e0f5cb116f94ab9c819b62ad8b3b0e1106ac5bf28d345613ebf091d92177a4a4",
+      "actualViewport": [
+        1530,
+        1039
+      ],
+      "observedSliderTime": 8.0
+    }
+  ]
+}

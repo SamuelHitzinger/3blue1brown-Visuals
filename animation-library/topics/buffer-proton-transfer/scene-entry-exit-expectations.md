@@ -1,0 +1,9 @@
+# Full lesson entry/exit expectations and native execution
+
+Frozen candidate31aeb29c0c6bde1e85e1649887fcd3be84159f77e5583405f5c78d4345580678 lasts78seconds. Empty dark entry with explicit 3D camera yaw0/pitch0, height7.5, distance20, perspective1, target[0,.25,0]; no audio or viewer orbit. Executed entry and exact endpoint are separately saved by verify-scene.mjs in scene-initial.json and scene-endpoint.json, not inferred from this expectation file.
+
+The molecular phase retains acid-group, transferred-H, hydroxide-O and original-H. Background opening conjugate group is gone before netcharge−1 selected event is displayed. At molecular result transferred-H bonds to the original hydroxide O while original-H remains; old acid-H bond absent. Molecular objects become invisible after explicit representation-change declaration.
+
+At full endpoint, blue reservoir HA-core9mmol and A-core10mmol plus teal converted slice1mmol show approximate amounts9/11 after neglected small equilibrium adjustments. All three rectangles together represent20mmol of A-group material; slice belongs to A reservoir at the endpoint. Static A-group total is20; labels state small equilibrium adjustment and dilute/activity approximation. Ratio11/9 and pH−pKa≈0.087 remain beside reservoirs. Initial equal-ratio reference and prior log operand leave before new meaning appears. Finite HA reserve bracket spans remaining9mmol bar; more OH− consumes HA, with loss of resistance near depletion. No future-base count or pH extrapolation to zero HA is asserted.
+
+Native verification is separate from visual acceptance. Preflight-r0 preserves the first full source/generator and discovered defects. There has been one author pre-publication repair pass addressing two issues, no published corrective cycle or current-source image inspection yet. Accepted proof and its receipts remain unchanged. Freeze is a request for source-bound native captures, not a claim of full gate acceptance.

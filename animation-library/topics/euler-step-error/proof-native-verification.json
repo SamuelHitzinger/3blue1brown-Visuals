@@ -1,0 +1,52 @@
+{
+  "topic": "euler-step-error",
+  "candidate": "proof",
+  "sourceSha256": "e205e85b8ddb3902ac9cee349913165a3c4d05e19845fa22a29c0f5094f2c939",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\euler-step-error\\candidates\\proof-e205e85b8ddb.js",
+  "skillVersion": "v6",
+  "skillHashes": {
+    "ani1": "678de68b8ef7c892563c23d27ed2531e68553bfa03e6a3fdc9c6f64e4b88df9e",
+    "orch1": "46eb1d3f68b81de913af835f703d4b76c225ce587e6adde1d5ecfeb348636019"
+  },
+  "nativeDuration": 8,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 0,
+      "stateSha256": "2a97559e51ef74564fcce3ebc79e16d8060d2d43a8a4190237de466729186be2"
+    },
+    {
+      "time": 0.25,
+      "objects": 42,
+      "stateSha256": "03b4ccbf13181b1b6e17679bcefee2175ae77d15135f36af821bed62ecc6e597"
+    },
+    {
+      "time": 2,
+      "objects": 48,
+      "stateSha256": "ae9670e0276e5cb141c62283eb3ce8032ed157417188c327b419b768c386336c"
+    },
+    {
+      "time": 4,
+      "objects": 57,
+      "stateSha256": "906e3d3789af99b1b5a2852270f25710dc36910568951ee8e95e5040f5c6178d"
+    },
+    {
+      "time": 6,
+      "objects": 67,
+      "stateSha256": "04367a6390b9ee8b02eaee2b071825b257ecb28233faf0e19a70fa7f13657ca1"
+    },
+    {
+      "time": 8,
+      "objects": 67,
+      "stateSha256": "04367a6390b9ee8b02eaee2b071825b257ecb28233faf0e19a70fa7f13657ca1"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

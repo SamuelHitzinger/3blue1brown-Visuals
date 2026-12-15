@@ -1,0 +1,40 @@
+{
+  "version": "v2",
+  "afterCompletedLessons": 6,
+  "acceptedSeconds": 416,
+  "evidence": [
+    "../../reviews/batch-02-observations.json",
+    "../../reviews/batch-02-full-gates.json",
+    "../../reviews/batch-02-proof-findings.json",
+    "../../batches/batch-02-method-retrospective.md"
+  ],
+  "changes": [
+    {
+      "id": "rendered-author-receipt",
+      "prediction": "Authors inspect current native setup/interior/end renders before independent submission, catching visible collision or malformed-label failures sooner.",
+      "regressionRisk": "Shared browser races or duplicate expensive reviews. Use coordinated capture ownership, short receipt, and reuse unaffected evidence; keep independent gate."
+    },
+    {
+      "id": "compiled-text-semantics",
+      "prediction": "Successful compile and glyph bounds no longer stand in for intended labels surviving source escaping.",
+      "regressionRisk": "Avoid generic test scaffolding for every literal; focus critical generated/changed annotations and actual display."
+    },
+    {
+      "id": "actual-aspect-framing",
+      "prediction": "Host changes are checked at authored and real browser aspects, preserving world and screen-space labels together.",
+      "regressionRisk": "Do not mandate iframe architecture or shrink scenes unnecessarily; implementation remains backend-specific."
+    },
+    {
+      "id": "scientific-inspection-holds",
+      "prediction": "Holds no longer imply physically stopped waves or stable transition states when physical time should continue.",
+      "regressionRisk": "Do not add constant disclaimers to every mathematical hold; qualify only meaningful ambiguity."
+    }
+  ],
+  "preserved": "Original downloaded files and original causal-style principles unchanged. Rejected candidates and review evidence retained.",
+  "validation": {
+    "syntax": "Both working skills pass skill-creator quick_validate.py.",
+    "preservedFailureExercise": "Fresh fork-none reader applied v2 to preserved wave collision and neutral hypothetical handoff. Correctly identified stale image evidence, potential tab escape corruption, missing current render receipt, physical-time ambiguity and unverified actual aspect. No new rendering claimed; recognition/application only. See ../../batches/v2-regression-response.json.",
+    "newSubjectForwardTest": "Batch3 released under exact v2 hashes after parent independently read exercise: merge-invariant, competitive-occupancy, gradient-projection. Generated proof/full outcomes pending."
+  },
+  "claimLimit": "Evidence-backed revision, not proof of general quality improvement. Recognition exercise and generation outcomes must be reported separately."
+}

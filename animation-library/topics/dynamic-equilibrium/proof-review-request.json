@@ -1,0 +1,53 @@
+{
+  "source": "proof.js",
+  "source_sha256": "412f9f5c2f9412d78b88d444d872c408e7e2e610dcb4550036b4bc77383a015c",
+  "duration": 7.999999999999999,
+  "status": "awaiting live review",
+  "setup": [
+    0.4
+  ],
+  "hardestInterior": [
+    2.35,
+    4.5,
+    4.85,
+    5.16,
+    5.82,
+    6.64
+  ],
+  "result": [
+    7.999
+  ],
+  "closestGlyphApproach": {
+    "time": 0.025,
+    "labels": [
+      "tally-name",
+      "snapshot-cue"
+    ],
+    "gap": 17.334000000000003
+  },
+  "closestGlyphStrokeApproach": {
+    "time": 3.225,
+    "label": "current-count",
+    "stroke": "common-end",
+    "gap": 44.930000000000014
+  },
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "request": "Capture source-bound native player PNGs with navigation and seeker. Inspect all action boundaries including reference/current distinction; author will view every supplied PNG before independent proof gate.",
+  "revision": "r1",
+  "repair": "Retired both obsolete comparison rails at4.6s. All other state verified equivalent to original.",
+  "topic": "dynamic-equilibrium",
+  "candidate": "proof",
+  "skillVersion": "v4",
+  "sourceSha256": "412f9f5c2f9412d78b88d444d872c408e7e2e610dcb4550036b4bc77383a015c",
+  "url": "http://127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof",
+  "independentReviewer": "/root"
+}

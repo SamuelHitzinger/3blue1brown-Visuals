@@ -1,0 +1,16 @@
+{
+  "title": "Read right to left",
+  "visual_iteration_only": true,
+  "duration": 24,
+  "beats": [
+    {
+      "id": "scene",
+      "start": 0,
+      "duration": 24,
+      "end": 24,
+      "narration": "(visual only)",
+      "visual": "The grid resets to its original position and v (yellow) returns. In the panel, the expression 'S R v' appears in large type, with v on the far right. A yellow arrow sweeps from right to left beneath it. When it reaches R, the R pulses blue and the grid on the left rotates in sync. When it reaches S, the S pulses gold and the grid shears in sync. The order is shown by timing and colour only, with no caption. Beneath it, the matrices are relabelled so the product reads 'SR' with a small right-to-left arrow under the two letters. The sweep arrow fades and the right-to-left marker under SR stays.",
+      "cues": []
+    }
+  ]
+}

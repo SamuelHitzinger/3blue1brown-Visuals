@@ -1,0 +1,9 @@
+{
+  "fast": true,
+  "duration": 19.0,
+  "final_tau": 5.0,
+  "ring_segment_zero_actual": "#9F9EAE",
+  "ring_segment_zero_expected": "#9F9EAE",
+  "cue_clock": "measured phoneme cue anchors when available; smoke ignores narration",
+  "quality_certified": false
+}

@@ -1,0 +1,115 @@
+{
+  "source": "scene.js",
+  "source_sha256": "8644f95649a3a7acb200f33effb2c6916116c3ff9135af8f0f8e5c7a901f723c",
+  "duration": 76,
+  "revision": "r1",
+  "repairs": [
+    "DA-R0-01 / DET-FULL-R0-01"
+  ],
+  "status": "awaiting live review",
+  "setup": [
+    8
+  ],
+  "hardestInterior": [
+    25,
+    35,
+    50,
+    56.2,
+    61,
+    67.2,
+    67.5,
+    67.8
+  ],
+  "result": [
+    68,
+    76
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "closestGlyphStrokeApproaches": [
+    {
+      "label": "image-slice-length",
+      "object": "image-slice",
+      "clearancePixels": 6.749999999999977,
+      "time": 28
+    },
+    {
+      "label": "input-slice-length",
+      "object": "input-slice",
+      "clearancePixels": 7.075000000000012,
+      "time": 4.883333333333334
+    },
+    {
+      "label": "image-slice-length",
+      "object": "image-row-4",
+      "clearancePixels": 9.1447489277906,
+      "time": 27.641666666666666
+    },
+    {
+      "label": "image-basis-label-e2",
+      "object": "image-basis-e2-arrowhead",
+      "clearancePixels": 9.874500000000008,
+      "time": 0.2
+    },
+    {
+      "label": "input-slice-length",
+      "object": "input-row-4",
+      "clearancePixels": 10.74166666666664,
+      "time": 4.966666666666667
+    },
+    {
+      "label": "orientation-sign-negative",
+      "object": "orientation-negative",
+      "clearancePixels": 13.208460509226871,
+      "time": 60.483333333333334
+    },
+    {
+      "label": "orientation-sign-positive",
+      "object": "orientation-positive",
+      "clearancePixels": 14.090325119998171,
+      "time": 34.141666666666666
+    },
+    {
+      "label": "image-basis-label-e1",
+      "object": "image-vertex-0",
+      "clearancePixels": 15.927499999999963,
+      "time": 46.916666666666664
+    },
+    {
+      "label": "image-basis-label-e1",
+      "object": "image-vertex-1",
+      "clearancePixels": 15.927499999999963,
+      "time": 47
+    },
+    {
+      "label": "image-basis-label-e2",
+      "object": "image-vertex-2",
+      "clearancePixels": 15.954500000000007,
+      "time": 47.61666666666667
+    }
+  ],
+  "visibleRelations": [
+    "all material vertices and all sixteen mesh tiles follow current M_(a,s) with native vertex interpolation, including zero and reflection",
+    "four image outline edges connect the actual current corners without outline rematching",
+    "selected and scaffold slice endpoints remain on image boundary edges; their current unsigned lengths equal |a|",
+    "each basis arrow tip meets its identified current corner; zero first basis is actually length zero",
+    "common tiled region collapses into one line for49–52s, with every tile having exactly zero area",
+    "counterclockwise and clockwise order arcs start on the current first basis and end on the current second basis, and are absent at singularity",
+    "numeric matrix, area factors, area result and signed determinant agree with the same actual current geometry"
+  ],
+  "request": "Supply current-source native PNGs with controls, especially67.2/67.5/67.8/68 plus setup8, singular50, context61 and endpoint76/tall76. Author will inspect EVERY supplied current image and save repaired-source receipt before independent full gate.",
+  "topic": "determinant-area",
+  "candidate": "scene",
+  "skillVersion": "v4",
+  "sourceSha256": "8644f95649a3a7acb200f33effb2c6916116c3ff9135af8f0f8e5c7a901f723c",
+  "url": "http://127.0.0.1:5175/?topic=determinant-area",
+  "independentReviewer": "/root"
+}

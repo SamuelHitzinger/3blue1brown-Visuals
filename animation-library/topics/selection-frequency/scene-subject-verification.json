@@ -1,0 +1,8364 @@
+{
+  "source_sha256": "821781d11cca4b9531f64dbb8bd7f34381b260a9a3b7f38c52f7679823f1899d",
+  "duration": 82,
+  "engine": "unchanged native animlib dist; no renderer substitute",
+  "status": "Native checks completed; visually uninspected pending current-source captures",
+  "independentModel": {
+    "authoredBeforeFullSceneCode": true,
+    "plannedDuration": 82,
+    "derivationOrigin": "Independent normalization of a finite expected measure; prior direct OpenStax publisher reading supports inheritance/selection interpretation, not these illustrative numerical choices.",
+    "fixedParentInputs": {
+      "A": 4,
+      "a": 8,
+      "massPerParent": 1,
+      "initialTotal": 12,
+      "initialA": 0.3333333333333333,
+      "initiala": 0.6666666666666666
+    },
+    "assumptions": {
+      "haploid": true,
+      "asexual": true,
+      "mutation": false,
+      "migration": false,
+      "finiteRealizedCensus": false,
+      "weightsModelAndEnvironmentDependent": true
+    },
+    "parentIds": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "a5",
+      "a6",
+      "a7",
+      "a8"
+    ],
+    "unequalCase": {
+      "weights": {
+        "A": 2,
+        "a": 1
+      },
+      "expectedUnitsPerAParent": 2,
+      "expectedUnitsPeraParent": 1,
+      "expectedAUnits": 8,
+      "expectedaUnits": 8,
+      "completePoolUnits": 16,
+      "normalizedA": 0.5,
+      "normalizeda": 0.5
+    },
+    "sameMeasureInParentTotalUnits": {
+      "unitMass": 0.08333333333333333,
+      "AContribution": 0.6666666666666666,
+      "aContribution": 0.6666666666666666,
+      "totalExpectedMass": 1.3333333333333333,
+      "normalizedA": 0.5,
+      "invariant": "Multiplying numerator and complete denominator by the same positive scale does not change frequency; weighted total before normalization need not equal1."
+    },
+    "generalDerivation": {
+      "initialMeasure": [
+        "p",
+        "1-p"
+      ],
+      "weightedMeasure": [
+        "p*w_A",
+        "(1-p)*w_a"
+      ],
+      "normalizer": "p*w_A+(1-p)*w_a",
+      "nextA": "p*w_A/(p*w_A+(1-p)*w_a)",
+      "domain": "0<=p<=1, nonnegative weights, positive complete weighted total",
+      "numericChecks": [
+        {
+          "p": 0,
+          "wA": 2,
+          "wa": 1,
+          "expectedNextA": 0
+        },
+        {
+          "p": 0.2,
+          "wA": 2,
+          "wa": 1,
+          "expectedNextA": 0.3333333333333333
+        },
+        {
+          "p": 0.3333333333333333,
+          "wA": 2,
+          "wa": 1,
+          "expectedNextA": 0.5
+        },
+        {
+          "p": 0.5,
+          "wA": 2,
+          "wa": 1,
+          "expectedNextA": 0.6666666666666666
+        },
+        {
+          "p": 1,
+          "wA": 2,
+          "wa": 1,
+          "expectedNextA": 1
+        }
+      ]
+    },
+    "equalWeightControl": {
+      "sameParentIds": true,
+      "chosenWeights": {
+        "A": 1,
+        "a": 1
+      },
+      "expectedUnitsPerEveryParent": 1,
+      "expectedAUnits": 4,
+      "expectedaUnits": 8,
+      "completePoolUnits": 12,
+      "normalizedA": 0.3333333333333333,
+      "generalProof": "For any common c>0, p*c/[p*c+(1-p)*c]=p; c=1 yields p/[p+(1-p)]=p.",
+      "interpretation": "Counterfactual expectation reweighting, not another generation or stochastic event; no parent changes genotype."
+    },
+    "entryExpectation": {
+      "time": 0,
+      "canvas": "empty #080D18",
+      "camera": {
+        "mode": "2d",
+        "height": 8,
+        "target": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "exitExpectation": {
+      "time": 82,
+      "persistentParents": 12,
+      "visibleControlContributionUnits": 12,
+      "visibleAUnits": 4,
+      "visibleaUnits": 8,
+      "originalA": 0.3333333333333333,
+      "newA": 0.3333333333333333,
+      "visibleCompleteDenominator": 12,
+      "secondAUnitLinks": "removed when expected second contribution ends"
+    },
+    "criticalVisibleRelations": [
+      "All original allele glyphs/colors/IDs persist across both conditions",
+      "Every visible expected unit remains linked to the same parent and inherits its allele",
+      "Before reweighting, each A family has twice each a family's expected mass",
+      "Common rescaling changes unit convention equally across both contributions and does not change their normalized fraction",
+      "Symbolic denominator contains exactly the two weighted contributions",
+      "Equal-weight cue precedes removal of second expected A contributions",
+      "After control, exactly one expected unit per original parent lies inside the complete twelve-unit denominator",
+      "No numeric case result is asserted as the value of a general symbolic recurrence",
+      "No completed quantity is asserted during incomplete motion"
+    ],
+    "executionEvidencePolicy": "Actual executed states and native subject report must be saved separately, source-bound. These expectations are not evidence of execution or visual acceptance."
+  },
+  "semantics": [
+    {
+      "time": 40,
+      "name": "raw expected contribution measure",
+      "weights": {
+        "A": 2,
+        "a": 1
+      },
+      "unitMass": 1,
+      "countA": 8,
+      "counta": 8,
+      "expectedResult": 0.5,
+      "executedCounts": {
+        "A": 8,
+        "a": 8
+      },
+      "derivedExpectedMass": {
+        "A": 8,
+        "a": 8
+      },
+      "displayedOperands": {
+        "numerator": "8",
+        "denominatorA": "8",
+        "denominatora": "8"
+      },
+      "actualOperandValues": [
+        8,
+        8,
+        8
+      ],
+      "normalizedValue": 0.5
+    },
+    {
+      "time": 48,
+      "name": "same measure divided by original total",
+      "weights": {
+        "A": 2,
+        "a": 1
+      },
+      "unitMass": 0.08333333333333333,
+      "countA": 8,
+      "counta": 8,
+      "expectedResult": 0.5,
+      "executedCounts": {
+        "A": 8,
+        "a": 8
+      },
+      "derivedExpectedMass": {
+        "A": 0.6666666666666666,
+        "a": 0.6666666666666666
+      },
+      "displayedOperands": {
+        "numerator": "2/3",
+        "denominatorA": "2/3",
+        "denominatora": "2/3"
+      },
+      "actualOperandValues": [
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666
+      ],
+      "normalizedValue": 0.5
+    },
+    {
+      "time": 57,
+      "name": "general recurrence instantiated by same contributions",
+      "weights": {
+        "A": 2,
+        "a": 1
+      },
+      "unitMass": 0.08333333333333333,
+      "countA": 8,
+      "counta": 8,
+      "expectedResult": 0.5,
+      "executedCounts": {
+        "A": 8,
+        "a": 8
+      },
+      "derivedExpectedMass": {
+        "A": 0.6666666666666666,
+        "a": 0.6666666666666666
+      },
+      "displayedOperands": {
+        "numerator": "p\\,w_A",
+        "denominatorA": "p\\,w_A",
+        "denominatora": "(1-p)w_a"
+      },
+      "actualOperandValues": [
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666667
+      ],
+      "normalizedValue": 0.49999999999999994
+    },
+    {
+      "time": 75.5,
+      "name": "equal-weight control numeric normalization",
+      "weights": {
+        "A": 1,
+        "a": 1
+      },
+      "unitMass": 1,
+      "countA": 4,
+      "counta": 8,
+      "expectedResult": 0.3333333333333333,
+      "executedCounts": {
+        "A": 4,
+        "a": 8
+      },
+      "derivedExpectedMass": {
+        "A": 4,
+        "a": 8
+      },
+      "displayedOperands": {
+        "numerator": "4",
+        "denominatorA": "4",
+        "denominatora": "8"
+      },
+      "actualOperandValues": [
+        4,
+        4,
+        8
+      ],
+      "normalizedValue": 0.3333333333333333
+    },
+    {
+      "time": 80,
+      "name": "equal-weight symbolic cancellation",
+      "weights": {
+        "A": 1,
+        "a": 1
+      },
+      "unitMass": 1,
+      "countA": 4,
+      "counta": 8,
+      "expectedResult": 0.3333333333333333,
+      "executedCounts": {
+        "A": 4,
+        "a": 8
+      },
+      "derivedExpectedMass": {
+        "A": 4,
+        "a": 8
+      },
+      "displayedOperands": {
+        "numerator": "p",
+        "denominatorA": "p",
+        "denominatora": "(1-p)"
+      },
+      "actualOperandValues": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.6666666666666667
+      ],
+      "normalizedValue": 0.3333333333333333
+    }
+  ],
+  "metrics": {
+    "denseSamples": 9841,
+    "maxConnectorError": 1.1102230246251565e-16,
+    "minOwnCircleGap": 0.07082500972260591,
+    "closestUnits": {
+      "time": 26.05,
+      "pair": [
+        "unit-A4-1",
+        "unit-A4-2"
+      ],
+      "gapWorld": 0.04131811426272658,
+      "gapCanonicalPixels": 3.718630283645392
+    },
+    "closestReturnUnits": {
+      "time": 66.1,
+      "pair": [
+        "unit-A4-1",
+        "unit-A4-2"
+      ],
+      "gapWorld": 0.04134110787171735,
+      "gapCanonicalPixels": 3.720699708454562
+    },
+    "minStableAnchorError": 0
+  },
+  "labelStrokeCollisions": [],
+  "labelLabelOverlaps": [],
+  "controlOverlaps": [],
+  "crossFamilyConnectorCrossings": [],
+  "visibleInternalLatexMorphLayers": [],
+  "labelGrouping": [
+    {
+      "label": "parent-label-A1",
+      "referent": "parent-A1",
+      "distance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-A2",
+      "referent": "parent-A2",
+      "distance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-A3",
+      "referent": "parent-A3",
+      "distance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-A4",
+      "referent": "parent-A4",
+      "distance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-a1",
+      "referent": "parent-a1",
+      "distance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-a2",
+      "referent": "parent-a2",
+      "distance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-a3",
+      "referent": "parent-a3",
+      "distance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-a4",
+      "referent": "parent-a4",
+      "distance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-a5",
+      "referent": "parent-a5",
+      "distance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-a6",
+      "referent": "parent-a6",
+      "distance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-a7",
+      "referent": "parent-a7",
+      "distance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-a8",
+      "referent": "parent-a8",
+      "distance": 0,
+      "nearestCompetingParent": 1
+    }
+  ],
+  "phaseWitnesses": [
+    {
+      "time": 0,
+      "labels": []
+    },
+    {
+      "time": 5.6,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-A-number",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -4.07326,
+            0.288295,
+            -3.92707,
+            0.5117050000000001
+          ]
+        },
+        {
+          "id": "parent-a-number",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            1.93169,
+            0.28648,
+            2.06831,
+            0.51352
+          ]
+        }
+      ]
+    },
+    {
+      "time": 13,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=2",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.4949515,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "environment-context",
+          "tex": "\\text{Weights depend on the environment}",
+          "opacity": 1,
+          "bounds": [
+            -2.1041100000000004,
+            0.5285,
+            2.09385,
+            0.7715000000000001
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Weighted expected contribution units}",
+          "opacity": 1,
+          "bounds": [
+            -2.11653,
+            -2.157,
+            2.11211,
+            -1.923
+          ]
+        },
+        {
+          "id": "expectation-not-census",
+          "tex": "\\text{Expected mass, not an exact offspring census}",
+          "opacity": 1,
+          "bounds": [
+            -2.50549,
+            -2.8384300000000002,
+            2.5028900000000003,
+            -2.60157
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        }
+      ]
+    },
+    {
+      "time": 22,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=2",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.4949515,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Weighted expected contribution units}",
+          "opacity": 1,
+          "bounds": [
+            -2.11653,
+            -2.157,
+            2.11211,
+            -1.923
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        }
+      ]
+    },
+    {
+      "time": 25,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=2",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.4949515,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Weighted expected contribution units}",
+          "opacity": 1,
+          "bounds": [
+            -2.11653,
+            -2.157,
+            2.11211,
+            -1.923
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        }
+      ]
+    },
+    {
+      "time": 28,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=2",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.4949515,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Weighted expected contribution units}",
+          "opacity": 1,
+          "bounds": [
+            -2.11653,
+            -2.157,
+            2.11211,
+            -1.923
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        }
+      ]
+    },
+    {
+      "time": 35.6,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=2",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.4949515,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Weighted expected contribution units}",
+          "opacity": 1,
+          "bounds": [
+            -2.11653,
+            -2.157,
+            2.11211,
+            -1.923
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "A-contribution-factor",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -4.216600000000001,
+            -1.53155,
+            -4.0837,
+            -1.32845
+          ]
+        },
+        {
+          "id": "A-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            -3.3683,
+            -1.448,
+            -3.3320000000000003,
+            -1.412
+          ]
+        },
+        {
+          "id": "A-contribution-weight",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            -2.87,
+            -1.5299,
+            -2.7503,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "A-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            -2.4499,
+            -1.46525,
+            -2.2501,
+            -1.39505
+          ]
+        },
+        {
+          "id": "A-contribution-result",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            -1.8621,
+            -1.5332,
+            -1.7379,
+            -1.3268
+          ]
+        },
+        {
+          "id": "a-contribution-factor",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            1.3879000000000001,
+            -1.5332,
+            1.5121000000000002,
+            -1.3268
+          ]
+        },
+        {
+          "id": "a-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            2.2317,
+            -1.448,
+            2.268,
+            -1.412
+          ]
+        },
+        {
+          "id": "a-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            2.7399,
+            -1.5299,
+            2.8431,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "a-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            3.1501,
+            -1.46525,
+            3.3499,
+            -1.39505
+          ]
+        },
+        {
+          "id": "a-contribution-result",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            3.7379,
+            -1.5332,
+            3.8621,
+            -1.3268
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            -0.062099999999999995,
+            -2.4332000000000003,
+            0.062099999999999995,
+            -2.2268
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            -0.5421,
+            -3.0032,
+            -0.4179,
+            -2.7967999999999997
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            0.4179,
+            -3.0032,
+            0.5421,
+            -2.7967999999999997
+          ]
+        },
+        {
+          "id": "normalized-case-value",
+          "tex": "=\\frac12",
+          "opacity": 1,
+          "bounds": [
+            2.729754,
+            -2.95476,
+            3.348486,
+            -2.26524
+          ]
+        }
+      ]
+    },
+    {
+      "time": 43.3,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=2",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.4949515,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Weighted expected contribution units}",
+          "opacity": 0.5000000000000071,
+          "bounds": [
+            -2.11653,
+            -2.157,
+            2.11211,
+            -1.923
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "A-contribution-factor",
+          "tex": "4",
+          "opacity": 0.5000000000000071,
+          "bounds": [
+            -4.216600000000001,
+            -1.53155,
+            -4.0837,
+            -1.32845
+          ]
+        },
+        {
+          "id": "A-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            -3.3683,
+            -1.448,
+            -3.3320000000000003,
+            -1.412
+          ]
+        },
+        {
+          "id": "A-contribution-weight",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            -2.87,
+            -1.5299,
+            -2.7503,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "A-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            -2.4499,
+            -1.46525,
+            -2.2501,
+            -1.39505
+          ]
+        },
+        {
+          "id": "A-contribution-result",
+          "tex": "8",
+          "opacity": 0.5000000000000071,
+          "bounds": [
+            -1.8621,
+            -1.5332,
+            -1.7379,
+            -1.3268
+          ]
+        },
+        {
+          "id": "a-contribution-factor",
+          "tex": "8",
+          "opacity": 0.5000000000000071,
+          "bounds": [
+            1.3879000000000001,
+            -1.5332,
+            1.5121000000000002,
+            -1.3268
+          ]
+        },
+        {
+          "id": "a-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            2.2317,
+            -1.448,
+            2.268,
+            -1.412
+          ]
+        },
+        {
+          "id": "a-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            2.7399,
+            -1.5299,
+            2.8431,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "a-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            3.1501,
+            -1.46525,
+            3.3499,
+            -1.39505
+          ]
+        },
+        {
+          "id": "a-contribution-result",
+          "tex": "8",
+          "opacity": 0.5000000000000071,
+          "bounds": [
+            3.7379,
+            -1.5332,
+            3.8621,
+            -1.3268
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "8",
+          "opacity": 0.5000000000000071,
+          "bounds": [
+            -0.062099999999999995,
+            -2.4332000000000003,
+            0.062099999999999995,
+            -2.2268
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "8",
+          "opacity": 0.5000000000000071,
+          "bounds": [
+            -0.5421,
+            -3.0032,
+            -0.4179,
+            -2.7967999999999997
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "8",
+          "opacity": 0.5000000000000071,
+          "bounds": [
+            0.4179,
+            -3.0032,
+            0.5421,
+            -2.7967999999999997
+          ]
+        },
+        {
+          "id": "normalized-case-value",
+          "tex": "=\\frac12",
+          "opacity": 1,
+          "bounds": [
+            2.729754,
+            -2.95476,
+            3.348486,
+            -2.26524
+          ]
+        }
+      ]
+    },
+    {
+      "time": 43.6,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=2",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.4949515,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "A-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            -3.3683,
+            -1.448,
+            -3.3320000000000003,
+            -1.412
+          ]
+        },
+        {
+          "id": "A-contribution-weight",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            -2.87,
+            -1.5299,
+            -2.7503,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "A-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            -2.4499,
+            -1.46525,
+            -2.2501,
+            -1.39505
+          ]
+        },
+        {
+          "id": "a-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            2.2317,
+            -1.448,
+            2.268,
+            -1.412
+          ]
+        },
+        {
+          "id": "a-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            2.7399,
+            -1.5299,
+            2.8431,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "a-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            3.1501,
+            -1.46525,
+            3.3499,
+            -1.39505
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-case-value",
+          "tex": "=\\frac12",
+          "opacity": 1,
+          "bounds": [
+            2.729754,
+            -2.95476,
+            3.348486,
+            -2.26524
+          ]
+        }
+      ]
+    },
+    {
+      "time": 44.2,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=2",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.4949515,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Now each square is }1/12\\text{ of the original total}",
+          "opacity": 1,
+          "bounds": [
+            -2.360625,
+            -2.165,
+            2.363125,
+            -1.915
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "A-contribution-factor",
+          "tex": "4/12",
+          "opacity": 1,
+          "bounds": [
+            -4.4416,
+            -1.5799999999999998,
+            -3.8653000000000004,
+            -1.28
+          ]
+        },
+        {
+          "id": "A-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            -3.3683,
+            -1.448,
+            -3.3320000000000003,
+            -1.412
+          ]
+        },
+        {
+          "id": "A-contribution-weight",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            -2.87,
+            -1.5299,
+            -2.7503,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "A-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            -2.4499,
+            -1.46525,
+            -2.2501,
+            -1.39505
+          ]
+        },
+        {
+          "id": "A-contribution-result",
+          "tex": "2/3",
+          "opacity": 1,
+          "bounds": [
+            -2.0100000000000002,
+            -1.5799999999999998,
+            -1.5879,
+            -1.28
+          ]
+        },
+        {
+          "id": "a-contribution-factor",
+          "tex": "8/12",
+          "opacity": 1,
+          "bounds": [
+            1.1629000000000003,
+            -1.5799999999999998,
+            1.7347000000000001,
+            -1.28
+          ]
+        },
+        {
+          "id": "a-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            2.2317,
+            -1.448,
+            2.268,
+            -1.412
+          ]
+        },
+        {
+          "id": "a-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            2.7399,
+            -1.5299,
+            2.8431,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "a-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            3.1501,
+            -1.46525,
+            3.3499,
+            -1.39505
+          ]
+        },
+        {
+          "id": "a-contribution-result",
+          "tex": "2/3",
+          "opacity": 1,
+          "bounds": [
+            3.59,
+            -1.5799999999999998,
+            4.0121,
+            -1.28
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "2/3",
+          "opacity": 1,
+          "bounds": [
+            -0.21,
+            -2.48,
+            0.21209999999999998,
+            -2.18
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "2/3",
+          "opacity": 1,
+          "bounds": [
+            -0.8099999999999999,
+            -3.05,
+            -0.3879,
+            -2.75
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "2/3",
+          "opacity": 1,
+          "bounds": [
+            0.39,
+            -3.05,
+            0.8120999999999999,
+            -2.75
+          ]
+        },
+        {
+          "id": "normalized-case-value",
+          "tex": "=\\frac12",
+          "opacity": 1,
+          "bounds": [
+            2.729754,
+            -2.95476,
+            3.348486,
+            -2.26524
+          ]
+        }
+      ]
+    },
+    {
+      "time": 48,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=2",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.4949515,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Now each square is }1/12\\text{ of the original total}",
+          "opacity": 1,
+          "bounds": [
+            -2.360625,
+            -2.165,
+            2.363125,
+            -1.915
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "A-contribution-factor",
+          "tex": "4/12",
+          "opacity": 1,
+          "bounds": [
+            -4.4416,
+            -1.5799999999999998,
+            -3.8653000000000004,
+            -1.28
+          ]
+        },
+        {
+          "id": "A-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            -3.3683,
+            -1.448,
+            -3.3320000000000003,
+            -1.412
+          ]
+        },
+        {
+          "id": "A-contribution-weight",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            -2.87,
+            -1.5299,
+            -2.7503,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "A-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            -2.4499,
+            -1.46525,
+            -2.2501,
+            -1.39505
+          ]
+        },
+        {
+          "id": "A-contribution-result",
+          "tex": "2/3",
+          "opacity": 1,
+          "bounds": [
+            -2.0100000000000002,
+            -1.5799999999999998,
+            -1.5879,
+            -1.28
+          ]
+        },
+        {
+          "id": "a-contribution-factor",
+          "tex": "8/12",
+          "opacity": 1,
+          "bounds": [
+            1.1629000000000003,
+            -1.5799999999999998,
+            1.7347000000000001,
+            -1.28
+          ]
+        },
+        {
+          "id": "a-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            2.2317,
+            -1.448,
+            2.268,
+            -1.412
+          ]
+        },
+        {
+          "id": "a-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            2.7399,
+            -1.5299,
+            2.8431,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "a-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            3.1501,
+            -1.46525,
+            3.3499,
+            -1.39505
+          ]
+        },
+        {
+          "id": "a-contribution-result",
+          "tex": "2/3",
+          "opacity": 1,
+          "bounds": [
+            3.59,
+            -1.5799999999999998,
+            4.0121,
+            -1.28
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "2/3",
+          "opacity": 1,
+          "bounds": [
+            -0.21,
+            -2.48,
+            0.21209999999999998,
+            -2.18
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "2/3",
+          "opacity": 1,
+          "bounds": [
+            -0.8099999999999999,
+            -3.05,
+            -0.3879,
+            -2.75
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "2/3",
+          "opacity": 1,
+          "bounds": [
+            0.39,
+            -3.05,
+            0.8120999999999999,
+            -2.75
+          ]
+        },
+        {
+          "id": "normalized-case-value",
+          "tex": "=\\frac12",
+          "opacity": 1,
+          "bounds": [
+            2.729754,
+            -2.95476,
+            3.348486,
+            -2.26524
+          ]
+        }
+      ]
+    },
+    {
+      "time": 51.4,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=2",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.4949515,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Now each square is }1/12\\text{ of the original total}",
+          "opacity": 1,
+          "bounds": [
+            -2.360625,
+            -2.165,
+            2.363125,
+            -1.915
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "A-contribution-factor",
+          "tex": "4/12",
+          "opacity": 1,
+          "bounds": [
+            -4.4416,
+            -1.5799999999999998,
+            -3.8653000000000004,
+            -1.28
+          ]
+        },
+        {
+          "id": "A-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            -3.3683,
+            -1.448,
+            -3.3320000000000003,
+            -1.412
+          ]
+        },
+        {
+          "id": "A-contribution-weight",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            -2.87,
+            -1.5299,
+            -2.7503,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "a-contribution-factor",
+          "tex": "8/12",
+          "opacity": 1,
+          "bounds": [
+            1.1629000000000003,
+            -1.5799999999999998,
+            1.7347000000000001,
+            -1.28
+          ]
+        },
+        {
+          "id": "a-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            2.2317,
+            -1.448,
+            2.268,
+            -1.412
+          ]
+        },
+        {
+          "id": "a-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            2.7399,
+            -1.5299,
+            2.8431,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "2/3",
+          "opacity": 1,
+          "bounds": [
+            -0.21,
+            -2.48,
+            0.21209999999999998,
+            -2.18
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "2/3",
+          "opacity": 1,
+          "bounds": [
+            -0.8099999999999999,
+            -3.05,
+            -0.3879,
+            -2.75
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "2/3",
+          "opacity": 1,
+          "bounds": [
+            0.39,
+            -3.05,
+            0.8120999999999999,
+            -2.75
+          ]
+        }
+      ]
+    },
+    {
+      "time": 52,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=2",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.4949515,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Now each square is }1/12\\text{ of the original total}",
+          "opacity": 1,
+          "bounds": [
+            -2.360625,
+            -2.165,
+            2.363125,
+            -1.915
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "A-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            -3.3683,
+            -1.448,
+            -3.3320000000000003,
+            -1.412
+          ]
+        },
+        {
+          "id": "a-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            2.2317,
+            -1.448,
+            2.268,
+            -1.412
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        }
+      ]
+    },
+    {
+      "time": 52.6,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=2",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.4949515,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Now each square is }1/12\\text{ of the original total}",
+          "opacity": 1,
+          "bounds": [
+            -2.360625,
+            -2.165,
+            2.363125,
+            -1.915
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "A-contribution-factor",
+          "tex": "p",
+          "opacity": 1,
+          "bounds": [
+            -4.237150000000001,
+            -1.5253999999999999,
+            -4.076350000000001,
+            -1.3346
+          ]
+        },
+        {
+          "id": "A-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            -3.3683,
+            -1.448,
+            -3.3320000000000003,
+            -1.412
+          ]
+        },
+        {
+          "id": "A-contribution-weight",
+          "tex": "w_A",
+          "opacity": 1,
+          "bounds": [
+            -3.003095,
+            -1.519355,
+            -2.6307104,
+            -1.3406449999999999
+          ]
+        },
+        {
+          "id": "a-contribution-factor",
+          "tex": "(1-p)",
+          "opacity": 1,
+          "bounds": [
+            1.0276900000000002,
+            -1.5799999999999998,
+            1.8720100000000002,
+            -1.28
+          ]
+        },
+        {
+          "id": "a-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            2.2317,
+            -1.448,
+            2.268,
+            -1.412
+          ]
+        },
+        {
+          "id": "a-contribution-weight",
+          "tex": "w_a",
+          "opacity": 1,
+          "bounds": [
+            2.620335,
+            -1.520006,
+            2.9460576,
+            -1.339985
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -0.311595,
+            -2.42555,
+            0.27978959999999997,
+            -2.2344500000000003
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -1.161595,
+            -2.9955499999999997,
+            -0.5702104,
+            -2.80445
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "(1-p)w_a",
+          "opacity": 1,
+          "bounds": [
+            0.5517249999999999,
+            -3.05,
+            1.7565676,
+            -2.75
+          ]
+        }
+      ]
+    },
+    {
+      "time": 57,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=2",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.4949515,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Now each square is }1/12\\text{ of the original total}",
+          "opacity": 1,
+          "bounds": [
+            -2.360625,
+            -2.165,
+            2.363125,
+            -1.915
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "A-contribution-factor",
+          "tex": "p",
+          "opacity": 1,
+          "bounds": [
+            -4.237150000000001,
+            -1.5253999999999999,
+            -4.076350000000001,
+            -1.3346
+          ]
+        },
+        {
+          "id": "A-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            -3.3683,
+            -1.448,
+            -3.3320000000000003,
+            -1.412
+          ]
+        },
+        {
+          "id": "A-contribution-weight",
+          "tex": "w_A",
+          "opacity": 1,
+          "bounds": [
+            -3.003095,
+            -1.519355,
+            -2.6307104,
+            -1.3406449999999999
+          ]
+        },
+        {
+          "id": "a-contribution-factor",
+          "tex": "(1-p)",
+          "opacity": 1,
+          "bounds": [
+            1.0276900000000002,
+            -1.5799999999999998,
+            1.8720100000000002,
+            -1.28
+          ]
+        },
+        {
+          "id": "a-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            2.2317,
+            -1.448,
+            2.268,
+            -1.412
+          ]
+        },
+        {
+          "id": "a-contribution-weight",
+          "tex": "w_a",
+          "opacity": 1,
+          "bounds": [
+            2.620335,
+            -1.520006,
+            2.9460576,
+            -1.339985
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -0.311595,
+            -2.42555,
+            0.27978959999999997,
+            -2.2344500000000003
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -1.161595,
+            -2.9955499999999997,
+            -0.5702104,
+            -2.80445
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "(1-p)w_a",
+          "opacity": 1,
+          "bounds": [
+            0.5517249999999999,
+            -3.05,
+            1.7565676,
+            -2.75
+          ]
+        },
+        {
+          "id": "complement-frequency",
+          "tex": "1-p=8/12",
+          "opacity": 1,
+          "bounds": [
+            3.3719449999999997,
+            2.455,
+            4.836695,
+            2.7249999999999996
+          ]
+        }
+      ]
+    },
+    {
+      "time": 61.4,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=2",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.4949515,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Now each square is }1/12\\text{ of the original total}",
+          "opacity": 1,
+          "bounds": [
+            -2.360625,
+            -2.165,
+            2.363125,
+            -1.915
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -0.311595,
+            -2.42555,
+            0.27978959999999997,
+            -2.2344500000000003
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -1.161595,
+            -2.9955499999999997,
+            -0.5702104,
+            -2.80445
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "(1-p)w_a",
+          "opacity": 1,
+          "bounds": [
+            0.5517249999999999,
+            -3.05,
+            1.7565676,
+            -2.75
+          ]
+        },
+        {
+          "id": "complement-frequency",
+          "tex": "1-p=8/12",
+          "opacity": 1,
+          "bounds": [
+            3.3719449999999997,
+            2.455,
+            4.836695,
+            2.7249999999999996
+          ]
+        }
+      ]
+    },
+    {
+      "time": 62.4,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=1",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.5022115,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Equal weights: recalculate expected units}",
+          "opacity": 1,
+          "bounds": [
+            -2.30113,
+            -2.157,
+            2.2985300000000004,
+            -1.923
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -0.311595,
+            -2.42555,
+            0.27978959999999997,
+            -2.2344500000000003
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -1.161595,
+            -2.9955499999999997,
+            -0.5702104,
+            -2.80445
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "(1-p)w_a",
+          "opacity": 1,
+          "bounds": [
+            0.5517249999999999,
+            -3.05,
+            1.7565676,
+            -2.75
+          ]
+        },
+        {
+          "id": "complement-frequency",
+          "tex": "1-p=8/12",
+          "opacity": 1,
+          "bounds": [
+            3.3719449999999997,
+            2.455,
+            4.836695,
+            2.7249999999999996
+          ]
+        }
+      ]
+    },
+    {
+      "time": 65,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=1",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.5022115,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Equal weights: recalculate expected units}",
+          "opacity": 1,
+          "bounds": [
+            -2.30113,
+            -2.157,
+            2.2985300000000004,
+            -1.923
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -0.311595,
+            -2.42555,
+            0.27978959999999997,
+            -2.2344500000000003
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -1.161595,
+            -2.9955499999999997,
+            -0.5702104,
+            -2.80445
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "(1-p)w_a",
+          "opacity": 1,
+          "bounds": [
+            0.5517249999999999,
+            -3.05,
+            1.7565676,
+            -2.75
+          ]
+        },
+        {
+          "id": "complement-frequency",
+          "tex": "1-p=8/12",
+          "opacity": 1,
+          "bounds": [
+            3.3719449999999997,
+            2.455,
+            4.836695,
+            2.7249999999999996
+          ]
+        }
+      ]
+    },
+    {
+      "time": 67,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=1",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.5022115,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Equal weights: recalculate expected units}",
+          "opacity": 1,
+          "bounds": [
+            -2.30113,
+            -2.157,
+            2.2985300000000004,
+            -1.923
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -0.311595,
+            -2.42555,
+            0.27978959999999997,
+            -2.2344500000000003
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -1.161595,
+            -2.9955499999999997,
+            -0.5702104,
+            -2.80445
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "(1-p)w_a",
+          "opacity": 1,
+          "bounds": [
+            0.5517249999999999,
+            -3.05,
+            1.7565676,
+            -2.75
+          ]
+        },
+        {
+          "id": "complement-frequency",
+          "tex": "1-p=8/12",
+          "opacity": 1,
+          "bounds": [
+            3.3719449999999997,
+            2.455,
+            4.836695,
+            2.7249999999999996
+          ]
+        }
+      ]
+    },
+    {
+      "time": 69,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=1",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.5022115,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Equal weights: recalculate expected units}",
+          "opacity": 1,
+          "bounds": [
+            -2.30113,
+            -2.157,
+            2.2985300000000004,
+            -1.923
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -0.311595,
+            -2.42555,
+            0.27978959999999997,
+            -2.2344500000000003
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -1.161595,
+            -2.9955499999999997,
+            -0.5702104,
+            -2.80445
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "(1-p)w_a",
+          "opacity": 1,
+          "bounds": [
+            0.5517249999999999,
+            -3.05,
+            1.7565676,
+            -2.75
+          ]
+        },
+        {
+          "id": "complement-frequency",
+          "tex": "1-p=8/12",
+          "opacity": 1,
+          "bounds": [
+            3.3719449999999997,
+            2.455,
+            4.836695,
+            2.7249999999999996
+          ]
+        }
+      ]
+    },
+    {
+      "time": 71,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=1",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.5022115,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Equal weights: recalculate expected units}",
+          "opacity": 1,
+          "bounds": [
+            -2.30113,
+            -2.157,
+            2.2985300000000004,
+            -1.923
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -0.311595,
+            -2.42555,
+            0.27978959999999997,
+            -2.2344500000000003
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -1.161595,
+            -2.9955499999999997,
+            -0.5702104,
+            -2.80445
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "(1-p)w_a",
+          "opacity": 1,
+          "bounds": [
+            0.5517249999999999,
+            -3.05,
+            1.7565676,
+            -2.75
+          ]
+        },
+        {
+          "id": "complement-frequency",
+          "tex": "1-p=8/12",
+          "opacity": 1,
+          "bounds": [
+            3.3719449999999997,
+            2.455,
+            4.836695,
+            2.7249999999999996
+          ]
+        }
+      ]
+    },
+    {
+      "time": 73.4,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=1",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.5022115,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{Equal weights: recalculate expected units}",
+          "opacity": 1,
+          "bounds": [
+            -2.30113,
+            -2.157,
+            2.2985300000000004,
+            -1.923
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "A-contribution-factor",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -4.8666,
+            -1.53155,
+            -4.7337,
+            -1.32845
+          ]
+        },
+        {
+          "id": "A-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            -4.3183,
+            -1.448,
+            -4.282,
+            -1.412
+          ]
+        },
+        {
+          "id": "A-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            -4.0501,
+            -1.5299,
+            -3.9469,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "A-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            -3.6999,
+            -1.46525,
+            -3.5001,
+            -1.39505
+          ]
+        },
+        {
+          "id": "A-contribution-result",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -3.2666000000000004,
+            -1.53155,
+            -3.1337,
+            -1.32845
+          ]
+        },
+        {
+          "id": "a-contribution-factor",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            1.1379,
+            -1.5332,
+            1.2621,
+            -1.3268
+          ]
+        },
+        {
+          "id": "a-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            1.6817,
+            -1.448,
+            1.718,
+            -1.412
+          ]
+        },
+        {
+          "id": "a-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            1.9499,
+            -1.5299,
+            2.0531,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "a-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            2.3001,
+            -1.46525,
+            2.4999,
+            -1.39505
+          ]
+        },
+        {
+          "id": "a-contribution-result",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            2.7379,
+            -1.5332,
+            2.8621,
+            -1.3268
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -0.311595,
+            -2.42555,
+            0.27978959999999997,
+            -2.2344500000000003
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "p\\,w_A",
+          "opacity": 1,
+          "bounds": [
+            -1.161595,
+            -2.9955499999999997,
+            -0.5702104,
+            -2.80445
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "(1-p)w_a",
+          "opacity": 1,
+          "bounds": [
+            0.5517249999999999,
+            -3.05,
+            1.7565676,
+            -2.75
+          ]
+        },
+        {
+          "id": "complement-frequency",
+          "tex": "1-p=8/12",
+          "opacity": 1,
+          "bounds": [
+            3.3719449999999997,
+            2.455,
+            4.836695,
+            2.7249999999999996
+          ]
+        }
+      ]
+    },
+    {
+      "time": 74.2,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=1",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.5022115,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{One expected unit per parent}",
+          "opacity": 1,
+          "bounds": [
+            -1.6222699999999999,
+            -2.15687,
+            1.6222699999999999,
+            -1.92313
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "A-contribution-factor",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -4.8666,
+            -1.53155,
+            -4.7337,
+            -1.32845
+          ]
+        },
+        {
+          "id": "A-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            -4.3183,
+            -1.448,
+            -4.282,
+            -1.412
+          ]
+        },
+        {
+          "id": "A-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            -4.0501,
+            -1.5299,
+            -3.9469,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "A-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            -3.6999,
+            -1.46525,
+            -3.5001,
+            -1.39505
+          ]
+        },
+        {
+          "id": "A-contribution-result",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -3.2666000000000004,
+            -1.53155,
+            -3.1337,
+            -1.32845
+          ]
+        },
+        {
+          "id": "a-contribution-factor",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            1.1379,
+            -1.5332,
+            1.2621,
+            -1.3268
+          ]
+        },
+        {
+          "id": "a-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            1.6817,
+            -1.448,
+            1.718,
+            -1.412
+          ]
+        },
+        {
+          "id": "a-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            1.9499,
+            -1.5299,
+            2.0531,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "a-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            2.3001,
+            -1.46525,
+            2.4999,
+            -1.39505
+          ]
+        },
+        {
+          "id": "a-contribution-result",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            2.7379,
+            -1.5332,
+            2.8621,
+            -1.3268
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -0.06659999999999999,
+            -2.43155,
+            0.0663,
+            -2.22845
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -0.5466,
+            -3.00155,
+            -0.41369999999999996,
+            -2.79845
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            0.4179,
+            -3.0032,
+            0.5421,
+            -2.7967999999999997
+          ]
+        },
+        {
+          "id": "complement-frequency",
+          "tex": "1-p=8/12",
+          "opacity": 1,
+          "bounds": [
+            3.3719449999999997,
+            2.455,
+            4.836695,
+            2.7249999999999996
+          ]
+        }
+      ]
+    },
+    {
+      "time": 75.5,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=1",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.5022115,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{One expected unit per parent}",
+          "opacity": 1,
+          "bounds": [
+            -1.6222699999999999,
+            -2.15687,
+            1.6222699999999999,
+            -1.92313
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "A-contribution-factor",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -4.8666,
+            -1.53155,
+            -4.7337,
+            -1.32845
+          ]
+        },
+        {
+          "id": "A-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            -4.3183,
+            -1.448,
+            -4.282,
+            -1.412
+          ]
+        },
+        {
+          "id": "A-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            -4.0501,
+            -1.5299,
+            -3.9469,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "A-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            -3.6999,
+            -1.46525,
+            -3.5001,
+            -1.39505
+          ]
+        },
+        {
+          "id": "A-contribution-result",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -3.2666000000000004,
+            -1.53155,
+            -3.1337,
+            -1.32845
+          ]
+        },
+        {
+          "id": "a-contribution-factor",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            1.1379,
+            -1.5332,
+            1.2621,
+            -1.3268
+          ]
+        },
+        {
+          "id": "a-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            1.6817,
+            -1.448,
+            1.718,
+            -1.412
+          ]
+        },
+        {
+          "id": "a-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            1.9499,
+            -1.5299,
+            2.0531,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "a-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            2.3001,
+            -1.46525,
+            2.4999,
+            -1.39505
+          ]
+        },
+        {
+          "id": "a-contribution-result",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            2.7379,
+            -1.5332,
+            2.8621,
+            -1.3268
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -0.06659999999999999,
+            -2.43155,
+            0.0663,
+            -2.22845
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -0.5466,
+            -3.00155,
+            -0.41369999999999996,
+            -2.79845
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            0.4179,
+            -3.0032,
+            0.5421,
+            -2.7967999999999997
+          ]
+        },
+        {
+          "id": "normalized-case-value",
+          "tex": "=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            2.729754,
+            -2.9585,
+            3.348486,
+            -2.2615
+          ]
+        },
+        {
+          "id": "complement-frequency",
+          "tex": "1-p=8/12",
+          "opacity": 1,
+          "bounds": [
+            3.3719449999999997,
+            2.455,
+            4.836695,
+            2.7249999999999996
+          ]
+        }
+      ]
+    },
+    {
+      "time": 77.5,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=1",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.5022115,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{One expected unit per parent}",
+          "opacity": 1,
+          "bounds": [
+            -1.6222699999999999,
+            -2.15687,
+            1.6222699999999999,
+            -1.92313
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "A-contribution-factor",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -4.8666,
+            -1.53155,
+            -4.7337,
+            -1.32845
+          ]
+        },
+        {
+          "id": "A-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            -4.3183,
+            -1.448,
+            -4.282,
+            -1.412
+          ]
+        },
+        {
+          "id": "A-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            -4.0501,
+            -1.5299,
+            -3.9469,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "A-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            -3.6999,
+            -1.46525,
+            -3.5001,
+            -1.39505
+          ]
+        },
+        {
+          "id": "A-contribution-result",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -3.2666000000000004,
+            -1.53155,
+            -3.1337,
+            -1.32845
+          ]
+        },
+        {
+          "id": "a-contribution-factor",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            1.1379,
+            -1.5332,
+            1.2621,
+            -1.3268
+          ]
+        },
+        {
+          "id": "a-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            1.6817,
+            -1.448,
+            1.718,
+            -1.412
+          ]
+        },
+        {
+          "id": "a-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            1.9499,
+            -1.5299,
+            2.0531,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "a-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            2.3001,
+            -1.46525,
+            2.4999,
+            -1.39505
+          ]
+        },
+        {
+          "id": "a-contribution-result",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            2.7379,
+            -1.5332,
+            2.8621,
+            -1.3268
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "complement-frequency",
+          "tex": "1-p=8/12",
+          "opacity": 1,
+          "bounds": [
+            3.3719449999999997,
+            2.455,
+            4.836695,
+            2.7249999999999996
+          ]
+        }
+      ]
+    },
+    {
+      "time": 78,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=1",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.5022115,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{One expected unit per parent}",
+          "opacity": 1,
+          "bounds": [
+            -1.6222699999999999,
+            -2.15687,
+            1.6222699999999999,
+            -1.92313
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "A-contribution-factor",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -4.8666,
+            -1.53155,
+            -4.7337,
+            -1.32845
+          ]
+        },
+        {
+          "id": "A-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            -4.3183,
+            -1.448,
+            -4.282,
+            -1.412
+          ]
+        },
+        {
+          "id": "A-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            -4.0501,
+            -1.5299,
+            -3.9469,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "A-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            -3.6999,
+            -1.46525,
+            -3.5001,
+            -1.39505
+          ]
+        },
+        {
+          "id": "A-contribution-result",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -3.2666000000000004,
+            -1.53155,
+            -3.1337,
+            -1.32845
+          ]
+        },
+        {
+          "id": "a-contribution-factor",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            1.1379,
+            -1.5332,
+            1.2621,
+            -1.3268
+          ]
+        },
+        {
+          "id": "a-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            1.6817,
+            -1.448,
+            1.718,
+            -1.412
+          ]
+        },
+        {
+          "id": "a-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            1.9499,
+            -1.5299,
+            2.0531,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "a-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            2.3001,
+            -1.46525,
+            2.4999,
+            -1.39505
+          ]
+        },
+        {
+          "id": "a-contribution-result",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            2.7379,
+            -1.5332,
+            2.8621,
+            -1.3268
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "p",
+          "opacity": 1,
+          "bounds": [
+            -0.08714999999999999,
+            -2.4254000000000002,
+            0.07365,
+            -2.2346
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "p",
+          "opacity": 1,
+          "bounds": [
+            -0.5671499999999999,
+            -2.9954,
+            -0.40635,
+            -2.8045999999999998
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "(1-p)",
+          "opacity": 1,
+          "bounds": [
+            0.32769000000000004,
+            -3.05,
+            1.17201,
+            -2.75
+          ]
+        },
+        {
+          "id": "normalized-case-value",
+          "tex": "=p",
+          "opacity": 1,
+          "bounds": [
+            2.8040439999999998,
+            -2.7420899999999997,
+            3.312956,
+            -2.5258499999999997
+          ]
+        },
+        {
+          "id": "complement-frequency",
+          "tex": "1-p=8/12",
+          "opacity": 1,
+          "bounds": [
+            3.3719449999999997,
+            2.455,
+            4.836695,
+            2.7249999999999996
+          ]
+        }
+      ]
+    },
+    {
+      "time": 82,
+      "labels": [
+        {
+          "id": "model",
+          "tex": "\\text{Haploid, asexual; no mutation or migration}",
+          "opacity": 1,
+          "bounds": [
+            -2.318625,
+            3.0675000000000003,
+            2.321375,
+            3.2925
+          ]
+        },
+        {
+          "id": "initial-frequency",
+          "tex": "p=\\frac{4}{4+8}=\\frac13",
+          "opacity": 1,
+          "bounds": [
+            -1.2331079999999999,
+            2.20822,
+            1.1758680000000001,
+            2.97178
+          ]
+        },
+        {
+          "id": "A-weight",
+          "tex": "w_A=1",
+          "opacity": 1,
+          "bounds": [
+            -4.5149485,
+            1.8249145,
+            -3.5022115,
+            2.0950855
+          ]
+        },
+        {
+          "id": "a-weight",
+          "tex": "w_a=1",
+          "opacity": 1,
+          "bounds": [
+            1.510841,
+            1.8241984,
+            2.471999,
+            2.0958115
+          ]
+        },
+        {
+          "id": "weight-context",
+          "tex": "\\text{chosen model}",
+          "opacity": 1,
+          "bounds": [
+            -6.668699999999999,
+            1.8995,
+            -5.5275,
+            2.0404999999999998
+          ]
+        },
+        {
+          "id": "unit-meaning",
+          "tex": "\\text{One expected unit per parent}",
+          "opacity": 1,
+          "bounds": [
+            -1.6222699999999999,
+            -2.15687,
+            1.6222699999999999,
+            -1.92313
+          ]
+        },
+        {
+          "id": "parent-label-A1",
+          "tex": "A_{1}",
+          "opacity": 1,
+          "bounds": [
+            -5.656324,
+            1.12876,
+            -5.36235508,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A2",
+          "tex": "A_{2}",
+          "opacity": 1,
+          "bounds": [
+            -4.656324,
+            1.12876,
+            -4.35799996,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-A3",
+          "tex": "A_{3}",
+          "opacity": 1,
+          "bounds": [
+            -3.656324,
+            1.12658888,
+            -3.35641628,
+            1.373424
+          ]
+        },
+        {
+          "id": "parent-label-A4",
+          "tex": "A_{4}",
+          "opacity": 1,
+          "bounds": [
+            -2.656324,
+            1.12876,
+            -2.35364484,
+            1.37124
+          ]
+        },
+        {
+          "id": "parent-label-a1",
+          "tex": "a_{1}",
+          "opacity": 1,
+          "bounds": [
+            -1.625944,
+            1.16726,
+            -1.39329508,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a2",
+          "tex": "a_{2}",
+          "opacity": 1,
+          "bounds": [
+            -0.6259440000000001,
+            1.16726,
+            -0.38893996,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a3",
+          "tex": "a_{3}",
+          "opacity": 1,
+          "bounds": [
+            0.37405599999999994,
+            1.1650888799999999,
+            0.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a4",
+          "tex": "a_{4}",
+          "opacity": 1,
+          "bounds": [
+            1.374056,
+            1.16726,
+            1.61541516,
+            1.33274
+          ]
+        },
+        {
+          "id": "parent-label-a5",
+          "tex": "a_{5}",
+          "opacity": 1,
+          "bounds": [
+            2.374056,
+            1.1650888799999999,
+            2.61106004,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a6",
+          "tex": "a_{6}",
+          "opacity": 1,
+          "bounds": [
+            3.374056,
+            1.1650888799999999,
+            3.61244576,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a7",
+          "tex": "a_{7}",
+          "opacity": 1,
+          "bounds": [
+            4.374056,
+            1.1650888799999999,
+            4.6181866,
+            1.334924
+          ]
+        },
+        {
+          "id": "parent-label-a8",
+          "tex": "a_{8}",
+          "opacity": 1,
+          "bounds": [
+            5.374056,
+            1.1650888799999999,
+            5.61264372,
+            1.334924
+          ]
+        },
+        {
+          "id": "A-contribution-factor",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -4.8666,
+            -1.53155,
+            -4.7337,
+            -1.32845
+          ]
+        },
+        {
+          "id": "A-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            -4.3183,
+            -1.448,
+            -4.282,
+            -1.412
+          ]
+        },
+        {
+          "id": "A-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            -4.0501,
+            -1.5299,
+            -3.9469,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "A-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            -3.6999,
+            -1.46525,
+            -3.5001,
+            -1.39505
+          ]
+        },
+        {
+          "id": "A-contribution-result",
+          "tex": "4",
+          "opacity": 1,
+          "bounds": [
+            -3.2666000000000004,
+            -1.53155,
+            -3.1337,
+            -1.32845
+          ]
+        },
+        {
+          "id": "a-contribution-factor",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            1.1379,
+            -1.5332,
+            1.2621,
+            -1.3268
+          ]
+        },
+        {
+          "id": "a-contribution-multiply",
+          "tex": "\\cdot",
+          "opacity": 1,
+          "bounds": [
+            1.6817,
+            -1.448,
+            1.718,
+            -1.412
+          ]
+        },
+        {
+          "id": "a-contribution-weight",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            1.9499,
+            -1.5299,
+            2.0531,
+            -1.3300999999999998
+          ]
+        },
+        {
+          "id": "a-contribution-equals",
+          "tex": "=",
+          "opacity": 1,
+          "bounds": [
+            2.3001,
+            -1.46525,
+            2.4999,
+            -1.39505
+          ]
+        },
+        {
+          "id": "a-contribution-result",
+          "tex": "8",
+          "opacity": 1,
+          "bounds": [
+            2.7379,
+            -1.5332,
+            2.8621,
+            -1.3268
+          ]
+        },
+        {
+          "id": "normalized-prefix",
+          "tex": "p'=",
+          "opacity": 1,
+          "bounds": [
+            -3.2054139999999998,
+            -2.78051,
+            -2.586886,
+            -2.4395172
+          ]
+        },
+        {
+          "id": "normalized-numerator",
+          "tex": "p",
+          "opacity": 1,
+          "bounds": [
+            -0.08714999999999999,
+            -2.4254000000000002,
+            0.07365,
+            -2.2346
+          ]
+        },
+        {
+          "id": "normalized-denominator-A",
+          "tex": "p",
+          "opacity": 1,
+          "bounds": [
+            -0.5671499999999999,
+            -2.9954,
+            -0.40635,
+            -2.8045999999999998
+          ]
+        },
+        {
+          "id": "normalized-plus",
+          "tex": "+",
+          "opacity": 1,
+          "bounds": [
+            -0.0999,
+            -2.9997499999999997,
+            0.0999,
+            -2.80025
+          ]
+        },
+        {
+          "id": "normalized-denominator-a",
+          "tex": "(1-p)",
+          "opacity": 1,
+          "bounds": [
+            0.32769000000000004,
+            -3.05,
+            1.17201,
+            -2.75
+          ]
+        },
+        {
+          "id": "normalized-case-value",
+          "tex": "=p",
+          "opacity": 1,
+          "bounds": [
+            2.8040439999999998,
+            -2.7420899999999997,
+            3.312956,
+            -2.5258499999999997
+          ]
+        },
+        {
+          "id": "complement-frequency",
+          "tex": "1-p=8/12",
+          "opacity": 1,
+          "bounds": [
+            3.3719449999999997,
+            2.455,
+            4.836695,
+            2.7249999999999996
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": "Dense native state/glyph checks are not visual or playback acceptance. Zero-duration invisible operand replacements avoid old/new glyph overlap; independent images must inspect transition meaning and local grouping."
+}

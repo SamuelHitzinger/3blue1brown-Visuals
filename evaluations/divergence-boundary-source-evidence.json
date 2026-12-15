@@ -1,0 +1,192 @@
+{
+  "passed": true,
+  "source_scope": "accepted for focused rendering; native pixels and full-film joins remain unreviewed",
+  "staircase_actual_quad_areas": [
+    {
+      "n": 2,
+      "h": 1.0,
+      "actual_area_vector": [
+        -0.1499999999999999,
+        -0.25,
+        1.0
+      ],
+      "finite_target_gap": 0.29154759474226505
+    },
+    {
+      "n": 2,
+      "h": 0.4,
+      "actual_area_vector": [
+        -0.02400000000000002,
+        -0.040000000000000036,
+        0.16000000000000003
+      ],
+      "finite_target_gap": 0.046647615158762375
+    },
+    {
+      "n": 4,
+      "h": 1.0,
+      "actual_area_vector": [
+        -0.22499999999999987,
+        -0.375,
+        1.0
+      ],
+      "finite_target_gap": 0.14577379737113258
+    },
+    {
+      "n": 4,
+      "h": 0.4,
+      "actual_area_vector": [
+        -0.03600000000000003,
+        -0.06000000000000005,
+        0.1600000000000001
+      ],
+      "finite_target_gap": 0.023323807579381153
+    },
+    {
+      "n": 8,
+      "h": 1.0,
+      "actual_area_vector": [
+        -0.2625000000000006,
+        -0.4375,
+        1.0
+      ],
+      "finite_target_gap": 0.07288689868556593
+    },
+    {
+      "n": 8,
+      "h": 0.4,
+      "actual_area_vector": [
+        -0.04199999999999968,
+        -0.06999999999999973,
+        0.16000000000000011
+      ],
+      "finite_target_gap": 0.01166190378969101
+    }
+  ],
+  "curved_corner_departures": [
+    0.40000000000000013,
+    0.06400000000000006
+  ],
+  "sphere_patch_count": 128,
+  "sphere_band_count": 8,
+  "focus_start": 276,
+  "focus_end": 406,
+  "expected_frames": 7800,
+  "clock": [
+    {
+      "beat": "smooth-boundary",
+      "cue": 0,
+      "slack": 4.0
+    },
+    {
+      "beat": "smooth-boundary",
+      "cue": 1,
+      "slack": 1.259999999999991
+    },
+    {
+      "beat": "smooth-boundary",
+      "cue": 2,
+      "slack": 1.9600000000000364
+    },
+    {
+      "beat": "smooth-boundary",
+      "cue": 3,
+      "slack": 1.2799999999999727
+    },
+    {
+      "beat": "theorem",
+      "cue": 0,
+      "slack": 1.4599999999999795
+    },
+    {
+      "beat": "theorem",
+      "cue": 1,
+      "slack": 1.6400000000000432
+    },
+    {
+      "beat": "theorem",
+      "cue": 2,
+      "slack": 6.4599999999999795
+    },
+    {
+      "beat": "radial-example",
+      "cue": 0,
+      "slack": 2.7200000000000273
+    },
+    {
+      "beat": "radial-example",
+      "cue": 1,
+      "slack": 3.359999999999957
+    },
+    {
+      "beat": "radial-example",
+      "cue": 2,
+      "slack": 4.920000000000016
+    },
+    {
+      "beat": "sphere-surface",
+      "cue": 0,
+      "slack": 2.0400000000000205
+    },
+    {
+      "beat": "sphere-surface",
+      "cue": 1,
+      "slack": 0.8999999999999773
+    },
+    {
+      "beat": "sphere-surface",
+      "cue": 2,
+      "slack": 5.600000000000023
+    },
+    {
+      "beat": "sphere-volume",
+      "cue": 0,
+      "slack": 2.7200000000000273
+    },
+    {
+      "beat": "sphere-volume",
+      "cue": 1,
+      "slack": 3.4799999999999613
+    },
+    {
+      "beat": "sphere-volume",
+      "cue": 2,
+      "slack": 4.920000000000016
+    },
+    {
+      "beat": "reconstruct-and-limits",
+      "cue": 0,
+      "slack": 1.6000000000000227
+    },
+    {
+      "beat": "reconstruct-and-limits",
+      "cue": 1,
+      "slack": 2.1999999999999886
+    },
+    {
+      "beat": "reconstruct-and-limits",
+      "cue": 2,
+      "slack": 2.599999999999966
+    },
+    {
+      "beat": "reconstruct-and-limits",
+      "cue": 3,
+      "slack": 3.1000000000000227
+    }
+  ],
+  "hashes": {
+    "lesson.py": "60a8dbba42b0d6eb1db5ff1a1fbd924e92e34472ac987dbd84c16efd5bf63e1d",
+    "lesson_parts.py": "d1bbc75cbcf35018f8ccf0d0ab5bd27b39de8972ab44d1911d8cb508dc670906",
+    "model.py": "3ae693a626512f608468b117b083f35c3ec70d0e468d008b8f885a2e3f939293",
+    "film.json": "c0e9fd90a7d04bfde9c02d081cac4b14469852217f4e4e075df8823127e3d56a",
+    "timeline.json": "754cbc26a891ed7186f4c0d3d92fff658bb929c11465b7519af4aa477965fef7"
+  },
+  "initial_lesson_sha256": "0352de91ee992769da4de589c97d407c76984bf5112e0d986c306d5249ecb615",
+  "finding_closure": [
+    "Persistent sphere title removed before retained result moves",
+    "Coordinate basis unit vectors and positive family areas defined",
+    "Field and normal share explicit0.45display scale; selected field arrow included",
+    "Area label copied to matching band record; no curve-to-glyph morph",
+    "Local-limit caption retains its full reading interval"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "topic": "euler-step-error",
+  "sourceSha256": "6326c309ed588d0803f97f71addb487151609e9e3f736f9e9f6c3d69ab054dfc",
+  "receipt": "animation-library\\topics\\euler-step-error\\candidates\\scene-6326c309ed58-author-inspection.json",
+  "imagesVerified": 27,
+  "completeNarrativeRead": true,
+  "status": "Source/image/AX/manifest bindings verified; A01 revise; A02 nonblocking parent assessment",
+  "review": "euler-full-v6-r0-review.json"
+}

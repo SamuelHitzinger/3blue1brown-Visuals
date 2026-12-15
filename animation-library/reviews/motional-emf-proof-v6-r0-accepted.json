@@ -1,0 +1,22 @@
+{
+  "topic": "motional-emf-strip",
+  "candidate": "proof",
+  "sourceSha256": "8e8631e5e78e494545b689a4ff1353f488360bce77cdcae659cb125ba89d6b83",
+  "duration": 7.799999999999992,
+  "reviewer": "/root",
+  "status": "accepted for full expansion",
+  "review": "motional-emf-proof-v6-r0-review.json",
+  "verdicts": {
+    "reasoning": "ready",
+    "visualReadability": "ready",
+    "referenceStyle": "ready",
+    "technicalDelivery": "ready"
+  },
+  "authorInspection": "../topics/motional-emf-strip/candidates/proof-8e8631e5e78e-author-inspection.json",
+  "authorInspectionSha256": "7bf591dbc7eeb2e902711743c758c12c973651841db10428dbdfcaede495ab98",
+  "authorNarrativeSha256": "cf76fff49f6d97334405b9675ae0b79ebbf15d762a6a7cac07a8ae9af88edff8",
+  "authorReceiptCheck": "Complete rendered findings and limits read after independent review saved. Ten current-source image hashes and AX source/seek bindings verified; working and immutable source identical.",
+  "materialIssues": [],
+  "scope": "Representative proof only; does not count as complete lesson. Full expansion may proceed with current/force direction and mechanical energy supplied within declared model.",
+  "correctionProvenance": "Pre-freeze author layout/duplicate-token changes and verifier signed-zero/boundary fixes recorded separately. No published visual correction or source edit after current rendered inspection."
+}

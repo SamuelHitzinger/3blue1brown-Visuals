@@ -1,0 +1,52 @@
+{
+  "topic": "selection-frequency",
+  "candidate": "scene",
+  "sourceSha256": "821781d11cca4b9531f64dbb8bd7f34381b260a9a3b7f38c52f7679823f1899d",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\selection-frequency\\candidates\\scene-821781d11cca.js",
+  "skillVersion": "v6",
+  "skillHashes": {
+    "ani1": "678de68b8ef7c892563c23d27ed2531e68553bfa03e6a3fdc9c6f64e4b88df9e",
+    "orch1": "46eb1d3f68b81de913af835f703d4b76c225ce587e6adde1d5ecfeb348636019"
+  },
+  "nativeDuration": 82,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 32,
+      "stateSha256": "eee53c08b11bc8d2e102a9cc3c65cdfe01c34e9b2884741eb661ffad650c3bfa"
+    },
+    {
+      "time": 0.25,
+      "objects": 32,
+      "stateSha256": "e83a22be397a36ef8c3ebf8036705664477a474eac4025657de4280758cf238a"
+    },
+    {
+      "time": 20.5,
+      "objects": 68,
+      "stateSha256": "47facb2af64244a50ede700236d8eb30512fd31d79a09a062bc3a9413022d31f"
+    },
+    {
+      "time": 41,
+      "objects": 88,
+      "stateSha256": "b04f9f5c5dc18fc894817e588a9218c458e8ef17ac4bdd6c751cd0f4c992f4f9"
+    },
+    {
+      "time": 61.5,
+      "objects": 89,
+      "stateSha256": "d13ad750482dbc90f5a010374849d7242acc859c531faab18b86695a5f060ef6"
+    },
+    {
+      "time": 82,
+      "objects": 81,
+      "stateSha256": "b587444303a8fcdb960e73914cfebcc4c913fa74277d2419ea4a6f5d65097ad4"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

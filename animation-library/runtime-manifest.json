@@ -1,0 +1,122 @@
+{
+  "engine": "3yellow3white animlib",
+  "delivery": "Live browser WebGPU canvas; silent; no MP4",
+  "entry": "output/methanol-astra/vendor/shared/animlib/dist/index.js",
+  "snapshotCommit": "9acab7cf13327071d871ed1c46d464e3bcf4b8b0",
+  "snapshotBranch": "amilibsam",
+  "currentRepositoryState": "not inferred from snapshot",
+  "engineSourceChecks": [
+    {
+      "path": "src/audio.ts",
+      "sha256": "945a753a0cfd937b76eef4c768b2a9b6c7e0b5fbebf9b9c543eed128f66f3c88",
+      "matches": true
+    },
+    {
+      "path": "src/cache.ts",
+      "sha256": "1be6f449bfa80dddb16948946bf19a666524dfa172f052d90469a6c69fff7324",
+      "matches": true
+    },
+    {
+      "path": "src/compiler-client.ts",
+      "sha256": "e66cca1b9bae580dc9601b1018ae21b556e12c5cafc01cf85ab085c1c998cb23",
+      "matches": true
+    },
+    {
+      "path": "src/compiler-worker.ts",
+      "sha256": "13ff4ed6ce8dce0b382a60f92b865a854e48c317252e847f3a791324ae4520ae",
+      "matches": true
+    },
+    {
+      "path": "src/compiler.ts",
+      "sha256": "d1343bd67c089eb81dfc1af00e5da9102f6af012f13ae858ec781439950b39f6",
+      "matches": true
+    },
+    {
+      "path": "src/controls.ts",
+      "sha256": "80865874ba87f7a40fe8ce23844cfef6d13eb760025443252225cc967db1aa81",
+      "matches": true
+    },
+    {
+      "path": "src/core.ts",
+      "sha256": "4dab5bd3a645a8b14397e4f44fe1b13148ee61a192164bd3db76f172ff4995b6",
+      "matches": true
+    },
+    {
+      "path": "src/geometry.ts",
+      "sha256": "d1419a4db8885ec49ae57f282bc9a12cc3c07b87463c7b6cde8f00d8f75c8518",
+      "matches": true
+    },
+    {
+      "path": "src/index.ts",
+      "sha256": "4d84d091cad7d2b80b8cada1a6a5ae6c3b46f8b592a333f64317ab4cc1cbea82",
+      "matches": true
+    },
+    {
+      "path": "src/interaction.ts",
+      "sha256": "0b2ffe4554cadb83fbd5747deda1066182f575641d8e6d076c7a6b353ad3bbd0",
+      "matches": true
+    },
+    {
+      "path": "src/latex.ts",
+      "sha256": "b01071cebe0074261fb1ac4cc4e70cedd3bb42de20ced8e2d57ae624e6b027bd",
+      "matches": true
+    },
+    {
+      "path": "src/player.ts",
+      "sha256": "582d1c7dc1ee3890e81ae439324e65a20bc1f00793a5b62b1b1c1a9e0cd9bec4",
+      "matches": true
+    },
+    {
+      "path": "src/renderer.ts",
+      "sha256": "9ee263145ae4ab8acdbb9d7e8133fee21e8e75a9fcefd2fabfe8b3c3e7efb3ed",
+      "matches": true
+    },
+    {
+      "path": "src/runtime.ts",
+      "sha256": "7f4f0c1139282dfc45fdafb575da61eb488f802e4304bb23f0ea03775ac0701b",
+      "matches": true
+    },
+    {
+      "path": "src/sequence.ts",
+      "sha256": "361ecbcf07ad71a76e9c835fc8c2324e58504c437208648e1a27123ac12315c3",
+      "matches": true
+    },
+    {
+      "path": "src/timeline.ts",
+      "sha256": "d606ca8bb5c61fded954c826da6503b7e4ea3a1ecc3f5fe3485f5f5c90529fb6",
+      "matches": true
+    },
+    {
+      "path": "src/types.ts",
+      "sha256": "0614ef67ba2c7d346988279b417f1ad5d30151a4b265ada8926ea1394ca51fda",
+      "matches": true
+    },
+    {
+      "path": "docs/reference.md",
+      "sha256": "448019d49aba8c5549790ac185d2a87209d747e4d8543031d259d74bb327eb22",
+      "matches": true
+    },
+    {
+      "path": "README.md",
+      "sha256": "384943447d9bf02cbf4edd708d9673c6162e4918a9d65291a38f78ebab326d32",
+      "matches": true
+    },
+    {
+      "path": "package.json",
+      "sha256": "314b61934eeefc5d3aa6486985c4de12b15304f7576a9b6963e0f5e947f65b60",
+      "matches": true
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "efd3166033de265ac3341d0dea26d476c945226ace02d377b050e880baec0383",
+      "matches": true
+    },
+    {
+      "path": "tsconfig.build.json",
+      "sha256": "4dae882377891d3369649a47281ddcf01940c6d6f4b9ea1fdbb524fefb27f63d",
+      "matches": true
+    }
+  ],
+  "server": "http://127.0.0.1:5175/",
+  "node": "v24.15.0"
+}

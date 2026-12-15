@@ -1,0 +1,11 @@
+# Full author inspection — revision required
+
+Exact source SHA256: `638212c9f8f1027aebc8ca4f0e82f498f7df46d59bb7006f629b5247ef1e980b`.
+
+I actually viewed all 18 native JPEGs in `animation-library/production-captures/competitive-occupancy/scene-638212c9f8f1/capture-manifest.json` with tools.view_image. Canonical times: 0, 8.6, 14, 27, 31.5, 34.5, 38, 41, 44, 46, 49.5, 51.5, 55, 58, 62.5, 66.5 and 72 seconds at 1280×720; also 72 seconds at 1530×1039. The paired JSON records exact absolute paths. These are native URL-seek stills, not playback.
+
+Visible successes: clear labels and control clearance; low/high substrate populations remain distinct; orange I retains its identity; higher substrate arrives while I remains bound at 34.5–38. Empty site and separated departing I are clear at 41–44. S2/P2 and S3/P3 identities remain distinguishable; inspected product release interiors at 51.5 and 66.5 do not collide with other molecules. I rebinds at 58 despite higher substrate. At the endpoint all products, remaining substrates, enzyme and I stay readable in both viewports. Fixed free inhibitor concentration, same reservoir, selected-event/time and non-rate-measurement qualifications are legible.
+
+Reasoning/style issue: 27 versus 31.5 clearly establishes more available S identities. At 44 the site is open with four nearby S, but those added objects mostly park; at 46 only preselected S2 approaches. The later S3-to-P3 lineage provides a second selected event but does not by itself visibly explain the qualitative competition change. The text 'more S opportunities' and the final average statement carry too much of the inference. Parent preliminary live review independently identified this same weakness. Revision required: show explicitly alternative S versus I encounters at the same open site for lower and higher substrate, without treating drawn path counts/widths as odds, equal binding constants, or measured event rates. Preserve no-ejection and I-rebinding moments.
+
+No current full ready claim. All continuous motion/pacing, browser fullscreen and independent full acceptance remain outside this still-only receipt. New source-bound images will be needed after repair; this receipt cannot transfer to the repaired revision.

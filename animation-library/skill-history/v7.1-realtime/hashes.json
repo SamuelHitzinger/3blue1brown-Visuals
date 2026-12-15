@@ -1,0 +1,43 @@
+{
+  "version": "v7.1-realtime",
+  "base": "v7",
+  "scope": "Instruction-driven real-time interaction authoring and orchestration",
+  "files": [
+    {
+      "path": "ani1/assets/approved-components.png",
+      "sha256": "ea694b7d95a96539a5c0292aa062c4bdbdec5eb175ecb56b75b99c3c6350fe27"
+    },
+    {
+      "path": "ani1/assets/approved-derivative.png",
+      "sha256": "81dd82b3f8411f0a934b96a4dfc1a84a182ae40efb767ce1bd516496d74daf14"
+    },
+    {
+      "path": "ani1/assets/rejected-chart-template.png",
+      "sha256": "6298188dfa79017f919f594df14ab13e5688be72750fdf38c66cf8537744395d"
+    },
+    {
+      "path": "ani1/references/realtime-interactions.md",
+      "sha256": "5a3ec00035bfdd1c9aa29ee08d234bf27bb4c98f5d9bd651c4d66371232b3b3c"
+    },
+    {
+      "path": "ani1/references/review-gate.md",
+      "sha256": "6f392383cd57c980aa3b047f8900668f753c38c305f48fd4d57a921c88532f24"
+    },
+    {
+      "path": "ani1/references/visual-baseline.md",
+      "sha256": "aa6f826172e4f0d6f5905cf487dc0df63708fab4e1536eca74bab067b2f768ae"
+    },
+    {
+      "path": "ani1/SKILL.md",
+      "sha256": "5f83be9403265b5ae9237dc53dc01b9e019dab5d0ee6edccf6ed96c20b9d4994"
+    },
+    {
+      "path": "orch1/references/realtime-production.md",
+      "sha256": "01f31ef77b2591914a477d43b6e343e43aeb14af149e47bcf32ea9a15e321cb6"
+    },
+    {
+      "path": "orch1/SKILL.md",
+      "sha256": "507bde8df49db780a7b0ce1805e035d85c33361cca8015dbc94a603e64c1d1f1"
+    }
+  ]
+}

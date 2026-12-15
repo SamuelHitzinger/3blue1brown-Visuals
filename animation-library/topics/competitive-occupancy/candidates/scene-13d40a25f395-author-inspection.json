@@ -1,0 +1,163 @@
+{
+  "source_sha256": "13d40a25f395b4c4b93eef23edbf1bab7386281c673cf97d7bfc1489ae061c68",
+  "author_actually_viewed": true,
+  "inspection_tool": "tools.view_image",
+  "modality": "native player screenshots after direct URL seek; no playback inspected",
+  "images": [
+    {
+      "requested_time": 0,
+      "actual_slider_time": 0,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t0.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requested_time": 25,
+      "actual_slider_time": 25,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t25.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requested_time": 28.5,
+      "actual_slider_time": 28.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t28.50-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requested_time": 38,
+      "actual_slider_time": 38,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t38.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requested_time": 42.25,
+      "actual_slider_time": 42.25,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t42.25-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requested_time": 42.75,
+      "actual_slider_time": 42.75,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t42.75-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requested_time": 43.25,
+      "actual_slider_time": 43.25,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t43.25-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requested_time": 44.5,
+      "actual_slider_time": 44.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t44.50-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requested_time": 46,
+      "actual_slider_time": 46,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t46.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requested_time": 58,
+      "actual_slider_time": 58,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t58.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requested_time": 72,
+      "actual_slider_time": 72,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t72.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requested_time": 72,
+      "actual_slider_time": 72,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t72.00-1530x1039.jpg",
+      "viewport": [
+        1530,
+        1039
+      ]
+    }
+  ],
+  "status": "ready for independent full live gate",
+  "findings": [
+    {
+      "times": [
+        25,
+        42.25,
+        42.75,
+        43.25,
+        44.5
+      ],
+      "finding": "One visible substrate encounter alternative becomes four, all connected to the same open site; orange I alternative stays unchanged."
+    },
+    {
+      "times": [
+        25,
+        44.5
+      ],
+      "finding": "Links individually traceable and associated with molecule identities; deliberate common-point convergence; probabilities explicitly disclaimed."
+    },
+    {
+      "times": [
+        28.5,
+        38,
+        46,
+        58
+      ],
+      "finding": "Alternative links removed before selected binding; bound I persists despite added S and I can rebind at higher S."
+    },
+    {
+      "times": [
+        72
+      ],
+      "finding": "Three product lineages, unchanged I and remaining S readable; canonical and tall viewport controls clear."
+    }
+  ],
+  "qualifications": [
+    "Fixed free inhibitor concentration and binding chemistry visible.",
+    "Same-reservoir/selected-event scope makes representative illustration explicit without numerical token-to-concentration mapping.",
+    "The average effect is qualitative and sourced; no rate/probability is computed from the selected events."
+  ],
+  "unresolved_material_still_issues": [],
+  "limits": [
+    "Native seeked stills only; no playback or fade pacing claim.",
+    "No browser fullscreen behavior observed.",
+    "Parent independent full gate and final acceptance still required.",
+    "Earlier source receipt retained separately; no stale image claim."
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "revision": 1,
+  "workflow": "ANI1 + Orch1",
+  "max_revisions_per_scene": 3,
+  "max_full_reviews": 2,
+  "render_review_modality": "Native ordered frames; any normal-speed playback claim must be independently evidenced.",
+  "candidates": [
+    {
+      "id": "proof-r1",
+      "author": "scene1_author",
+      "source": "authors/proof.js",
+      "duration": 6,
+      "state": "accepted motion proof; 180 encoded frames",
+      "rendered_frames": "output/methanol-astra/proof/scenes/proof/review",
+      "orchestrator_review": {
+        "times": [
+          0,
+          3,
+          5
+        ],
+        "reasoning": "ready",
+        "readability": "ready",
+        "reference_style": "ready",
+        "technical": "ready"
+      },
+      "independent_review": {
+        "reviewer": "parent /root",
+        "modality": "Native ordered rendered frames at 0,2,3,5 s; technical encoded stream verification separate",
+        "reasoning": "ready",
+        "readability": "ready",
+        "reference_style": "ready",
+        "technical": "ready; 180 decoded frames, no audio"
+      },
+      "infrastructure_repairs": [
+        "Strong global Dawn GPU reference and Node event-loop keepalive prevent native runtime teardown; engine unchanged",
+        "Pixel reseek checked with exact serialized scene-state equality and tightly bounded MSAA edge raster tolerance; recorded seek diagnostics retain observed differences"
+      ]
+    },
+    {
+      "id": "s01-r1",
+      "author": "scene1_author",
+      "source": "authors/s01.js",
+      "source_sha256": "35061d29fb6fd1f3b94a31de849a2f248d4f5a6b26e8242aee12f62fd134179a",
+      "state": "revise",
+      "duration": 40,
+      "issues": [
+        {
+          "timestamp": [
+            17,
+            19
+          ],
+          "object": "s01-tetrahedral",
+          "severity": "readability",
+          "evidence": "Both orchestrator and independent parent viewed native frame17; left edge overlaps carbon sphere",
+          "required_correction": "Move world x2.25 to3.2, preserve other behavior",
+          "revision_cycle": 1
+        }
+      ]
+    },
+    {
+      "id": "s01-r2",
+      "author": "scene1_author",
+      "source": "authors/s01.js",
+      "source_sha256": "74a2a6149b19c30121f43a39ba2184f4d430d3f886cd6d2adaad335822dc57df",
+      "state": "accepted; full encoded media verified",
+      "duration": 40,
+      "revision_cycle": 1,
+      "review": {
+        "independent_reviewer": "parent /root",
+        "modality": "native rendered ordered frames13,17,40 after correction; original0,5,10,24,30,35 checked",
+        "reasoning": "ready",
+        "readability": "ready",
+        "reference_style": "ready",
+        "technical": "ready; 1200 decoded frames at1080p30fps, silent"
+      },
+      "endpoint_image": "output/methanol-astra/scenes/s01/endpoint.png",
+      "executed_state": "output/methanol-astra/scenes/s01/endpoint-state.json",
+      "film_sha256": "7dba8e3e98684175b4effbcb56b1f2f72d4dfeba89f05957ce9d070195fc04b1",
+      "independent_review_report": "output/methanol-astra/scenes/s01/independent-review.json"
+    },
+    {
+      "id": "s02-r1",
+      "author": "scene2_author",
+      "source": "authors/s02.js",
+      "source_sha256": "f8dbfd662bd74c20a9a6e8bfece16ef393d9f92c6f33198482825a2f346f51ad",
+      "state": "accepted; full encoded media verified",
+      "duration": 40,
+      "consumes": "s01-r2",
+      "review": {
+        "independent_reviewer": "parent /root",
+        "modality": "native rendered frames3,9,14.8,17,23.5,30.5 plus source; orchestrator frames9,14.8,23.5,30.5",
+        "reasoning": "ready",
+        "readability": "ready",
+        "reference_style": "ready",
+        "technical": "ready; 1200 decoded frames at1080p30fps, silent"
+      },
+      "endpoint_image": "output/methanol-astra/scenes/s02/endpoint.png",
+      "executed_state": "output/methanol-astra/scenes/s02/endpoint-state.json",
+      "film_sha256": "7d672856cd061c7000f8a990be3f12ac40f73c8d42d9165a5382b65027b3ebb3",
+      "independent_review_report": "output/methanol-astra/scenes/s02/independent-review.json"
+    },
+    {
+      "id": "s03-r1",
+      "author": "scene3_author",
+      "source": "authors/s03.js",
+      "source_sha256": "9e1d1e5f89c2120043c6a5e91b0f341c46fe7784b35c2544b36254a4732feca0",
+      "state": "revise",
+      "duration": 40,
+      "consumes": "s02-r1",
+      "executed_state": "output/methanol-astra/s03-executed-endpoint.json",
+      "chemistry_report": "output/methanol-astra/chemistry-verification.json",
+      "issues": [
+        {
+          "timestamp": [
+            22,
+            40
+          ],
+          "object": "s03-water-count",
+          "severity": "readability",
+          "evidence": "Native final count label touches upper H sphere; independently confirmed by parent and orchestrator",
+          "required_correction": "Move final water label from y-.35 to+.05",
+          "revision_cycle": 1
+        }
+      ]
+    },
+    {
+      "id": "s03-r2",
+      "author": "scene3_author",
+      "source": "authors/s03.js",
+      "source_sha256": "345f1f957c2a1fd205c0f00d707e16c4de828a6f8f0a1bd1c70369c282a14360",
+      "state": "accepted; full encoded media verified",
+      "duration": 40,
+      "consumes": "s02-r1",
+      "revision_cycle": 1,
+      "review": {
+        "independent_reviewer": "parent /root",
+        "modality": "Native ordered scene samples and encoded frames 17 and 35; orchestrator inspected native 8, 17 and revised 35",
+        "reasoning": "ready",
+        "readability": "ready",
+        "reference_style": "ready",
+        "technical": "ready; 1200 decoded frames, 40 seconds, 1920 x 1080, 30 fps, silent"
+      },
+      "film_sha256": "85ac5723f4f050d8249e231be1fa54f46ac68c00b0c804615bf0502307e8de40",
+      "independent_review_report": "output/methanol-astra/scenes/s03/independent-review.json",
+      "endpoint_image": "output/methanol-astra/scenes/s03/endpoint.png",
+      "executed_state": "output/methanol-astra/scenes/s03/endpoint-state.json"
+    }
+  ],
+  "accepted_scenes": [
+    "s01-r2",
+    "s02-r1",
+    "s03-r2"
+  ],
+  "active_author": null,
+  "assembly": {
+    "file": "output/methanol-astra/film.mp4",
+    "duration": 120,
+    "frames": 3600,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "audio": false,
+    "sha256": "2e8b762bd7784ca0dbfe533ed3bcc35021eb29287b7319be0fd1f6df7a6fb898",
+    "stream_verification": "passed",
+    "integrated_review": "ready within sampled-frame modality; parent inspected encoded join pairs and final frame; output/methanol-astra/final-review.json"
+  },
+  "remaining_author_work": [],
+  "limitations": [
+    "Perceptual review uses ordered native and decoded samples, not continuous normal-speed playback.",
+    "Overall atom rearrangement is bookkeeping; selected intermediate models omit radical partners and branches."
+  ]
+}

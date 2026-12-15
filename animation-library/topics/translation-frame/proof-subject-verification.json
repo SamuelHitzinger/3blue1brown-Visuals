@@ -1,0 +1,2171 @@
+{
+  "sourceSha256": "2507c2f96213cb8bc6e19267721747af7fd963f2032032ac7e356e2a5bc89f90",
+  "duration": 8,
+  "status": "native only; visually uninspected",
+  "sampleCount": 961,
+  "checks": {
+    "intactMRNA": true,
+    "fixedTripletFrame": true,
+    "antiparallelPairing": true,
+    "exactOneCodonShift": true,
+    "uniquePeptideIdentity": true,
+    "exactOwnershipSwitch": true,
+    "selectedAttachmentIncidence": true,
+    "immutableCompiledText": true,
+    "noInternalGlyphCrossfade": true,
+    "independentCanonicalRNAComplementarity": true
+  },
+  "metrics": {
+    "maxPairError": 0,
+    "maxSpacingError": 5.684341886080802e-14,
+    "maxAttachmentError": 0,
+    "minimumStageMargin": 19.53125,
+    "closestGlyphStrokeApproach": {
+      "time": 0.18333333333333332,
+      "label": "codon-2-0",
+      "stroke": "pair-gly-0",
+      "distance": 7.07470703125
+    }
+  },
+  "compiledText": {
+    "schematic": "\\text{schematic}",
+    "transfer-operation": "\\text{peptide transfer}",
+    "ribosome-name": "\\text{ribosome}",
+    "site-E": "\\mathrm{E}",
+    "site-P": "\\mathrm{P}",
+    "site-A": "\\mathrm{A}",
+    "mrna-five": "5'",
+    "mrna-three": "3'",
+    "mrna-name": "\\mathrm{mRNA}",
+    "codon-0-0": "\\mathrm{G}",
+    "codon-0-1": "\\mathrm{C}",
+    "codon-0-2": "\\mathrm{U}",
+    "codon-1-0": "\\mathrm{U}",
+    "codon-1-1": "\\mathrm{U}",
+    "codon-1-2": "\\mathrm{U}",
+    "codon-2-0": "\\mathrm{G}",
+    "codon-2-1": "\\mathrm{G}",
+    "codon-2-2": "\\mathrm{U}",
+    "codon-3-0": "\\mathrm{A}",
+    "codon-3-1": "\\mathrm{A}",
+    "codon-3-2": "\\mathrm{A}",
+    "codon-4-0": "\\mathrm{U}",
+    "codon-4-1": "\\mathrm{C}",
+    "codon-4-2": "\\mathrm{U}",
+    "gly-identity": "\\mathrm{Gly}",
+    "lys-identity": "\\mathrm{Lys}",
+    "anticodon-3-gly": "3'",
+    "anticodon-5-gly": "5'",
+    "anticodon-gly-0": "\\mathrm{C}",
+    "anticodon-gly-1": "\\mathrm{C}",
+    "anticodon-gly-2": "\\mathrm{A}",
+    "anticodon-3-lys": "3'",
+    "anticodon-5-lys": "5'",
+    "anticodon-lys-0": "\\mathrm{U}",
+    "anticodon-lys-1": "\\mathrm{U}",
+    "anticodon-lys-2": "\\mathrm{U}",
+    "n-terminus": "\\mathrm{N}",
+    "one-codon": "\\text{one codon}"
+  },
+  "collisions": [],
+  "glyphOverlap": [],
+  "witnesses": [
+    {
+      "time": 0.7,
+      "mrnaShift": 0,
+      "owner": "Gly",
+      "peptideLength": 3,
+      "glyAnticodonX": 700,
+      "lysAnticodonX": 890,
+      "internalGlyphLayers": [
+        {
+          "id": "schematic",
+          "tex": "\\text{schematic}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "transfer-operation",
+          "tex": "\\text{peptide transfer}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "ribosome-name",
+          "tex": "\\text{ribosome}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-E",
+          "tex": "\\mathrm{E}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-P",
+          "tex": "\\mathrm{P}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-A",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-five",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-three",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-name",
+          "tex": "\\mathrm{mRNA}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-1",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-0",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-1",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "gly-identity",
+          "tex": "\\mathrm{Gly}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "lys-identity",
+          "tex": "\\mathrm{Lys}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-gly",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-gly",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-0",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-lys",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-lys",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "n-terminus",
+          "tex": "\\mathrm{N}",
+          "layers": 1,
+          "morph": false
+        }
+      ]
+    },
+    {
+      "time": 1.5,
+      "mrnaShift": 0,
+      "owner": "Gly",
+      "peptideLength": 3,
+      "glyAnticodonX": 700,
+      "lysAnticodonX": 890,
+      "internalGlyphLayers": [
+        {
+          "id": "schematic",
+          "tex": "\\text{schematic}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "transfer-operation",
+          "tex": "\\text{peptide transfer}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "ribosome-name",
+          "tex": "\\text{ribosome}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-E",
+          "tex": "\\mathrm{E}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-P",
+          "tex": "\\mathrm{P}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-A",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-five",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-three",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-name",
+          "tex": "\\mathrm{mRNA}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-1",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-0",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-1",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "gly-identity",
+          "tex": "\\mathrm{Gly}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "lys-identity",
+          "tex": "\\mathrm{Lys}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-gly",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-gly",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-0",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-lys",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-lys",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "n-terminus",
+          "tex": "\\mathrm{N}",
+          "layers": 1,
+          "morph": false
+        }
+      ]
+    },
+    {
+      "time": 2.2,
+      "mrnaShift": 0,
+      "owner": "Gly",
+      "peptideLength": 3,
+      "glyAnticodonX": 700,
+      "lysAnticodonX": 890,
+      "internalGlyphLayers": [
+        {
+          "id": "schematic",
+          "tex": "\\text{schematic}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "transfer-operation",
+          "tex": "\\text{peptide transfer}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "ribosome-name",
+          "tex": "\\text{ribosome}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-E",
+          "tex": "\\mathrm{E}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-P",
+          "tex": "\\mathrm{P}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-A",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-five",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-three",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-name",
+          "tex": "\\mathrm{mRNA}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-1",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-0",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-1",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "gly-identity",
+          "tex": "\\mathrm{Gly}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "lys-identity",
+          "tex": "\\mathrm{Lys}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-gly",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-gly",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-0",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-lys",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-lys",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "n-terminus",
+          "tex": "\\mathrm{N}",
+          "layers": 1,
+          "morph": false
+        }
+      ]
+    },
+    {
+      "time": 2.9,
+      "mrnaShift": 0,
+      "owner": "Lys",
+      "peptideLength": 4,
+      "glyAnticodonX": 700,
+      "lysAnticodonX": 890,
+      "internalGlyphLayers": [
+        {
+          "id": "schematic",
+          "tex": "\\text{schematic}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "transfer-operation",
+          "tex": "\\text{peptide transfer}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "ribosome-name",
+          "tex": "\\text{ribosome}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-E",
+          "tex": "\\mathrm{E}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-P",
+          "tex": "\\mathrm{P}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-A",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-five",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-three",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-name",
+          "tex": "\\mathrm{mRNA}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-1",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-0",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-1",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "gly-identity",
+          "tex": "\\mathrm{Gly}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "lys-identity",
+          "tex": "\\mathrm{Lys}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-gly",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-gly",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-0",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-lys",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-lys",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "n-terminus",
+          "tex": "\\mathrm{N}",
+          "layers": 1,
+          "morph": false
+        }
+      ]
+    },
+    {
+      "time": 3.4,
+      "mrnaShift": 0,
+      "owner": "Lys",
+      "peptideLength": 4,
+      "glyAnticodonX": 700,
+      "lysAnticodonX": 890,
+      "internalGlyphLayers": [
+        {
+          "id": "schematic",
+          "tex": "\\text{schematic}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "transfer-operation",
+          "tex": "\\text{peptide transfer}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "ribosome-name",
+          "tex": "\\text{ribosome}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-E",
+          "tex": "\\mathrm{E}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-P",
+          "tex": "\\mathrm{P}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-A",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-five",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-three",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-name",
+          "tex": "\\mathrm{mRNA}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-1",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-0",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-1",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "gly-identity",
+          "tex": "\\mathrm{Gly}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "lys-identity",
+          "tex": "\\mathrm{Lys}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-gly",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-gly",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-0",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-lys",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-lys",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "n-terminus",
+          "tex": "\\mathrm{N}",
+          "layers": 1,
+          "morph": false
+        }
+      ]
+    },
+    {
+      "time": 4.2,
+      "mrnaShift": 0,
+      "owner": "Lys",
+      "peptideLength": 4,
+      "glyAnticodonX": 700,
+      "lysAnticodonX": 890,
+      "internalGlyphLayers": [
+        {
+          "id": "schematic",
+          "tex": "\\text{schematic}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "ribosome-name",
+          "tex": "\\text{ribosome}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-E",
+          "tex": "\\mathrm{E}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-P",
+          "tex": "\\mathrm{P}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-A",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-five",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-three",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-name",
+          "tex": "\\mathrm{mRNA}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-1",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-0",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-1",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "gly-identity",
+          "tex": "\\mathrm{Gly}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "lys-identity",
+          "tex": "\\mathrm{Lys}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-gly",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-gly",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-0",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-lys",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-lys",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "n-terminus",
+          "tex": "\\mathrm{N}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "one-codon",
+          "tex": "\\text{one codon}",
+          "layers": 1,
+          "morph": false
+        }
+      ]
+    },
+    {
+      "time": 5,
+      "mrnaShift": -94.99999999999994,
+      "owner": "Lys",
+      "peptideLength": 4,
+      "glyAnticodonX": 605,
+      "lysAnticodonX": 795,
+      "internalGlyphLayers": [
+        {
+          "id": "schematic",
+          "tex": "\\text{schematic}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "ribosome-name",
+          "tex": "\\text{ribosome}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-E",
+          "tex": "\\mathrm{E}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-P",
+          "tex": "\\mathrm{P}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-A",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-five",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-three",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-name",
+          "tex": "\\mathrm{mRNA}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-1",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-0",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-1",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "gly-identity",
+          "tex": "\\mathrm{Gly}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "lys-identity",
+          "tex": "\\mathrm{Lys}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-gly",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-gly",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-0",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-lys",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-lys",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "n-terminus",
+          "tex": "\\mathrm{N}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "one-codon",
+          "tex": "\\text{one codon}",
+          "layers": 1,
+          "morph": false
+        }
+      ]
+    },
+    {
+      "time": 5.8,
+      "mrnaShift": -190,
+      "owner": "Lys",
+      "peptideLength": 4,
+      "glyAnticodonX": 510,
+      "lysAnticodonX": 700,
+      "internalGlyphLayers": [
+        {
+          "id": "schematic",
+          "tex": "\\text{schematic}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "ribosome-name",
+          "tex": "\\text{ribosome}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-E",
+          "tex": "\\mathrm{E}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-P",
+          "tex": "\\mathrm{P}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-A",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-five",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-three",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-name",
+          "tex": "\\mathrm{mRNA}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-1",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-0",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-1",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "gly-identity",
+          "tex": "\\mathrm{Gly}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "lys-identity",
+          "tex": "\\mathrm{Lys}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-gly",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-gly",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-0",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-lys",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-lys",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "n-terminus",
+          "tex": "\\mathrm{N}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "one-codon",
+          "tex": "\\text{one codon}",
+          "layers": 1,
+          "morph": false
+        }
+      ]
+    },
+    {
+      "time": 8,
+      "mrnaShift": -190,
+      "owner": "Lys",
+      "peptideLength": 4,
+      "glyAnticodonX": 510,
+      "lysAnticodonX": 700,
+      "internalGlyphLayers": [
+        {
+          "id": "schematic",
+          "tex": "\\text{schematic}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "ribosome-name",
+          "tex": "\\text{ribosome}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-E",
+          "tex": "\\mathrm{E}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-P",
+          "tex": "\\mathrm{P}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "site-A",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-five",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-three",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "mrna-name",
+          "tex": "\\mathrm{mRNA}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-0-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-1-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-0",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-1",
+          "tex": "\\mathrm{G}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-2-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-0",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-1",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-3-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "codon-4-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "gly-identity",
+          "tex": "\\mathrm{Gly}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "lys-identity",
+          "tex": "\\mathrm{Lys}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-gly",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-gly",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-0",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-1",
+          "tex": "\\mathrm{C}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-gly-2",
+          "tex": "\\mathrm{A}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-3-lys",
+          "tex": "3'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-5-lys",
+          "tex": "5'",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-0",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-1",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "anticodon-lys-2",
+          "tex": "\\mathrm{U}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "n-terminus",
+          "tex": "\\mathrm{N}",
+          "layers": 1,
+          "morph": false
+        },
+        {
+          "id": "one-codon",
+          "tex": "\\text{one codon}",
+          "layers": 1,
+          "morph": false
+        }
+      ]
+    }
+  ],
+  "limits": "Geometry is schematic, not atomistic. Numerical evidence does not certify rendered meaning, pacing or style. Native browser witnesses pending.",
+  "repair": {
+    "previousSourceSha256": "9e10322f2843964908895f6b75e212bcaa74665c23daecaf0e7de3a3a89b3b71",
+    "trigger": "production source preflight before author image inspection",
+    "mutation": "anticodon-gly-2 U to A only",
+    "originalRejectedByNewOracle": true,
+    "unchangedNativeFramesExceptAllowedLetter": 961,
+    "allOtherPropertiesUnchanged": true
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "topic": "motional-emf-strip",
+  "candidate": "scene",
+  "source": "scene.js",
+  "sourceSha256": "00a668ed40722f7305244ebc651e681ca3877b27a5dad912b788d273340bf0be",
+  "source_sha256": "00a668ed40722f7305244ebc651e681ca3877b27a5dad912b788d273340bf0be",
+  "skillVersion": "v6",
+  "duration": 72.19999999999978,
+  "status": "awaiting live review",
+  "setup": [
+    3
+  ],
+  "hardestInterior": [
+    4.7,
+    8,
+    10.7,
+    13.5,
+    19.2,
+    19.7,
+    20.3,
+    25.2,
+    28,
+    31,
+    34,
+    38,
+    41.2,
+    44,
+    48,
+    51,
+    53.2,
+    54.3,
+    60,
+    64
+  ],
+  "result": [
+    72.199
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "closestGlyphApproach": {
+    "gap": 14.563284000000001,
+    "time": 62.2,
+    "labels": [
+      "resistor-power",
+      "resistor-heat"
+    ]
+  },
+  "closestStrokeApproach": {
+    "gap": 4.4921875,
+    "time": 41.2,
+    "label": "measured-interval",
+    "stroke": "equal-time-boundary-288"
+  },
+  "request": "Native full-scene setup, positive-force/current transition, swept strip, token transfers, left/right force geometry, work-strip motion, energy endpoint and tall result. Author will inspect every supplied image before independent full four-gate review.",
+  "url": "http://127.0.0.1:5175/?topic=motional-emf-strip",
+  "independentReviewer": "/root"
+}

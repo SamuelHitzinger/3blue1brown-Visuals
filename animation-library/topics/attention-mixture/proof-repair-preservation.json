@@ -1,0 +1,11 @@
+{
+  "oldSourceSha256": "84d5129192df59d99b0f020a49741e4c8c907b104d2c625ceadacd23a720cdf7",
+  "sourceSha256": "abab3d8c4f1993529d92702122d1a4ec316e68f126524971bcaa4d6b157093af",
+  "sampleCount": 937,
+  "duration": 7.800000000000001,
+  "status": "All original evaluated elements and camera deep-equal at every sampled time except allowed positions of weighted labels 1 and 3. No new elements; no leader remains.",
+  "changedLabelPositions": [
+    "weighted-label-1",
+    "weighted-label-3"
+  ]
+}

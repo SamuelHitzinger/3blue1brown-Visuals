@@ -1,0 +1,65 @@
+export default scene({mode:'2d',end:'hold',background:'#080D18'},s=>{
+ const C={ink:'#F0F2F8',r:'#47D7C8',p:'#FFAC66',mass:'#7EA8FF',area:'#C7A0FF',quiet:'#61738D'},O=[420,355],xy=(x,y)=>[x-640,360-y];
+ const g=(u)=>{let q=1,a;if(u<=4)a=-1.08+.22*u;else if(u<=8){q=1-(u-4)/8;a=-.2+1.76*(1/q-1);}else{q=.5;a=1.56+.88*(u-8);}const R=205*q,P=105/q,e=[Math.cos(a),-Math.sin(a)],n=[-Math.sin(a),-Math.cos(a)],at=(r,p)=>xy(O[0]+r*e[0]+p*n[0],O[1]+r*e[1]+p*n[1]);return{u,q,a,R,P,at};};
+ const tex=(id,text,x,y,size=26,c=C.ink)=>s.latex(id,{tex:text,position:xy(x,y),fontSize:size,fill:c,stroke:'none',opacity:0});
+ const shape=(kind,id,props)=>s[kind](id,{...props,opacity:0});
+ const line=(id,points,c,w=1.5)=>shape('line',id,{points,stroke:c,strokeWidth:w});
+ const fade=(items,d=1)=>s.play(items.map(e=>Array.isArray(e)?e[0].animate({opacity:e[1]}):e.animate({opacity:1})),{duration:d,ease:'smooth'});
+ const hide=(items,d=.5)=>s.play(items.map(e=>e.animate({opacity:0})),{duration:d,ease:'smooth'});
+ const arcPoints=(radius,start,end)=>Array.from({length:33},(_,i)=>xy(O[0]+radius*Math.cos(start+(end-start)*i/32),O[1]-radius*Math.sin(start+(end-start)*i/32)));
+ s.play(s.camera.to2D({height:720,target:[0,0,0]}),{duration:0});s.wait(.1);
+ const z=g(0),ghost=shape('circle','initial-radius',{position:xy(...O),radius:205,fill:'none',stroke:C.quiet,strokeWidth:1.4}),guide=line('opposite-guides',[z.at(-205,0),z.at(205,0)],C.quiet,2);
+ const area=shape('path','product-area',{points:[z.at(0,0),z.at(z.R,0),z.at(z.R,z.P),z.at(0,z.P)],closed:true,fill:C.area,stroke:'none',strokeWidth:0});
+ const farR=line('product-opposite-r',[z.at(0,z.P),z.at(z.R,z.P)],C.r,1.4),farP=line('product-opposite-p',[z.at(0,0),z.at(0,z.P)],C.p,1.4);
+ const radius=shape('arrow','radius-vector',{points:[z.at(0,0),z.at(z.R,0)],stroke:C.r,strokeWidth:3}),momentum=shape('arrow','tangent-momentum',{points:[z.at(z.R,0),z.at(z.R,z.P)],stroke:C.p,strokeWidth:3});
+ const rightAngle=line('right-angle',[z.at(z.R-12,0),z.at(z.R-12,12),z.at(z.R,12)],C.ink,1.2);
+ const A=shape('circle','mass-A',{position:z.at(z.R,0),radius:8,fill:C.mass,stroke:C.ink,strokeWidth:1.2}),B=shape('circle','mass-B',{position:z.at(-z.R,0),radius:8,fill:C.ink,stroke:C.ink,strokeWidth:1.2}),axis=shape('circle','fixed-axis',{position:xy(...O),radius:4,fill:C.ink,stroke:'none'});
+ const rName=tex('radius-name','r',0,0,28,C.r),pName=tex('momentum-name','p_t',0,0,28,C.p),areaName=tex('area-name',String.raw`r\,p_t`,0,0,26,C.area);
+ s.play([rName.moveTo(z.at(z.R*.5,-29)),pName.moveTo(z.at(z.R,z.P+42)),areaName.moveTo(z.at(z.R*.45,z.P*.54))],{duration:0});
+ const r0=tex('initial-radius-name','r_0',250,550,24,C.quiet),torque=tex('torque-condition',String.raw`\tau_{\rm ext}=0`,922,126,30),masses=tex('equal-mass-condition',String.raw`\text{two equal masses}`,922,174,26);
+ const axisNote=tex('axis-condition',String.raw`\text{fixed axis; massless guides}`,922,244,25),radiusNote=tex('radius-description',String.raw`\text{axis-to-mass radius}`,917,313,26,C.r);
+ const tangentNote=tex('tangent-description',String.raw`p_t:\ \text{tangential component}`,927,375,24,C.p),radialNote=tex('radial-distinction',String.raw`\text{inward motion is radial}`,917,423,23,C.ink);
+ const each=tex('each-mass',String.raw`\text{each mass:}`,917,276,25),invariant=tex('invariant',String.raw`r\,p_t=\text{constant}`,917,320,31,C.area);
+ const omega=s.latex('angular-rate',{tex:String.raw`\omega=\animnum{w}\ \mathrm{rad/s}`,numbers:{w:.22},numberFormat:{digits:1,decimals:2},position:xy(925,479),fontSize:29,fill:C.ink,stroke:'none',opacity:0});
+ const marksName=tex('time-mark-description',String.raw`\text{bearing marks: every }1\,\mathrm{s}`,917,547,24,C.mass),frozen=tex('frozen-cue',String.raw`\text{physical time frozen}`,432,599,24);
+ const clock=s.latex('physical-clock',{tex:String.raw`t=\animnum{t}\ \mathrm{s}`,numbers:{t:0},numberFormat:{digits:1,decimals:1},position:xy(432,86),fontSize:27,fill:C.ink,stroke:'none',opacity:0});
+ const mark=u=>{const v=g(u);s.line('bearing-'+u,{points:[v.at(216,0),v.at(228,0)],stroke:C.mass,strokeWidth:2.6});};
+ let initialArc,finalArc;
+ const motion=(a,b)=>{s.play(frozen.animate({opacity:0}),{duration:0});if(a===0)mark(0);for(let i=1;i<=(b-a)*30;i++){const u=a+i/30,v=g(u),actions=[guide.morphTo({kind:'line',points:[v.at(-205,0),v.at(205,0)]}),area.morphTo({kind:'path',closed:true,points:[v.at(0,0),v.at(v.R,0),v.at(v.R,v.P),v.at(0,v.P)]}),farR.morphTo({kind:'line',points:[v.at(0,v.P),v.at(v.R,v.P)]}),farP.morphTo({kind:'line',points:[v.at(0,0),v.at(0,v.P)]}),radius.morphTo({kind:'arrow',points:[v.at(0,0),v.at(v.R,0)]}),momentum.morphTo({kind:'arrow',points:[v.at(v.R,0),v.at(v.R,v.P)]}),rightAngle.morphTo({kind:'line',points:[v.at(v.R-12,0),v.at(v.R-12,12),v.at(v.R,12)]}),A.moveTo(v.at(v.R,0)),B.moveTo(v.at(-v.R,0)),rName.moveTo(v.at(v.R*.5,-29)),pName.moveTo(v.at(v.R,v.P+42)),areaName.moveTo(v.at(v.R*.45,v.P*.54)),omega.countTo({w:.22/v.q**2}),clock.countTo({t:u})];
+  if(a===0&&i<=30){if(i===1)initialArc=s.path('initial-time-arc',{points:arcPoints(205,-1.08,-1.08),stroke:C.ink,strokeWidth:4,fill:'none',opacity:.8});actions.push(initialArc.morphTo({kind:'path',points:arcPoints(205,-1.08,-1.08+.22*u)}));}
+  if(a===8){if(i===1)finalArc=s.path('final-time-arc',{points:arcPoints(102.5,1.56,1.56),stroke:C.p,strokeWidth:4,fill:'none'});actions.push(finalArc.morphTo({kind:'path',points:arcPoints(102.5,1.56,v.a)}));}
+  s.play(actions,{duration:1/30,ease:'linear'});if(i%30===0)mark(u);
+ }s.play(frozen.animate({opacity:1}),{duration:0});};
+ fade([[ghost,.5],[guide,.75],A,B,axis,r0,torque,masses,axisNote,frozen,clock],.9);s.wait(3);
+ fade([radius,rName,radiusNote],1);s.wait(3);
+ hide([radiusNote],0);fade([momentum,pName,[rightAngle,.6],tangentNote,radialNote],1);s.wait(3);
+ hide([axisNote],0);fade([[area,.18],[farR,.6],[farP,.6],areaName,each,invariant],1);s.wait(5);
+ hide([radialNote],0);fade([omega,marksName],0);motion(0,4);s.wait(4);
+ fade([radialNote],0);motion(4,8);s.wait(4);
+ hide([each,invariant,tangentNote,marksName,radialNote],0);
+ const radiusHalf=tex('radius-half',String.raw`r=\frac{r_0}{2}`,908,267,32,C.r),momentumDouble=tex('momentum-double',String.raw`p_t=2p_{t0}`,908,328,31,C.p),massSpeed=tex('mass-speed',String.raw`p_t=m v_t`,908,386,30),speedDouble=tex('speed-double',String.raw`v_t=2v_{t0}`,908,429,29,C.p);
+ fade([radiusHalf,momentumDouble,massSpeed,speedDouble],1);s.wait(5);
+ hide([area,farR,farP,areaName],.5);motion(8,9);s.wait(2.5);
+ // Actual equal-duration arcs are kept. A reference copy is rigidly rotated while physical time is frozen.
+ hide([radiusHalf,momentumDouble,massSpeed,speedDouble,omega],0);
+ const sameTime=tex('equal-time',String.raw`\Delta t=1\,\mathrm{s}\quad\text{for both arcs}`,932,253,26),copyNote=tex('rotated-copy-note',String.raw`\text{white arc: rotated reference}`,936,545,23);
+ fade([sameTime,copyNote],0);
+ s.play(initialArc.animate({opacity:.25}),{duration:0});
+ const copy=s.path('initial-arc-aligned-copy',{points:arcPoints(205,-1.08,-.86),stroke:C.ink,strokeWidth:4,fill:'none'});
+ for(let i=1;i<=60;i++){const v=i/60,h=v*v*(3-2*v),a=-1.08+2.64*h;s.play(copy.morphTo({kind:'path',points:arcPoints(205,a,a+.22)}),{duration:1/30,ease:'linear'});}
+ const innerGhost=shape('circle','final-radius-reference',{position:xy(...O),radius:102.5,fill:'none',stroke:C.quiet,strokeWidth:1});
+ const polar=(r,a)=>xy(O[0]+r*Math.cos(a),O[1]-r*Math.sin(a));
+ const midpoint=line('final-arc-equal-length-split',[polar(96,2.0),polar(109,2.0)],C.ink,2);
+ const arc0Name=tex('initial-arc-length','s_0',0,0,26,C.ink),arc1Name=tex('final-arc-length','2s_0',0,0,26,C.p);
+ s.play([arc0Name.moveTo(polar(248,1.67)),arc1Name.moveTo(polar(143,2.10))],{duration:0});
+ const distance=tex('arc-distance',String.raw`s=v_t\Delta t`,918,321,30),doubleDistance=tex('arc-distance-double',String.raw`s=2s_0`,918,382,30,C.p),halfRadius=tex('comparison-radius-half',String.raw`r=\frac{r_0}{2}`,918,448,31,C.r);
+ fade([[innerGhost,.5],midpoint,arc0Name,arc1Name,distance,doubleDistance,halfRadius],1);s.wait(7);
+ hide([distance,doubleDistance,halfRadius],0);
+ const angleDefinition=tex('angle-from-arc',String.raw`\Delta\theta=\frac{s}{r}`,912,331,32),angleResult=tex('angle-two-factors',String.raw`\Delta\theta=\frac{2s_0}{r_0/2}=4\frac{s_0}{r_0}`,939,423,31);
+ fade([angleDefinition,angleResult],1);s.wait(6);
+ const omegaResult=tex('omega-fourfold',String.raw`\omega=4\omega_0`,918,491,30),general=tex('omega-inverse-square',String.raw`\omega\propto\frac{1}{r^2}`,918,563,31);
+ hide([copyNote],0);fade([omegaResult,general],1);s.wait(6);
+ hide([sameTime],0);
+ const work=tex('work-qualification',String.raw`\text{inward work changes kinetic energy}`,930,244,23);
+ fade([work],1);s.wait(5);
+});

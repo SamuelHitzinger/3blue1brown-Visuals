@@ -1,0 +1,52 @@
+{
+  "topic": "determinant-area",
+  "candidate": "scene",
+  "sha256": "8644f95649a3a7acb200f33effb2c6916116c3ff9135af8f0f8e5c7a901f723c",
+  "duration": 76,
+  "skillVersion": "v4",
+  "reviewer": "/root",
+  "status": "accepted after independent full live review",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "ready",
+    "reference_style": "ready",
+    "technical_delivery": "ready"
+  },
+  "playbackSamples": [
+    67.214,
+    67.706
+  ],
+  "pauseObservedTime": 67.815,
+  "seekTimes": [
+    76,
+    67,
+    67.5,
+    68
+  ],
+  "canonicalImagesViewed": [
+    67.8
+  ],
+  "reasoning": "Persistent unit square and mapped tiled region show equal horizontal widths under shear, then changed widths at fixed height. Region collapses to a line at a=0; reflected material regains positive area with opposite ordered-basis orientation. The family M=[[a,s],[0,1]] earns signed scaling and |det| without pretending to derive general ad-bc.",
+  "style": "Persistent geometric world and mapped material retain prior style merits. Final local formula now preserves both equalities and numeric result, replacing only the justified operand. No duplicated right-hand side or changed numeric identity. Momentary empty operand slot is a visible transition, not a settled mathematical claim; complete valid relation holds68\u201376.",
+  "technical": "Current immutable SHA/source link matched. Fresh play and explicit pause observed; current nine captures have verified dimensions, seek times and hashes. Full native geometry checks still pass. Numerical and raster evidence scopes kept distinct.",
+  "discoveryProvenance": "Convergent independent discovery: parent saved review before receiving author finding, and author reported original12-image finding before any parent cue. No wall-clock priority claim. Author initiated narrow repair; parent corroborated and requested stable common result as repair constraint.",
+  "evidence": [
+    "../production-captures/determinant-area/scene-8644f95649a3/capture-manifest.json",
+    "determinant-full-v4-r0-revise.json"
+  ],
+  "limits": "Sampled native playback/screenshots; unchanged intervals supported by prior actual review plus exact native equivalence. No every-frame perceptual claim or browser-fullscreen API verification.",
+  "authorRepairCycles": 1,
+  "parentCorrectiveCycles": 0,
+  "authorRenderReceipt": "../topics/determinant-area/candidates/scene-8644f95649a3-author-inspection.json",
+  "authorInspection": "Read complete nine-image current-source receipt. Author actually viewed setup, exact singular hold, negative state,67.2/67.5/67.8/68 and both endpoints. No new material finding. Temporary empty operand recognized as transition, not settled equation. Original r0 receipt retained; source untouched.",
+  "priorFinding": {
+    "id": "DET-FULL-R0-01",
+    "times": "67\u201368s; observed live67.403 and canonical67.5",
+    "object": "image-area latex morph",
+    "issue": "Final transform preserves only area glyph. Unmatched old and new right-hand sides crossfade on top of each other: multiplication, determinant magnitude, equality and two displaced copies of unchanged1.50 overlap. Geometry is already settled, so this is avoidable annotation crowding rather than a geometric construction intermediate. Stable numeric result loses its visual identity.",
+    "requiredCorrection": "Preserve the area label, equality and unchanged result1.50 as stable matching parts. Change only the product operand into determinant magnitude through explicit correspondence or a brief non-overlapping replacement. Keep original geometry, timing and long final reading hold. Reinspect native interior67.2\u201367.8 and settled68.",
+    "severity": "localized readability and stable-term correspondence; not a mathematics or whole-composition failure"
+  },
+  "repairVerification": "Read full native repair verifier/report and exact revised source. All9121 unrelated states match r0; pre67 area glyph contours identical. At1001 transition samples common area/eq1/eq2/result shapes stay at exact anchors and at most one middle operand is visible. Native live67.214 shows only fading product,67.706 shows only appearing determinant magnitude; canonical67.8 and tall68/76 legible. Original geometry review remains applicable through exact state equivalence.",
+  "priorFullReview": "determinant-full-v4-r0-revise.json"
+}

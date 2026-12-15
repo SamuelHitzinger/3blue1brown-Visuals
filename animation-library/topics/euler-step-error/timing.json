@@ -1,0 +1,16 @@
+{
+  "artifact": "proof",
+  "duration": 8,
+  "delivery": "silent native live player",
+  "schedule": [
+    {"start":0,"end":0.1,"action":"empty dark canvas; explicit camera"},
+    {"start":0.1,"end":0.6,"action":"establish shared initial point and long Euler step with run/rise"},
+    {"start":0.6,"end":1.4,"action":"read coarse step"},
+    {"start":1.4,"end":2.4,"action":"grow first short step; coarse remains"},
+    {"start":2.4,"end":3,"action":"reveal new approximate y and its slope"},
+    {"start":3,"end":4.3,"action":"grow second short step using new slope; show run and rise"},
+    {"start":4.3,"end":4.8,"action":"fine endpoint settles; clear temporary construction annotations"},
+    {"start":4.8,"end":5.4,"action":"reveal exact reference and remaining gap"},
+    {"start":5.4,"end":8,"action":"read endpoints at shared x=.5 and nonzero gap"}
+  ]
+}

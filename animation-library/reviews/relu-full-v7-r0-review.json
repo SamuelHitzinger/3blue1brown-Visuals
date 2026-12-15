@@ -1,0 +1,67 @@
+{
+  "topic": "relu-boundary",
+  "candidate": "scene",
+  "sourceSha256": "7bcd0bb2fed763d0c14b4d47b3f04e08512c618a94ce27eb0526f6b66b8fe0a8",
+  "duration": 75,
+  "skillVersion": "v7",
+  "reviewer": "/root",
+  "status": "independent full review complete; current-image author receipt pending",
+  "verdicts": {
+    "reasoning": "ready",
+    "visualReadability": "ready",
+    "referenceStyle": "ready",
+    "technicalDelivery": "ready"
+  },
+  "captureManifest": "../production-captures/relu-boundary/scene-7bcd0bb2fed7/captures.json",
+  "imagesViewed": 27,
+  "canonicalTimes": [
+    0,
+    4,
+    6,
+    12,
+    16,
+    17,
+    20.75,
+    22.5,
+    28.5,
+    31,
+    36,
+    39.6,
+    41.7,
+    43.2,
+    47.7,
+    49.2,
+    52.6,
+    58,
+    58.5,
+    63,
+    64.5,
+    67.9,
+    71.3,
+    74.999
+  ],
+  "tallTimes": [
+    43.2,
+    64.5,
+    74.999
+  ],
+  "reasoningEvidence": [
+    "Independent original-score derivation and rational signed-point oracle saved before full image review. Boundary y=.5+.5max(0,x), signed score equals directed vertical displacement.",
+    "4/6 show zero activation at negative input, horizontal boundary;12 positive activation grows without prematurely displaying boundary point.16/17 retained original plus halved copy;20.75 translates finite copy;22.5 attaches it to samex2 on baseline.28.5/31/36 trace sloped branch and continuous hinge.",
+    "39.6 introduces separate total-y ordinate anchored to y0, not activation baseline. At41.7/43.2 fixedx2, activation2 stays unchanged while y1.65/1.8 gives+.15/+.3.47.7 coincides with root1.5 and score0;49.2 y1.2 gives-.3.",
+    "52.6 old test set exits before relocating x.58/58.5 negativebranchx-1 activation0, y.8 gives+.3;63 y.5 gives0;64.5 y.2 gives-.3.67.9 test exit;71.3/74.999 restored earned boundary. No derivative-at-hinge or training claim."
+  ],
+  "visualEvidence": [
+    "Actual finite original, copy, baseline, point and signed residual carry argument on large feature plane. Activation magnitude and feature space named separately; teal contribution starts at.5, white total-y starts at0.",
+    "Old halving operation exits before incoming zero-score relation. Complete numeric score tracks current testpoint; colored residual attaches to same boundary/test endpoints. No co-visible conflicting operation ownership observed.",
+    "27 actual native images personally viewed, including zero residuals, entrances/exits, all four signedholds and three tall witnesses. Controls clear explanation. Formula at bottom computes visible point; it is not generic takeaway footer.",
+    "Transfer crosses flat trace while construction incomplete, but retained original, selectedx2 and absent boundarypoint/equation distinguish transit. Tall fit preserves geometry and local labels."
+  ],
+  "technicalEvidence": [
+    "Immutable source and4501state report SHA verified; complete native verifier read. Decoded point geometry independently drives activation, score, rawy, residual and linear-y checks. Maximum reported relational errors below1e-14; zero reported glyph collisions.",
+    "All27JPEG bytes/hash/dimensions/AX immutable source/time verified.",
+    "Live backwardseek63/play observed63.273 then natural endpoint74.999/Play (time text1:15/1:15). Backwardseek41.7/play/manualpause42.454/Play verified."
+  ],
+  "issues": [],
+  "limits": "Sparse ordered stills and sampled playback plus complete source/native-state inspection; no uninterrupted perceptual coverage or fullscreen API claim. Independent verdict saved before author receipt read; final acceptance pending."
+}

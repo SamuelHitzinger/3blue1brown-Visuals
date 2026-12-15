@@ -1,0 +1,26 @@
+[
+  {
+    "id": "s01",
+    "file": "s01.js",
+    "duration": 40,
+    "tracks": 84,
+    "objects": 60,
+    "source_sha256": "74a2a6149b19c30121f43a39ba2184f4d430d3f886cd6d2adaad335822dc57df"
+  },
+  {
+    "id": "s02",
+    "file": "s02.js",
+    "duration": 40,
+    "tracks": 583,
+    "objects": 187,
+    "source_sha256": "f8dbfd662bd74c20a9a6e8bfece16ef393d9f92c6f33198482825a2f346f51ad"
+  },
+  {
+    "id": "s03",
+    "file": "s03.js",
+    "duration": 40,
+    "tracks": 563,
+    "objects": 235,
+    "source_sha256": "345f1f957c2a1fd205c0f00d707e16c4de828a6f8f0a1bd1c70369c282a14360"
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "previous_scene_summary": "",
+  "stage": [
+    1280,
+    720
+  ],
+  "camera": {
+    "height": 8,
+    "target": [
+      0,
+      0,
+      0
+    ]
+  },
+  "controls": {
+    "top": [
+      0,
+      44
+    ],
+    "bottom": [
+      640,
+      720
+    ]
+  },
+  "host_viewport": [
+    1530,
+    1039
+  ],
+  "initial_state": {
+    "enzyme": "one schematic same-site pocket",
+    "site": [
+      0.15,
+      0
+    ],
+    "occupant": "inhibitor",
+    "inhibitor": [
+      0.15,
+      0
+    ],
+    "substrate": [
+      4.4,
+      0
+    ]
+  },
+  "references_viewed": [
+    "approved-components.png",
+    "approved-derivative.png",
+    "rejected-chart-template.png"
+  ],
+  "initial_native_image": "pending full source-bound witness; proof receipt retained separately",
+  "accepted_proof_sha256": "bc2497f842ad4b82aaaec06094eca81606066ab8008e6f5760a85e1e8509a285",
+  "full_scene": "scene.js"
+}

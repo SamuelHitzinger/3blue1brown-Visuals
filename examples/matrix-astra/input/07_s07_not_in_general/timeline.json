@@ -1,0 +1,16 @@
+{
+  "title": "Not always, but in general",
+  "visual_iteration_only": true,
+  "duration": 36,
+  "beats": [
+    {
+      "id": "scene",
+      "start": 0,
+      "duration": 36,
+      "end": 36,
+      "narration": "(visual only)",
+      "visual": "Both half-planes reset to the original grid. In the panel, S is replaced by the uniform scaling 2I, shown in muted-neutral brackets so it does not reuse gold. The left plane runs R then 2I, and the right plane runs 2I then R, at the same time. Both grids land on exactly the same rotated, doubled grid. e1 and e2 match in both, and both grids glow together while the panel shows '(2I)R = R(2I)'. Then the planes reset and the S and R pair replays quickly in both orders, landing on the teal and purple grids that visibly differ again. The panel replaces the commuting equation with 'AB \u2260 BA (in general)', written only as a formula. Finally the grids give way to a small arrow-shaped figure in each plane. On the left it is rotated then sheared, and on the right sheared then rotated, so it ends in two clearly different poses. Hold.",
+      "cues": []
+    }
+  ]
+}

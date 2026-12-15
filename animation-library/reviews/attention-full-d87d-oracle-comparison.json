@@ -1,0 +1,82 @@
+{
+  "sourceSha256": "d87dc41e4ad5bef341b6531e6092cdad4257e5a7780475d4d77324ff6586459c",
+  "method": "Parent closed-form oracle based on independently read full-plan model, compared with native verifier samples after reading verifier coverage. Does not prove perceptual quality.",
+  "anchors": [
+    {
+      "time": 63,
+      "queryDegrees": 0,
+      "errors": {
+        "scaled": 0.0,
+        "weights": 0.0,
+        "total": 0.0,
+        "outputGeometry": 0.0
+      },
+      "expectedWeights": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "expectedOutput": [
+        1.75,
+        1.0
+      ]
+    },
+    {
+      "time": 66,
+      "queryDegrees": 22.5,
+      "errors": {
+        "scaled": 3.086420008457935e-14,
+        "weights": 1.0547118733938987e-14,
+        "total": 7.105427357601002e-15,
+        "outputGeometry": 2.6645352591003757e-14
+      },
+      "expectedWeights": [
+        0.46897351365525397,
+        0.36243503048981496,
+        0.1685914558549311
+      ],
+      "expectedOutput": [
+        1.9011461734009685,
+        1.255896547324376
+      ]
+    },
+    {
+      "time": 69,
+      "queryDegrees": 45,
+      "errors": {
+        "scaled": 1.1102230246251565e-16,
+        "weights": 1.1102230246251565e-16,
+        "total": 8.881784197001252e-16,
+        "outputGeometry": 4.440892098500626e-16
+      },
+      "expectedWeights": [
+        0.393028566408403,
+        0.4882658376148808,
+        0.11870559597671612
+      ],
+      "expectedOutput": [
+        1.8229689112950604,
+        1.5835031088213585
+      ]
+    },
+    {
+      "time": 75,
+      "queryDegrees": 45,
+      "errors": {
+        "scaled": 1.1102230246251565e-16,
+        "weights": 1.1102230246251565e-16,
+        "total": 8.881784197001252e-16,
+        "outputGeometry": 4.440892098500626e-16
+      },
+      "expectedWeights": [
+        0.393028566408403,
+        0.4882658376148808,
+        0.11870559597671612
+      ],
+      "expectedOutput": [
+        1.8229689112950604,
+        1.5835031088213585
+      ]
+    }
+  ]
+}

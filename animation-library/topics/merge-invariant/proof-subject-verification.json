@@ -1,0 +1,98 @@
+{
+  "source_sha256": "04cf1b28c9f6b59bc0736c40e9af58627731015eac2d3086a5ef53dc1739200c",
+  "duration": 8,
+  "engine": "unchanged vendor/shared/animlib/dist/core.js",
+  "modality": "native compile/evaluateScene and native MathJax glyph contours; visual inspection pending",
+  "samples": 961,
+  "checks": [
+    "six persistent token identities and exact values at every sample",
+    "original-position marks co-move at fixed offsets",
+    "value and badge glyph contour radius below 29px inside own 33px circle",
+    "run-origin colors remain fixed",
+    "completed prefix sorted and no larger than all remaining values",
+    "completed prefix positions immutable",
+    "comparison ownership on actual exposed heads",
+    "p2 emitted before p5 on equal keys",
+    "all glyph contours swept against other tokens and labels and control footprint"
+  ],
+  "measurements": {
+    "minGlyphTokenClearance": 6.146000000000015,
+    "minGlyphPairClearance": 5.361999999999995,
+    "minimumTokenClearance": 7.278132717228004,
+    "closest": {
+      "time": 6.258333333333334,
+      "label": "sorted-prefix",
+      "token": "token-p1",
+      "distance": 6.146000000000015
+    }
+  },
+  "exactCompiledTextAssertions": {
+    "compare-0": [
+      "2>1",
+      0.5
+    ],
+    "compare-1": [
+      "2<5",
+      1.8
+    ],
+    "compare-2": [
+      "5=5",
+      3.4
+    ],
+    "compare-3": [
+      "8>5",
+      5.1
+    ],
+    "tie-rule": [
+      "\\text{equal: left first}",
+      3.4
+    ],
+    "prefix-bound-3": [
+      "5\\le 8,\\ 7",
+      7
+    ],
+    "stable-order": [
+      "p_2\\ \\text{before}\\ p_5",
+      7
+    ],
+    "sorted-prefix": [
+      "1\\le2\\le5\\le5",
+      7
+    ],
+    "bound-label": [
+      "\\text{last output}",
+      7
+    ],
+    "bound-heads": [
+      "\\le\\text{each head}",
+      7
+    ]
+  },
+  "endpoint": {
+    "prefix": [
+      "p4",
+      "p1",
+      "p2",
+      "p5"
+    ],
+    "values": [
+      1,
+      2,
+      5,
+      5
+    ],
+    "remaining": [
+      "p3",
+      "p6"
+    ]
+  },
+  "witness": {
+    "setup": 0.5,
+    "hardestInterior": 4.325,
+    "result": 7.2
+  },
+  "limits": [
+    "Repaired source stills/playback not yet viewed.",
+    "Glyph bounds exclude comparison connectors."
+  ]
+}

@@ -1,0 +1,1642 @@
+{
+  "sourceSha256": "7cbdbf074406136ff02a88593b5e7618f0e9d72198b07ff244fdb33d523d2eb5",
+  "duration": 7.800000000000001,
+  "engine": "unchanged native animlib dist core/geometry/latex",
+  "sampleCount": 937,
+  "chemicalDerivation": {
+    "initialSpecies": [
+      {
+        "A": 1,
+        "H": 1,
+        "O": 0,
+        "q": 0
+      },
+      {
+        "A": 0,
+        "H": 1,
+        "O": 1,
+        "q": -1
+      }
+    ],
+    "finalSpecies": [
+      {
+        "A": 1,
+        "H": 0,
+        "O": 0,
+        "q": -1
+      },
+      {
+        "A": 0,
+        "H": 2,
+        "O": 1,
+        "q": 0
+      }
+    ],
+    "conserved": {
+      "A": 1,
+      "H": 2,
+      "O": 1,
+      "q": -1
+    },
+    "amounts": [
+      10,
+      10,
+      1
+    ],
+    "after": [
+      9,
+      11
+    ],
+    "ratio": 1.2222222222222223,
+    "shift": 0.0871501757189002
+  },
+  "ids": [
+    "acid-group",
+    "transferred-H",
+    "hydroxide-O",
+    "original-H"
+  ],
+  "compiledCriticalText": {
+    "atom-A-label": "\\mathrm A",
+    "atom-transferred-H-label": "\\mathrm H",
+    "atom-O-label": "\\mathrm O",
+    "atom-original-H-label": "\\mathrm H",
+    "reactant-HA": "\\mathrm{HA}",
+    "reactant-OH": "\\mathrm{OH}^{-}",
+    "product-A": "\\mathrm A^{-}",
+    "product-water": "\\mathrm H_2\\mathrm O",
+    "total-charge": "\\text{net charge }-1",
+    "retained-bookkeeping": "\\text{same A group, two H, one O}"
+  },
+  "metrics": {
+    "maxSurfaceError": 0.00002631448482653953,
+    "minGlyph": {
+      "distance": 15.984499999999997,
+      "time": 0.041666666666666664,
+      "labels": [
+        "selected-event",
+        "schematic-note"
+      ]
+    },
+    "minStroke": {
+      "distance": 5.558298079601826,
+      "time": 4.5,
+      "label": "atom-transferred-H-label",
+      "stroke": "new-O-H-bond"
+    }
+  },
+  "conflicts": [],
+  "internalGlyphLayers": [
+    {
+      "time": 1,
+      "internalLatexMorphs": 0
+    },
+    {
+      "time": 1.95,
+      "internalLatexMorphs": 0
+    },
+    {
+      "time": 2.1,
+      "internalLatexMorphs": 0
+    },
+    {
+      "time": 2.7,
+      "internalLatexMorphs": 0
+    },
+    {
+      "time": 3.3,
+      "internalLatexMorphs": 0
+    },
+    {
+      "time": 4,
+      "internalLatexMorphs": 0
+    },
+    {
+      "time": 4.6,
+      "internalLatexMorphs": 0
+    },
+    {
+      "time": 4.9,
+      "internalLatexMorphs": 0
+    },
+    {
+      "time": 7.8,
+      "internalLatexMorphs": 0
+    }
+  ],
+  "samples": [
+    {
+      "time": 1,
+      "atoms": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            -1.75,
+            0,
+            0.15
+          ]
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ]
+        }
+      ],
+      "bonds": [
+        {
+          "id": "acid-H-bond",
+          "opacity": 1
+        },
+        {
+          "id": "original-O-H-bond",
+          "opacity": 1
+        },
+        {
+          "id": "new-O-H-bond",
+          "opacity": 0
+        }
+      ],
+      "visibleText": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            458.11818879508826,
+            374.8300230237912,
+            478.031373752878,
+            394.2873983115886
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "reactant-HA",
+          "tex": "\\mathrm{HA}",
+          "opacity": 1,
+          "bounds": [
+            323,
+            484.68,
+            380.68,
+            513.3199999999999
+          ]
+        },
+        {
+          "id": "reactant-OH",
+          "tex": "\\mathrm{OH}^{-}",
+          "opacity": 1,
+          "bounds": [
+            824.018,
+            487.246,
+            903.8443199999999,
+            516.326
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        }
+      ]
+    },
+    {
+      "time": 1.95,
+      "atoms": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            -1.75,
+            0,
+            0.15
+          ]
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ]
+        }
+      ],
+      "bonds": [
+        {
+          "id": "acid-H-bond",
+          "opacity": 1
+        },
+        {
+          "id": "original-O-H-bond",
+          "opacity": 1
+        },
+        {
+          "id": "new-O-H-bond",
+          "opacity": 0
+        }
+      ],
+      "visibleText": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            458.11818879508826,
+            374.8300230237912,
+            478.031373752878,
+            394.2873983115886
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "reactant-HA",
+          "tex": "\\mathrm{HA}",
+          "opacity": 0.49999999999999933,
+          "bounds": [
+            323,
+            484.68,
+            380.68,
+            513.3199999999999
+          ]
+        },
+        {
+          "id": "reactant-OH",
+          "tex": "\\mathrm{OH}^{-}",
+          "opacity": 0.49999999999999933,
+          "bounds": [
+            824.018,
+            487.246,
+            903.8443199999999,
+            516.326
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        }
+      ]
+    },
+    {
+      "time": 2.1,
+      "atoms": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            -1.75,
+            3.557147758154508e-18,
+            0.15
+          ]
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ]
+        }
+      ],
+      "bonds": [
+        {
+          "id": "acid-H-bond",
+          "opacity": 1
+        },
+        {
+          "id": "original-O-H-bond",
+          "opacity": 1
+        },
+        {
+          "id": "new-O-H-bond",
+          "opacity": 5.742255950571375e-18
+        }
+      ],
+      "visibleText": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            458.11818879508826,
+            374.8300230237912,
+            478.031373752878,
+            394.2873983115886
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        }
+      ]
+    },
+    {
+      "time": 2.7,
+      "atoms": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            -1.3046874999999964,
+            0.08861162946691957,
+            0.09531249999999955
+          ]
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ]
+        }
+      ],
+      "bonds": [
+        {
+          "id": "acid-H-bond",
+          "opacity": 0.8437499999999988
+        },
+        {
+          "id": "original-O-H-bond",
+          "opacity": 1
+        },
+        {
+          "id": "new-O-H-bond",
+          "opacity": 0.15625000000000128
+        }
+      ],
+      "visibleText": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            502.2488241202829,
+            366.10818266482636,
+            522.1064468502371,
+            385.51126753543974
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        }
+      ]
+    },
+    {
+      "time": 3.3,
+      "atoms": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            -0.3249999999999921,
+            0.06999999999999798,
+            -0.025000000000000966
+          ]
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ]
+        }
+      ],
+      "bonds": [
+        {
+          "id": "acid-H-bond",
+          "opacity": 0.4999999999999972
+        },
+        {
+          "id": "original-O-H-bond",
+          "opacity": 1
+        },
+        {
+          "id": "new-O-H-bond",
+          "opacity": 0.5000000000000028
+        }
+      ],
+      "visibleText": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            598.4746450304267,
+            367.88300202839775,
+            618.211115618662,
+            387.1677079107507
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        }
+      ]
+    },
+    {
+      "time": 4,
+      "atoms": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            0.780447048611119,
+            -0.4766098982428518,
+            -0.16075665509259354
+          ]
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ]
+        }
+      ],
+      "bonds": [
+        {
+          "id": "acid-H-bond",
+          "opacity": 0.1121238425925898
+        },
+        {
+          "id": "original-O-H-bond",
+          "opacity": 1
+        },
+        {
+          "id": "new-O-H-bond",
+          "opacity": 0.8878761574074102
+        }
+      ],
+      "visibleText": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            705.6524128481907,
+            420.6848595879237,
+            725.2539423572753,
+            439.8377131711923
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        }
+      ]
+    },
+    {
+      "time": 4.6,
+      "atoms": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ]
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ]
+        }
+      ],
+      "bonds": [
+        {
+          "id": "acid-H-bond",
+          "opacity": 0
+        },
+        {
+          "id": "original-O-H-bond",
+          "opacity": 1
+        },
+        {
+          "id": "new-O-H-bond",
+          "opacity": 1
+        }
+      ],
+      "visibleText": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            736.361899974868,
+            442.123789896959,
+            755.9247650163358,
+            461.23886403618997
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "product-A",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 0.156249999999999,
+          "bounds": [
+            325.618,
+            486.86400000000003,
+            375.28432,
+            515.504
+          ]
+        },
+        {
+          "id": "product-water",
+          "tex": "\\mathrm H_2\\mathrm O",
+          "opacity": 0.156249999999999,
+          "bounds": [
+            796.708,
+            481.9,
+            872.052,
+            516.1
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        },
+        {
+          "id": "retained-bookkeeping",
+          "tex": "\\text{same A group, two H, one O}",
+          "opacity": 0.156249999999999,
+          "bounds": [
+            529.298,
+            560.014,
+            842.104,
+            583.986
+          ]
+        }
+      ]
+    },
+    {
+      "time": 4.9,
+      "atoms": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ]
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ]
+        }
+      ],
+      "bonds": [
+        {
+          "id": "acid-H-bond",
+          "opacity": 0
+        },
+        {
+          "id": "original-O-H-bond",
+          "opacity": 1
+        },
+        {
+          "id": "new-O-H-bond",
+          "opacity": 1
+        }
+      ],
+      "visibleText": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            736.361899974868,
+            442.123789896959,
+            755.9247650163358,
+            461.23886403618997
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "product-A",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            325.618,
+            486.86400000000003,
+            375.28432,
+            515.504
+          ]
+        },
+        {
+          "id": "product-water",
+          "tex": "\\mathrm H_2\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            796.708,
+            481.9,
+            872.052,
+            516.1
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        },
+        {
+          "id": "retained-bookkeeping",
+          "tex": "\\text{same A group, two H, one O}",
+          "opacity": 1,
+          "bounds": [
+            529.298,
+            560.014,
+            842.104,
+            583.986
+          ]
+        }
+      ]
+    },
+    {
+      "time": 7.8,
+      "atoms": [
+        {
+          "id": "acid-group",
+          "position": [
+            -3,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "transferred-H",
+          "position": [
+            1.1,
+            -0.7,
+            -0.19999999999999998
+          ]
+        },
+        {
+          "id": "hydroxide-O",
+          "position": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "original-H",
+          "position": [
+            2.9,
+            -0.7,
+            0.2
+          ]
+        }
+      ],
+      "bonds": [
+        {
+          "id": "acid-H-bond",
+          "opacity": 0
+        },
+        {
+          "id": "original-O-H-bond",
+          "opacity": 1
+        },
+        {
+          "id": "new-O-H-bond",
+          "opacity": 1
+        }
+      ],
+      "visibleText": [
+        {
+          "id": "atom-A-label",
+          "tex": "\\mathrm A",
+          "opacity": 1,
+          "bounds": [
+            333.1692498066512,
+            374.4710286156226,
+            352.8345243619489,
+            395.0262645011601
+          ]
+        },
+        {
+          "id": "atom-transferred-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            736.361899974868,
+            442.123789896959,
+            755.9247650163358,
+            461.23886403618997
+          ]
+        },
+        {
+          "id": "atom-O-label",
+          "tex": "\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            827.2705918524211,
+            374.22511913912376,
+            846.2728362797848,
+            394.967809377402
+          ]
+        },
+        {
+          "id": "atom-original-H-label",
+          "tex": "\\mathrm H",
+          "opacity": 1,
+          "bounds": [
+            915.6152859707618,
+            443.8088125160298,
+            935.5795434726853,
+            463.3160913054629
+          ]
+        },
+        {
+          "id": "selected-event",
+          "tex": "\\text{one selected proton transfer}",
+          "opacity": 1,
+          "bounds": [
+            198.13150000000002,
+            92.96449999999999,
+            541.8685,
+            119.03550000000001
+          ]
+        },
+        {
+          "id": "schematic-note",
+          "tex": "\\text{schematic motion, not molecular dynamics}",
+          "opacity": 1,
+          "bounds": [
+            186.90999999999997,
+            135.02,
+            553.05,
+            152.98
+          ]
+        },
+        {
+          "id": "group-note",
+          "tex": "\\mathrm A:\\ \\text{unchanged acid group}",
+          "opacity": 1,
+          "bounds": [
+            195.3648,
+            236.936,
+            464.5872,
+            259.06399999999996
+          ]
+        },
+        {
+          "id": "tracked-note",
+          "tex": "\\text{follow this H}",
+          "opacity": 1,
+          "bounds": [
+            572.5125,
+            233.05,
+            707.4875,
+            250.95
+          ]
+        },
+        {
+          "id": "product-A",
+          "tex": "\\mathrm A^{-}",
+          "opacity": 1,
+          "bounds": [
+            325.618,
+            486.86400000000003,
+            375.28432,
+            515.504
+          ]
+        },
+        {
+          "id": "product-water",
+          "tex": "\\mathrm H_2\\mathrm O",
+          "opacity": 1,
+          "bounds": [
+            796.708,
+            481.9,
+            872.052,
+            516.1
+          ]
+        },
+        {
+          "id": "total-charge",
+          "tex": "\\text{net charge }-1",
+          "opacity": 1,
+          "bounds": [
+            992.0325,
+            230.75,
+            1150.7675,
+            253.25
+          ]
+        },
+        {
+          "id": "retained-bookkeeping",
+          "tex": "\\text{same A group, two H, one O}",
+          "opacity": 1,
+          "bounds": [
+            529.298,
+            560.014,
+            842.104,
+            583.986
+          ]
+        }
+      ]
+    }
+  ],
+  "localAssociation": "Group-note directly above blue A; HA and A− share local lower anchor with no co-visibility. OH− and water occupy the O/H group region, with no old/new co-visibility. Gold follow-H leader endpoint follows same H at a radius gap; atom glyphs overlay their own spheres intentionally. Total-charge label describes the whole selected system. Native bounds do not certify perceived grouping; image inspection pending.",
+  "limits": "No native images or playback inspected yet; no numerical check is a perceptual verdict."
+}

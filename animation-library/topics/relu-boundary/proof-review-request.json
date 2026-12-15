@@ -1,0 +1,84 @@
+{
+  "source": "proof.js",
+  "source_sha256": "086ae225e18ad9e9baa234d210c98f647d7fdf2d611819d7bd7fa870394520c3",
+  "duration": 7.799999999999988,
+  "status": "awaiting live review",
+  "setup": [
+    0.9
+  ],
+  "hardestInterior": [
+    1.4,
+    2.45,
+    3.525,
+    4.475,
+    4.95,
+    5.55,
+    6.05
+  ],
+  "result": [
+    6.65,
+    7.8
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "closestApproaches": [
+    {
+      "label": "halve-operation",
+      "stroke": "weighted-copy",
+      "time": 3.2,
+      "clearance": 0.12524000000000005,
+      "pixels": 11.271600000000005
+    },
+    {
+      "label": "tick-label--2",
+      "stroke": "tick-x--2",
+      "time": 0.041666666666666664,
+      "clearance": 0.14672000000000018,
+      "pixels": 13.204800000000017
+    },
+    {
+      "label": "tick-label--1",
+      "stroke": "tick-x--1",
+      "time": 0.041666666666666664,
+      "clearance": 0.14672000000000018,
+      "pixels": 13.204800000000017
+    },
+    {
+      "label": "tick-label-1",
+      "stroke": "tick-x-1",
+      "time": 0.041666666666666664,
+      "clearance": 0.1557400000000002,
+      "pixels": 14.016600000000018
+    },
+    {
+      "label": "tick-label-2",
+      "stroke": "tick-x-2",
+      "time": 0.041666666666666664,
+      "clearance": 0.1557400000000002,
+      "pixels": 14.016600000000018
+    }
+  ],
+  "coVisibleOwnership": "At4.95 original activation formula remains distinct on left; boundary equation enters on right. Halving label exited by4.10. No obsolete/incoming operation co-visibility. Original length retained while copied contribution is on graph.",
+  "visibleRelations": [
+    "negative x maps to zero activation and horizontal baseline",
+    "actual activation copy halves and preserves its length through translation",
+    "translated base lies on y=1/2 at the same selected x",
+    "weighted ordinate traces sloped piece with hinge value1/2"
+  ],
+  "controls": "navigation y0–44, transport y640–720; all explanation inside; canonical stage uniformly fit to tall host",
+  "request": "Central native JPEG images, exact times and source hash, with player controls visible. Author must personally inspect every supplied image before independent gate.",
+  "topic": "relu-boundary",
+  "candidate": "proof",
+  "skillVersion": "v7",
+  "sourceSha256": "086ae225e18ad9e9baa234d210c98f647d7fdf2d611819d7bd7fa870394520c3",
+  "url": "http://127.0.0.1:5175/?topic=relu-boundary&mode=proof",
+  "independentReviewer": "/root"
+}

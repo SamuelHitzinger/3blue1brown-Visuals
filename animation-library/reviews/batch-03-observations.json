@@ -1,0 +1,48 @@
+{
+  "batch": 3,
+  "skillVersion": "v2",
+  "status": "three complete lessons accepted",
+  "completeLessons": 3,
+  "acceptedSeconds": 224,
+  "totalCompleteLessons": 9,
+  "totalAcceptedSeconds": 640,
+  "evidence": [
+    "batch-03-proof-gates.json",
+    "batch-03-full-gates.json",
+    "../batches/batch-03-production-observations.md",
+    "../batches/batch-03-integrity.json"
+  ],
+  "outcomes": [
+    {
+      "topic": "competitive-occupancy",
+      "duration": 72,
+      "parentFullCorrectiveCycles": 1,
+      "authorProofRepairs": 1,
+      "findings": "Author found pocket label crowding in own original proof images; parent later found full lesson's added stationary substrates did not visibly earn opportunity comparison. Accepted full adds explicitly nonprobabilistic encounter alternatives with same inhibitor/site conditions."
+    },
+    {
+      "topic": "gradient-projection",
+      "duration": 78,
+      "parentFullCorrectiveCycles": 1,
+      "authorProofRepairs": 0,
+      "findings": "Production caught zero-displacement quotient before initial full freeze. Parent found negative finite secant did not reach its defining sample despite correct slope; author confirmed. Accepted repair adds actual endpoint inclusion and native incidence check."
+    },
+    {
+      "topic": "merge-invariant",
+      "duration": 74,
+      "parentFullCorrectiveCycles": 0,
+      "authorProofRepairs": 2,
+      "authorFullPreSubmissionRepairs": 1,
+      "findings": "Parent first cued own-badge outline issue; author then confirmed/measured it. Fresh author images independently caught static rail across moving numeral, missed in parent sample. Full author independently found obsolete two-head connector crossing exhausted-state label. Each repair got fresh exact-source images."
+    }
+  ],
+  "interpretation": "v2 inspection requirements executed and changed candidates. Author and parent inspections found complementary defects. Existing numerical checks omitted visible relations or stroke classes; valid numeric results were insufficient.",
+  "nextChanges": [
+    "Scene-specific visible-relation checks, including finite defining geometry and comparative mechanism.",
+    "Own-enclosure and obsolete-scaffold review, including one/zero-participant transitions.",
+    "Discovery provenance explicitly separated from repair ownership."
+  ],
+  "preserved": "Geometry-led continuity, semantic color, local algebra, proof-before-full, immutable source, actual native player review, silent/live-only mode. No fixed new layout, universal tests, palette overhaul or engine change.",
+  "limits": "Different subjects, detailed briefs, parent feedback and author experience confound before/after comparisons. No controlled improvement, reduced cost, reduced defect rate or all-frame quality claim. Recognition test is separate from future generation evidence.",
+  "previousGoalTurnClassification": "Progress: methanol dev server restarted and live controls/rendering verified for explicit user detour; prior collection checkpoint accepted gradient. This turn accepted merge and starts copied-skill revision."
+}

@@ -1,0 +1,12 @@
+{
+  "previous_scene_summary": "",
+  "initial_canvas": {"width":1280,"height":720,"background":"#080D18"},
+  "camera":{"yaw":-0.52,"pitch":0.16,"distance":18,"height":8.5,"target":[0,0.2,0],"perspective":1},
+  "center":{"id":"carbon","position":[0,0,0]},
+  "retained_groups":{"length":2.55,"initial_x":-0.85,"angles_yz_degrees":[90,210,330],"ids":["hydrogen","methyl-group","ethyl-group"]},
+  "initial_axis":{"nucleophile":[-5.25,0,0],"leaving-group":[2.55,0,0]},
+  "protected": ["carbon position","retained IDs and colors","faint initial geometry"],
+  "mutations": ["nucleophile and leaving-group axial positions","retained substituent x components and radial extent","axial partial-bond segments","local explanatory annotations"],
+  "expected_endpoint":{"nucleophile":[-2.55,0,0],"leaving-group":[5.25,0,0],"retained_x":0.85,"retained_bond_length":2.55},
+  "reference_still":"../../skills/ani1/assets/approved-components.png"
+}

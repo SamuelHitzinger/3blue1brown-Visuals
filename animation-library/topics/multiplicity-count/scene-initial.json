@@ -1,0 +1,21 @@
+{
+  "source_sha256": "b732ab0074633943ccc2717afcdc254eccfa24f17149db6afcb3ced09e4f198e",
+  "time": 0,
+  "frame": {
+    "elements": [],
+    "camera": {
+      "yaw": 0,
+      "pitch": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "height": 720,
+      "distance": 12,
+      "perspective": 0
+    },
+    "cameraAnimated": false,
+    "views": []
+  }
+}

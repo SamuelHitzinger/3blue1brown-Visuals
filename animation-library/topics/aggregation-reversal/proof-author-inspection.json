@@ -1,0 +1,143 @@
+{
+  "topic": "aggregation-reversal",
+  "source": "proof.js",
+  "source_sha256": "e643ff363d99cc228dfd7da11d32b45b2c2473a2722d203035ab2b06f3142be2",
+  "captureManifest": "/C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation%20Video%20Skill/animation-library/production-captures/aggregation-reversal/proof-e643ff363d99/capture-manifest.json",
+  "captureManifestRead": true,
+  "inspector": "/root/animation_library_orchestrator/aggregation_author_v5",
+  "modality": "Nine actual current-source native browser JPEG stills individually viewed; no author playback or CUA interaction",
+  "images": [
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/proof-e643ff363d99/0.800-1280x720.jpg",
+      "sha256": "7210cc467874aef34df79048ab4be8a7a2bc95e51b96ab190db3e9e661db0bd9",
+      "time": 0.8,
+      "requestedTime": 0.8,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "viewed": true,
+      "method": "Actually opened with tools.view_image in author session",
+      "findings": "All four original rows visible: A 9 filled teal of10 and20 filled orange of50; B40 filled teal of50 and3 filled orange of10. Fractions and percentages read correctly beside their rows. A/B group labels and condition labels distinguish every subgroup; no unit or glyph collision visible."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/proof-e643ff363d99/2.000-1280x720.jpg",
+      "sha256": "9d1e6cfb5f9314021acf4950162483b1353cb9bbd259efb46adcf038757f7751",
+      "time": 2,
+      "requestedTime": 2,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "viewed": true,
+      "method": "Actually opened with tools.view_image in author session",
+      "findings": "Harder-condition rows are translating horizontally while easier rows retain positions. Same sizes, colors and filled/outlined membership visibly continue. Local fractions have cleared before concatenation; no aggregate denominator asserted prematurely."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/proof-e643ff363d99/2.700-1280x720.jpg",
+      "sha256": "2642cb8612ea65bdd12ea886e59fc31f6f1b82f579173989d948157e64e932be",
+      "time": 2.7,
+      "requestedTime": 2.7,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "viewed": true,
+      "method": "Actually opened with tools.view_image in author session",
+      "findings": "Vertically converging pieces sit at non-overlapping adjacent horizontal ranges: short easier A precedes long harder A; long easier B precedes short harder B. A/B anchors have moved with their populations. No sorting or outcome change is suggested."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/proof-e643ff363d99/3.300-1280x720.jpg",
+      "sha256": "41951e510aece31f0750fc060d205b47a26edf344c0ec9188d9a88a3dd46defb",
+      "time": 3.3,
+      "requestedTime": 3.3,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "viewed": true,
+      "method": "Actually opened with tools.view_image in author session",
+      "findings": "Both rows concatenate to equal60-unit lengths. Each denominator bracket covers its full combined population;10+50 and50+10 with60 observations are readable. The short teal/long orange A mixture contrasts with long teal/short orange B mixture. Local90>80 and40>30 comparisons retain condition colors."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/proof-e643ff363d99/4.350-1280x720.jpg",
+      "sha256": "c07447e2fc7a6544e2b8133f53f8aee0f34bd12bfba222b30ee667c1abfbf52b",
+      "time": 4.35,
+      "requestedTime": 4.35,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "viewed": true,
+      "method": "Actually opened with tools.view_image in author session",
+      "findings": "Interior sorting separates filled successes above outlined failures. Orange A successes shift toward teal A successes; three orange B successes move toward the40 teal successes. Gaps are transient bookkeeping motion, not altered unit dimensions. Denominator brackets still cover all observations, and no aggregate fraction has appeared yet."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/proof-e643ff363d99/5.050-1280x720.jpg",
+      "sha256": "34253c34efc2552fe765f1b6914ef028f2d5c7c945450e6acb29074a5d3bfc58",
+      "time": 5.05,
+      "requestedTime": 5.05,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "viewed": true,
+      "method": "Actually opened with tools.view_image in author session",
+      "findings": "Sorting has completed horizontally and two lanes are returning toward their rows. A filled span is visibly shorter than B; condition colors and outline membership remain distinct. Labels and population brackets remain separated from all units."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/proof-e643ff363d99/6.500-1280x720.jpg",
+      "sha256": "437b7244b50aec7436d3f2e90ded95c002c4ff27cd93d12b7c832e0fcfcd0e07",
+      "time": 6.5,
+      "requestedTime": 6.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "viewed": true,
+      "method": "Actually opened with tools.view_image in author session",
+      "findings": "Settled result: A29 successes and29/60, B43 successes and43/60; success brackets end exactly at their filled runs and full denominator brackets remain equal length. The comparison reversal is visible geometrically, alongside the two retained local inequalities. No causal-effect or adjustment assertion appears."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/proof-e643ff363d99/8.000-1280x720.jpg",
+      "sha256": "c0d785c7290a7b197fcc862835ab8dd5e1741a0a322dbda741913df7684e7368",
+      "time": 8,
+      "requestedTime": 8,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "viewed": true,
+      "method": "Actually opened with tools.view_image in author session",
+      "findings": "Exact canonical endpoint repeats the settled result with all labels, units and brackets clear. No explanatory content intersects navigation or transport. Complete relations retain their meanings; no duplicate old/new formula layers appear."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/proof-e643ff363d99/8.000-1530x1039.jpg",
+      "sha256": "1b59683df26e0d2300d5227f7a83404f54592df58e4ce53a052c83b27dccaba4",
+      "time": 8,
+      "requestedTime": 8,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "actualEncoding": "JPEG",
+      "viewed": true,
+      "method": "Actually opened with tools.view_image in author session",
+      "findings": "Tall1530x1039 host uniformly fits the canonical stage with letterboxing. The same two60-unit rows, success spans, local comparisons and aggregate fractions remain readable, with controls visible and unobstructed. This verifies this endpoint framing only, not browser fullscreen."
+    }
+  ],
+  "materialFindings": [],
+  "sourceEditedAfterInspection": false,
+  "overallObservation": "No material defect found in sampled states. Native120Hz subject verification additionally checks actual object IDs, outcome/condition membership and dimensions; the stills by themselves do not prove unique identities between sampled times.",
+  "baselineComparison": "Viewed all three bundled baseline images before design. Population geometry owns this topic-appropriate frame; pieces persist through composition and success regrouping, local algebra describes actual counts. No arbitrary axes or recap panel. Engine and palette alone were not treated as style evidence.",
+  "uncoveredIntervals": "All temporal intervals between sampled stills;0–0.8 opening and5.25–5.65 result-label onset are not visually sampled. No normal-speed playback, play/pause behavior, backward seeking, resize transition or browser fullscreen was author-observed. Tall host inspected at8 only.",
+  "independentGates": "Await separate reasoning/readability/reference-style/technical review. Author inspection is not independent acceptance."
+}

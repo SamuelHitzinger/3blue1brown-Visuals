@@ -1,0 +1,117 @@
+{
+  "topic": "angular-momentum-radius",
+  "sourceSha256": "60cb8edf5b5536d746076285c550706bdfc60b977be639b77c469740bdf2284c",
+  "operator": "/root",
+  "modality": "native capture assistance; author inspection and independent gate separate",
+  "timeRounding": "2.742 is slider-supported nearest to requested2.741666667; no exact-time claim",
+  "captures": [
+    {
+      "requestedTime": 1,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/proof-60cb8edf5b55/1.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof\".\n1 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation \u00c2\u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/proof-60cb8edf5b55.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 1, ID: scrubber\n\t\t\t\t\t18 text 0:01 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 1, ID: scrubber",
+      "sha256": "8157d4d79294c29744403f2c8fc6d4c97ae5a6db9ed60417f362b5496a951b2d",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 1.0
+    },
+    {
+      "requestedTime": 2.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/proof-60cb8edf5b55/2.500-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof\".\n1 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation \u00c2\u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/proof-60cb8edf5b55.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 2.5, ID: scrubber\n\t\t\t\t\t18 text 0:02 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 2.5, ID: scrubber",
+      "sha256": "f16262d9a3ea1ff73b4aa3dd41999011c5c84f4998528614d7f9a436286f1247",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 2.5
+    },
+    {
+      "requestedTime": 2.742,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/proof-60cb8edf5b55/2.742-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof\".\n1 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation \u00c2\u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/proof-60cb8edf5b55.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 2.742000102996826, Details: 2.742, ID: scrubber\n\t\t\t\t\t18 text 0:02 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 2.742000102996826, Details: 2.742, ID: scrubber",
+      "sha256": "b3e2fea8b954aec4a92811bb2e2407dcbf097925edf8b6afdd7893ea5da68453",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 2.742
+    },
+    {
+      "requestedTime": 3.2,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/proof-60cb8edf5b55/3.200-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof\".\n1 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation \u00c2\u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/proof-60cb8edf5b55.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 3.200000047683716, Details: 3.2, ID: scrubber\n\t\t\t\t\t18 text 0:03 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 3.200000047683716, Details: 3.2, ID: scrubber",
+      "sha256": "d665d9a7f0a8cf5c560947d660b446fb2806e8626e2d4733ecdd5f2a934a27ae",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 3.2
+    },
+    {
+      "requestedTime": 3.975,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/proof-60cb8edf5b55/3.975-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof\".\n1 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation \u00c2\u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/proof-60cb8edf5b55.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 3.9749999046325684, Details: 3.975, ID: scrubber\n\t\t\t\t\t18 text 0:03 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 3.9749999046325684, Details: 3.975, ID: scrubber",
+      "sha256": "29fc95e10f9c4961d3979021c32d3747ee47645a3793a971975f0de8ad847571",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 3.975
+    },
+    {
+      "requestedTime": 4.2,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/proof-60cb8edf5b55/4.200-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof\".\n1 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation \u00c2\u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/proof-60cb8edf5b55.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 4.199999809265137, Details: 4.2, ID: scrubber\n\t\t\t\t\t18 text 0:04 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 4.199999809265137, Details: 4.2, ID: scrubber",
+      "sha256": "9741b728bda48c498c3309502ac7ea3886f1ae0d691e7705cda8932ef00647e7",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 4.2
+    },
+    {
+      "requestedTime": 5.2,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/proof-60cb8edf5b55/5.200-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof\".\n1 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation \u00c2\u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/proof-60cb8edf5b55.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 5.199999809265137, Details: 5.2, ID: scrubber\n\t\t\t\t\t18 text 0:05 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 5.199999809265137, Details: 5.2, ID: scrubber",
+      "sha256": "d3770db0fb5b32a8f4c8e601020e199d0c1b3fbdd366acc8d6f28ff450307980",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 5.2
+    },
+    {
+      "requestedTime": 7.799,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/proof-60cb8edf5b55/7.799-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof\".\n1 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation \u00c2\u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/proof-60cb8edf5b55.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 7.798999786376953, Details: 7.799, ID: scrubber\n\t\t\t\t\t18 text 0:07 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 7.798999786376953, Details: 7.799, ID: scrubber",
+      "sha256": "f27ca5f1a67d516c9328e85d9ba088970d69611fe41291770de0d7dcd96c812d",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 7.799
+    },
+    {
+      "requestedTime": 7.799,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/proof-60cb8edf5b55/7.799-1530x1039.jpg",
+      "ax": "Browser tab: 4, Title: \"Why pulling inward speeds rotation \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof&t=7.799\".\n1 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof&t=7.799\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof&t=7.799&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation \u00c2\u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/proof-60cb8edf5b55.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 7.798999786376953, Details: 7.799, ID: scrubber\n\t\t\t\t\t18 text 0:07 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 1 AXWebArea Why pulling inward speeds rotation \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof&t=7.799",
+      "sha256": "31141b5748e93b36bc2baef8e230709b0da49fb3568bb78a7869fb1ed3077c34",
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 7.799
+    }
+  ]
+}

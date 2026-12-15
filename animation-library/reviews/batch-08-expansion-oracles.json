@@ -1,0 +1,117 @@
+{
+  "role": "Independent full-expansion review expectations; derived from score and stoichiometry, not displayed numeric literals",
+  "relu": {
+    "definition": "f(x,y)=y-1/2-max(0,x)/2",
+    "checks": [
+      {
+        "point": [
+          "2",
+          "3/2"
+        ],
+        "activation": "2",
+        "boundaryY": "3/2",
+        "score": "0",
+        "residualFrom": [
+          "2",
+          "3/2"
+        ],
+        "residualTo": [
+          "2",
+          "3/2"
+        ]
+      },
+      {
+        "point": [
+          "2",
+          "9/5"
+        ],
+        "activation": "2",
+        "boundaryY": "3/2",
+        "score": "3/10",
+        "residualFrom": [
+          "2",
+          "3/2"
+        ],
+        "residualTo": [
+          "2",
+          "9/5"
+        ]
+      },
+      {
+        "point": [
+          "2",
+          "6/5"
+        ],
+        "activation": "2",
+        "boundaryY": "3/2",
+        "score": "-3/10",
+        "residualFrom": [
+          "2",
+          "3/2"
+        ],
+        "residualTo": [
+          "2",
+          "6/5"
+        ]
+      },
+      {
+        "point": [
+          "-1",
+          "4/5"
+        ],
+        "activation": "0",
+        "boundaryY": "1/2",
+        "score": "3/10",
+        "residualFrom": [
+          "-1",
+          "1/2"
+        ],
+        "residualTo": [
+          "-1",
+          "4/5"
+        ]
+      },
+      {
+        "point": [
+          "-1",
+          "1/5"
+        ],
+        "activation": "0",
+        "boundaryY": "1/2",
+        "score": "-3/10",
+        "residualFrom": [
+          "-1",
+          "1/2"
+        ],
+        "residualTo": [
+          "-1",
+          "1/5"
+        ]
+      }
+    ],
+    "zeroCrossing": "Signed arrow has zero length at root; no arrow reversal discontinuity or false nonzero value. Raw y ordinate anchored to feature y=0; weighted contribution anchored to y=1/2."
+  },
+  "buffer": {
+    "initialAmountsMmol": {
+      "HA": 10,
+      "A-": 10
+    },
+    "strongBaseDoseMmol": 1,
+    "postStoichiometricAmountsMmol": {
+      "HA": 9,
+      "A-": 11
+    },
+    "totalAGroupMmol": 20,
+    "duringConversion": "9 acid +10 conjugate base +1 converting mmol; no mixed labels claim complete9/11 before settled transfer. Moving A-group amount is not proton amount.",
+    "commonFinalVolume": "(11/V)/(9/V)=11/9",
+    "relativePHChangeApprox": 0.0871501757189002,
+    "assumptions": [
+      "Favorable strong-base neutralization",
+      "Small equilibrium corrections relative to analytical amounts",
+      "Dilute/activity approximation",
+      "Same final volume for both species",
+      "Unchanged temperature/pKa"
+    ],
+    "capacity": "9mmolHA remains after dose; no claim that next9mmol leaves pH nearly unchanged or that HH describes zeroHA."
+  }
+}

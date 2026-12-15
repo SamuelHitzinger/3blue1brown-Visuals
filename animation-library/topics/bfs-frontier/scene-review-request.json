@@ -1,0 +1,105 @@
+{
+  "source": "scene.js",
+  "source_sha256": "4dead36eb4c8d74e61954171049814f9d94211ecd9f331eef6e03a4caa823d54",
+  "duration": 78,
+  "status": "awaiting live review",
+  "repair": "author-full-01 explicit traversal step labels; all other scene state preserved",
+  "setup": [
+    3
+  ],
+  "hardestInterior": [
+    63,
+    65,
+    67
+  ],
+  "result": [
+    68,
+    74,
+    78
+  ],
+  "tall": [
+    78
+  ],
+  "closestGlyphApproach": {
+    "time": 39,
+    "a": "unweighted",
+    "b": "one-frontier-exhausted",
+    "distance": 0.12950000000000017,
+    "pixels": 11.655000000000015
+  },
+  "closestGlyphStrokeApproach": {
+    "time": 0.26666666666666666,
+    "label": "vertex-S",
+    "stroke": "node-S",
+    "distance": 0.048928894042968754,
+    "pixels": 4.403600463867188
+  },
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "controls": {
+    "canonical": [
+      1280,
+      720
+    ],
+    "navigation": [
+      0,
+      44
+    ],
+    "transport": [
+      640,
+      720
+    ],
+    "host": [
+      1530,
+      1039
+    ],
+    "space": "all graph and labels in world space; uniform host fit",
+    "fullscreen": "unverified"
+  },
+  "visibleRelations": [
+    "Seen/frontier/unseen roles introduced locally before discovery layer labels",
+    "Initial both1 marks denote one edge despite unequal finite geometric lengths",
+    "Root exhaustion and every-one-edge-endpoint note precede t discovery",
+    "c parent equation co-visible with orange duplicate note; both identify c and original parent",
+    "Duplicate c annotation and full leader removed before b-t operation",
+    "Lower-bound label removed when settled exact discovery/parent label appears",
+    "Saved-parent equations remain immutable during teal recovery and orange alternative",
+    "No LaTeX morph objects or overlapping internal old/new glyph layers",
+    "Alternative local labels explicitly say step1 through step4; ordinal checked against actual finite traversal order, not an edge weight."
+  ],
+  "request": "Fresh native JPEGs canonical3 unchanged context,63,65,67,68,74,78 plus tall78 and any new closest affected approach. Author will inspect every supplied current-source image before replacing working receipt. Original candidate/receipt preserved.",
+  "affectedClosestGlyphApproach": {
+    "time": 67.5,
+    "a": "alternate-count-4",
+    "b": "parent-d-text",
+    "distance": 0.19161574824632757,
+    "pixels": 17.245417342169482
+  },
+  "affectedClosestGlyphStrokeApproach": {
+    "time": 61.5,
+    "label": "alternate-count-1",
+    "stroke": "alternate-S-a",
+    "distance": 0.05916311645507813,
+    "pixels": 5.324680480957031
+  },
+  "additionalCanonical": [
+    67.5,
+    61.5
+  ],
+  "equivalenceReport": "repairs/r1/equivalence-and-glyphs.json",
+  "exactDiff": "repairs/r1/scene.diff",
+  "topic": "bfs-frontier",
+  "candidate": "scene",
+  "skillVersion": "v7",
+  "sourceSha256": "4dead36eb4c8d74e61954171049814f9d94211ecd9f331eef6e03a4caa823d54",
+  "url": "http://127.0.0.1:5175/?topic=bfs-frontier",
+  "independentReviewer": "/root"
+}

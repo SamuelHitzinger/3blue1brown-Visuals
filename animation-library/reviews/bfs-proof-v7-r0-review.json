@@ -1,0 +1,55 @@
+{
+  "topic": "bfs-frontier",
+  "candidate": "proof",
+  "sourceSha256": "d386b11848dba5e1d238ab998900acc96205e2ec9f3826fc6d877a62bf435264",
+  "duration": 8,
+  "skillVersion": "v7",
+  "reviewer": "/root",
+  "status": "independent review complete; author receipt pending",
+  "verdicts": {
+    "reasoning": "ready",
+    "visualReadability": "ready",
+    "referenceStyle": "ready",
+    "technicalDelivery": "ready"
+  },
+  "captureManifest": "../production-captures/bfs-frontier/proof-d386b11848db/captures.json",
+  "imagesViewed": 16,
+  "canonicalTimes": [
+    0,
+    0.233,
+    0.65,
+    1.3,
+    2,
+    2.35,
+    2.5,
+    3,
+    3.6,
+    4.25,
+    4.8,
+    5.35,
+    6.05,
+    8
+  ],
+  "tallTimes": [
+    3.6,
+    8
+  ],
+  "reasoningEvidence": [
+    "Independent pre-author graph oracle gives layers S; a,b; c,t; d. Current six vertices and seven undirected edges agree.",
+    "At2.35 c receives a as parent; at3/3.6 b offers same c, rejected without replacing original parent. Same current frontier retains a,b.",
+    "At4.8 t has parent b;5.35/6.05 backward trace follows saved t-b-S links, yielding two-edge route at8. All smaller-distance vertices established before t. Full minimality explanation remains required in complete lesson."
+  ],
+  "visualEvidence": [
+    "Actual large graph owns frame; labels name distance layers, parent relations and local rejected duplicate. No heading/chart/footer template or arbitrary axes.",
+    "Orange rejection leader and blue parent(c)=a coexist clearly with distinct roles at3.6; outgoing rejection removed before b-t offer.",
+    "Vertex glyphs clear own rings, trimmed edges terminate outside glyphs; controls unobstructed in canonical and tall samples.",
+    "Frontier bracket crosses parent edges but color and endpoint/context distinguish grouping; no competing referent observed."
+  ],
+  "technicalEvidence": [
+    "Live immutable source URL confirmed in every AX capture; JPEG bytes, dimensions, exact seek times verified.",
+    "Playback observed .168 to3.931 to8 endpoint Play; backward seek2.5 then resumed2.695 and manual pause7.735 with Play state.",
+    "Complete source and native verifier read;937 states cover fixed identities, finite edge incidence, independent exact-k reachability and retained parents; numerical checks do not replace image review."
+  ],
+  "issues": [],
+  "limits": "Sampled native frames and sparse playback states, not uninterrupted perceptual coverage. Browser fullscreen unverified. Proof does not count as complete lesson. Author receipt has not yet been read."
+}

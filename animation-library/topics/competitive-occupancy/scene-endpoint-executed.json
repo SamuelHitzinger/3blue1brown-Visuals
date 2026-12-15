@@ -1,0 +1,1108 @@
+{
+  "source_sha256": "13d40a25f395b4c4b93eef23edbf1bab7386281c673cf97d7bfc1489ae061c68",
+  "time": 72,
+  "frame": {
+    "elements": [
+      {
+        "id": "model-scope",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.29,
+          "tex": "\\text{classical same-site model}"
+        },
+        "position": [
+          -3.45,
+          2.98,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "event-scope",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.23,
+          "tex": "\\text{selected events; time is illustrative}"
+        },
+        "position": [
+          -3.45,
+          2.55,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#A4AFBE",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "shape-scope",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.22,
+          "tex": "\\text{shapes mark identity, not chemical recognition}"
+        },
+        "position": [
+          -3.1,
+          -2.63,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#A4AFBE",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "enzyme",
+        "geometry": {
+          "kind": "path",
+          "points": [
+            [
+              0.6901854450826572,
+              0.6327372651524872
+            ],
+            [
+              0.6208954627528922,
+              0.7524627896902303
+            ],
+            [
+              0.5398111210761563,
+              0.8685223911538981
+            ],
+            [
+              0.4473274548145285,
+              0.9803506388314291
+            ],
+            [
+              0.34389503509361075,
+              1.0874027167410754
+            ],
+            [
+              0.2300177742652918,
+              1.1891570779200977
+            ],
+            [
+              0.10625047089742545,
+              1.285117985349145
+            ],
+            [
+              -0.02680389314902576,
+              1.3748179271331793
+            ],
+            [
+              -0.16849709038700555,
+              1.4578198941724358
+            ],
+            [
+              -0.3181388058025212,
+              1.5337195092268272
+            ],
+            [
+              -0.47499999999999987,
+              1.6021469970012114
+            ],
+            [
+              -0.6383164610089449,
+              1.662768985653459
+            ],
+            [
+              -0.8072925274478334,
+              1.7152901309485569
+            ],
+            [
+              -0.9811049649063893,
+              1.759454555146034
+            ],
+            [
+              -1.1589069766608802,
+              1.7950470936105936
+            ],
+            [
+              -1.3398323291826344,
+              1.821894343072585
+            ],
+            [
+              -1.5229995723407184,
+              1.8398655064313056
+            ],
+            [
+              -1.707516333738372,
+              1.8488730299853273
+            ],
+            [
+              -1.892483666261627,
+              1.8488730299853273
+            ],
+            [
+              -2.0770004276592813,
+              1.8398655064313059
+            ],
+            [
+              -2.2601676708173652,
+              1.821894343072585
+            ],
+            [
+              -2.4410930233391195,
+              1.7950470936105936
+            ],
+            [
+              -2.6188950350936104,
+              1.7594545551460343
+            ],
+            [
+              -2.7927074725521672,
+              1.7152901309485569
+            ],
+            [
+              -2.961683538991055,
+              1.6627689856534589
+            ],
+            [
+              -3.124999999999999,
+              1.6021469970012117
+            ],
+            [
+              -3.2818611941974787,
+              1.5337195092268272
+            ],
+            [
+              -3.4315029096129948,
+              1.4578198941724358
+            ],
+            [
+              -3.5731961068509746,
+              1.3748179271331795
+            ],
+            [
+              -3.7062504708974258,
+              1.2851179853491448
+            ],
+            [
+              -3.8300177742652917,
+              1.1891570779200982
+            ],
+            [
+              -3.94389503509361,
+              1.0874027167410756
+            ],
+            [
+              -4.047327454814528,
+              0.9803506388314291
+            ],
+            [
+              -4.139811121076156,
+              0.8685223911538985
+            ],
+            [
+              -4.220895462752892,
+              0.7524627896902308
+            ],
+            [
+              -4.290185445082657,
+              0.6327372651524874
+            ],
+            [
+              -4.3473434942365445,
+              0.5099291082614494
+            ],
+            [
+              -4.392091141944585,
+              0.38463662801285475
+            ],
+            [
+              -4.424210382165161,
+              0.25747023677612163
+            ],
+            [
+              -4.443544733188534,
+              0.12904947642663223
+            ],
+            [
+              -4.45,
+              2.2655965784226036e-16
+            ],
+            [
+              -4.443544733188534,
+              -0.12904947642663095
+            ],
+            [
+              -4.424210382165161,
+              -0.25747023677612124
+            ],
+            [
+              -4.392091141944585,
+              -0.3846366280128543
+            ],
+            [
+              -4.347343494236545,
+              -0.5099291082614482
+            ],
+            [
+              -4.290185445082657,
+              -0.6327372651524871
+            ],
+            [
+              -4.2208954627528925,
+              -0.7524627896902297
+            ],
+            [
+              -4.139811121076156,
+              -0.8685223911538982
+            ],
+            [
+              -4.047327454814529,
+              -0.9803506388314289
+            ],
+            [
+              -3.943895035093611,
+              -1.0874027167410751
+            ],
+            [
+              -3.8300177742652917,
+              -1.1891570779200977
+            ],
+            [
+              -3.7062504708974253,
+              -1.2851179853491452
+            ],
+            [
+              -3.573196106850975,
+              -1.374817927133179
+            ],
+            [
+              -3.431502909612994,
+              -1.457819894172436
+            ],
+            [
+              -3.2818611941974805,
+              -1.5337195092268268
+            ],
+            [
+              -3.125000000000001,
+              -1.6021469970012112
+            ],
+            [
+              -2.961683538991056,
+              -1.6627689856534587
+            ],
+            [
+              -2.7927074725521677,
+              -1.7152901309485566
+            ],
+            [
+              -2.618895035093611,
+              -1.759454555146034
+            ],
+            [
+              -2.4410930233391195,
+              -1.7950470936105936
+            ],
+            [
+              -2.2601676708173652,
+              -1.821894343072585
+            ],
+            [
+              -2.0770004276592813,
+              -1.8398655064313059
+            ],
+            [
+              -1.8924836662616293,
+              -1.848873029985327
+            ],
+            [
+              -1.7075163337383716,
+              -1.8488730299853273
+            ],
+            [
+              -1.5229995723407197,
+              -1.8398655064313059
+            ],
+            [
+              -1.3398323291826357,
+              -1.8218943430725851
+            ],
+            [
+              -1.1589069766608813,
+              -1.7950470936105938
+            ],
+            [
+              -0.9811049649063899,
+              -1.7594545551460343
+            ],
+            [
+              -0.8072925274478334,
+              -1.7152901309485569
+            ],
+            [
+              -0.6383164610089449,
+              -1.662768985653459
+            ],
+            [
+              -0.47499999999999987,
+              -1.6021469970012114
+            ],
+            [
+              -0.3181388058025225,
+              -1.5337195092268279
+            ],
+            [
+              -0.1684970903870051,
+              -1.4578198941724354
+            ],
+            [
+              -0.02680389314902687,
+              -1.37481792713318
+            ],
+            [
+              0.10625047089742456,
+              -1.2851179853491457
+            ],
+            [
+              0.2300177742652909,
+              -1.1891570779200984
+            ],
+            [
+              0.3438950350936103,
+              -1.0874027167410758
+            ],
+            [
+              0.4473274548145272,
+              -0.9803506388314308
+            ],
+            [
+              0.5398111210761563,
+              -0.8685223911538981
+            ],
+            [
+              0.6208954627528926,
+              -0.7524627896902303
+            ],
+            [
+              0.6901854450826572,
+              -0.632737265152487
+            ],
+            [
+              0,
+              -0.633
+            ],
+            [
+              -0.25,
+              0
+            ],
+            [
+              0,
+              0.633
+            ]
+          ],
+          "closed": true
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#142233",
+        "stroke": "#91A5BF",
+        "strokeWidth": 0.035,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "enzyme-label",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.42,
+          "tex": "\\text{enzyme}"
+        },
+        "position": [
+          -2.35,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#91A5BF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "site-label",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.28,
+          "tex": "\\text{one active site}"
+        },
+        "position": [
+          -2.2,
+          -0.88,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "site-leader",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -1.27,
+              -0.75
+            ],
+            [
+              -0.65,
+              -0.55
+            ],
+            [
+              -0.22,
+              -0.3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.65,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 0.013,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "inhibitor",
+        "geometry": {
+          "kind": "path",
+          "points": [
+            [
+              0,
+              0.35
+            ],
+            [
+              0.38,
+              0
+            ],
+            [
+              0,
+              -0.35
+            ],
+            [
+              -0.38,
+              0
+            ]
+          ],
+          "closed": true
+        },
+        "position": [
+          2.75,
+          1.7,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#593926",
+        "stroke": "#FFAC66",
+        "strokeWidth": 0.032,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "inhibitor-glyph",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.26,
+          "tex": "\\text{I}"
+        },
+        "position": [
+          2.75,
+          1.7,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#FFAC66",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "substrate-product",
+        "geometry": {
+          "kind": "circle",
+          "radius": 0.24
+        },
+        "position": [
+          5.4,
+          -2.2,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#12433F",
+        "stroke": "#47D7C8",
+        "strokeWidth": 0.032,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "product-glyph",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.25,
+          "tex": "\\text{P}"
+        },
+        "position": [
+          5.4,
+          -2.2,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "inhibitor-condition",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.24,
+          "tex": "\\text{fixed free inhibitor concentration}"
+        },
+        "position": [
+          3.7,
+          2.98,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#FFAC66",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "reservoir-scope",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.22,
+          "tex": "\\text{same reservoir; binding chemistry fixed}"
+        },
+        "position": [
+          3.7,
+          2.56,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#A4AFBE",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "rate-scope",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.21,
+          "tex": "\\text{these events do not measure a rate}"
+        },
+        "position": [
+          3.7,
+          -2.82,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#A4AFBE",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "substrate-product-2",
+        "geometry": {
+          "kind": "circle",
+          "radius": 0.24
+        },
+        "position": [
+          4.8,
+          -1.6,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#12433F",
+        "stroke": "#47D7C8",
+        "strokeWidth": 0.032,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "high-availability",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.25,
+          "tex": "\\text{higher substrate}"
+        },
+        "position": [
+          4.5,
+          1.94,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "substrate-product-3",
+        "geometry": {
+          "kind": "circle",
+          "radius": 0.24
+        },
+        "position": [
+          3.65,
+          -2.05,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#12433F",
+        "stroke": "#47D7C8",
+        "strokeWidth": 0.032,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "substrate-product-4",
+        "geometry": {
+          "kind": "circle",
+          "radius": 0.31
+        },
+        "position": [
+          4,
+          0.9,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#12433F",
+        "stroke": "#47D7C8",
+        "strokeWidth": 0.032,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "substrate-glyph-4",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.24,
+          "tex": "\\mathrm{S}_{4}"
+        },
+        "position": [
+          4,
+          0.9,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "substrate-product-5",
+        "geometry": {
+          "kind": "circle",
+          "radius": 0.31
+        },
+        "position": [
+          4,
+          -0.4,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#12433F",
+        "stroke": "#47D7C8",
+        "strokeWidth": 0.032,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "substrate-glyph-5",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.24,
+          "tex": "\\mathrm{S}_{5}"
+        },
+        "position": [
+          4,
+          -0.4,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "product-glyph-2",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.21,
+          "tex": "\\mathrm{P}_{2}"
+        },
+        "position": [
+          4.8,
+          -1.6,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "product-glyph-3",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.21,
+          "tex": "\\mathrm{P}_{3}"
+        },
+        "position": [
+          3.65,
+          -2.05,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "average-scope",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.25,
+          "tex": "\\text{average behavior}"
+        },
+        "position": [
+          -2.3,
+          0.95,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "average-consequence",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.25,
+          "tex": "\\text{less inhibition at higher S}"
+        },
+        "position": [
+          -2.3,
+          0.54,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      }
+    ],
+    "camera": {
+      "yaw": 0,
+      "pitch": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "height": 8,
+      "distance": 12,
+      "perspective": 0
+    },
+    "cameraAnimated": false,
+    "views": []
+  }
+}

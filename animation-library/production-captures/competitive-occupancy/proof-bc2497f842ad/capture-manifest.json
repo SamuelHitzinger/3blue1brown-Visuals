@@ -1,0 +1,66 @@
+{
+  "sourceSha256": "bc2497f842ad4b82aaaec06094eca81606066ab8008e6f5760a85e1e8509a285",
+  "modality": "native player screenshots after direct URL seek; no playback inspected",
+  "captures": [
+    {
+      "time": 0,
+      "source": "/artifact/topics/competitive-occupancy/candidates/proof-bc2497f842ad.js",
+      "sample": "0.00 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-bc2497f842ad/t0.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 4,
+      "source": "/artifact/topics/competitive-occupancy/candidates/proof-bc2497f842ad.js",
+      "sample": "4.00 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-bc2497f842ad/t4.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 4.4,
+      "source": "/artifact/topics/competitive-occupancy/candidates/proof-bc2497f842ad.js",
+      "sample": "4.40 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-bc2497f842ad/t4.40-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 5.2,
+      "source": "/artifact/topics/competitive-occupancy/candidates/proof-bc2497f842ad.js",
+      "sample": "5.20 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-bc2497f842ad/t5.20-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 6.4,
+      "source": "/artifact/topics/competitive-occupancy/candidates/proof-bc2497f842ad.js",
+      "sample": "6.40 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-bc2497f842ad/t6.40-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 6.4,
+      "source": "/artifact/topics/competitive-occupancy/candidates/proof-bc2497f842ad.js",
+      "sample": "6.40 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-bc2497f842ad/t6.40-1530x1039.jpg",
+      "viewport": [
+        1530,
+        1039
+      ]
+    }
+  ]
+}

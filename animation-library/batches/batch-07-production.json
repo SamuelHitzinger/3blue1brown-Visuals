@@ -1,0 +1,117 @@
+{
+  "batch": 7,
+  "skillVersion": "v6",
+  "status": "three full lessons accepted; next dispatch held for parent skill checkpoint",
+  "completedFullLessons": 3,
+  "checkpointEligible": true,
+  "proofs": [
+    {
+      "topic": "euler-step-error",
+      "sourceSha256": "e205e85b8ddb3902ac9cee349913165a3c4d05e19845fa22a29c0f5094f2c939",
+      "review": "reviews/euler-proof-v6-r0-accepted.json",
+      "authorReceipt": "topics/euler-step-error/candidates/proof-e205e85b8ddb-author-inspection.json",
+      "captureManifest": "production-captures/euler-step-error/proof-e205e85b8ddb/captures.json",
+      "publishedCorrectiveCycles": 0
+    },
+    {
+      "topic": "motional-emf-strip",
+      "sourceSha256": "8e8631e5e78e494545b689a4ff1353f488360bce77cdcae659cb125ba89d6b83",
+      "review": "reviews/motional-emf-proof-v6-r0-accepted.json",
+      "authorReceipt": "topics/motional-emf-strip/candidates/proof-8e8631e5e78e-author-inspection.json",
+      "captureManifest": "production-captures/motional-emf-strip/proof-8e8631e5e78e/captures.json",
+      "publishedCorrectiveCycles": 0
+    },
+    {
+      "topic": "selection-frequency",
+      "sourceSha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+      "review": "reviews/selection-proof-v6-r0-accepted.json",
+      "authorReceipt": "topics/selection-frequency/candidates/proof-772c7662f6d4-author-inspection.json",
+      "captureManifest": "production-captures/selection-frequency/proof-772c7662f6d4/captures.json",
+      "publishedCorrectiveCycles": 0
+    }
+  ],
+  "fullCandidates": [
+    {
+      "topic": "euler-step-error",
+      "kind": "scene",
+      "revision": 0,
+      "batch": 7,
+      "skillVersion": "v6",
+      "sourceSha256": "6326c309ed588d0803f97f71addb487151609e9e3f736f9e9f6c3d69ab054dfc",
+      "duration": 76,
+      "status": "Superseded by accepted A01-only repair7793; original source and27-image receipt retained",
+      "preflightProvenance": "Author independently detected slope-label/exact-curve collision in native full preflight; failed c303 source/report preserved before repair, no published corrective cycle",
+      "captureManifest": "production-captures/euler-step-error/scene-6326c309ed58/captures.json",
+      "authorReceipt": "topics/euler-step-error/candidates/scene-6326c309ed58-author-inspection.json",
+      "discoveryProvenance": "Author actual-image A01 closely stacked old/new rise terms; parent had underweighted grouping and confirmed after cue. A02 leader intersections observed but parent judged distinct referents, no material repair."
+    },
+    {
+      "topic": "motional-emf-strip",
+      "kind": "scene",
+      "revision": 0,
+      "batch": 7,
+      "skillVersion": "v6",
+      "sourceSha256": "00a668ed40722f7305244ebc651e681ca3877b27a5dad912b788d273340bf0be",
+      "duration": 72.2,
+      "status": "full lesson accepted by independent live review",
+      "preflightProvenance": "Author native guide/glyph contacts and invalid boldsymbol TeX caught before freeze; failed source/report preserved, no rendered discovery or published corrective cycle",
+      "captureManifest": "production-captures/motional-emf-strip/scene-00a668ed4072/captures.json",
+      "authorReceipt": "topics/motional-emf-strip/candidates/scene-00a668ed4072-author-inspection.json",
+      "review": "reviews/motional-emf-full-v6-r0-accepted.json"
+    },
+    {
+      "topic": "euler-step-error",
+      "kind": "scene",
+      "revision": 1,
+      "batch": 7,
+      "skillVersion": "v6",
+      "sourceSha256": "7793f0536d0a21f2a4c1ebe80aa280b6e009198319a07826a267a20707b0b597",
+      "duration": 76,
+      "status": "full lesson accepted by independent live review",
+      "preservation": "Only third-rise-text opacity timing changed42–47;9121 dense state comparisons preserve every other property, all states unchanged outside42–47; A02 leaders untouched",
+      "discoveryProvenance": "Author image finding A01, parent confirmed after cue; one author-triggered published full repair",
+      "captureManifest": "production-captures/euler-step-error/scene-7793f0536d0a/captures.json",
+      "authorReceipt": "topics/euler-step-error/candidates/scene-7793f0536d0a-author-inspection.json",
+      "review": "reviews/euler-full-v6-r1-accepted.json"
+    },
+    {
+      "topic": "selection-frequency",
+      "kind": "scene",
+      "revision": 0,
+      "batch": 7,
+      "skillVersion": "v6",
+      "sourceSha256": "821781d11cca4b9531f64dbb8bd7f34381b260a9a3b7f38c52f7679823f1899d",
+      "duration": 82,
+      "status": "full lesson accepted by independent live review",
+      "preflightProvenance": "Initial loop draft exceeded compile time; native smooth tracks substituted preserving shared unit/connector interpolation. Invisible LaTeX replacement map and thin-space escaping corrected before native semantic validation; no visual discovery or published correction.",
+      "captureManifest": "production-captures/selection-frequency/scene-821781d11cca/captures.json",
+      "authorReceipt": "topics/selection-frequency/candidates/scene-821781d11cca-author-inspection.json",
+      "review": "reviews/selection-full-v6-r0-accepted.json"
+    }
+  ],
+  "delivery": "unchanged native animlib live silent canvas/seeker; no MP4",
+  "limits": "Proof acceptance does not certify full lessons; parent independently owns gates.",
+  "totalAcceptedDuration": 230.2,
+  "collectionAcceptedFullCount": 21,
+  "collectionAcceptedDuration": 1538.9,
+  "authorInspectedNativeImageCounts": {
+    "total": 128,
+    "proofs": {
+      "selection": 12,
+      "motional": 10,
+      "euler": 10
+    },
+    "full": {
+      "eulerRepair": 13,
+      "eulerInitial": 27,
+      "motional": 25,
+      "selection": 31
+    }
+  },
+  "publishedCorrectionCycles": {
+    "nonblocking": "Euler A02 leader intersections intentionally unchanged",
+    "proof": 0,
+    "origin": "Euler A01 author actual-image finding; parent confirmation after cue",
+    "full": 1
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "skill_version": "v0",
+  "reviewer": "/root",
+  "scope": "Expansion gates only; these do not certify complete animations.",
+  "modality": "Live browser canvas screenshots during playback and explicit seeking, plus mathematical/source review. Continuous perceptual playback not claimed.",
+  "accepted": [
+    {
+      "topic": "basis-images",
+      "sha256": "0154a23ee05b6ae4993ef0c233e7372f734eebe89a12133d280c06a9828c16d1",
+      "revision": 4,
+      "verdicts": {"reasoning":"ready","visual_readability":"ready","reference_style":"ready","technical_delivery":"ready"},
+      "rechecked_times": [1.75, 3.7, 6],
+      "repairs": "Separated original/result labels and kept moving Ae2 label on consistent side of its moving component. Intermediate corrective candidate still crossed moving arrow, so it was revised again.",
+      "minor_note": "Quiet original ghost trace passes behind morphing label during shear; glyph and association remain legible. Avoid when laying out full lesson.",
+      "evidence": ["basis-proof-v0-r1-end.png", "basis-proof-v0-r2-motion.png", "basis-proof-v0-r4-end.png"]
+    },
+    {
+      "topic": "neuron-gradient",
+      "sha256": "d0d51a876b0c7a0936097d6a47f9780982a5d6aa577ea4cd790c0686667ea754",
+      "revision": 2,
+      "verdicts": {"reasoning":"ready","visual_readability":"ready","reference_style":"ready","technical_delivery":"ready"},
+      "rechecked_times": [0, 6],
+      "repairs": "Readouts moved left of rulers, duplicated increments retained right, edges raised, residual text combined into one expression. Separate gutters remove collisions.",
+      "full_lesson_requirement": "Show how these local changes produce loss gradient and useful weight correction; forward perturbation alone is not entire lesson.",
+      "evidence": ["gradient-proof-v0-r1-end.png", "gradient-proof-v0-r2-end.png"]
+    },
+    {
+      "topic": "membrane-diffusion",
+      "sha256": "050b322f4da84093de011d2bb990b0862d61eef5e18d69cada77590970691885",
+      "revision": 2,
+      "verdicts": {"reasoning":"ready","visual_readability":"ready","reference_style":"ready","technical_delivery":"ready"},
+      "rechecked_times": [4.25, 7.5],
+      "initial_times": [0, 4.25, 6.165, 7.5],
+      "repairs": "Excluded-species leader follows particle; model caveat brightened and moved clear of transport controls.",
+      "full_lesson_requirement": "Distinguish selected paths from stochastic simulation; explain average flux opportunities and continuing exchange, and qualify simplified selectivity.",
+      "evidence": ["membrane-proof-v0-r1-end.png", "membrane-proof-v0-r2-motion.png"]
+    }
+  ]
+}

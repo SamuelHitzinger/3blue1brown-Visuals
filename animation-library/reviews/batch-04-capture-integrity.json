@@ -1,0 +1,370 @@
+{
+  "status": "passed",
+  "scope": "New batch4 native capture image dimensions, file existence, image hashes and immutable candidate source hashes. Does not certify screenshot time/content or visual quality.",
+  "candidates": [
+    {
+      "topic": "multiplicity-count",
+      "sourceSha256": "5a7bd07cc036325982dfcb70802c55ea1fc97c255393941190d6e6ec10ce0890",
+      "source": "animation-library\\topics\\multiplicity-count\\candidates\\proof-5a7bd07cc036.js",
+      "images": [
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\multiplicity-count\\proof-5a7bd07cc036\\0.000-1280x720.png",
+          "sha256": "46064e66a2afbb615bbb44b90226bc1a9eed00421c19d192c6de4e0c25459931",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\multiplicity-count\\proof-5a7bd07cc036\\0.400-1280x720.png",
+          "sha256": "65744b8748958c034d8b1b94a9b2da395daf3b4bc6c09390e04ac05611006410",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\multiplicity-count\\proof-5a7bd07cc036\\1.525-1280x720.png",
+          "sha256": "68830cf328759c32bfbe16bc1c6319da978e8e236a874dc17d02ef29516d9a42",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\multiplicity-count\\proof-5a7bd07cc036\\2.325-1280x720.png",
+          "sha256": "22ff8b3182943ec1568188bd09ecaa0de9ffa5a309d9667f27325ddcc7054df9",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\multiplicity-count\\proof-5a7bd07cc036\\3.925-1280x720.png",
+          "sha256": "17150641310a9af161b3084d8673d1ea19b13ec16c5c2c2cb3727b7772e16827",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\multiplicity-count\\proof-5a7bd07cc036\\5.525-1280x720.png",
+          "sha256": "0f165b13b9fab3668e7dbe1f64778bc97b6706d692d78eb224c6c7e733119a06",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\multiplicity-count\\proof-5a7bd07cc036\\6.000-1280x720.png",
+          "sha256": "e43207e2ae43544624b21ebc172f2f3bd01f960e07d232381474b9ee8adfc0d8",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\multiplicity-count\\proof-5a7bd07cc036\\8.000-1280x720.png",
+          "sha256": "3eb54d5db5444407cf5a479dc2c982910f480a01dafe00cfc2fba22133340995",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\multiplicity-count\\proof-5a7bd07cc036\\8.000-1530x1039.png",
+          "sha256": "1a582e683a9ae67f710235c0e23090c39dae5b75035ae2acc7fe0583343f2a3f",
+          "actualDimensions": [
+            1530,
+            1039
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "attention-mixture",
+      "sourceSha256": "35bb278a7bb14f55d7d139452b39aede4cf31fd5711ddc17cf385505b3ba6cc8",
+      "source": "animation-library\\topics\\attention-mixture\\candidates\\proof-35bb278a7bb1.js",
+      "images": [
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-35bb278a7bb1\\0.600-1280x720.png",
+          "sha256": "a8872199560aaed62ac5a17b810bdd3617c583e7ebe912b604640961f212645f",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-35bb278a7bb1\\1.300-1280x720.png",
+          "sha256": "5b5393167b3baeef6711137712a104e09e21b438d73a138073c5d90de36e2ac9",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-35bb278a7bb1\\1.800-1280x720.png",
+          "sha256": "c95fa998bc4da361b8cec5d60277991329e27328f7f84fe279ec57de4cf1da09",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-35bb278a7bb1\\2.300-1280x720.png",
+          "sha256": "b930aec4f8fb95d4a84e0f58a3b314fbebd852a9f78435a8e54969d0efdc214a",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-35bb278a7bb1\\2.800-1280x720.png",
+          "sha256": "b8bcb1150619ef846a4410e89af2785e20a00cbf5f7502827f16ba165430bcf3",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-35bb278a7bb1\\3.442-1280x720.png",
+          "sha256": "8b2d87e817eb86e07287759111fd2059ccf3f07a61dca1c20721274694168ed2",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-35bb278a7bb1\\3.725-1280x720.png",
+          "sha256": "86546688543d017ef58393ca7b2b21a989fb2f50dbda853d02ddd9bb8a37b3ce",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-35bb278a7bb1\\4.500-1280x720.png",
+          "sha256": "84a42a7c6d53a931afe2bab4e03c8d73335a1aacb37153d542766bfd6a7435b9",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-35bb278a7bb1\\5.200-1280x720.png",
+          "sha256": "fd421442d6b9ace79c567c399b3974bdefb30ab6730226f99ca4142dd19640ee",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-35bb278a7bb1\\7.800-1280x720.png",
+          "sha256": "931d8e395b305d0f0f90e4a0aae092f1053ee81ba5682a5a95a73d08d271aa64",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-35bb278a7bb1\\7.800-1530x1039.png",
+          "sha256": "08974689dc4a08b4ac36c114757d139403010a7fad34e2f5bcaa6a103a8b61a1",
+          "actualDimensions": [
+            1530,
+            1039
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "attention-mixture",
+      "sourceSha256": "abab3d8c4f1993529d92702122d1a4ec316e68f126524971bcaa4d6b157093af",
+      "source": "animation-library\\topics\\attention-mixture\\candidates\\proof-abab3d8c4f19.js",
+      "images": [
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-abab3d8c4f19\\0.600-1280x720.png",
+          "sha256": "a8872199560aaed62ac5a17b810bdd3617c583e7ebe912b604640961f212645f",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-abab3d8c4f19\\1.300-1280x720.png",
+          "sha256": "a83fe1b4d62cc4287568a55baae65d09a6bd6f185f3912a80ef67e5732cde08a",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-abab3d8c4f19\\1.800-1280x720.png",
+          "sha256": "4364e55f66a0ce73738d6b66873882861cac31b20fabb03fe39f00bdc214149b",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-abab3d8c4f19\\2.800-1280x720.png",
+          "sha256": "03037baf032991139aec8e7b41dab12d2359fa02cb6fef0018e4005e052b70fc",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-abab3d8c4f19\\3.442-1280x720.png",
+          "sha256": "95017f4b30f479ba06143e47bf6969ba5e0e8a2984af30eeb022676edf20d096",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-abab3d8c4f19\\3.725-1280x720.png",
+          "sha256": "aac981346854f89103a19c8f650eba80a8e0bb10a53b6fb6ed5fbae5e7c59bc4",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-abab3d8c4f19\\4.500-1280x720.png",
+          "sha256": "73c1b0d1384779bb66f2b5ea21501b8d03159fd7f88ef966d9b8948da2de3369",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-abab3d8c4f19\\5.200-1280x720.png",
+          "sha256": "3a8194a001f352fe1d3cd2e1871838a63e2474ccf569c4b72d8db712e5221875",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-abab3d8c4f19\\7.800-1280x720.png",
+          "sha256": "ec52080c4a0459793ada2464e0e11dc86b1de6a3b30a652f6e308b387e67f900",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\attention-mixture\\proof-abab3d8c4f19\\7.800-1530x1039.png",
+          "sha256": "38f347e04ed54a89603b5b09dcab039e45949ae43a67d99de0d0da5bd03bb7c9",
+          "actualDimensions": [
+            1530,
+            1039
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "replication-direction",
+      "sourceSha256": "283efa5fb0cd3a453129414ddf7569b8e1591b512c803cc10fcf9545b7c44e38",
+      "source": "animation-library\\topics\\replication-direction\\candidates\\scene-283efa5fb0cd.js",
+      "images": [
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\replication-direction\\scene-283efa5fb0cd\\3.000-1280x720.png",
+          "sha256": "9c1f308686711a77a817272cd85a54970aa20375f2ea5fe9ab7fa4fbc2056615",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\replication-direction\\scene-283efa5fb0cd\\8.000-1280x720.png",
+          "sha256": "e1ec0023d9050e728430324b74f74ec666d0b386ac046a7f20d7b52e9827e0b4",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\replication-direction\\scene-283efa5fb0cd\\9.800-1280x720.png",
+          "sha256": "f81b638df0654b17720bce533d5b943e8edae81807e4af9615b23da778e986ff",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\replication-direction\\scene-283efa5fb0cd\\16.000-1280x720.png",
+          "sha256": "a873880a91b51c29586a1cd9d24929bf3c2efa45208649a3400748d6b9b8dd52",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\replication-direction\\scene-283efa5fb0cd\\21.000-1280x720.png",
+          "sha256": "4a8823a13296b881bfd59aff3f3746e3987508412f04ca398407c66feb841235",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\replication-direction\\scene-283efa5fb0cd\\24.000-1280x720.png",
+          "sha256": "a9bcde3717ff3fd9ecb1e6a5f5615f1a40493bb9130cedf212a24bf7f8b61673",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\replication-direction\\scene-283efa5fb0cd\\34.400-1280x720.png",
+          "sha256": "820dabeaf4a3883f3a8725e18ccf66e8b709accb8965bddad9ae86e2faf2f6f3",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\replication-direction\\scene-283efa5fb0cd\\43.000-1280x720.png",
+          "sha256": "3468e9e8e0ac41be544dd7be74ca97be3f98ac428b6af476d9b25d2170a72d7d",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\replication-direction\\scene-283efa5fb0cd\\45.000-1280x720.png",
+          "sha256": "be5af8f6c1168954fd1084051ae6080e9c906c645251d7873b5d3646fbc6bc6c",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\replication-direction\\scene-283efa5fb0cd\\52.200-1280x720.png",
+          "sha256": "4bed8480cbc894444307ce37443fafb275e59a1c0b2689eeec310402154d4db2",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\replication-direction\\scene-283efa5fb0cd\\63.499-1280x720.png",
+          "sha256": "cf1f78bce23253429748ec599e69de8132fd5a5f62dec3e66c4c58a1c5d9248f",
+          "actualDimensions": [
+            1280,
+            720
+          ]
+        },
+        {
+          "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\replication-direction\\scene-283efa5fb0cd\\63.499-1530x1039.png",
+          "sha256": "bcfd12965dcc8f0a9a152bf7260af3f27a711296bdbf32828f5ae67dd0824b57",
+          "actualDimensions": [
+            1530,
+            1039
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "purpose": "Build a broad, reusable live animation collection and improve working copies of ANI1/ORCH1 from inspected results.",
+  "delivery": "Live native animlib canvas, global seeker, silent. No MP4 exports.",
+  "roles": {
+    "production_orchestrator": "/root/animation_library_orchestrator",
+    "independent_reviewer_and_skill_editor": "/root",
+    "authors": "Separate scene subagents dispatched by production orchestrator"
+  },
+  "baseline": {
+    "version": "v0",
+    "original_files": ["C:/Users/samue/Downloads/SKILL(ANI1).md", "C:/Users/samue/Downloads/SKILL(Orch1).md"],
+    "working_files": ["animation-library/skills/ani1/SKILL.md", "animation-library/skills/orch1/SKILL.md"],
+    "override": "User's live-canvas request replaces encoded-video and narration requirements for every version. Original downloaded files remain untouched."
+  },
+  "per_animation": {
+    "proof_gate": "Inspect live 3–8-second causal transformation before expanding candidate.",
+    "final_gate": "Inspect all explanatory stages in the live canvas, play critical operations, seek backward and forward, verify readable layouts and actual controls. Record exact intervals and any coverage gaps.",
+    "verdicts": ["reasoning", "visual_readability", "reference_style", "technical_delivery"],
+    "verdict_values": ["ready", "revise", "unverified"],
+    "evidence": ["URL and candidate source hashes", "actual browser screenshots and timestamps", "source/math/science checks relevant to content", "specific visible cause-and-effect", "persistent object and symbol correspondence", "local annotation/color meaning", "critical playback observations", "seek/end-state behavior", "unresolved findings and limitations"],
+    "acceptance": "No averaging away substantive failures. Technical execution alone does not establish explanation quality or reference-style correspondence."
+  },
+  "batch_checkpoint": {
+    "frequency": 3,
+    "procedure": [
+      "Compare initial candidates and repaired candidates across three disciplines, preserving failures as well as successes.",
+      "Separate subject-specific mistakes, shared library/runtime issues, author execution mistakes, and recurring instruction gaps.",
+      "Propose small generalizable skill changes tied to observed failures; preserve mechanisms that worked.",
+      "Snapshot previous skills and record exact diff, evidence, predicted observable benefit, and possible regression.",
+      "Validate syntax/references; test revised guidance on a preserved failure scenario and new subjects.",
+      "Treat later improvements as observations, not proof of causation when subject/model/context differs."
+    ]
+  },
+  "scope": "Ongoing broad collection, including deep learning, organic chemistry, biology, linear algebra and additional disciplines. Batches are checkpoints, not a cap on the requested goal."
+}

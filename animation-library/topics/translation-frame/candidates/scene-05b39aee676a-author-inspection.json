@@ -1,0 +1,562 @@
+{
+  "topic": "translation-frame",
+  "candidate": "scene",
+  "sourceSha256": "05b39aee676a0e44fecd88b3b86ac2f9c49930b6ef2828cfe4bd2ff5d0c54935",
+  "duration": 70,
+  "author": "/root/animation_library_orchestrator/translation_author_v5",
+  "captureOperator": "/root",
+  "modality": "25 actual individually viewed native-browser JPEG stills;22canonical and3tall",
+  "images": [
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/0.000-1280x720.jpg",
+      "sha256": "3507deae33ac68080be17c9c375609c7c804f41a181ca4e3f11ef1cd357a1833",
+      "requestedTime": 0,
+      "observedAXSliderTime": 0,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Empty dark entry with native controls; no inherited molecular objects."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/3.500-1280x720.jpg",
+      "sha256": "55ade4db2e31c6634de6480dc357917c683e015e36fadf640b2eb565c6d73182",
+      "requestedTime": 3.5,
+      "observedAXSliderTime": 3.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "All six mRNA triplets and5′/3′ endpoints visible. A bracket singles outGCU as three bases; direction arrow points right, consistent with5′→3′. Complete3bases=1codon relation is readable."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/7.000-1280x720.jpg",
+      "sha256": "e09aec1e66d77ca21a34fd817abc681d4ed176a21432dd3cc1dd853f6ed6b33e",
+      "requestedTime": 7,
+      "observedAXSliderTime": 7,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Same transcript retained; focus now underGGU, two intact triplets farther right. Direction annotation unchanged. Focus label and own bracket clear of letters and controls."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/12.600-1280x720.jpg",
+      "sha256": "b702a8dfbd2f88748d1bc16a3f12ae273088d6bc5930aa70c716c26b1bd46ac2",
+      "requestedTime": 12.6,
+      "observedAXSliderTime": 12.600000381469727,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Ribosome enclosesGly inP withC/C/A anticodon aligned toG/G/U. Anticodon3′left/5′right opposes mRNA orientation. Three peptide beads connected toGly;N at initial end andC at attached end. EmptyA/AAA visible."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/19.500-1280x720.jpg",
+      "sha256": "35a4855e7858f95222f5d795a8ebd215cd1962e5c1ca506a656a7b3f4d85c7b1",
+      "requestedTime": 19.5,
+      "observedAXSliderTime": 19.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Incoming violetLys retains its separate orange residue and visible linkage while approachingA. ItsUUU anticodon is not yet aligned or falsely linked to a codon. ExistingGly chain remains attached."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/21.600-1280x720.jpg",
+      "sha256": "f2c9ac3d4c69727b23f1248ef0eb9471c34df51ce448ac9172bc6525f369b9f3",
+      "requestedTime": 21.6,
+      "observedAXSliderTime": 21.600000381469727,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Lys now pairsUUU againstAAA atA;Gly still holds chain atP. Material issue: Gly5′ andLys3′ appear as crowded5′3′ between the triplets, weakening endpoint association."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/25.500-1280x720.jpg",
+      "sha256": "179fdbd1a52c86ecbc99ef3336259aa6d2177c51b5f16d13a445857a243c4b52",
+      "requestedTime": 25.5,
+      "observedAXSliderTime": 25.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "First approach preserves the three peptide beads andN/C markers; teal attachment remains andLys residue is separate. Material issue: adjacent5′3′ polarity labels remain crowded."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/26.990-1280x720.jpg",
+      "sha256": "dc08c6723666b47f3f711c9434aa8a577540df40dbea53140f8e1e53f7ee1597",
+      "requestedTime": 26.99,
+      "observedAXSliderTime": 26.989999771118164,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Just before27s transfer, donor still holds the three-residue chain; incomingLys is nearby but no orange bond joins it. Material issue: neighboring polarity labels crowd."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/27.000-1280x720.jpg",
+      "sha256": "ea7fabe6de6fced03fcb4ec678a9313ccfe3c6d9e286070d9879504eef954bab",
+      "requestedTime": 27,
+      "observedAXSliderTime": 27,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "At27s, new orange bond joinsLys as residue4; donor attachment stroke is absent whileLys linkage persists. C marker moves to newly extended end;N remains with original first residue. Material polarity-label crowding persists."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/28.000-1280x720.jpg",
+      "sha256": "57ec557446ffd4701a85346be3321562a3105fd33c864cfb4de41968cdc88382",
+      "requestedTime": 28,
+      "observedAXSliderTime": 28,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Four-residue chain is solely attached toLys;Gly donor arm is empty. Growth-at-C-end text names the visible added end. Material polarity-label crowding persists."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/34.000-1280x720.jpg",
+      "sha256": "82fe684e6236087c2b7e86964d4b85371bf994767b51456b49317409fcefc26c",
+      "requestedTime": 34,
+      "observedAXSliderTime": 34,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "First translocation interior: intact transcript, paired anticodons and four-residue chain shift left together; ribosome/site letters fixed. CrowdedGly5′/Lys3′ labels travel with their objects."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/36.000-1280x720.jpg",
+      "sha256": "cae01cf8b68bc12f958dda272e5593a9d08d3e5f2795751a36fc35a00debc029",
+      "requestedTime": 36,
+      "observedAXSliderTime": 36,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "First shift settled: Gly/GGU atE, chain-bearingLys/AAA atP, UCU emptyA. All six codons retained. Crowded neighboring anticodon end labels remain."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/39.400-1280x720.jpg",
+      "sha256": "b8aff082075740ffca308b738337c0c649d82da13e376bdfe9dc2b1544e0ffa1",
+      "requestedTime": 39.4,
+      "observedAXSliderTime": 39.400001525878906,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Diagram-reframe cue visible;Gly exited and soleLys remains inP. Ribosome, transcript and chain have shifted together. No false chain/codon identity change; isolatedLys end labels are clear."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/45.500-1280x720.jpg",
+      "sha256": "19372863ddddbcadf12d77b23acdc9a1cfc0d2accd989188c4654b2e996d48dc",
+      "requestedTime": 45.5,
+      "observedAXSliderTime": 45.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Incoming blueSer carries a separate orange residue with linkage;AGA anticodon approachesUCU without false pairing lines. Four-residue chain remains onLys. Entry arm crosses ribosome boundary as a schematic arrival; glyphs remain clear."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/47.600-1280x720.jpg",
+      "sha256": "d5b82ca0574b268650325700e42bf6855135b279f956226a20fa50bca67df45c",
+      "requestedTime": 47.6,
+      "observedAXSliderTime": 47.599998474121094,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Ser pairsAGA againstUCU atA, in correct antiparallel orientation. Material issue recurs betweenLys5′ andSer3′ as crowded5′3′."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/51.500-1280x720.jpg",
+      "sha256": "f0c410f7be7f92caa504f077bcd983476490b9fb073f1d9c8a5fb5f261735005",
+      "requestedTime": 51.5,
+      "observedAXSliderTime": 51.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Second approach preserves existing four-residue chain and donorLys attachment;Ser remains a separate aminoacyl-tRNA. MaterialLys5′/Ser3′ label crowding visible."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/52.990-1280x720.jpg",
+      "sha256": "7773dd974488bae30c7e3a9043e20747d6365f471bcd8bacbc33b013118aa0ec",
+      "requestedTime": 52.99,
+      "observedAXSliderTime": 52.9900016784668,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Immediately before53s, original four-residue chain remains onLys and theSer residue is separate. Material adjacent polarity crowding remains."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/53.000-1280x720.jpg",
+      "sha256": "76ee03df343493439befcebfb3374c6a0b981ec3e8c73a9b284ca2c8568e7a35",
+      "requestedTime": 53,
+      "observedAXSliderTime": 53,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "At53s, fifth residue joins through a new orange bond, oldLys chain linkage disappears andSer linkage remains. N end unchanged;C marker identifies extended end. Material polarity crowding remains."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/54.000-1280x720.jpg",
+      "sha256": "0b151def016ee31646ca41cacfd08ac7e1e2d74fa9ebdec718261c494b868b38",
+      "requestedTime": 54,
+      "observedAXSliderTime": 54,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Second transfer result: five-residue chain exclusively onSer;Lys donor arm empty. Growth atC end corresponds to addition on the same end as cycle1. Material neighboring polarity crowding remains."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/60.000-1280x720.jpg",
+      "sha256": "54565e32233137cb41949d76701cc0d050fb251f8f222ef49486c4e64fb20962",
+      "requestedTime": 60,
+      "observedAXSliderTime": 60,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Second translocation interior preserves both paired triplets and whole transcript. Five-bead chain followsSer. Material neighboring polarity crowding continues."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/62.000-1280x720.jpg",
+      "sha256": "9bec6952da5107a018845292a2bcc3c7366c6460fca5b06510faad30efa4dd95",
+      "requestedTime": 62,
+      "observedAXSliderTime": 62,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Second shift settled: emptyLys/AAA atE, chain-bearingSer/UCU atP, GCC emptyA.18mRNA bases and end labels retained. Material neighboring polarity crowding persists beforeLys exit."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/70.000-1280x720.jpg",
+      "sha256": "177da1263e6dbb59253f73ed8b40d9e78684cad33e9c5d05f208ea8ef3d6e6a8",
+      "requestedTime": 70,
+      "observedAXSliderTime": 70,
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Final: onlySer tRNA remains, attached to five-residue peptide inP;GCC emptyA. Isolated3′-AGA-5′ is clear. N marker is clear of left ribosome enclosure; all six transcript groups and5′label at left remain visible above controls."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/25.500-1530x1039.jpg",
+      "sha256": "4a212ac6fb683a96ee519535e41ce41053e31d435d4cf9f33bce5e24979a6b64",
+      "requestedTime": 25.5,
+      "observedAXSliderTime": 25.5,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Tall25.5s matches first approach with whole stage uniformly fitted. Peptide and paired triplets remain legible; material adjacentGly5′/Lys3′ crowding is still visible at this aspect."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/51.500-1530x1039.jpg",
+      "sha256": "286a39150e30b6e8513fd5b3ad3e67814f6f5b9be7c5ec26db33672d92e7d545",
+      "requestedTime": 51.5,
+      "observedAXSliderTime": 51.5,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Tall51.5s matches second approach; no crop or control occlusion. MaterialLys5′/Ser3′ polarity labels still appear combined."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-05b39aee676a/70.000-1530x1039.jpg",
+      "sha256": "c2502caa6e9c6dac98ee859d4db6a144c6b46f87130af98251dbb736062fd047",
+      "requestedTime": 70,
+      "observedAXSliderTime": 70,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "actualEncoding": "JPEG",
+      "immutableSourceLink": "127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-05b39aee676a.js",
+      "sourceLinkVerified": true,
+      "actuallyViewed": true,
+      "viewMethod": "functions view_image of supplied file",
+      "observation": "Tall70s retains complete six-codon transcript, five-residue chain andSer inP. All labels remain within fitted stage; isolatedSer polarity readable andN marker clear of enclosure."
+    }
+  ],
+  "suppliedImageCount": 25,
+  "viewedImageCount": 25,
+  "allSuppliedCurrentSourceImagesViewed": true,
+  "sourceAndImmutableCandidateHashVerified": true,
+  "actualAXTimesVerified": true,
+  "actualJPEGDimensionsAndHashesVerified": true,
+  "materialFindings": [
+    {
+      "id": "anticodon-polarity-proximity",
+      "severity": "material readability / endpoint association",
+      "sourceSha256": "05b39aee676a0e44fecd88b3b86ac2f9c49930b6ef2828cfe4bd2ff5d0c54935",
+      "discoveredBy": "author",
+      "discoveryModality": "actual native browser stills viewed via image tool",
+      "parentCueBeforeDiscovery": false,
+      "firstReportedBeforeSourceEdit": true,
+      "firstWitness": 21.6,
+      "affectedCanonicalTimes": [
+        21.6,
+        25.5,
+        26.99,
+        27,
+        28,
+        34,
+        36,
+        47.6,
+        51.5,
+        52.99,
+        53,
+        54,
+        60,
+        62
+      ],
+      "affectedTallTimes": [
+        25.5,
+        51.5
+      ],
+      "description": "Adjacent anticodon5′ and3′ labels appear as a joined5′3′ string, weakening association to separate neighboring tRNAs. The150px site spacing gives only16px between label centers and3.151554px between occupied glyph bounds. Non-overlap is insufficient semantic separation.",
+      "suggestedCorrection": "Separate endpoint labels spatially while keeping each anchored unambiguously to its own anticodon; retain both opposite polarities, triplet identities and every source timing. Recheck both cycles/incoming motion and tall hard-interior frames.",
+      "sourceUnchanged": true
+    }
+  ],
+  "status": "author image inspection complete; material readability finding reported; independent full gate pending",
+  "otherFindings": [
+    "GGU/CCA,AAA/UUU,UCU/AGA base complementarity is correct in observed paired states; endpoint-label association needs repair.",
+    "27s and53s witnesses show peptide transfer before the sampled translocations; original peptide/N identity preserved andC-end residue count visibly grows3→4→5.",
+    "RNA retains all18letters/sixtriplets and both end labels through two one-codon shifts and coherent reframe.",
+    "No additional material glyph/stroke/control clipping found in supplied stills. End-state and tall bounds retain the transcript and chain."
+  ],
+  "limits": {
+    "continuousPlaybackObserved": false,
+    "pauseSeekBehaviorObservedByAuthor": false,
+    "fullscreenObserved": false,
+    "unsampledOpenIntervals": [
+      [
+        0,
+        3.5
+      ],
+      [
+        3.5,
+        7
+      ],
+      [
+        7,
+        12.6
+      ],
+      [
+        12.6,
+        19.5
+      ],
+      [
+        19.5,
+        21.6
+      ],
+      [
+        21.6,
+        25.5
+      ],
+      [
+        25.5,
+        26.99
+      ],
+      [
+        26.99,
+        27
+      ],
+      [
+        27,
+        28
+      ],
+      [
+        28,
+        34
+      ],
+      [
+        34,
+        36
+      ],
+      [
+        36,
+        39.4
+      ],
+      [
+        39.4,
+        45.5
+      ],
+      [
+        45.5,
+        47.6
+      ],
+      [
+        47.6,
+        51.5
+      ],
+      [
+        51.5,
+        52.99
+      ],
+      [
+        52.99,
+        53
+      ],
+      [
+        53,
+        54
+      ],
+      [
+        54,
+        60
+      ],
+      [
+        60,
+        62
+      ],
+      [
+        62,
+        70
+      ]
+    ],
+    "tallOnlyTimes": [
+      25.5,
+      51.5,
+      70
+    ],
+    "claims": "Stills establish sampled states, not continuous pacing or all intervening geometry; native numeric checks remain separate. The author does not supply the independent four gates."
+  },
+  "provenance": {
+    "currentFinding": "Author first reported polarity-label crowding during actual first full image-set inspection, before any parent verdict/cue or source edit.",
+    "priorProofDefect": "r0 wrongCCU was production-triggered and separately preserved.",
+    "priorFullNativeFinding": "N-marker/enclosure collision found by author numerical preflight, separately preserved; not counted as actual-image discovery."
+  },
+  "sourceChangedDuringInspection": false
+}

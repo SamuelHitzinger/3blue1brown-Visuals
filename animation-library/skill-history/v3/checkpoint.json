@@ -1,0 +1,38 @@
+{
+  "version": "v3",
+  "afterCompletedLessons": 9,
+  "acceptedSeconds": 640,
+  "batchCompletedLessons": 3,
+  "batchAcceptedSeconds": 224,
+  "evidence": [
+    "../../reviews/batch-03-observations.json",
+    "../../reviews/batch-03-full-gates.json",
+    "../../batches/batch-03-production-observations.md"
+  ],
+  "changes": [
+    {
+      "id": "visible-relation",
+      "prediction": "Authors inspect finite geometry and the depicted comparison, so correct scalar values no longer substitute for defining-point incidence or visible causal opportunity.",
+      "regressionRisk": "Do not mandate stochastic simulation, mathematical axes or universal checks; preserve intended explanatory coverage and select only relevant relations."
+    },
+    {
+      "id": "enclosure-and-scaffold-clearance",
+      "prediction": "Own-token glyph containment and ending comparison roles enter interior review, catching outline and stale-stroke failures missed by external-object-only checks.",
+      "regressionRisk": "Preserve intentional boundary contacts, necessary construction strokes and adequate text size. Do not require identical layout across subjects."
+    },
+    {
+      "id": "discovery-provenance",
+      "prediction": "Distinguish parent-cued confirmation, independent author findings, production preflight and final gate in reported outcomes.",
+      "regressionRisk": "Keep receipt compact; avoid turning review records into unsupported generation-effectiveness metrics."
+    }
+  ],
+  "preserved": "Downloaded originals unchanged by verified SHA256. Prior versions, rejected candidates and evidence retained. Existing geometry-led continuity and causal-style rules unchanged.",
+  "validation": {
+    "syntax": "Both working skill directories pass quick_validate.py.",
+    "localLinks": "Markdown relative references resolve.",
+    "collectionIntegrity": "Parent confirmed all9 catalogue full-source hashes and accepted statuses, total640s within native duration roundoff; no collection MP4 files.",
+    "recognitionExercise": "Fresh fork-none reader viewed three preserved native images and appliedv3 to neutral handoff. Recognized missing negative secant incidence, obsolete merge connector ownership, and own-enclosure badge crowding; rejected label-only opportunity inference while allowing intentional exterior-leader boundary contact. Own-enclosure target was parent-cued. No new generation/render/playback; see ../../batches/v3-regression-response.json including supplemental_review. Parent independently read findings.",
+    "newSubjectForwardTest": "Batch4 released under exactv3 hashes after completed recognition check: attention-mixture, replication-direction, multiplicity-count. New proof/full outcomes pending."
+  },
+  "claimLimit": "No controlled improvement, lower defect rate, cost reduction or every-frame quality established. Recognition and prospective generation outcomes remain separate."
+}

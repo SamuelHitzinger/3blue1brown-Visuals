@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const dir=new URL('./',import.meta.url),src=await fs.readFile(new URL('scene.js',dir)),sha=createHash('sha256').update(src).digest('hex');
+await fs.mkdir(new URL('preflight-r0/',dir),{recursive:true});
+await fs.writeFile(new URL('preflight-r0/scene.js',dir),src);
+const build=await fs.readFile(new URL('build-full.mjs',dir),'utf8');
+await fs.writeFile(new URL('preflight-r0/build-full.mjs',dir),build);
+await fs.writeFile(new URL('preflight-r0/provenance.json',dir),JSON.stringify({sourceSha256:sha,discoveredBy:'original author',parentCue:false,stage:'first full-scene native preflight, before publication',issues:[{id:'escaped-tex',evidence:'First verifier run failed initial-conjugate-name: compiled actual "mathrm A^{-}" rather than TeX command. Generator ordinary string interpolation consumed backslashes and text commands generated control characters.',repair:'Double TeX backslashes inside generator quoted literal segments; generated scene retains String.raw TeX.'},{id:'amount-total-semantics',evidence:'Author preflight reasoning independently noticed n(HA)+n(A−)=20 is incomplete while1mmol is explicitly labeled being converted outside reservoirs.',repair:'Name conserved A-group material total, including in-transit slice, rather than settled-species sum.'}],visualImagesInspected:false},null,2));
+let fixed=build.replace(/'(`[^']*`)'/g,(_,v)=>"'"+v.replaceAll('\\','\\\\')+"'");
+fixed=fixed.replace('n(\\\\mathrm{HA})+n(\\\\mathrm A^-)=20\\\\ \\\\mathrm{mmol}','\\\\text{A-group total: }20\\\\ \\\\mathrm{mmol}');
+await fs.writeFile(new URL('build-full.mjs',dir),fixed);
+console.log('Preserved preflight source '+sha+'; repaired generator literal escaping and material-total label.');

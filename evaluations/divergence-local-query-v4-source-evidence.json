@@ -1,0 +1,337 @@
+{
+  "passed": true,
+  "leader_findings": [],
+  "baseline_probe_shapes": [
+    {
+      "expression": "c\\approx",
+      "prefix_shape_error": 1.1102230246251565e-16,
+      "zero_shape_error": 9.71445146547012e-17
+    },
+    {
+      "expression": "x\\ \\mathrm{pair}\\approx",
+      "prefix_shape_error": 2.220446049250313e-16,
+      "zero_shape_error": 1.5265566588595902e-16
+    },
+    {
+      "expression": "y\\!:\\ +1",
+      "prefix_shape_error": 2.220446049250313e-16,
+      "zero_shape_error": 1.8388068845354155e-16
+    },
+    {
+      "expression": "z\\!:\\ +1",
+      "prefix_shape_error": 2.220446049250313e-16,
+      "zero_shape_error": 2.1510571102112408e-16
+    },
+    {
+      "expression": "\\mathrm{net}/V\\approx",
+      "prefix_shape_error": 2.220446049250313e-16,
+      "zero_shape_error": 2.498001805406602e-16
+    }
+  ],
+  "scope": "Independent numerics and actual CPU Manim animation/updater meshes and measured label envelopes; no encoded visual verdict",
+  "hashes": {
+    "scene.py": "b0b9eb4e2ce70bcc0adfa8c07a23d03f7cf461880dd68420a126d2f329a51f4f",
+    "model.py": "ef99a043e2ee47c08677a5029a46c57d31dc03aa0a0bcabff92b3456c524c66f"
+  },
+  "numerical_samples": 1001,
+  "max_independent_total_error": 1.7763568394002505e-15,
+  "actual_updater_samples": [
+    {
+      "transition": [
+        -2,
+        -1
+      ],
+      "alpha": 0,
+      "c": -2.0,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -2.0,
+        -3.9999999999999982,
+        -1.9999999999999982
+      ]
+    },
+    {
+      "transition": [
+        -2,
+        -1
+      ],
+      "alpha": 0.1,
+      "c": -1.9885534204613025,
+      "arrow_mesh_error": 1.7763568394002505e-15,
+      "wire_mesh_error": 1.7763568394002505e-15,
+      "readouts": [
+        -1.9885534204613022,
+        -3.9771068409226036,
+        -1.9771068409226036
+      ]
+    },
+    {
+      "transition": [
+        -2,
+        -1
+      ],
+      "alpha": 0.25,
+      "c": -1.9298962834548918,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -1.9298962834548918,
+        -3.859792566909782,
+        -1.859792566909782
+      ]
+    },
+    {
+      "transition": [
+        -2,
+        -1
+      ],
+      "alpha": 0.5,
+      "c": -1.5,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -1.5,
+        -2.9999999999999996,
+        -0.9999999999999996
+      ]
+    },
+    {
+      "transition": [
+        -2,
+        -1
+      ],
+      "alpha": 0.75,
+      "c": -1.0701037165451082,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -1.0701037165451082,
+        -2.140207433090216,
+        -0.14020743309021588
+      ]
+    },
+    {
+      "transition": [
+        -2,
+        -1
+      ],
+      "alpha": 0.9,
+      "c": -1.0114465795386978,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -1.0114465795386978,
+        -2.022893159077395,
+        -0.022893159077395087
+      ]
+    },
+    {
+      "transition": [
+        -2,
+        -1
+      ],
+      "alpha": 1,
+      "c": -1,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -1.0,
+        -1.9999999999999996,
+        4.440892098500626e-16
+      ]
+    },
+    {
+      "transition": [
+        -1,
+        1
+      ],
+      "alpha": 0,
+      "c": -1.0,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -1.0,
+        -1.9999999999999996,
+        4.440892098500626e-16
+      ]
+    },
+    {
+      "transition": [
+        -1,
+        1
+      ],
+      "alpha": 0.1,
+      "c": -0.9771068409226047,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -0.9771068409226047,
+        -1.954213681845209,
+        0.04578631815479106
+      ]
+    },
+    {
+      "transition": [
+        -1,
+        1
+      ],
+      "alpha": 0.25,
+      "c": -0.8597925669097837,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -0.8597925669097837,
+        -1.719585133819567,
+        0.2804148661804331
+      ]
+    },
+    {
+      "transition": [
+        -1,
+        1
+      ],
+      "alpha": 0.5,
+      "c": 0.0,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    {
+      "transition": [
+        -1,
+        1
+      ],
+      "alpha": 0.75,
+      "c": 0.8597925669097839,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        0.8597925669097839,
+        1.7195851338195687,
+        3.7195851338195687
+      ]
+    },
+    {
+      "transition": [
+        -1,
+        1
+      ],
+      "alpha": 0.9,
+      "c": 0.9771068409226047,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        0.9771068409226047,
+        1.954213681845209,
+        3.954213681845209
+      ]
+    },
+    {
+      "transition": [
+        -1,
+        1
+      ],
+      "alpha": 1,
+      "c": 1,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        1.0,
+        1.9999999999999996,
+        3.9999999999999996
+      ]
+    }
+  ],
+  "h": 0.8,
+  "area": 0.64,
+  "volume": 0.512,
+  "common_arrow_scale": 0.4,
+  "final_bounds": [
+    [
+      0.6,
+      -0.4,
+      -0.4
+    ],
+    [
+      1.4,
+      0.4,
+      0.4
+    ]
+  ],
+  "duration": 26,
+  "expected_frames": 1560,
+  "measured_layout": {
+    "vertical_envelopes_clear": true,
+    "samples": 121,
+    "minimum_numeric_gap": 0.1599999999999997,
+    "maximum_zero_reference_baseline_error": 2.220446049250313e-16,
+    "minimum_transverse_gap": 0.3199999999999994,
+    "minimum_x_y_gap": 0.3199999999999994,
+    "minimum_arrow_tip_to_row_gap": 0.2262913654131098,
+    "minimum_caption_gap": 0.3346567860215397,
+    "minimum_vertical_row_gap": 0.12779744073275823,
+    "history_gaps": [
+      0.24634374149357963,
+      2.510720032725091
+    ]
+  },
+  "callouts": [
+    {
+      "axis": 1,
+      "sign": -1,
+      "endpoint": [
+        -2.0562900609672274,
+        -0.015575993470840143,
+        0.0
+      ],
+      "padding": 0.08,
+      "c_row_horizontal_gap": null,
+      "c_row_vertical_gap": null,
+      "leader_c_horizontal_gap": null
+    },
+    {
+      "axis": 1,
+      "sign": 1,
+      "endpoint": [
+        -4.378518449913513,
+        -0.20154762758952938,
+        0.0
+      ],
+      "padding": 0.08,
+      "c_row_horizontal_gap": null,
+      "c_row_vertical_gap": null,
+      "leader_c_horizontal_gap": null
+    },
+    {
+      "axis": 2,
+      "sign": -1,
+      "endpoint": [
+        -3.9729228533500365,
+        -1.4876266632291435,
+        0.0
+      ],
+      "padding": 0.08,
+      "c_row_horizontal_gap": -2.144571995206227,
+      "c_row_vertical_gap": 2.6046431785524047,
+      "leader_c_horizontal_gap": -1.2074168216889851
+    },
+    {
+      "axis": 2,
+      "sign": 1,
+      "endpoint": [
+        -1.3809029000134616,
+        1.285555027556444,
+        0.0
+      ],
+      "padding": 0.08,
+      "c_row_horizontal_gap": 1.4646031316475898,
+      "c_row_vertical_gap": -0.25940345484551286,
+      "leader_c_horizontal_gap": 0.24911175288896903
+    }
+  ]
+}

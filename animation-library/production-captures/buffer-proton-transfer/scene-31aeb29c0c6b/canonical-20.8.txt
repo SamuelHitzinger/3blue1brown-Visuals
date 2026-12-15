@@ -1,0 +1,20 @@
+Browser tab: 4, Title: "A proton transfer protects the buffer ratio · Animation library", URL: "http://127.0.0.1:5175/?topic=buffer-proton-transfer".
+1 AXWebArea A proton transfer protects the buffer ratio · Animation library, URL: 127.0.0.1:5175/?topic=buffer-proton-transfer
+	2 container A proton transfer protects the buffer ratio animation player
+		3 AXWebArea A proton transfer protects the buffer ratio · Animation library, URL: 127.0.0.1:5175/?topic=buffer-proton-transfer&embedded=1
+			4 container viewer
+				5 image Description: A proton transfer protects the buffer ratio, ID: canvas
+				6 container viewer-nav
+					7 link Description: Library, Value: 127.0.0.1:5175/
+					8 text A proton transfer protects the buffer ratio
+					9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/buffer-proton-transfer/candidates/scene-31aeb29c0c6b.js, ID: source-link
+					10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/buffer-proton-transfer/scene-review-request.json, ID: review-link
+				11 container
+					12 button Description: Play, ID: play
+					13 text Animation progress
+					14 slider (settable, float) Description: Animation progress, Value: 20.799999237060547, Details: 20.8, ID: scrubber
+					18 text 0:20 / 1:18
+					16 button Description: Fullscreen, ID: fullscreen
+				17 container Scene controls
+
+The focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 20.799999237060547, Details: 20.8, ID: scrubber

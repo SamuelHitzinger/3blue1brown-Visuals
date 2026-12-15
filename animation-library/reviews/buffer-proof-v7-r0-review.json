@@ -1,0 +1,51 @@
+{
+  "topic": "buffer-proton-transfer",
+  "candidate": "proof",
+  "sourceSha256": "7cbdbf074406136ff02a88593b5e7618f0e9d72198b07ff244fdb33d523d2eb5",
+  "duration": 7.8,
+  "skillVersion": "v7",
+  "reviewer": "/root",
+  "status": "independent review complete; author receipt pending",
+  "verdicts": {
+    "reasoning": "ready",
+    "visualReadability": "ready",
+    "referenceStyle": "ready",
+    "technicalDelivery": "ready"
+  },
+  "captureManifest": "../production-captures/buffer-proton-transfer/proof-7cbdbf074406/captures.json",
+  "imagesViewed": 12,
+  "canonicalTimes": [
+    0,
+    1,
+    1.95,
+    2.7,
+    3.3,
+    4,
+    4.5,
+    4.6,
+    5.8,
+    7.8
+  ],
+  "tallTimes": [
+    3.3,
+    7.8
+  ],
+  "reasoningEvidence": [
+    "Independent pre-author oracle HA+OH- to A-+H2O conserves A group,2H,1O,net charge-1. Same gold H transfers from A to O; original white H remains. A explicitly denotes unchanged acid group, not atom.",
+    "Species labels exit before transition and products enter after new bond complete. No stable free proton or elementary solvent mechanism asserted. Schematic/not-dynamics label limits teaching interpolation.",
+    "Full lesson must connect selected event to finite HA/A- reservoir,10/10 to9/11mmol after1mmolOH-, approximate pH shift log10(11/9) under stated assumptions, and finite capacity. Proof alone does not explain buffering."
+  ],
+  "visualEvidence": [
+    "Large native sphere/bond objects and same highlighted H carry inference. Follow-H thin leader follows same glyph. Local species labels identify respective molecular groups.",
+    "At1.95 old species labels fade;2.7/3.3/4 old bond weakens/new strengthens;4.5 completed geometry precedes labels;4.6 incoming labels;5.8/7.8 settled A- and water. No competing species labels.",
+    "Selected-event header and final conservation sentence supplement central geometric operation, not substituted slide/chart explanation. Fixed camera sufficient for explicitly coarse schematic.",
+    "All12 images personally viewed; tall samples retain aspect and label/model associations. Controls clear subjects."
+  ],
+  "technicalEvidence": [
+    "All12 JPEG SHA/dimensions/encoding checked; every AX immutable source link and saved exact slider time match manifest.",
+    "Complete source and937state verifier read. Executed report matches immutable source. Finite identities, clipped bond endpoints, labels and controls checked. Max surface error0.0000263145; min glyph gap15.9845px; stroke clearance5.5583px. Numerical evidence separate from perception.",
+    "Live endpoint7.8/Play observed; backwardseek2.7 resumed2.916 with screenshot then7.8/Play; backwardseek1/play/manualpause1.466/Play."
+  ],
+  "issues": [],
+  "limits": "Sparse native stills and sampled playback; no uninterrupted perceptual coverage or fullscreen API claim. Proof not a complete lesson. Independent verdict saved before author receipt read."
+}

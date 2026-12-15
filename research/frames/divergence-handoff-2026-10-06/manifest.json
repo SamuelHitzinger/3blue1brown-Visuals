@@ -1,0 +1,63 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=rB83DpBJQsE",
+  "purpose": "Inspect local-query to conditional fluid-meaning handoff",
+  "method": "Paused browser screenshots at five-second intervals; no continuous playback or audio review",
+  "frames": [
+    {
+      "paused": true,
+      "rect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 251.297394,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-251-297.png",
+      "sha256": "4370d44cb3d0537946d806aa3eab8ae128e5b9c8fc4c42aaa071c0002e646271"
+    },
+    {
+      "paused": true,
+      "rect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 256.297394,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-256-297.png",
+      "sha256": "4fba5f19427b34b212ae6cf4362ef557b05d23564e316cc3db45aabccdf9f02d"
+    },
+    {
+      "paused": true,
+      "rect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 261.297394,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-261-297.png",
+      "sha256": "11a3a168eec210a3969d19b88a260424a0cfd04f58e280e6362750a6dfe13a8f"
+    },
+    {
+      "paused": true,
+      "rect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 266.297394,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-266-297.png",
+      "sha256": "65d968cbf1d0df7dcd1276f5b098fe333fa652af920ae16992150bbb5b9e0c5c"
+    }
+  ]
+}

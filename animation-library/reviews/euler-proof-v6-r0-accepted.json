@@ -1,0 +1,22 @@
+{
+  "topic": "euler-step-error",
+  "candidate": "proof",
+  "sourceSha256": "e205e85b8ddb3902ac9cee349913165a3c4d05e19845fa22a29c0f5094f2c939",
+  "duration": 8,
+  "status": "accepted for full expansion",
+  "reviewer": "/root",
+  "review": "euler-proof-v6-r0-review.json",
+  "verdicts": {
+    "reasoning": "ready",
+    "visualReadability": "ready",
+    "referenceStyle": "ready",
+    "technicalDelivery": "ready"
+  },
+  "authorInspection": "../topics/euler-step-error/candidates/proof-e205e85b8ddb-author-inspection.json",
+  "authorInspectionSha256": "4d0eb0c7a506df296cac003fe3c2de8d957685a08a7ea49a31f9f0f3cccfb4ae",
+  "authorNarrativeSha256": "1b1f8741fc28641b08651801f323cd1a9090b6c669416994e710ab0d0373a566",
+  "authorReceiptCheck": "Complete narrative read after independent review saved. All ten viewed image/AX hashes and manifest verified. Normalized real filesystem paths verified after metadata cleanup; source and image bytes unchanged.",
+  "remainingMaterialIssues": [],
+  "scope": "Representative proof only. Author may expand full lesson; does not count toward three-full-animation checkpoint. Full must establish initial slope rule and distinguish accumulated endpoint error from local truncation error.",
+  "correctionProvenance": "One author native preflight slope-label collision repaired before initial published freeze; no published visual correction. Receipt path cleanup is metadata-only, not animation revision."
+}

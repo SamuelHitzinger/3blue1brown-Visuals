@@ -1,0 +1,20 @@
+Browser tab: 6, Title: "A rectified branch bends the boundary · Animation library", URL: "http://127.0.0.1:5175/?topic=relu-boundary&mode=proof".
+1 AXWebArea A rectified branch bends the boundary · Animation library, URL: 127.0.0.1:5175/?topic=relu-boundary&mode=proof
+	2 container A rectified branch bends the boundary animation player
+		3 AXWebArea A rectified branch bends the boundary · Animation library, URL: 127.0.0.1:5175/?topic=relu-boundary&mode=proof&embedded=1
+			4 container viewer
+				5 image Description: A rectified branch bends the boundary, ID: canvas
+				6 container viewer-nav
+					7 link Description: Library, Value: 127.0.0.1:5175/
+					8 text A rectified branch bends the boundary · motion proof
+					9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/relu-boundary/candidates/proof-086ae225e18a.js, ID: source-link
+					10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/relu-boundary/proof-review-request.json, ID: review-link
+				11 container
+					12 button Description: Play, ID: play
+					13 text Animation progress
+					14 slider (settable, float) Description: Animation progress, Value: 3.200000047683716, Details: 3.2, ID: scrubber
+					18 text 0:03 / 0:07
+					16 button Description: Fullscreen, ID: fullscreen
+				17 container Scene controls
+
+The focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 3.200000047683716, Details: 3.2, ID: scrubber

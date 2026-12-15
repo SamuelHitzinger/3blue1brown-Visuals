@@ -1,0 +1,98 @@
+{
+  "topic": "angular-momentum-radius",
+  "reviewer": "/root",
+  "basis": "Independent analytic calculations from declared full-plan model, before frozen full candidate review.",
+  "parameters": {
+    "massEachKg": 1,
+    "initialRadiusM": 2,
+    "initialAngularRateRadPerS": 0.22,
+    "totalAngularMomentum": 1.76
+  },
+  "fixedInitial": {
+    "thetaStart": -1.08,
+    "thetaAfter1s": -0.8600000000000001,
+    "thetaAfter4s": -0.20000000000000007,
+    "arcRadiusM": 2,
+    "oneSecondArclengthM": 0.44
+  },
+  "contraction": {
+    "radiusLaw": "r=2-u/4 for0<=u<=4 physicalseconds",
+    "angularRate": "L/(2*m*r^2)",
+    "phaseLaw": "theta=-.2 + L/(2*m*.25)*(1/r-1/2)",
+    "points": [
+      {
+        "contractionPhysicalSeconds": 0,
+        "radius": 2.0,
+        "theta": -0.2,
+        "omega": 0.22,
+        "tangentialMomentum": 0.44,
+        "oneMassProduct": 0.88
+      },
+      {
+        "contractionPhysicalSeconds": 1,
+        "radius": 1.75,
+        "theta": 0.051428571428571324,
+        "omega": 0.2873469387755102,
+        "tangentialMomentum": 0.5028571428571429,
+        "oneMassProduct": 0.8800000000000001
+      },
+      {
+        "contractionPhysicalSeconds": 2,
+        "radius": 1.5,
+        "theta": 0.38666666666666655,
+        "omega": 0.39111111111111113,
+        "tangentialMomentum": 0.5866666666666667,
+        "oneMassProduct": 0.88
+      },
+      {
+        "contractionPhysicalSeconds": 3,
+        "radius": 1.25,
+        "theta": 0.8560000000000003,
+        "omega": 0.5632,
+        "tangentialMomentum": 0.704,
+        "oneMassProduct": 0.8799999999999999
+      },
+      {
+        "contractionPhysicalSeconds": 4,
+        "radius": 1.0,
+        "theta": 1.56,
+        "omega": 0.88,
+        "tangentialMomentum": 0.88,
+        "oneMassProduct": 0.88
+      }
+    ]
+  },
+  "finalOneSecond": {
+    "radiusM": 1,
+    "thetaStart": 1.56,
+    "thetaEnd": 2.44,
+    "angleRadians": 0.88,
+    "arclengthM": 0.88,
+    "arcMidpointTheta": 2.0,
+    "halfArclengthM": 0.44
+  },
+  "comparisonCopy": {
+    "operation": "Rigid rotation about same fixed axis",
+    "rotationRadians": 2.64,
+    "radiusM": 2,
+    "thetaStart": 1.56,
+    "thetaEnd": 1.78,
+    "arclengthM": 0.44,
+    "angleRadians": 0.22,
+    "preserved": "Actual path radius,length,angle; no chord/tangent approximation."
+  },
+  "twoFactors": {
+    "speedRatio": 2,
+    "radiusRatio": 0.5,
+    "angularRateRatio": 4,
+    "relation": "omega=v_t/r. Twice arc traveled in equalphysicaltime and half radius produce4x angle."
+  },
+  "energyLimits": "Tangential kinetic energy of pair rises from.1936J to.7744J. Radial kinetic energy during contraction is separate; inward work may change totalenergy. No claim full mechanical energy conserved.",
+  "reviewTargets": [
+    "Physical clock and integrated phase must agree; video seconds may map differently only through explicit physicaltime display/freeze.",
+    "Frozen holding cues must agree with actual motion stop.",
+    "Early recorded arc and rotated copy must not be mistaken for current trajectory.",
+    "Final finite arcs must really have specifiedradius/angle, not straight vectors carrying arc-length numbers.",
+    "Initial mass identities and axis persist through explanatory copies."
+  ]
+}

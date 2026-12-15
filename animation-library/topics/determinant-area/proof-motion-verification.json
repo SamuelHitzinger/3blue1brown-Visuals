@@ -1,0 +1,24 @@
+{
+  "source_sha256": "cc98194d2d6662d9d08766e0154456944ff4b45f4f09b85740d2ed8c7baf49ff",
+  "sampleRateHz": 120,
+  "geometry": "native morphOutline, not idealized author points",
+  "metrics": {
+    "maxMapError": 2.2737367544323206e-13,
+    "maxTileAreaError": 4.3021142204224816e-16,
+    "maxAreaError": 4.440892098500626e-16,
+    "maxSliceWidthError": 4.440892098500626e-16,
+    "maxSliceIncidenceError": 1.103058955909832e-13,
+    "maxTilingIncidenceError": 0,
+    "maxBasisVertexError": 0
+  },
+  "inputIdentityChecks": true,
+  "imageIdentityChecks": true,
+  "visibleRelations": [
+    "each drawn horizontal slice terminates on both boundary edges and retains unit width",
+    "all sixteen image tiles cover the same figure without gaps; shared edges retain exact incidence",
+    "basis arrow tips equal their identified vertex positions",
+    "selected-slice dots equal the slice endpoints; local length glyph follows its midpoint",
+    "common height bracket spans both figures vertical extrema; it is not attached to the oblique basis",
+    "every image interior point uses the same current s as matrix readout, all input objects immutable"
+  ]
+}

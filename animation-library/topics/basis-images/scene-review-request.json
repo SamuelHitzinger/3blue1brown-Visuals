@@ -1,0 +1,52 @@
+{
+  "topic": "basis-images",
+  "candidate": "scene",
+  "skillVersion": "v0",
+  "sourceSha256": "9761937fbd7518ae63edd07d6d78517fafe9a51943480b10e5b150bc85627617",
+  "url": "http://127.0.0.1:5175/?topic=basis-images",
+  "duration": 68,
+  "independentReviewer": "/root",
+  "status": "awaiting live review",
+  "intervals": [
+    {
+      "end": 9.5,
+      "purpose": "Copy first basis unit",
+      "start": 8
+    },
+    {
+      "end": 20,
+      "purpose": "Bring copied second component to origin",
+      "start": 18
+    },
+    {
+      "end": 27,
+      "purpose": "Shear second basis image",
+      "start": 24
+    },
+    {
+      "end": 35,
+      "purpose": "Assemble matrix from basis images",
+      "start": 30
+    },
+    {
+      "end": 36.5,
+      "purpose": "Preserve coefficient two",
+      "start": 35
+    },
+    {
+      "end": 42,
+      "purpose": "Head-to-tail translated image",
+      "start": 39
+    },
+    {
+      "end": 55,
+      "purpose": "Result and earned general rule",
+      "start": 43
+    },
+    {
+      "end": 68,
+      "purpose": "Retained geometric result and reading hold",
+      "start": 55
+    }
+  ]
+}

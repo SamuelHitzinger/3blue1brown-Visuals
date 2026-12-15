@@ -1,0 +1,52 @@
+{
+  "topic": "dynamic-equilibrium",
+  "candidate": "scene",
+  "sourceSha256": "0ddad06153e737e087c0319f9b4480349bb799dc968eb0264a1b0088f8193d45",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\dynamic-equilibrium\\candidates\\scene-0ddad06153e7.js",
+  "skillVersion": "v4",
+  "skillHashes": {
+    "ani1": "ba686fc9b372523a3634f26d726b970be263c93d2f219140ccb777c3660a260b",
+    "orch1": "66bb863a90161430720e9af257148c3d2978fa3a96803187418dfa6e16c4db1e"
+  },
+  "nativeDuration": 72,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 16,
+      "stateSha256": "b4bda75b66b3e8a7fab7df483237cb8d78f11dd87e080b06cd67e3feb9249b48"
+    },
+    {
+      "time": 0.25,
+      "objects": 16,
+      "stateSha256": "9abb1c2d8ab771aea381147b7639bf851f3e5275af2c8ba6a470497d00916498"
+    },
+    {
+      "time": 18,
+      "objects": 47,
+      "stateSha256": "a50b5dec275637ecb83da0823a73cd859ea937f535c3ab6404a3eccdf6706dd3"
+    },
+    {
+      "time": 36,
+      "objects": 78,
+      "stateSha256": "f2452abb9a240dc423c22722a7481dd1ed8c5624f4af9d86f0e33060e0092480"
+    },
+    {
+      "time": 54,
+      "objects": 74,
+      "stateSha256": "1fc28ac9868036e562a079c7f4c1ab52a835981973aab301465e96f664ca54a3"
+    },
+    {
+      "time": 72,
+      "objects": 74,
+      "stateSha256": "1d5645e0167bba7e14b7521a6ba2c5d9bfa8f95d790149a7401876646ad8d831"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

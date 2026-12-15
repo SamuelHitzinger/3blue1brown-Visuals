@@ -1,0 +1,29 @@
+{
+  "mode": "silent live native canvas",
+  "proofDuration": 8,
+  "proof": [
+    {"from":0,"to":0.8,"action":"Hold partially overlapping contributions; fixed material x=0.8"},
+    {"from":0.8,"to":1.6,"action":"Translate orange ordinate copy head-to-tail onto teal tip"},
+    {"from":1.6,"to":2,"action":"Read local vertical sum"},
+    {"from":2,"to":3.2,"action":"Advance packet centers d=-0.55 to d=0"},
+    {"from":3.2,"to":4.4,"action":"Hold exact cancellation with opposing arrows retained"},
+    {"from":4.4,"to":6.4,"action":"Advance d=0 to d=1.8; packets pass and reappear"},
+    {"from":6.4,"to":8,"action":"Hold departure and resultant endpoint"}
+  ],
+  "fullDuration":68,
+  "physicalTimeFrozenQualifier":{"text":"physical time frozen","visibleIntervals":[[0,6],[14,33],[43,49],[61,68]],"clearedDuringPropagation":[[6,14],[33,43],[49,61]]},
+  "fullExpansionStatus":"native candidate prepared after accepted proof; independent full live review pending",
+  "full": [
+    {"from":0,"to":6,"action":"One medium with separated pulses; identify fixed material x before movement"},
+    {"from":6,"to":14,"action":"Translate positive packet right and negative packet left; d=-2.6 to -0.55"},
+    {"from":14,"to":18,"action":"Expose signed component ordinates and retain faint white resultant"},
+    {"from":18,"to":20,"action":"Translate orange ordinate copy head-to-tail; retain original"},
+    {"from":20,"to":25,"action":"Hold sum endpoint, then attach local y1+y2 algebra"},
+    {"from":25,"to":29,"action":"Repeat actual head-to-tail addition at fixed x=-1.8,-0.8,1.8"},
+    {"from":29,"to":33,"action":"Brighten continuous white curve through all computed endpoints; hold"},
+    {"from":33,"to":43,"action":"Continue all four pointwise constructions into exact overlap"},
+    {"from":43,"to":49,"action":"Hold exact zero resultant, with both contributions and component arrows retained"},
+    {"from":49,"to":61,"action":"Continue opposite translations to d=1.8; packets pass and reappear"},
+    {"from":61,"to":68,"action":"Settled hold of same earned construction and separated signs"}
+  ]
+}

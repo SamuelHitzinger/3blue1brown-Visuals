@@ -1,0 +1,37 @@
+{
+  "scene": "s02",
+  "duration": 40,
+  "author_scope": "Only s02.js and s02-contract.json",
+  "dependency": {
+    "predecessor": "s01",
+    "generated_source_sha256": "74a2a6149b19c30121f43a39ba2184f4d430d3f886cd6d2adaad335822dc57df",
+    "actual_endpoint_image_viewed": "output/methanol-astra/scenes/s01/endpoint.png",
+    "actual_endpoint_state_read": "output/methanol-astra/scenes/s01/endpoint-state.json",
+    "reconstruction": "Compile accepted s01 prefix first; provide its evaluated persistent endpoint to s02."
+  },
+  "entry": "Exact accepted s01 endpoint; first .3 seconds hold. No inherited atom, bond, camera, or annotation changes at t=0.",
+  "cues": [
+    {"time": [0, 5], "action": "Keep entry, fade s01 annotations, bring intact molecules into close contact and separate; hold Contact alone is not enough and Methanol vapor + oxygen."},
+    {"time": [5, 7], "action": "Rigidly translate all five molecules into lower shared world, preserving atom sizes, geometry, all 18 atoms and paired O2 rods."},
+    {"time": [7, 12], "action": "Reveal a qualitative schematic barrier and track an amber energy token partway uphill and back; hold Insufficient energy."},
+    {"time": [12, 19], "action": "Attach an upward ignition-energy arrow to the starting state; same amber marker traverses barrier and reaches far side; hold two seconds."},
+    {"time": [19, 32], "action": "Fade energy construction; progressively connect CH3OH, CH2O, HCO radical, CO, CO2. Show planar formaldehyde C=O with two C-H, linear CO with triple rods and linear CO2 with double rods as small 3D explanatory reference models beside local formulas. Selected carbon intermediates and Radical partners and many steps omitted qualify the network throughout."},
+    {"time": [32, 38], "action": "Fade pathway and restore unchanged full reactant inventory, paired oxygen rods, camera and four inherited visible labels."},
+    {"time": [38, 40], "action": "Settled inherited inventory hold for next-scene accounting."}
+  ],
+  "scientific_limits": [
+    "Barrier is qualitative, without numerical magnitude, and is not asserted to be the single overall elementary reaction barrier.",
+    "Energy token is a diagram marker, not an atom or molecular dynamics trajectory.",
+    "Selected carbon species show a high-level oxidation progression; arrows are not complete, balanced elementary reactions or the unique mechanism.",
+    "s02-model-prefixed spheres are separate explanatory molecular reference copies, not additional atoms in the main reacting inventory. Their disappearance removes a reference model, not inventory atoms.",
+    "No atom is destroyed or reassigned in this scene; main molecular inventory remains continuously visible with unchanged connectivity."
+  ],
+  "exit": {
+    "layout": "Exact runtime reactants() positions; all18 atom and symbol opacities1; all16 bond opacities1.",
+    "bond_geometry": "r-bond-0..9 radius.075; r-bond-10..12 y-offset-.075/radius.045; r-double-10..12 y-offset+.075/radius.045.",
+    "camera": {"target": [0, 0, 0], "height": 10.8, "distance": 26, "yaw": 0.12, "pitch": 0.12, "perspective": 1},
+    "visible_annotations": ["s01-fuel-count", "s01-oxygen-count", "s01-air", "s01-nitrogen-omitted"],
+    "hidden_annotations": "All s02-prefixed objects and inherited s01 close-up annotations.",
+    "handoff": "Same full s01 inventory is ready for s03; no chemical connectivity changes have occurred."
+  }
+}

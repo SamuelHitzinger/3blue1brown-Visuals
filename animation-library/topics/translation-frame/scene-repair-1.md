@@ -1,0 +1,7 @@
+# Full-scene correction1 — anticodon endpoint grouping
+
+Trigger: author actual25-image inspection of05b39aee found adjacent polarity labels visually combining into5′3′ in both cycles. Parent confirmed after the author cue. One author-triggered full corrective cycle. Original source, native report/verifier/request, executed states and author receipt preserved inscene-r0-05b39aee676a/; orchestrator also archived the immutable candidate receipt incandidates/. Prior proof/preflight evidence preserved separately.
+
+Narrow change: the shared tRNA helper puts3′/5′ labels above and just outside their own anticodon-arm endpoints (x±52,y430 instead ofx±67,y470). No base, molecular geometry, color, linkage, label text, sequence, identity or timing changes. The own90px arm now provides a spatial grouping cue; neighboring labels have substantially more occupied white space. Both endpoint directions remain visible and antiparallel to the mRNA.
+
+Verification: full native domain/occupied glyph/stroke/circle/control audit at120Hz plus exact critical boundaries. Separate repair audit compares8,401 native states with archived05b39aee, allowing only the six intended label positions. It also measures own-versus-competing endpoint proximity and requires over30px occupied separation between visible polarity glyph groups; merely avoiding overlap is not sufficient. Fresh current-source canonical/tall arrival, paired, transfer, translocation and context images still required for rendered association review.

@@ -1,0 +1,272 @@
+{
+  "topic": "convolution-overlap",
+  "sourceSha256": "5c4d1b20de42696f53fc443b877ef851b64b5e7f22fc910617b1b47b87fd5c2e",
+  "operator": "/root",
+  "modality": "Native live slider-seek PNGs; parent capture assistance, not author inspection or independent acceptance",
+  "captures": [
+    {
+      "requestedTime": 0.8,
+      "path": "0.800-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 0.800000011920929, Details: 0.8, ID: scrubber\n\t\t\t\t\t18 text 0:00 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 0.800000011920929, Details: 0.8, ID: scrubber",
+      "sha256": "9253a686153f1c05f78ab40cbb9819bea13b361930b46fbc62d15449c207c59d",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 0.8
+    },
+    {
+      "requestedTime": 7.5,
+      "path": "7.500-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 7.5, ID: scrubber\n\t\t\t\t\t18 text 0:07 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 7.5, ID: scrubber",
+      "sha256": "5b6e5e19ee613c44c3b35f31fe8c4d0014b8973eaefa68a949221880e8c87505",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 7.5
+    },
+    {
+      "requestedTime": 9,
+      "path": "9.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 9, ID: scrubber\n\t\t\t\t\t18 text 0:09 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 9, ID: scrubber",
+      "sha256": "566e76eee37c282f538899ded3f342d2fb4eb938a5560aca8ef41459c6313da4",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 9.0
+    },
+    {
+      "requestedTime": 13,
+      "path": "13.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 13, ID: scrubber\n\t\t\t\t\t18 text 0:13 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 13, ID: scrubber",
+      "sha256": "c468512b30cee16bbcffb1858d52957603bc32e0cbd7002ecaba6f3ed959182b",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 13.0
+    },
+    {
+      "requestedTime": 14,
+      "path": "14.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 14, ID: scrubber\n\t\t\t\t\t18 text 0:14 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 14, ID: scrubber",
+      "sha256": "bd9e6a99ab7ecf44c0b0b7a83a07b9a3a5617d6642f480b50132dacab61bbbab",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 14.0
+    },
+    {
+      "requestedTime": 15,
+      "path": "15.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 15, ID: scrubber\n\t\t\t\t\t18 text 0:15 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 15, ID: scrubber",
+      "sha256": "f2e665da5a96291e1937dc51964ce3ae0827b30a4d028264dc2007c795362245",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 15.0
+    },
+    {
+      "requestedTime": 16,
+      "path": "16.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 16, ID: scrubber\n\t\t\t\t\t18 text 0:16 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 16, ID: scrubber",
+      "sha256": "bcf051b1b8cb065b4b8c94b4612d716fee62e703d3c4b3c45b6f96a76aaf5916",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 16.0
+    },
+    {
+      "requestedTime": 20.5,
+      "path": "20.500-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 20.5, ID: scrubber\n\t\t\t\t\t18 text 0:20 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 20.5, ID: scrubber",
+      "sha256": "8e3ceff04180a9e8583d2ed8f1b5050ab2a9443c33e03ac447184ee822683b64",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 20.5
+    },
+    {
+      "requestedTime": 23,
+      "path": "23.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 23, ID: scrubber\n\t\t\t\t\t18 text 0:23 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 23, ID: scrubber",
+      "sha256": "669c7f16804403ff2653e6ed0a8e110b895ca3bbe55310fed99d90568f3d20e8",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 23.0
+    },
+    {
+      "requestedTime": 28,
+      "path": "28.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 28, ID: scrubber\n\t\t\t\t\t18 text 0:28 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 28, ID: scrubber",
+      "sha256": "29056a565dffe5714401e8a7637ac91247b37c943de8fe9f72bf8d93c6d16f73",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 28.0
+    },
+    {
+      "requestedTime": 35,
+      "path": "35.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 35, ID: scrubber\n\t\t\t\t\t18 text 0:35 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 35, ID: scrubber",
+      "sha256": "ba7807fec7ebb78565e9a10643c02d936ebeeba20978ff67bd452321799486ff",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 35.0
+    },
+    {
+      "requestedTime": 37.5,
+      "path": "37.500-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 37.5, ID: scrubber\n\t\t\t\t\t18 text 0:37 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 37.5, ID: scrubber",
+      "sha256": "7f785a90bbaa232e64aed5be1585f74d0ae60e29a02f1dc6c07e1616b692deaf",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 37.5
+    },
+    {
+      "requestedTime": 43.517,
+      "path": "43.517-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 43.516998291015625, Details: 43.517, ID: scrubber\n\t\t\t\t\t18 text 0:43 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 43.516998291015625, Details: 43.517, ID: scrubber",
+      "sha256": "387e72e1939ba5750c5c1b0b251020b26cf7e61927a49e7ff475d3ed7b8cdfeb",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 43.517
+    },
+    {
+      "requestedTime": 44,
+      "path": "44.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 44, ID: scrubber\n\t\t\t\t\t18 text 0:44 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 44, ID: scrubber",
+      "sha256": "66208b0df55992a8cf4cf8632abb5cc9b8522512747052e0f4f7aaf366174e25",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 44.0
+    },
+    {
+      "requestedTime": 49.2,
+      "path": "49.200-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 49.20000076293945, Details: 49.2, ID: scrubber\n\t\t\t\t\t18 text 0:49 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 49.20000076293945, Details: 49.2, ID: scrubber",
+      "sha256": "2b236fef7a0c9dc0a3f8265cd80676fea86889cfa9820436c61628d118943918",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 49.2
+    },
+    {
+      "requestedTime": 49.7,
+      "path": "49.700-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 49.70000076293945, Details: 49.7, ID: scrubber\n\t\t\t\t\t18 text 0:49 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 49.70000076293945, Details: 49.7, ID: scrubber",
+      "sha256": "8370a929ffbd13875965af38b819d50fc5416ca469caa0bc80c27f3963dcd279",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 49.7
+    },
+    {
+      "requestedTime": 50,
+      "path": "50.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 50, ID: scrubber\n\t\t\t\t\t18 text 0:50 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 50, ID: scrubber",
+      "sha256": "91e84d5fd63c5b1e37907cbcf10a0b977318db322d54fd6dc5d6d1cf61f2efcf",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 50.0
+    },
+    {
+      "requestedTime": 52.5,
+      "path": "52.500-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 52.5, ID: scrubber\n\t\t\t\t\t18 text 0:52 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 52.5, ID: scrubber",
+      "sha256": "37da129e6da47217be33f9c87075cd794c011f88d459587db2e3dda3d959c48c",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 52.5
+    },
+    {
+      "requestedTime": 57,
+      "path": "57.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 57, ID: scrubber\n\t\t\t\t\t18 text 0:57 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 57, ID: scrubber",
+      "sha256": "cb2a38e41cb445e87d63c7df115f8ccb4355a74731da37ef69339547a7e05b0b",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 57.0
+    },
+    {
+      "requestedTime": 61,
+      "path": "61.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 61, ID: scrubber\n\t\t\t\t\t18 text 1:01 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 61, ID: scrubber",
+      "sha256": "fed706b3088f8b2da319b1db2259a9f48410ab93d58a26da9cf594c1a0192fe1",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 61.0
+    },
+    {
+      "requestedTime": 66,
+      "path": "66.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 66, ID: scrubber\n\t\t\t\t\t18 text 1:06 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 66, ID: scrubber",
+      "sha256": "06b9b9cd21ef1a2d6e11ed091a6f96260d6c40a6bbf282fe4a515e1533bddb6d",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 66.0
+    },
+    {
+      "requestedTime": 69,
+      "path": "69.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 69, ID: scrubber\n\t\t\t\t\t18 text 1:09 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 69, ID: scrubber",
+      "sha256": "24f708c60bf9839af2bc313a8cd8070fc7c17e9189643af5948e7a33ce40fd42",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 69.0
+    },
+    {
+      "requestedTime": 75.999,
+      "path": "75.999-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 75.9990005493164, Details: 75.999, ID: scrubber\n\t\t\t\t\t18 text 1:15 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 75.9990005493164, Details: 75.999, ID: scrubber",
+      "sha256": "dcbbe3133bb217e02c9e3cd534ad16fed7c6ab62c4854a2a28c1b6526947a5f4",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 75.999
+    },
+    {
+      "requestedTime": 75.999,
+      "path": "75.999-1530x1039.png",
+      "ax": "Browser tab: 4, Title: \"An overlap becomes an output \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=convolution-overlap&t=75.999\".\n1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&t=75.999\n\t2 container An overlap becomes an output animation player\n\t\t3 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&t=75.999&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: An overlap becomes an output, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text An overlap becomes an output\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 75.9990005493164, Details: 75.999, ID: scrubber\n\t\t\t\t\t18 text 1:15 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 1 AXWebArea An overlap becomes an output \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=convolution-overlap&t=75.999",
+      "sha256": "068da2d75d9a097b3191b70144c623efead14721ea51f424fdd876ce5da1a354",
+      "actualViewport": [
+        1530,
+        1039
+      ],
+      "observedSliderTime": 75.999
+    }
+  ]
+}

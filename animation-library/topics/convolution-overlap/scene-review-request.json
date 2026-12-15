@@ -1,0 +1,77 @@
+{
+  "source": "scene.js",
+  "source_sha256": "5c4d1b20de42696f53fc443b877ef851b64b5e7f22fc910617b1b47b87fd5c2e",
+  "duration": 75.99999999999986,
+  "status": "awaiting live review",
+  "setup": [
+    0.8,
+    9
+  ],
+  "hardestInterior": [
+    7.5,
+    13,
+    14,
+    15,
+    16,
+    20.5,
+    23,
+    28,
+    35,
+    37.5,
+    43.516666666666666,
+    44,
+    49.2,
+    49.7,
+    50,
+    52.5,
+    57,
+    61,
+    66,
+    69
+  ],
+  "result": [
+    75.999
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "closestGlyphApproach": {
+    "time": 44,
+    "a": "output-area-lhs",
+    "b": "output-area-relation",
+    "distance": 10.886399999999924
+  },
+  "closestGlyphStrokeApproach": {
+    "time": 43.516666666666666,
+    "label": "height-value-1",
+    "stroke": "output-ordinate",
+    "distance": 5.6119303703308105
+  },
+  "visibleRelations": [
+    "f support stays0..3",
+    "original h reference and u0.5 tag remain through reflection",
+    "same tag is always one quarter of directed kernel top edge from u0 endpoint",
+    "reflection sends tagged tau0.5 to−0.5 and reverses endpoint order",
+    "translation keeps tau=x−0.5 and kernel support[x−2,x]",
+    "current product rectangle is exact support intersection at height1",
+    "product width and current area equality agree",
+    "initial copied width keeps length40px and becomes true ordinate",
+    "sample lies on retained output trace; ordinate endpoint and feed endpoint coincide",
+    "whole-real-line integral binds tau, x remains output parameter",
+    "zero-role area/feed guides removed at finalzero"
+  ],
+  "request": "Source-bound native PNGs with controls; include reflected/translated tagged point, whole expressions, sequential area→integral notation and exact support/area/output relation. Author must inspect every supplied current-source image before independent full gate.",
+  "topic": "convolution-overlap",
+  "candidate": "scene",
+  "skillVersion": "v4",
+  "sourceSha256": "5c4d1b20de42696f53fc443b877ef851b64b5e7f22fc910617b1b47b87fd5c2e",
+  "url": "http://127.0.0.1:5175/?topic=convolution-overlap",
+  "independentReviewer": "/root"
+}

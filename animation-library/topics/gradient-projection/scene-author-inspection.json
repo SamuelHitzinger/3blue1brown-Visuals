@@ -1,0 +1,150 @@
+{
+  "source_sha256": "36ce19748504a910f2cbb8a163570273c4c13c7b9568e62ee6ab6edb85a12a7a",
+  "modality": "native player screenshots after direct URL seek; no playback inspected",
+  "inspectionTool": "tools.view_image",
+  "imagesActuallyViewed": 9,
+  "captures": [
+    {
+      "requestedTime": 0,
+      "actualSliderTime": 0,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t0.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 24.62,
+      "actualSliderTime": 24.62,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t24.62-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 27,
+      "actualSliderTime": 27,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t27.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 30,
+      "actualSliderTime": 30,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t30.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 32,
+      "actualSliderTime": 32,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t32.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 35.5,
+      "actualSliderTime": 35.5,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t35.50-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 38,
+      "actualSliderTime": 38,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t38.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 78,
+      "actualSliderTime": 78,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t78.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 78,
+      "actualSliderTime": 78,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-36ce19748504/t78.00-1530x1039.jpg",
+      "viewport": [
+        1530,
+        1039
+      ]
+    }
+  ],
+  "status": "ready for independent parent full live gate; sampled repair verified",
+  "materialIssues": [],
+  "findings": [
+    {
+      "time": 0,
+      "finding": "Positive-h setup retains actual blue sample on the white secant; fixed domain point, unit direction, field expression, and sample labels are readable."
+    },
+    {
+      "time": 24.62,
+      "finding": "Explicit h>0 to h<0 transition displays without quotient or h numerical readout. No claim that the quotient is defined at zero."
+    },
+    {
+      "time": 27,
+      "finding": "At h=-0.400, the repaired white secant visibly reaches the blue defining sample below/left of the origin, passes through the fixed white origin, and continues to its positive unit-run endpoint. Previous gap is resolved."
+    },
+    {
+      "time": 30,
+      "finding": "At h=-0.275, the white secant again includes the blue sample and origin; no new label or stroke collision visible."
+    },
+    {
+      "times": [
+        32,
+        35.5
+      ],
+      "finding": "Negative sample approaches the origin while remaining visibly associated with the secant; displayed h and quotient remain readable."
+    },
+    {
+      "time": 38,
+      "finding": "Local linear model and its unit-run rise are clearly named; 3.16 matches the established limiting rate."
+    },
+    {
+      "time": 78,
+      "viewports": [
+        [
+          1280,
+          720
+        ],
+        [
+          1530,
+          1039
+        ]
+      ],
+      "finding": "Final tangent projection remains collapsed to the fixed point; both signed rate values read zero. The blue actual quadratic section and finite rise remain distinct, with correct 6/5 h squared expression. Controls and whole-stage fit remain clear."
+    }
+  ],
+  "limits": [
+    "Native direct-seek stills only; no continuous playback inspected",
+    "No independent full-scene acceptance claimed",
+    "Current repair witness covers listed nine states; old-source stills are not silently transferred",
+    "No real fullscreen interaction tested by author"
+  ],
+  "priorReceipt": "scene-author-inspection-12f599f800de.json"
+}

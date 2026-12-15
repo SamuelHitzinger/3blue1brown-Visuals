@@ -1,0 +1,52 @@
+{
+  "topic": "determinant-area",
+  "candidate": "proof",
+  "sourceSha256": "cc98194d2d6662d9d08766e0154456944ff4b45f4f09b85740d2ed8c7baf49ff",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\determinant-area\\candidates\\proof-cc98194d2d66.js",
+  "skillVersion": "v4",
+  "skillHashes": {
+    "ani1": "ba686fc9b372523a3634f26d726b970be263c93d2f219140ccb777c3660a260b",
+    "orch1": "66bb863a90161430720e9af257148c3d2978fa3a96803187418dfa6e16c4db1e"
+  },
+  "nativeDuration": 8,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 0,
+      "stateSha256": "2a97559e51ef74564fcce3ebc79e16d8060d2d43a8a4190237de466729186be2"
+    },
+    {
+      "time": 0.25,
+      "objects": 108,
+      "stateSha256": "7c20217373f8c04732ef45b31c6aaca7b613527da52503fb2dc6c1c40c6e1b64"
+    },
+    {
+      "time": 2,
+      "objects": 108,
+      "stateSha256": "e9203c1da08bd1647f6abd130801344a438f097137d1df80209ba8cc37fe8464"
+    },
+    {
+      "time": 4,
+      "objects": 108,
+      "stateSha256": "843318f988042e00576f6561f50c61a007e2b9fdc9fb5934c380331b09e857b7"
+    },
+    {
+      "time": 6,
+      "objects": 109,
+      "stateSha256": "ec6172cefd53ebc137e2f94ed87b5e2a5bf83466a75ef1e8ddc99da4de16fc47"
+    },
+    {
+      "time": 8,
+      "objects": 109,
+      "stateSha256": "ec6172cefd53ebc137e2f94ed87b5e2a5bf83466a75ef1e8ddc99da4de16fc47"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

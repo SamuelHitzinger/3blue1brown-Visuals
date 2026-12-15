@@ -1,0 +1,6766 @@
+{
+  "sourceSha256": "00a668ed40722f7305244ebc651e681ca3877b27a5dad912b788d273340bf0be",
+  "duration": 72.19999999999978,
+  "status": "native subject checks pass; full visually uninspected",
+  "engine": "unchanged dist/core.js and native latex.js",
+  "independentDerivation": {
+    "source": "Direct OpenStax13.3 moving-rod relation; original cross-product/surface-integral/work derivation",
+    "B": [
+      0,
+      0,
+      -0.5
+    ],
+    "v": [
+      1,
+      0,
+      0
+    ],
+    "normal": [
+      0,
+      0,
+      1
+    ],
+    "positiveChargeForcePerC": [
+      0,
+      0.5,
+      0
+    ],
+    "emf": 1,
+    "current": 1,
+    "magneticRodForceN": [
+      -1,
+      0,
+      0
+    ],
+    "externalForceN": [
+      1,
+      0,
+      0
+    ],
+    "mechanicalPowerW": 1,
+    "resistivePowerW": 1,
+    "workLastHalfSecondJ": 0.5
+  },
+  "sampleCount": 4370,
+  "phaseChecks": 4237,
+  "labelLayerChecks": 79034,
+  "metrics": {
+    "areaError": 2.255973186038318e-13,
+    "fluxError": 1.127986593019159e-13,
+    "clockError": 1.127986593019159e-13,
+    "rodError": 1.3528733688872308e-11,
+    "rateError": 2.1316282072803006e-13,
+    "workError": 5.6621374255882984e-14
+  },
+  "criticalCompiledText": {
+    "orientation": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+    "field-label": "B\\text{ into page; uniform}",
+    "velocity-components": "\\mathbf v=v\\hat x,\\quad v>0",
+    "field-components": "\\mathbf B=-B\\hat z",
+    "cross-components": "\\mathbf v\\times\\mathbf B=+vB\\hat y",
+    "charge-force-law": "\\mathbf F_q=q(\\mathbf v\\times\\mathbf B)",
+    "rod-emf-positive": "\\mathcal E=B\\ell v>0",
+    "area-operand": "\\ell\\Delta x",
+    "flux-prefix": "\\Delta\\Phi=-B",
+    "emf-token": "\\mathcal E",
+    "emf-equals": "=",
+    "rate-fraction": "-\\frac{\\Delta\\Phi}{\\Delta t}",
+    "rate-middle": "=B\\ell\\frac{\\Delta x}{\\Delta t}",
+    "emf-magnitude": "B\\ell v",
+    "current-relation": "I=\\frac{\\mathcal E}{R}",
+    "rod-force-magnitude": "|F_B|=I\\ell B",
+    "external-balance": "F_{\\rm ext}=I\\ell B",
+    "mechanical-power": "P_{\\rm mech}=F_{\\rm ext}v",
+    "power-chain": "=I(B\\ell v)=I\\mathcal E=I^2R",
+    "resistor-power": "P_R=I^2R",
+    "rod-force-vector": "\\mathbf F_B=I(\\ell\\hat y)\\times\\mathbf B"
+  },
+  "closestGlyphApproach": {
+    "gap": 14.563284000000001,
+    "time": 62.2,
+    "labels": [
+      "resistor-power",
+      "resistor-heat"
+    ]
+  },
+  "closestStrokeApproach": {
+    "gap": 4.4921875,
+    "time": 41.2,
+    "label": "measured-interval",
+    "stroke": "equal-time-boundary-288"
+  },
+  "internalGlyphLayers": "Text never morphs; independently named E, equality, and magnitude tokens move with unchanged geometry. Clock uses a single numeric slot.",
+  "directCompetingLabelGrouping": [
+    {
+      "group": "positive probe and force",
+      "check": "Probe q>0 stays left of rod; Fq name lies right of its upward arrow. Field/velocity vectors and force law occupy distinct right-hand rows."
+    },
+    {
+      "group": "original versus work interval",
+      "check": "Original teal strip remains440–680 with two1s marks and Delta t=2s label. New yellow work strip680–rod has separate delta x bracket; neither is called total flux."
+    },
+    {
+      "group": "current and opposing forces",
+      "check": "Orange current is vertical on rod. Yellow magnetic force points left, neutral external force right from common midpoint. Their names sit below separate arrows."
+    },
+    {
+      "group": "resistor and heat",
+      "check": "PR=I²R/heat stays inside stationary loop by resistor with a direct short leader; it is not grouped with the moving rod."
+    },
+    {
+      "group": "stable algebra tokens",
+      "check": "E and = retain IDs, B ell v moves to the same row. Old fraction and intermediate operand removed before transfer; complete E=B ell v holds42.2 onward."
+    },
+    {
+      "group": "mechanical power and flux",
+      "check": "Upper DeltaPhi remains the original measurement. Lower Pmech=Fext v and power chain refer to external-force work and same resistor."
+    }
+  ],
+  "witnesses": [
+    {
+      "time": 0,
+      "physicalTime": 0,
+      "rodWorld": null,
+      "labels": []
+    },
+    {
+      "time": 1,
+      "physicalTime": 0,
+      "rodWorld": null,
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 3,
+      "physicalTime": 0,
+      "rodWorld": [
+        [
+          -200,
+          -120
+        ],
+        [
+          -200,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 0
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-zero",
+          "tex": "\\text{Frozen inspection }(\\tau=0)",
+          "bounds": [
+            233.93009999999998,
+            258.5,
+            484.4599,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-length",
+          "tex": "\\ell",
+          "bounds": [
+            158.7535,
+            -11.237499999999999,
+            170.8435,
+            11.237499999999999
+          ],
+          "position": [
+            165,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "velocity-label",
+          "tex": "v",
+          "bounds": [
+            -164.202,
+            176.644,
+            -151.714,
+            189.356
+          ],
+          "position": [
+            -158,
+            183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 4.7,
+      "physicalTime": 0,
+      "rodWorld": [
+        [
+          -200,
+          -120
+        ],
+        [
+          -200,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 0
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-zero",
+          "tex": "\\text{Frozen inspection }(\\tau=0)",
+          "bounds": [
+            233.93009999999998,
+            258.5,
+            484.4599,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-length",
+          "tex": "\\ell",
+          "bounds": [
+            158.7535,
+            -11.237499999999999,
+            170.8435,
+            11.237499999999999
+          ],
+          "position": [
+            165,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "velocity-label",
+          "tex": "v",
+          "bounds": [
+            -164.202,
+            176.644,
+            -151.714,
+            189.356
+          ],
+          "position": [
+            -158,
+            183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "positive-charge-label",
+          "tex": "q>0",
+          "bounds": [
+            -288.9588,
+            -11.18,
+            -231.2232,
+            11.18
+          ],
+          "position": [
+            -260,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "charge-force-name",
+          "tex": "F_q",
+          "bounds": [
+            -172.36625,
+            32.91105,
+            -148.11075,
+            57.09
+          ],
+          "position": [
+            -160,
+            45,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "velocity-components",
+          "tex": "\\mathbf v=v\\hat x,\\quad v>0",
+          "bounds": [
+            266.0768,
+            180.944,
+            453.5312,
+            206.256
+          ],
+          "position": [
+            360,
+            195,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-components",
+          "tex": "\\mathbf B=-B\\hat z",
+          "bounds": [
+            302.9416,
+            109.5,
+            418.2344,
+            129.688
+          ],
+          "position": [
+            360,
+            120,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "cross-components",
+          "tex": "\\mathbf v\\times\\mathbf B=+vB\\hat y",
+          "bounds": [
+            269.826,
+            -4.209999999999999,
+            451.07,
+            21.41
+          ],
+          "position": [
+            360,
+            10,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "charge-force-law",
+          "tex": "\\mathbf F_q=q(\\mathbf v\\times\\mathbf B)",
+          "bounds": [
+            269.03715,
+            -108.038182,
+            449.33885,
+            -77.9606
+          ],
+          "position": [
+            360,
+            -93,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 8,
+      "physicalTime": 0,
+      "rodWorld": [
+        [
+          -200,
+          -120
+        ],
+        [
+          -200,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 0
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-zero",
+          "tex": "\\text{Frozen inspection }(\\tau=0)",
+          "bounds": [
+            233.93009999999998,
+            258.5,
+            484.4599,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-length",
+          "tex": "\\ell",
+          "bounds": [
+            158.7535,
+            -11.237499999999999,
+            170.8435,
+            11.237499999999999
+          ],
+          "position": [
+            165,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "velocity-label",
+          "tex": "v",
+          "bounds": [
+            -164.202,
+            176.644,
+            -151.714,
+            189.356
+          ],
+          "position": [
+            -158,
+            183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "positive-charge-label",
+          "tex": "q>0",
+          "bounds": [
+            -288.9588,
+            -11.18,
+            -231.2232,
+            11.18
+          ],
+          "position": [
+            -260,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "charge-force-name",
+          "tex": "F_q",
+          "bounds": [
+            -172.36625,
+            32.91105,
+            -148.11075,
+            57.09
+          ],
+          "position": [
+            -160,
+            45,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "velocity-components",
+          "tex": "\\mathbf v=v\\hat x,\\quad v>0",
+          "bounds": [
+            266.0768,
+            180.944,
+            453.5312,
+            206.256
+          ],
+          "position": [
+            360,
+            195,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-components",
+          "tex": "\\mathbf B=-B\\hat z",
+          "bounds": [
+            302.9416,
+            109.5,
+            418.2344,
+            129.688
+          ],
+          "position": [
+            360,
+            120,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "cross-components",
+          "tex": "\\mathbf v\\times\\mathbf B=+vB\\hat y",
+          "bounds": [
+            269.826,
+            -4.209999999999999,
+            451.07,
+            21.41
+          ],
+          "position": [
+            360,
+            10,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "charge-force-law",
+          "tex": "\\mathbf F_q=q(\\mathbf v\\times\\mathbf B)",
+          "bounds": [
+            269.03715,
+            -108.038182,
+            449.33885,
+            -77.9606
+          ],
+          "position": [
+            360,
+            -93,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 10.7,
+      "physicalTime": 0,
+      "rodWorld": [
+        [
+          -200,
+          -120
+        ],
+        [
+          -200,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 0
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-zero",
+          "tex": "\\text{Frozen inspection }(\\tau=0)",
+          "bounds": [
+            233.93009999999998,
+            258.5,
+            484.4599,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-length",
+          "tex": "\\ell",
+          "bounds": [
+            158.7535,
+            -11.237499999999999,
+            170.8435,
+            11.237499999999999
+          ],
+          "position": [
+            165,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "velocity-label",
+          "tex": "v",
+          "bounds": [
+            -164.202,
+            176.644,
+            -151.714,
+            189.356
+          ],
+          "position": [
+            -158,
+            183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "velocity-components",
+          "tex": "\\mathbf v=v\\hat x,\\quad v>0",
+          "bounds": [
+            266.0768,
+            180.944,
+            453.5312,
+            206.256
+          ],
+          "position": [
+            360,
+            195,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-components",
+          "tex": "\\mathbf B=-B\\hat z",
+          "bounds": [
+            302.9416,
+            109.5,
+            418.2344,
+            129.688
+          ],
+          "position": [
+            360,
+            120,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "cross-components",
+          "tex": "\\mathbf v\\times\\mathbf B=+vB\\hat y",
+          "bounds": [
+            269.826,
+            -4.209999999999999,
+            451.07,
+            21.41
+          ],
+          "position": [
+            360,
+            10,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "charge-force-law",
+          "tex": "\\mathbf F_q=q(\\mathbf v\\times\\mathbf B)",
+          "bounds": [
+            269.03715,
+            -108.038182,
+            449.33885,
+            -77.9606
+          ],
+          "position": [
+            360,
+            -93,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 13.5,
+      "physicalTime": 0,
+      "rodWorld": [
+        [
+          -200,
+          -120
+        ],
+        [
+          -200,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 0
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-zero",
+          "tex": "\\text{Frozen inspection }(\\tau=0)",
+          "bounds": [
+            233.93009999999998,
+            258.5,
+            484.4599,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-length",
+          "tex": "\\ell",
+          "bounds": [
+            158.7535,
+            -11.237499999999999,
+            170.8435,
+            11.237499999999999
+          ],
+          "position": [
+            165,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "velocity-label",
+          "tex": "v",
+          "bounds": [
+            -164.202,
+            176.644,
+            -151.714,
+            189.356
+          ],
+          "position": [
+            -158,
+            183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-emf-positive",
+          "tex": "\\mathcal E=B\\ell v>0",
+          "bounds": [
+            277.35245,
+            -0.8964999999999996,
+            442.33755,
+            22.198500000000003
+          ],
+          "position": [
+            360,
+            10,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-early",
+          "tex": "I=\\frac{\\mathcal E}{R}",
+          "bounds": [
+            313.7387,
+            -125.364,
+            403.3473,
+            -60.635999999999996
+          ],
+          "position": [
+            360,
+            -93,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 19.2,
+      "physicalTime": 1,
+      "rodWorld": [
+        [
+          -79.99999999999318,
+          -120
+        ],
+        [
+          -79.99999999999318,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 1.0000000000000568
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-length",
+          "tex": "\\ell",
+          "bounds": [
+            158.7535,
+            -11.237499999999999,
+            170.8435,
+            11.237499999999999
+          ],
+          "position": [
+            165,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "velocity-label",
+          "tex": "v",
+          "bounds": [
+            -44.20199999999318,
+            176.644,
+            -31.713999999993177,
+            189.356
+          ],
+          "position": [
+            -37.99999999999318,
+            183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "speed-value",
+          "tex": "v=1\\,\\mathrm{m/s}",
+          "bounds": [
+            317.8675,
+            117.5,
+            421.7825,
+            142.5
+          ],
+          "position": [
+            370,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 19.7,
+      "physicalTime": 1.5,
+      "rodWorld": [
+        [
+          -19.999999999989768,
+          -120
+        ],
+        [
+          -19.999999999989768,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 1.5000000000000853
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-length",
+          "tex": "\\ell",
+          "bounds": [
+            158.7535,
+            -11.237499999999999,
+            170.8435,
+            11.237499999999999
+          ],
+          "position": [
+            165,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "velocity-label",
+          "tex": "v",
+          "bounds": [
+            15.798000000010232,
+            176.644,
+            28.286000000010233,
+            189.356
+          ],
+          "position": [
+            22.000000000010232,
+            183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "speed-value",
+          "tex": "v=1\\,\\mathrm{m/s}",
+          "bounds": [
+            317.8675,
+            117.5,
+            421.7825,
+            142.5
+          ],
+          "position": [
+            370,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 20.3,
+      "physicalTime": 2,
+      "rodWorld": [
+        [
+          40,
+          -120
+        ],
+        [
+          40,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 2
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-length",
+          "tex": "\\ell",
+          "bounds": [
+            158.7535,
+            -11.237499999999999,
+            170.8435,
+            11.237499999999999
+          ],
+          "position": [
+            165,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "speed-value",
+          "tex": "v=1\\,\\mathrm{m/s}",
+          "bounds": [
+            317.8675,
+            117.5,
+            421.7825,
+            142.5
+          ],
+          "position": [
+            370,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-two",
+          "tex": "\\text{Frozen inspection }(\\tau=2\\,\\mathrm{s})",
+          "bounds": [
+            227.4786,
+            258.5,
+            490.91139999999996,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "displacement",
+          "tex": "\\Delta x=v\\Delta t",
+          "bounds": [
+            -138.3956,
+            -191.856,
+            -21.19939999999999,
+            -172.227
+          ],
+          "position": [
+            -80,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-first",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -149.3975,
+            -107.1085,
+            -129.5945,
+            -92.8915
+          ],
+          "position": [
+            -140,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-second",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -29.3975,
+            -107.1085,
+            -9.5945,
+            -92.8915
+          ],
+          "position": [
+            -20,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "area-operand",
+          "tex": "\\ell\\Delta x",
+          "bounds": [
+            -108.024,
+            188.592,
+            -53.309,
+            211.408
+          ],
+          "position": [
+            -80,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 25.2,
+      "physicalTime": 2,
+      "rodWorld": [
+        [
+          40,
+          -120
+        ],
+        [
+          40,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 2
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-length",
+          "tex": "\\ell",
+          "bounds": [
+            158.7535,
+            -11.237499999999999,
+            170.8435,
+            11.237499999999999
+          ],
+          "position": [
+            165,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "speed-value",
+          "tex": "v=1\\,\\mathrm{m/s}",
+          "bounds": [
+            317.8675,
+            117.5,
+            421.7825,
+            142.5
+          ],
+          "position": [
+            370,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-two",
+          "tex": "\\text{Frozen inspection }(\\tau=2\\,\\mathrm{s})",
+          "bounds": [
+            227.4786,
+            258.5,
+            490.91139999999996,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "displacement",
+          "tex": "\\Delta x=v\\Delta t",
+          "bounds": [
+            -138.3956,
+            -191.856,
+            -21.19939999999999,
+            -172.227
+          ],
+          "position": [
+            -80,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-first",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -149.3975,
+            -107.1085,
+            -129.5945,
+            -92.8915
+          ],
+          "position": [
+            -140,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-second",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -29.3975,
+            -107.1085,
+            -9.5945,
+            -92.8915
+          ],
+          "position": [
+            -20,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "area-operand",
+          "tex": "\\ell\\Delta x",
+          "bounds": [
+            141.97600000004263,
+            188.592,
+            196.69100000004264,
+            211.408
+          ],
+          "position": [
+            170.00000000004263,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 28,
+      "physicalTime": 2,
+      "rodWorld": [
+        [
+          40,
+          -120
+        ],
+        [
+          40,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 2
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-length",
+          "tex": "\\ell",
+          "bounds": [
+            158.7535,
+            -11.237499999999999,
+            170.8435,
+            11.237499999999999
+          ],
+          "position": [
+            165,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "speed-value",
+          "tex": "v=1\\,\\mathrm{m/s}",
+          "bounds": [
+            317.8675,
+            117.5,
+            421.7825,
+            142.5
+          ],
+          "position": [
+            370,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-two",
+          "tex": "\\text{Frozen inspection }(\\tau=2\\,\\mathrm{s})",
+          "bounds": [
+            227.4786,
+            258.5,
+            490.91139999999996,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "displacement",
+          "tex": "\\Delta x=v\\Delta t",
+          "bounds": [
+            -138.3956,
+            -191.856,
+            -21.19939999999999,
+            -172.227
+          ],
+          "position": [
+            -80,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-first",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -149.3975,
+            -107.1085,
+            -129.5945,
+            -92.8915
+          ],
+          "position": [
+            -140,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-second",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -29.3975,
+            -107.1085,
+            -9.5945,
+            -92.8915
+          ],
+          "position": [
+            -20,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "area-operand",
+          "tex": "\\ell\\Delta x",
+          "bounds": [
+            391.976,
+            188.592,
+            446.691,
+            211.408
+          ],
+          "position": [
+            420,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "flux-prefix",
+          "tex": "\\Delta\\Phi=-B",
+          "bounds": [
+            206.8292,
+            190.173,
+            342.5038,
+            212.369
+          ],
+          "position": [
+            274,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 31,
+      "physicalTime": 2,
+      "rodWorld": [
+        [
+          40,
+          -120
+        ],
+        [
+          40,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 2
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-length",
+          "tex": "\\ell",
+          "bounds": [
+            158.7535,
+            -11.237499999999999,
+            170.8435,
+            11.237499999999999
+          ],
+          "position": [
+            165,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "speed-value",
+          "tex": "v=1\\,\\mathrm{m/s}",
+          "bounds": [
+            317.8675,
+            117.5,
+            421.7825,
+            142.5
+          ],
+          "position": [
+            370,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-two",
+          "tex": "\\text{Frozen inspection }(\\tau=2\\,\\mathrm{s})",
+          "bounds": [
+            227.4786,
+            258.5,
+            490.91139999999996,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "displacement",
+          "tex": "\\Delta x=v\\Delta t",
+          "bounds": [
+            -138.3956,
+            -191.856,
+            -21.19939999999999,
+            -172.227
+          ],
+          "position": [
+            -80,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-first",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -149.3975,
+            -107.1085,
+            -129.5945,
+            -92.8915
+          ],
+          "position": [
+            -140,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-second",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -29.3975,
+            -107.1085,
+            -9.5945,
+            -92.8915
+          ],
+          "position": [
+            -20,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "area-operand",
+          "tex": "\\ell\\Delta x",
+          "bounds": [
+            391.976,
+            188.592,
+            446.691,
+            211.408
+          ],
+          "position": [
+            420,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "flux-prefix",
+          "tex": "\\Delta\\Phi=-B",
+          "bounds": [
+            206.8292,
+            190.173,
+            342.5038,
+            212.369
+          ],
+          "position": [
+            274,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-token",
+          "tex": "\\mathcal E",
+          "bounds": [
+            231.936,
+            -1.6319999999999997,
+            249.024,
+            21.631999999999998
+          ],
+          "position": [
+            240,
+            10,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-equals",
+          "tex": "=",
+          "bounds": [
+            272.344,
+            6.24,
+            293.656,
+            13.728
+          ],
+          "position": [
+            283,
+            10,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rate-fraction",
+          "tex": "-\\frac{\\Delta\\Phi}{\\Delta t}",
+          "bounds": [
+            353.32,
+            -23.424,
+            435.528,
+            43.424
+          ],
+          "position": [
+            395,
+            10,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 34,
+      "physicalTime": 2,
+      "rodWorld": [
+        [
+          40,
+          -120
+        ],
+        [
+          40,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 2
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-length",
+          "tex": "\\ell",
+          "bounds": [
+            158.7535,
+            -11.237499999999999,
+            170.8435,
+            11.237499999999999
+          ],
+          "position": [
+            165,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "speed-value",
+          "tex": "v=1\\,\\mathrm{m/s}",
+          "bounds": [
+            317.8675,
+            117.5,
+            421.7825,
+            142.5
+          ],
+          "position": [
+            370,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-two",
+          "tex": "\\text{Frozen inspection }(\\tau=2\\,\\mathrm{s})",
+          "bounds": [
+            227.4786,
+            258.5,
+            490.91139999999996,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "displacement",
+          "tex": "\\Delta x=v\\Delta t",
+          "bounds": [
+            -138.3956,
+            -191.856,
+            -21.19939999999999,
+            -172.227
+          ],
+          "position": [
+            -80,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-first",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -149.3975,
+            -107.1085,
+            -129.5945,
+            -92.8915
+          ],
+          "position": [
+            -140,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-second",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -29.3975,
+            -107.1085,
+            -9.5945,
+            -92.8915
+          ],
+          "position": [
+            -20,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "area-operand",
+          "tex": "\\ell\\Delta x",
+          "bounds": [
+            391.976,
+            188.592,
+            446.691,
+            211.408
+          ],
+          "position": [
+            420,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "flux-prefix",
+          "tex": "\\Delta\\Phi=-B",
+          "bounds": [
+            206.8292,
+            190.173,
+            342.5038,
+            212.369
+          ],
+          "position": [
+            274,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-token",
+          "tex": "\\mathcal E",
+          "bounds": [
+            231.936,
+            -1.6319999999999997,
+            249.024,
+            21.631999999999998
+          ],
+          "position": [
+            240,
+            10,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-equals",
+          "tex": "=",
+          "bounds": [
+            272.344,
+            6.24,
+            293.656,
+            13.728
+          ],
+          "position": [
+            283,
+            10,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rate-fraction",
+          "tex": "-\\frac{\\Delta\\Phi}{\\Delta t}",
+          "bounds": [
+            353.32,
+            -23.424,
+            435.528,
+            43.424
+          ],
+          "position": [
+            395,
+            10,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rate-middle",
+          "tex": "=B\\ell\\frac{\\Delta x}{\\Delta t}",
+          "bounds": [
+            238.54559999999998,
+            -125.37950000000001,
+            359.4704,
+            -60.6205
+          ],
+          "position": [
+            300,
+            -93,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rate-final-equals",
+          "tex": "=",
+          "bounds": [
+            394.677,
+            -96.6425,
+            415.323,
+            -89.3885
+          ],
+          "position": [
+            405,
+            -93,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-magnitude",
+          "tex": "B\\ell v",
+          "bounds": [
+            455.3395,
+            -104.2375,
+            505.1875,
+            -81.7625
+          ],
+          "position": [
+            480,
+            -93,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-total",
+          "tex": "\\Delta t=2\\,\\mathrm{s}\\quad\\text{(same interval)}",
+          "bounds": [
+            227.2728,
+            -202,
+            491.5512,
+            -178
+          ],
+          "position": [
+            360,
+            -190,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 38,
+      "physicalTime": 2,
+      "rodWorld": [
+        [
+          40,
+          -120
+        ],
+        [
+          40,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 2
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-length",
+          "tex": "\\ell",
+          "bounds": [
+            158.7535,
+            -11.237499999999999,
+            170.8435,
+            11.237499999999999
+          ],
+          "position": [
+            165,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "speed-value",
+          "tex": "v=1\\,\\mathrm{m/s}",
+          "bounds": [
+            317.8675,
+            117.5,
+            421.7825,
+            142.5
+          ],
+          "position": [
+            370,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-two",
+          "tex": "\\text{Frozen inspection }(\\tau=2\\,\\mathrm{s})",
+          "bounds": [
+            227.4786,
+            258.5,
+            490.91139999999996,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "displacement",
+          "tex": "\\Delta x=v\\Delta t",
+          "bounds": [
+            -138.3956,
+            -191.856,
+            -21.19939999999999,
+            -172.227
+          ],
+          "position": [
+            -80,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-first",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -149.3975,
+            -107.1085,
+            -129.5945,
+            -92.8915
+          ],
+          "position": [
+            -140,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-second",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -29.3975,
+            -107.1085,
+            -9.5945,
+            -92.8915
+          ],
+          "position": [
+            -20,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "area-operand",
+          "tex": "\\ell\\Delta x",
+          "bounds": [
+            391.976,
+            188.592,
+            446.691,
+            211.408
+          ],
+          "position": [
+            420,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "flux-prefix",
+          "tex": "\\Delta\\Phi=-B",
+          "bounds": [
+            206.8292,
+            190.173,
+            342.5038,
+            212.369
+          ],
+          "position": [
+            274,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-token",
+          "tex": "\\mathcal E",
+          "bounds": [
+            231.936,
+            -1.6319999999999997,
+            249.024,
+            21.631999999999998
+          ],
+          "position": [
+            240,
+            10,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-equals",
+          "tex": "=",
+          "bounds": [
+            272.344,
+            6.24,
+            293.656,
+            13.728
+          ],
+          "position": [
+            283,
+            10,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rate-fraction",
+          "tex": "-\\frac{\\Delta\\Phi}{\\Delta t}",
+          "bounds": [
+            353.32,
+            -23.424,
+            435.528,
+            43.424
+          ],
+          "position": [
+            395,
+            10,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rate-middle",
+          "tex": "=B\\ell\\frac{\\Delta x}{\\Delta t}",
+          "bounds": [
+            238.54559999999998,
+            -125.37950000000001,
+            359.4704,
+            -60.6205
+          ],
+          "position": [
+            300,
+            -93,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rate-final-equals",
+          "tex": "=",
+          "bounds": [
+            394.677,
+            -96.6425,
+            415.323,
+            -89.3885
+          ],
+          "position": [
+            405,
+            -93,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-magnitude",
+          "tex": "B\\ell v",
+          "bounds": [
+            455.3395,
+            -104.2375,
+            505.1875,
+            -81.7625
+          ],
+          "position": [
+            480,
+            -93,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-total",
+          "tex": "\\Delta t=2\\,\\mathrm{s}\\quad\\text{(same interval)}",
+          "bounds": [
+            227.2728,
+            -202,
+            491.5512,
+            -178
+          ],
+          "position": [
+            360,
+            -190,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "induced-field-name",
+          "tex": "B_I\\text{ out}",
+          "bounds": [
+            -323.2925,
+            -5.4125,
+            -253.23250000000002,
+            15.4125
+          ],
+          "position": [
+            -288,
+            5,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 41.2,
+      "physicalTime": 2,
+      "rodWorld": [
+        [
+          40,
+          -120
+        ],
+        [
+          40,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 2
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-length",
+          "tex": "\\ell",
+          "bounds": [
+            158.7535,
+            -11.237499999999999,
+            170.8435,
+            11.237499999999999
+          ],
+          "position": [
+            165,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-two",
+          "tex": "\\text{Frozen inspection }(\\tau=2\\,\\mathrm{s})",
+          "bounds": [
+            227.4786,
+            258.5,
+            490.91139999999996,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "displacement",
+          "tex": "\\Delta x=v\\Delta t",
+          "bounds": [
+            -138.3956,
+            -191.856,
+            -21.19939999999999,
+            -172.227
+          ],
+          "position": [
+            -80,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-first",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -149.3975,
+            -107.1085,
+            -129.5945,
+            -92.8915
+          ],
+          "position": [
+            -140,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-second",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -29.3975,
+            -107.1085,
+            -9.5945,
+            -92.8915
+          ],
+          "position": [
+            -20,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "area-operand",
+          "tex": "\\ell\\Delta x",
+          "bounds": [
+            391.976,
+            188.592,
+            446.691,
+            211.408
+          ],
+          "position": [
+            420,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "flux-prefix",
+          "tex": "\\Delta\\Phi=-B",
+          "bounds": [
+            206.8292,
+            190.173,
+            342.5038,
+            212.369
+          ],
+          "position": [
+            274,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-token",
+          "tex": "\\mathcal E",
+          "bounds": [
+            241.9360000000017,
+            58.368000000010234,
+            259.0240000000017,
+            81.63200000001024
+          ],
+          "position": [
+            250.0000000000017,
+            70.00000000001023,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-equals",
+          "tex": "=",
+          "bounds": [
+            282.3440000000017,
+            66.24000000001023,
+            303.6560000000017,
+            73.72800000001023
+          ],
+          "position": [
+            293.0000000000017,
+            70.00000000001023,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-magnitude",
+          "tex": "B\\ell v",
+          "bounds": [
+            405.33949999999146,
+            7.262500000019015,
+            455.1874999999915,
+            29.73750000001901
+          ],
+          "position": [
+            429.9999999999915,
+            18.500000000019014,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "measured-interval",
+          "tex": "\\Delta t=2\\,\\mathrm{s}",
+          "bounds": [
+            -118.46260000000001,
+            42.784,
+            -41.2954,
+            58.778
+          ],
+          "position": [
+            -80,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 44,
+      "physicalTime": 2,
+      "rodWorld": [
+        [
+          40,
+          -120
+        ],
+        [
+          40,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 2
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-two",
+          "tex": "\\text{Frozen inspection }(\\tau=2\\,\\mathrm{s})",
+          "bounds": [
+            227.4786,
+            258.5,
+            490.91139999999996,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "displacement",
+          "tex": "\\Delta x=v\\Delta t",
+          "bounds": [
+            -138.3956,
+            -191.856,
+            -21.19939999999999,
+            -172.227
+          ],
+          "position": [
+            -80,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-first",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -149.3975,
+            -107.1085,
+            -129.5945,
+            -92.8915
+          ],
+          "position": [
+            -140,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-second",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -29.3975,
+            -107.1085,
+            -9.5945,
+            -92.8915
+          ],
+          "position": [
+            -20,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "area-operand",
+          "tex": "\\ell\\Delta x",
+          "bounds": [
+            391.976,
+            188.592,
+            446.691,
+            211.408
+          ],
+          "position": [
+            420,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "flux-prefix",
+          "tex": "\\Delta\\Phi=-B",
+          "bounds": [
+            206.8292,
+            190.173,
+            342.5038,
+            212.369
+          ],
+          "position": [
+            274,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-token",
+          "tex": "\\mathcal E",
+          "bounds": [
+            251.936,
+            118.368,
+            269.024,
+            141.632
+          ],
+          "position": [
+            260,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-equals",
+          "tex": "=",
+          "bounds": [
+            292.344,
+            126.24,
+            313.656,
+            133.728
+          ],
+          "position": [
+            303,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-magnitude",
+          "tex": "B\\ell v",
+          "bounds": [
+            355.3395,
+            118.7625,
+            405.1875,
+            141.2375
+          ],
+          "position": [
+            380,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "measured-interval",
+          "tex": "\\Delta t=2\\,\\mathrm{s}",
+          "bounds": [
+            -118.46260000000001,
+            42.784,
+            -41.2954,
+            58.778
+          ],
+          "position": [
+            -80,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-relation",
+          "tex": "I=\\frac{\\mathcal E}{R}",
+          "bounds": [
+            315.231,
+            18.68,
+            401.949,
+            81.32
+          ],
+          "position": [
+            360,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "magnetic-force-name",
+          "tex": "F_B",
+          "bounds": [
+            -35.6091,
+            -40.79,
+            -4.942308000000002,
+            -19.21
+          ],
+          "position": [
+            -20,
+            -30,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-force-vector",
+          "tex": "\\mathbf F_B=I(\\ell\\hat y)\\times\\mathbf B",
+          "bounds": [
+            264.3982,
+            -34.84,
+            454.8458,
+            -6.84
+          ],
+          "position": [
+            360,
+            -20,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 48,
+      "physicalTime": 2,
+      "rodWorld": [
+        [
+          40,
+          -120
+        ],
+        [
+          40,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 2
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-two",
+          "tex": "\\text{Frozen inspection }(\\tau=2\\,\\mathrm{s})",
+          "bounds": [
+            227.4786,
+            258.5,
+            490.91139999999996,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "displacement",
+          "tex": "\\Delta x=v\\Delta t",
+          "bounds": [
+            -138.3956,
+            -191.856,
+            -21.19939999999999,
+            -172.227
+          ],
+          "position": [
+            -80,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-first",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -149.3975,
+            -107.1085,
+            -129.5945,
+            -92.8915
+          ],
+          "position": [
+            -140,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-second",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -29.3975,
+            -107.1085,
+            -9.5945,
+            -92.8915
+          ],
+          "position": [
+            -20,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "area-operand",
+          "tex": "\\ell\\Delta x",
+          "bounds": [
+            391.976,
+            188.592,
+            446.691,
+            211.408
+          ],
+          "position": [
+            420,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "flux-prefix",
+          "tex": "\\Delta\\Phi=-B",
+          "bounds": [
+            206.8292,
+            190.173,
+            342.5038,
+            212.369
+          ],
+          "position": [
+            274,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-token",
+          "tex": "\\mathcal E",
+          "bounds": [
+            251.936,
+            118.368,
+            269.024,
+            141.632
+          ],
+          "position": [
+            260,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-equals",
+          "tex": "=",
+          "bounds": [
+            292.344,
+            126.24,
+            313.656,
+            133.728
+          ],
+          "position": [
+            303,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-magnitude",
+          "tex": "B\\ell v",
+          "bounds": [
+            355.3395,
+            118.7625,
+            405.1875,
+            141.2375
+          ],
+          "position": [
+            380,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "measured-interval",
+          "tex": "\\Delta t=2\\,\\mathrm{s}",
+          "bounds": [
+            -118.46260000000001,
+            42.784,
+            -41.2954,
+            58.778
+          ],
+          "position": [
+            -80,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-relation",
+          "tex": "I=\\frac{\\mathcal E}{R}",
+          "bounds": [
+            315.231,
+            18.68,
+            401.949,
+            81.32
+          ],
+          "position": [
+            360,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "magnetic-force-name",
+          "tex": "F_B",
+          "bounds": [
+            -35.6091,
+            -40.79,
+            -4.942308000000002,
+            -19.21
+          ],
+          "position": [
+            -20,
+            -30,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-force-vector",
+          "tex": "\\mathbf F_B=I(\\ell\\hat y)\\times\\mathbf B",
+          "bounds": [
+            264.3982,
+            -34.84,
+            454.8458,
+            -6.84
+          ],
+          "position": [
+            360,
+            -20,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "external-force-name",
+          "tex": "F_{\\rm ext}",
+          "bounds": [
+            74.67,
+            -40.471925,
+            113.860875,
+            -19.5275
+          ],
+          "position": [
+            95,
+            -30,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-force-magnitude",
+          "tex": "|F_B|=I\\ell B",
+          "bounds": [
+            295.6812,
+            -88.986,
+            427.5668,
+            -61.013999999999996
+          ],
+          "position": [
+            360,
+            -75,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "external-balance",
+          "tex": "F_{\\rm ext}=I\\ell B",
+          "bounds": [
+            295.0414,
+            -137.078556,
+            425.7426,
+            -112.9208
+          ],
+          "position": [
+            360,
+            -125,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 51,
+      "physicalTime": 2,
+      "rodWorld": [
+        [
+          40,
+          -120
+        ],
+        [
+          40,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 2
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-two",
+          "tex": "\\text{Frozen inspection }(\\tau=2\\,\\mathrm{s})",
+          "bounds": [
+            227.4786,
+            258.5,
+            490.91139999999996,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "displacement",
+          "tex": "\\Delta x=v\\Delta t",
+          "bounds": [
+            -138.3956,
+            -191.856,
+            -21.19939999999999,
+            -172.227
+          ],
+          "position": [
+            -80,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-first",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -149.3975,
+            -107.1085,
+            -129.5945,
+            -92.8915
+          ],
+          "position": [
+            -140,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-second",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -29.3975,
+            -107.1085,
+            -9.5945,
+            -92.8915
+          ],
+          "position": [
+            -20,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "area-operand",
+          "tex": "\\ell\\Delta x",
+          "bounds": [
+            391.976,
+            188.592,
+            446.691,
+            211.408
+          ],
+          "position": [
+            420,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "flux-prefix",
+          "tex": "\\Delta\\Phi=-B",
+          "bounds": [
+            206.8292,
+            190.173,
+            342.5038,
+            212.369
+          ],
+          "position": [
+            274,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-token",
+          "tex": "\\mathcal E",
+          "bounds": [
+            251.936,
+            118.368,
+            269.024,
+            141.632
+          ],
+          "position": [
+            260,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-equals",
+          "tex": "=",
+          "bounds": [
+            292.344,
+            126.24,
+            313.656,
+            133.728
+          ],
+          "position": [
+            303,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-magnitude",
+          "tex": "B\\ell v",
+          "bounds": [
+            355.3395,
+            118.7625,
+            405.1875,
+            141.2375
+          ],
+          "position": [
+            380,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "measured-interval",
+          "tex": "\\Delta t=2\\,\\mathrm{s}",
+          "bounds": [
+            -118.46260000000001,
+            42.784,
+            -41.2954,
+            58.778
+          ],
+          "position": [
+            -80,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-relation",
+          "tex": "I=\\frac{\\mathcal E}{R}",
+          "bounds": [
+            315.231,
+            18.68,
+            401.949,
+            81.32
+          ],
+          "position": [
+            360,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "magnetic-force-name",
+          "tex": "F_B",
+          "bounds": [
+            -35.6091,
+            -40.79,
+            -4.942308000000002,
+            -19.21
+          ],
+          "position": [
+            -20,
+            -30,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-force-vector",
+          "tex": "\\mathbf F_B=I(\\ell\\hat y)\\times\\mathbf B",
+          "bounds": [
+            264.3982,
+            -34.84,
+            454.8458,
+            -6.84
+          ],
+          "position": [
+            360,
+            -20,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "external-force-name",
+          "tex": "F_{\\rm ext}",
+          "bounds": [
+            74.67,
+            -40.471925,
+            113.860875,
+            -19.5275
+          ],
+          "position": [
+            95,
+            -30,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-force-magnitude",
+          "tex": "|F_B|=I\\ell B",
+          "bounds": [
+            295.6812,
+            -88.986,
+            427.5668,
+            -61.013999999999996
+          ],
+          "position": [
+            360,
+            -75,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "external-balance",
+          "tex": "F_{\\rm ext}=I\\ell B",
+          "bounds": [
+            295.0414,
+            -137.078556,
+            425.7426,
+            -112.9208
+          ],
+          "position": [
+            360,
+            -125,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "mechanical-power",
+          "tex": "P_{\\rm mech}=F_{\\rm ext}v",
+          "bounds": [
+            279.13599999999997,
+            -191.770556,
+            441.284,
+            -168.2288
+          ],
+          "position": [
+            360,
+            -180,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 53.2,
+      "physicalTime": 2.25,
+      "rodWorld": [
+        [
+          70.00000000000512,
+          -120
+        ],
+        [
+          70.00000000000512,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 2.2500000000000426
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "displacement",
+          "tex": "\\Delta x=v\\Delta t",
+          "bounds": [
+            -138.3956,
+            -191.856,
+            -21.19939999999999,
+            -172.227
+          ],
+          "position": [
+            -80,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-first",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -149.3975,
+            -107.1085,
+            -129.5945,
+            -92.8915
+          ],
+          "position": [
+            -140,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-second",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -29.3975,
+            -107.1085,
+            -9.5945,
+            -92.8915
+          ],
+          "position": [
+            -20,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "area-operand",
+          "tex": "\\ell\\Delta x",
+          "bounds": [
+            391.976,
+            188.592,
+            446.691,
+            211.408
+          ],
+          "position": [
+            420,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "flux-prefix",
+          "tex": "\\Delta\\Phi=-B",
+          "bounds": [
+            206.8292,
+            190.173,
+            342.5038,
+            212.369
+          ],
+          "position": [
+            274,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-token",
+          "tex": "\\mathcal E",
+          "bounds": [
+            251.936,
+            118.368,
+            269.024,
+            141.632
+          ],
+          "position": [
+            260,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-equals",
+          "tex": "=",
+          "bounds": [
+            292.344,
+            126.24,
+            313.656,
+            133.728
+          ],
+          "position": [
+            303,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-magnitude",
+          "tex": "B\\ell v",
+          "bounds": [
+            355.3395,
+            118.7625,
+            405.1875,
+            141.2375
+          ],
+          "position": [
+            380,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "measured-interval",
+          "tex": "\\Delta t=2\\,\\mathrm{s}",
+          "bounds": [
+            -118.46260000000001,
+            42.784,
+            -41.2954,
+            58.778
+          ],
+          "position": [
+            -80,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-relation",
+          "tex": "I=\\frac{\\mathcal E}{R}",
+          "bounds": [
+            315.231,
+            18.68,
+            401.949,
+            81.32
+          ],
+          "position": [
+            360,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "magnetic-force-name",
+          "tex": "F_B",
+          "bounds": [
+            -5.609099999994886,
+            -40.79,
+            25.05769200000511,
+            -19.21
+          ],
+          "position": [
+            10.000000000005116,
+            -30,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-force-vector",
+          "tex": "\\mathbf F_B=I(\\ell\\hat y)\\times\\mathbf B",
+          "bounds": [
+            264.3982,
+            -34.84,
+            454.8458,
+            -6.84
+          ],
+          "position": [
+            360,
+            -20,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "external-force-name",
+          "tex": "F_{\\rm ext}",
+          "bounds": [
+            104.67000000000512,
+            -40.471925,
+            143.8608750000051,
+            -19.5275
+          ],
+          "position": [
+            125.00000000000512,
+            -30,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-force-magnitude",
+          "tex": "|F_B|=I\\ell B",
+          "bounds": [
+            295.6812,
+            -88.986,
+            427.5668,
+            -61.013999999999996
+          ],
+          "position": [
+            360,
+            -75,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "external-balance",
+          "tex": "F_{\\rm ext}=I\\ell B",
+          "bounds": [
+            295.0414,
+            -137.078556,
+            425.7426,
+            -112.9208
+          ],
+          "position": [
+            360,
+            -125,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "mechanical-power",
+          "tex": "P_{\\rm mech}=F_{\\rm ext}v",
+          "bounds": [
+            279.13599999999997,
+            -191.770556,
+            441.284,
+            -168.2288
+          ],
+          "position": [
+            360,
+            -180,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "work-velocity-label",
+          "tex": "v",
+          "bounds": [
+            105.79800000000512,
+            176.644,
+            118.28600000000512,
+            189.356
+          ],
+          "position": [
+            112.00000000000512,
+            183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 54.3,
+      "physicalTime": 2.5,
+      "rodWorld": [
+        [
+          100,
+          -120
+        ],
+        [
+          100,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 2.5
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "displacement",
+          "tex": "\\Delta x=v\\Delta t",
+          "bounds": [
+            -138.3956,
+            -191.856,
+            -21.19939999999999,
+            -172.227
+          ],
+          "position": [
+            -80,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-first",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -149.3975,
+            -107.1085,
+            -129.5945,
+            -92.8915
+          ],
+          "position": [
+            -140,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-second",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -29.3975,
+            -107.1085,
+            -9.5945,
+            -92.8915
+          ],
+          "position": [
+            -20,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "area-operand",
+          "tex": "\\ell\\Delta x",
+          "bounds": [
+            391.976,
+            188.592,
+            446.691,
+            211.408
+          ],
+          "position": [
+            420,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "flux-prefix",
+          "tex": "\\Delta\\Phi=-B",
+          "bounds": [
+            206.8292,
+            190.173,
+            342.5038,
+            212.369
+          ],
+          "position": [
+            274,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-token",
+          "tex": "\\mathcal E",
+          "bounds": [
+            251.936,
+            118.368,
+            269.024,
+            141.632
+          ],
+          "position": [
+            260,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-equals",
+          "tex": "=",
+          "bounds": [
+            292.344,
+            126.24,
+            313.656,
+            133.728
+          ],
+          "position": [
+            303,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-magnitude",
+          "tex": "B\\ell v",
+          "bounds": [
+            355.3395,
+            118.7625,
+            405.1875,
+            141.2375
+          ],
+          "position": [
+            380,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "measured-interval",
+          "tex": "\\Delta t=2\\,\\mathrm{s}",
+          "bounds": [
+            -118.46260000000001,
+            42.784,
+            -41.2954,
+            58.778
+          ],
+          "position": [
+            -80,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-relation",
+          "tex": "I=\\frac{\\mathcal E}{R}",
+          "bounds": [
+            315.231,
+            18.68,
+            401.949,
+            81.32
+          ],
+          "position": [
+            360,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "magnetic-force-name",
+          "tex": "F_B",
+          "bounds": [
+            24.3909,
+            -40.79,
+            55.057691999999996,
+            -19.21
+          ],
+          "position": [
+            40,
+            -30,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-force-vector",
+          "tex": "\\mathbf F_B=I(\\ell\\hat y)\\times\\mathbf B",
+          "bounds": [
+            264.3982,
+            -34.84,
+            454.8458,
+            -6.84
+          ],
+          "position": [
+            360,
+            -20,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "external-force-name",
+          "tex": "F_{\\rm ext}",
+          "bounds": [
+            134.67,
+            -40.471925,
+            173.860875,
+            -19.5275
+          ],
+          "position": [
+            155,
+            -30,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-force-magnitude",
+          "tex": "|F_B|=I\\ell B",
+          "bounds": [
+            295.6812,
+            -88.986,
+            427.5668,
+            -61.013999999999996
+          ],
+          "position": [
+            360,
+            -75,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "external-balance",
+          "tex": "F_{\\rm ext}=I\\ell B",
+          "bounds": [
+            295.0414,
+            -137.078556,
+            425.7426,
+            -112.9208
+          ],
+          "position": [
+            360,
+            -125,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "mechanical-power",
+          "tex": "P_{\\rm mech}=F_{\\rm ext}v",
+          "bounds": [
+            279.13599999999997,
+            -191.770556,
+            441.284,
+            -168.2288
+          ],
+          "position": [
+            360,
+            -180,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-final",
+          "tex": "\\text{Frozen inspection }(\\tau=2.5\\,\\mathrm{s})",
+          "bounds": [
+            218.5316,
+            258.5,
+            499.85839999999996,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "work-displacement",
+          "tex": "\\delta x",
+          "bounds": [
+            57.728,
+            -192.464,
+            81.908,
+            -173.536
+          ],
+          "position": [
+            70,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 60,
+      "physicalTime": 2.5,
+      "rodWorld": [
+        [
+          100,
+          -120
+        ],
+        [
+          100,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 2.5
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "displacement",
+          "tex": "\\Delta x=v\\Delta t",
+          "bounds": [
+            -138.3956,
+            -191.856,
+            -21.19939999999999,
+            -172.227
+          ],
+          "position": [
+            -80,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-first",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -149.3975,
+            -107.1085,
+            -129.5945,
+            -92.8915
+          ],
+          "position": [
+            -140,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-second",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -29.3975,
+            -107.1085,
+            -9.5945,
+            -92.8915
+          ],
+          "position": [
+            -20,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "area-operand",
+          "tex": "\\ell\\Delta x",
+          "bounds": [
+            391.976,
+            188.592,
+            446.691,
+            211.408
+          ],
+          "position": [
+            420,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "flux-prefix",
+          "tex": "\\Delta\\Phi=-B",
+          "bounds": [
+            206.8292,
+            190.173,
+            342.5038,
+            212.369
+          ],
+          "position": [
+            274,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-token",
+          "tex": "\\mathcal E",
+          "bounds": [
+            251.936,
+            118.368,
+            269.024,
+            141.632
+          ],
+          "position": [
+            260,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-equals",
+          "tex": "=",
+          "bounds": [
+            292.344,
+            126.24,
+            313.656,
+            133.728
+          ],
+          "position": [
+            303,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-magnitude",
+          "tex": "B\\ell v",
+          "bounds": [
+            355.3395,
+            118.7625,
+            405.1875,
+            141.2375
+          ],
+          "position": [
+            380,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "measured-interval",
+          "tex": "\\Delta t=2\\,\\mathrm{s}",
+          "bounds": [
+            -118.46260000000001,
+            42.784,
+            -41.2954,
+            58.778
+          ],
+          "position": [
+            -80,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-relation",
+          "tex": "I=\\frac{\\mathcal E}{R}",
+          "bounds": [
+            315.231,
+            18.68,
+            401.949,
+            81.32
+          ],
+          "position": [
+            360,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "magnetic-force-name",
+          "tex": "F_B",
+          "bounds": [
+            24.3909,
+            -40.79,
+            55.057691999999996,
+            -19.21
+          ],
+          "position": [
+            40,
+            -30,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-force-vector",
+          "tex": "\\mathbf F_B=I(\\ell\\hat y)\\times\\mathbf B",
+          "bounds": [
+            264.3982,
+            -34.84,
+            454.8458,
+            -6.84
+          ],
+          "position": [
+            360,
+            -20,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "external-force-name",
+          "tex": "F_{\\rm ext}",
+          "bounds": [
+            134.67,
+            -40.471925,
+            173.860875,
+            -19.5275
+          ],
+          "position": [
+            155,
+            -30,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-force-magnitude",
+          "tex": "|F_B|=I\\ell B",
+          "bounds": [
+            295.6812,
+            -88.986,
+            427.5668,
+            -61.013999999999996
+          ],
+          "position": [
+            360,
+            -75,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "external-balance",
+          "tex": "F_{\\rm ext}=I\\ell B",
+          "bounds": [
+            295.0414,
+            -137.078556,
+            425.7426,
+            -112.9208
+          ],
+          "position": [
+            360,
+            -125,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "mechanical-power",
+          "tex": "P_{\\rm mech}=F_{\\rm ext}v",
+          "bounds": [
+            279.13599999999997,
+            -191.770556,
+            441.284,
+            -168.2288
+          ],
+          "position": [
+            360,
+            -180,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-final",
+          "tex": "\\text{Frozen inspection }(\\tau=2.5\\,\\mathrm{s})",
+          "bounds": [
+            218.5316,
+            258.5,
+            499.85839999999996,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "work-displacement",
+          "tex": "\\delta x",
+          "bounds": [
+            57.728,
+            -192.464,
+            81.908,
+            -173.536
+          ],
+          "position": [
+            70,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "power-chain",
+          "tex": "=I(B\\ell v)=I\\mathcal E=I^2R",
+          "bounds": [
+            238.1302,
+            -254.7407,
+            483.22180000000003,
+            -225.260288
+          ],
+          "position": [
+            360,
+            -240,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 64,
+      "physicalTime": 2.5,
+      "rodWorld": [
+        [
+          100,
+          -120
+        ],
+        [
+          100,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 2.5
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "displacement",
+          "tex": "\\Delta x=v\\Delta t",
+          "bounds": [
+            -138.3956,
+            -191.856,
+            -21.19939999999999,
+            -172.227
+          ],
+          "position": [
+            -80,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-first",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -149.3975,
+            -107.1085,
+            -129.5945,
+            -92.8915
+          ],
+          "position": [
+            -140,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-second",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -29.3975,
+            -107.1085,
+            -9.5945,
+            -92.8915
+          ],
+          "position": [
+            -20,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "area-operand",
+          "tex": "\\ell\\Delta x",
+          "bounds": [
+            391.976,
+            188.592,
+            446.691,
+            211.408
+          ],
+          "position": [
+            420,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "flux-prefix",
+          "tex": "\\Delta\\Phi=-B",
+          "bounds": [
+            206.8292,
+            190.173,
+            342.5038,
+            212.369
+          ],
+          "position": [
+            274,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-token",
+          "tex": "\\mathcal E",
+          "bounds": [
+            251.936,
+            118.368,
+            269.024,
+            141.632
+          ],
+          "position": [
+            260,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-equals",
+          "tex": "=",
+          "bounds": [
+            292.344,
+            126.24,
+            313.656,
+            133.728
+          ],
+          "position": [
+            303,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-magnitude",
+          "tex": "B\\ell v",
+          "bounds": [
+            355.3395,
+            118.7625,
+            405.1875,
+            141.2375
+          ],
+          "position": [
+            380,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "measured-interval",
+          "tex": "\\Delta t=2\\,\\mathrm{s}",
+          "bounds": [
+            -118.46260000000001,
+            42.784,
+            -41.2954,
+            58.778
+          ],
+          "position": [
+            -80,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-relation",
+          "tex": "I=\\frac{\\mathcal E}{R}",
+          "bounds": [
+            315.231,
+            18.68,
+            401.949,
+            81.32
+          ],
+          "position": [
+            360,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "magnetic-force-name",
+          "tex": "F_B",
+          "bounds": [
+            24.3909,
+            -40.79,
+            55.057691999999996,
+            -19.21
+          ],
+          "position": [
+            40,
+            -30,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-force-vector",
+          "tex": "\\mathbf F_B=I(\\ell\\hat y)\\times\\mathbf B",
+          "bounds": [
+            264.3982,
+            -34.84,
+            454.8458,
+            -6.84
+          ],
+          "position": [
+            360,
+            -20,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "external-force-name",
+          "tex": "F_{\\rm ext}",
+          "bounds": [
+            134.67,
+            -40.471925,
+            173.860875,
+            -19.5275
+          ],
+          "position": [
+            155,
+            -30,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-force-magnitude",
+          "tex": "|F_B|=I\\ell B",
+          "bounds": [
+            295.6812,
+            -88.986,
+            427.5668,
+            -61.013999999999996
+          ],
+          "position": [
+            360,
+            -75,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "external-balance",
+          "tex": "F_{\\rm ext}=I\\ell B",
+          "bounds": [
+            295.0414,
+            -137.078556,
+            425.7426,
+            -112.9208
+          ],
+          "position": [
+            360,
+            -125,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "mechanical-power",
+          "tex": "P_{\\rm mech}=F_{\\rm ext}v",
+          "bounds": [
+            279.13599999999997,
+            -191.770556,
+            441.284,
+            -168.2288
+          ],
+          "position": [
+            360,
+            -180,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-final",
+          "tex": "\\text{Frozen inspection }(\\tau=2.5\\,\\mathrm{s})",
+          "bounds": [
+            218.5316,
+            258.5,
+            499.85839999999996,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "work-displacement",
+          "tex": "\\delta x",
+          "bounds": [
+            57.728,
+            -192.464,
+            81.908,
+            -173.536
+          ],
+          "position": [
+            70,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "power-chain",
+          "tex": "=I(B\\ell v)=I\\mathcal E=I^2R",
+          "bounds": [
+            238.1302,
+            -254.7407,
+            483.22180000000003,
+            -225.260288
+          ],
+          "position": [
+            360,
+            -240,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "resistor-power",
+          "tex": "P_R=I^2R",
+          "bounds": [
+            -379.948,
+            -9.681716,
+            -259.24,
+            19.682136
+          ],
+          "position": [
+            -320,
+            5,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "resistor-heat",
+          "tex": "\\text{heat}",
+          "bounds": [
+            -340.229,
+            -39.755,
+            -300.453,
+            -24.245
+          ],
+          "position": [
+            -320,
+            -32,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    },
+    {
+      "time": 72.199,
+      "physicalTime": 2.5,
+      "rodWorld": [
+        [
+          100,
+          -120
+        ],
+        [
+          100,
+          120
+        ]
+      ],
+      "labels": [
+        {
+          "id": "resistance",
+          "tex": "R",
+          "bounds": [
+            -515.395,
+            -10.559999999999999,
+            -493.735,
+            10.559999999999999
+          ],
+          "position": [
+            -505,
+            0,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "model",
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}",
+          "bounds": [
+            -470.5417,
+            -260.021,
+            -149.4803,
+            -239.97899999999998
+          ],
+          "position": [
+            -310,
+            -250,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "orientation",
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}",
+          "bounds": [
+            -459.76105,
+            268.316,
+            -159.61794999999998,
+            289.384
+          ],
+          "position": [
+            -310,
+            280,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "field-label",
+          "tex": "B\\text{ into page; uniform}",
+          "bounds": [
+            -440.7625,
+            163.6125,
+            -218.71249999999998,
+            186.3875
+          ],
+          "position": [
+            -330,
+            175,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "physical-clock",
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 2.5
+          },
+          "bounds": [
+            -399.8266,
+            226.522,
+            -280.63239999999996,
+            245.098
+          ],
+          "position": [
+            -340,
+            235,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-legend",
+          "tex": "I:\\ \\text{schematic conventional direction}",
+          "bounds": [
+            -487.51959999999997,
+            -221.755,
+            -142.2164,
+            -206.245
+          ],
+          "position": [
+            -315,
+            -214,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "displacement",
+          "tex": "\\Delta x=v\\Delta t",
+          "bounds": [
+            -138.3956,
+            -191.856,
+            -21.19939999999999,
+            -172.227
+          ],
+          "position": [
+            -80,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-first",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -149.3975,
+            -107.1085,
+            -129.5945,
+            -92.8915
+          ],
+          "position": [
+            -140,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "interval-second",
+          "tex": "1\\,\\mathrm{s}",
+          "bounds": [
+            -29.3975,
+            -107.1085,
+            -9.5945,
+            -92.8915
+          ],
+          "position": [
+            -20,
+            -100,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "area-operand",
+          "tex": "\\ell\\Delta x",
+          "bounds": [
+            391.976,
+            188.592,
+            446.691,
+            211.408
+          ],
+          "position": [
+            420,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "flux-prefix",
+          "tex": "\\Delta\\Phi=-B",
+          "bounds": [
+            206.8292,
+            190.173,
+            342.5038,
+            212.369
+          ],
+          "position": [
+            274,
+            200,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-token",
+          "tex": "\\mathcal E",
+          "bounds": [
+            251.936,
+            118.368,
+            269.024,
+            141.632
+          ],
+          "position": [
+            260,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-equals",
+          "tex": "=",
+          "bounds": [
+            292.344,
+            126.24,
+            313.656,
+            133.728
+          ],
+          "position": [
+            303,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "emf-magnitude",
+          "tex": "B\\ell v",
+          "bounds": [
+            355.3395,
+            118.7625,
+            405.1875,
+            141.2375
+          ],
+          "position": [
+            380,
+            130,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "measured-interval",
+          "tex": "\\Delta t=2\\,\\mathrm{s}",
+          "bounds": [
+            -118.46260000000001,
+            42.784,
+            -41.2954,
+            58.778
+          ],
+          "position": [
+            -80,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "current-relation",
+          "tex": "I=\\frac{\\mathcal E}{R}",
+          "bounds": [
+            315.231,
+            18.68,
+            401.949,
+            81.32
+          ],
+          "position": [
+            360,
+            50,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "magnetic-force-name",
+          "tex": "F_B",
+          "bounds": [
+            24.3909,
+            -40.79,
+            55.057691999999996,
+            -19.21
+          ],
+          "position": [
+            40,
+            -30,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-force-vector",
+          "tex": "\\mathbf F_B=I(\\ell\\hat y)\\times\\mathbf B",
+          "bounds": [
+            264.3982,
+            -34.84,
+            454.8458,
+            -6.84
+          ],
+          "position": [
+            360,
+            -20,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "external-force-name",
+          "tex": "F_{\\rm ext}",
+          "bounds": [
+            134.67,
+            -40.471925,
+            173.860875,
+            -19.5275
+          ],
+          "position": [
+            155,
+            -30,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "rod-force-magnitude",
+          "tex": "|F_B|=I\\ell B",
+          "bounds": [
+            295.6812,
+            -88.986,
+            427.5668,
+            -61.013999999999996
+          ],
+          "position": [
+            360,
+            -75,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "external-balance",
+          "tex": "F_{\\rm ext}=I\\ell B",
+          "bounds": [
+            295.0414,
+            -137.078556,
+            425.7426,
+            -112.9208
+          ],
+          "position": [
+            360,
+            -125,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "mechanical-power",
+          "tex": "P_{\\rm mech}=F_{\\rm ext}v",
+          "bounds": [
+            279.13599999999997,
+            -191.770556,
+            441.284,
+            -168.2288
+          ],
+          "position": [
+            360,
+            -180,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "freeze-final",
+          "tex": "\\text{Frozen inspection }(\\tau=2.5\\,\\mathrm{s})",
+          "bounds": [
+            218.5316,
+            258.5,
+            499.85839999999996,
+            281.5
+          ],
+          "position": [
+            360,
+            270,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "work-displacement",
+          "tex": "\\delta x",
+          "bounds": [
+            57.728,
+            -192.464,
+            81.908,
+            -173.536
+          ],
+          "position": [
+            70,
+            -183,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "power-chain",
+          "tex": "=I(B\\ell v)=I\\mathcal E=I^2R",
+          "bounds": [
+            238.1302,
+            -254.7407,
+            483.22180000000003,
+            -225.260288
+          ],
+          "position": [
+            360,
+            -240,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "resistor-power",
+          "tex": "P_R=I^2R",
+          "bounds": [
+            -379.948,
+            -9.681716,
+            -259.24,
+            19.682136
+          ],
+          "position": [
+            -320,
+            5,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        },
+        {
+          "id": "resistor-heat",
+          "tex": "\\text{heat}",
+          "bounds": [
+            -340.229,
+            -39.755,
+            -300.453,
+            -24.245
+          ],
+          "position": [
+            -320,
+            -32,
+            0
+          ],
+          "internalLayers": "single unchanged text geometry"
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "delivery": {
+    "canonical": [
+      1280,
+      720
+    ],
+    "host": [
+      1530,
+      1039
+    ],
+    "navigation": [
+      0,
+      44
+    ],
+    "transport": [
+      640,
+      720
+    ],
+    "audio": "silent",
+    "encodedMedia": false
+  },
+  "limitations": "Source/native geometry checks only; full current-source images and independent four gates still pending."
+}

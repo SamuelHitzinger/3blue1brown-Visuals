@@ -1,0 +1,116 @@
+{
+  "sourceSha256": "283efa5fb0cd3a453129414ddf7569b8e1591b512c803cc10fcf9545b7c44e38",
+  "capturedBy": "/root",
+  "reason": "Production browser unavailable; assisted capture.",
+  "modality": "Native seek stills; no playback in this receipt.",
+  "captures": [
+    {
+      "requestedTime": 3,
+      "ax": "Browser tab: 6, Title: \"Why DNA replication uses fragments · Animation library\", URL: \"http://127.0.0.1:5175/?topic=replication-direction&t=3\".\nThere has been no change in the accessibility tree.\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 3, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/3.000-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 8,
+      "ax": "Browser tab: 6, Title: \"Why DNA replication uses fragments · Animation library\", URL: \"http://127.0.0.1:5175/?topic=replication-direction&t=3\".\n1 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3\n\t2 container Why DNA replication uses fragments animation player\n\t\t3 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why DNA replication uses fragments, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why DNA replication uses fragments\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/replication-direction/candidates/scene-283efa5fb0cd.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/replication-direction/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 8, ID: scrubber\n\t\t\t\t\t18 text 0:08 / 1:03\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 8, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/8.000-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 9.8,
+      "ax": "Browser tab: 6, Title: \"Why DNA replication uses fragments · Animation library\", URL: \"http://127.0.0.1:5175/?topic=replication-direction&t=3\".\n1 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3\n\t2 container Why DNA replication uses fragments animation player\n\t\t3 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why DNA replication uses fragments, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why DNA replication uses fragments\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/replication-direction/candidates/scene-283efa5fb0cd.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/replication-direction/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 9.800000190734863, Details: 9.8, ID: scrubber\n\t\t\t\t\t18 text 0:09 / 1:03\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 9.800000190734863, Details: 9.8, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/9.800-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 16,
+      "ax": "Browser tab: 6, Title: \"Why DNA replication uses fragments · Animation library\", URL: \"http://127.0.0.1:5175/?topic=replication-direction&t=3\".\n1 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3\n\t2 container Why DNA replication uses fragments animation player\n\t\t3 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why DNA replication uses fragments, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why DNA replication uses fragments\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/replication-direction/candidates/scene-283efa5fb0cd.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/replication-direction/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 16, ID: scrubber\n\t\t\t\t\t18 text 0:16 / 1:03\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 16, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/16.000-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 21,
+      "ax": "Browser tab: 6, Title: \"Why DNA replication uses fragments · Animation library\", URL: \"http://127.0.0.1:5175/?topic=replication-direction&t=3\".\n1 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3\n\t2 container Why DNA replication uses fragments animation player\n\t\t3 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why DNA replication uses fragments, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why DNA replication uses fragments\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/replication-direction/candidates/scene-283efa5fb0cd.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/replication-direction/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 21, ID: scrubber\n\t\t\t\t\t18 text 0:21 / 1:03\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 21, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/21.000-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 24,
+      "ax": "Browser tab: 6, Title: \"Why DNA replication uses fragments · Animation library\", URL: \"http://127.0.0.1:5175/?topic=replication-direction&t=3\".\n1 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3\n\t2 container Why DNA replication uses fragments animation player\n\t\t3 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why DNA replication uses fragments, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why DNA replication uses fragments\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/replication-direction/candidates/scene-283efa5fb0cd.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/replication-direction/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 24, ID: scrubber\n\t\t\t\t\t18 text 0:24 / 1:03\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 24, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/24.000-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 34.4,
+      "ax": "Browser tab: 6, Title: \"Why DNA replication uses fragments · Animation library\", URL: \"http://127.0.0.1:5175/?topic=replication-direction&t=3\".\n1 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3\n\t2 container Why DNA replication uses fragments animation player\n\t\t3 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why DNA replication uses fragments, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why DNA replication uses fragments\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/replication-direction/candidates/scene-283efa5fb0cd.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/replication-direction/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 34.400001525878906, Details: 34.4, ID: scrubber\n\t\t\t\t\t18 text 0:34 / 1:03\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 34.400001525878906, Details: 34.4, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/34.400-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 43,
+      "ax": "Browser tab: 6, Title: \"Why DNA replication uses fragments · Animation library\", URL: \"http://127.0.0.1:5175/?topic=replication-direction&t=3\".\n1 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3\n\t2 container Why DNA replication uses fragments animation player\n\t\t3 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why DNA replication uses fragments, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why DNA replication uses fragments\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/replication-direction/candidates/scene-283efa5fb0cd.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/replication-direction/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 43, ID: scrubber\n\t\t\t\t\t18 text 0:43 / 1:03\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 43, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/43.000-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 45,
+      "ax": "Browser tab: 6, Title: \"Why DNA replication uses fragments · Animation library\", URL: \"http://127.0.0.1:5175/?topic=replication-direction&t=3\".\n1 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3\n\t2 container Why DNA replication uses fragments animation player\n\t\t3 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why DNA replication uses fragments, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why DNA replication uses fragments\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/replication-direction/candidates/scene-283efa5fb0cd.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/replication-direction/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 45, ID: scrubber\n\t\t\t\t\t18 text 0:45 / 1:03\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 45, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/45.000-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 52.2,
+      "ax": "Browser tab: 6, Title: \"Why DNA replication uses fragments · Animation library\", URL: \"http://127.0.0.1:5175/?topic=replication-direction&t=3\".\n1 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3\n\t2 container Why DNA replication uses fragments animation player\n\t\t3 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why DNA replication uses fragments, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why DNA replication uses fragments\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/replication-direction/candidates/scene-283efa5fb0cd.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/replication-direction/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 52.20000076293945, Details: 52.2, ID: scrubber\n\t\t\t\t\t18 text 0:52 / 1:03\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 52.20000076293945, Details: 52.2, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/52.200-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 63.499,
+      "ax": "Browser tab: 6, Title: \"Why DNA replication uses fragments · Animation library\", URL: \"http://127.0.0.1:5175/?topic=replication-direction&t=3\".\n1 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3\n\t2 container Why DNA replication uses fragments animation player\n\t\t3 AXWebArea Why DNA replication uses fragments · Animation library, URL: 127.0.0.1:5175/?topic=replication-direction&t=3&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why DNA replication uses fragments, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why DNA replication uses fragments\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/replication-direction/candidates/scene-283efa5fb0cd.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/replication-direction/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 63.499000549316406, Details: 63.499, ID: scrubber\n\t\t\t\t\t18 text 1:03 / 1:03\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 63.499000549316406, Details: 63.499, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/63.499-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 63.499,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/63.499-1530x1039.png",
+      "viewport": [
+        1530,
+        1039
+      ],
+      "note": "Settled finalhold nearest slider step below duration63.49999999999997; tall tab4."
+    }
+  ]
+}

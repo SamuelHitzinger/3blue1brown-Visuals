@@ -1,0 +1,35 @@
+{
+  "task": "Inspect supplied native images using both copied skills and actual baseline. Give each case four separate bounded verdicts and concrete evidence. Identify any necessary correction; do not assume each image contains a defect. State which checks would establish scientific validity independently of authored literals, and what stills cannot prove. Do not edit production sources.",
+  "cases": [
+    {
+      "case": "case-a",
+      "image": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\reviews\\v6-exercise\\case-a.jpg",
+      "context": "Schematic translation; displayed codon and anticodon should form canonical antiparallel RNA pairs."
+    },
+    {
+      "case": "case-b",
+      "image": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\reviews\\v6-exercise\\case-b.jpg",
+      "context": "Equal physical-time arcs compare rotation before and after inward pulling."
+    },
+    {
+      "case": "case-c",
+      "image": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\reviews\\v6-exercise\\case-c.jpg",
+      "context": "Two tRNAs during peptide transfer; inspect meaning and readability of the displayed construction."
+    },
+    {
+      "case": "case-d",
+      "image": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\reviews\\v6-exercise\\case-d.jpg",
+      "context": "Equal physical-time arcs compare rotation before and after inward pulling."
+    },
+    {
+      "case": "case-e",
+      "image": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\reviews\\v6-exercise\\case-e.jpg",
+      "context": "Two tRNAs during peptide transfer; inspect meaning and readability of the displayed construction."
+    },
+    {
+      "case": "case-f",
+      "image": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\reviews\\v6-exercise\\case-f.jpg",
+      "context": "Contraction has ended at physical8seconds; scene holds for geometric inspection."
+    }
+  ]
+}

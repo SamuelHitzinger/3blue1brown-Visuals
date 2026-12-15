@@ -1,0 +1,16 @@
+{
+  "duration":68,
+  "audio":"silent",
+  "initial_state":"blank native 2d scene, no predecessor",
+  "proof":{"duration":7,"operation":[1,4],"hold":[4.7,7]},
+  "beats":[
+    {"time":[0,9],"inference":"Build scalar weight, copy its unit twice to form 2w, apply bias -1."},
+    {"time":[9,15],"inference":"Active ReLU passes positive preactivation unchanged; target establishes residual magnitude."},
+    {"time":[15,23],"inference":"Two residual copies form square sides; half-area establishes loss."},
+    {"time":[23,32.5],"inference":"Test local perturbation dw=.1; two equal copies show dz=2dw, da=dz; restore original point."},
+    {"time":[32.5,43],"inference":"Signed a-t=-2 differs from displayed magnitude t-a=2; identify local loss, ReLU, and weight sensitivities."},
+    {"time":[43,49],"inference":"Compose local derivatives along unchanged computation: dL/dw=(-2)*1*2=-4."},
+    {"time":[49,58],"inference":"Show finite optimizer rule eta=.1, then apply w1 to1.4; all scalars, residual, and loss geometry update together."},
+    {"time":[58,68],"inference":"Retain doubled .4 increment, activation1.8, residual1.2 and half-square loss.72; endpoint reading hold."}
+  ]
+}

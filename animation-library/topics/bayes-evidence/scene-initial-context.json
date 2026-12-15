@@ -1,0 +1,13 @@
+{
+  "previousSceneSummary":"",
+  "source":"scene.js",
+  "camera":{"mode":"2d","height":8,"target":[0,0,0]},
+  "background":"#080D18",
+  "viewport":[1280,720],
+  "model":{"interpretation":"hypothetical expected frequencies, random samples fluctuate","population":100,"defective":10,"sound":90},
+  "sourceGeometry":{"ids":"part-000..part-099","rowMajor":true,"columns":10,"firstCenter":[-5.65,1.8],"pitch":0.43,"squareSide":0.32},
+  "positiveMarkersAtEntry":0,
+  "selectionSchedule":{"defectiveMarkers":[12,14],"soundMarkers":[24,25]},
+  "outgoingExpectation":{"originalParts":100,"positiveCopies":17,"copyTranslation":[6.35,0],"defectiveCopies":8,"soundCopies":9,"allCopiedOpacities":1,"probability":0.47058823529411764},
+  "executedEvidence":"scene-initial-executed.json and scene-endpoint-executed.json"
+}

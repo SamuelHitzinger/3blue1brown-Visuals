@@ -1,0 +1,30 @@
+{
+  "topic": "competitive-occupancy",
+  "candidate": "scene",
+  "sha256": "638212c9f8f1027aebc8ca4f0e82f498f7df46d59bb7006f629b5247ef1e980b",
+  "reviewer": "/root",
+  "status": "provisional targeted repair; author inspection pending",
+  "verdicts": {
+    "reference_style": "revise",
+    "technical_delivery": "unverified",
+    "visual_readability": "unverified",
+    "reasoning": "revise"
+  },
+  "seekTimes": [
+    0,
+    27,
+    72
+  ],
+  "playbackSampleTimes": [
+    34.245,
+    37.734,
+    40.288,
+    48.921
+  ],
+  "evidence": [
+    "enzyme-full-v2-r0-final.png"
+  ],
+  "finding": "More substrate becomes visible, but later only a preselected molecule moves into the site. The text more S opportunities and final average less inhibition carry the key comparison without a visual account of how candidate binding opportunities change relative to fixed inhibitor. No material readability defect observed in inspected stages.",
+  "repair": "Expose the open-site competition with persistent S/I identities and a visible lower/higher-S opportunity comparison. Do not imply numeric rates, equal binding constants, forced ejection, or simultaneous occupancy. Keep selected-event versus average distinction. Author chooses concrete construction.",
+  "scope": "Early targeted review of source and sampled native browser states; not full acceptance. Remaining early turnover and late rebinding playback awaits current repaired candidate."
+}

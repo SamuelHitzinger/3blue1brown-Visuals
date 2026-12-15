@@ -1,0 +1,52 @@
+{
+  "topic": "angular-momentum-radius",
+  "candidate": "proof",
+  "sourceSha256": "60cb8edf5b5536d746076285c550706bdfc60b977be639b77c469740bdf2284c",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\angular-momentum-radius\\candidates\\proof-60cb8edf5b55.js",
+  "skillVersion": "v5",
+  "skillHashes": {
+    "ani1": "b28906f91c7bfb23e68b90b5f804a55ac9a1f2b748a2a52deff8319c585f4fe1",
+    "orch1": "208ce05de25d4f31d9720bf892105389c3cd45f2b123a5c803cfd1d234bfab0e"
+  },
+  "nativeDuration": 7.7999999999999865,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 0,
+      "stateSha256": "2a97559e51ef74564fcce3ebc79e16d8060d2d43a8a4190237de466729186be2"
+    },
+    {
+      "time": 0.25,
+      "objects": 24,
+      "stateSha256": "ccd5f5fa6b0140c05802bc6ad4bdb098d5d41a8a8556124fa91518f7bbbb3095"
+    },
+    {
+      "time": 1.9499999999999966,
+      "objects": 26,
+      "stateSha256": "686d2ffffa6945493c9525fff718741f02e1c6e6ada32595c11f94a27e48857c"
+    },
+    {
+      "time": 3.8999999999999932,
+      "objects": 30,
+      "stateSha256": "6c3e3e417033d4fef434b92d7b49c28ff552b74813ac3e04dc4d2ab6fa56e910"
+    },
+    {
+      "time": 5.84999999999999,
+      "objects": 34,
+      "stateSha256": "18541e0cd281346fd14a017deca062fc15f8570ef381bb2e5d1015b9938c1cea"
+    },
+    {
+      "time": 7.7999999999999865,
+      "objects": 34,
+      "stateSha256": "18541e0cd281346fd14a017deca062fc15f8570ef381bb2e5d1015b9938c1cea"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

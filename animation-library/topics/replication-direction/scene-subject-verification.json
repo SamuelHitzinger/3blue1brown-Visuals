@@ -1,0 +1,3064 @@
+{
+  "source_sha256": "7a76e325e2d4be6fa1990080c5944b91e38747817ca4236ecd55ee1773d76c5c",
+  "duration": 63.49999999999997,
+  "engine": "unchanged native core.js and latex.js",
+  "sampleCount": 3811,
+  "incidenceChecks": 99130,
+  "labelBoundsChecks": 60825,
+  "status": "native subject checks pass; visually uninspected",
+  "criticalCompiledText": {
+    "template-upper-5": "5^{\\prime}",
+    "template-upper-3": "3^{\\prime}",
+    "template-lower-3": "3^{\\prime}",
+    "template-lower-5": "5^{\\prime}",
+    "antiparallel": "\\text{opposite }5^{\\prime}\\!/3^{\\prime}\\text{ orientations}",
+    "addition-note": "\\text{add at }3^{\\prime}",
+    "start-note": "\\text{RNA supplies a }3^{\\prime}\\text{ end}",
+    "reading-name": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+    "reading-name-lower": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+    "new-start": "\\text{new RNA start}",
+    "lagging-name": "\\text{lagging fragments}",
+    "leading-name": "\\text{leading strand}",
+    "three-A": "3^{\\prime}",
+    "five-A": "5^{\\prime}",
+    "primer-name-A": "\\text{RNA}",
+    "three-B": "3^{\\prime}",
+    "five-B": "5^{\\prime}",
+    "primer-name-B": "\\text{RNA}",
+    "three-L": "3^{\\prime}",
+    "five-L": "5^{\\prime}",
+    "primer-name-L": "\\text{RNA}"
+  },
+  "persistentIdentities": [
+    "primer-A",
+    "active-A",
+    "three-A",
+    "added-A-0",
+    "added-A-1",
+    "primer-L",
+    "active-L",
+    "three-L",
+    "added-L-0",
+    "added-L-1",
+    "added-L-2",
+    "added-L-3",
+    "added-L-4",
+    "added-L-5",
+    "added-L-6",
+    "added-L-7",
+    "added-L-8",
+    "added-L-9",
+    "added-L-10",
+    "added-L-11",
+    "added-L-12",
+    "added-L-13",
+    "added-L-14",
+    "added-L-15",
+    "added-L-16",
+    "added-A-2",
+    "added-L-17",
+    "added-A-3",
+    "added-L-18",
+    "added-A-4",
+    "added-L-19",
+    "added-A-5",
+    "added-L-20",
+    "added-A-6",
+    "added-L-21",
+    "added-A-7",
+    "added-L-22",
+    "added-A-8",
+    "added-L-23",
+    "primer-B",
+    "active-B",
+    "three-B",
+    "added-L-24",
+    "added-B-0",
+    "added-L-25",
+    "added-B-1",
+    "added-L-26",
+    "added-B-2",
+    "added-L-27",
+    "added-B-3",
+    "added-L-28",
+    "added-B-4",
+    "added-L-29",
+    "added-B-5",
+    "added-L-30",
+    "added-B-6",
+    "added-L-31",
+    "added-B-7",
+    "added-L-32",
+    "added-B-8",
+    "added-L-33",
+    "added-B-9",
+    "added-L-34",
+    "added-B-10",
+    "added-L-35",
+    "added-B-11",
+    "added-L-36",
+    "added-B-12",
+    "added-L-37",
+    "added-B-13",
+    "added-L-38",
+    "added-B-14",
+    "added-L-39",
+    "added-B-15",
+    "added-L-40",
+    "added-B-16",
+    "added-L-41",
+    "added-B-17",
+    "added-L-42",
+    "added-B-18",
+    "added-L-43"
+  ],
+  "closestGlyphStrokeApproach": {
+    "distance": 7.727000000000004,
+    "time": 18.666666666666668,
+    "label": "primer-name-L",
+    "object": "primer-L"
+  },
+  "strokeCollisions": [],
+  "labelOverlaps": [],
+  "witnessStates": [
+    {
+      "time": 3,
+      "fork": [
+        50,
+        10,
+        0
+      ],
+      "labels": [
+        {
+          "id": "template-upper-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -547.50125,
+            107.1195,
+            -526.785996,
+            132.87802
+          ]
+        },
+        {
+          "id": "template-upper-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            539.25075,
+            17.119500000000002,
+            560.214004,
+            42.87802
+          ]
+        },
+        {
+          "id": "template-lower-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -547.74925,
+            -132.8805,
+            -526.785996,
+            -107.12198000000001
+          ]
+        },
+        {
+          "id": "template-lower-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            539.49875,
+            -35.8805,
+            560.214004,
+            -10.12198
+          ]
+        },
+        {
+          "id": "upper-name",
+          "tex": "\\text{template}",
+          "boundsWorld": [
+            -480.4625,
+            143.9,
+            -385.8125,
+            166.1
+          ]
+        },
+        {
+          "id": "lower-name",
+          "tex": "\\text{opposite template}",
+          "boundsWorld": [
+            -455.55,
+            -170.1,
+            -264.475,
+            -147.9
+          ]
+        },
+        {
+          "id": "antiparallel",
+          "tex": "\\text{opposite }5^{\\prime}\\!/3^{\\prime}\\text{ orientations}",
+          "boundsWorld": [
+            -431.31105,
+            -0.35549999999999926,
+            -108.89195000000001,
+            30.353180000000002
+          ]
+        },
+        {
+          "id": "inspection-0",
+          "tex": "\\text{inspection pause}",
+          "boundsWorld": [
+            -468.9515,
+            -242.0615,
+            -321.1115,
+            -223.9385
+          ]
+        }
+      ]
+    },
+    {
+      "time": 8,
+      "fork": [
+        50,
+        10,
+        0
+      ],
+      "labels": [
+        {
+          "id": "template-upper-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -547.50125,
+            107.1195,
+            -526.785996,
+            132.87802
+          ]
+        },
+        {
+          "id": "template-upper-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            539.25075,
+            17.119500000000002,
+            560.214004,
+            42.87802
+          ]
+        },
+        {
+          "id": "template-lower-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -547.74925,
+            -132.8805,
+            -526.785996,
+            -107.12198000000001
+          ]
+        },
+        {
+          "id": "template-lower-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            539.49875,
+            -35.8805,
+            560.214004,
+            -10.12198
+          ]
+        },
+        {
+          "id": "upper-name",
+          "tex": "\\text{template}",
+          "boundsWorld": [
+            -480.4625,
+            143.9,
+            -385.8125,
+            166.1
+          ]
+        },
+        {
+          "id": "lower-name",
+          "tex": "\\text{opposite template}",
+          "boundsWorld": [
+            -455.55,
+            -170.1,
+            -264.475,
+            -147.9
+          ]
+        },
+        {
+          "id": "primer-name-A",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -158.547,
+            50.727000000000004,
+            -121.555,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-A",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -136.82375,
+            20.950499999999998,
+            -117.444964,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-A",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -180.4025,
+            20.535,
+            -160.11548,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "start-note",
+          "tex": "\\text{RNA supplies a }3^{\\prime}\\text{ end}",
+          "boundsWorld": [
+            -417.86525,
+            -41.540499999999994,
+            -161.97275000000002,
+            -14.46166
+          ]
+        },
+        {
+          "id": "inspection-1",
+          "tex": "\\text{inspection pause}",
+          "boundsWorld": [
+            -468.9515,
+            -242.0615,
+            -321.1115,
+            -223.9385
+          ]
+        }
+      ]
+    },
+    {
+      "time": 9.8,
+      "fork": [
+        50,
+        10,
+        0
+      ],
+      "labels": [
+        {
+          "id": "template-upper-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -547.50125,
+            107.1195,
+            -526.785996,
+            132.87802
+          ]
+        },
+        {
+          "id": "template-upper-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            539.25075,
+            17.119500000000002,
+            560.214004,
+            42.87802
+          ]
+        },
+        {
+          "id": "template-lower-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -547.74925,
+            -132.8805,
+            -526.785996,
+            -107.12198000000001
+          ]
+        },
+        {
+          "id": "template-lower-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            539.49875,
+            -35.8805,
+            560.214004,
+            -10.12198
+          ]
+        },
+        {
+          "id": "upper-name",
+          "tex": "\\text{template}",
+          "boundsWorld": [
+            -480.4625,
+            143.9,
+            -385.8125,
+            166.1
+          ]
+        },
+        {
+          "id": "lower-name",
+          "tex": "\\text{opposite template}",
+          "boundsWorld": [
+            -455.55,
+            -170.1,
+            -264.475,
+            -147.9
+          ]
+        },
+        {
+          "id": "primer-name-A",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -158.547,
+            50.727000000000004,
+            -121.555,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-A",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -136.82375,
+            20.950499999999998,
+            -117.444964,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-A",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -195.40250000000003,
+            20.535,
+            -175.11548000000002,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "addition-note",
+          "tex": "\\text{add at }3^{\\prime}",
+          "boundsWorld": [
+            -455.947,
+            21.366,
+            -352.760448,
+            44.63176
+          ]
+        }
+      ]
+    },
+    {
+      "time": 12,
+      "fork": [
+        50,
+        10,
+        0
+      ],
+      "labels": [
+        {
+          "id": "template-upper-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -547.50125,
+            107.1195,
+            -526.785996,
+            132.87802
+          ]
+        },
+        {
+          "id": "template-upper-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            539.25075,
+            17.119500000000002,
+            560.214004,
+            42.87802
+          ]
+        },
+        {
+          "id": "template-lower-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -547.74925,
+            -132.8805,
+            -526.785996,
+            -107.12198000000001
+          ]
+        },
+        {
+          "id": "template-lower-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            539.49875,
+            -35.8805,
+            560.214004,
+            -10.12198
+          ]
+        },
+        {
+          "id": "upper-name",
+          "tex": "\\text{template}",
+          "boundsWorld": [
+            -480.4625,
+            143.9,
+            -385.8125,
+            166.1
+          ]
+        },
+        {
+          "id": "lower-name",
+          "tex": "\\text{opposite template}",
+          "boundsWorld": [
+            -455.55,
+            -170.1,
+            -264.475,
+            -147.9
+          ]
+        },
+        {
+          "id": "primer-name-A",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -158.547,
+            50.727000000000004,
+            -121.555,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-A",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -136.82375,
+            20.950499999999998,
+            -117.444964,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-A",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -210.4025,
+            20.535,
+            -190.11548,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "addition-note",
+          "tex": "\\text{add at }3^{\\prime}",
+          "boundsWorld": [
+            -455.947,
+            21.366,
+            -352.760448,
+            44.63176
+          ]
+        },
+        {
+          "id": "inspection-2",
+          "tex": "\\text{inspection pause}",
+          "boundsWorld": [
+            -468.9515,
+            -242.0615,
+            -321.1115,
+            -223.9385
+          ]
+        }
+      ]
+    },
+    {
+      "time": 16,
+      "fork": [
+        50,
+        10,
+        0
+      ],
+      "labels": [
+        {
+          "id": "template-upper-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -547.50125,
+            107.1195,
+            -526.785996,
+            132.87802
+          ]
+        },
+        {
+          "id": "template-upper-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            539.25075,
+            17.119500000000002,
+            560.214004,
+            42.87802
+          ]
+        },
+        {
+          "id": "template-lower-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -547.74925,
+            -132.8805,
+            -526.785996,
+            -107.12198000000001
+          ]
+        },
+        {
+          "id": "template-lower-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            539.49875,
+            -35.8805,
+            560.214004,
+            -10.12198
+          ]
+        },
+        {
+          "id": "upper-name",
+          "tex": "\\text{template}",
+          "boundsWorld": [
+            -480.4625,
+            143.9,
+            -385.8125,
+            166.1
+          ]
+        },
+        {
+          "id": "lower-name",
+          "tex": "\\text{opposite template}",
+          "boundsWorld": [
+            -455.55,
+            -170.1,
+            -264.475,
+            -147.9
+          ]
+        },
+        {
+          "id": "primer-name-A",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -158.547,
+            50.727000000000004,
+            -121.555,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-A",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -136.82375,
+            20.950499999999998,
+            -117.444964,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-A",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -230.4025,
+            20.535,
+            -210.11548,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "reading-name",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -342.855,
+            226.958,
+            -88.30044799999997,
+            255.03976
+          ]
+        },
+        {
+          "id": "synthesis-name-A",
+          "tex": "5^{\\prime}\\!\\to3^{\\prime}",
+          "boundsWorld": [
+            -261.54375,
+            -57.3875,
+            -190.6879,
+            -36.6145
+          ]
+        },
+        {
+          "id": "synthesis-name",
+          "tex": "\\text{DNA synthesis}",
+          "boundsWorld": [
+            -488.9125,
+            -18.5,
+            -329.2875,
+            4.5
+          ]
+        },
+        {
+          "id": "fragment-A",
+          "tex": "A",
+          "boundsWorld": [
+            -160.5,
+            -55.95,
+            -143.225,
+            -38.05
+          ]
+        },
+        {
+          "id": "inspection-3",
+          "tex": "\\text{inspection pause}",
+          "boundsWorld": [
+            -468.9515,
+            -242.0615,
+            -321.1115,
+            -223.9385
+          ]
+        }
+      ]
+    },
+    {
+      "time": 21,
+      "fork": [
+        50,
+        10,
+        0
+      ],
+      "labels": [
+        {
+          "id": "template-upper-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -547.50125,
+            107.1195,
+            -526.785996,
+            132.87802
+          ]
+        },
+        {
+          "id": "template-upper-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            539.25075,
+            17.119500000000002,
+            560.214004,
+            42.87802
+          ]
+        },
+        {
+          "id": "template-lower-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -547.74925,
+            -132.8805,
+            -526.785996,
+            -107.12198000000001
+          ]
+        },
+        {
+          "id": "template-lower-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            539.49875,
+            -35.8805,
+            560.214004,
+            -10.12198
+          ]
+        },
+        {
+          "id": "upper-name",
+          "tex": "\\text{template}",
+          "boundsWorld": [
+            -480.4625,
+            143.9,
+            -385.8125,
+            166.1
+          ]
+        },
+        {
+          "id": "lower-name",
+          "tex": "\\text{opposite template}",
+          "boundsWorld": [
+            -455.55,
+            -170.1,
+            -264.475,
+            -147.9
+          ]
+        },
+        {
+          "id": "primer-name-A",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -158.547,
+            50.727000000000004,
+            -121.555,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-A",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -136.82375,
+            20.950499999999998,
+            -117.444964,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-A",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -230.4025,
+            20.535,
+            -210.11548,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "reading-name",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -342.855,
+            226.958,
+            -88.30044799999997,
+            255.03976
+          ]
+        },
+        {
+          "id": "synthesis-name-A",
+          "tex": "5^{\\prime}\\!\\to3^{\\prime}",
+          "boundsWorld": [
+            -261.54375,
+            -57.3875,
+            -190.6879,
+            -36.6145
+          ]
+        },
+        {
+          "id": "synthesis-name",
+          "tex": "\\text{DNA synthesis}",
+          "boundsWorld": [
+            -488.9125,
+            -18.5,
+            -329.2875,
+            4.5
+          ]
+        },
+        {
+          "id": "fragment-A",
+          "tex": "A",
+          "boundsWorld": [
+            -160.5,
+            -55.95,
+            -143.225,
+            -38.05
+          ]
+        },
+        {
+          "id": "primer-name-L",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -478.547,
+            -64.273,
+            -441.555,
+            -51.727000000000004
+          ]
+        },
+        {
+          "id": "five-L",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -498.8075,
+            -45.803,
+            -481.433416,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "three-L",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -439.0155,
+            -45.803,
+            -421.433416,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "inspection-4",
+          "tex": "\\text{inspection pause}",
+          "boundsWorld": [
+            -468.9515,
+            -242.0615,
+            -321.1115,
+            -223.9385
+          ]
+        }
+      ]
+    },
+    {
+      "time": 24,
+      "fork": [
+        50,
+        10,
+        0
+      ],
+      "labels": [
+        {
+          "id": "template-upper-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -547.50125,
+            107.1195,
+            -526.785996,
+            132.87802
+          ]
+        },
+        {
+          "id": "template-upper-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            539.25075,
+            17.119500000000002,
+            560.214004,
+            42.87802
+          ]
+        },
+        {
+          "id": "template-lower-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -547.74925,
+            -132.8805,
+            -526.785996,
+            -107.12198000000001
+          ]
+        },
+        {
+          "id": "template-lower-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            539.49875,
+            -35.8805,
+            560.214004,
+            -10.12198
+          ]
+        },
+        {
+          "id": "upper-name",
+          "tex": "\\text{template}",
+          "boundsWorld": [
+            -480.4625,
+            143.9,
+            -385.8125,
+            166.1
+          ]
+        },
+        {
+          "id": "lower-name",
+          "tex": "\\text{opposite template}",
+          "boundsWorld": [
+            -455.55,
+            -170.1,
+            -264.475,
+            -147.9
+          ]
+        },
+        {
+          "id": "primer-name-A",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -158.547,
+            50.727000000000004,
+            -121.555,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-A",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -136.82375,
+            20.950499999999998,
+            -117.444964,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-A",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -230.4025,
+            20.535,
+            -210.11548,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "reading-name",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -342.855,
+            226.958,
+            -88.30044799999997,
+            255.03976
+          ]
+        },
+        {
+          "id": "synthesis-name-A",
+          "tex": "5^{\\prime}\\!\\to3^{\\prime}",
+          "boundsWorld": [
+            -261.54375,
+            -57.3875,
+            -190.6879,
+            -36.6145
+          ]
+        },
+        {
+          "id": "synthesis-name",
+          "tex": "\\text{DNA synthesis}",
+          "boundsWorld": [
+            -488.9125,
+            -18.5,
+            -329.2875,
+            4.5
+          ]
+        },
+        {
+          "id": "fragment-A",
+          "tex": "A",
+          "boundsWorld": [
+            -160.5,
+            -55.95,
+            -143.225,
+            -38.05
+          ]
+        },
+        {
+          "id": "primer-name-L",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -478.547,
+            -64.273,
+            -441.555,
+            -51.727000000000004
+          ]
+        },
+        {
+          "id": "five-L",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -498.8075,
+            -45.803,
+            -481.433416,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "three-L",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -259.57105555555506,
+            -45.803,
+            -241.98897155555508,
+            -24.199080000000002
+          ]
+        }
+      ]
+    },
+    {
+      "time": 28,
+      "fork": [
+        50,
+        10,
+        0
+      ],
+      "labels": [
+        {
+          "id": "template-upper-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -547.50125,
+            107.1195,
+            -526.785996,
+            132.87802
+          ]
+        },
+        {
+          "id": "template-upper-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            539.25075,
+            17.119500000000002,
+            560.214004,
+            42.87802
+          ]
+        },
+        {
+          "id": "template-lower-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -547.74925,
+            -132.8805,
+            -526.785996,
+            -107.12198000000001
+          ]
+        },
+        {
+          "id": "template-lower-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            539.49875,
+            -35.8805,
+            560.214004,
+            -10.12198
+          ]
+        },
+        {
+          "id": "upper-name",
+          "tex": "\\text{template}",
+          "boundsWorld": [
+            -480.4625,
+            143.9,
+            -385.8125,
+            166.1
+          ]
+        },
+        {
+          "id": "lower-name",
+          "tex": "\\text{opposite template}",
+          "boundsWorld": [
+            -455.55,
+            -170.1,
+            -264.475,
+            -147.9
+          ]
+        },
+        {
+          "id": "primer-name-A",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -158.547,
+            50.727000000000004,
+            -121.555,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-A",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -136.82375,
+            20.950499999999998,
+            -117.444964,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-A",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -230.4025,
+            20.535,
+            -210.11548,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "reading-name",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -342.855,
+            226.958,
+            -88.30044799999997,
+            255.03976
+          ]
+        },
+        {
+          "id": "synthesis-name-A",
+          "tex": "5^{\\prime}\\!\\to3^{\\prime}",
+          "boundsWorld": [
+            -261.54375,
+            -57.3875,
+            -190.6879,
+            -36.6145
+          ]
+        },
+        {
+          "id": "synthesis-name",
+          "tex": "\\text{DNA synthesis}",
+          "boundsWorld": [
+            -488.9125,
+            -18.5,
+            -329.2875,
+            4.5
+          ]
+        },
+        {
+          "id": "fragment-A",
+          "tex": "A",
+          "boundsWorld": [
+            -160.5,
+            -55.95,
+            -143.225,
+            -38.05
+          ]
+        },
+        {
+          "id": "primer-name-L",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -478.547,
+            -64.273,
+            -441.555,
+            -51.727000000000004
+          ]
+        },
+        {
+          "id": "five-L",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -498.8075,
+            -45.803,
+            -481.433416,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "three-L",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -99.0155,
+            -45.803,
+            -81.433416,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "reading-name-lower",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -224.15625,
+            -247.5375,
+            3.124600000000015,
+            -222.4645
+          ]
+        },
+        {
+          "id": "inspection-5",
+          "tex": "\\text{inspection pause}",
+          "boundsWorld": [
+            -468.9515,
+            -242.0615,
+            -321.1115,
+            -223.9385
+          ]
+        }
+      ]
+    },
+    {
+      "time": 34.4,
+      "fork": [
+        160.00000000000037,
+        10,
+        0
+      ],
+      "labels": [
+        {
+          "id": "template-upper-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -547.50125,
+            107.1195,
+            -526.785996,
+            132.87802
+          ]
+        },
+        {
+          "id": "template-upper-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            539.25075,
+            17.119500000000002,
+            560.214004,
+            42.87802
+          ]
+        },
+        {
+          "id": "template-lower-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -547.74925,
+            -132.8805,
+            -526.785996,
+            -107.12198000000001
+          ]
+        },
+        {
+          "id": "template-lower-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            539.49875,
+            -35.8805,
+            560.214004,
+            -10.12198
+          ]
+        },
+        {
+          "id": "upper-name",
+          "tex": "\\text{template}",
+          "boundsWorld": [
+            -480.4625,
+            143.9,
+            -385.8125,
+            166.1
+          ]
+        },
+        {
+          "id": "lower-name",
+          "tex": "\\text{opposite template}",
+          "boundsWorld": [
+            -455.55,
+            -170.1,
+            -264.475,
+            -147.9
+          ]
+        },
+        {
+          "id": "primer-name-A",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -158.547,
+            50.727000000000004,
+            -121.555,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-A",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -136.82375,
+            20.950499999999998,
+            -117.444964,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-A",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -300.4025000000002,
+            20.535,
+            -280.1154800000002,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "reading-name",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -342.855,
+            226.958,
+            -88.30044799999997,
+            255.03976
+          ]
+        },
+        {
+          "id": "synthesis-name-A",
+          "tex": "5^{\\prime}\\!\\to3^{\\prime}",
+          "boundsWorld": [
+            -261.54375,
+            -57.3875,
+            -190.6879,
+            -36.6145
+          ]
+        },
+        {
+          "id": "synthesis-name",
+          "tex": "\\text{DNA synthesis}",
+          "boundsWorld": [
+            -488.9125,
+            -18.5,
+            -329.2875,
+            4.5
+          ]
+        },
+        {
+          "id": "fragment-A",
+          "tex": "A",
+          "boundsWorld": [
+            -160.5,
+            -55.95,
+            -143.225,
+            -38.05
+          ]
+        },
+        {
+          "id": "primer-name-L",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -478.547,
+            -64.273,
+            -441.555,
+            -51.727000000000004
+          ]
+        },
+        {
+          "id": "five-L",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -498.8075,
+            -45.803,
+            -481.433416,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "three-L",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            10.984500000000374,
+            -45.803,
+            28.566584000000372,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "reading-name-lower",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -224.15625,
+            -247.5375,
+            3.124600000000015,
+            -222.4645
+          ]
+        },
+        {
+          "id": "fork-name",
+          "tex": "\\text{fork opens}",
+          "boundsWorld": [
+            278.764,
+            -242.586,
+            400.984,
+            -217.414
+          ]
+        }
+      ]
+    },
+    {
+      "time": 40,
+      "fork": [
+        270,
+        10,
+        0
+      ],
+      "labels": [
+        {
+          "id": "template-upper-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -547.50125,
+            107.1195,
+            -526.785996,
+            132.87802
+          ]
+        },
+        {
+          "id": "template-upper-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            539.25075,
+            17.119500000000002,
+            560.214004,
+            42.87802
+          ]
+        },
+        {
+          "id": "template-lower-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -547.74925,
+            -132.8805,
+            -526.785996,
+            -107.12198000000001
+          ]
+        },
+        {
+          "id": "template-lower-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            539.49875,
+            -35.8805,
+            560.214004,
+            -10.12198
+          ]
+        },
+        {
+          "id": "upper-name",
+          "tex": "\\text{template}",
+          "boundsWorld": [
+            -480.4625,
+            143.9,
+            -385.8125,
+            166.1
+          ]
+        },
+        {
+          "id": "lower-name",
+          "tex": "\\text{opposite template}",
+          "boundsWorld": [
+            -455.55,
+            -170.1,
+            -264.475,
+            -147.9
+          ]
+        },
+        {
+          "id": "primer-name-A",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -158.547,
+            50.727000000000004,
+            -121.555,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-A",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -136.82375,
+            20.950499999999998,
+            -117.444964,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-A",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -370.4025,
+            20.535,
+            -350.11548,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "reading-name",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -342.855,
+            226.958,
+            -88.30044799999997,
+            255.03976
+          ]
+        },
+        {
+          "id": "synthesis-name-A",
+          "tex": "5^{\\prime}\\!\\to3^{\\prime}",
+          "boundsWorld": [
+            -261.54375,
+            -57.3875,
+            -190.6879,
+            -36.6145
+          ]
+        },
+        {
+          "id": "synthesis-name",
+          "tex": "\\text{DNA synthesis}",
+          "boundsWorld": [
+            -488.9125,
+            -18.5,
+            -329.2875,
+            4.5
+          ]
+        },
+        {
+          "id": "fragment-A",
+          "tex": "A",
+          "boundsWorld": [
+            -160.5,
+            -55.95,
+            -143.225,
+            -38.05
+          ]
+        },
+        {
+          "id": "primer-name-L",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -478.547,
+            -64.273,
+            -441.555,
+            -51.727000000000004
+          ]
+        },
+        {
+          "id": "five-L",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -498.8075,
+            -45.803,
+            -481.433416,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "three-L",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            120.98450000000011,
+            -45.803,
+            138.56658400000012,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "reading-name-lower",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -224.15625,
+            -247.5375,
+            3.124600000000015,
+            -222.4645
+          ]
+        },
+        {
+          "id": "fork-name",
+          "tex": "\\text{fork opens}",
+          "boundsWorld": [
+            278.764,
+            -242.586,
+            400.984,
+            -217.414
+          ]
+        },
+        {
+          "id": "inspection-6",
+          "tex": "\\text{inspection pause}",
+          "boundsWorld": [
+            -468.9515,
+            -242.0615,
+            -321.1115,
+            -223.9385
+          ]
+        }
+      ]
+    },
+    {
+      "time": 43,
+      "fork": [
+        270,
+        10,
+        0
+      ],
+      "labels": [
+        {
+          "id": "template-upper-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -547.50125,
+            107.1195,
+            -526.785996,
+            132.87802
+          ]
+        },
+        {
+          "id": "template-upper-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            539.25075,
+            17.119500000000002,
+            560.214004,
+            42.87802
+          ]
+        },
+        {
+          "id": "template-lower-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -547.74925,
+            -132.8805,
+            -526.785996,
+            -107.12198000000001
+          ]
+        },
+        {
+          "id": "template-lower-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            539.49875,
+            -35.8805,
+            560.214004,
+            -10.12198
+          ]
+        },
+        {
+          "id": "upper-name",
+          "tex": "\\text{template}",
+          "boundsWorld": [
+            -480.4625,
+            143.9,
+            -385.8125,
+            166.1
+          ]
+        },
+        {
+          "id": "lower-name",
+          "tex": "\\text{opposite template}",
+          "boundsWorld": [
+            -455.55,
+            -170.1,
+            -264.475,
+            -147.9
+          ]
+        },
+        {
+          "id": "primer-name-A",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -158.547,
+            50.727000000000004,
+            -121.555,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-A",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -136.82375,
+            20.950499999999998,
+            -117.444964,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-A",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -370.4025,
+            20.535,
+            -350.11548,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "reading-name",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -342.855,
+            226.958,
+            -88.30044799999997,
+            255.03976
+          ]
+        },
+        {
+          "id": "synthesis-name-A",
+          "tex": "5^{\\prime}\\!\\to3^{\\prime}",
+          "boundsWorld": [
+            -261.54375,
+            -57.3875,
+            -190.6879,
+            -36.6145
+          ]
+        },
+        {
+          "id": "synthesis-name",
+          "tex": "\\text{DNA synthesis}",
+          "boundsWorld": [
+            -488.9125,
+            -18.5,
+            -329.2875,
+            4.5
+          ]
+        },
+        {
+          "id": "fragment-A",
+          "tex": "A",
+          "boundsWorld": [
+            -160.5,
+            -55.95,
+            -143.225,
+            -38.05
+          ]
+        },
+        {
+          "id": "primer-name-L",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -478.547,
+            -64.273,
+            -441.555,
+            -51.727000000000004
+          ]
+        },
+        {
+          "id": "five-L",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -498.8075,
+            -45.803,
+            -481.433416,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "three-L",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            120.98450000000011,
+            -45.803,
+            138.56658400000012,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "reading-name-lower",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -224.15625,
+            -247.5375,
+            3.124600000000015,
+            -222.4645
+          ]
+        },
+        {
+          "id": "fork-name",
+          "tex": "\\text{fork opens}",
+          "boundsWorld": [
+            278.764,
+            -242.586,
+            400.984,
+            -217.414
+          ]
+        },
+        {
+          "id": "new-template-name",
+          "tex": "\\text{newly exposed}",
+          "boundsWorld": [
+            -15.875,
+            160.775,
+            137.97500000000002,
+            183.225
+          ]
+        },
+        {
+          "id": "inspection-7",
+          "tex": "\\text{inspection pause}",
+          "boundsWorld": [
+            -468.9515,
+            -242.0615,
+            -321.1115,
+            -223.9385
+          ]
+        }
+      ]
+    },
+    {
+      "time": 45,
+      "fork": [
+        290.0000000000001,
+        10,
+        0
+      ],
+      "labels": [
+        {
+          "id": "template-upper-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -547.50125,
+            107.1195,
+            -526.785996,
+            132.87802
+          ]
+        },
+        {
+          "id": "template-upper-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            539.25075,
+            17.119500000000002,
+            560.214004,
+            42.87802
+          ]
+        },
+        {
+          "id": "template-lower-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -547.74925,
+            -132.8805,
+            -526.785996,
+            -107.12198000000001
+          ]
+        },
+        {
+          "id": "template-lower-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            539.49875,
+            -35.8805,
+            560.214004,
+            -10.12198
+          ]
+        },
+        {
+          "id": "upper-name",
+          "tex": "\\text{template}",
+          "boundsWorld": [
+            -480.4625,
+            143.9,
+            -385.8125,
+            166.1
+          ]
+        },
+        {
+          "id": "lower-name",
+          "tex": "\\text{opposite template}",
+          "boundsWorld": [
+            -455.55,
+            -170.1,
+            -264.475,
+            -147.9
+          ]
+        },
+        {
+          "id": "primer-name-A",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -158.547,
+            50.727000000000004,
+            -121.555,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-A",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -136.82375,
+            20.950499999999998,
+            -117.444964,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-A",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -370.4025,
+            20.535,
+            -350.11548,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "reading-name",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -342.855,
+            226.958,
+            -88.30044799999997,
+            255.03976
+          ]
+        },
+        {
+          "id": "synthesis-name-A",
+          "tex": "5^{\\prime}\\!\\to3^{\\prime}",
+          "boundsWorld": [
+            -261.54375,
+            -57.3875,
+            -190.6879,
+            -36.6145
+          ]
+        },
+        {
+          "id": "synthesis-name",
+          "tex": "\\text{DNA synthesis}",
+          "boundsWorld": [
+            -488.9125,
+            -18.5,
+            -329.2875,
+            4.5
+          ]
+        },
+        {
+          "id": "fragment-A",
+          "tex": "A",
+          "boundsWorld": [
+            -160.5,
+            -55.95,
+            -143.225,
+            -38.05
+          ]
+        },
+        {
+          "id": "primer-name-L",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -478.547,
+            -64.273,
+            -441.555,
+            -51.727000000000004
+          ]
+        },
+        {
+          "id": "five-L",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -498.8075,
+            -45.803,
+            -481.433416,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "three-L",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            140.98450000000025,
+            -45.803,
+            158.56658400000026,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "reading-name-lower",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -224.15625,
+            -247.5375,
+            3.124600000000015,
+            -222.4645
+          ]
+        },
+        {
+          "id": "fork-name",
+          "tex": "\\text{fork opens}",
+          "boundsWorld": [
+            278.764,
+            -242.586,
+            400.984,
+            -217.414
+          ]
+        },
+        {
+          "id": "primer-name-B",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            111.453,
+            50.727000000000004,
+            148.445,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-B",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            133.17625,
+            20.950499999999998,
+            152.555036,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-B",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            89.5975,
+            20.535,
+            109.88452,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "new-start",
+          "tex": "\\text{new RNA start}",
+          "boundsWorld": [
+            44.099999999999994,
+            145.775,
+            205.125,
+            164.225
+          ]
+        }
+      ]
+    },
+    {
+      "time": 47,
+      "fork": [
+        310,
+        10,
+        0
+      ],
+      "labels": [
+        {
+          "id": "template-upper-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -547.50125,
+            107.1195,
+            -526.785996,
+            132.87802
+          ]
+        },
+        {
+          "id": "template-upper-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            539.25075,
+            17.119500000000002,
+            560.214004,
+            42.87802
+          ]
+        },
+        {
+          "id": "template-lower-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -547.74925,
+            -132.8805,
+            -526.785996,
+            -107.12198000000001
+          ]
+        },
+        {
+          "id": "template-lower-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            539.49875,
+            -35.8805,
+            560.214004,
+            -10.12198
+          ]
+        },
+        {
+          "id": "upper-name",
+          "tex": "\\text{template}",
+          "boundsWorld": [
+            -480.4625,
+            143.9,
+            -385.8125,
+            166.1
+          ]
+        },
+        {
+          "id": "lower-name",
+          "tex": "\\text{opposite template}",
+          "boundsWorld": [
+            -455.55,
+            -170.1,
+            -264.475,
+            -147.9
+          ]
+        },
+        {
+          "id": "primer-name-A",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -158.547,
+            50.727000000000004,
+            -121.555,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-A",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -136.82375,
+            20.950499999999998,
+            -117.444964,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-A",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -370.4025,
+            20.535,
+            -350.11548,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "reading-name",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -342.855,
+            226.958,
+            -88.30044799999997,
+            255.03976
+          ]
+        },
+        {
+          "id": "synthesis-name-A",
+          "tex": "5^{\\prime}\\!\\to3^{\\prime}",
+          "boundsWorld": [
+            -261.54375,
+            -57.3875,
+            -190.6879,
+            -36.6145
+          ]
+        },
+        {
+          "id": "synthesis-name",
+          "tex": "\\text{DNA synthesis}",
+          "boundsWorld": [
+            -488.9125,
+            -18.5,
+            -329.2875,
+            4.5
+          ]
+        },
+        {
+          "id": "fragment-A",
+          "tex": "A",
+          "boundsWorld": [
+            -160.5,
+            -55.95,
+            -143.225,
+            -38.05
+          ]
+        },
+        {
+          "id": "primer-name-L",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -478.547,
+            -64.273,
+            -441.555,
+            -51.727000000000004
+          ]
+        },
+        {
+          "id": "five-L",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -498.8075,
+            -45.803,
+            -481.433416,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "three-L",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            160.9845000000001,
+            -45.803,
+            178.56658400000012,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "reading-name-lower",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -224.15625,
+            -247.5375,
+            3.124600000000015,
+            -222.4645
+          ]
+        },
+        {
+          "id": "fork-name",
+          "tex": "\\text{fork opens}",
+          "boundsWorld": [
+            278.764,
+            -242.586,
+            400.984,
+            -217.414
+          ]
+        },
+        {
+          "id": "primer-name-B",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            111.453,
+            50.727000000000004,
+            148.445,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-B",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            133.17625,
+            20.950499999999998,
+            152.555036,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-B",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            89.5975,
+            20.535,
+            109.88452,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "new-start",
+          "tex": "\\text{new RNA start}",
+          "boundsWorld": [
+            44.099999999999994,
+            145.775,
+            205.125,
+            164.225
+          ]
+        },
+        {
+          "id": "inspection-8",
+          "tex": "\\text{inspection pause}",
+          "boundsWorld": [
+            -468.9515,
+            -242.0615,
+            -321.1115,
+            -223.9385
+          ]
+        }
+      ]
+    },
+    {
+      "time": 52.2,
+      "fork": [
+        370.0000000000003,
+        10,
+        0
+      ],
+      "labels": [
+        {
+          "id": "template-upper-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -547.50125,
+            107.1195,
+            -526.785996,
+            132.87802
+          ]
+        },
+        {
+          "id": "template-upper-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            539.25075,
+            17.119500000000002,
+            560.214004,
+            42.87802
+          ]
+        },
+        {
+          "id": "template-lower-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -547.74925,
+            -132.8805,
+            -526.785996,
+            -107.12198000000001
+          ]
+        },
+        {
+          "id": "template-lower-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            539.49875,
+            -35.8805,
+            560.214004,
+            -10.12198
+          ]
+        },
+        {
+          "id": "upper-name",
+          "tex": "\\text{template}",
+          "boundsWorld": [
+            -480.4625,
+            143.9,
+            -385.8125,
+            166.1
+          ]
+        },
+        {
+          "id": "lower-name",
+          "tex": "\\text{opposite template}",
+          "boundsWorld": [
+            -455.55,
+            -170.1,
+            -264.475,
+            -147.9
+          ]
+        },
+        {
+          "id": "primer-name-A",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -158.547,
+            50.727000000000004,
+            -121.555,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-A",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -136.82375,
+            20.950499999999998,
+            -117.444964,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-A",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -370.4025,
+            20.535,
+            -350.11548,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "reading-name",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -342.855,
+            226.958,
+            -88.30044799999997,
+            255.03976
+          ]
+        },
+        {
+          "id": "synthesis-name-A",
+          "tex": "5^{\\prime}\\!\\to3^{\\prime}",
+          "boundsWorld": [
+            -261.54375,
+            -57.3875,
+            -190.6879,
+            -36.6145
+          ]
+        },
+        {
+          "id": "synthesis-name",
+          "tex": "\\text{DNA synthesis}",
+          "boundsWorld": [
+            -488.9125,
+            -18.5,
+            -329.2875,
+            4.5
+          ]
+        },
+        {
+          "id": "fragment-A",
+          "tex": "A",
+          "boundsWorld": [
+            -160.5,
+            -55.95,
+            -143.225,
+            -38.05
+          ]
+        },
+        {
+          "id": "primer-name-L",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -478.547,
+            -64.273,
+            -441.555,
+            -51.727000000000004
+          ]
+        },
+        {
+          "id": "five-L",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -498.8075,
+            -45.803,
+            -481.433416,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "three-L",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            220.9844999999999,
+            -45.803,
+            238.56658399999992,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "reading-name-lower",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -224.15625,
+            -247.5375,
+            3.124600000000015,
+            -222.4645
+          ]
+        },
+        {
+          "id": "fork-name",
+          "tex": "\\text{fork opens}",
+          "boundsWorld": [
+            278.764,
+            -242.586,
+            400.984,
+            -217.414
+          ]
+        },
+        {
+          "id": "primer-name-B",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            111.453,
+            50.727000000000004,
+            148.445,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-B",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            133.17625,
+            20.950499999999998,
+            152.555036,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-B",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -5.402500000000426,
+            20.535,
+            14.884519999999572,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "synthesis-name-B",
+          "tex": "5^{\\prime}\\!\\to3^{\\prime}",
+          "boundsWorld": [
+            8.456249999999997,
+            -57.3875,
+            79.31209999999999,
+            -36.6145
+          ]
+        },
+        {
+          "id": "fragment-B",
+          "tex": "B",
+          "boundsWorld": [
+            109.3875,
+            -55.5375,
+            127.4125,
+            -38.4625
+          ]
+        }
+      ]
+    },
+    {
+      "time": 56.5,
+      "fork": [
+        430,
+        10,
+        0
+      ],
+      "labels": [
+        {
+          "id": "template-upper-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -547.50125,
+            107.1195,
+            -526.785996,
+            132.87802
+          ]
+        },
+        {
+          "id": "template-upper-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            539.25075,
+            17.119500000000002,
+            560.214004,
+            42.87802
+          ]
+        },
+        {
+          "id": "template-lower-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -547.74925,
+            -132.8805,
+            -526.785996,
+            -107.12198000000001
+          ]
+        },
+        {
+          "id": "template-lower-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            539.49875,
+            -35.8805,
+            560.214004,
+            -10.12198
+          ]
+        },
+        {
+          "id": "primer-name-A",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -158.547,
+            50.727000000000004,
+            -121.555,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-A",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -136.82375,
+            20.950499999999998,
+            -117.444964,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-A",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -370.4025,
+            20.535,
+            -350.11548,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "reading-name",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -342.855,
+            226.958,
+            -88.30044799999997,
+            255.03976
+          ]
+        },
+        {
+          "id": "synthesis-name-A",
+          "tex": "5^{\\prime}\\!\\to3^{\\prime}",
+          "boundsWorld": [
+            -261.54375,
+            -57.3875,
+            -190.6879,
+            -36.6145
+          ]
+        },
+        {
+          "id": "synthesis-name",
+          "tex": "\\text{DNA synthesis}",
+          "boundsWorld": [
+            -488.9125,
+            -18.5,
+            -329.2875,
+            4.5
+          ]
+        },
+        {
+          "id": "fragment-A",
+          "tex": "A",
+          "boundsWorld": [
+            -160.5,
+            -55.95,
+            -143.225,
+            -38.05
+          ]
+        },
+        {
+          "id": "primer-name-L",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -478.547,
+            -64.273,
+            -441.555,
+            -51.727000000000004
+          ]
+        },
+        {
+          "id": "five-L",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -498.8075,
+            -45.803,
+            -481.433416,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "three-L",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            280.98449999999923,
+            -45.803,
+            298.5665839999992,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "reading-name-lower",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -224.15625,
+            -247.5375,
+            3.124600000000015,
+            -222.4645
+          ]
+        },
+        {
+          "id": "fork-name",
+          "tex": "\\text{fork opens}",
+          "boundsWorld": [
+            278.764,
+            -242.586,
+            400.984,
+            -217.414
+          ]
+        },
+        {
+          "id": "primer-name-B",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            111.453,
+            50.727000000000004,
+            148.445,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-B",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            133.17625,
+            20.950499999999998,
+            152.555036,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-B",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -100.4025,
+            20.535,
+            -80.11548,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "synthesis-name-B",
+          "tex": "5^{\\prime}\\!\\to3^{\\prime}",
+          "boundsWorld": [
+            8.456249999999997,
+            -57.3875,
+            79.31209999999999,
+            -36.6145
+          ]
+        },
+        {
+          "id": "fragment-B",
+          "tex": "B",
+          "boundsWorld": [
+            109.3875,
+            -55.5375,
+            127.4125,
+            -38.4625
+          ]
+        },
+        {
+          "id": "lagging-name",
+          "tex": "\\text{lagging fragments}",
+          "boundsWorld": [
+            -449.924,
+            142.7015,
+            -244.31900000000002,
+            167.2985
+          ]
+        },
+        {
+          "id": "leading-name",
+          "tex": "\\text{leading strand}",
+          "boundsWorld": [
+            -442.3095,
+            -171.15,
+            -277.5555,
+            -146.85
+          ]
+        },
+        {
+          "id": "inspection-9",
+          "tex": "\\text{inspection pause}",
+          "boundsWorld": [
+            -468.9515,
+            -242.0615,
+            -321.1115,
+            -223.9385
+          ]
+        }
+      ]
+    },
+    {
+      "time": 63.5,
+      "fork": [
+        430,
+        10,
+        0
+      ],
+      "labels": [
+        {
+          "id": "template-upper-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -547.50125,
+            107.1195,
+            -526.785996,
+            132.87802
+          ]
+        },
+        {
+          "id": "template-upper-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            539.25075,
+            17.119500000000002,
+            560.214004,
+            42.87802
+          ]
+        },
+        {
+          "id": "template-lower-3",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -547.74925,
+            -132.8805,
+            -526.785996,
+            -107.12198000000001
+          ]
+        },
+        {
+          "id": "template-lower-5",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            539.49875,
+            -35.8805,
+            560.214004,
+            -10.12198
+          ]
+        },
+        {
+          "id": "primer-name-A",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -158.547,
+            50.727000000000004,
+            -121.555,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-A",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -136.82375,
+            20.950499999999998,
+            -117.444964,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-A",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -370.4025,
+            20.535,
+            -350.11548,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "reading-name",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -342.855,
+            226.958,
+            -88.30044799999997,
+            255.03976
+          ]
+        },
+        {
+          "id": "synthesis-name-A",
+          "tex": "5^{\\prime}\\!\\to3^{\\prime}",
+          "boundsWorld": [
+            -261.54375,
+            -57.3875,
+            -190.6879,
+            -36.6145
+          ]
+        },
+        {
+          "id": "synthesis-name",
+          "tex": "\\text{DNA synthesis}",
+          "boundsWorld": [
+            -488.9125,
+            -18.5,
+            -329.2875,
+            4.5
+          ]
+        },
+        {
+          "id": "fragment-A",
+          "tex": "A",
+          "boundsWorld": [
+            -160.5,
+            -55.95,
+            -143.225,
+            -38.05
+          ]
+        },
+        {
+          "id": "primer-name-L",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            -478.547,
+            -64.273,
+            -441.555,
+            -51.727000000000004
+          ]
+        },
+        {
+          "id": "five-L",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            -498.8075,
+            -45.803,
+            -481.433416,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "three-L",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            280.98449999999923,
+            -45.803,
+            298.5665839999992,
+            -24.199080000000002
+          ]
+        },
+        {
+          "id": "reading-name-lower",
+          "tex": "\\text{template read }3^{\\prime}\\!\\to5^{\\prime}",
+          "boundsWorld": [
+            -224.15625,
+            -247.5375,
+            3.124600000000015,
+            -222.4645
+          ]
+        },
+        {
+          "id": "fork-name",
+          "tex": "\\text{fork opens}",
+          "boundsWorld": [
+            278.764,
+            -242.586,
+            400.984,
+            -217.414
+          ]
+        },
+        {
+          "id": "primer-name-B",
+          "tex": "\\text{RNA}",
+          "boundsWorld": [
+            111.453,
+            50.727000000000004,
+            148.445,
+            63.272999999999996
+          ]
+        },
+        {
+          "id": "five-B",
+          "tex": "5^{\\prime}",
+          "boundsWorld": [
+            133.17625,
+            20.950499999999998,
+            152.555036,
+            45.04718
+          ]
+        },
+        {
+          "id": "three-B",
+          "tex": "3^{\\prime}",
+          "boundsWorld": [
+            -100.4025,
+            20.535,
+            -80.11548,
+            45.462599999999995
+          ]
+        },
+        {
+          "id": "synthesis-name-B",
+          "tex": "5^{\\prime}\\!\\to3^{\\prime}",
+          "boundsWorld": [
+            8.456249999999997,
+            -57.3875,
+            79.31209999999999,
+            -36.6145
+          ]
+        },
+        {
+          "id": "fragment-B",
+          "tex": "B",
+          "boundsWorld": [
+            109.3875,
+            -55.5375,
+            127.4125,
+            -38.4625
+          ]
+        },
+        {
+          "id": "lagging-name",
+          "tex": "\\text{lagging fragments}",
+          "boundsWorld": [
+            -449.924,
+            142.7015,
+            -244.31900000000002,
+            167.2985
+          ]
+        },
+        {
+          "id": "leading-name",
+          "tex": "\\text{leading strand}",
+          "boundsWorld": [
+            -442.3095,
+            -171.15,
+            -277.5555,
+            -146.85
+          ]
+        }
+      ]
+    }
+  ],
+  "visibleRelations": [
+    "all nucleotide-backbone additions begin at prior active 3-prime end",
+    "RNA 5-prime starts and all completed DNA pieces stay fixed",
+    "both antiparallel exposed templates stay fixed while fork opening advances",
+    "leading active end advances with the fork at fixed schematic offset during opening",
+    "new RNA primer B appears only after its template site has become exposed",
+    "lagging A and B grow chemically 5-prime to 3-prime away from fork movement"
+  ],
+  "limits": "60 Hz native geometry and actual glyph outline sweeps; no rendered-media inspection yet. Teaching intervals and spatial distances do not encode physical rates."
+}

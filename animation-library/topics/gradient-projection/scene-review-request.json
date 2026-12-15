@@ -1,0 +1,39 @@
+{
+  "source": "scene.js",
+  "source_sha256": "36ce19748504a910f2cbb8a163570273c4c13c7b9568e62ee6ab6edb85a12a7a",
+  "duration": 78.00000000000018,
+  "status": "awaiting live review",
+  "supersedes": "12f599f800debe1536b21e0a16721b90db1bd122376f7b982b005c8e2da88b1b",
+  "repair": "Finite secant extends to defining sample for both signs; explicit fixed origin vertex",
+  "setup": [
+    0
+  ],
+  "affectedTimes": [
+    24.62,
+    27,
+    30,
+    32,
+    35.5,
+    38
+  ],
+  "result": [
+    78
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "request": "New source-bound native screenshots. Capture secant extent at negative h and shrinking negative sample, setup and result. The previous receipt is archived and does not transfer.",
+  "topic": "gradient-projection",
+  "candidate": "scene",
+  "skillVersion": "v2",
+  "sourceSha256": "36ce19748504a910f2cbb8a163570273c4c13c7b9568e62ee6ab6edb85a12a7a",
+  "url": "http://127.0.0.1:5175/?topic=gradient-projection",
+  "independentReviewer": "/root"
+}

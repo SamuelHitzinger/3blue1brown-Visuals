@@ -1,0 +1,50 @@
+{
+  "topic": "bayes-evidence",
+  "candidate": "proof",
+  "source": "proof.js",
+  "sourceSha256": "7297661170bbdc631796e629c63a70efb89fd0deb094ca88a5893dbcff3836b2",
+  "duration": 8,
+  "skillVersion": "v1",
+  "subjectVerification": "proof-subject-verification.json",
+  "status": "awaiting live review",
+  "criticalIntervals": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      3,
+      3.6
+    ],
+    [
+      3.6,
+      4.8
+    ],
+    [
+      4.8,
+      5.4
+    ],
+    [
+      5.4,
+      8
+    ]
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "inspect": [
+    "Track all 17 selected squares as one coherent translation while the original 100 remain faint",
+    "Preserved orange defective and teal sound identities; neutral border alone signals positive",
+    "Visible restricted 17-positive denominator is held before 8/17 appears",
+    "Local count labels and equation remain clear of squares and actual player controls",
+    "Native play/pause, backward/forward seek and settled 8-second endpoint"
+  ],
+  "expansion": "Do not author full scene before parent proof gate",
+  "url": "http://127.0.0.1:5175/?topic=bayes-evidence&mode=proof",
+  "independentReviewer": "/root"
+}

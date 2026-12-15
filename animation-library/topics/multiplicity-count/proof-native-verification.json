@@ -1,0 +1,52 @@
+{
+  "topic": "multiplicity-count",
+  "candidate": "proof",
+  "sourceSha256": "5a7bd07cc036325982dfcb70802c55ea1fc97c255393941190d6e6ec10ce0890",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\multiplicity-count\\candidates\\proof-5a7bd07cc036.js",
+  "skillVersion": "v3",
+  "skillHashes": {
+    "ani1": "e9e3170b707b5d38cc2bafe65af0ba0ba2449b34e7e5c700a17410bed198fd88",
+    "orch1": "71f27a4d2e738e39ee7e83c0509b7d6c482998135135f64610cd6359df6c02dd"
+  },
+  "nativeDuration": 8.000000000000002,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 0,
+      "stateSha256": "2a97559e51ef74564fcce3ebc79e16d8060d2d43a8a4190237de466729186be2"
+    },
+    {
+      "time": 0.25,
+      "objects": 67,
+      "stateSha256": "f098fb9adfcd25fa0a3df444f93875cc843c8547600a3a4280e8c2fd48df4a9a"
+    },
+    {
+      "time": 2.0000000000000004,
+      "objects": 70,
+      "stateSha256": "8d1f70077a517c3466aa193547b742c4c0fc3a9836d972de76c8696d18f67a4a"
+    },
+    {
+      "time": 4.000000000000001,
+      "objects": 70,
+      "stateSha256": "98c51bcad9340c1c8d40800cea66b90b8520dabe37acfdbac94ad5b6b2f1c030"
+    },
+    {
+      "time": 6.000000000000002,
+      "objects": 71,
+      "stateSha256": "30bd9c540f1a2d75f907879f83e5daffe251b75a4a2baaa6f92223ab8a9af8d2"
+    },
+    {
+      "time": 8.000000000000002,
+      "objects": 71,
+      "stateSha256": "30bd9c540f1a2d75f907879f83e5daffe251b75a4a2baaa6f92223ab8a9af8d2"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

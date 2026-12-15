@@ -1,0 +1,17 @@
+{
+  "version": "v7.1-realtime",
+  "formatValidation": {
+    "ani1": "Skill is valid!",
+    "orch1": "Skill is valid!"
+  },
+  "skillFiles": 9,
+  "relativeMarkdownLinksResolved": 8,
+  "sourceExportEquality": true,
+  "archiveEquality": true,
+  "archiveFiles": 11,
+  "originalV7ManifestPreserved": true,
+  "visualBaselineAndAssetsUnchanged": true,
+  "zip": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\output\\final-skills-v7.1-realtime.zip",
+  "zipSha256": "87621e5ef89cc89452ab7e70240448aa4e456888bfd405c1513f0dd57ba763fa",
+  "runtimeTests": "Not run: skill documentation update only; agent checks evaluate planning."
+}

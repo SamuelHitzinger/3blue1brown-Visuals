@@ -1,0 +1,35 @@
+{
+  "topic": "euler-step-error",
+  "candidate": "proof",
+  "sourceSha256": "e205e85b8ddb3902ac9cee349913165a3c4d05e19845fa22a29c0f5094f2c939",
+  "duration": 8,
+  "reviewer": "/root",
+  "status": "Independent rendered review complete; author receipt pending",
+  "verdicts": {
+    "reasoning": "ready",
+    "visualReadability": "ready",
+    "referenceStyle": "ready",
+    "technicalDelivery": "ready"
+  },
+  "evidence": {
+    "nativeCaptures": "../production-captures/euler-step-error/proof-e205e85b8ddb/captures.json",
+    "viewedCanonicalTimes": [1, 1.9, 2.7, 3.65, 4.55, 5.1, 6.5, 8],
+    "liveHostViewport": [1530, 1039],
+    "livePlaybackObservedTimes": [0.175, 8, 1.574, 4.416, 0.163, 3.868],
+    "browserChecks": "Backward seek 8 to 0 and 1.4; forward seek/captures through 8. Play advances clock and construction; endpoint returns to Play. A late attempted pause occurred after endpoint and restarted playback; next explicit pause verified at 3.868. Fullscreen not tested or claimed.",
+    "source": "../topics/euler-step-error/candidates/proof-e205e85b8ddb.js",
+    "independentSubjectOracle": "euler-step-independent-oracle.json",
+    "nativeVerifierInspection": "Read verify-proof.mjs and source-bound subject report: 961 samples use actual morph outlines, endpoint/segment incidence, recurrence from f(x,y)=y, text geometry and bounds. Parent did not rerun this author verifier.",
+    "reference": "Viewed all three bundled v6 baseline images during this turn. Temporal comparison uses recorded mechanisms, not full reference playback."
+  },
+  "findings": [
+    "At 1s, orange run and rise visibly earn (0.5,1.5) from (0,1); lower x interval is separate from y=1 guide and correctly marked.",
+    "At 1.9 and 2.7, first teal step shares original point and direction. At 3.65 and 4.55, second step starts at (0.25,1.25), with larger rise under same target horizontal increment. Target labels during growth denote the operation under construction, not a settled instantaneous measurement.",
+    "At 6.5 and 8, coarse 1.5, fine 1.5625 and exact exp(0.5) all share x=0.5. Fine gap spans exact and fine ordinates. This is accumulated error after two steps, not asserted to be one-step local truncation error.",
+    "Endpoint leaders separate the three quantities. Repaired slope label sits clear above second segment; neighboring labels do not merge into another expression. Canonical x labels and host-fit controls remain clear.",
+    "One continuous construction dominates the frame. Persistent initial point, coarse reference, two short-step components and local algebra support the inference without a detached takeaway sentence or cards. Color roles remain orange/coarse, teal/fine, blue/exact.",
+    "The proof begins with an already established coarse construction and reveals exact solution late. Appropriate for representative hard passage; full lesson still must establish slope-to-step rule, accumulated error and scope rather than assuming proof alone covers them."
+  ],
+  "materialIssues": [],
+  "limits": "Eight-second representative proof only, not accepted full lesson. Ordered stills, sparse live playback observations and source/native-state inspection do not certify uninterrupted human-viewing coverage. Author inspection receipt not read before this review was written."
+}

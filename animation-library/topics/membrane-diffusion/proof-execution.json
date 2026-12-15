@@ -1,0 +1,457 @@
+{
+  "source": "proof.js",
+  "source_sha256": "050b322f4da84093de011d2bb990b0862d61eef5e18d69cada77590970691885",
+  "native_compiler": true,
+  "duration": 7.500000000000001,
+  "sampling_interval": 0.025,
+  "invariants": {
+    "eligible_population": 6,
+    "counts_match_positions": true,
+    "no_bilayer_crossing": true,
+    "excluded_never_crosses": true
+  },
+  "status": "passed",
+  "failures": [],
+  "samples": [
+    {
+      "time": 0,
+      "left": 4,
+      "right": 2,
+      "positions": [
+        {
+          "id": "eligible-0",
+          "position": [
+            -2.8,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "eligible-1",
+          "position": [
+            -3.7,
+            -1.7,
+            0
+          ]
+        },
+        {
+          "id": "eligible-2",
+          "position": [
+            -5.1,
+            1.6,
+            0
+          ]
+        },
+        {
+          "id": "eligible-3",
+          "position": [
+            -3.2,
+            1.9,
+            0
+          ]
+        },
+        {
+          "id": "eligible-4",
+          "position": [
+            2.7,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "eligible-5",
+          "position": [
+            4.5,
+            1.65,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 1.0000000000000004,
+      "left": 4,
+      "right": 2,
+      "positions": [
+        {
+          "id": "eligible-0",
+          "position": [
+            -1.7499999999999982,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "eligible-1",
+          "position": [
+            -3.7,
+            -1.7,
+            0
+          ]
+        },
+        {
+          "id": "eligible-2",
+          "position": [
+            -5.1,
+            1.6,
+            0
+          ]
+        },
+        {
+          "id": "eligible-3",
+          "position": [
+            -3.2,
+            1.9,
+            0
+          ]
+        },
+        {
+          "id": "eligible-4",
+          "position": [
+            2.7,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "eligible-5",
+          "position": [
+            4.5,
+            1.65,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 1.999999999999997,
+      "left": 3,
+      "right": 3,
+      "positions": [
+        {
+          "id": "eligible-0",
+          "position": [
+            1.2499999999999922,
+            0.18749999999999883,
+            0
+          ]
+        },
+        {
+          "id": "eligible-1",
+          "position": [
+            -3.7,
+            -1.7,
+            0
+          ]
+        },
+        {
+          "id": "eligible-2",
+          "position": [
+            -5.1,
+            1.6,
+            0
+          ]
+        },
+        {
+          "id": "eligible-3",
+          "position": [
+            -3.2,
+            1.9,
+            0
+          ]
+        },
+        {
+          "id": "eligible-4",
+          "position": [
+            2.7,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "eligible-5",
+          "position": [
+            4.5,
+            1.65,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 2.9999999999999933,
+      "left": 4,
+      "right": 2,
+      "positions": [
+        {
+          "id": "eligible-0",
+          "position": [
+            2,
+            0.3,
+            0
+          ]
+        },
+        {
+          "id": "eligible-1",
+          "position": [
+            -3.7,
+            -1.7,
+            0
+          ]
+        },
+        {
+          "id": "eligible-2",
+          "position": [
+            -5.1,
+            1.6,
+            0
+          ]
+        },
+        {
+          "id": "eligible-3",
+          "position": [
+            -3.2,
+            1.9,
+            0
+          ]
+        },
+        {
+          "id": "eligible-4",
+          "position": [
+            -0.14615384615382745,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "eligible-5",
+          "position": [
+            4.5,
+            1.65,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 3.99999999999999,
+      "left": 4,
+      "right": 2,
+      "positions": [
+        {
+          "id": "eligible-0",
+          "position": [
+            2,
+            0.3,
+            0
+          ]
+        },
+        {
+          "id": "eligible-1",
+          "position": [
+            -2.4265306122449415,
+            -0.6690962099125715,
+            0
+          ]
+        },
+        {
+          "id": "eligible-2",
+          "position": [
+            -5.1,
+            1.6,
+            0
+          ]
+        },
+        {
+          "id": "eligible-3",
+          "position": [
+            -3.2,
+            1.9,
+            0
+          ]
+        },
+        {
+          "id": "eligible-4",
+          "position": [
+            -1.9,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "eligible-5",
+          "position": [
+            4.5,
+            1.65,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 5.0000000000000036,
+      "left": 4,
+      "right": 2,
+      "positions": [
+        {
+          "id": "eligible-0",
+          "position": [
+            2,
+            0.3,
+            0
+          ]
+        },
+        {
+          "id": "eligible-1",
+          "position": [
+            -0.7999999999999909,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "eligible-2",
+          "position": [
+            -5.1,
+            1.6,
+            0
+          ]
+        },
+        {
+          "id": "eligible-3",
+          "position": [
+            -3.2,
+            1.9,
+            0
+          ]
+        },
+        {
+          "id": "eligible-4",
+          "position": [
+            -1.9,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "eligible-5",
+          "position": [
+            4.5,
+            1.65,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 6.000000000000018,
+      "left": 3,
+      "right": 3,
+      "positions": [
+        {
+          "id": "eligible-0",
+          "position": [
+            2,
+            0.3,
+            0
+          ]
+        },
+        {
+          "id": "eligible-1",
+          "position": [
+            2.4500000000000624,
+            -0.11666666666666964,
+            0
+          ]
+        },
+        {
+          "id": "eligible-2",
+          "position": [
+            -5.1,
+            1.6,
+            0
+          ]
+        },
+        {
+          "id": "eligible-3",
+          "position": [
+            -3.2,
+            1.9,
+            0
+          ]
+        },
+        {
+          "id": "eligible-4",
+          "position": [
+            -1.9,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "eligible-5",
+          "position": [
+            4.5,
+            1.65,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "time": 7.000000000000032,
+      "left": 3,
+      "right": 3,
+      "positions": [
+        {
+          "id": "eligible-0",
+          "position": [
+            2,
+            0.3,
+            0
+          ]
+        },
+        {
+          "id": "eligible-1",
+          "position": [
+            3.15,
+            -0.15,
+            0
+          ]
+        },
+        {
+          "id": "eligible-2",
+          "position": [
+            -5.1,
+            1.6,
+            0
+          ]
+        },
+        {
+          "id": "eligible-3",
+          "position": [
+            -3.2,
+            1.9,
+            0
+          ]
+        },
+        {
+          "id": "eligible-4",
+          "position": [
+            -1.9,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "eligible-5",
+          "position": [
+            4.5,
+            1.65,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

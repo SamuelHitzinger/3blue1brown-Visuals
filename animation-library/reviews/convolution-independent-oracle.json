@@ -1,0 +1,100 @@
+{
+  "status": "independent draft-source oracle; not native execution or acceptance",
+  "sourceObservedSha256": "98b5be04298cdc904fad6e9fae175e03c4e052b0eef463a8db92e53a3958c023",
+  "model": "Unit-height f on[0,3], h on[0,2]; h(x-tau) occupies tau in[x-2,x].",
+  "derivation": "Pointwise product is1 precisely on[0,3] intersect[x-2,x], zero elsewhere. Integral equals max(0,min(3,x)-max(0,x-2)).",
+  "anchors": [
+    {
+      "x": -0.5,
+      "productInterval": null,
+      "area": 0,
+      "outputOrdinate": 0
+    },
+    {
+      "x": 0,
+      "productInterval": [
+        0,
+        0
+      ],
+      "area": 0,
+      "outputOrdinate": 0
+    },
+    {
+      "x": 0.5,
+      "productInterval": [
+        0,
+        0.5
+      ],
+      "area": 0.5,
+      "outputOrdinate": 0.5
+    },
+    {
+      "x": 1,
+      "productInterval": [
+        0,
+        1
+      ],
+      "area": 1,
+      "outputOrdinate": 1
+    },
+    {
+      "x": 2,
+      "productInterval": [
+        0,
+        2
+      ],
+      "area": 2,
+      "outputOrdinate": 2
+    },
+    {
+      "x": 2.5,
+      "productInterval": [
+        0.5,
+        2.5
+      ],
+      "area": 2.0,
+      "outputOrdinate": 2.0
+    },
+    {
+      "x": 3,
+      "productInterval": [
+        1,
+        3
+      ],
+      "area": 2,
+      "outputOrdinate": 2
+    },
+    {
+      "x": 4,
+      "productInterval": [
+        2,
+        3
+      ],
+      "area": 1,
+      "outputOrdinate": 1
+    },
+    {
+      "x": 5,
+      "productInterval": [
+        3,
+        3
+      ],
+      "area": 0,
+      "outputOrdinate": 0
+    },
+    {
+      "x": 5.5,
+      "productInterval": null,
+      "area": 0,
+      "outputOrdinate": 0
+    }
+  ],
+  "scope": "Check complete pulse support and final trail. Proof may demonstrate partial starting overlap; full lesson must establish coordinate mapping and zero-overlap limits.",
+  "renderedChecksPending": [
+    "Actual product shape endpoints and fill height",
+    "Transferred width equals settled vertical length in declared units",
+    "Changing sample and accumulating trail agree with area",
+    "No leader survives zero-area state",
+    "Kernel marker reflects argument direction in full scene"
+  ]
+}

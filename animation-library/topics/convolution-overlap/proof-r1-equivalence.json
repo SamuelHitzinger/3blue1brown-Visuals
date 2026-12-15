@@ -1,0 +1,32 @@
+{
+  "oldSourceSha256": "09016e6daa96ad2baaafac6c2102891f42fff9744e61c1b951a1419e005f5c57",
+  "newSourceSha256": "007328a4c3473197504e4449eb4ff1b825cfc8a06e0d4876fdd909eb549bde8e",
+  "status": "native equivalence passed except authorized formula limits",
+  "sourceChangeOnly": {
+    "object": "output-area-relation",
+    "before": "y(x)=\\int f(\\tau)h(x-\\tau)\\,d\\tau",
+    "after": "y(x)=\\int_{-\\infty}^{\\infty} f(\\tau)h(x-\\tau)\\,d\\tau"
+  },
+  "framesCompared": 937,
+  "timeStep": 0.008333333333333333,
+  "duration": 7.799999999999985,
+  "unchanged": [
+    "all other native element states",
+    "all identities",
+    "all geometry except authorized TeX glyphs",
+    "all positions including changed formula",
+    "camera",
+    "timing",
+    "motion",
+    "input/kernel supports",
+    "area→width→ordinate mapping",
+    "control footprint"
+  ],
+  "newFormulaNativeGlyphBoundsPixels": [
+    833.2754,
+    289.031568,
+    1167.3126,
+    353.565156
+  ],
+  "visualStatus": "new native render not yet inspected; original receipt retained as original-source evidence only"
+}

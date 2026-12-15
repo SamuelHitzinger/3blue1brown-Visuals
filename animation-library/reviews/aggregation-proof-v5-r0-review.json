@@ -1,0 +1,42 @@
+{
+  "topic": "aggregation-reversal",
+  "candidate": "proof",
+  "sha256": "e643ff363d99cc228dfd7da11d32b45b2c2473a2722d203035ab2b06f3142be2",
+  "duration": 8,
+  "skillVersion": "v5",
+  "reviewer": "/root",
+  "status": "independent proof review complete; awaiting current-source author receipt",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "ready",
+    "reference_style": "ready",
+    "technical_delivery": "ready"
+  },
+  "playbackSamples": [
+    2.683,
+    4.421,
+    3.513
+  ],
+  "pauseObservedTime": 4.229,
+  "seekTimes": [
+    2.5,
+    4.2,
+    3.3,
+    8
+  ],
+  "canonicalImagesViewed": [
+    0.8,
+    8
+  ],
+  "reasoning": "Actual120 equal observations retain group, condition and success identity. Subgroups concatenate into60 per group, then success and failure units separate into distinct lanes before sorting and recombining. Same29/43 successes earn aggregate fractions; unchanged local90>80 and40>30 references expose reversal. Condition colors reveal differing mixtures. No unweighted percentage average or causal interpretation claimed.",
+  "style": "Persistent component populations transform into complete sums. Numerator and denominator brackets attach to actual occupied runs; geometry earns result. Color tracks condition and fill tracks outcome throughout. Large functional construction replaces a detached chart/caption explanation. Full lesson still must establish each local fraction at readable pace.",
+  "readability": "Unit outlines and filled successes remain distinct at canonical and tall views. Sorting avoids visual crossings; aggregate numerators enter after sorting settles. Complete sum and60-observation label legible, controls clear. Native underbrace under10+50/50+10 looks segmented; supplementary denominator bracket and text still unambiguous. This minor typography issue is not a material proof failure; note for full-stage refinement.",
+  "technical": "Read complete source, verify.mjs and hash-bound native report.961 samples verify all120 actual IDs/dimensions/styles, pairwise unit separation, critical compiled labels, glyph/control and stroke clearances, final ranks and exact numerator/denominator bracket endpoints. Observed live play, explicit pause, backward and forward seeks. Nine captures verified by actual JPEG encoding,dimensions,time,source and hash.",
+  "authorRepairCycles": 0,
+  "parentCorrectiveCycles": 0,
+  "evidence": [
+    "../production-captures/aggregation-reversal/proof-e643ff363d99/capture-manifest.json",
+    "aggregation-independent-oracle.json"
+  ],
+  "limits": "Representative8s proof, not complete lesson. Sampled live states and stills do not establish every-frame perceptual coverage. Fullscreen API unverified. No claim v5 caused first-pass quality."
+}

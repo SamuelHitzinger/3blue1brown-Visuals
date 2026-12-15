@@ -1,0 +1,9 @@
+# Repair R1: honest accumulation semantics
+
+Predecessor source: `ff3a0f1dd926f0c4661c144545ee8e655b857228a223dc251e8cfac18c398275`. Preserve `scene-author-inspection-r0.md/json` and the hash-suffixed receipt. MC-FULL-01 was found by the author while viewing the supplied actual 72.8 and 75.2 second PNGs, and reported before editing. Parent independently found the same defect before receiving that report, without sending the author a corrective cue; this is convergent independent discovery, not a parent-directed discovery cycle. Parent also retained a 76.8-second witness of the same erroneous extra weight.
+
+The old visible equation incorrectly labeled intermediate partial weights as the probability of the full n_L=2 class, and the extra +1/16 remained after the numerator had already increased. Exact-string and geometry checks did not detect this semantic defect.
+
+The repair preserves all sixteen assignment geometries, class counts, the six actual member highlights, and the fixed denominator 16. During each 0.8-second member window, the annotation is `counted weight =`. For the first 0.5 seconds it shows the previous subtotal j/16 plus the active member's 1/16. At 0.5 seconds, the addition disappears and only then does the numerator become j+1. The remaining 0.3 seconds show the updated subtotal. Only after all six contributions does `P(n_L=2)=6/16` appear, with no additional incoming term. A two-second completed-probability hold makes full duration 86.2 seconds; all preceding geometry timing is unchanged.
+
+Native semantic checks inspect the actual compiled numerator, incoming-fraction presence, active member, subtotal/update windows, and absence of an incoming term whenever the full-class probability is named. These arithmetic checks are separate from intended-text equality. Current-source captures of the repaired addition and update windows plus context and endpoint remain required; the old imagery cannot certify this repair.

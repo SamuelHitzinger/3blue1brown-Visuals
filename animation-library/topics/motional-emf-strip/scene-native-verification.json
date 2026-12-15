@@ -1,0 +1,52 @@
+{
+  "topic": "motional-emf-strip",
+  "candidate": "scene",
+  "sourceSha256": "00a668ed40722f7305244ebc651e681ca3877b27a5dad912b788d273340bf0be",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\motional-emf-strip\\candidates\\scene-00a668ed4072.js",
+  "skillVersion": "v6",
+  "skillHashes": {
+    "ani1": "678de68b8ef7c892563c23d27ed2531e68553bfa03e6a3fdc9c6f64e4b88df9e",
+    "orch1": "46eb1d3f68b81de913af835f703d4b76c225ce587e6adde1d5ecfeb348636019"
+  },
+  "nativeDuration": 72.19999999999978,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 0,
+      "stateSha256": "2a97559e51ef74564fcce3ebc79e16d8060d2d43a8a4190237de466729186be2"
+    },
+    {
+      "time": 0.25,
+      "objects": 7,
+      "stateSha256": "7acfa895590348f7814e330f358b7771620fd0efcdcc09a116efc87f7ae4167e"
+    },
+    {
+      "time": 18.049999999999944,
+      "objects": 52,
+      "stateSha256": "2d565d75e59463a108ae31a7bf95721e1d49044aeaffc3705830329eab8771d8"
+    },
+    {
+      "time": 36.09999999999989,
+      "objects": 84,
+      "stateSha256": "282188fd7c60540572de1d7d744704ee536b419550030f037e6f33b3130125a6"
+    },
+    {
+      "time": 54.149999999999835,
+      "objects": 98,
+      "stateSha256": "d3085fea1d75af6d5f7ed33275f42a8b926466a23d9acecd6a78a567eb5e93d8"
+    },
+    {
+      "time": 72.19999999999978,
+      "objects": 102,
+      "stateSha256": "13eed4aa6426c9f326e979f0a932f8c36e6614c8095390d53034c9214cf88292"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

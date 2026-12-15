@@ -1,0 +1,158 @@
+--- v0/ANI1.md
++++ v1/ANI1.md
+@@ -1,6 +1,6 @@
+ ---
+ name: 3blue1brown-explanation-style
+-description: Use whenever creating, editing, storyboarding, animating, or reviewing an explanatory visual video, mathematical animation, scientific explainer, or animated lesson for this user, including silent clips and requests without an explicit style name. Also use when matching 3Blue1Brown or an approved earlier explanation clip. Excludes ordinary static charts, unrelated websites, and non-explanatory entertainment videos.
++description: Use whenever creating, editing, storyboarding, animating, or reviewing an explanatory visual video, live canvas lesson, mathematical animation, or scientific explainer for this user, including silent clips and requests without an explicit style name. Also use when matching 3Blue1Brown or an approved earlier explanation clip. Excludes ordinary static charts, unrelated websites, and non-explanatory entertainment videos.
+ ---
+ 
+ # 3Blue1Brown-style visual explanations
+@@ -71,6 +71,9 @@
+ **Before scene code:** write a compact `style-contract.md` in the project. Identify
+ the reference, observed composition, persistent objects, term-to-object colors,
+ one concrete inference, intended motion, reading hold, and known rejection patterns.
++Record delivery mode (live player or encoded video), audio mode, and the actual
++viewport/control footprint. Silence does not require a narration pipeline; a live
++player request does not require an MP4.
+ Separate explicit user requirements from inferred coverage. Existing authorized
+ scope is enough; this internal checkpoint does not require another permission ask.
+ 
+@@ -81,10 +84,23 @@
+ choice does not establish visual quality. Compute geometry from real variables
+ and preserve invariants during intermediate motion, not only at the endpoints.
+ 
++**Lay out annotations over their whole motion.** Reserve occupied text bounds,
++including fractions and changing digits, against objects and other labels. Plan
++the swept region of moving labels, not just their starting and final centers.
++Give values, increments, and symbols separate local space where needed. Derive a
++leader's target from its referent's current position; remove it when its referent
++or explanatory role disappears. Keep a consistent anchor relation during motion.
++Check closest approaches to strokes, outlines, and other moving objects. A clear
++endpoint does not excuse a label crossing its object halfway through. Reposition
++or reframe the coherent construction when space runs out; do not shrink important
++text into illegibility or solve every collision with a detached caption panel.
++
+ **Render one representative 3–8 second motion proof first.** Include setup, the
+ hard explanatory transformation, endpoint, and hold at delivery aspect ratio.
+ Compare with the closest reference operation, including interior motion. Inspect
+ native frames for scale, collisions, text-to-object links, and color continuity.
++For live delivery, inspect inside the actual player with controls visible; its
++navigation and seeker occupy space even when the bare canvas looks clear.
+ Revise the proof before authoring all remaining beats.
+ 
+ **Run a separate style gate.** Use [review-gate.md](references/review-gate.md).
+@@ -96,8 +112,12 @@
+ the comparison yourself and disclose that limitation.
+ 
+ **Then expand and verify.** Continue the same object language through the full
+-clip. Inspect transitions and the final encoded output, rerender substantive
+-fixes, and verify duration, resolution, frame rate, and requested audio state.
++clip. Inspect transitions and the actual delivery surface after substantive fixes.
++For encoded video, verify the export's duration, resolution, frame rate, and audio.
++For live delivery, verify playback, backward/forward seeking, settled end state,
++and readability with controls visible at the intended viewport. Report which
++browser behaviors were actually observed; do not equate viewport-filling layout
++with verified browser fullscreen. Record inspected times and source revision.
+ Preserve silent mode when requested. Do not add slogans, summary cards, narration,
+ or captions merely to make a sparse mathematical scene feel more like a product.
+ Necessary accessibility captions may accompany the work without becoming its
+--- v0/ORCH1.md
++++ v1/ORCH1.md
+@@ -1,19 +1,19 @@
+ ---
+ name: produce-animated-explainer-video
+-description: Use when a topic or scene-based script and an animation plugin/library must become a finished explanatory video using scene subagents, continuous visual state, and synchronized narration.
++description: Use when a topic or scene-based script and an animation library must become a finished explanatory animation, as a live canvas lesson or encoded video, using scene subagents and continuous visual state, with synchronized narration when requested.
+ ---
+ 
+-# Produce an animated explainer video
++# Produce an animated explainer
+ 
+-Act as orchestrator: plan globally, delegate each scene to a real author subagent, execute and review their code, then assemble, revise, and deliver the verified video. Use the supplied backend's actual documentation and capabilities. If required delegation, rendering, audio, or media inspection is unavailable, identify the blocker; this document does not supply those tools.
++Act as orchestrator: plan globally, delegate each scene to a real author subagent, execute and review their code, then assemble, revise, and deliver the verified animation. Use the supplied backend's actual documentation and capabilities. If required delegation, rendering, audio, or media inspection is unavailable, identify the blocker; this document does not supply those tools.
+ 
+ ## 1. Establish the global plan
+ 
+-Preserve supplied narration, facts, and scene order. With only a topic, create accurate content, narration, and scene instructions. Resolve routine choices yourself; ask only about blocking ambiguity or contradictions.
++Preserve supplied narration, facts, and scene order. Establish delivery mode (live player or encoded video) and audio mode first. With only a topic, create accurate content and scene instructions; create narration only when that mode calls for it. Resolve routine choices yourself; ask only about blocking ambiguity or contradictions.
+ 
+ Define each scene's learning objective, entry/exit conditions, persistent objects, and following-scene needs. Establish shared typography, color meanings, notation, layout, camera, and motion conventions. Motion should demonstrate relationships; establish objects before transforming them and hold important results long enough to read.
+ 
+-Generate or ingest narration centrally, then align its actual audio to segments and phrase-level cues. Authors animate against these cues, rather than estimating durations or producing separate voices. Maintain one global clock and consistent frame rate. Fit actions and result holds into cue windows; expose impossible schedules rather than silently changing a fixed script or retiming speech.
++For narrated work, generate or ingest narration centrally, then align its actual audio to segments and phrase-level cues. Authors animate against these cues, rather than estimating durations or producing separate voices. For silent work, use explicit action windows and reading holds without generating audio. Maintain one global clock and consistent sampling. Fit actions and result holds into cue windows; expose impossible schedules rather than silently changing a fixed script or retiming speech.
+ 
+ Keep specifications, accepted revisions, dependencies, and review evidence in persistent project artifacts. Verify the backend's render and state-handoff path with a small smoke test before production.
+ 
+@@ -26,7 +26,7 @@
+ | Task | Scene instruction, learning objective, exact narration, relevant content |
+ | Previous context | Relevant scene summary, actual predecessor endpoint image, verified state or replay recipe |
+ | Boundaries | Required objects, permitted/protected mutations, required exit state, next-scene needs |
+-| Timing/style | Audio cues and action windows, shared visual conventions |
++| Timing/style | Audio cues when applicable, action windows, shared visual conventions, intended viewport and occupied player-control regions |
+ | Backend | Real API/version, examples, module interface, candidate output location |
+ | Dependencies | Scene/candidate IDs and consumed state, specification, audio, and asset revisions |
+ 
+@@ -44,7 +44,13 @@
+ 
+ Ask the author to return an executable scene module, cue-based action schedule, declared dependencies/mutations, and expected exit state. Modules continue shared objects on the master timeline; standalone wrappers are for previews. Do not rebuild persistent objects from screenshots in independent blank scenes.
+ 
+-Execute each candidate from its verified entry. Check actual state, protected objects, mathematical/content invariants, duration, and cues. Review rendered frames for readability and layout, and clips with audio for motion, pacing, synchronization, and voicing. Use an independent reviewer for perceptual review; code or stills alone cannot certify audiovisual behavior.
++Execute each candidate from its verified entry. Check actual state, protected objects, mathematical/content invariants, duration, and cues. Review rendered frames for readability and layout, native playback for motion and pacing, and requested audio for synchronization and voicing. Include interior motion where labels approach objects or other labels, not only clean endpoints. Use an independent reviewer for perceptual review; code or stills alone cannot certify audiovisual behavior.
++
++Publish an immutable candidate source snapshot for each review, identified by hash
++or equivalent revision. The live player must load that snapshot while the author
++continues editing elsewhere. Tie screenshots, exact inspected times, native checks,
++and verdicts to that candidate. Announce replacements explicitly; edits to the
++working source do not silently transfer an accepted verdict to the new version.
+ 
+ Record issues with scene/revision, timestamp, object, severity, evidence, and required correction. Route targeted repairs to the author. Accept only current candidates with passing checks and no unresolved invalid, confusing, unreadable, discontinuous, or materially mistimed content.
+ 
+@@ -52,14 +58,21 @@
+ 
+ Reject stale submissions. Changed consumed exit state or explanatory context invalidates dependent scenes and their review evidence; changed audio/duration invalidates affected timing. Reuse successors only when recorded dependencies and measured equivalence establish they remain valid. Resume from the revision ledger after interruptions.
+ 
+-Use the user's budget; otherwise allow three revised-candidate execution/review cycles per scene and two full-video reviews. Initial candidates and infrastructure retries do not consume corrective cycles. Exhaustion with major defects means incomplete delivery, not relaxed acceptance.
++Use the user's budget; otherwise allow three revised-candidate execution/review cycles per scene and two full-delivery reviews. Initial candidates and infrastructure retries do not consume corrective cycles. Exhaustion with major defects means incomplete delivery, not relaxed acceptance.
+ 
+ ## 5. Integrate and verify delivery
+ 
+-Prefer one master timeline with persistent objects and canonical narration. Separately rendered segments are acceptable only with verified boundary reconstruction/motion and compatible media clocks/settings. Recheck integrated entry/exit states; local previews do not prove integration. Avoid duplicate holds/audio and fades that conceal resets.
++Prefer one master timeline with persistent objects and canonical narration when requested. Separately rendered segments are acceptable only with verified boundary reconstruction/motion and compatible media clocks/settings. Recheck integrated entry/exit states; local previews do not prove integration. Avoid duplicate holds/audio and fades that conceal resets.
+ 
+ Review the whole assembled explanation for coverage, continuity, flow, timing, and voicing. Route timestamped problems back to authors, invalidate affected dependencies, and repeat the relevant checks.
+ 
+-Render at delivery settings and inspect the actual encoded export: full temporal/audio coverage, normal-speed critical actions and joins, final-resolution readability, correct content, narration/captions, synchronization, dimensions, frame rate, duration, and stream integrity.
++For encoded delivery, render at delivery settings and inspect the actual export: temporal/audio coverage, normal-speed critical actions and joins, final-resolution readability, correct content, requested narration/captions, synchronization, dimensions, frame rate, duration, and stream integrity.
+ 
+-Deliver the playable video, editable sources, script/narration/timing, runtime manifest, captions when applicable, and a concise verification report tied to actual artifacts. Claim completion only with this evidence and no unresolved major defects; otherwise preserve the best artifacts and state the exact remaining work.
++For live delivery, inspect the actual native player at the intended viewport with
++navigation and seeker visible. Verify play/pause, backward/forward seeks, end state,
++and annotation clearance from the controls. Test requested fullscreen behavior
++separately from viewport-filling layout. Record sampled playback times and any
++coverage or browser limitations. Do not generate MP4s merely to satisfy a video
++workflow when the user requested live-only delivery.
++
++Deliver the live URL and launch command or playable video, plus editable sources, content/timing, runtime manifest, captions when applicable, and a concise verification report tied to actual artifacts. Claim completion only with this evidence and no unresolved major defects; otherwise preserve the best artifacts and state the exact remaining work.
+--- v0/ani1-references/review-gate.md
++++ v1/ani1-references/review-gate.md
+@@ -21,6 +21,9 @@
+    Are origins, units, and point/component correspondences preserved?
+ 3. Does each annotation identify nearby geometry or have a clear connection?
+    Does algebra develop alongside the operation, with unchanged terms stable?
++   At interior motion and closest approaches, do occupied glyph bounds stay clear
++   of strokes and outlines? Do leaders still meet their moving referents? In a
++   live player, do navigation and transport controls obscure any explanation?
+ 4. Do colors connect specific symbols and objects, or merely distinguish chapters?
+ 5. What visible operation earns the main claim? If the caption disappears, which
+    part of that reasoning remains reconstructible from the geometry?
+@@ -37,5 +40,8 @@
+ 
+ Approve full expansion only after the short proof has no unresolved substantive
+ style or reasoning failures. Recheck affected motion after changes, then inspect
+-the final encoded movie before claiming delivery. Do not manufacture independent
++the actual requested delivery (encoded movie or live player) before claiming
++delivery. Record the exact source revision and inspected times, including repair
++rechecks. Playback screenshots establish those sampled states, not uninterrupted
++perceptual coverage of the whole animation. Do not manufacture independent
+ review when only the author inspected the output.

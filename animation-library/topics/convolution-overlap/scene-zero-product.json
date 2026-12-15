@@ -1,0 +1,1213 @@
+{
+  "source_sha256": "5c4d1b20de42696f53fc443b877ef851b64b5e7f22fc910617b1b47b87fd5c2e",
+  "time": 35,
+  "frame": {
+    "elements": [
+      {
+        "id": "f-definition",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 25,
+          "tex": "f(\\tau)=\\begin{cases}1&0\\le\\tau\\le3\\\\0&\\text{otherwise}\\end{cases}"
+        },
+        "position": [
+          -300,
+          270,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "h-definition",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 25,
+          "tex": "h(u)=\\begin{cases}1&0\\le u\\le2\\\\0&\\text{otherwise}\\end{cases}"
+        },
+        "position": [
+          285,
+          270,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#FFAC66",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "integration-axis",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -495,
+              110
+            ],
+            [
+              150,
+              110
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.6,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1.3,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-tick--2",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -450,
+              114
+            ],
+            [
+              -450,
+              106
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-value--2",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 21,
+          "tex": "-2"
+        },
+        "position": [
+          -450,
+          85,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-tick--1",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -370,
+              114
+            ],
+            [
+              -370,
+              106
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-value--1",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 21,
+          "tex": "-1"
+        },
+        "position": [
+          -370,
+          85,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-tick-0",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -290,
+              114
+            ],
+            [
+              -290,
+              106
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-value-0",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 21,
+          "tex": "0"
+        },
+        "position": [
+          -290,
+          85,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-tick-1",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -210,
+              114
+            ],
+            [
+              -210,
+              106
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-value-1",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 21,
+          "tex": "1"
+        },
+        "position": [
+          -210,
+          85,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-tick-2",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -130,
+              114
+            ],
+            [
+              -130,
+              106
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-value-2",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 21,
+          "tex": "2"
+        },
+        "position": [
+          -130,
+          85,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-tick-3",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -50,
+              114
+            ],
+            [
+              -50,
+              106
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-value-3",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 21,
+          "tex": "3"
+        },
+        "position": [
+          -50,
+          85,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-tick-4",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              30,
+              114
+            ],
+            [
+              30,
+              106
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-value-4",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 21,
+          "tex": "4"
+        },
+        "position": [
+          30,
+          85,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-tick-5",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              110,
+              114
+            ],
+            [
+              110,
+              106
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-value-5",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 21,
+          "tex": "5"
+        },
+        "position": [
+          110,
+          85,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "tau-name",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 28,
+          "tex": "\\tau"
+        },
+        "position": [
+          175,
+          110,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "fixed-input-fill",
+        "geometry": {
+          "kind": "path",
+          "points": [
+            [
+              -290,
+              110
+            ],
+            [
+              -290,
+              190
+            ],
+            [
+              -50,
+              190
+            ],
+            [
+              -50,
+              110
+            ]
+          ],
+          "closed": true
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.08,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "fixed-input",
+        "geometry": {
+          "kind": "path",
+          "points": [
+            [
+              -290,
+              110
+            ],
+            [
+              -290,
+              190
+            ],
+            [
+              -50,
+              190
+            ],
+            [
+              -50,
+              110
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#47D7C8",
+        "strokeWidth": 6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "moving-kernel",
+        "geometry": {
+          "kind": "path",
+          "points": [
+            [
+              -450,
+              110
+            ],
+            [
+              -450,
+              190
+            ],
+            [
+              -290,
+              190
+            ],
+            [
+              -290,
+              110
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#FFAC66",
+        "strokeWidth": 2.7,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "kernel-name",
+        "geometry": {
+          "kind": "latex",
+          "tex": "\\animpart{h}{h}\\animpart{arg}{(x-\\tau)}",
+          "fontSize": 30
+        },
+        "position": [
+          370,
+          180,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#FFAC66",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "output-x-value",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 28,
+          "tex": "x=\\animnum{x}",
+          "numbers": {
+            "x": 0
+          },
+          "numberFormat": {
+            "digits": 1,
+            "decimals": 2
+          }
+        },
+        "position": [
+          450,
+          -20,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#FFAC66",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "kernel-leader",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              295,
+              180
+            ],
+            [
+              230,
+              180
+            ],
+            [
+              230,
+              220
+            ],
+            [
+              -290,
+              220
+            ],
+            [
+              -290,
+              195
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.6,
+        "fill": "none",
+        "stroke": "#FFAC66",
+        "strokeWidth": 1.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "product-axis",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -495,
+              -30
+            ],
+            [
+              150,
+              -30
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.45,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1.3,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "product-name",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 27,
+          "tex": "f(\\tau)h(x-\\tau)"
+        },
+        "position": [
+          -455,
+          30,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F3D479",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "product-unit",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 23,
+          "tex": "1"
+        },
+        "position": [
+          -318,
+          50,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F3D479",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "product-area",
+        "geometry": {
+          "kind": "path",
+          "points": [
+            [
+              -290,
+              -30
+            ],
+            [
+              -290,
+              50
+            ],
+            [
+              -290,
+              50
+            ],
+            [
+              -290,
+              -30
+            ]
+          ],
+          "closed": true
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0,
+        "fill": "#F3D479",
+        "stroke": "#F3D479",
+        "strokeWidth": 1.7,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "overlap-width",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -290,
+              -50
+            ],
+            [
+              -290,
+              -50
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0,
+        "fill": "none",
+        "stroke": "#F3D479",
+        "strokeWidth": 4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "overlap-left-guide",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -290,
+              70
+            ],
+            [
+              -290,
+              55
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0,
+        "fill": "none",
+        "stroke": "#F3D479",
+        "strokeWidth": 1.1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "overlap-right-guide",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -290,
+              70
+            ],
+            [
+              -290,
+              55
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0,
+        "fill": "none",
+        "stroke": "#F3D479",
+        "strokeWidth": 1.1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "area-measure",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 27,
+          "tex": "\\text{area}=1\\times\\animnum{w}=\\animnum{a}",
+          "numbers": {
+            "w": 0,
+            "a": 0
+          },
+          "numberFormat": {
+            "digits": 1,
+            "decimals": 2
+          }
+        },
+        "position": [
+          -215,
+          -200,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F3D479",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      }
+    ],
+    "camera": {
+      "yaw": 0,
+      "pitch": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "height": 720,
+      "distance": 12,
+      "perspective": 0
+    },
+    "cameraAnimated": false,
+    "views": []
+  }
+}

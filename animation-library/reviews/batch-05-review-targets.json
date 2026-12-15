@@ -1,0 +1,51 @@
+{
+  "status": "v4 released; prospective independent review targets, no candidate acceptance",
+  "reviewer": "/root",
+  "date": "2026-10-10",
+  "topics": {
+    "determinant-area": {
+      "targets": [
+        "Rendered vertices and interior tiles follow one linear map, with shared-edge incidence during motion.",
+        "A shear preserves actual horizontal slice widths and area; a changing determinant number alone is insufficient.",
+        "Orientation reversal passes through zero signed area continuously. Geometric area remains nonnegative.",
+        "Only generalize ad-bc if cancellation/dissection visibly earns it."
+      ],
+      "primarySource": "https://math.mit.edu/~djk/calculus_beginners/chapter15/section03.html",
+      "sourceEvidence": "Opened full text: fixed-base perpendicular-height area argument and invariance under adding a multiple of one row; diagonal scaling and determinant sign."
+    },
+    "convolution-overlap": {
+      "targets": [
+        "Keep integration coordinate and output position distinct; a marked point of h at u maps to integration position x-u.",
+        "Product support equals actual overlap, and its integral sets the corresponding output ordinate with consistent units.",
+        "Check zero overlap, growing overlap, full overlap and shrinking overlap. Unequal rectangular widths give a plateau.",
+        "Reflection needs an identifiable asymmetric marker when pulse shape is symmetric; do not accidentally demonstrate correlation."
+      ],
+      "primarySource": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/3c5d1ec5efbca4bcf46cdf5a1cca3518_MIT6_003F11_lec08.pdf",
+      "sourceEvidence": "Reopened MIT PDF and read indexed continuous-time development on PDF pages43-45 (zero-index42-44): shifted impulse decomposition, integral of weighted shifted responses for LTI systems, and convolution integral x(tau)h(t-tau). The pulse-overlap formula below remains an independent derivation. No claim of visually inspecting PDF screenshots.",
+      "independentOracle": "For f=1 on[0,a] and h=1 on[0,b], y(x)=max(0,min(a,x)-max(0,x-b)). Product support[0,a] intersect[x-b,x]. This example is a possible reviewer oracle, not mandatory production parameters."
+    },
+    "dynamic-equilibrium": {
+      "targets": [
+        "Explicit closed, well-mixed reversible elementary first-order model; conserve identities and total population.",
+        "Build forward mean rate kf*nA and reverse mean rate kr*nB from actual per-particle contributions.",
+        "At balance, nB/nA=kf/kr; unequal populations are compatible with equal mean flux.",
+        "Scripted representative events cannot certify measured rates or imply synchronized microscopic exchanges. Keep event illustration separate from mean-rate construction.",
+        "Initial versus balanced state must share model assumptions and show changed populations/contributions."
+      ],
+      "primarySource": "https://openstax.org/books/chemistry-atoms-first-2e/pages/13-3-shifting-equilibria-le-chateliers-principle",
+      "sourceEvidence": "Opened publisher text. Elementary A reversible B example states first-order forward/reverse rate laws and equilibrium concentration ratio kf/kr. Population version follows under fixed common volume; no claim all reactions are first-order."
+    }
+  },
+  "limits": "Content review preparation only; no scene acceptance, new skill version or author dispatch. No source graphics reused.",
+  "skillVersion": "v4",
+  "checkpointEvaluation": {
+    "baseline": "Batch4 under v3; see preserved discovery provenance and severity disagreements. Different subjects and authors prevent controlled version-effect attribution.",
+    "observe": [
+      "Whether first published proofs/full lessons truthfully combine local values, expressions, repeated marks and referents.",
+      "Whether author image inspection finds issues before parent cues; retain disagreements and preflight versus published repair stages.",
+      "Whether new guidance causes overcorrection: banned leaders, flattened meaningful variation, instant jumps replacing construction, or simplified lesson scope.",
+      "Whether accepted full lessons remain continuous operation-led explanations rather than heading/chart/footer templates."
+    ],
+    "checkpoint": "After exactly three accepted complete batch5 lessons, evaluate outcomes and revise copied skills only for supported gaps. Proofs alone do not count."
+  }
+}

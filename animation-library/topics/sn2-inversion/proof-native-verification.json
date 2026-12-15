@@ -1,0 +1,52 @@
+{
+  "topic": "sn2-inversion",
+  "candidate": "proof",
+  "sourceSha256": "afbf6a0a4858912fe0f119d43ddba6c0781a79c47d15edf8ef9c6ea8ba04295d",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\sn2-inversion\\candidates\\proof-afbf6a0a4858.js",
+  "skillVersion": "v1",
+  "skillHashes": {
+    "ani1": "314f6db06660330480f73eeea0846193ba0160dd082f6440d0070e7abd3c114e",
+    "orch1": "9040ac36fadcea8cbccec5865722c5fe9df9bb25012f19cc03a10859e87427a2"
+  },
+  "nativeDuration": 7.799999999999988,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 41,
+      "stateSha256": "e6f121ce5588672b9cf9ea2145a6a9f512272f5a06ee78c528913dd53c4dd846"
+    },
+    {
+      "time": 0.25,
+      "objects": 41,
+      "stateSha256": "e6f121ce5588672b9cf9ea2145a6a9f512272f5a06ee78c528913dd53c4dd846"
+    },
+    {
+      "time": 1.949999999999997,
+      "objects": 41,
+      "stateSha256": "72e1ef09b3abf19bc1c0dde256b7b47b8f3cb172de1886079d7b5a16846d0b6d"
+    },
+    {
+      "time": 3.899999999999994,
+      "objects": 41,
+      "stateSha256": "6c33ddd144f481f3fe135f93695a2ea9a8b0507db6b0f49fff92841eab0afb42"
+    },
+    {
+      "time": 5.849999999999991,
+      "objects": 41,
+      "stateSha256": "d55d7039ee7f5a49df732dd43bd3f4e1c978dd0eb64872bba28b47d7a10b85c3"
+    },
+    {
+      "time": 7.799999999999988,
+      "objects": 41,
+      "stateSha256": "d55d7039ee7f5a49df732dd43bd3f4e1c978dd0eb64872bba28b47d7a10b85c3"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

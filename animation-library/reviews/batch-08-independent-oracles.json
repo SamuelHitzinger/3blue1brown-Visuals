@@ -1,0 +1,213 @@
+{
+  "status": "Held batch8 independent pre-author expectations; no candidate acceptance",
+  "method": "Parent independently computed from declared original graph, score and amount model before batch8 author dispatch",
+  "bfs-frontier": {
+    "edges": [
+      [
+        "S",
+        "a"
+      ],
+      [
+        "S",
+        "b"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "b",
+        "t"
+      ],
+      [
+        "d",
+        "t"
+      ]
+    ],
+    "distances": {
+      "S": 0,
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "t": 2,
+      "d": 3
+    },
+    "oneValidParentMap": {
+      "S": null,
+      "a": "S",
+      "b": "S",
+      "c": "a",
+      "t": "b",
+      "d": "c"
+    },
+    "attempts": [
+      {
+        "from": "S",
+        "to": "a",
+        "newDiscovery": true
+      },
+      {
+        "from": "S",
+        "to": "b",
+        "newDiscovery": true
+      },
+      {
+        "from": "a",
+        "to": "S",
+        "newDiscovery": false
+      },
+      {
+        "from": "a",
+        "to": "c",
+        "newDiscovery": true
+      },
+      {
+        "from": "b",
+        "to": "S",
+        "newDiscovery": false
+      },
+      {
+        "from": "b",
+        "to": "c",
+        "newDiscovery": false
+      },
+      {
+        "from": "b",
+        "to": "t",
+        "newDiscovery": true
+      },
+      {
+        "from": "c",
+        "to": "a",
+        "newDiscovery": false
+      },
+      {
+        "from": "c",
+        "to": "b",
+        "newDiscovery": false
+      },
+      {
+        "from": "c",
+        "to": "d",
+        "newDiscovery": true
+      },
+      {
+        "from": "t",
+        "to": "b",
+        "newDiscovery": false
+      },
+      {
+        "from": "t",
+        "to": "d",
+        "newDiscovery": false
+      },
+      {
+        "from": "d",
+        "to": "c",
+        "newDiscovery": false
+      },
+      {
+        "from": "d",
+        "to": "t",
+        "newDiscovery": false
+      }
+    ],
+    "checks": [
+      "c receives offers from a and b but is discovered once. Chosen parent depends on traversal order; both alternatives are valid.",
+      "t first appears at layer2 through b; path S-b-t has2edges; path S-a-c-d-t has4edges.",
+      "d layer3 can be reached via c or t. Screen length and pulse timing do not change graph distance.",
+      "Every claimed frontier includes only first discoveries at same graph distance; settled parent links connect adjacent levels."
+    ],
+    "primarySource": "https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/1208e162775f6f5cedfbb9f2b694ede0_MIT6_006F11_lec13.pdf"
+  },
+  "relu-boundary": {
+    "definition": "f(x,y)=y-0.5-0.5*max(0,x)",
+    "samples": [
+      {
+        "x": -2,
+        "activation": 0,
+        "weightedContribution": 0.0,
+        "boundaryY": 0.5
+      },
+      {
+        "x": -1,
+        "activation": 0,
+        "weightedContribution": 0.0,
+        "boundaryY": 0.5
+      },
+      {
+        "x": 0,
+        "activation": 0,
+        "weightedContribution": 0.0,
+        "boundaryY": 0.5
+      },
+      {
+        "x": 1,
+        "activation": 1,
+        "weightedContribution": 0.5,
+        "boundaryY": 1.0
+      },
+      {
+        "x": 2,
+        "activation": 2,
+        "weightedContribution": 1.0,
+        "boundaryY": 1.5
+      }
+    ],
+    "checks": [
+      "Boundary f=0 is y=.5 for x<=0 and y=.5+.5x for x>=0; continuous kink at(0,.5).",
+      "Same-x points above boundary have positive score, below negative. Feature y is not the rectifier activation.",
+      "Derivative of boundary is0 left and.5 right; no unique ordinary derivative at0.",
+      "Weights fixed; this scene demonstrates representational geometry, not training success."
+    ],
+    "primarySource": "https://proceedings.mlr.press/v15/glorot11a/glorot11a.pdf"
+  },
+  "buffer-proton-transfer": {
+    "reaction": "HA + OH- -> A- + H2O",
+    "independentBookkeeping": {
+      "A_moieties": [
+        1,
+        1
+      ],
+      "H_atoms": [
+        2,
+        2
+      ],
+      "hydroxideO_atoms": [
+        1,
+        1
+      ],
+      "totalCharge": [
+        -1,
+        -1
+      ]
+    },
+    "initialMmol": {
+      "HA": 10,
+      "A-": 10
+    },
+    "addedOHMmol": 1,
+    "stoichiometricMmol": {
+      "HA": 9,
+      "A-": 11
+    },
+    "deltaPHApprox": 0.0871501757189002,
+    "derivation": "Ka=aH*aA/aHA; pH=pKa+log10(aA/aHA). For dilute approximated concentrations and small equilibrium adjustment, common volume cancels from ratio11/9.",
+    "checks": [
+      "Transferred H and original hydroxide H both belong to water; acid moiety becomes A-. Preserve atom identity and charge.",
+      "Generic A is a molecular group, not an element. Molecular schematic does not give microscopic synchronized trajectory.",
+      "Amount tokens are explicitly mmol units, separate from individual molecular pictures.",
+      "Approximation needs appropriate weak acid and both conjugate components appreciable; no exact pH without pKa, volume/activities assumptions.",
+      "Added base depletes acid reserve; near exhaustion stoichiometric ratio approximation fails."
+    ],
+    "primarySource": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+  }
+}

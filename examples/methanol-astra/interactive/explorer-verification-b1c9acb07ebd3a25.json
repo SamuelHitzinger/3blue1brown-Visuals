@@ -1,0 +1,189 @@
+{
+  "source": "explorer.js",
+  "sha256": "b1c9acb07ebd3a255fc1a45ffe11d5ccb8e7f1ed6d015906786290e54cd7a204",
+  "compiledStates": 16,
+  "status": "pass",
+  "results": [
+    {
+      "molecule": "methanol",
+      "representation": "ball-and-stick",
+      "labels": true,
+      "atoms": 6,
+      "bondRods": 5,
+      "measured": {
+        "carbonAngles": [
+          109.90985201023602,
+          109.90823067598986,
+          109.90823067598986,
+          109.03270559530534,
+          109.03270559530534,
+          109.02503345872013
+        ]
+      }
+    },
+    {
+      "molecule": "methanol",
+      "representation": "ball-and-stick",
+      "labels": false,
+      "atoms": 6,
+      "bondRods": 5,
+      "measured": {
+        "carbonAngles": [
+          109.90985201023602,
+          109.90823067598986,
+          109.90823067598986,
+          109.03270559530534,
+          109.03270559530534,
+          109.02503345872013
+        ]
+      }
+    },
+    {
+      "molecule": "methanol",
+      "representation": "space-filling",
+      "labels": true,
+      "atoms": 6,
+      "bondRods": 0,
+      "measured": {
+        "carbonAngles": [
+          109.90985201023602,
+          109.90823067598986,
+          109.90823067598986,
+          109.03270559530534,
+          109.03270559530534,
+          109.02503345872013
+        ]
+      }
+    },
+    {
+      "molecule": "methanol",
+      "representation": "space-filling",
+      "labels": false,
+      "atoms": 6,
+      "bondRods": 0,
+      "measured": {
+        "carbonAngles": [
+          109.90985201023602,
+          109.90823067598986,
+          109.90823067598986,
+          109.03270559530534,
+          109.03270559530534,
+          109.02503345872013
+        ]
+      }
+    },
+    {
+      "molecule": "oxygen",
+      "representation": "ball-and-stick",
+      "labels": true,
+      "atoms": 2,
+      "bondRods": 2,
+      "measured": {}
+    },
+    {
+      "molecule": "oxygen",
+      "representation": "ball-and-stick",
+      "labels": false,
+      "atoms": 2,
+      "bondRods": 2,
+      "measured": {}
+    },
+    {
+      "molecule": "oxygen",
+      "representation": "space-filling",
+      "labels": true,
+      "atoms": 2,
+      "bondRods": 0,
+      "measured": {}
+    },
+    {
+      "molecule": "oxygen",
+      "representation": "space-filling",
+      "labels": false,
+      "atoms": 2,
+      "bondRods": 0,
+      "measured": {}
+    },
+    {
+      "molecule": "carbon dioxide",
+      "representation": "ball-and-stick",
+      "labels": true,
+      "atoms": 3,
+      "bondRods": 4,
+      "measured": {
+        "OCO": 180
+      }
+    },
+    {
+      "molecule": "carbon dioxide",
+      "representation": "ball-and-stick",
+      "labels": false,
+      "atoms": 3,
+      "bondRods": 4,
+      "measured": {
+        "OCO": 180
+      }
+    },
+    {
+      "molecule": "carbon dioxide",
+      "representation": "space-filling",
+      "labels": true,
+      "atoms": 3,
+      "bondRods": 0,
+      "measured": {
+        "OCO": 180
+      }
+    },
+    {
+      "molecule": "carbon dioxide",
+      "representation": "space-filling",
+      "labels": false,
+      "atoms": 3,
+      "bondRods": 0,
+      "measured": {
+        "OCO": 180
+      }
+    },
+    {
+      "molecule": "water",
+      "representation": "ball-and-stick",
+      "labels": true,
+      "atoms": 3,
+      "bondRods": 2,
+      "measured": {
+        "HOH": 104.49999999999999
+      }
+    },
+    {
+      "molecule": "water",
+      "representation": "ball-and-stick",
+      "labels": false,
+      "atoms": 3,
+      "bondRods": 2,
+      "measured": {
+        "HOH": 104.49999999999999
+      }
+    },
+    {
+      "molecule": "water",
+      "representation": "space-filling",
+      "labels": true,
+      "atoms": 3,
+      "bondRods": 0,
+      "measured": {
+        "HOH": 104.49999999999999
+      }
+    },
+    {
+      "molecule": "water",
+      "representation": "space-filling",
+      "labels": false,
+      "atoms": 3,
+      "bondRods": 0,
+      "measured": {
+        "HOH": 104.49999999999999
+      }
+    }
+  ],
+  "limits": "Numerical native compilation/evaluation only. Visual inspection and browser interaction are separate receipts."
+}

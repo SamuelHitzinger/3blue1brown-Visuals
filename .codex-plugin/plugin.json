@@ -1,0 +1,12 @@
+{
+  "name": "explanation-studio",
+  "version": "0.1.0",
+  "description": "Create and critically improve narrated Manim explanation videos from topics or notes.",
+  "author": {"name": "Explanation Studio"},
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Explanation Studio",
+    "shortDescription": "Narrated visual explanations built from reasoning",
+    "defaultPrompt": ["Create a complete narrated visual explanation of this topic."]
+  }
+}

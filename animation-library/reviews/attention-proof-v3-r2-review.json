@@ -1,0 +1,23 @@
+{
+  "topic":"attention-mixture",
+  "candidate":"proof",
+  "sha256":"abab3d8c4f1993529d92702122d1a4ec316e68f126524971bcaa4d6b157093af",
+  "duration":7.8,
+  "skillVersion":"v3",
+  "reviewer":"/root",
+  "status":"independent review ready; current author receipt pending",
+  "verdicts":{"reasoning":"ready","visual_readability":"ready","reference_style":"ready","technical_delivery":"ready"},
+  "parentCorrectiveCycles":1,
+  "authorPreGateRepairCycles":1,
+  "method":"Current immutable source link, source and937-sample report checked. Separate native production capture tab6 plus tall tab4; independent tab4 seeks and playback of current repair. Rejected r0/r1 evidence retained.",
+  "independentSeekTimes":[7.8,2.8,3.442,1.3,3.2],
+  "playbackSampleTimes":[1.487,5.745,3.39],
+  "pauseObservedTime":3.792,
+  "reasoning":"Given explicitly normalized weights, persistent value copies shrink by .5,.25,.25, retain directions and then translate into tip-to-tail sum. White output joins actual origin and last tip at(1.75,1). Addition order1,3,2 preserves same sum. Query/key scoring and softmax are deliberately not yet explained by this short proof.",
+  "style":"Shared value world, retained originals and coherent colored copies transfer approved component-construction mechanism. Result arises from visible weighted vector addition, with local coefficients moving with their vectors. No permanent title/chart/footer template or recap. Original teal label remains somewhat distant but isolated horizontal original and stable color make referent clear; nonmaterial.",
+  "repairRecheck":"Removed routed leader entirely. Violet coefficient now follows short segment with local(-15,40)offset; teal label has its own lower lane(0,65). At2.8,3.39,3.442 and endpoint, no loop competes for teal referent. The two labels remain legible and individually associated during same unchanged geometry/timing.",
+  "technical":"Native report confirms vector directions/weighted lengths, actual endpoint incidence and output;10.258px minimum checked glyph/stroke clearance. Playback, explicit pause, backward/forward seek and end/restart observed. Canonical and tall current-source images checked; controls clear.",
+  "evidence":["attention-proof-v3-r2-end.png","../production-captures/attention-mixture/proof-abab3d8c4f19/capture-manifest.json"],
+  "fullExpansionRequirements":"Earn q/key scaled dot-product scores, positive normalized weights and their mapping onto values before sum. Distinguish key/query space from value space; do not equate dot product with cosine without fixed norms. Preserve exact softmax normalization and endpoint relationship during any query change. Full explanation must not reduce to this given-weight proof.",
+  "limits":"Sampled playback screenshots, not uninterrupted all-frame perception. Browser fullscreen API unverified. Full expansion held until current author receipt inspected."
+}

@@ -1,0 +1,36 @@
+{
+  "topic": "euler-step-error",
+  "candidate": "scene",
+  "sourceSha256": "6326c309ed588d0803f97f71addb487151609e9e3f736f9e9f6c3d69ab054dfc",
+  "duration": 76,
+  "reviewer": "/root",
+  "status": "Revise one transition; full lesson not accepted",
+  "verdicts": {"reasoning":"ready","visualReadability":"revise","referenceStyle":"revise","technicalDelivery":"ready"},
+  "evidence": {
+    "nativeCaptures": "../production-captures/euler-step-error/scene-6326c309ed58/captures.json",
+    "viewedCanonicalTimes": [0,2,4,7,10,13,16,19.5,27,30.75,35.5,41,43,45.5,48,52,55,57.5,61,64,67,71,74,76],
+    "viewedTallTimes": [52,61,76],
+    "captureIntegrity": "All27 source-bound JPEG dimensions, hashes, AX source and times verified in capture turn.",
+    "livePlayback": "Observed play advance29.588 to33.179,56.207 to64.009,63.205 to67.362; explicit Pause and backward seek61 verified. Prior start/end observation and deterministic seeks cover delivered scene. Sparse screenshots, not uninterrupted perceptual playback.",
+    "source": "../topics/euler-step-error/candidates/scene-6326c309ed58.js",
+    "independentOracles": ["euler-step-independent-oracle.json","euler-full-independent-oracle.json"],
+    "nativeVerifier": "Read full verify-scene.mjs and source-bound report:4561 samples derive coarse/fine recurrence from f(x,y)=y, check actual moving outlines, components, reframe mapping, original and restarted exact curves, brackets, glyph bounds and text. Parent did not rerun author verifier. Native clearance does not establish perceptual grouping.",
+    "reference": "v6 baseline images viewed during preceding proof review; current full judged against same component-operation-local-algebra mechanism. Full reference playback not claimed."
+  },
+  "findings": [
+    "0–24 establishes y'=y and initial point, earns Euler rise with run/rise components, preserves coarse construction while shorter steps update slope at approximate points.",
+    "29.5–32 uniformly reframes same points and paths; later coarse and fine segments maintain their own starting slopes. Original exact endpoint2.7183 compares with2.25 and2.44140625 at x1.",
+    "54–63 restarts exact curve at approximate anchor(.5,1.5), so violet local bracket measures2.4730819060501923 minus2.25, not original solution minus coarse endpoint. Fine endpoint/value hidden prevents nearby false grouping.63–70 restores original exact reference for accumulated error.",
+    "Persistent construction dominates frame, formulas attach to operands/components, colors keep roles, result remains earned geometry. No cards, footer slogan, decorative reset or chapter recoloring.",
+    "A02 leader crossings at43/45.5 and55–61 do not independently establish material ambiguity: thin colored leaders end at own emphasized points; original blue path remains distinguishable. Do not repair solely because lines intersect."
+  ],
+  "materialIssues": [{
+    "id":"A01",
+    "time":45.5,
+    "problem":"Third and fourth rise expressions share teal ink, sit only2.112px apart and both retain50% opacity. Close combined group obscures which target expression belongs to current step despite correct values and nonoverlapping glyph bounds.",
+    "revision":"Within existing timing, remove old rise expression before new rise expression becomes legible. Preserve segment geometry, all settled values and duration.",
+    "recheck":"43–48 ordered transition samples, actual formula layers, source-bound native invariants and author inspection.",
+    "discoveryProvenance":"Author reported before any parent cue. Parent had already viewed45.5 and noticed stacked terms but initially underweighted ambiguity. Author finding received before this review was saved; parent re-evaluated visible evidence and confirmed. No claim of blind discovery."
+  }],
+  "limits":"Full author receipt not read before writing this record, but orchestrator relayed its A01/A02 findings. No fullscreen interaction claim; actual tall and canonical fitting inspected. No MP4 produced."
+}

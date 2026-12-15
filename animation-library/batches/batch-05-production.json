@@ -1,0 +1,72 @@
+{
+  "batch": 5,
+  "skillVersion": "v4",
+  "status": "three complete lessons independently accepted; v5 copied-skill checkpoint pending",
+  "delivery": "native animlib live canvas with seeker; silent; no MP4",
+  "acceptedBatchDuration": 224,
+  "collectionLessons": 15,
+  "collectionDuration": 1088.7,
+  "topics": [
+    {
+      "id": "determinant-area",
+      "duration": 76,
+      "status": "accepted",
+      "sceneSha256": "8644f95649a3a7acb200f33effb2c6916116c3ff9135af8f0f8e5c7a901f723c",
+      "authorReceipt": "topics/determinant-area/candidates/scene-8644f95649a3-author-inspection.json",
+      "sceneReview": "reviews/determinant-full-v4-r1-accepted.json"
+    },
+    {
+      "id": "convolution-overlap",
+      "duration": 76,
+      "status": "accepted",
+      "sceneSha256": "5c4d1b20de42696f53fc443b877ef851b64b5e7f22fc910617b1b47b87fd5c2e",
+      "authorReceipt": "topics/convolution-overlap/candidates/scene-5c4d1b20de42-author-inspection.json",
+      "sceneReview": "reviews/convolution-full-v4-r0-accepted.json"
+    },
+    {
+      "id": "dynamic-equilibrium",
+      "duration": 72,
+      "status": "accepted",
+      "sceneSha256": "0ddad06153e737e087c0319f9b4480349bb799dc968eb0264a1b0088f8193d45",
+      "authorReceipt": "topics/dynamic-equilibrium/candidates/scene-0ddad06153e7-author-inspection.json",
+      "sceneReview": "reviews/equilibrium-full-v4-r0-accepted.json"
+    }
+  ],
+  "repairAccounting": [
+    {
+      "topic": "determinant-area",
+      "proofAuthorTriggered": 0,
+      "proofParentTriggered": 0,
+      "fullAuthorTriggered": 1,
+      "fullParentTriggered": 0,
+      "note": "Author and parent independently found internal TeX operand overprint before exchanging findings. Parent later refined stable-anchor preservation. Native inter-element bounds had missed internal glyph superposition."
+    },
+    {
+      "topic": "convolution-overlap",
+      "proofAuthorTriggered": 1,
+      "proofParentTriggered": 0,
+      "fullAuthorTriggered": 0,
+      "fullParentTriggered": 0,
+      "note": "Author and parent independently found missing integration domain. Full sequential RHS notation was preventive production-cued preflight after determinant finding; no published full defect or independent discovery claimed."
+    },
+    {
+      "topic": "dynamic-equilibrium",
+      "proofAuthorTriggered": 1,
+      "proofParentTriggered": 0,
+      "fullAuthorTriggered": 0,
+      "fullParentTriggered": 0,
+      "fullAccountingStatus": "complete; zero published full corrective cycles",
+      "note": "Author found obsolete rail touching emphasized particle; parent confirmed after cue. Full internal-TeX avoidance was preventive production-cued preflight."
+    }
+  ],
+  "productionObservation": "batches/batch-05-production-observations.md",
+  "nextBatch": "batches/batch-06-plan.md",
+  "nextBatchDispatch": "held until three accepted full lessons and parent v5 copied-skill checkpoint",
+  "limitations": [
+    "Author receipts inspect selected source-bound native stills; independent parent gates separately cover live seeks and playback. No every-frame perceptual review claim.",
+    "Browser fullscreen API remains unverified; native viewport fitting, play and seek are reviewed.",
+    "Discovery provenance and repair accounting do not establish controlled skill effectiveness."
+  ],
+  "integrity": "batches/batch-05-integrity.json",
+  "captureEncodingAudit": "reviews/capture-encoding-audit.json"
+}

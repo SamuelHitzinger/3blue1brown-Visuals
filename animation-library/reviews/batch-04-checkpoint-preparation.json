@@ -1,0 +1,41 @@
+{
+  "status": "checkpoint completed; v4 released for prospective batch5",
+  "skillVersionUnderEvaluation": "v3",
+  "requiredAcceptedFullLessons": 3,
+  "acceptedFullLessonsAtPreparation": 3,
+  "evidence": [
+    "batch-04-full-gates.json",
+    "batch-04-proof-gates.json",
+    "attention-proof-v3-r1-revise.json",
+    "attention-proof-v3-r2-accepted.json",
+    "replication-full-v3-r1-accepted.json",
+    "multiplicity-full-v3-r0-revise.json"
+  ],
+  "findings": [
+    {
+      "failure": "A leader reaches its endpoint and clears glyphs but its route suggests ownership by a different nearby coefficient.",
+      "observedRecovery": "Remove competing route; give moving coefficients separate nearby positions while preserving vector geometry and timing.",
+      "existingCoverage": "v3 requires actual incidence and participant ownership, but the author judged a long detour minor while parent found ambiguity material.",
+      "candidateRefinement": "Review the whole connector route and nearby competing referents, not endpoint incidence alone.",
+      "avoid": "Do not ban leaders or impose identical label offsets on unrelated scenes."
+    },
+    {
+      "failure": "One nucleotide mark per variable-length authoring chunk produces unintended spatial-density changes.",
+      "observedRecovery": "Reveal evenly spaced marks only after active end crosses each fixed position, preserving backbone motion.",
+      "existingCoverage": "v3 checks finite geometry and scientific timing; author inspection supplied additional semantic consistency judgment.",
+      "candidateRefinement": "Choose repeated marks by their depicted meaning rather than code segmentation; examine whether spacing, size or density implies an unintended quantity.",
+      "avoid": "Do not require uniform spacing when real variation is the intended explanation, or add physical detail outside lesson scope."
+    },
+    {
+      "failure": "Correct compiled labels and individually correct numerator values combine into a false intermediate probability equation.",
+      "observedRecovery": "b732 accepted. Previous subtotal plus incoming1/16 appears for each highlighted member; incoming term disappears before updated subtotal replaces it. Completed event probability follows all six, with full enumeration preserved.",
+      "existingCoverage": "v2/v3 require intended compiled text and visible finite relations, but intended combined expression was itself misleading.",
+      "candidateRefinement": "Read the entire displayed relation at operation boundaries and holds; identify what each side denotes now and whether a contribution has already been included.",
+      "avoid": "Do not replace an explanatory derivation with a final correct answer or count-only counter."
+    }
+  ],
+  "commonDiagnosis": "Local numeric or clearance checks can pass while the combined display implies a different relationship. Existing rendered inspection caught these failures; candidate refinements should sharpen that inspection without adding a universal checklist.",
+  "pending": [],
+  "claimLimits": "Observed detection and repairs do not establish lower defect rate, improved first-generation quality, or causality of skill changes. Parent and author independent discoveries and severity disagreements remain separately attributed.",
+  "checkpoint": "../skill-history/v4/checkpoint.json"
+}

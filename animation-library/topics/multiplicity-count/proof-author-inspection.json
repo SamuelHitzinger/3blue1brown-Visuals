@@ -1,0 +1,148 @@
+{
+  "source": "proof.js",
+  "candidate": "candidates/proof-5a7bd07cc036.js",
+  "source_sha256": "5a7bd07cc036325982dfcb70802c55ea1fc97c255393941190d6e6ec10ce0890",
+  "author": "/root/animation_library_orchestrator/multiplicity_author_v3",
+  "capture_manifest": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/proof-5a7bd07cc036/capture-manifest.json",
+  "captured_by": "/root",
+  "inspection_date": "2026-10-10",
+  "modality": "Nine source-bound native PNGs viewed individually with view_image. Still inspection only; no playback observed.",
+  "captures": [
+    {
+      "image": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/proof-5a7bd07cc036/0.000-1280x720.png",
+      "image_sha256": "46064e66a2afbb615bbb44b90226bc1a9eed00421c19d192c6de4e0c25459931",
+      "requested_time": 0,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed_with": "functions.exec -> tools.view_image",
+      "modality": "actual source-bound native still",
+      "finding": "Empty dark stage is visible with native navigation and transport; no premature scene objects."
+    },
+    {
+      "image": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/proof-5a7bd07cc036/0.400-1280x720.png",
+      "image_sha256": "65744b8748958c034d8b1b94a9b2da395daf3b4bc6c09390e04ac05611006410",
+      "requested_time": 0.4,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed_with": "functions.exec -> tools.view_image",
+      "modality": "actual source-bound native still",
+      "finding": "Six distinct assignments are legible before movement: CD|AB, BD|AC, BC|AD, AD|BC, AC|BD, AB|CD. Each colored A-D label is inside its own clear circle, each pair inside equal left/right compartments. The macrostate destination is empty."
+    },
+    {
+      "image": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/proof-5a7bd07cc036/1.525-1280x720.png",
+      "image_sha256": "68830cf328759c32bfbe16bc1c6319da978e8e236a874dc17d02ef29516d9a42",
+      "requested_time": 1.525,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed_with": "functions.exec -> tools.view_image",
+      "modality": "actual source-bound native still",
+      "finding": "The first CD|AB assignment is halfway through coherent translation. Four identities remain clear, with own circles and the moving compartment divider separated from glyphs; the five waiting assignments remain readable."
+    },
+    {
+      "image": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/proof-5a7bd07cc036/2.325-1280x720.png",
+      "image_sha256": "22ff8b3182943ec1568188bd09ecaa0de9ffa5a309d9667f27325ddcc7054df9",
+      "requested_time": 2.325,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed_with": "functions.exec -> tools.view_image",
+      "modality": "actual source-bound native still",
+      "finding": "CD|AB is in the class and bracketed once; BD|AC is in transit. Assignment distinction, partition, and identity colors remain readable."
+    },
+    {
+      "image": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/proof-5a7bd07cc036/3.925-1280x720.png",
+      "image_sha256": "17150641310a9af161b3084d8673d1ea19b13ec16c5c2c2cb3727b7772e16827",
+      "requested_time": 3.925,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed_with": "functions.exec -> tools.view_image",
+      "modality": "actual source-bound native still",
+      "finding": "Three completed assignments occupy the class; AD|BC is in transit; AC|BD and AB|CD still await transfer. The bracket spans only completed rows. No glyph/stroke collision is visible."
+    },
+    {
+      "image": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/proof-5a7bd07cc036/5.525-1280x720.png",
+      "image_sha256": "0f165b13b9fab3668e7dbe1f64778bc97b6706d692d78eb224c6c7e733119a06",
+      "requested_time": 5.525,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed_with": "functions.exec -> tools.view_image",
+      "modality": "actual source-bound native still",
+      "finding": "Five distinct assignments occupy the class and AB|CD is in transit. The moving diagram is clear of the class bracket and other rows. No guide from earlier bracket revisions remains."
+    },
+    {
+      "image": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/proof-5a7bd07cc036/6.000-1280x720.png",
+      "image_sha256": "e43207e2ae43544624b21ebc172f2f3bd01f960e07d232381474b9ee8adfc0d8",
+      "requested_time": 6,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed_with": "functions.exec -> tools.view_image",
+      "modality": "actual source-bound native still",
+      "finding": "All six distinct rows are in the common two-left/two-right class, with the final common bracket. The multiplicity formula is not yet visible at this exact sample; its source event is infinitesimally after 6 seconds due to timeline summation."
+    },
+    {
+      "image": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/proof-5a7bd07cc036/8.000-1280x720.png",
+      "image_sha256": "3eb54d5db5444407cf5a479dc2c982910f480a01dafe00cfc2fba22133340995",
+      "requested_time": 8,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed_with": "functions.exec -> tools.view_image",
+      "modality": "actual source-bound native still",
+      "finding": "The six-member class and local Omega(n_L=2)=6 formula are legible. The six alternatives can be counted without relying on the formula. Own circles, compartment boundaries, bracket, formula, and transport remain clear."
+    },
+    {
+      "image": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/proof-5a7bd07cc036/8.000-1530x1039.png",
+      "image_sha256": "1a582e683a9ae67f710235c0e23090c39dae5b75035ae2acc7fe0583343f2a3f",
+      "requested_time": 8,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "viewed_with": "functions.exec -> tools.view_image",
+      "modality": "actual source-bound native still",
+      "finding": "After settled tall resize, the entire native stage is fitted with letterboxing. The same six alternatives, formula, local headers, bracket, and native controls remain legible without clipping or altered world/label relationship."
+    }
+  ],
+  "material_defects": [],
+  "nonmaterial_observations": [
+    {
+      "time": 6,
+      "observation": "Multiplicity formula begins immediately after exact 6 seconds; endpoint at 8 seconds displays it. No source edit needed for hard-proof claim."
+    },
+    {
+      "time": 8,
+      "observation": "Source-area heading and L/R headers remain over the now-empty source area; they preserve the classification context, but the final composition is intentionally asymmetric."
+    }
+  ],
+  "checks": {
+    "assignment_identity": "Each visible row preserves all four distinguishable A-D identities in stable colors.",
+    "class_relation": "Each completed row visibly contains two identities on each side; the common bracket accumulates completed rows, ending at six distinct alternatives.",
+    "glyph_own_outline": "A-D glyphs remain separated from their enclosing circle strokes and compartment outlines at all inspected times.",
+    "obsolete_guides": "No earlier bracket remains visible; one bracket spans the completed prefix.",
+    "controls": "No overlap with navigation or transport at either inspected viewport.",
+    "compiled_text": "Rendered n_L=2, n_R=2, L, R, and Omega(n_L=2)=6 match the intended expressions.",
+    "reference_comparison": "The subject-specific compartment geometry performs the classification. Persistent colored identities and the retained result transfer the approved baseline mechanism; rectangle outlines encode actual compartments rather than decorative information cards."
+  },
+  "status": "author still inspection complete; no material defect found in supplied samples; independent four-way gate pending",
+  "limitations": [
+    "No playback, continuous timing, or browser fullscreen API behavior observed.",
+    "Nine sampled states do not certify every rendered intermediate frame. Dense CPU subject/bounds checks remain separate evidence.",
+    "This proof teaches six class members only; all-16 enumeration, model assumptions, and probability remain full-lesson work after proof acceptance.",
+    "Parent /root assisted production captures. That role is recorded separately from independent review; these are not an acceptance verdict."
+  ],
+  "source_changed": false
+}

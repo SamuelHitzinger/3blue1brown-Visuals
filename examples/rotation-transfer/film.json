@@ -1,0 +1,434 @@
+{
+  "title": "Why rotation order matters",
+  "audience": "A beginner who knows a quarter turn but not 3D rotation conventions",
+  "assumed": [],
+  "concepts": [
+    {
+      "id": "same-start",
+      "requires": []
+    },
+    {
+      "id": "world-axes",
+      "requires": [
+        "same-start"
+      ]
+    },
+    {
+      "id": "quarter-turn",
+      "requires": [
+        "world-axes"
+      ]
+    },
+    {
+      "id": "x-first",
+      "requires": [
+        "quarter-turn"
+      ]
+    },
+    {
+      "id": "left-landing",
+      "requires": [
+        "x-first"
+      ]
+    },
+    {
+      "id": "axis-invariance",
+      "requires": [
+        "left-landing"
+      ]
+    },
+    {
+      "id": "y-first",
+      "requires": [
+        "quarter-turn"
+      ]
+    },
+    {
+      "id": "right-landing",
+      "requires": [
+        "y-first"
+      ]
+    },
+    {
+      "id": "reverse-result",
+      "requires": [
+        "right-landing",
+        "axis-invariance"
+      ]
+    },
+    {
+      "id": "different-results",
+      "requires": [
+        "reverse-result",
+        "axis-invariance"
+      ]
+    },
+    {
+      "id": "order-mechanism",
+      "requires": [
+        "different-results"
+      ]
+    },
+    {
+      "id": "order-matters",
+      "requires": [
+        "different-results"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "same-start",
+      "narration": "Two identical objects. The same starting pose.",
+      "requires": [],
+      "teaches": [
+        "same-start"
+      ],
+      "visual": "Two unequal arms and an upright gold tip establish orientation.",
+      "objects": [
+        "left-bracket",
+        "right-bracket",
+        "gold-tips",
+        "fixed-world-axes"
+      ],
+      "dimension": "3d",
+      "cues": [
+        {
+          "phrase": "Two identical objects. The same starting pose.",
+          "action": "Two unequal arms and an upright gold tip establish orientation.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0,
+      "authored_duration": 6
+    },
+    {
+      "id": "world-axes",
+      "narration": "The x, y and z axes stay fixed in the room.",
+      "requires": [
+        "same-start"
+      ],
+      "teaches": [
+        "world-axes"
+      ],
+      "visual": "Persistent world axes surround both solids; labels identify axes, not body directions.",
+      "objects": [
+        "left-bracket",
+        "right-bracket",
+        "gold-tips",
+        "fixed-world-axes"
+      ],
+      "dimension": "3d",
+      "cues": [
+        {
+          "phrase": "The x, y and z axes stay fixed in the room.",
+          "action": "Persistent world axes surround both solids; labels identify axes, not body directions.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0,
+      "authored_duration": 6
+    },
+    {
+      "id": "quarter-turn",
+      "narration": "Each turn is 90 degrees, in the arrow's direction.",
+      "requires": [
+        "world-axes"
+      ],
+      "teaches": [
+        "quarter-turn"
+      ],
+      "visual": "Quarter-circle paths show the direction of the first turn, before either object moves.",
+      "objects": [
+        "left-bracket",
+        "right-bracket",
+        "gold-tips",
+        "fixed-world-axes"
+      ],
+      "dimension": "3d",
+      "cues": [
+        {
+          "phrase": "Each turn is 90 degrees, in the arrow's direction.",
+          "action": "Quarter-circle paths show the direction of the first turn, before either object moves.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0,
+      "authored_duration": 4
+    },
+    {
+      "id": "left-first",
+      "narration": "First, turn around x.",
+      "requires": [
+        "quarter-turn"
+      ],
+      "teaches": [
+        "x-first"
+      ],
+      "visual": "The left solid rotates through the actual fixed-world x matrix; the gold tip follows a circular arc from +z toward -y.",
+      "objects": [
+        "left-bracket",
+        "right-bracket",
+        "gold-tips",
+        "fixed-world-axes"
+      ],
+      "dimension": "3d",
+      "cues": [
+        {
+          "phrase": "First, turn around x.",
+          "action": "The left solid rotates through the actual fixed-world x matrix; the gold tip follows a circular arc from +z toward -y.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0,
+      "authored_duration": 5
+    },
+    {
+      "id": "left-landing",
+      "narration": "The gold tip now lies on the y axis.",
+      "requires": [
+        "x-first"
+      ],
+      "teaches": [
+        "left-landing"
+      ],
+      "visual": "The tip visibly rests on the negative y axis, while the complete asymmetric solid is retained.",
+      "objects": [
+        "left-bracket",
+        "right-bracket",
+        "gold-tips",
+        "fixed-world-axes"
+      ],
+      "dimension": "3d",
+      "cues": [
+        {
+          "phrase": "The gold tip now lies on the y axis.",
+          "action": "The tip visibly rests on the negative y axis, while the complete asymmetric solid is retained.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0,
+      "authored_duration": 4
+    },
+    {
+      "id": "left-second",
+      "narration": "Then turn around y. The blue arm swings while the gold tip stays on that axis.",
+      "requires": [
+        "left-landing"
+      ],
+      "teaches": [
+        "axis-invariance"
+      ],
+      "visual": "The fixed y axis brightens. The blue arm follows its exact quarter-circle while the gold tip remains stationary on the axis.",
+      "objects": [
+        "left-bracket",
+        "right-bracket",
+        "gold-tips",
+        "fixed-world-axes"
+      ],
+      "dimension": "3d",
+      "cues": [
+        {
+          "phrase": "Then turn around y. The blue arm swings while the gold tip stays on that axis.",
+          "action": "The fixed y axis brightens. The blue arm follows its exact quarter-circle while the gold tip remains stationary on the axis.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0,
+      "authored_duration": 5
+    },
+    {
+      "id": "left-hold",
+      "narration": "Left result: the gold tip points along -y.",
+      "requires": [
+        "axis-invariance"
+      ],
+      "teaches": [],
+      "visual": "The first final pose stays visible while attention changes to the second trial.",
+      "objects": [
+        "left-bracket",
+        "right-bracket",
+        "gold-tips",
+        "fixed-world-axes"
+      ],
+      "dimension": "3d",
+      "cues": [
+        {
+          "phrase": "Left result: the gold tip points along -y.",
+          "action": "The first final pose stays visible while attention changes to the second trial.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0,
+      "authored_duration": 4
+    },
+    {
+      "id": "right-first",
+      "narration": "Reverse the order: first turn around y.",
+      "requires": [
+        "quarter-turn"
+      ],
+      "teaches": [
+        "y-first"
+      ],
+      "visual": "The right solid rotates about the fixed y axis, carrying the same gold tip from +z toward +x.",
+      "objects": [
+        "left-bracket",
+        "right-bracket",
+        "gold-tips",
+        "fixed-world-axes"
+      ],
+      "dimension": "3d",
+      "cues": [
+        {
+          "phrase": "Reverse the order: first turn around y.",
+          "action": "The right solid rotates about the fixed y axis, carrying the same gold tip from +z toward +x.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0,
+      "authored_duration": 5
+    },
+    {
+      "id": "right-landing",
+      "narration": "Here, the gold tip lands on the x axis.",
+      "requires": [
+        "y-first"
+      ],
+      "teaches": [
+        "right-landing"
+      ],
+      "visual": "The gold tip sits on the positive x axis before the second operation starts.",
+      "objects": [
+        "left-bracket",
+        "right-bracket",
+        "gold-tips",
+        "fixed-world-axes"
+      ],
+      "dimension": "3d",
+      "cues": [
+        {
+          "phrase": "Here, the gold tip lands on the x axis.",
+          "action": "The gold tip sits on the positive x axis before the second operation starts.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0,
+      "authored_duration": 4
+    },
+    {
+      "id": "right-second",
+      "narration": "Then turn around x. The blue arm swings while the gold tip stays on its axis.",
+      "requires": [
+        "right-landing",
+        "axis-invariance"
+      ],
+      "teaches": [
+        "reverse-result"
+      ],
+      "visual": "The fixed x axis brightens. The blue arm follows its exact quarter-circle while the gold tip remains stationary on +x.",
+      "objects": [
+        "left-bracket",
+        "right-bracket",
+        "gold-tips",
+        "fixed-world-axes"
+      ],
+      "dimension": "3d",
+      "cues": [
+        {
+          "phrase": "Then turn around x. The blue arm swings while the gold tip stays on its axis.",
+          "action": "The fixed x axis brightens. The blue arm follows its exact quarter-circle while the gold tip remains stationary on +x.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0,
+      "authored_duration": 5
+    },
+    {
+      "id": "results",
+      "narration": "Same turns. Different final orientations.",
+      "requires": [
+        "reverse-result",
+        "axis-invariance"
+      ],
+      "teaches": [
+        "different-results"
+      ],
+      "visual": "Both completed solids and fixed coordinate triads remain in identical camera views; the visible gold endpoint markers distinguish -y from +x.",
+      "objects": [
+        "left-bracket",
+        "right-bracket",
+        "gold-tips",
+        "fixed-world-axes"
+      ],
+      "dimension": "3d",
+      "cues": [
+        {
+          "phrase": "Same turns. Different final orientations.",
+          "action": "Both completed solids and fixed coordinate triads remain in identical camera views; the visible gold endpoint markers distinguish -y from +x.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0,
+      "authored_duration": 5
+    },
+    {
+      "id": "why",
+      "narration": "The first turn changes where the second turn starts. For these fixed axes, x then y differs from y then x.",
+      "requires": [
+        "different-results"
+      ],
+      "teaches": [
+        "order-mechanism",
+        "order-matters"
+      ],
+      "visual": "The gold endpoint markers, white arms and differently oriented blue arms remain visible from matched views; short final text names the geometric difference.",
+      "objects": [
+        "left-bracket",
+        "right-bracket",
+        "gold-tips",
+        "fixed-world-axes"
+      ],
+      "dimension": "3d",
+      "cues": [
+        {
+          "phrase": "The first turn changes where the second turn starts. For these fixed axes, x then y differs from y then x.",
+          "action": "The gold endpoint markers, white arms and differently oriented blue arms remain visible from matched views; short final text names the geometric difference.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0,
+      "authored_duration": 7
+    }
+  ],
+  "visual_iteration_only": true,
+  "sources": [
+    {
+      "id": "modern-robotics",
+      "url": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-2-of-2/",
+      "coverage": [
+        "world-axes",
+        "order-mechanism",
+        "order-matters"
+      ]
+    }
+  ],
+  "rotation_events": {
+    "left_first": [
+      16,
+      21
+    ],
+    "left_second": [
+      25,
+      30
+    ],
+    "right_first": [
+      34,
+      39
+    ],
+    "right_second": [
+      43,
+      48
+    ]
+  }
+}

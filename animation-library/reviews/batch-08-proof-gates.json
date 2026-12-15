@@ -1,0 +1,193 @@
+{
+  "batch": 8,
+  "skillVersion": "v7",
+  "status": "three representative proofs accepted; full lessons pending",
+  "countsTowardFullLessonCheckpoint": false,
+  "proofs": [
+    {
+      "topic": "bfs-frontier",
+      "candidate": "proof",
+      "sourceSha256": "d386b11848dba5e1d238ab998900acc96205e2ec9f3826fc6d877a62bf435264",
+      "duration": 8,
+      "skillVersion": "v7",
+      "reviewer": "/root",
+      "status": "accepted representative proof; full expansion authorized",
+      "verdicts": {
+        "reasoning": "ready",
+        "visualReadability": "ready",
+        "referenceStyle": "ready",
+        "technicalDelivery": "ready"
+      },
+      "captureManifest": "../production-captures/bfs-frontier/proof-d386b11848db/captures.json",
+      "imagesViewed": 16,
+      "canonicalTimes": [
+        0,
+        0.233,
+        0.65,
+        1.3,
+        2,
+        2.35,
+        2.5,
+        3,
+        3.6,
+        4.25,
+        4.8,
+        5.35,
+        6.05,
+        8
+      ],
+      "tallTimes": [
+        3.6,
+        8
+      ],
+      "reasoningEvidence": [
+        "Independent pre-author graph oracle gives layers S; a,b; c,t; d. Current six vertices and seven undirected edges agree.",
+        "At2.35 c receives a as parent; at3/3.6 b offers same c, rejected without replacing original parent. Same current frontier retains a,b.",
+        "At4.8 t has parent b;5.35/6.05 backward trace follows saved t-b-S links, yielding two-edge route at8. All smaller-distance vertices established before t. Full minimality explanation remains required in complete lesson."
+      ],
+      "visualEvidence": [
+        "Actual large graph owns frame; labels name distance layers, parent relations and local rejected duplicate. No heading/chart/footer template or arbitrary axes.",
+        "Orange rejection leader and blue parent(c)=a coexist clearly with distinct roles at3.6; outgoing rejection removed before b-t offer.",
+        "Vertex glyphs clear own rings, trimmed edges terminate outside glyphs; controls unobstructed in canonical and tall samples.",
+        "Frontier bracket crosses parent edges but color and endpoint/context distinguish grouping; no competing referent observed."
+      ],
+      "technicalEvidence": [
+        "Live immutable source URL confirmed in every AX capture; JPEG bytes, dimensions, exact seek times verified.",
+        "Playback observed .168 to3.931 to8 endpoint Play; backward seek2.5 then resumed2.695 and manual pause7.735 with Play state.",
+        "Complete source and native verifier read;937 states cover fixed identities, finite edge incidence, independent exact-k reachability and retained parents; numerical checks do not replace image review."
+      ],
+      "issues": [],
+      "limits": "Sampled native frames and sparse playback states, not uninterrupted perceptual coverage. Browser fullscreen unverified. Proof does not count as complete lesson. Independent verdict saved before complete author receipt was read; receipt subsequently verified.",
+      "authorReceipt": "../topics/bfs-frontier/candidates/proof-d386b11848db-author-inspection.json",
+      "authorNarrative": "../topics/bfs-frontier/candidates/proof-d386b11848db-author-inspection.md",
+      "receiptChecks": {
+        "completeNarrativeRead": true,
+        "imageAndAXHashesVerified": 16,
+        "sourceAndManifestMatch": true
+      },
+      "publishedCorrectiveCycles": 0
+    },
+    {
+      "topic": "relu-boundary",
+      "candidate": "proof",
+      "sourceSha256": "086ae225e18ad9e9baa234d210c98f647d7fdf2d611819d7bd7fa870394520c3",
+      "duration": 7.8,
+      "skillVersion": "v7",
+      "reviewer": "/root",
+      "status": "accepted representative proof; full expansion authorized",
+      "verdicts": {
+        "reasoning": "ready",
+        "visualReadability": "ready",
+        "referenceStyle": "ready",
+        "technicalDelivery": "ready"
+      },
+      "captureManifest": "../production-captures/relu-boundary/proof-086ae225e18a/captures.json",
+      "imagesViewed": 14,
+      "canonicalTimes": [
+        0,
+        0.9,
+        1.4,
+        2.45,
+        3.2,
+        3.525,
+        4.475,
+        4.95,
+        5.55,
+        6.05,
+        6.65,
+        7.799
+      ],
+      "tallTimes": [
+        4.475,
+        7.799
+      ],
+      "reasoningEvidence": [
+        "Independent pre-author oracle solves f=0 for y=.5+.5max(0,x). At negative inputs activation stays zero and traced ordinate is .5; positive branch contributes x/2.",
+        "At3.2 full activation2 is retained while a copy is halved;3.525 shows interior shrink;4.475 translates same finite length;4.95 places it on baseline at same selected x2.",
+        "At5.55 same weighted ordinate shrinks with x;6.05 reaches continuous hinge;6.65/7.799 restore x2, activation2, contribution1 and boundaryy1.5.",
+        "No unique derivative at hinge or training claim; signed point tests and explicit linear-y pathway remain required in full lesson."
+      ],
+      "visualEvidence": [
+        "Persistent component operation and same finite length transfer earn boundary geometry. Left activation is explicitly named, right axes identify feature space; no interchangeable dashboard cards or detached explanation footer.",
+        "Old halving label exits before transfer and incoming relation; retained activation relation and boundary relation have distinct ownership. No co-visible ambiguous operation or glyph layers observed.",
+        "Transfer crosses construction strokes but does not cover text or assert completed incidence while traveling. Result baseline and slope remain clear.",
+        "Canonical/tall controls clear all selected states. Quiet grid is visual scaffold; feature axes carry actual units."
+      ],
+      "technicalEvidence": [
+        "Native immutable source link verified for every capture;14 actual JPEG/dimensions/hash/AX times checked.",
+        "Playback observed .192 to7.799 endpoint Play; backwardseek3.2/resume3.402 then manualpause7.636.",
+        "Complete source and native verifier read;937states decode geometric input and check finite original/copy endpoints, constant transfer length and zero-score boundary. This is numerical evidence separate from image review."
+      ],
+      "issues": [],
+      "limits": "Sparse ordered native frames and sampled playback states; no uninterrupted perceptual coverage or fullscreen API claim. Proof only, complete60\u201390second lesson still pending. Independent verdict saved before author receipt read. Transfer interior assessed from ordered native stills and executed geometry; not uninterrupted motion observation.",
+      "authorReceipt": "../topics/relu-boundary/candidates/proof-086ae225e18a-author-inspection.json",
+      "authorNarrative": "../topics/relu-boundary/candidates/proof-086ae225e18a-author-inspection.md",
+      "receiptChecks": {
+        "completeNarrativeRead": true,
+        "imageAndAXHashesVerified": 14,
+        "sourceAndManifestMatch": true
+      },
+      "publishedCorrectiveCycles": 0
+    },
+    {
+      "topic": "buffer-proton-transfer",
+      "candidate": "proof",
+      "sourceSha256": "7cbdbf074406136ff02a88593b5e7618f0e9d72198b07ff244fdb33d523d2eb5",
+      "duration": 7.8,
+      "skillVersion": "v7",
+      "reviewer": "/root",
+      "status": "accepted representative proof; full expansion authorized",
+      "verdicts": {
+        "reasoning": "ready",
+        "visualReadability": "ready",
+        "referenceStyle": "ready",
+        "technicalDelivery": "ready"
+      },
+      "captureManifest": "../production-captures/buffer-proton-transfer/proof-7cbdbf074406/captures.json",
+      "imagesViewed": 12,
+      "canonicalTimes": [
+        0,
+        1,
+        1.95,
+        2.7,
+        3.3,
+        4,
+        4.5,
+        4.6,
+        5.8,
+        7.8
+      ],
+      "tallTimes": [
+        3.3,
+        7.8
+      ],
+      "reasoningEvidence": [
+        "Independent pre-author oracle HA+OH- to A-+H2O conserves A group,2H,1O,net charge-1. Same gold H transfers from A to O; original white H remains. A explicitly denotes unchanged acid group, not atom.",
+        "Species labels exit before transition and products enter after new bond complete. No stable free proton or elementary solvent mechanism asserted. Schematic/not-dynamics label limits teaching interpolation.",
+        "Full lesson must connect selected event to finite HA/A- reservoir,10/10 to9/11mmol after1mmolOH-, approximate pH shift log10(11/9) under stated assumptions, and finite capacity. Proof alone does not explain buffering."
+      ],
+      "visualEvidence": [
+        "Large native sphere/bond objects and same highlighted H carry inference. Follow-H thin leader follows same glyph. Local species labels identify respective molecular groups.",
+        "At1.95 old species labels fade;2.7/3.3/4 old bond weakens/new strengthens;4.5 completed geometry precedes labels;4.6 incoming labels;5.8/7.8 settled A- and water. No competing species labels.",
+        "Selected-event header and final conservation sentence supplement central geometric operation, not substituted slide/chart explanation. Fixed camera sufficient for explicitly coarse schematic.",
+        "All12 images personally viewed; tall samples retain aspect and label/model associations. Controls clear subjects."
+      ],
+      "technicalEvidence": [
+        "All12 JPEG SHA/dimensions/encoding checked; every AX immutable source link and saved exact slider time match manifest.",
+        "Complete source and937state verifier read. Executed report matches immutable source. Finite identities, clipped bond endpoints, labels and controls checked. Max surface error0.0000263145; min glyph gap15.9845px; stroke clearance5.5583px. Numerical evidence separate from perception.",
+        "Live endpoint7.8/Play observed; backwardseek2.7 resumed2.916 with screenshot then7.8/Play; backwardseek1/play/manualpause1.466/Play."
+      ],
+      "issues": [],
+      "limits": "Sparse native stills and sampled playback; no uninterrupted perceptual coverage or fullscreen API claim. Proof not a complete lesson. Independent verdict saved before complete author receipt read; receipt subsequently verified.",
+      "authorReceipt": "../topics/buffer-proton-transfer/candidates/proof-7cbdbf074406-author-inspection.json",
+      "authorNarrative": "../topics/buffer-proton-transfer/candidates/proof-7cbdbf074406-author-inspection.md",
+      "receiptChecks": {
+        "completeNarrativeRead": true,
+        "imageAndAXHashesVerified": 12,
+        "sourceAndManifestMatch": true,
+        "receiptJsonSha256": "196037dab178fd864a8524d9cd88345af9346668ec917fd87bcd368aae23dd01"
+      },
+      "publishedCorrectiveCycles": 0
+    }
+  ]
+}

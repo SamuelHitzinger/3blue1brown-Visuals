@@ -1,0 +1,48 @@
+{
+  "batch": 7,
+  "skillVersion": "v6",
+  "status": "All three complete lessons accepted; skill checkpoint required before batch8",
+  "completeLessonsAcceptedInBatch": 3,
+  "completeDuration": 230.2,
+  "checkpointEligible": true,
+  "lessons": [
+    {
+      "topic": "motional-emf-strip",
+      "sourceSha256": "00a668ed40722f7305244ebc651e681ca3877b27a5dad912b788d273340bf0be",
+      "duration": 72.2,
+      "verdicts": {
+        "reasoning": "ready",
+        "visualReadability": "ready",
+        "referenceStyle": "ready",
+        "technicalDelivery": "ready"
+      },
+      "acceptedRecord": "motional-emf-full-v6-r0-accepted.json"
+    },
+    {
+      "topic": "euler-step-error",
+      "sourceSha256": "7793f0536d0a21f2a4c1ebe80aa280b6e009198319a07826a267a20707b0b597",
+      "duration": 76,
+      "verdicts": {
+        "reasoning": "ready",
+        "visualReadability": "ready",
+        "referenceStyle": "ready",
+        "technicalDelivery": "ready"
+      },
+      "acceptedRecord": "euler-full-v6-r1-accepted.json"
+    },
+    {
+      "topic": "selection-frequency",
+      "sourceSha256": "821781d11cca4b9531f64dbb8bd7f34381b260a9a3b7f38c52f7679823f1899d",
+      "duration": 82,
+      "verdicts": {
+        "reasoning": "ready",
+        "visualReadability": "ready",
+        "referenceStyle": "ready",
+        "technicalDelivery": "ready"
+      },
+      "acceptedRecord": "selection-full-v6-r0-accepted.json"
+    }
+  ],
+  "pending": [],
+  "limits": "Full lessons accepted; checkpoint not yet released. Proofs excluded from complete count."
+}

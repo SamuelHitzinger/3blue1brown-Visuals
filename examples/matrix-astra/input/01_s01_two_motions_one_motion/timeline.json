@@ -1,0 +1,16 @@
+{
+  "title": "Two motions make one",
+  "visual_iteration_only": true,
+  "duration": 32,
+  "beats": [
+    {
+      "id": "scene",
+      "start": 0,
+      "duration": 32,
+      "end": 32,
+      "narration": "(visual only)",
+      "visual": "The coordinate grid fades in on the left with e1 (green) and e2 (red) and one example vector v (yellow). A faint muted ghost of the original grid is left behind. 'R' appears in blue in the panel and pulses while the whole grid, carrying e1, e2 and v, rotates a quarter turn. The new position of v leaves a dot labelled Rv. 'S' appears in gold to the left of R in the panel and pulses while the same grid shears, so v moves on to its final spot. The dotted yellow path now runs v \u2192 Rv \u2192 S(Rv). The frame freezes. Two parallel grid lines briefly brighten and the origin dot pulses, which shows the lines are still straight, parallel and evenly spaced and the origin has not moved. So the combined motion is itself a linear map. The panel shows 'v \u21a6 S(Rv)'. The highlights and the Rv dot then fade, and the grid snaps back to its original position (reverse motion played quickly) so that scene 2 can track the basis vectors.",
+      "cues": []
+    }
+  ]
+}

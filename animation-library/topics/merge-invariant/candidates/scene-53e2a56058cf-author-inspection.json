@@ -1,0 +1,159 @@
+{
+  "sourceSha256": "53e2a56058cf765ee2f6833afcf936d2a30998eef305e9e1bddc5cc3732c15f3",
+  "modality": "native player screenshots after direct URL seek; no playback inspected",
+  "captures": [
+    {
+      "requestedTime": 1,
+      "actualSliderTime": 1,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t1.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 16,
+      "actualSliderTime": 16,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t16.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 36,
+      "actualSliderTime": 36,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t36.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 39,
+      "actualSliderTime": 39,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t39.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 59,
+      "actualSliderTime": 59,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t59.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 60,
+      "actualSliderTime": 60,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t60.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 61.9,
+      "actualSliderTime": 61.9,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t61.90-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 63,
+      "actualSliderTime": 63,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t63.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 72,
+      "actualSliderTime": 72,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t72.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 72,
+      "actualSliderTime": 72,
+      "source": "/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/scene-53e2a56058cf/t72.00-1530x1039.jpg",
+      "viewport": [
+        1530,
+        1039
+      ]
+    }
+  ],
+  "actuallyViewedAllImages": true,
+  "inspectionStatus": "ready for independent parent live gate",
+  "sourceFrozen": true,
+  "findings": [
+    {
+      "times": [
+        1
+      ],
+      "finding": "Original values, position marks and split cue readable."
+    },
+    {
+      "times": [
+        16
+      ],
+      "finding": "Adjacent sorted-run order, head bounds and rings visibly support exposed-head argument."
+    },
+    {
+      "times": [
+        36,
+        39
+      ],
+      "finding": "Equal heads remain distinct; left p2 selected and moves while p5 stays; prefix fixed."
+    },
+    {
+      "times": [
+        59,
+        60,
+        61.9
+      ],
+      "finding": "Connector absent; exhausted-state label unobstructed; remaining8 ring preserved."
+    },
+    {
+      "times": [
+        63
+      ],
+      "finding": "Final8 identity and separation clear."
+    },
+    {
+      "times": [
+        72
+      ],
+      "finding": "All six output identities sorted, stable fives, original evidence and modest merge join fit canonical and tall views with controls."
+    }
+  ],
+  "unresolvedMaterialFindings": [],
+  "predecessorReceipt": "scene-author-inspection-r0.json",
+  "limits": [
+    "current source stills at recorded times only",
+    "no author playback inspection",
+    "no uninterrupted-motion or pacing verdict",
+    "no author seek or fullscreen verification",
+    "independent parent live gate still required"
+  ]
+}

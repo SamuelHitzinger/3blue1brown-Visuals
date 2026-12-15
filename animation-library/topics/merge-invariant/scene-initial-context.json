@@ -1,0 +1,72 @@
+{
+  "source_sha256": "53e2a56058cf765ee2f6833afcf936d2a30998eef305e9e1bddc5cc3732c15f3",
+  "previous_scene_summary": "",
+  "delivery": "native live canvas; silent",
+  "stage": [
+    1280,
+    720
+  ],
+  "controls": {
+    "top": [
+      0,
+      44
+    ],
+    "bottom": [
+      640,
+      720
+    ]
+  },
+  "camera": {
+    "height": 720,
+    "target": [
+      0,
+      0,
+      0
+    ]
+  },
+  "input": [
+    2,
+    5,
+    8,
+    1,
+    5,
+    7
+  ],
+  "identities": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6"
+  ],
+  "initial_positions": [
+    [
+      340,
+      90
+    ],
+    [
+      460,
+      90
+    ],
+    [
+      580,
+      90
+    ],
+    [
+      700,
+      90
+    ],
+    [
+      820,
+      90
+    ],
+    [
+      940,
+      90
+    ]
+  ],
+  "persistent_reference": "faint exact input values and original-position marks at initial positions",
+  "proof_basis": "accepted04cf1b28c9f6b59bc0736c40e9af58627731015eac2d3086a5ef53dc1739200c",
+  "limitations": "This concrete input has sorted halves. No general recursion or complexity claim."
+}

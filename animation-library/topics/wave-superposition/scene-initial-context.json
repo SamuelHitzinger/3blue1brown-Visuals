@@ -1,0 +1,15 @@
+{
+  "previousSceneSummary":"",
+  "sceneIndex":0,
+  "continuousScene":true,
+  "acceptedProof":"d73ab8698bce9724a3748347aa0514f8b8e926595c788464f2da5393f34c40b7",
+  "engine":"output/methanol-astra/vendor/shared/animlib",
+  "camera":{"mode":"2d","height":8,"target":[0,0,0]},
+  "entry":{"equilibriumY":0,"materialX":0.8,"displayAmplitude":1.5,"packetWidth":1.4,"packetCenterD":-2.6},
+  "persistentObjects":["one white resultant","teal positive contribution","orange negative contribution","fixed material dot","same coordinate grid and equilibrium"],
+  "addedConstruction":"The main fixed-x head-to-tail sum is repeated at x=-1.8,-0.8,1.8 and retained through the collision.",
+  "protected":["material x=0.8","color roles","single medium","pointwise y=y1+y2","stable object IDs","orange label reserved below all curves"],
+  "exit":{"packetCenterD":1.8,"materialX":0.8,"sameObjectsRetained":true,"allFourSumEndpointsOnWhiteResultant":true,"motion":"settled"},
+  "executedStateArtifacts":["scene-initial.json","scene-endpoint.json"],
+  "reviewStatus":"native verification passed; independent live full review pending"
+}

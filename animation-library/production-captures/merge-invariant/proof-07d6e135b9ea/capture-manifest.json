@@ -1,0 +1,66 @@
+{
+  "sourceSha256": "07d6e135b9ea90f52cd5026306c10bf4540742279b95f7707ee94263d716469f",
+  "modality": "native player screenshots after direct URL seek; no playback inspected",
+  "captures": [
+    {
+      "requestedTime": 0.5,
+      "actualSliderTime": 0.5,
+      "source": "/artifact/topics/merge-invariant/candidates/proof-07d6e135b9ea.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/proof-07d6e135b9ea/t0.500-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 2.3,
+      "actualSliderTime": 2.3,
+      "source": "/artifact/topics/merge-invariant/candidates/proof-07d6e135b9ea.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/proof-07d6e135b9ea/t2.300-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 3.4,
+      "actualSliderTime": 3.4,
+      "source": "/artifact/topics/merge-invariant/candidates/proof-07d6e135b9ea.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/proof-07d6e135b9ea/t3.400-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 4.325,
+      "actualSliderTime": 4.325,
+      "source": "/artifact/topics/merge-invariant/candidates/proof-07d6e135b9ea.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/proof-07d6e135b9ea/t4.325-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 7.2,
+      "actualSliderTime": 7.2,
+      "source": "/artifact/topics/merge-invariant/candidates/proof-07d6e135b9ea.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/proof-07d6e135b9ea/t7.200-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 7.2,
+      "actualSliderTime": 7.2,
+      "source": "/artifact/topics/merge-invariant/candidates/proof-07d6e135b9ea.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/merge-invariant/proof-07d6e135b9ea/t7.200-1530x1039.jpg",
+      "viewport": [
+        1530,
+        1039
+      ]
+    }
+  ]
+}

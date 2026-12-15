@@ -1,0 +1,311 @@
+{
+  "status": "Held batch9 independent pre-author expectations; no candidate acceptance",
+  "method": "Root derived numeric examples from orchestrator brief before batch9 author dispatch; sources read directly for domain claims. No production source inspected.",
+  "least-squares-residual": {
+    "a": [
+      2,
+      1
+    ],
+    "b": [
+      1,
+      3
+    ],
+    "tstar": 1.0,
+    "p": [
+      2.0,
+      1.0
+    ],
+    "e": [
+      -1.0,
+      2.0
+    ],
+    "dotAE": 0.0,
+    "identity": "||b-ta||^2=5+5(t-1)^2",
+    "samples": [
+      {
+        "t": -1,
+        "prediction": [
+          -2,
+          -1
+        ],
+        "residual": [
+          3,
+          4
+        ],
+        "squaredResidual": 25
+      },
+      {
+        "t": 0,
+        "prediction": [
+          0,
+          0
+        ],
+        "residual": [
+          1,
+          3
+        ],
+        "squaredResidual": 10
+      },
+      {
+        "t": 0.5,
+        "prediction": [
+          1.0,
+          0.5
+        ],
+        "residual": [
+          0.0,
+          2.5
+        ],
+        "squaredResidual": 6.25
+      },
+      {
+        "t": 1,
+        "prediction": [
+          2,
+          1
+        ],
+        "residual": [
+          -1,
+          2
+        ],
+        "squaredResidual": 5
+      },
+      {
+        "t": 1.5,
+        "prediction": [
+          3.0,
+          1.5
+        ],
+        "residual": [
+          -2.0,
+          1.5
+        ],
+        "squaredResidual": 6.25
+      },
+      {
+        "t": 2,
+        "prediction": [
+          4,
+          2
+        ],
+        "residual": [
+          -3,
+          1
+        ],
+        "squaredResidual": 10
+      }
+    ],
+    "checks": [
+      "Residual finite segment starts at ta and ends at b. At optimum e starts at p and ends at b.",
+      "Triangle p,ta,b has right angle at p; residual is hypotenuse unless t=1 where triangle degenerates.",
+      "Measurement-vector space, not vertical residual geometry on an ordinary regression data plot.",
+      "Normal equation2(1-2t)+(3-t)=0 gives t=1; incompatible exact observation constraints t=.5 and t=3."
+    ],
+    "source": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/198bde3a6536b62989b6cc09495575c1_MIT18_06SCF11_Ses2.3sum.pdf",
+    "sourceRead": "All4pages text; earlier www URL failed but official non-www PDF opened."
+  },
+  "sampling-alias": {
+    "g1": "cos(2*pi*t)",
+    "g2": "cos(14*pi*t)",
+    "fs": 6,
+    "phaseIdentity": "14*pi*n/6 = 2*pi*n/6 + 2*pi*n",
+    "coarseSamples": [
+      {
+        "n": 0,
+        "t": 0.0,
+        "g1": 1.0,
+        "g2": 1.0,
+        "extraTurns": 0
+      },
+      {
+        "n": 1,
+        "t": 0.16666666666666666,
+        "g1": 0.5000000000000001,
+        "g2": 0.5000000000000004,
+        "extraTurns": 1
+      },
+      {
+        "n": 2,
+        "t": 0.3333333333333333,
+        "g1": -0.4999999999999998,
+        "g2": -0.499999999999999,
+        "extraTurns": 2
+      },
+      {
+        "n": 3,
+        "t": 0.5,
+        "g1": -1.0,
+        "g2": -1.0,
+        "extraTurns": 3
+      },
+      {
+        "n": 4,
+        "t": 0.6666666666666666,
+        "g1": -0.5000000000000004,
+        "g2": -0.500000000000002,
+        "extraTurns": 4
+      },
+      {
+        "n": 5,
+        "t": 0.8333333333333334,
+        "g1": 0.5000000000000001,
+        "g2": 0.4999999999999998,
+        "extraTurns": 5
+      },
+      {
+        "n": 6,
+        "t": 1.0,
+        "g1": 1.0,
+        "g2": 1.0,
+        "extraTurns": 6
+      }
+    ],
+    "fs16Samples": [
+      {
+        "n": 0,
+        "t": 0.0,
+        "g1": 1.0,
+        "g2": 1.0
+      },
+      {
+        "n": 1,
+        "t": 0.0625,
+        "g1": 0.9238795325112867,
+        "g2": -0.9238795325112867
+      },
+      {
+        "n": 2,
+        "t": 0.125,
+        "g1": 0.7071067811865476,
+        "g2": 0.7071067811865474
+      },
+      {
+        "n": 3,
+        "t": 0.1875,
+        "g1": 0.38268343236508984,
+        "g2": -0.3826834323650899
+      },
+      {
+        "n": 4,
+        "t": 0.25,
+        "g1": 6.123233995736766e-17,
+        "g2": -4.286263797015736e-16
+      },
+      {
+        "n": 5,
+        "t": 0.3125,
+        "g1": -0.3826834323650897,
+        "g2": 0.38268343236509067
+      },
+      {
+        "n": 6,
+        "t": 0.375,
+        "g1": -0.7071067811865475,
+        "g2": -0.7071067811865474
+      },
+      {
+        "n": 7,
+        "t": 0.4375,
+        "g1": -0.9238795325112867,
+        "g2": 0.9238795325112875
+      },
+      {
+        "n": 8,
+        "t": 0.5,
+        "g1": -1.0,
+        "g2": -1.0
+      },
+      {
+        "n": 9,
+        "t": 0.5625,
+        "g1": -0.9238795325112868,
+        "g2": 0.9238795325112868
+      },
+      {
+        "n": 10,
+        "t": 0.625,
+        "g1": -0.7071067811865477,
+        "g2": -0.7071067811865461
+      },
+      {
+        "n": 11,
+        "t": 0.6875,
+        "g1": -0.38268343236509034,
+        "g2": 0.3826834323650891
+      },
+      {
+        "n": 12,
+        "t": 0.75,
+        "g1": -1.8369701987210297e-16,
+        "g2": -4.904777002955296e-16
+      },
+      {
+        "n": 13,
+        "t": 0.8125,
+        "g1": 0.38268343236509,
+        "g2": -0.38268343236509145
+      },
+      {
+        "n": 14,
+        "t": 0.875,
+        "g1": 0.7071067811865474,
+        "g2": 0.7071067811865505
+      },
+      {
+        "n": 15,
+        "t": 0.9375,
+        "g1": 0.9238795325112865,
+        "g2": -0.9238795325112865
+      },
+      {
+        "n": 16,
+        "t": 1.0,
+        "g1": 1.0,
+        "g2": 1.0
+      }
+    ],
+    "checks": [
+      "Identified sample times remain fixed during curve changes; actual curves pass through both corresponding sample values.",
+      "At16Hz n=1 values +.9238795325 and -.9238795325 separate. Even n still coincide; a denser grid does not make every selected point different.",
+      "Finite comparison distinguishes these two signals only. Arbitrary continuous reconstruction remains underdetermined without a signal class.",
+      "If claiming ideal unique reconstruction require known bandlimit and fs strictly above twice maximum frequency; finite animation is not full theorem proof."
+    ],
+    "source": "https://visionbook.mit.edu/sampling_and_aliasing.html",
+    "sourceRead": "Sections20.1\u201320.3 and beginning20.4 text; independent exact phase derivation supports chosen1/7/6Hz model."
+  },
+  "e2-antiperiplanar": {
+    "reaction": "C2H5Br+OH- -> C2H4+H2O+Br-",
+    "bookkeeping": {
+      "C": [
+        2,
+        2
+      ],
+      "H": [
+        6,
+        6
+      ],
+      "O": [
+        1,
+        1
+      ],
+      "Br": [
+        1,
+        1
+      ],
+      "charge": [
+        -1,
+        -1
+      ]
+    },
+    "checks": [
+      "Same selected betaH transfers to original hydroxide O; its original H remains, producing water.",
+      "Both carbons and four retained substrate H remain in alkene; Br remains same atom departing as bromide.",
+      "H-Cbeta-Calpha-Br torsion magnitude180degrees at anti conformation; do not confuse torsion with a180degree individual bond angle.",
+      "C-H/C-Br weakening and O-H/C=C formation represent one concerted event; no stable intermediate; frozen pedagogical configuration must be identified.",
+      "C-C bond rotation changes conformation without reflecting substituents or changing atom identity.",
+      "Anti is preferred in this selected schematic pathway, not universal exclusion of syn or competing substitution. No unsupported rate/energy claim."
+    ],
+    "source": "https://openstax.org/books/organic-chemistry/pages/11-8-the-e2-reaction-and-the-deuterium-isotope-effect",
+    "sourceRead": "Section11.8 main explanatory text directly read; no artwork reused."
+  }
+}

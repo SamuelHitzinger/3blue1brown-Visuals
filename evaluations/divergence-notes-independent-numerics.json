@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "reviewer": "rotation_transfer",
+  "scope": "independent numerical and contract audit only",
+  "random_rectangular_cells": 40,
+  "max_direct_flux_error": 7.105427357601002e-15,
+  "partition_n": [
+    2,
+    4,
+    8
+  ],
+  "sphere_patch_grid": [
+    7,
+    13
+  ],
+  "duration": 390,
+  "hashes": {
+    "model.py": "3ae693a626512f608468b117b083f35c3ec70d0e468d008b8f885a2e3f939293",
+    "film.json": "2d55b343b11637db2e868404e9a516c1fc461abbbc0c894e068ce210d60662e6",
+    "timeline.json": "124a5494c68a02f05d882351f0c7a2ea314bf787d770ccdf8363098cf8dbf0be"
+  }
+}

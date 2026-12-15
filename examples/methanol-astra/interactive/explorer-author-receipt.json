@@ -1,0 +1,336 @@
+{
+  "sceneSHA256": "6afc7d0d12a22f5f7cc2c85f35f65d37f746571e2de3bdaa3f9dd56635f8d8c9",
+  "manifestSHA256": "4fb5855dbdf11b597c1912406361d2da7ce8cf6b17d12ba608fa5725e99902e9",
+  "captures": [
+    {
+      "name": "methanol",
+      "model": "methanol",
+      "representation": "ball-and-stick",
+      "labels": true,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/methanol.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/methanol.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imagePathSHA256": "fe86f9b24a1773ee654310d35a1330dc6faae6f60f3b8e2ecb82584fed806c8b",
+      "axPathSHA256": "bd440b0cd1ab24e22a3d3b220c7f97d6f416bb26c729232ec6b85e225c0a1d86",
+      "actualSize": [
+        1280,
+        720
+      ],
+      "actualImageDimensions": [
+        1280,
+        720
+      ],
+      "imageSHA256": "fe86f9b24a1773ee654310d35a1330dc6faae6f60f3b8e2ecb82584fed806c8b",
+      "axSHA256": "bd440b0cd1ab24e22a3d3b220c7f97d6f416bb26c729232ec6b85e225c0a1d86",
+      "viewedByAuthor": true,
+      "viewMethod": "view_image",
+      "explorerLocalTime": null,
+      "viewerYaw": null,
+      "viewerPitch": null,
+      "findings": "Six atoms and five connecting rods visible. Three H neighbors around C plus O below communicate the tetrahedral model; O-H is visibly attached. Element labels are centered on viewer-facing atom surfaces. Formula, schematic-model note, molecule and lower controls do not overlap.",
+      "verdict": "pass for captured still"
+    },
+    {
+      "name": "oxygen",
+      "model": "oxygen",
+      "representation": "ball-and-stick",
+      "labels": true,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/oxygen.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/oxygen.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imagePathSHA256": "84b758979f0225cde916f69036104e8fd6ee03e835b49bc58c024b21507518de",
+      "axPathSHA256": "c0642557233f077a04ada72fd44135af5fdcf4d7d7a3d449cfe3d1e02244e602",
+      "actualSize": [
+        1280,
+        720
+      ],
+      "actualImageDimensions": [
+        1280,
+        720
+      ],
+      "imageSHA256": "84b758979f0225cde916f69036104e8fd6ee03e835b49bc58c024b21507518de",
+      "axSHA256": "c0642557233f077a04ada72fd44135af5fdcf4d7d7a3d449cfe3d1e02244e602",
+      "viewedByAuthor": true,
+      "viewMethod": "view_image",
+      "explorerLocalTime": null,
+      "viewerYaw": null,
+      "viewerPitch": null,
+      "findings": "Two coral O spheres joined by two separately visible parallel rods; both O labels readable. O2 formula and schematic-model note are complete and clear of controls.",
+      "verdict": "pass for captured still"
+    },
+    {
+      "name": "carbon-dioxide",
+      "model": "carbon dioxide",
+      "representation": "ball-and-stick",
+      "labels": true,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/carbon-dioxide.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/carbon-dioxide.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imagePathSHA256": "0e6236ee4ab9ea4c5661e302d392f867c488ad7bdbfa8903ad62682f23840697",
+      "axPathSHA256": "de5b5ac2a4419d76da7316e07c7ba4dd4434bd1c06f1eb986d96921950e7b86b",
+      "actualSize": [
+        1280,
+        720
+      ],
+      "actualImageDimensions": [
+        1280,
+        720
+      ],
+      "imageSHA256": "0e6236ee4ab9ea4c5661e302d392f867c488ad7bdbfa8903ad62682f23840697",
+      "axSHA256": "de5b5ac2a4419d76da7316e07c7ba4dd4434bd1c06f1eb986d96921950e7b86b",
+      "viewedByAuthor": true,
+      "viewMethod": "view_image",
+      "explorerLocalTime": null,
+      "viewerYaw": null,
+      "viewerPitch": null,
+      "findings": "O-C-O centers form one line with teal C between coral O atoms. Two distinct rods are visible on each side. All three labels are readable; CO2 formula and schematic-model note are clear.",
+      "verdict": "pass for captured still"
+    },
+    {
+      "name": "water",
+      "model": "water",
+      "representation": "ball-and-stick",
+      "labels": true,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/water.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/water.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imagePathSHA256": "153d6c6a1a721dc7b980732320b1f418bf0cfb3d51b62e9bee36dd55325c3657",
+      "axPathSHA256": "8fae2ef77c09af4097d5e3e173c986e927f8f5086b2de9d3d4df41b7b322416b",
+      "actualSize": [
+        1280,
+        720
+      ],
+      "actualImageDimensions": [
+        1280,
+        720
+      ],
+      "imageSHA256": "153d6c6a1a721dc7b980732320b1f418bf0cfb3d51b62e9bee36dd55325c3657",
+      "axSHA256": "8fae2ef77c09af4097d5e3e173c986e927f8f5086b2de9d3d4df41b7b322416b",
+      "viewedByAuthor": true,
+      "viewMethod": "view_image",
+      "explorerLocalTime": null,
+      "viewerYaw": null,
+      "viewerPitch": null,
+      "findings": "Bent H-O-H arrangement visible with two white H atoms and two attached rods; no false linear appearance. All labels readable. The exact 104.5-degree angle is established by native numerical geometry, not measured from this perspective image.",
+      "verdict": "pass for captured still"
+    },
+    {
+      "name": "methanol-rotated",
+      "model": "methanol",
+      "representation": "ball-and-stick",
+      "labels": true,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/methanol-rotated.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/methanol-rotated.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imagePathSHA256": "3d903a726a69348662f86f5f94a7841d89555428fbe93258d56cb0f000da3191",
+      "axPathSHA256": "11046aa95adb5eb86577f73cc1de131d123158c0b9427b3c4f9fcb5e0af4dbbe",
+      "actualSize": [
+        1280,
+        720
+      ],
+      "actualImageDimensions": [
+        1280,
+        720
+      ],
+      "imageSHA256": "3d903a726a69348662f86f5f94a7841d89555428fbe93258d56cb0f000da3191",
+      "axSHA256": "11046aa95adb5eb86577f73cc1de131d123158c0b9427b3c4f9fcb5e0af4dbbe",
+      "viewedByAuthor": true,
+      "viewMethod": "view_image",
+      "explorerLocalTime": null,
+      "viewerYaw": null,
+      "viewerPitch": null,
+      "findings": "Changed projection relative to initial methanol still is visible. Six atoms remain distinguishable, rods attach to spheres, and C/O/H glyphs remain face-on and associated with atoms. Two endpoint stills do not establish continuous orbit behavior.",
+      "verdict": "pass for captured still"
+    },
+    {
+      "name": "methanol-spacefill",
+      "model": "methanol",
+      "representation": "space-filling",
+      "labels": true,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/methanol-spacefill.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/methanol-spacefill.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imagePathSHA256": "ba0a265712a41ded11b5cf52b3f8c7226602cc96cec86e2872e61290d753f275",
+      "axPathSHA256": "07e726096eec5c6f9b6e5d8c8b50a5fb749281e62fb7c839eed720c148f7dc62",
+      "actualSize": [
+        1280,
+        720
+      ],
+      "actualImageDimensions": [
+        1280,
+        720
+      ],
+      "imageSHA256": "ba0a265712a41ded11b5cf52b3f8c7226602cc96cec86e2872e61290d753f275",
+      "axSHA256": "07e726096eec5c6f9b6e5d8c8b50a5fb749281e62fb7c839eed720c148f7dc62",
+      "viewedByAuthor": true,
+      "viewMethod": "view_image",
+      "explorerLocalTime": null,
+      "viewerYaw": null,
+      "viewerPitch": null,
+      "findings": "Larger overlapping spheres show the intended space-filling schematic. Rear upper H is partly occluded, including its glyph, consistently with depth; visible labels remain readable. Schematic radii replaces schematic model and is legible. No quantitative-radius claim is displayed.",
+      "verdict": "pass for captured still"
+    },
+    {
+      "name": "methanol-no-labels",
+      "model": "methanol",
+      "representation": "space-filling",
+      "labels": false,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/methanol-no-labels.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/methanol-no-labels.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imagePathSHA256": "5b752cc2187f4b4eeb442a1ecae17b338a56d9f325aa3012b99d27ccc3437340",
+      "axPathSHA256": "36613088a6c1f4ca9db66a64ebb9dbae007ad47a2ffc7a7aabed23d206ab21cd",
+      "actualSize": [
+        1280,
+        720
+      ],
+      "actualImageDimensions": [
+        1280,
+        720
+      ],
+      "imageSHA256": "5b752cc2187f4b4eeb442a1ecae17b338a56d9f325aa3012b99d27ccc3437340",
+      "axSHA256": "36613088a6c1f4ca9db66a64ebb9dbae007ad47a2ffc7a7aabed23d206ab21cd",
+      "viewedByAuthor": true,
+      "viewMethod": "view_image",
+      "explorerLocalTime": null,
+      "viewerYaw": null,
+      "viewerPitch": null,
+      "findings": "Atom glyphs are absent while sphere arrangement and colors match the previous space-filling view. Formula and schematic-radii qualification remain. Lower checkbox is visibly unchecked.",
+      "verdict": "pass for captured still"
+    },
+    {
+      "name": "methanol-reset",
+      "model": "methanol",
+      "representation": "space-filling",
+      "labels": false,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/methanol-reset.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/methanol-reset.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imagePathSHA256": "07449ebffdecc01a50df8e5ca5da50d511ce90e3f2b0e18e955a8a353e279355",
+      "axPathSHA256": "1703d6913d659647a76fb8f42ea25a132024b6929360b1c52b8a7b419b8a3d1f",
+      "actualSize": [
+        1280,
+        720
+      ],
+      "actualImageDimensions": [
+        1280,
+        720
+      ],
+      "imageSHA256": "07449ebffdecc01a50df8e5ca5da50d511ce90e3f2b0e18e955a8a353e279355",
+      "axSHA256": "1703d6913d659647a76fb8f42ea25a132024b6929360b1c52b8a7b419b8a3d1f",
+      "viewedByAuthor": true,
+      "viewMethod": "view_image",
+      "explorerLocalTime": null,
+      "viewerYaw": null,
+      "viewerPitch": null,
+      "findings": "Space-filling molecule is shown in a changed, more symmetric projection. No atom labels; representation and formula/qualifier remain consistent. This still evidences the resulting view, not the reset click mechanism.",
+      "verdict": "pass for captured still"
+    },
+    {
+      "name": "methanol-narrow",
+      "model": "methanol",
+      "representation": "space-filling",
+      "labels": false,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/methanol-narrow.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/methanol-narrow.txt",
+      "viewport": {
+        "width": 640,
+        "height": 800
+      },
+      "imagePathSHA256": "0f64a6cf43110e3e422b9f1309a57efd3bb70254a9d4049d9cbeda078cf4db8e",
+      "axPathSHA256": "1703d6913d659647a76fb8f42ea25a132024b6929360b1c52b8a7b419b8a3d1f",
+      "actualSize": [
+        640,
+        800
+      ],
+      "actualImageDimensions": [
+        640,
+        800
+      ],
+      "imageSHA256": "0f64a6cf43110e3e422b9f1309a57efd3bb70254a9d4049d9cbeda078cf4db8e",
+      "axSHA256": "1703d6913d659647a76fb8f42ea25a132024b6929360b1c52b8a7b419b8a3d1f",
+      "viewedByAuthor": true,
+      "viewMethod": "view_image",
+      "explorerLocalTime": null,
+      "viewerYaw": null,
+      "viewerPitch": null,
+      "findings": "At 640x800, CH3OH and schematic radii are fully on canvas, left of the molecule. Molecular silhouette remains clear; annotations and lower control panel are separated. The prior off-canvas crop is repaired in this sampled view.",
+      "verdict": "pass for captured still"
+    },
+    {
+      "name": "methanol-phone",
+      "model": "methanol",
+      "representation": "space-filling",
+      "labels": false,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/methanol-phone.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/methanol-phone.txt",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "imagePathSHA256": "8442ed2718a8db78544219fbf20772ec29caba7262e710753151f891d0368062",
+      "axPathSHA256": "1703d6913d659647a76fb8f42ea25a132024b6929360b1c52b8a7b419b8a3d1f",
+      "actualSize": [
+        390,
+        843
+      ],
+      "actualImageDimensions": [
+        390,
+        843
+      ],
+      "imageSHA256": "8442ed2718a8db78544219fbf20772ec29caba7262e710753151f891d0368062",
+      "axSHA256": "1703d6913d659647a76fb8f42ea25a132024b6929360b1c52b8a7b419b8a3d1f",
+      "viewedByAuthor": true,
+      "viewMethod": "view_image",
+      "explorerLocalTime": null,
+      "viewerYaw": null,
+      "viewerPitch": null,
+      "findings": "At actual 390x843 image size (manifest requested 390x844), formula and schematic radii are fully visible. Molecule and wrapped bottom controls fit. The note ends only a few pixels before the nearest H silhouette, with no visible overlap in this reset pose; clearance across all possible rotations is unverified.",
+      "verdict": "pass for captured still"
+    }
+  ],
+  "sourcePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/examples/methanol-astra/interactive/explorer.js",
+  "manifestPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/output/methanol-interactive-review/final-6afc7d0d12a2/capture-manifest.json",
+  "role": "scene author; separate from parent interaction review and independent style gate",
+  "sourceHashIndependentlyVerified": true,
+  "evidenceType": "Native rendered stills personally viewed using view_image; no playback viewed in this author review.",
+  "verdict": "No blocking visible defect in the ten captured states; accept these sampled stills with stated limits.",
+  "parentCuedRepair": {
+    "previousSourceSHA256": "b1c9acb07ebd3a255fc1a45ffe11d5ccb8e7f1ed6d015906786290e54cd7a204",
+    "discoveredBy": "parent",
+    "rejectedImage": "output/methanol-interactive-review/narrow-label-crop.jpg",
+    "repair": "Native viewportOffset corner anchoring and measured glyph-pixel insets."
+  },
+  "limits": [
+    "Exact explorer local times and viewer yaw/pitch are absent from manifest; recorded as unknown. Film paused at 1:05 is a host cue, not explorer local time.",
+    "No continuous orbit, playback, seek, fullscreen, reset click, or return-to-film interaction tested in this still-only author review.",
+    "Phone note-to-sphere clearance is tight in sampled reset pose; arbitrary orbit poses are not certified.",
+    "Tall 1530x1039 is not among these ten captures.",
+    "Other molecules in space-filling and labels-off configurations have native numerical coverage, but are not present in these visual captures.",
+    "Capture-to-source binding is supplied by manifest; local source hash independently matches it. No browser runtime source inspection was performed by this author."
+  ]
+}

@@ -1,0 +1,15 @@
+# Aggregation reversal — v5 author contract
+
+The actual three bundled baseline images were viewed on 2026-10-10. Transfer the approved component construction's persistent pieces and local algebra, and the derivative construction's asymmetric use of space. Avoid the rejected bounded chart / heading / footer arrangement. No reference pixels are output assets. Temporal resemblance to the original reference video is unverified.
+
+Use a population construction with 120 equal rectangles, one per synthetic observation. Each unit has a permanent ID encoding group, condition and index. Teal #47D7C8 always means easier condition; orange #FFAC66 always means harder condition. Filled units are successes; outlined units are failures. Group A/B are neutral labels, not additional colors. Background #080D18, ink #F0F2F8. No arbitrary grid.
+
+The proof starts on an empty canvas, establishes four exact subgroup rows, and visibly carries those same units into two 60-unit rows. A has 10 easier / 50 harder units; B has 50 easier / 10 harder. Filled units then separate vertically from outlines, slide into a contiguous success run, and settle while retaining color and identity. Thus B's longer success run is earned by the actual larger easier-condition sample despite A's better local rates. This sorting is an explicit bookkeeping operation, not changing an outcome.
+
+Local fractions identify subgroup denominators. Complete aggregate fractions appear only after combination, with a bracket covering all 60 units. Stable labels do not morph whole equations; local fractions fade before geometrical reorganization and distinct aggregate labels enter at settled states. There is no old/new internal formula crossfade. All glyph paths and unit/stroke bounds will be verified in native evaluated data and actual browser captures.
+
+Silent live native animlib canvas and seekable controls; no MP4 or audio. Canonical 1280x720, safe content between y44 and y640. Camera height 8 with target [0,0,0], all geometry and text in world space. Existing host uniformly fits canonical stage into 1530x1039; browser fullscreen remains unverified. Native unchanged dist snapshot only.
+
+Proof: <=8 seconds, with setup, combine, success regrouping, and >=1.4-second result reading hold. Full lesson: 60–90 seconds only after independent reasoning/readability/reference-style/technical proof gates all pass. Full lesson first establishes each local fraction, then exposes the sample-size mixture, combines preserved populations, and names Simpson's reversal. No aggregate/stratified causal-effect or automatic adjustment claim.
+
+Known risks: units crossing during sorting, subgroup labels implying combined denominators too early, repeated spacing implying a new count, success/failure fill changes, controls occluding lower bracket. Sorting uses separate success/failure lanes; actual evaluated intermediates will verify unit non-overlap and unchanged membership. No external review acceptance is inferred from numerical success.

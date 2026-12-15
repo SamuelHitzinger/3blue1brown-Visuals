@@ -1,0 +1,11 @@
+# r0 biological pairing defect and narrow repair
+
+Source r0 SHA256:9e10322f2843964908895f6b75e212bcaa74665c23daecaf0e7de3a3a89b3b71. Original source, verifier, subject report, review request, generic native report, executed states, sources and contract preserved in r0-9e10322f2843964908895f6b75e212bcaa74665c23daecaf0e7de3a3a89b3b71/ before edits. Published candidate remains orchestrator-owned.
+
+Discovery provenance: production orchestrator first found the incorrect Gly anticodon in source before author image inspection. Parent visually confirmed after that source cue. Author then independently checked canonical complementarity against directly read NHGRI Anticodon and agreed. No independent-author discovery is claimed. This is a biological pairing defect; no PNG/layout defect is claimed.
+
+Author viewed the only supplied r0 browser image with view_image: animation-library/production-captures/translation-frame/proof-9e10322f2843/1.500-1280x720.jpg. SHA256:2f94c121c919f15b34fcaf90b5d079febdf74762dba14201da0a29d56051a2fa. Time1.5s, image1280×720. The visible teal3′-CCU-5′ sits above white5′-GGU-3′, so the third dashed pair is visibly U/U. The new base must be A. This inspection occurred after the production cue. One static image only; it does not cover transfer, translocation, alternate aspect, or the repaired candidate. It is not an every-image receipt for a complete candidate capture set.
+
+The prior verifier asserted the same incorrect supplied string and therefore did not substantiate its antiparallel-pairing success claim. That old report is retained as failed evidence. Added an independent RNA complementary-base oracle {A:U,U:A,C:G,G:C}, extracting actual compiled glyph letters and checking opposite displayed5′/3′ endpoint directions and aligned base positions. Executing the new verifier against unchanged r0 failed as intended: `AssertionError: gly pair2: codon U must pair with A; actual U, expected A` (exit1).
+
+Repair scope: replace only Gly anticodon final U with A (CCU→CCA). All IDs, geometry, colors, timeline and other labels remain unchanged. Re-run the native subject verifier and compare961 native frames with r0, permitting only anticodon-gly-2.geometry.tex. No full expansion. Repaired candidate needs fresh source-bound browser images and author receipt.

@@ -1,0 +1,236 @@
+{
+  "topic": "dynamic-equilibrium",
+  "sourceSha256": "0ddad06153e737e087c0319f9b4480349bb799dc968eb0264a1b0088f8193d45",
+  "operator": "/root",
+  "modality": "native capture assistance; author inspection and independent review separate",
+  "captures": [
+    {
+      "requestedTime": 0.8,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/0.800-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 0.800000011920929, Details: 0.8, ID: scrubber\n\t\t\t\t\t17 text 0:00 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 0.800000011920929, Details: 0.8, ID: scrubber",
+      "sha256": "d2941ee73138f5673daaaffc9f0884b7412cba20d3b125ce4a728a0d50ea1db9",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 0.8,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 5.6,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/5.600-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 5.599999904632568, Details: 5.6, ID: scrubber\n\t\t\t\t\t17 text 0:05 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 5.599999904632568, Details: 5.6, ID: scrubber",
+      "sha256": "45da5216ce5affc4843bda60a53f329ba72ec05d2909a1b82d09594d0e7dcc58",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 5.6,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 11.6,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/11.600-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 11.600000381469727, Details: 11.6, ID: scrubber\n\t\t\t\t\t17 text 0:11 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 11.600000381469727, Details: 11.6, ID: scrubber",
+      "sha256": "c659e1c7f99ce75f710bcc2f1ca65ec4aa717518e40219c42f62f6fab4e7b86e",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 11.6,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 13.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/13.500-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 13.5, ID: scrubber\n\t\t\t\t\t17 text 0:13 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 13.5, ID: scrubber",
+      "sha256": "7f963f7912e7441bf3acdb7fe336196a24ca6aac9bca6d383192b19a2e032b11",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 13.5,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 21.7,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/21.700-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 21.700000762939453, Details: 21.7, ID: scrubber\n\t\t\t\t\t17 text 0:21 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 21.700000762939453, Details: 21.7, ID: scrubber",
+      "sha256": "acdc3be1486fe49bb2e0a7c1923f55d6924e8cd53c4b6ab35f590da50fb6f572",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 21.7,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 24.12,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/24.120-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 24.1200008392334, Details: 24.12, ID: scrubber\n\t\t\t\t\t17 text 0:24 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 24.1200008392334, Details: 24.12, ID: scrubber",
+      "sha256": "471f778b122d6a455cfb4591aba7796419e716443f510a9d365c40fa022b611b",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 24.12,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 27.12,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/27.120-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 27.1200008392334, Details: 27.12, ID: scrubber\n\t\t\t\t\t17 text 0:27 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 27.1200008392334, Details: 27.12, ID: scrubber",
+      "sha256": "7cbc735e395df25d8524053dc03965bc17f207a2f6b9afbf128994644b362f98",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 27.12,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 29.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/29.500-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 29.5, ID: scrubber\n\t\t\t\t\t17 text 0:29 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 29.5, ID: scrubber",
+      "sha256": "60667faa3a6945aac2f7220224d2c0f5c816977570f385a015740daec0082572",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 29.5,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 34.2,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/34.200-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 34.20000076293945, Details: 34.2, ID: scrubber\n\t\t\t\t\t17 text 0:34 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 34.20000076293945, Details: 34.2, ID: scrubber",
+      "sha256": "964662641f8c58c0b1fe23e22ef38f1e8314ee2c8ce11745c378798b1e4ccf52",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 34.2,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 36,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/36.000-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, integer) Description: Animation progress, Value: 36, ID: scrubber\n\t\t\t\t\t17 text 0:36 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, integer) Description: Animation progress, Value: 36, ID: scrubber",
+      "sha256": "0b6f3b15a4b05d80bad71a17e5ef6ac677d84d5a3624add49ea31ac331eee9d0",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 36.0,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 42.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/42.500-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 42.5, ID: scrubber\n\t\t\t\t\t17 text 0:42 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 42.5, ID: scrubber",
+      "sha256": "23be71573429d3c9409a3b37908a7db8a474264203fdc412f771e59e489475a3",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 42.5,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 48.4,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/48.400-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 48.400001525878906, Details: 48.4, ID: scrubber\n\t\t\t\t\t17 text 0:48 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 48.400001525878906, Details: 48.4, ID: scrubber",
+      "sha256": "b457acc4256fdb51f21512023e3459d19a245a0b3dcef2ae2bf84e9fc045114e",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 48.4,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 53.3,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/53.300-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 53.29999923706055, Details: 53.3, ID: scrubber\n\t\t\t\t\t17 text 0:53 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 53.29999923706055, Details: 53.3, ID: scrubber",
+      "sha256": "d98a8309d7c647ea200c22f7038ef86cc9a659636dce27ddfc23dc35a8601194",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 53.3,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 54.12,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/54.120-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 54.119998931884766, Details: 54.12, ID: scrubber\n\t\t\t\t\t17 text 0:54 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 54.119998931884766, Details: 54.12, ID: scrubber",
+      "sha256": "c02e690c23c4069a59f334bcee88bdb777b5bfb2d33e7dd97de7ffa803b86331",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 54.12,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 59.52,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/59.520-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 59.52000045776367, Details: 59.52, ID: scrubber\n\t\t\t\t\t17 text 0:59 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 59.52000045776367, Details: 59.52, ID: scrubber",
+      "sha256": "fa2b92196272dca1f9b307afb57bd01e59961561af9a56b56a89f707669137a3",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 59.52,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 64.82,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/64.820-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 64.81999969482422, Details: 64.82, ID: scrubber\n\t\t\t\t\t17 text 1:04 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 64.81999969482422, Details: 64.82, ID: scrubber",
+      "sha256": "47976c8b90323bfa6c54d7337d6606b255b51fb65dfd385f41caabd8e1a8e93c",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 64.82,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 67.3,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/67.300-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 67.30000305175781, Details: 67.3, ID: scrubber\n\t\t\t\t\t17 text 1:07 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 67.30000305175781, Details: 67.3, ID: scrubber",
+      "sha256": "094028e63c3398941d1fa6810ed748a572357518d47beb94bdb27534d1d329e4",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 67.3,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 71.999,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/71.999-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 71.9990005493164, Details: 71.999, ID: scrubber\n\t\t\t\t\t17 text 1:11 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 71.9990005493164, Details: 71.999, ID: scrubber",
+      "sha256": "85555830916e4d7927d8a8693d14c0fb97eda3c0d8c3e27a4d1d12a0bfe0ba13",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 71.999,
+      "detectedFormat": "JPEG"
+    },
+    {
+      "requestedTime": 71.999,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/scene-0ddad06153e7/71.999-1530x1039.png",
+      "ax": "Browser tab: 4, Title: \"Equal rates, unequal populations \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium&t=71.999\".\n0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&t=71.999\n\t1 container Equal rates, unequal populations animation player\n\t\t2 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&t=71.999&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Equal rates, unequal populations\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 71.9990005493164, Details: 71.999, ID: scrubber\n\t\t\t\t\t14 text 1:11 / 1:12\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 0 AXWebArea Equal rates, unequal populations \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&t=71.999",
+      "sha256": "cadf4b6b254c3856c0eba659c298bbbe59133a795a1a7d3f828bf15b1de5f451",
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "observedSliderTime": 71.999,
+      "detectedFormat": "JPEG"
+    }
+  ]
+}

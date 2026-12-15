@@ -1,0 +1,84 @@
+{
+  "reviewer": "/root",
+  "scope": "Derived independently from yprime=y and Euler recurrence, before inspecting authored proof.",
+  "definition": "Y_next=Y+h*f(x,Y)=Y*(1+h); exact reference exp(x) from initial condition1.",
+  "steps": {
+    "1/2": [
+      {
+        "x": "0",
+        "y": "1",
+        "step": "1/2",
+        "rise": "1/2",
+        "endpointX": "1/2",
+        "endpointY": "3/2",
+        "slope": "1",
+        "localOneStepErrorFromCurrentState": 0.1487212707001282,
+        "globalEndpointError": 0.1487212707001282
+      },
+      {
+        "x": "1/2",
+        "y": "3/2",
+        "step": "1/2",
+        "rise": "3/4",
+        "endpointX": "1",
+        "endpointY": "9/4",
+        "slope": "3/2",
+        "localOneStepErrorFromCurrentState": 0.2230819060501923,
+        "globalEndpointError": 0.4682818284590451
+      }
+    ],
+    "1/4": [
+      {
+        "x": "0",
+        "y": "1",
+        "step": "1/4",
+        "rise": "1/4",
+        "endpointX": "1/4",
+        "endpointY": "5/4",
+        "slope": "1",
+        "localOneStepErrorFromCurrentState": 0.034025416687741394,
+        "globalEndpointError": 0.034025416687741394
+      },
+      {
+        "x": "1/4",
+        "y": "5/4",
+        "step": "1/4",
+        "rise": "5/16",
+        "endpointX": "1/2",
+        "endpointY": "25/16",
+        "slope": "5/4",
+        "localOneStepErrorFromCurrentState": 0.04253177085967674,
+        "globalEndpointError": 0.0862212707001282
+      },
+      {
+        "x": "1/2",
+        "y": "25/16",
+        "step": "1/4",
+        "rise": "25/64",
+        "endpointX": "3/4",
+        "endpointY": "125/64",
+        "slope": "25/16",
+        "localOneStepErrorFromCurrentState": 0.05316471357459593,
+        "globalEndpointError": 0.16387501661267478
+      },
+      {
+        "x": "3/4",
+        "y": "125/64",
+        "step": "1/4",
+        "rise": "125/256",
+        "endpointX": "1",
+        "endpointY": "625/256",
+        "slope": "125/64",
+        "localOneStepErrorFromCurrentState": 0.06645589196824492,
+        "globalEndpointError": 0.2768755784590451
+      }
+    ]
+  },
+  "localVsGlobal": "One-step defect from current approximate state is Y*(exp(h)-1-h). Accumulated error compares exp(x+h) with next approximate Y. Slope field at approximate state is Y, not exp(x).",
+  "geometryChecks": [
+    "Line passes through actual approximate start and endpoint.",
+    "Rise=h*Y and horizontal run=h; scale conversion must preserve represented slope.",
+    "Compare coarse/fine/exact at same x; retain correct anchors and correspondence.",
+    "A shorter-step endpoint remains approximate; no universal stability/error-halving claim."
+  ]
+}

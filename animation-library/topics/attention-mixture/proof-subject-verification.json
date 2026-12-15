@@ -1,0 +1,1694 @@
+{
+  "source_sha256": "abab3d8c4f1993529d92702122d1a4ec316e68f126524971bcaa4d6b157093af",
+  "duration": 7.800000000000001,
+  "status": "native subject checks passed; awaiting rendered author inspection",
+  "engine": "actual unchanged animlib dist/core.js and dist/latex.js",
+  "sampleCount": 937,
+  "weights": [
+    0.5,
+    0.25,
+    0.25
+  ],
+  "values": [
+    [
+      4,
+      0
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      -2,
+      1
+    ]
+  ],
+  "weightedValues": [
+    [
+      2,
+      0
+    ],
+    [
+      0.25,
+      0.75
+    ],
+    [
+      -0.5,
+      0.25
+    ]
+  ],
+  "output": [
+    1.75,
+    1
+  ],
+  "maxLengthError": 2.842170943040401e-14,
+  "maxIncidenceError": 0,
+  "maxOutputError": 0,
+  "closestGlyphStrokeApproach": {
+    "time": 1.3,
+    "label": "weighted-label-3",
+    "object": "weighted-3",
+    "clearancePixels": 10.258374214172363
+  },
+  "labelStrokeCollisions": [],
+  "labelLabelCollisions": [],
+  "criticalCompiledText": {
+    "value-label-1": "v_1=(4,0)",
+    "value-label-2": "v_2=(1,3)",
+    "value-label-3": "v_3=(-2,1)",
+    "weight-sum": "\\frac12+\\frac14+\\frac14=1",
+    "weight-assumption": "\\text{weights already normalized}",
+    "weighted-label-1": "0.5v_1",
+    "weighted-label-2": "0.25v_2",
+    "weighted-label-3": "0.25v_3",
+    "output-label": "o=(1.75,1.00)"
+  },
+  "criticalSamples": [
+    {
+      "time": 0.6,
+      "labels": [
+        {
+          "id": "value-label-1",
+          "tex": "v_1=(4,0)",
+          "boundsWorld": [
+            20.116699999999994,
+            -28.5,
+            137.8853,
+            -1.5
+          ]
+        },
+        {
+          "id": "value-label-2",
+          "tex": "v_2=(1,3)",
+          "boundsWorld": [
+            -229.88330000000002,
+            204.5,
+            -112.1147,
+            231.5
+          ]
+        },
+        {
+          "id": "value-label-3",
+          "tex": "v_3=(-2,1)",
+          "boundsWorld": [
+            -555.3863,
+            10.5,
+            -416.6117,
+            37.5
+          ]
+        },
+        {
+          "id": "value-space",
+          "tex": "\\text{value space}",
+          "boundsWorld": [
+            -370.7,
+            -231.1,
+            -249.55,
+            -208.9
+          ]
+        },
+        {
+          "id": "weight-assumption",
+          "tex": "\\text{weights already normalized}",
+          "boundsWorld": [
+            156.42499999999998,
+            223.75,
+            449.5,
+            246.25
+          ]
+        },
+        {
+          "id": "weight-sum",
+          "tex": "\\frac12+\\frac14+\\frac14=1",
+          "boundsWorld": [
+            186.4072,
+            145.524,
+            421.19079999999997,
+            214.476
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "id": "value-1",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              70,
+              -100
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "value-2",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -200,
+              170
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "value-3",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -470,
+              -10
+            ]
+          ],
+          "color": "#C7A0FF"
+        }
+      ]
+    },
+    {
+      "time": 1.3,
+      "labels": [
+        {
+          "id": "value-label-1",
+          "tex": "v_1=(4,0)",
+          "boundsWorld": [
+            20.116699999999994,
+            -28.5,
+            137.8853,
+            -1.5
+          ]
+        },
+        {
+          "id": "value-label-2",
+          "tex": "v_2=(1,3)",
+          "boundsWorld": [
+            -229.88330000000002,
+            204.5,
+            -112.1147,
+            231.5
+          ]
+        },
+        {
+          "id": "value-label-3",
+          "tex": "v_3=(-2,1)",
+          "boundsWorld": [
+            -555.3863,
+            10.5,
+            -416.6117,
+            37.5
+          ]
+        },
+        {
+          "id": "value-space",
+          "tex": "\\text{value space}",
+          "boundsWorld": [
+            -370.7,
+            -231.1,
+            -249.55,
+            -208.9
+          ]
+        },
+        {
+          "id": "weight-assumption",
+          "tex": "\\text{weights already normalized}",
+          "boundsWorld": [
+            156.42499999999998,
+            223.75,
+            449.5,
+            246.25
+          ]
+        },
+        {
+          "id": "weight-sum",
+          "tex": "\\frac12+\\frac14+\\frac14=1",
+          "boundsWorld": [
+            186.4072,
+            145.524,
+            421.19079999999997,
+            214.476
+          ]
+        },
+        {
+          "id": "weighted-label-1",
+          "tex": "0.5v_1",
+          "boundsWorld": [
+            -138.6416,
+            -176.016,
+            -83.051597,
+            -153.984
+          ]
+        },
+        {
+          "id": "weighted-label-2",
+          "tex": "0.25v_2",
+          "boundsWorld": [
+            -213.39159999999998,
+            38.984,
+            -143.881639,
+            61.016
+          ]
+        },
+        {
+          "id": "weighted-label-3",
+          "tex": "0.25v_3",
+          "boundsWorld": [
+            -430.3916,
+            -106.225358,
+            -360.728927,
+            -83.7734
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "id": "value-1",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              70,
+              -100
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "value-2",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -200,
+              170
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "value-3",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -470,
+              -10
+            ]
+          ],
+          "color": "#C7A0FF"
+        },
+        {
+          "id": "weighted-1",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              70,
+              -100
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "weighted-2",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -200,
+              170
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "weighted-3",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -470,
+              -10
+            ]
+          ],
+          "color": "#C7A0FF"
+        }
+      ]
+    },
+    {
+      "time": 1.8,
+      "labels": [
+        {
+          "id": "value-label-1",
+          "tex": "v_1=(4,0)",
+          "boundsWorld": [
+            20.116699999999994,
+            -28.5,
+            137.8853,
+            -1.5
+          ]
+        },
+        {
+          "id": "value-label-2",
+          "tex": "v_2=(1,3)",
+          "boundsWorld": [
+            -229.88330000000002,
+            204.5,
+            -112.1147,
+            231.5
+          ]
+        },
+        {
+          "id": "value-label-3",
+          "tex": "v_3=(-2,1)",
+          "boundsWorld": [
+            -555.3863,
+            10.5,
+            -416.6117,
+            37.5
+          ]
+        },
+        {
+          "id": "value-space",
+          "tex": "\\text{value space}",
+          "boundsWorld": [
+            -370.7,
+            -231.1,
+            -249.55,
+            -208.9
+          ]
+        },
+        {
+          "id": "weight-assumption",
+          "tex": "\\text{weights already normalized}",
+          "boundsWorld": [
+            156.42499999999998,
+            223.75,
+            449.5,
+            246.25
+          ]
+        },
+        {
+          "id": "weight-sum",
+          "tex": "\\frac12+\\frac14+\\frac14=1",
+          "boundsWorld": [
+            186.4072,
+            145.524,
+            421.19079999999997,
+            214.476
+          ]
+        },
+        {
+          "id": "weighted-label-1",
+          "tex": "0.5v_1",
+          "boundsWorld": [
+            -183.64160000000004,
+            -176.016,
+            -128.05159700000002,
+            -153.984
+          ]
+        },
+        {
+          "id": "weighted-label-2",
+          "tex": "0.25v_2",
+          "boundsWorld": [
+            -230.26659999999998,
+            -11.641000000000036,
+            -160.756639,
+            10.390999999999964
+          ]
+        },
+        {
+          "id": "weighted-label-3",
+          "tex": "0.25v_3",
+          "boundsWorld": [
+            -396.6416,
+            -123.10035800000001,
+            -326.978927,
+            -100.64840000000001
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "id": "value-1",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              70,
+              -100
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "value-2",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -200,
+              170
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "value-3",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -470,
+              -10
+            ]
+          ],
+          "color": "#C7A0FF"
+        },
+        {
+          "id": "weighted-1",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -20.000000000000057,
+              -100
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "weighted-2",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -233.75000000000003,
+              68.74999999999993
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "weighted-3",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -402.49999999999994,
+              -43.75000000000002
+            ]
+          ],
+          "color": "#C7A0FF"
+        }
+      ]
+    },
+    {
+      "time": 2.3,
+      "labels": [
+        {
+          "id": "value-label-1",
+          "tex": "v_1=(4,0)",
+          "boundsWorld": [
+            20.116699999999994,
+            -28.5,
+            137.8853,
+            -1.5
+          ]
+        },
+        {
+          "id": "value-label-2",
+          "tex": "v_2=(1,3)",
+          "boundsWorld": [
+            -229.88330000000002,
+            204.5,
+            -112.1147,
+            231.5
+          ]
+        },
+        {
+          "id": "value-label-3",
+          "tex": "v_3=(-2,1)",
+          "boundsWorld": [
+            -555.3863,
+            10.5,
+            -416.6117,
+            37.5
+          ]
+        },
+        {
+          "id": "value-space",
+          "tex": "\\text{value space}",
+          "boundsWorld": [
+            -370.7,
+            -231.1,
+            -249.55,
+            -208.9
+          ]
+        },
+        {
+          "id": "weight-assumption",
+          "tex": "\\text{weights already normalized}",
+          "boundsWorld": [
+            156.42499999999998,
+            223.75,
+            449.5,
+            246.25
+          ]
+        },
+        {
+          "id": "weight-sum",
+          "tex": "\\frac12+\\frac14+\\frac14=1",
+          "boundsWorld": [
+            186.4072,
+            145.524,
+            421.19079999999997,
+            214.476
+          ]
+        },
+        {
+          "id": "weighted-label-1",
+          "tex": "0.5v_1",
+          "boundsWorld": [
+            -228.6416,
+            -176.016,
+            -173.051597,
+            -153.984
+          ]
+        },
+        {
+          "id": "weighted-label-2",
+          "tex": "0.25v_2",
+          "boundsWorld": [
+            -247.14159999999998,
+            -62.266,
+            -177.631639,
+            -40.234
+          ]
+        },
+        {
+          "id": "weighted-label-3",
+          "tex": "0.25v_3",
+          "boundsWorld": [
+            -362.8916,
+            -139.975358,
+            -293.228927,
+            -117.5234
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "id": "value-1",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              70,
+              -100
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "value-2",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -200,
+              170
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "value-3",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -470,
+              -10
+            ]
+          ],
+          "color": "#C7A0FF"
+        },
+        {
+          "id": "weighted-1",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -110,
+              -100
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "weighted-2",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -267.5,
+              -32.5
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "weighted-3",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -335,
+              -77.5
+            ]
+          ],
+          "color": "#C7A0FF"
+        }
+      ]
+    },
+    {
+      "time": 2.8,
+      "labels": [
+        {
+          "id": "value-label-1",
+          "tex": "v_1=(4,0)",
+          "boundsWorld": [
+            20.116699999999994,
+            -28.5,
+            137.8853,
+            -1.5
+          ]
+        },
+        {
+          "id": "value-label-2",
+          "tex": "v_2=(1,3)",
+          "boundsWorld": [
+            -229.88330000000002,
+            204.5,
+            -112.1147,
+            231.5
+          ]
+        },
+        {
+          "id": "value-label-3",
+          "tex": "v_3=(-2,1)",
+          "boundsWorld": [
+            -555.3863,
+            10.5,
+            -416.6117,
+            37.5
+          ]
+        },
+        {
+          "id": "value-space",
+          "tex": "\\text{value space}",
+          "boundsWorld": [
+            -370.7,
+            -231.1,
+            -249.55,
+            -208.9
+          ]
+        },
+        {
+          "id": "weight-assumption",
+          "tex": "\\text{weights already normalized}",
+          "boundsWorld": [
+            156.42499999999998,
+            223.75,
+            449.5,
+            246.25
+          ]
+        },
+        {
+          "id": "weight-sum",
+          "tex": "\\frac12+\\frac14+\\frac14=1",
+          "boundsWorld": [
+            186.4072,
+            145.524,
+            421.19079999999997,
+            214.476
+          ]
+        },
+        {
+          "id": "weighted-label-1",
+          "tex": "0.5v_1",
+          "boundsWorld": [
+            -228.6416,
+            -176.016,
+            -173.051597,
+            -153.984
+          ]
+        },
+        {
+          "id": "weighted-label-2",
+          "tex": "0.25v_2",
+          "boundsWorld": [
+            -247.14159999999998,
+            -62.266,
+            -177.631639,
+            -40.234
+          ]
+        },
+        {
+          "id": "weighted-label-3",
+          "tex": "0.25v_3",
+          "boundsWorld": [
+            -362.8916,
+            -139.975358,
+            -293.228927,
+            -117.5234
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "id": "value-1",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              70,
+              -100
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "value-2",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -200,
+              170
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "value-3",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -470,
+              -10
+            ]
+          ],
+          "color": "#C7A0FF"
+        },
+        {
+          "id": "weighted-1",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -110,
+              -100
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "weighted-2",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -267.5,
+              -32.5
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "weighted-3",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -335,
+              -77.5
+            ]
+          ],
+          "color": "#C7A0FF"
+        }
+      ]
+    },
+    {
+      "time": 3.65,
+      "labels": [
+        {
+          "id": "value-label-1",
+          "tex": "v_1=(4,0)",
+          "boundsWorld": [
+            20.116699999999994,
+            -28.5,
+            137.8853,
+            -1.5
+          ]
+        },
+        {
+          "id": "value-label-2",
+          "tex": "v_2=(1,3)",
+          "boundsWorld": [
+            -229.88330000000002,
+            204.5,
+            -112.1147,
+            231.5
+          ]
+        },
+        {
+          "id": "value-label-3",
+          "tex": "v_3=(-2,1)",
+          "boundsWorld": [
+            -555.3863,
+            10.5,
+            -416.6117,
+            37.5
+          ]
+        },
+        {
+          "id": "value-space",
+          "tex": "\\text{value space}",
+          "boundsWorld": [
+            -370.7,
+            -231.1,
+            -249.55,
+            -208.9
+          ]
+        },
+        {
+          "id": "weight-assumption",
+          "tex": "\\text{weights already normalized}",
+          "boundsWorld": [
+            156.42499999999998,
+            223.75,
+            449.5,
+            246.25
+          ]
+        },
+        {
+          "id": "weight-sum",
+          "tex": "\\frac12+\\frac14+\\frac14=1",
+          "boundsWorld": [
+            186.4072,
+            145.524,
+            421.19079999999997,
+            214.476
+          ]
+        },
+        {
+          "id": "weighted-label-1",
+          "tex": "0.5v_1",
+          "boundsWorld": [
+            -18.641599999999944,
+            -206.016,
+            36.948403000000056,
+            -183.984
+          ]
+        },
+        {
+          "id": "weighted-label-2",
+          "tex": "0.25v_2",
+          "boundsWorld": [
+            30.35840000000006,
+            -81.016,
+            99.86836100000006,
+            -58.984
+          ]
+        },
+        {
+          "id": "weighted-label-3",
+          "tex": "0.25v_3",
+          "boundsWorld": [
+            -62.89159999999994,
+            -169.975358,
+            6.771073000000058,
+            -147.5234
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "id": "value-1",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              70,
+              -100
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "value-2",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -200,
+              170
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "value-3",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -470,
+              -10
+            ]
+          ],
+          "color": "#C7A0FF"
+        },
+        {
+          "id": "weighted-1",
+          "points": [
+            [
+              -79.99999999999994,
+              -130
+            ],
+            [
+              100.00000000000006,
+              -130
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "weighted-2",
+          "points": [
+            [
+              -12.499999999999943,
+              -118.75
+            ],
+            [
+              10.000000000000057,
+              -51.25
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "weighted-3",
+          "points": [
+            [
+              10.000000000000057,
+              -130
+            ],
+            [
+              -34.99999999999994,
+              -107.5
+            ]
+          ],
+          "color": "#C7A0FF"
+        }
+      ]
+    },
+    {
+      "time": 4.5,
+      "labels": [
+        {
+          "id": "value-label-1",
+          "tex": "v_1=(4,0)",
+          "boundsWorld": [
+            20.116699999999994,
+            -28.5,
+            137.8853,
+            -1.5
+          ]
+        },
+        {
+          "id": "value-label-2",
+          "tex": "v_2=(1,3)",
+          "boundsWorld": [
+            -229.88330000000002,
+            204.5,
+            -112.1147,
+            231.5
+          ]
+        },
+        {
+          "id": "value-label-3",
+          "tex": "v_3=(-2,1)",
+          "boundsWorld": [
+            -555.3863,
+            10.5,
+            -416.6117,
+            37.5
+          ]
+        },
+        {
+          "id": "value-space",
+          "tex": "\\text{value space}",
+          "boundsWorld": [
+            -370.7,
+            -231.1,
+            -249.55,
+            -208.9
+          ]
+        },
+        {
+          "id": "weight-assumption",
+          "tex": "\\text{weights already normalized}",
+          "boundsWorld": [
+            156.42499999999998,
+            223.75,
+            449.5,
+            246.25
+          ]
+        },
+        {
+          "id": "weight-sum",
+          "tex": "\\frac12+\\frac14+\\frac14=1",
+          "boundsWorld": [
+            186.4072,
+            145.524,
+            421.19079999999997,
+            214.476
+          ]
+        },
+        {
+          "id": "weighted-label-1",
+          "tex": "0.5v_1",
+          "boundsWorld": [
+            191.3584,
+            -236.016,
+            246.948403,
+            -213.984
+          ]
+        },
+        {
+          "id": "weighted-label-2",
+          "tex": "0.25v_2",
+          "boundsWorld": [
+            307.8584,
+            -99.766,
+            377.368361,
+            -77.734
+          ]
+        },
+        {
+          "id": "weighted-label-3",
+          "tex": "0.25v_3",
+          "boundsWorld": [
+            237.10840000000002,
+            -199.975358,
+            306.771073,
+            -177.5234
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "id": "value-1",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              70,
+              -100
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "value-2",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -200,
+              170
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "value-3",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -470,
+              -10
+            ]
+          ],
+          "color": "#C7A0FF"
+        },
+        {
+          "id": "weighted-1",
+          "points": [
+            [
+              130,
+              -160
+            ],
+            [
+              310,
+              -160
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "weighted-2",
+          "points": [
+            [
+              265,
+              -137.5
+            ],
+            [
+              287.5,
+              -70
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "weighted-3",
+          "points": [
+            [
+              310,
+              -160
+            ],
+            [
+              265,
+              -137.5
+            ]
+          ],
+          "color": "#C7A0FF"
+        },
+        {
+          "id": "output",
+          "points": [
+            [
+              130,
+              -160
+            ],
+            [
+              130.00099999999998,
+              -159.99900000000002
+            ]
+          ],
+          "color": "#F0F2F8"
+        }
+      ]
+    },
+    {
+      "time": 5.2,
+      "labels": [
+        {
+          "id": "value-label-1",
+          "tex": "v_1=(4,0)",
+          "boundsWorld": [
+            20.116699999999994,
+            -28.5,
+            137.8853,
+            -1.5
+          ]
+        },
+        {
+          "id": "value-label-2",
+          "tex": "v_2=(1,3)",
+          "boundsWorld": [
+            -229.88330000000002,
+            204.5,
+            -112.1147,
+            231.5
+          ]
+        },
+        {
+          "id": "value-label-3",
+          "tex": "v_3=(-2,1)",
+          "boundsWorld": [
+            -555.3863,
+            10.5,
+            -416.6117,
+            37.5
+          ]
+        },
+        {
+          "id": "value-space",
+          "tex": "\\text{value space}",
+          "boundsWorld": [
+            -370.7,
+            -231.1,
+            -249.55,
+            -208.9
+          ]
+        },
+        {
+          "id": "weight-assumption",
+          "tex": "\\text{weights already normalized}",
+          "boundsWorld": [
+            156.42499999999998,
+            223.75,
+            449.5,
+            246.25
+          ]
+        },
+        {
+          "id": "weight-sum",
+          "tex": "\\frac12+\\frac14+\\frac14=1",
+          "boundsWorld": [
+            186.4072,
+            145.524,
+            421.19079999999997,
+            214.476
+          ]
+        },
+        {
+          "id": "weighted-label-1",
+          "tex": "0.5v_1",
+          "boundsWorld": [
+            191.3584,
+            -236.016,
+            246.948403,
+            -213.984
+          ]
+        },
+        {
+          "id": "weighted-label-2",
+          "tex": "0.25v_2",
+          "boundsWorld": [
+            307.8584,
+            -99.766,
+            377.368361,
+            -77.734
+          ]
+        },
+        {
+          "id": "weighted-label-3",
+          "tex": "0.25v_3",
+          "boundsWorld": [
+            237.10840000000002,
+            -199.975358,
+            306.771073,
+            -177.5234
+          ]
+        },
+        {
+          "id": "output-label",
+          "tex": "o=(1.75,1.00)",
+          "boundsWorld": [
+            320.062,
+            -20,
+            514.108,
+            10
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "id": "value-1",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              70,
+              -100
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "value-2",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -200,
+              170
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "value-3",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -470,
+              -10
+            ]
+          ],
+          "color": "#C7A0FF"
+        },
+        {
+          "id": "weighted-1",
+          "points": [
+            [
+              130,
+              -160
+            ],
+            [
+              310,
+              -160
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "weighted-2",
+          "points": [
+            [
+              265,
+              -137.5
+            ],
+            [
+              287.5,
+              -70
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "weighted-3",
+          "points": [
+            [
+              310,
+              -160
+            ],
+            [
+              265,
+              -137.5
+            ]
+          ],
+          "color": "#C7A0FF"
+        },
+        {
+          "id": "output",
+          "points": [
+            [
+              130,
+              -160
+            ],
+            [
+              287.5,
+              -70
+            ]
+          ],
+          "color": "#F0F2F8"
+        }
+      ]
+    },
+    {
+      "time": 7.8,
+      "labels": [
+        {
+          "id": "value-label-1",
+          "tex": "v_1=(4,0)",
+          "boundsWorld": [
+            20.116699999999994,
+            -28.5,
+            137.8853,
+            -1.5
+          ]
+        },
+        {
+          "id": "value-label-2",
+          "tex": "v_2=(1,3)",
+          "boundsWorld": [
+            -229.88330000000002,
+            204.5,
+            -112.1147,
+            231.5
+          ]
+        },
+        {
+          "id": "value-label-3",
+          "tex": "v_3=(-2,1)",
+          "boundsWorld": [
+            -555.3863,
+            10.5,
+            -416.6117,
+            37.5
+          ]
+        },
+        {
+          "id": "value-space",
+          "tex": "\\text{value space}",
+          "boundsWorld": [
+            -370.7,
+            -231.1,
+            -249.55,
+            -208.9
+          ]
+        },
+        {
+          "id": "weight-assumption",
+          "tex": "\\text{weights already normalized}",
+          "boundsWorld": [
+            156.42499999999998,
+            223.75,
+            449.5,
+            246.25
+          ]
+        },
+        {
+          "id": "weight-sum",
+          "tex": "\\frac12+\\frac14+\\frac14=1",
+          "boundsWorld": [
+            186.4072,
+            145.524,
+            421.19079999999997,
+            214.476
+          ]
+        },
+        {
+          "id": "weighted-label-1",
+          "tex": "0.5v_1",
+          "boundsWorld": [
+            191.3584,
+            -236.016,
+            246.948403,
+            -213.984
+          ]
+        },
+        {
+          "id": "weighted-label-2",
+          "tex": "0.25v_2",
+          "boundsWorld": [
+            307.8584,
+            -99.766,
+            377.368361,
+            -77.734
+          ]
+        },
+        {
+          "id": "weighted-label-3",
+          "tex": "0.25v_3",
+          "boundsWorld": [
+            237.10840000000002,
+            -199.975358,
+            306.771073,
+            -177.5234
+          ]
+        },
+        {
+          "id": "output-label",
+          "tex": "o=(1.75,1.00)",
+          "boundsWorld": [
+            320.062,
+            -20,
+            514.108,
+            10
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "id": "value-1",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              70,
+              -100
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "value-2",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -200,
+              170
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "value-3",
+          "points": [
+            [
+              -290,
+              -100
+            ],
+            [
+              -470,
+              -10
+            ]
+          ],
+          "color": "#C7A0FF"
+        },
+        {
+          "id": "weighted-1",
+          "points": [
+            [
+              130,
+              -160
+            ],
+            [
+              310,
+              -160
+            ]
+          ],
+          "color": "#47D7C8"
+        },
+        {
+          "id": "weighted-2",
+          "points": [
+            [
+              265,
+              -137.5
+            ],
+            [
+              287.5,
+              -70
+            ]
+          ],
+          "color": "#FFAC66"
+        },
+        {
+          "id": "weighted-3",
+          "points": [
+            [
+              310,
+              -160
+            ],
+            [
+              265,
+              -137.5
+            ]
+          ],
+          "color": "#C7A0FF"
+        },
+        {
+          "id": "output",
+          "points": [
+            [
+              130,
+              -160
+            ],
+            [
+              287.5,
+              -70
+            ]
+          ],
+          "color": "#F0F2F8"
+        }
+      ]
+    }
+  ],
+  "visibleRelations": [
+    "Each original retains fixed origin, endpoint, identity and color.",
+    "Each weighted copy retains direction and paired weight/color during scaling and translation.",
+    "After assembly first tip equals second tail and second tip equals third tail exactly.",
+    "Output starts at first tail and ends at third tip; displacement equals weighted sum."
+  ],
+  "limits": "Native glyph rectangle/stroke checks exclude quiet decorative grid, include own associated vector and renderer-equivalent triangular arrowhead edges. No annotation leader remains; constant local offsets verified for each moving label. No axes, text enclosures or obsolete guides. Stills/playback must separately verify overall reading."
+}

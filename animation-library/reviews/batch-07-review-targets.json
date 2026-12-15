@@ -1,0 +1,67 @@
+{
+  "status": "active batch7 independent review preparation after v6 release",
+  "topics": {
+    "euler-step-error": {
+      "source": "https://openstax.org/books/calculus-volume-2/pages/4-2-direction-fields-and-numerical-methods",
+      "sourceEvidence": "Publisher Euler recurrence and slope-field explanation read directly.",
+      "independentArithmetic": {
+        "1/2": {
+          "coarse": "3/2",
+          "fine": "25/16",
+          "exact": 1.6487212707001282,
+          "coarseGlobalError": 0.1487212707001282,
+          "fineGlobalError": 0.0862212707001282
+        },
+        "1": {
+          "coarse": "9/4",
+          "fine": "625/256",
+          "exact": 2.718281828459045,
+          "coarseGlobalError": 0.4682818284590451,
+          "fineGlobalError": 0.2768755784590451
+        }
+      },
+      "checks": [
+        "Compare endpoints at identical x. Second small step uses updated approximate y.",
+        "Euler line at approximate point follows local vector field, not necessarily tangent to original exact solution.",
+        "Do not confuse one-step local truncation error with propagated fixed-endpoint error."
+      ]
+    },
+    "motional-emf-strip": {
+      "source": "https://openstax.org/books/university-physics-volume-2/pages/13-3-motional-emf",
+      "sourceEvidence": "Publisher moving-rod flux, emf and work/power passage directly read.",
+      "independentConvention": {
+        "axes": "right+x,up+y,out-of-page+z; field=-B z",
+        "positiveChargeForce": "q v x B points up rod",
+        "loopOrientation": "counterclockwise viewed from+z",
+        "flux": "Phi=-B*l*x; dPhi/dt=-B*l*v; emf_CCW=+B*l*v",
+        "rodForce": "I*l y cross -B z = -I*l*B x",
+        "power": "At constant speed and negligible inductance, applied power=I*l*B*v=emf^2/R=I^2R"
+      },
+      "checks": [
+        "Swept strip area exactly l*Delta x; distinguish increment from total flux.",
+        "Current remains continuous around closed circuit; arrows conventional, not electron trajectories.",
+        "Freeze cues distinguish teaching holds; energy comes from mechanical input."
+      ]
+    },
+    "selection-frequency": {
+      "source": "https://openstax.org/books/biology-2e/pages/19-2-population-genetics",
+      "sourceEvidence": "Publisher heritable variation/differential reproductive contribution and distinction from other evolutionary forces read.",
+      "independentArithmetic": {
+        "parents": "4 A+8 a=12; p=1/3",
+        "weightedContributions": "4*2=8 A;8*1=8 a; denominator16; p_next=1/2",
+        "recurrence": "p_next=p*wA/(p*wA+(1-p)*wa)",
+        "equalWeightControl": "wA=wa>0 gives p_next=p"
+      },
+      "checks": [
+        "Genotype stays with parent/descendant identities; no individual transforms into favored allele.",
+        "Weighted expected contributions are explicitly illustrative deterministic model, not realized finite-offspring certainty.",
+        "Complete denominator includes both contributions; no causal/fitness inevitability beyond assumptions."
+      ]
+    }
+  },
+  "oracles": [
+    "euler-step-independent-oracle.json",
+    "motional-emf-independent-oracle.json",
+    "selection-independent-oracle.json"
+  ]
+}

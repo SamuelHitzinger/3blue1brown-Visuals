@@ -1,0 +1,176 @@
+{
+  "topic": "bfs-frontier",
+  "sourceSha256": "4dead36eb4c8d74e61954171049814f9d94211ecd9f331eef6e03a4caa823d54",
+  "captures": [
+    {
+      "requestedTime": 3,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-3.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-3.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imageSha256": "85f4b1ae1a75cbb9d3631ba022e050a5696a3b9acceb4e2ee4eff9e21d58a5d9",
+      "axSha256": "0695887c8d6ae3c8c34241901f21b5e64c8ac8bd286b93d8f0375cdf7e8ce16c",
+      "format": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 3.0
+    },
+    {
+      "requestedTime": 61.5,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-61.5.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-61.5.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imageSha256": "1ff78824fb9254468af4bf99cfb829e0e66edf345a2314f65f070976facf18f8",
+      "axSha256": "5f668f6e4c5347adce32354b04bdd33c5ef999082c447b337d19f50b7add52d3",
+      "format": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 61.5
+    },
+    {
+      "requestedTime": 63,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-63.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-63.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imageSha256": "60302d4436380d1d9e5536748f4f64fc8b026de3901e608f398c529475206636",
+      "axSha256": "dc34afa81fa1315ae97abf878b11cfbbffadbac0ad811e6154b2bf0881403d2d",
+      "format": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 63.0
+    },
+    {
+      "requestedTime": 65,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-65.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-65.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imageSha256": "3f38c59ceaff5e83ecc987fa927322017e0652193caf306053a5603a9f36e109",
+      "axSha256": "6c16bc0e9fedd288eae2e48fb50b57a7dc163d885a087836749d3a357cdae247",
+      "format": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 65.0
+    },
+    {
+      "requestedTime": 67,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-67.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-67.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imageSha256": "fc5a530f80bce2c93052155dc7c49590567ae080ca373e771e0235b4c06db23a",
+      "axSha256": "ffcceab35a36ed1540a3f3c5ac020fa82b1fd2c6d5be5015669751a21bdc7918",
+      "format": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 67.0
+    },
+    {
+      "requestedTime": 67.5,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-67.5.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-67.5.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imageSha256": "39ce47c998986590292b9993319095316fc3ff422045c54c3b849028c5287e13",
+      "axSha256": "a19e482d8e863dbea982e3ab74f36ea0ec884277c5d5a651f0c7a7395bd819dd",
+      "format": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 67.5
+    },
+    {
+      "requestedTime": 68,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-68.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-68.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imageSha256": "076ec743a9729f581b13953b20f757090f16e49293b493d01152a2dc15046ee9",
+      "axSha256": "1055a3241952d0a7ce9ddd6341d7a9b5d66d0fd51ec710da91df5b90f5ef13ad",
+      "format": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 68.0
+    },
+    {
+      "requestedTime": 74,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-74.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-74.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imageSha256": "0574c77601dbe0d06ebdda599e88bc664674b3489a801d74f5ff5a5aeb803a42",
+      "axSha256": "f9436a02676298b6d01d4e0052efc9569bd3076720ab7f20e2af49c01fa3c5ad",
+      "format": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 74.0
+    },
+    {
+      "requestedTime": 78,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-78.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/canonical-78.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "imageSha256": "41036b2e431344a4e0fbf6ad28dc166d274c33e7f3c42823ddd3af2d30d964de",
+      "axSha256": "deef8de60a267db1ec8c06c699c4d379fb5e098e224f18cdd7030ce410f076b5",
+      "format": "JPEG",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 78.0
+    },
+    {
+      "requestedTime": 78,
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/tall-78.jpg",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/bfs-frontier/scene-4dead36eb4c8/tall-78.txt",
+      "viewport": [
+        1530,
+        1039
+      ],
+      "imageSha256": "f44f2f2af5d313c9a02c993599d811bf18551d6785adc4f0122ea8eeb8822307",
+      "axSha256": "deef8de60a267db1ec8c06c699c4d379fb5e098e224f18cdd7030ce410f076b5",
+      "format": "JPEG",
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "actualSliderTime": 78.0
+    }
+  ]
+}

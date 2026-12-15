@@ -1,0 +1,53 @@
+{
+  "source": "scene.js",
+  "source_sha256": "7a76e325e2d4be6fa1990080c5944b91e38747817ca4236ecd55ee1773d76c5c",
+  "duration": 63.49999999999997,
+  "topic": "replication-direction",
+  "skillVersion": "v3",
+  "status": "awaiting live review",
+  "setup": [
+    8
+  ],
+  "hardestInterior": [
+    9.8,
+    21,
+    24,
+    34.4,
+    43,
+    45,
+    52.2
+  ],
+  "result": [
+    63.5
+  ],
+  "closestGlyphStrokeApproach": {
+    "distance": 7.727000000000004,
+    "time": 18.666666666666668,
+    "label": "primer-name-L",
+    "object": "primer-L"
+  },
+  "visibleRelations": [
+    "all nucleotide-backbone additions begin at prior active 3-prime end",
+    "RNA 5-prime starts and all completed DNA pieces stay fixed",
+    "both antiparallel exposed templates stay fixed while fork opening advances",
+    "leading active end advances with the fork at fixed schematic offset during opening",
+    "new RNA primer B appears only after its template site has become exposed",
+    "lagging A and B grow chemically 5-prime to 3-prime away from fork movement"
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "request": "Native current-source setup, addition, leading-growth, opening/new-primer, fragment-growth and result images, with controls. Author inspection precedes independent full gate.",
+  "repair": "Uniform20px tick lattice revealed only at traversal; all non-tick geometry/timing verified equivalent to r0.",
+  "candidate": "scene",
+  "sourceSha256": "7a76e325e2d4be6fa1990080c5944b91e38747817ca4236ecd55ee1773d76c5c",
+  "url": "http://127.0.0.1:5175/?topic=replication-direction",
+  "independentReviewer": "/root"
+}

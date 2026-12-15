@@ -1,0 +1,57 @@
+{
+  "topic": "aggregation-reversal",
+  "candidate": "scene",
+  "sha256": "3db45226a014c5fa39923fb1c8ea12f1698c1621b42c2aac87e1fc3ea59b381c",
+  "duration": 76,
+  "skillVersion": "v5",
+  "reviewer": "/root",
+  "status": "independent full review ready; current author receipt pending",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "ready",
+    "reference_style": "ready",
+    "technical_delivery": "ready"
+  },
+  "canonicalImagesViewed": [
+    5,
+    14,
+    28,
+    35,
+    42.7,
+    45,
+    48.7,
+    54,
+    56.45,
+    58,
+    61.45,
+    64
+  ],
+  "livePlaybackSamples": [
+    10.184,
+    18.615,
+    39.52,
+    48.81
+  ],
+  "explicitPauseTime": 58.159,
+  "seekTimes": [
+    10,
+    39.3,
+    32.05,
+    76
+  ],
+  "tallEndpointObserved": 76,
+  "reasoning": "Actual equal-sized units encode declared synthetic counts. Ten-unit subgroups expose9/10 versus8/10 and4/10 versus3/10. Local comparisons persist while same120 observations concatenate into60 per group and filled/outline outcomes separate into counting lanes. Numerator spans cover actual29 and43 successes; denominator spans cover all60. Persistent condition colors and explicit10/60 versus50/60 easier weights expose unequal mixtures. Complete ratios use summed counts and denominators. No unweighted average or unsupported causal effect asserted.",
+  "style": "Population construction owns frame. Stable unit identities carry local rate into mixture and aggregate; annotation follows occupied row/spans. Full construction survives final naming. Semantic condition color and outcome fill remain stable; no chapter recoloring, card replacement or generic decorative graph. Final causal-limit sentence bounds interpretation; it does not substitute for operation. This is a subject-required row/count construction, not an arbitrary Euler-axis imitation.",
+  "readability": "Canonical subgroup brackets each span ten actualunits, complete denominators clear. Combination/sorting separates lanes so units stay trackable without overlaps. Population sums, weights and complete ratios replace in disjoint intervals; live aggregate fractions stay fixed.56.45/61.45 transition samples show no old/new overlap. Near32.05 label/unit clearance and tall76 controls fit. Proof underbrace issue removed via clean sums. No material defect found.",
+  "technical": "Read complete frozen source, complete verify-scene.mjs and current bound report.4561 native60Hz states check actual unit ID/fill/dimension preservation, pairwise separation, compiled text and glyph bounds, final numerator/denominator geometry, ten-unit batch counts, rational arithmetic, proof membership and deterministic evaluated state. Source-bound22 JPEG capture set independently verified SHA,dimensions,actualAXtime. Observed liveplay, explicitpause, backward and forwardseek and exactendpoint.",
+  "repairProvenance": {
+    "fullPublishedCorrectiveCycles": 0,
+    "fullAuthorReportedMaterialFindings": "pending author receipt",
+    "productionCue": "Full plan intentionally used clean complete sums following parent nonblocking proof underbrace note. Not unaided first-pass discovery."
+  },
+  "evidence": [
+    "../production-captures/aggregation-reversal/scene-3db45226a014/capture-manifest.json",
+    "aggregation-independent-oracle.json"
+  ],
+  "limits": "Sampled stills and live playback states support observed passages, not everyframe perceptual coverage. Native all-state checks are60Hz samples, not continuous mathematical proof. Fullscreen API unverified. No causal skill-improvement claim."
+}

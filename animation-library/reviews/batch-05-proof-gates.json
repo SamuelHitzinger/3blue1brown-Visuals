@@ -1,0 +1,153 @@
+{
+  "skillVersion": "v4",
+  "reviewer": "/root",
+  "accepted": [
+    {
+      "topic": "determinant-area",
+      "candidate": "proof",
+      "sha256": "cc98194d2d6662d9d08766e0154456944ff4b45f4f09b85740d2ed8c7baf49ff",
+      "duration": 8,
+      "skillVersion": "v4",
+      "reviewer": "/root",
+      "status": "accepted after independent live review",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "method": "Read frozen source, native verifier implementation/report and contract; matched immutable source link. Independent tab4 playback/seek screenshots; parent assisted seven source-bound author captures separately. Reopened approved component reference for direct comparison.",
+      "playbackSamples": [
+        0.891,
+        3.318,
+        2.196
+      ],
+      "pauseObservedTime": 5.11,
+      "seekTimes": [
+        8,
+        0.7,
+        2
+      ],
+      "endpointStopObserved": 8,
+      "canonicalImagesViewed": [
+        3
+      ],
+      "reasoning": "Horizontal slices keep endpoints on their sheared boundaries and preserve width1 over shared unchanged height1; tiled material transforms consistently. Initial square retained. Area formula appears after geometry settles. Demonstration earns shear preservation; signed area and general determinant remain full-lesson work.",
+      "style": "Large connected geometric comparison, stable semantic basis colors, quiet grid, locally anchored lengths and matrix, persistent original and transformed objects. No heading/chart/footer template or detached conclusion card. Shared height bracket denotes perpendicular extent, not slanted edge.",
+      "readability": "Observed moving slice-length and basis labels clear geometry and controls; canonical and tall fitting preserve geometry and labels together. Result below image stays local.",
+      "technical": "Native verifier reads actual morphOutline and glyph geometry;961 samples check same-map vertices, slice endpoints, tile adjacency, basis incidence, immutable input IDs and current-s values. Runtime playback, explicit pause, backward seek and settled endpoint observed. All7 PNG dimensions/times verified.",
+      "limits": "Sampled playback/screenshots, not uninterrupted every-frame review. Browser fullscreen API unverified. No full determinant lesson accepted.",
+      "evidence": [
+        "../production-captures/determinant-area/proof-cc98194d2d66/capture-manifest.json"
+      ],
+      "parentCorrectiveCycles": 0,
+      "authorRenderReceipt": "../topics/determinant-area/candidates/proof-cc98194d2d66-author-inspection.json",
+      "authorInspection": "Parent read full current7-image receipt; author actually viewed all captures with image hashes verified, no prior defect cue, source unchanged. No material finding.",
+      "authorRepairCycles": 0
+    },
+    {
+      "topic": "convolution-overlap",
+      "candidate": "proof",
+      "sha256": "007328a4c3473197504e4449eb4ff1b825cfc8a06e0d4876fdd909eb549bde8e",
+      "duration": 7.8,
+      "skillVersion": "v4",
+      "reviewer": "/root",
+      "status": "accepted after independent live review of r1 repair",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "playbackSamples": [
+        1.608,
+        2.721
+      ],
+      "pauseObservedTime": 3.464,
+      "seekTimes": [
+        7.799,
+        0.8,
+        1.1,
+        5.45
+      ],
+      "canonicalImagesViewed": [
+        4.25
+      ],
+      "reasoning": "Support[0,3] intersect[x-2,x], unit-height product and persistent output sample match independent overlap model. Rigid copied width becomes output ordinate and stays linked during scan. Reflection is deferred to full lesson; initial .5 overlap means proof trail is intentionally partial.",
+      "style": "Actual plots share a causal operation: highlighted product, transferred measured width and retained live sample. No fixed title/footer/card explanation. Formula local to output; color roles stable. Widely routed connectors remain associated with their targets in inspected samples.",
+      "technical": "Read complete native verifier:913 samples check actual morph/rotation geometry, support, area, rigid transfer and output incidence, intended compiled strings and clearance. Play/pause/seeks and settled hold observed.11 PNG dimensions/times bound to source manifest.",
+      "limits": "Sampled native playback and screenshots, not every-frame perceptual review. Browser fullscreen API unverified. Full lesson must still earn reflection, zero-start trace and integral.",
+      "evidence": [
+        "../production-captures/convolution-overlap/proof-007328a4c347/capture-manifest.json",
+        "convolution-proof-v4-r0-revise.json",
+        "convolution-independent-oracle.json"
+      ],
+      "discoveryProvenance": "Convergent independent discovery: parent saved review before receiving author finding; author had independently found and proposed repair before receiving parent cue. No claim of wall-clock priority. Preserve author receipt unchanged; count author-triggered1,parent-cued0.",
+      "authorRenderReceipt": "../topics/convolution-overlap/candidates/proof-007328a4c347-author-inspection.json",
+      "authorInspection": "All seven current-source PNGs actually viewed by author; hashes verified, bounds and neighboring glyphs clear; no new sampled defect. Parent read complete receipt.",
+      "authorRepairCycles": 1,
+      "parentCorrectiveCycles": 0,
+      "priorFinding": {
+        "object": "output-area-relation",
+        "times": "visible from0.2 through7.8; observed at1.008,4.203,5.45,7.799",
+        "issue": "Displayed y(x)=integral f(tau)h(x-tau)d(tau) has no integration limits or stated domain. Standard indefinite-integral reading does not define the plotted scalar y(x). Visual geometry correctly depicts total product area, but notation does not explicitly express that operation.",
+        "requiredCorrection": "Use explicit definite integration over the real line, or clearly declared full-support bounds. Preserve actual overlap-to-ordinate construction. Recheck new integral glyph bounds against neighboring y(x) and x-value labels in canonical and tall frames.",
+        "severity": "reasoning notation ambiguity; targeted repair, not geometry or whole-composition failure"
+      },
+      "repairVerification": "Explicit whole-real-line limits visible in current canonical4.25 and tall7.799. Read seven-image current author receipt. Read native equivalence implementation/report:937 full-state comparisons, only formula tex differs. Unchanged-geometry evidence from r0 remains scoped to that proven equivalence. Current source SHA verified."
+    },
+    {
+      "topic": "dynamic-equilibrium",
+      "candidate": "proof",
+      "sha256": "412f9f5c2f9412d78b88d444d872c408e7e2e610dcb4550036b4bc77383a015c",
+      "duration": 8,
+      "skillVersion": "v4",
+      "reviewer": "/root",
+      "status": "accepted after independent live review of r1 repair",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "playbackSamples": [
+        4.642,
+        6.663
+      ],
+      "seekTimes": [
+        7.999,
+        4.4,
+        6.4,
+        2.1
+      ],
+      "restartObservedTime": 0.214,
+      "discoveryProvenance": "Author reported specific6.64 rail contact before parent inspected that canonical image. Parent confirmed after cue. Parent earlier considered reference/current scope but had not independently recorded this contact. Count author-triggered1,parent-cued0.",
+      "authorRenderReceipt": "../topics/dynamic-equilibrium/candidates/proof-412f9f5c2f94-author-inspection.json",
+      "reasoning": "Eight40px and four80px per-particle contributions translate into equal320px sums. Separate unsynchronized illustrative events preserve12 identities and update current counts7/5,8/4,9/3; reference equations explicitly remain8/4. No measured event-rate claim. Full initial-to-balance explanation remains pending.",
+      "style": "Persistent particles and transported per-particle length segments still earn equal aggregate rates from unequal populations. Color roles remain fixed. Removing obsolete rails resolves false object ownership. Model assumptions and event timing cue are scientifically relevant; they do not replace the contribution construction. Reference sums remain visibly scoped to8A4B while current tally fluctuates.",
+      "scopeObservation": "Reference/current distinction is sufficient in sampled states, though full expansion should keep equations and reference geometry locally associated. No unrelated composition redesign required.",
+      "method": "Read full frozen source,961-sample native verifier and model assumptions. Independent tall native playback/seek screenshots, source-bound capture assistance, canonical6.64 after author cue. Independent model oracle and Gillespie source support propensity interpretation.",
+      "evidence": [
+        "../production-captures/dynamic-equilibrium/proof-412f9f5c2f94/capture-manifest.json",
+        "equilibrium-proof-v4-r0-revise.json",
+        "equilibrium-independent-oracle.json"
+      ],
+      "limits": "Sampled playback and stills, not continuous every-frame review. Full lesson and browser fullscreen API unverified.",
+      "authorRepairCycles": 1,
+      "parentCorrectiveCycles": 0,
+      "pauseObservedTime": 5.915,
+      "canonicalImagesViewed": [
+        6.64
+      ],
+      "priorFinding": {
+        "object": "common-end and particle-10",
+        "time": 6.64,
+        "issue": "Pulsing current particle visually joins the historical sum comparison rail, suggesting a false current-particle to rate-endpoint connection.",
+        "requiredCorrection": "Retire comparison rails after their equality hold and before illustrative conversions; inspect all event pulses in current-source rendering."
+      },
+      "repairVerification": "Read exact source diff: only remove(common-start/common-end) added after reference equality hold at4.6. Current immutable SHA and live link match. Read native repair verifier:961 states,552 identical prephase frames,49617 exact unaffected element comparisons; original contact reproduced\u22120.10px at6.65, repaired minimum particle/stroke gap60.05px. Viewed canonical6.64 and live tall6.663: pulsing particle has no obsolete comparison rail. Tall7.999 result and backward2.1 construction remain legible.",
+      "technical": "Play observed4.642 and6.663. Explicit pause5.915 confirmed in first playback run. Near-end second intended pause occurred after auto-stop and restarted at.214; do not count it as pause evidence. Slider seek2.1 stopped playback and restored construction. Current-source nine captures dimensions/times/hash/source-link checked.",
+      "authorInspection": "Read complete nine-image Markdown receipt and JSON provenance; matched every image hash. Author actually viewed all current-source captures, verified retirement around4.6 and affected pulse6.64; no new material finding. Source unchanged and original receipts preserved."
+    }
+  ]
+}

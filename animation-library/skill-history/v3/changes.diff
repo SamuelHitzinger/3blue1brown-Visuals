@@ -1,0 +1,58 @@
+--- animation-library\skill-history\v2\ANI1.md
++++ animation-library\skills\ani1\SKILL.md
+@@ -69,6 +69,14 @@
+ of the actual mechanism. Do not add arbitrary axes or flying symbols to a topic
+ that has no corresponding quantities.
+ 
++**Check the visible relation, not only its numerical value.** A drawn secant must
++reach its defining points; a projection must meet its target; a mechanism claim
++must follow from the depicted interactions. Inspect these relations during the
++hard passage, including sign changes and disappearing participants. For a
++comparative claim, make the changed opportunities or constraints visible in a
++shared context. Added objects plus a conclusion label do not establish causation.
++Use only checks relevant to the scene; do not add universal geometry scaffolding.
++
+ ## Production sequence
+ 
+ **Before scene code:** write a compact `style-contract.md` in the project. Identify
+@@ -97,6 +105,10 @@
+ endpoint does not excuse a label crossing its object halfway through. Reposition
+ or reframe the coherent construction when space runs out; do not shrink important
+ text into illegibility or solve every collision with a detached caption panel.
++Include a label's own enclosing outline, not just other objects. Guide rails and
++comparison connectors also occupy space; remove them when their role ends, and
++recheck transitions from two participants to one or none. Preserve intentional
++annotation-to-object contact while preventing strokes from crossing glyphs.
+ 
+ **Render one representative 3–8 second motion proof first.** Include setup, the
+ hard explanatory transformation, endpoint, and hold at delivery aspect ratio.
+--- animation-library\skill-history\v2\ORCH1.md
++++ animation-library\skills\orch1\SKILL.md
+@@ -59,6 +59,13 @@
+ Validate critical compiled text against intended labels, not just parser success
+ or glyph bounds. Make scientific inspection holds distinguishable from elapsed
+ physical time when an unmarked pause could change the implied mechanism.
++Select a small number of scene-specific visible relations to verify alongside
++numeric invariants: defining-point incidence, participant ownership, or the actual
++interaction supporting a comparison. Include labels' own enclosures and obsolete
++guide strokes in interior review. A correct slope or endpoint does not certify
++the finite geometry shown. Record who first found each defect and whether a
++parent cue preceded author inspection; repair counts alone are not evidence of
++independent detection or improved generation.
+ 
+ Publish an immutable candidate source snapshot for each review, identified by hash
+ or equivalent revision. The live player must load that snapshot while the author
+--- animation-library\skill-history\v2\ani1-references\review-gate.md
++++ animation-library\skills\ani1\references\review-gate.md
+@@ -52,3 +52,11 @@
+ clear glyph bounds cannot establish that the intended text survived escaping.
+ For scientific motion, distinguish a frozen teaching instant from physical time.
+ For live layouts, separate authored-stage readability from actual viewport fit.
++
++Inspect whether the displayed finite objects instantiate their claimed relation,
++not merely whether associated numbers agree. Check defining points and current
++participants, including sign changes and exhausted sets. Include glyph clearance
++from their own enclosures and guide strokes whose role has ended. For comparative
++mechanisms, identify what visibly changed under the shared conditions; added
++objects and a final assertion alone do not earn the claim. Record defect discovery
++provenance separately from who performed the repair.

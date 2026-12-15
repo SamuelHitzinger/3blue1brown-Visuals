@@ -1,0 +1,31 @@
+{
+  "topic":"motional-emf-strip",
+  "candidate":"scene",
+  "sourceSha256":"00a668ed40722f7305244ebc651e681ca3877b27a5dad912b788d273340bf0be",
+  "duration":72.2,
+  "reviewer":"/root",
+  "status":"Independent rendered full review complete; author receipt pending",
+  "verdicts":{"reasoning":"ready","visualReadability":"ready","referenceStyle":"ready","technicalDelivery":"ready"},
+  "evidence":{
+    "nativeCaptures":"../production-captures/motional-emf-strip/scene-00a668ed4072/captures.json",
+    "viewedCanonicalTimes":[0,3,4.7,8,10.7,13.5,19.2,19.7,20.3,25.2,28,31,34,38,41.2,44,48,51,53.2,54.3,60,64,72.199],
+    "viewedTallTimes":[53.2,72.199],
+    "captureIntegrity":"All25 actual JPEG hashes, dimensions, AX time and immutable source links verified; immutable source SHA independently verified.",
+    "livePlayback":"Observed play advance18.428 to25.537,52.428 to57.678. Explicit pause and backward seek0 verified. Forward seeks sampled whole sequence. Sparse live screenshots establish observed states, not uninterrupted perceptual coverage.",
+    "source":"../topics/motional-emf-strip/candidates/scene-00a668ed4072.js",
+    "nativeVerifier":"Parent read complete verify-scene.mjs, source and preflight provenance.4370 native checks recompute cross products, signed loop/strip area, two physical-time intervals, rod/junction incidence, arrow directions, force origins, work/power, text and occupied glyph bounds. Parent did not rerun author verifier.",
+    "independentSubjectOracle":"motional-emf-independent-oracle.json",
+    "reference":"Same v6 component-construction and derivative baseline images previously viewed. Compare persistent spatial reasoning and local algebra, not exact palette or subject imagery. No full reference playback claim."
+  },
+  "findings":[
+    "3–13.5 establishes rightward prescribed velocity, inward uniform field, positive test-charge force upward and CCW conventional current in the same circuit. Frozen inspection is explicit; current marks are direction arrows rather than misleading carrier-speed dots.",
+    "18.2–20.2 rod motion sweeps exactly the depicted incremental area. Same initial boundary and midpoint guide remain.20.3 identifies two equal1s strips and shared displacement.24.2–26.2 moves the actual area operand into signed flux expression; rate denominator uses the same2s interval.",
+    "38 outward induced-field marker is attached inside current loop; sign opposes increasing inward flux.40.2–42.2 transfers unchanged E, equals and magnitude tokens; incomplete intermediate alignment is a purposeful transfer, followed by complete E=B ell v.",
+    "44–54.3 left magnetic force and right balancing external force originate at same rod midpoint. Both track same rod during additional0.5 physical seconds shown across2 teaching seconds. Original teal measurement remains bounded separately from new yellow work strip. Rounded clock2.3 at exact2.25 is its declared one-decimal display, not a different displacement model.",
+    "60–72.199 mechanical power is algebraically related to electrical dissipation; resistor heat label has direct local leader. No claim that static field supplies free energy. Original interval expression remains tied by color to retained teal strip.",
+    "Construction owns frame and retains identity throughout. Right-side algebra has referents earned by force vectors and moved area operand, unlike detached generic chart captions. No scene-card resets, arbitrary axes, recap slogan or decorative camera motion.",
+    "Canonical and tall images keep meaningful glyphs clear of navigation/transport. Distinct force names, physical clock, strip-interval labels and resistor-power group remain readable. No material ambiguity found in reviewed sequence."
+  ],
+  "materialIssues":[],
+  "limits":"Author receipt not read and no author visual verdict supplied before this review. Stills plus source/native checks and sparse playback do not establish continuous human-viewing coverage. Fullscreen button interaction not tested. Silent live delivery; no MP4."
+}

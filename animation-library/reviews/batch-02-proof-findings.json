@@ -1,0 +1,32 @@
+{
+  "batch": 2,
+  "skillVersion": "v1",
+  "reviewer": "/root",
+  "method": "Native browser screenshots during live playback and explicit seeking; source and subject-check review. Not continuous every-frame perception.",
+  "viewport": "Intended1280x720 reviewed with temporary browser viewport override. Default1530x1039 also exposed separate composition-cropping issue; shared viewer repair requested.",
+  "candidates": [
+    {
+      "topic": "wave-superposition",
+      "sha256": "21ba22e79577f5371b034087ae904310809c983a72cac6248bfee4a713adb2b7",
+      "sampledTimes": [0,1.25,2.398,3.8,7.8],
+      "playbackSamples": [2.398],
+      "verdicts": {"reasoning":"ready","visual_readability":"revise","reference_style":"ready","technical_delivery":"revise"},
+      "defects": ["Orange local y2 glyphs intersect bright resultant at initial state and teal trace during cancellation; planned arrow clearance did not cover full changing curves.","At taller default viewport, left ordinate label crops because fixed world-camera height changes horizontal field. Shared delivery issue, separate from author label repair."],
+      "positiveEvidence": "Head-to-tail component copy retains original, resultant dot stays fixed in horizontal material position, both contribution traces persist through cancellation and departure. Native sum identity and fixed x pass; no energy assertion.",
+      "evidence": ["wave-proof-v1-r1-overlap.png","wave-proof-v1-r1-end.png"],
+      "requestedAction": "Target local label clearance over all curves and intermediate motion; retain causal construction. Hold full expansion."
+    },
+    {
+      "topic": "sn2-inversion",
+      "sha256": "a4d43cee09bbe21df47f8a4ad3c260c22cb8f3cfb0a20a6927f71cf716877ac8",
+      "sampledTimes": [0,2.479,3.7,6.8],
+      "playbackSamples": [2.479],
+      "verdicts": {"reasoning":"ready","visual_readability":"revise","reference_style":"ready","technical_delivery":"ready"},
+      "defects": ["Final purple ethyl group label overlaps gray same-three-retained-groups note."],
+      "positiveEvidence": "Native3D groups move while camera and carbon remain fixed. Retained initial skeleton makes orientation comparison visible. Transition state shows partial axial bonds and planar retained groups; local leader tracks changing bond. Native signed orientation reverses with bounded bond-length interpolation error. No R/S or unshown electron-flow claim.",
+      "evidence": ["sn2-proof-v1-inversion.png"],
+      "requestedAction": "Target final label collision, preserving geometry and timing. In full lesson allow a longer readable transition-state qualifier interval. Hold full expansion."
+    }
+  ],
+  "interimConclusion": "v1 recognition exercise succeeded, but first generated proofs still exhibit label-bound failures. Topic worlds and causal operations remain aligned with baseline. Do not claim generation improvement or revise skills again before all three batch2 complete lessons are evaluated."
+}

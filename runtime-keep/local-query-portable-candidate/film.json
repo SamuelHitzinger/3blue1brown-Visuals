@@ -1,0 +1,258 @@
+{
+  "title": "One field, three local questions",
+  "audience": "A viewer who has already seen signed outward face flux and division by cell volume",
+  "assumed": [
+    "vector-field",
+    "signed-face-flux",
+    "volume-normalization"
+  ],
+  "sources": [
+    {
+      "id": "original-study",
+      "url": "local:PLAN.md",
+      "coverage": [
+        "local-query"
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "local-query",
+      "requires": [
+        "vector-field",
+        "signed-face-flux",
+        "volume-normalization"
+      ]
+    }
+  ],
+  "visual_iteration_only": true,
+  "timing_basis": "authored_visual_timing",
+  "beats": [
+    {
+      "id": "question",
+      "narration": "Move the measuring cube, not a parcel.",
+      "requires": [
+        "vector-field",
+        "signed-face-flux",
+        "volume-normalization"
+      ],
+      "teaches": [],
+      "visual": "Move the measuring cube, not a parcel.",
+      "objects": [
+        "stationary-field",
+        "centered-query-cube",
+        "six-face-components",
+        "attached-balances",
+        "retained-results"
+      ],
+      "dimension": "3d",
+      "duration": 2,
+      "cues": [
+        {
+          "phrase": "Move the measuring cube, not a parcel.",
+          "action": "Move the measuring cube, not a parcel.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0
+    },
+    {
+      "id": "y-pair",
+      "narration": "The y face pair contributes one per unit volume.",
+      "requires": [
+        "vector-field",
+        "signed-face-flux",
+        "volume-normalization"
+      ],
+      "teaches": [],
+      "visual": "The y face pair contributes one per unit volume.",
+      "objects": [
+        "stationary-field",
+        "centered-query-cube",
+        "six-face-components",
+        "attached-balances",
+        "retained-results"
+      ],
+      "dimension": "3d",
+      "duration": 3,
+      "cues": [
+        {
+          "phrase": "The y face pair contributes one per unit volume.",
+          "action": "The y face pair contributes one per unit volume.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0
+    },
+    {
+      "id": "z-pair",
+      "narration": "The z face pair also contributes one per unit volume.",
+      "requires": [
+        "vector-field",
+        "signed-face-flux",
+        "volume-normalization"
+      ],
+      "teaches": [],
+      "visual": "The z face pair also contributes one per unit volume.",
+      "objects": [
+        "stationary-field",
+        "centered-query-cube",
+        "six-face-components",
+        "attached-balances",
+        "retained-results"
+      ],
+      "dimension": "3d",
+      "duration": 3,
+      "cues": [
+        {
+          "phrase": "The z face pair also contributes one per unit volume.",
+          "action": "The z face pair also contributes one per unit volume.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0
+    },
+    {
+      "id": "negative",
+      "narration": "More enters than leaves on x; total divergence is negative two.",
+      "requires": [
+        "vector-field",
+        "signed-face-flux",
+        "volume-normalization"
+      ],
+      "teaches": [],
+      "visual": "More enters than leaves on x; total divergence is negative two.",
+      "objects": [
+        "stationary-field",
+        "centered-query-cube",
+        "six-face-components",
+        "attached-balances",
+        "retained-results"
+      ],
+      "dimension": "3d",
+      "duration": 3,
+      "cues": [
+        {
+          "phrase": "More enters than leaves on x; total divergence is negative two.",
+          "action": "More enters than leaves on x; total divergence is negative two.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0
+    },
+    {
+      "id": "move-zero",
+      "narration": "Move the query while recomputing the field.",
+      "requires": [
+        "vector-field",
+        "signed-face-flux",
+        "volume-normalization"
+      ],
+      "teaches": [],
+      "visual": "Move the query while recomputing the field.",
+      "objects": [
+        "stationary-field",
+        "centered-query-cube",
+        "six-face-components",
+        "attached-balances",
+        "retained-results"
+      ],
+      "dimension": "3d",
+      "duration": 3,
+      "cues": [
+        {
+          "phrase": "Move the query while recomputing the field.",
+          "action": "Move the query while recomputing the field.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0
+    },
+    {
+      "id": "zero",
+      "narration": "Zero net flux is a cancellation, not an absent field.",
+      "requires": [
+        "vector-field",
+        "signed-face-flux",
+        "volume-normalization"
+      ],
+      "teaches": [],
+      "visual": "Zero net flux is a cancellation, not an absent field.",
+      "objects": [
+        "stationary-field",
+        "centered-query-cube",
+        "six-face-components",
+        "attached-balances",
+        "retained-results"
+      ],
+      "dimension": "3d",
+      "duration": 3,
+      "cues": [
+        {
+          "phrase": "Zero net flux is a cancellation, not an absent field.",
+          "action": "Zero net flux is a cancellation, not an absent field.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0
+    },
+    {
+      "id": "move-positive",
+      "narration": "Query farther right in the same stationary field.",
+      "requires": [
+        "vector-field",
+        "signed-face-flux",
+        "volume-normalization"
+      ],
+      "teaches": [],
+      "visual": "Query farther right in the same stationary field.",
+      "objects": [
+        "stationary-field",
+        "centered-query-cube",
+        "six-face-components",
+        "attached-balances",
+        "retained-results"
+      ],
+      "dimension": "3d",
+      "duration": 4,
+      "cues": [
+        {
+          "phrase": "Query farther right in the same stationary field.",
+          "action": "Query farther right in the same stationary field.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0
+    },
+    {
+      "id": "positive",
+      "narration": "The total is four; retain all three local answers.",
+      "requires": [
+        "vector-field",
+        "signed-face-flux",
+        "volume-normalization"
+      ],
+      "teaches": [
+        "local-query"
+      ],
+      "visual": "The total is four; retain all three local answers.",
+      "objects": [
+        "stationary-field",
+        "centered-query-cube",
+        "six-face-components",
+        "attached-balances",
+        "retained-results"
+      ],
+      "dimension": "3d",
+      "duration": 5,
+      "cues": [
+        {
+          "phrase": "The total is four; retain all three local answers.",
+          "action": "The total is four; retain all three local answers.",
+          "fraction": 0
+        }
+      ],
+      "pause_after": 0
+    }
+  ]
+}

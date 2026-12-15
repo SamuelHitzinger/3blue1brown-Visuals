@@ -1,0 +1,62 @@
+{
+  "topic": "translation-frame",
+  "candidate": "proof",
+  "source": "proof.js",
+  "sourceSha256": "9e10322f2843964908895f6b75e212bcaa74665c23daecaf0e7de3a3a89b3b71",
+  "source_sha256": "9e10322f2843964908895f6b75e212bcaa74665c23daecaf0e7de3a3a89b3b71",
+  "duration": 8,
+  "skillVersion": "v5",
+  "status": "awaiting live review",
+  "setup": [
+    0,
+    0.7,
+    1.5
+  ],
+  "hardestInterior": [
+    2.2,
+    2.89,
+    2.9,
+    3.4,
+    5
+  ],
+  "result": [
+    5.8,
+    8
+  ],
+  "closestGlyphStrokeApproach": {
+    "time": 0.18333333333333332,
+    "label": "codon-2-0",
+    "stroke": "pair-gly-0",
+    "distance": 7.07470703125
+  },
+  "visibleRelations": [
+    "GGU/CCU and AAA/UUU antiparallel three-position pairing persists during translation",
+    "chain identity and donor attachment while acceptor arm bends",
+    "old attachment vanishes exactly as new peptide bond appears; incoming amino-acid linkage remains",
+    "mRNA and both tRNAs move exactly190px, unchanged ribosome exposes UCU at A"
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "controls": {
+    "navigation": [
+      0,
+      44
+    ],
+    "transport": [
+      640,
+      720
+    ]
+  },
+  "internalGlyphLayers": "Every live LaTeX object checked at120Hz: single immutable layer; no text/formula morph.",
+  "request": "Actual native browser JPGs of setup, interior transfer, attachment change, interior translocation and result; author must view every supplied image.",
+  "url": "http://127.0.0.1:5175/?topic=translation-frame&mode=proof",
+  "independentReviewer": "/root"
+}

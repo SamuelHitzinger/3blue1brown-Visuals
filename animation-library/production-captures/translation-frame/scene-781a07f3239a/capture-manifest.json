@@ -1,0 +1,308 @@
+{
+  "topic": "translation-frame",
+  "sourceSha256": "781a07f3239a4620e638461dce91130906403821bccb3d56c5327e99d4ca16cc",
+  "operator": "/root",
+  "modality": "Fresh native captures; not inspection or acceptance.",
+  "captures": [
+    {
+      "requestedTime": 0,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/0.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 0, ID: scrubber\n\t\t\t\t\t18 text 0:00 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 0, ID: scrubber",
+      "sha256": "3507deae33ac68080be17c9c375609c7c804f41a181ca4e3f11ef1cd357a1833",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 0.0
+    },
+    {
+      "requestedTime": 3.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/3.500-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 3.5, ID: scrubber\n\t\t\t\t\t18 text 0:03 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 3.5, ID: scrubber",
+      "sha256": "55ade4db2e31c6634de6480dc357917c683e015e36fadf640b2eb565c6d73182",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 3.5
+    },
+    {
+      "requestedTime": 7,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/7.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 7, ID: scrubber\n\t\t\t\t\t18 text 0:07 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 7, ID: scrubber",
+      "sha256": "e09aec1e66d77ca21a34fd817abc681d4ed176a21432dd3cc1dd853f6ed6b33e",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 7.0
+    },
+    {
+      "requestedTime": 12.6,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/12.600-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 12.600000381469727, Details: 12.6, ID: scrubber\n\t\t\t\t\t18 text 0:12 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 12.600000381469727, Details: 12.6, ID: scrubber",
+      "sha256": "e50811a02615e3c12ba886190dd21b1dd52a73e2a80a95c4053ec48b3c3a4656",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 12.600000381469727
+    },
+    {
+      "requestedTime": 19.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/19.500-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 19.5, ID: scrubber\n\t\t\t\t\t18 text 0:19 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 19.5, ID: scrubber",
+      "sha256": "1c7970fba16f53e8226d6dcb1f802c2d2f5d1cf9e11769043de84be10a0655f1",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 19.5
+    },
+    {
+      "requestedTime": 21.6,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/21.600-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 21.600000381469727, Details: 21.6, ID: scrubber\n\t\t\t\t\t18 text 0:21 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 21.600000381469727, Details: 21.6, ID: scrubber",
+      "sha256": "ad098d88b0a6c7c5361f77c51426493247016116cfc2d0253ea0d80b46dc504c",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 21.600000381469727
+    },
+    {
+      "requestedTime": 25.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/25.500-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 25.5, ID: scrubber\n\t\t\t\t\t18 text 0:25 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 25.5, ID: scrubber",
+      "sha256": "a0eaf7b9bbaf62926e55c063b22aff020ee4606a4a695583843f77193432d3ce",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 25.5
+    },
+    {
+      "requestedTime": 26.99,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/26.990-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 26.989999771118164, Details: 26.99, ID: scrubber\n\t\t\t\t\t18 text 0:26 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 26.989999771118164, Details: 26.99, ID: scrubber",
+      "sha256": "e354cc053f13dc2a24da3864b7c6d154254ec4265f47c8f757a8d2fd955cd285",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 26.989999771118164
+    },
+    {
+      "requestedTime": 27,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/27.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 27, ID: scrubber\n\t\t\t\t\t18 text 0:27 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 27, ID: scrubber",
+      "sha256": "9e53ebb565d65a26e976965dfa638cf5cfa2524e9dbcb2cfb88552d5035aeed0",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 27.0
+    },
+    {
+      "requestedTime": 28,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/28.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 28, ID: scrubber\n\t\t\t\t\t18 text 0:28 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 28, ID: scrubber",
+      "sha256": "aeb99d49fa96bdc6af05a808d0be2014cd0f5166e22c7f625d7d0f4484d010de",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 28.0
+    },
+    {
+      "requestedTime": 34,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/34.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 34, ID: scrubber\n\t\t\t\t\t18 text 0:34 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 34, ID: scrubber",
+      "sha256": "df3c96cd9247213f976b6c257a9158c0d1244a8acc0dc7158fd177ebdb4da8a9",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 34.0
+    },
+    {
+      "requestedTime": 36,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/36.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 36, ID: scrubber\n\t\t\t\t\t18 text 0:36 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 36, ID: scrubber",
+      "sha256": "77db474091fa231bed4f4699806500789d096de6c538da27e40f8bf78f14131c",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 36.0
+    },
+    {
+      "requestedTime": 39.4,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/39.400-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 39.400001525878906, Details: 39.4, ID: scrubber\n\t\t\t\t\t18 text 0:39 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 39.400001525878906, Details: 39.4, ID: scrubber",
+      "sha256": "b90d84b1a0b31908fceea2ec3afb7c4e870f85f1bcd54c7b178e720e9fff2102",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 39.400001525878906
+    },
+    {
+      "requestedTime": 45.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/45.500-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 45.5, ID: scrubber\n\t\t\t\t\t18 text 0:45 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 45.5, ID: scrubber",
+      "sha256": "2589e77211a1eb18eb32985ce796ef3ee1e0803681901d344e78c2d6b67b88a3",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 45.5
+    },
+    {
+      "requestedTime": 47.6,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/47.600-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 47.599998474121094, Details: 47.6, ID: scrubber\n\t\t\t\t\t18 text 0:47 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 47.599998474121094, Details: 47.6, ID: scrubber",
+      "sha256": "fa17e37cf4ebeb697e18cce8a1cb80d43d04b27fdbb5b3e103be1ec0bba7f030",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 47.599998474121094
+    },
+    {
+      "requestedTime": 51.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/51.500-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 51.5, ID: scrubber\n\t\t\t\t\t18 text 0:51 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 51.5, ID: scrubber",
+      "sha256": "1fe7206b60b8b5619c8e94caa664ba52581c1e8ba5e04d79180e52f81ebe90cb",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 51.5
+    },
+    {
+      "requestedTime": 52.99,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/52.990-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 52.9900016784668, Details: 52.99, ID: scrubber\n\t\t\t\t\t18 text 0:52 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 52.9900016784668, Details: 52.99, ID: scrubber",
+      "sha256": "50acefe98fb25aae6edf23e8301624dd61788cbaafe6626da2cb04e730b4220e",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 52.9900016784668
+    },
+    {
+      "requestedTime": 53,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/53.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 53, ID: scrubber\n\t\t\t\t\t18 text 0:53 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 53, ID: scrubber",
+      "sha256": "31b1a45ae82e0dc6f1b2a864bd33a2be0e26836ac1499a16111becdddddc10ac",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 53.0
+    },
+    {
+      "requestedTime": 54,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/54.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 54, ID: scrubber\n\t\t\t\t\t18 text 0:54 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 54, ID: scrubber",
+      "sha256": "11a222bb870ce60f37021ba4b3746b031abb263efddba12c53c7affffa79e45f",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 54.0
+    },
+    {
+      "requestedTime": 60,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/60.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 60, ID: scrubber\n\t\t\t\t\t18 text 1:00 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 60, ID: scrubber",
+      "sha256": "c6f646c2141f52b13bd8384c5bea732e3e010a78750a832390660c96ee509bf0",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 60.0
+    },
+    {
+      "requestedTime": 62,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/62.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 62, ID: scrubber\n\t\t\t\t\t18 text 1:02 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 62, ID: scrubber",
+      "sha256": "d8e2ec3876aa7799fc160b2073d3e0da0af068f6ba6788f7bcaa24248c976d64",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 62.0
+    },
+    {
+      "requestedTime": 70,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/70.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 70, ID: scrubber\n\t\t\t\t\t18 text 1:10 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 70, ID: scrubber",
+      "sha256": "2f43c9ec20d8633616fc8f799c8c8b322c7a1ad70bbcc9088ee28b77cba6de08",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 70.0
+    },
+    {
+      "requestedTime": 25.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/25.500-1530x1039.jpg",
+      "ax": "Browser tab: 4, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame&t=25.5\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&t=25.5\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&t=25.5&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 25.5, ID: scrubber\n\t\t\t\t\t15 text 0:25 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 25.5, ID: scrubber",
+      "sha256": "fd633e9d1d17f82fb85fcc36c3cece6f97c9586868a0bbfe3dde75dff97b3d57",
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 25.5
+    },
+    {
+      "requestedTime": 51.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/51.500-1530x1039.jpg",
+      "ax": "Browser tab: 4, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame&t=25.5\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&t=25.5\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&t=25.5&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 51.5, ID: scrubber\n\t\t\t\t\t18 text 0:51 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 51.5, ID: scrubber",
+      "sha256": "5512e646c810b22b5f76a977817c12267326fa054f55ceba424fa1b9f7d5cd29",
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 51.5
+    },
+    {
+      "requestedTime": 70,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/scene-781a07f3239a/70.000-1530x1039.jpg",
+      "ax": "Browser tab: 4, Title: \"One codon advances a growing chain \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame&t=25.5\".\n1 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&t=25.5\n\t2 container One codon advances a growing chain animation player\n\t\t3 AXWebArea One codon advances a growing chain \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&t=25.5&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One codon advances a growing chain\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 70, ID: scrubber\n\t\t\t\t\t18 text 1:10 / 1:10\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 70, ID: scrubber",
+      "sha256": "e2250f6029e374e13d34895658b88a8d13ad380294e3503dd9e23a2ce9cf5ced",
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 70.0
+    }
+  ]
+}

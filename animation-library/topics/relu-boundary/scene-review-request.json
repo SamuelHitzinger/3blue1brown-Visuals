@@ -1,0 +1,124 @@
+{
+  "source": "scene.js",
+  "source_sha256": "7bcd0bb2fed763d0c14b4d47b3f04e08512c618a94ce27eb0526f6b66b8fe0a8",
+  "duration": 74.99999999999912,
+  "status": "awaiting live review",
+  "setup": [
+    0,
+    4
+  ],
+  "hardestInterior": [
+    6,
+    12,
+    17,
+    20.75,
+    22.5,
+    28.5,
+    41.7,
+    47.7,
+    63
+  ],
+  "transitions": [
+    31,
+    39.6,
+    52.6,
+    58,
+    67.9
+  ],
+  "signedResults": [
+    43.2,
+    49.2,
+    58.5,
+    64.5
+  ],
+  "result": [
+    36,
+    71.3,
+    75
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "closestApproaches": [
+    {
+      "label": "halve-operation",
+      "stroke": "weighted-copy",
+      "time": 16,
+      "clearance": 0.12524000000000005,
+      "pixels": 11.271600000000005
+    },
+    {
+      "label": "tick-label--2",
+      "stroke": "tick-x--2",
+      "time": 0.08333333333333333,
+      "clearance": 0.14672000000000018,
+      "pixels": 13.204800000000017
+    },
+    {
+      "label": "tick-label--1",
+      "stroke": "tick-x--1",
+      "time": 0.08333333333333333,
+      "clearance": 0.14672000000000018,
+      "pixels": 13.204800000000017
+    },
+    {
+      "label": "tick-label-1",
+      "stroke": "tick-x-1",
+      "time": 0.08333333333333333,
+      "clearance": 0.1557400000000002,
+      "pixels": 14.016600000000018
+    },
+    {
+      "label": "tick-label-2",
+      "stroke": "tick-x-2",
+      "time": 0.08333333333333333,
+      "clearance": 0.1557400000000002,
+      "pixels": 14.016600000000018
+    },
+    {
+      "label": "feature-origin",
+      "stroke": "feature-y-axis",
+      "time": 0.08333333333333333,
+      "clearance": 0.16369999999999996,
+      "pixels": 14.732999999999997
+    },
+    {
+      "label": "activation-zero",
+      "stroke": "activation-tick-0",
+      "time": 0.1,
+      "clearance": 0.17780000000000062,
+      "pixels": 16.002000000000056
+    },
+    {
+      "label": "activation-two",
+      "stroke": "activation-tick-2",
+      "time": 0.1,
+      "clearance": 0.1802200000000005,
+      "pixels": 16.219800000000046
+    }
+  ],
+  "coVisibleOwnership": "Halving label exits by19.5 before boundary equation22–23. Score and retained a definition remain complete. Test point/residual/numerical expression enter and exit together. Rawy/linear-y annotation shown only in positive-x experiment; fully exited before x relocation. No formula glyph morphs.",
+  "visibleRelations": [
+    "negative input zeroactivation and horizontal baseline",
+    "retained activation halves as copy and transfers unchanged",
+    "baseline attachment at same selectedx",
+    "weighted ordinate earns slope and continuous hinge",
+    "fixedx2 branch retainsa2 while rawy changes linearly and signed residual evaluates original score",
+    "negativebranch a0 yields signed tests aboutbaseline.5"
+  ],
+  "controls": "navigation y0–44, transport y640–720; all explanation inside; canonical stage uniformly fit to tall host",
+  "request": "Central native JPEG images and exact source/time receipts with controls visible. Prioritize all four signed holds, zero-score crossing47.7 and negative-test crossing63, transfer interior and canonical/tall endpoints. Author personally views every supplied full-scene image before independent gate.",
+  "topic": "relu-boundary",
+  "candidate": "scene",
+  "skillVersion": "v7",
+  "sourceSha256": "7bcd0bb2fed763d0c14b4d47b3f04e08512c618a94ce27eb0526f6b66b8fe0a8",
+  "url": "http://127.0.0.1:5175/?topic=relu-boundary",
+  "independentReviewer": "/root"
+}

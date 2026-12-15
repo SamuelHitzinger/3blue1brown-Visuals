@@ -1,0 +1,52 @@
+{
+  "topic": "merge-invariant",
+  "candidate": "scene",
+  "sourceSha256": "53e2a56058cf765ee2f6833afcf936d2a30998eef305e9e1bddc5cc3732c15f3",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\merge-invariant\\candidates\\scene-53e2a56058cf.js",
+  "skillVersion": "v2",
+  "skillHashes": {
+    "ani1": "5ad3ac94e72239b767bd887bccc8d36576aa0ca4a0af365c93cac3c7e0f3a7a2",
+    "orch1": "d987d5d985034023f18bfffa4c8ba3b917f8798f941057975c756ff3450c5cfb"
+  },
+  "nativeDuration": 74,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 39,
+      "stateSha256": "ad20bddcd3f52718489fc1627ce8c96fed3102808a8b29c2019457502c21de1d"
+    },
+    {
+      "time": 0.25,
+      "objects": 39,
+      "stateSha256": "ad20bddcd3f52718489fc1627ce8c96fed3102808a8b29c2019457502c21de1d"
+    },
+    {
+      "time": 18.5,
+      "objects": 58,
+      "stateSha256": "47e4c23a0410cd9868edfe2ab56976e13bab47e331c15b04521ea83754ac27cd"
+    },
+    {
+      "time": 37,
+      "objects": 64,
+      "stateSha256": "b34fa23265c25d5ad0c092ade96b14e17092859d4a9bc985521b3899d7aca98b"
+    },
+    {
+      "time": 55.5,
+      "objects": 60,
+      "stateSha256": "813b79b085c9c982ce9ea22c7bec94b94540d802d4f9246f69b05e05fd308a06"
+    },
+    {
+      "time": 74,
+      "objects": 65,
+      "stateSha256": "d12ed37ed577502f46ceabefbdb5ed8b0a6b04cadb68a8622ddbb86d4d05f0d3"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "topic": "angular-momentum-radius",
+  "source": "https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum",
+  "sourceEvidence": "Direct publisher text read: total angular momentum conserved under zero net external torque; inward work can raise rotational kinetic energy.",
+  "independentDerivation": {
+    "assumptions": "Two equal point masses m at opposite radius r on massless guides; zero net external torque about fixed axis.",
+    "inertia": "I=2mr^2",
+    "angularSpeed": "omega=L/(2mr^2)",
+    "eachTangentialMomentum": "p_t=mr*omega=L/(2r)",
+    "eachProduct": "r*p_t=L/2",
+    "tangentialEnergy": "K_t=L^2/(4mr^2); radial kinetic energy separate during contraction.",
+    "phase": "theta(t)-theta(t0)=integral omega(s) ds, not omega(t)*(t-t0) for changing omega.",
+    "linearRadiusExample": "If r(t)=r0-v*t, v>0, theta(t)-theta(0)=L/(2*m*v)*(1/r(t)-1/r0). This is an independent example, not a prescription for scene timing.",
+    "halfRadiusRatios": {
+      "radius": 0.5,
+      "tangentialMomentum": 2,
+      "tangentialSpeed": 2,
+      "angularSpeed": 4,
+      "tangentialEnergy": 4
+    }
+  },
+  "reviewChecks": [
+    "Check actual native mass/vector geometry and phase against author-selected radius law.",
+    "Radius vector and tangential momentum are perpendicular; radial velocity does not contribute to r cross p.",
+    "Equal-time marks use equal physical elapsed intervals; inspection holds are marked.",
+    "Product-area diagram must instantiate lengths, not only numeric readout."
+  ],
+  "limits": "General oracle; no new candidate has yet been inspected."
+}

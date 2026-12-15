@@ -1,0 +1,16 @@
+{
+  "title": "RS versus SR",
+  "visual_iteration_only": true,
+  "duration": 38,
+  "beats": [
+    {
+      "id": "scene",
+      "start": 0,
+      "duration": 38,
+      "end": 38,
+      "narration": "(visual only)",
+      "visual": "v fades out. The left geometry area splits into two smaller planes side by side, each with its own grid, e1 and e2 starting from the original position. The left plane is labelled SR in teal and the right plane RS in purple. Both run at the same time. On the left, R rotates and then S shears. On the right, S shears and then R rotates. Each step pulses the matching blue or gold letter. At the end, e1 is at (1,1) on the left but at (0,1) on the right, and e2 is at (-1,0) on the left but at (-1,1) on the right. Small coordinate labels mark these positions. The left grid takes a teal tint and the right a purple tint. A purple copy of the right grid then slides over the left plane to overlay the teal one, which makes the mismatch obvious. The overlay is then removed. In the panel, the column rule fills in RS: R\u00b7(1,0) = (0,1) drops into column 1 in green and R\u00b7(1,1) = (-1,1) drops into column 2 in red, giving RS = [[0,-1],[1,1]]. Then 'SR \u2260 RS' appears and the helper products are cleared.",
+      "cues": []
+    }
+  ]
+}

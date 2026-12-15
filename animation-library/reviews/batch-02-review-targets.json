@@ -1,0 +1,30 @@
+{
+  "batch": 2,
+  "skillVersion": "v1",
+  "reviewer": "/root",
+  "evaluationPurpose": "Forward observations on new disciplines after batch-1 repairs and skill edits, not a controlled causal comparison.",
+  "sharedChecks": [
+    "Actual native browser player, source hash bound to immutable candidate, no MP4.",
+    "Inspect proof setup, interior closest approaches, endpoint and reading hold before expansion.",
+    "Check occupied glyph bounds against geometry, other labels and live controls, including moving leaders.",
+    "Track persistent objects and semantic colors through the operation that earns the stated relationship.",
+    "Separate reasoning, readability, reference style and technical delivery verdicts; record modality and coverage gaps.",
+    "Record first-candidate defects separately from final repaired quality; count corrective cycles without counting infrastructure retries."
+  ],
+  "topics": {
+    "sn2-inversion": {
+      "reasoning": ["Genuine 3D tetrahedral geometry and persistent retained groups", "Entering and leaving bonds exchange in one concerted pathway", "Opposite relative configuration shown geometrically, with original orientation retained for comparison", "Partial bonds identify a transition state rather than a stable five-bond intermediate", "Atom/group trajectories distinguished from any electron-flow arrows; no automatic R-to-S claim without priority analysis"],
+      "newVisualRisks": ["Depth occlusion of bonds and group labels", "Camera movement mistaken for chemical inversion", "Group symbols rendered as fictitious literal atoms"],
+      "primaryTerminology": ["https://goldbook.iupac.org/terms/view/W06653", "https://goldbook.iupac.org/terms/view/08191"]
+    },
+    "wave-superposition": {
+      "reasoning": ["Resultant equals component displacement sum throughout sampled motion", "Selected material point retains fixed horizontal position", "Component arrows explain local addition before generalizing to full curve", "Packets continue after transient cancellation", "If zero displacement versus motion is discussed, velocity follows the actual analytic time derivative rather than an unsupported energy claim"],
+      "newVisualRisks": ["Component, resultant and reference traces become indistinguishable at crossing", "Zero-length arrows produce label piles", "Selected point accidentally tracks packet instead of material coordinate"]
+    },
+    "bayes-evidence": {
+      "reasoning": ["Model population 100 with10 defective and90 sound", "Sensitivity80percent selects8 of10; false-positive rate10percent selects9 of90", "Positive set preserves17 unit identities and original classes", "Posterior8/17 differs visibly from sensitivity8/10 and prior10/100", "Illustrative expected counts are not described as guaranteed measured sample results"],
+      "newVisualRisks": ["Selection movement loses unit identities", "Class colors repurposed for test status", "Denominator formula appears detached from selected set"]
+    }
+  },
+  "checkpoint": "After all three complete lessons are reviewed, compare observed failures with v0 and revise copied skills only where evidence supports a generalizable change. Preserve original skill downloads and all reviewed candidates."
+}

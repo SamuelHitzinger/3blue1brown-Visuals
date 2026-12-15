@@ -1,0 +1,460 @@
+{
+  "source_sha256": "fc86249dd15810b0224d223a4c6faca0c87f9b9b30d8c17634148c2c8e7ef120",
+  "duration": 7.999999999999989,
+  "status": "Native subject checks only; visually uninspected",
+  "independentDerivation": {
+    "method": "partition equal parent mass, weight by chosen allele model, normalize total",
+    "input": {
+      "A": 4,
+      "a": 8,
+      "parentUnitMass": 1,
+      "weights": {
+        "A": 2,
+        "a": 1
+      }
+    },
+    "expectedMass": {
+      "A": 8,
+      "a": 8
+    },
+    "total": 16,
+    "pInitial": 0.3333333333333333,
+    "pNext": 0.5,
+    "equalWeightControl": 0.3333333333333333
+  },
+  "samples": 961,
+  "relations": {
+    "familyMetrics": [
+      {
+        "parent": "A1",
+        "inheritedAllele": "A",
+        "expectedWeight": 2,
+        "executedUnits": [
+          "unit-A1-1",
+          "unit-A1-2"
+        ]
+      },
+      {
+        "parent": "A2",
+        "inheritedAllele": "A",
+        "expectedWeight": 2,
+        "executedUnits": [
+          "unit-A2-1",
+          "unit-A2-2"
+        ]
+      },
+      {
+        "parent": "A3",
+        "inheritedAllele": "A",
+        "expectedWeight": 2,
+        "executedUnits": [
+          "unit-A3-1",
+          "unit-A3-2"
+        ]
+      },
+      {
+        "parent": "A4",
+        "inheritedAllele": "A",
+        "expectedWeight": 2,
+        "executedUnits": [
+          "unit-A4-1",
+          "unit-A4-2"
+        ]
+      },
+      {
+        "parent": "a1",
+        "inheritedAllele": "a",
+        "expectedWeight": 1,
+        "executedUnits": [
+          "unit-a1-1"
+        ]
+      },
+      {
+        "parent": "a2",
+        "inheritedAllele": "a",
+        "expectedWeight": 1,
+        "executedUnits": [
+          "unit-a2-1"
+        ]
+      },
+      {
+        "parent": "a3",
+        "inheritedAllele": "a",
+        "expectedWeight": 1,
+        "executedUnits": [
+          "unit-a3-1"
+        ]
+      },
+      {
+        "parent": "a4",
+        "inheritedAllele": "a",
+        "expectedWeight": 1,
+        "executedUnits": [
+          "unit-a4-1"
+        ]
+      },
+      {
+        "parent": "a5",
+        "inheritedAllele": "a",
+        "expectedWeight": 1,
+        "executedUnits": [
+          "unit-a5-1"
+        ]
+      },
+      {
+        "parent": "a6",
+        "inheritedAllele": "a",
+        "expectedWeight": 1,
+        "executedUnits": [
+          "unit-a6-1"
+        ]
+      },
+      {
+        "parent": "a7",
+        "inheritedAllele": "a",
+        "expectedWeight": 1,
+        "executedUnits": [
+          "unit-a7-1"
+        ]
+      },
+      {
+        "parent": "a8",
+        "inheritedAllele": "a",
+        "expectedWeight": 1,
+        "executedUnits": [
+          "unit-a8-1"
+        ]
+      }
+    ],
+    "maxEndpointError": 1.1102230246251565e-16,
+    "completeDenominatorUnits": [
+      "unit-A1-1",
+      "unit-A1-2",
+      "unit-A2-1",
+      "unit-A2-2",
+      "unit-A3-1",
+      "unit-A3-2",
+      "unit-A4-1",
+      "unit-A4-2",
+      "unit-a1-1",
+      "unit-a2-1",
+      "unit-a3-1",
+      "unit-a4-1",
+      "unit-a5-1",
+      "unit-a6-1",
+      "unit-a7-1",
+      "unit-a8-1"
+    ],
+    "uniformFinalUnitSpacing": 0.72,
+    "minUnitEdgeGap": 0.0032019437036898135,
+    "minParentGlyphEnclosureClearance": 0.07082500972260591
+  },
+  "exactCompiledText": {
+    "model": "\\text{Haploid, asexual; no mutation or migration}",
+    "initial-frequency": "p=\\frac{4}{4+8}=\\frac13",
+    "A-weight": "w_A=2",
+    "a-weight": "w_a=1",
+    "weight-context": "\\text{model weights}",
+    "unit-meaning": "\\text{Weighted expected contribution units}",
+    "A-contribution": "4\\cdot2=8",
+    "a-contribution": "8\\cdot1=8",
+    "normalized-frequency": "p'=\\frac{8}{8+8}=\\frac12"
+  },
+  "labelGroupingChecks": [
+    {
+      "label": "parent-label-A1",
+      "intended": "parent-A1",
+      "ownDistance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-A2",
+      "intended": "parent-A2",
+      "ownDistance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-A3",
+      "intended": "parent-A3",
+      "ownDistance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-A4",
+      "intended": "parent-A4",
+      "ownDistance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-a1",
+      "intended": "parent-a1",
+      "ownDistance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-a2",
+      "intended": "parent-a2",
+      "ownDistance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-a3",
+      "intended": "parent-a3",
+      "ownDistance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-a4",
+      "intended": "parent-a4",
+      "ownDistance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-a5",
+      "intended": "parent-a5",
+      "ownDistance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-a6",
+      "intended": "parent-a6",
+      "ownDistance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-a7",
+      "intended": "parent-a7",
+      "ownDistance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "parent-label-a8",
+      "intended": "parent-a8",
+      "ownDistance": 0,
+      "nearestCompetingParent": 1
+    },
+    {
+      "label": "A-weight",
+      "relation": "centered over own allele parent group",
+      "span": [
+        -5.5,
+        -2.5
+      ]
+    },
+    {
+      "label": "a-weight",
+      "relation": "centered over own allele parent group",
+      "span": [
+        -1.5,
+        5.5
+      ]
+    }
+  ],
+  "labelStrokeCollisions": [],
+  "labelLabelOverlaps": [],
+  "controlOverlaps": [
+    {
+      "time": 8,
+      "id": "normalized-frequency",
+      "bounds": [
+        -1.31868,
+        -3.29035,
+        1.25985,
+        -2.5096499999999997
+      ]
+    }
+  ],
+  "endpointGlyphBounds": [
+    {
+      "id": "model",
+      "world": [
+        -2.318625,
+        3.0675000000000003,
+        2.321375,
+        3.2925
+      ]
+    },
+    {
+      "id": "initial-frequency",
+      "world": [
+        -1.2331079999999999,
+        2.20822,
+        1.1758680000000001,
+        2.97178
+      ]
+    },
+    {
+      "id": "A-weight",
+      "world": [
+        -4.5149485,
+        1.8249145,
+        -3.4949515,
+        2.0950855
+      ]
+    },
+    {
+      "id": "a-weight",
+      "world": [
+        1.510841,
+        1.8241984,
+        2.471999,
+        2.0958115
+      ]
+    },
+    {
+      "id": "weight-context",
+      "world": [
+        -6.7294,
+        1.88,
+        -5.5126,
+        2.06
+      ]
+    },
+    {
+      "id": "unit-meaning",
+      "world": [
+        -2.197935,
+        -2.4715000000000003,
+        2.1933450000000003,
+        -2.2285
+      ]
+    },
+    {
+      "id": "parent-label-A1",
+      "world": [
+        -5.656324,
+        1.12876,
+        -5.36235508,
+        1.37124
+      ]
+    },
+    {
+      "id": "parent-label-A2",
+      "world": [
+        -4.656324,
+        1.12876,
+        -4.35799996,
+        1.37124
+      ]
+    },
+    {
+      "id": "parent-label-A3",
+      "world": [
+        -3.656324,
+        1.12658888,
+        -3.35641628,
+        1.373424
+      ]
+    },
+    {
+      "id": "parent-label-A4",
+      "world": [
+        -2.656324,
+        1.12876,
+        -2.35364484,
+        1.37124
+      ]
+    },
+    {
+      "id": "parent-label-a1",
+      "world": [
+        -1.625944,
+        1.16726,
+        -1.39329508,
+        1.33274
+      ]
+    },
+    {
+      "id": "parent-label-a2",
+      "world": [
+        -0.6259440000000001,
+        1.16726,
+        -0.38893996,
+        1.33274
+      ]
+    },
+    {
+      "id": "parent-label-a3",
+      "world": [
+        0.37405599999999994,
+        1.1650888799999999,
+        0.61264372,
+        1.334924
+      ]
+    },
+    {
+      "id": "parent-label-a4",
+      "world": [
+        1.374056,
+        1.16726,
+        1.61541516,
+        1.33274
+      ]
+    },
+    {
+      "id": "parent-label-a5",
+      "world": [
+        2.374056,
+        1.1650888799999999,
+        2.61106004,
+        1.334924
+      ]
+    },
+    {
+      "id": "parent-label-a6",
+      "world": [
+        3.374056,
+        1.1650888799999999,
+        3.61244576,
+        1.334924
+      ]
+    },
+    {
+      "id": "parent-label-a7",
+      "world": [
+        4.374056,
+        1.1650888799999999,
+        4.6181866,
+        1.334924
+      ]
+    },
+    {
+      "id": "parent-label-a8",
+      "world": [
+        5.374056,
+        1.1650888799999999,
+        5.61264372,
+        1.334924
+      ]
+    },
+    {
+      "id": "A-contribution",
+      "world": [
+        -3.4575,
+        -1.5354349999999999,
+        -2.30745,
+        -1.304765
+      ]
+    },
+    {
+      "id": "a-contribution",
+      "world": [
+        2.30745,
+        -1.53362,
+        3.45255,
+        -1.3065799999999999
+      ]
+    },
+    {
+      "id": "normalized-frequency",
+      "world": [
+        -1.31868,
+        -3.29035,
+        1.25985,
+        -2.5096499999999997
+      ]
+    }
+  ],
+  "internalGlyphLayers": "No morph of formula or text is authored; each expression has one settled geometry. All connector morphs are geometry-only.",
+  "limits": "Native numerical geometry and glyph outlines are not visual acceptance. Source-bound browser stills and independent review pending."
+}

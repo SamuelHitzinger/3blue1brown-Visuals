@@ -1,0 +1,89 @@
+{
+  "topic": "bayes-evidence",
+  "candidate": "scene",
+  "source": "scene.js",
+  "sourceSha256": "57a6cfc3b3e221ca5a6fe6b423e928ad4327ed8289b3edddc51c5505816b5365",
+  "duration": 72,
+  "skillVersion": "v1",
+  "acceptedProofSha256": "7297661170bbdc631796e629c63a70efb89fd0deb094ca88a5893dbcff3836b2",
+  "subjectVerification": "scene-subject-verification.json",
+  "sourceCitations": "sources.md",
+  "status": "awaiting live review",
+  "criticalIntervals": [
+    [
+      4,
+      5
+    ],
+    [
+      11,
+      15
+    ],
+    [
+      23,
+      26
+    ],
+    [
+      34,
+      35
+    ],
+    [
+      38,
+      40
+    ],
+    [
+      40,
+      44
+    ],
+    [
+      44,
+      44.6
+    ],
+    [
+      53,
+      55
+    ],
+    [
+      61,
+      63
+    ],
+    [
+      63,
+      72
+    ]
+  ],
+  "suggestedSeekTimes": [
+    0,
+    5,
+    14.5,
+    20,
+    23.2,
+    23.7,
+    25.5,
+    30,
+    37,
+    39,
+    42,
+    47,
+    56,
+    64,
+    72
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "hostNote": "canonical iframe uniformly fit by shared host; author did not edit host",
+  "inspect": [
+    "Hypothetical expected-frequency interpretation and random-sample qualification at entry",
+    "Prior denominator 100 remains attached below complete source population",
+    "Eight positive defective parts make 8/10 sensitivity visible before conditioning reverses",
+    "Sensitivity annotation moves through clear upper corridor at 23–24s",
+    "Nine positive sound parts make 9/90 false-positive rate visible",
+    "All 17 selected unit identities and colors survive accepted rigid translation at 38–40s",
+    "Restricted 17-positive denominator held before probability equation",
+    "Numerator emphasis retains 17-positive denominator and restores all 17 at endpoint",
+    "Actual play/pause, backward/forward seeks, controls clearance, and settled 72-second endpoint"
+  ],
+  "url": "http://127.0.0.1:5175/?topic=bayes-evidence",
+  "independentReviewer": "/root"
+}

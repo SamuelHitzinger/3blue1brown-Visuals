@@ -1,0 +1,51 @@
+{
+  "source": "scene.js",
+  "source_sha256": "b732ab0074633943ccc2717afcdc254eccfa24f17149db6afcb3ced09e4f198e",
+  "duration": 86.20000000000007,
+  "repair": "R1 honest counted-weight arithmetic, predecessor ff3a0f1dd926",
+  "status": "source frozen; repaired native images requested; author inspection pending",
+  "setup": [
+    0.5,
+    10.5
+  ],
+  "hardestInterior": [
+    11.466666666666667,
+    57.5,
+    70.5,
+    72.8,
+    73.05,
+    75.2,
+    75.45,
+    76.8,
+    77.05,
+    78
+  ],
+  "result": [
+    80,
+    86.2
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "closestGlyphStroke": {
+    "pixels": 2.7407361884046715,
+    "time": 11.466666666666667,
+    "label": "assignment-0000-2-identity",
+    "stroke": "assignment-0000-2-particle"
+  },
+  "selectedVisibleRelations": [
+    "all four colored identities remain incident to their own glyph circles and in their actual L/R compartment",
+    "records travel as rigid scaled groups and stop above previous members of the same class",
+    "sixteen distinct native assignment IDs occur once, with every binary pattern represented",
+    "each tally belongs to an actual class member and each bracket spans exactly its members",
+    "each middle member contributes1/16 to previous subtotal before numerator update; denominator16 remains fixed and full class probability is named only after all6"
+  ],
+  "request": "Current-source native stills for previous subtotal+incoming contribution, updated subtotal, completed P(n_L=2)=6/16 without incoming term, actual16-member context and endpoint. Include tall endpoint. Author must inspect before independent full gate; predecessor images do not certify repair."
+}

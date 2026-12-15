@@ -1,0 +1,13 @@
+# DA-R0-01 / DET-FULL-R0-01 — narrow formula repair
+
+Original source: bb2077e1f227aa4486c45635538982736ba0edb50d20558d0ec7a6e4718d9410. Its original12-image author receipt and source candidate remain archived and unchanged.
+
+Discovery was convergent and independent: the author found the67.5s old/new RHS overprint from the supplied native image before receiving any defect cue; the parent independently saved the same finding before receiving the author's report. No wall-clock priority is claimed. The parent's later refinement requested retention of both equality signs and unchanged final1.50, in addition to the area glyph anchor.
+
+This repair follows that refinement. Named parts now identify area, first equality, product operand, second equality and numeric result. The additional tags do not alter the pre67 glyph contours. During67–67.5 only the product fades out; during67.5–68 only the determinant-magnitude operand fades in. The product's reserved width is retained with a phantom so area, both equalities and the final1.50 stay at exactly the same native glyph coordinates. The magnitude is placed within that reserved operand slot. At the shared boundary the operand slot is momentarily empty; there is no double exposure. Geometry, numbers, unrelated annotations and the76-second schedule are unchanged.
+
+The updated full verifier continues all native subject, incidence, text and glyph/stroke checks. verify-repair.mjs additionally compares every unaffected element and camera against the immutable r0 at120Hz, checks pre67 native area glyph contours, and samples the repaired1-second interval at1000Hz for stable mapped-part glyph anchors, operand alpha ownership and intra-expression part bounds. This addresses the original omission: whole-element bounds alone could not detect old/new overprint inside one LaTeX morph.
+
+The local formula-layout probe is author preflight, not a published corrective candidate or an additional correction cycle. Rendered success is not claimed from these checks. Fresh native PNGs are requested at67.2,67.5,67.8,68 and setup/singular/negative/endpoint context before author reinspection and the independent gate.
+
+Frozen repaired source SHA256: 8644f95649a3a7acb200f33effb2c6916116c3ff9135af8f0f8e5c7a901f723c. The complete native scene verification passed9,121 states. The r0 comparison passed9,121 states with every non-image-area element and camera exactly equal;5,952 pre67 area glyph frames have identical native contours. The repaired interval passed1,001 native samples with at most one visible operand, both equality signs/result at identical anchors, and no inter-part overlap. Duration remains76 seconds. These are native-state/glyph results, not rendered acceptance.

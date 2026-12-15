@@ -1,0 +1,70 @@
+{
+  "source": "scene.js",
+  "source_sha256": "53e2a56058cf765ee2f6833afcf936d2a30998eef305e9e1bddc5cc3732c15f3",
+  "duration": 74,
+  "viewport": [
+    1280,
+    720
+  ],
+  "controls": {
+    "nav": [
+      0,
+      44
+    ],
+    "transport": [
+      640,
+      720
+    ]
+  },
+  "status": "current-source author inspection complete; ready for independent live gate",
+  "native_report": "scene-subject-verification.json",
+  "native_verifier": "verify-scene.mjs",
+  "executed_endpoint": "scene-endpoint.json",
+  "witness_times": {
+    "setup": 1,
+    "splitInterior": 4.5,
+    "splitTree": 7,
+    "headArgument": 16,
+    "firstFlight": 22,
+    "closestTokenPassage": 29.65,
+    "tieComparison": 36,
+    "tieFlight": 39,
+    "closestFormula": 56,
+    "exhaustion": 60,
+    "lastFlight": 63,
+    "result": 72
+  },
+  "tallViewportResult": 72,
+  "review_checks": [
+    "Original and working-token association during split",
+    "original evidence remains visible",
+    "adjacent order plus head bounds earn why only heads need comparison",
+    "p1 close approach to p2 at29.65",
+    "stable tie p2 then p5",
+    "prefix immutable throughout later emissions",
+    "append8 after right exhaustion",
+    "final all6 identities and modest split/merge join",
+    "badges clear own circles, labels clear scaffolds and visible controls"
+  ],
+  "topic": "merge-invariant",
+  "candidate": "scene",
+  "skillVersion": "v2",
+  "sourceSha256": "53e2a56058cf765ee2f6833afcf936d2a30998eef305e9e1bddc5cc3732c15f3",
+  "url": "http://127.0.0.1:5175/?topic=merge-invariant",
+  "independentReviewer": "/root",
+  "repair": {
+    "previousSource": "f245b764a8d9da74dc53528b7d65193fceb7fe16755baa6ae9b571880e2cd288",
+    "scope": "Omit k===5 connector only; all timing, ring and token geometry preserved.",
+    "affectedInterval": [
+      59,
+      62
+    ],
+    "minimumAffectedWitness": [
+      59,
+      60,
+      61.9,
+      63,
+      72
+    ]
+  }
+}

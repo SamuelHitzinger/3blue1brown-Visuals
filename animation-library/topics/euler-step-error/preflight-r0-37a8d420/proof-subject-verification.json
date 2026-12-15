@@ -1,0 +1,2558 @@
+{
+  "source_sha256": "37a8d420da9ed2270f6e4e5b6213d5b9fbb55be52a168c0dc12efddf91570996",
+  "status": "preflight requires repair",
+  "duration": 8,
+  "samples": 961,
+  "derivation": {
+    "definition": "y next = y + h*f(x,y), f(x,y)=y",
+    "initial": [
+      0,
+      1
+    ],
+    "coarse": [
+      0.5,
+      1.5
+    ],
+    "middle": [
+      0.25,
+      1.25
+    ],
+    "fine": [
+      0.5,
+      1.5625
+    ],
+    "exact": [
+      0.5,
+      1.6487212707001282
+    ],
+    "steps": {
+      "coarse": 1,
+      "fine": 2
+    },
+    "errors": {
+      "coarse": 0.1487212707001282,
+      "fine": 0.0862212707001282
+    },
+    "secondSlope": 1.25,
+    "originalExactSlopeAtQuarter": 1.2840254166877414
+  },
+  "nativeRelations": [
+    "initial and coarse segment/end preserve exact identity",
+    "both growing Euler segments keep their actual slope at their own approximate anchor",
+    "moving run/rise components meet the current moving endpoints at every sample",
+    "two equal horizontal increments share exactly the coarse total interval",
+    "exact native path vertices are exp(x)",
+    "gap caps have the actual exact/fine ordinates at x=.5"
+  ],
+  "completeMeaning": {
+    "setup": "h=.5 and rise .5×1 label complete coarse construction",
+    "motion": "Short-step h/rise labels identify target operations during draw; growing partial segments are constructions, not a false complete equality.",
+    "result": "1.5,1.5625,e^.5 are y coordinates at one x=.5; Delta>0 names residual fine error."
+  },
+  "closestGlyphStrokeApproaches": [
+    {
+      "label": "second-slope",
+      "object": "fine-end",
+      "gap": -5.5,
+      "time": 3.691666666666667
+    },
+    {
+      "label": "second-slope",
+      "object": "fine-second",
+      "gap": -2.1,
+      "time": 3.691666666666667
+    },
+    {
+      "label": "second-slope",
+      "object": "second-rise",
+      "gap": -0.75,
+      "time": 3.691666666666667
+    },
+    {
+      "label": "second-slope",
+      "object": "coarse-segment",
+      "gap": 7.019607441261449,
+      "time": 2.4833333333333334
+    },
+    {
+      "label": "x-value-0",
+      "object": "x-tick-0",
+      "gap": 12.144000000000029,
+      "time": 0.18333333333333332
+    },
+    {
+      "label": "x-value-0.25",
+      "object": "x-tick-0.25",
+      "gap": 12.144000000000029,
+      "time": 0.18333333333333332
+    },
+    {
+      "label": "x-value-0.5",
+      "object": "x-tick-0.5",
+      "gap": 12.144000000000029,
+      "time": 0.18333333333333332
+    },
+    {
+      "label": "y-name",
+      "object": "y-axis",
+      "gap": 17.62300000000001,
+      "time": 0.2
+    },
+    {
+      "label": "y-value-1.25",
+      "object": "y-tick-1.25",
+      "gap": 19.125999999999998,
+      "time": 0.18333333333333332
+    },
+    {
+      "label": "y-value-1.75",
+      "object": "y-tick-1.75",
+      "gap": 19.125999999999998,
+      "time": 0.18333333333333332
+    },
+    {
+      "label": "coarse-h",
+      "object": "coarse-run",
+      "gap": 19.624000000000002,
+      "time": 0.18333333333333332
+    },
+    {
+      "label": "coarse-h",
+      "object": "first-run",
+      "gap": 19.774,
+      "time": 2.1666666666666665
+    },
+    {
+      "label": "coarse-h",
+      "object": "first-rise",
+      "gap": 19.774,
+      "time": 2.1666666666666665
+    },
+    {
+      "label": "x-value-0",
+      "object": "interval",
+      "gap": 20.144000000000027,
+      "time": 0.19166666666666668
+    },
+    {
+      "label": "x-value-0.25",
+      "object": "interval",
+      "gap": 20.144000000000027,
+      "time": 0.19166666666666668
+    },
+    {
+      "label": "x-value-0.5",
+      "object": "interval",
+      "gap": 20.144000000000027,
+      "time": 0.19166666666666668
+    },
+    {
+      "label": "first-h",
+      "object": "coarse-run",
+      "gap": 20.15600000000004,
+      "time": 1.5416666666666667
+    },
+    {
+      "label": "first-h",
+      "object": "first-run",
+      "gap": 20.30600000000004,
+      "time": 1.85
+    },
+    {
+      "label": "first-h",
+      "object": "first-rise",
+      "gap": 20.30600000000004,
+      "time": 1.85
+    },
+    {
+      "label": "second-h",
+      "object": "second-run",
+      "gap": 21.305999999999983,
+      "time": 3.591666666666667
+    },
+    {
+      "label": "second-h",
+      "object": "second-rise",
+      "gap": 21.305999999999983,
+      "time": 3.591666666666667
+    },
+    {
+      "label": "midpoint-value",
+      "object": "midpoint-leader",
+      "gap": 21.307308992035072,
+      "time": 2.4833333333333334
+    },
+    {
+      "label": "coarse-h",
+      "object": "x-tick-0.25",
+      "gap": 21.544000000000004,
+      "time": 0.18333333333333332
+    },
+    {
+      "label": "y-value-1.5",
+      "object": "y-tick-1.5",
+      "gap": 24.875999999999998,
+      "time": 0.18333333333333332
+    },
+    {
+      "label": "y-value-1.25",
+      "object": "y-axis",
+      "gap": 25.125999999999998,
+      "time": 0.2
+    },
+    {
+      "label": "y-value-1.75",
+      "object": "y-axis",
+      "gap": 25.125999999999998,
+      "time": 0.2
+    },
+    {
+      "label": "fine-result",
+      "object": "fine-end-leader",
+      "gap": 29.525999999999975,
+      "time": 4.375
+    },
+    {
+      "label": "coarse-h",
+      "object": "interval",
+      "gap": 29.544000000000004,
+      "time": 0.19166666666666668
+    },
+    {
+      "label": "first-h",
+      "object": "interval",
+      "gap": 30.45600000000004,
+      "time": 1.5416666666666667
+    },
+    {
+      "label": "y-value-1.5",
+      "object": "y-axis",
+      "gap": 30.875999999999998,
+      "time": 0.2
+    }
+  ],
+  "labelStrokeCollisions": [
+    {
+      "label": "second-slope",
+      "object": "fine-end",
+      "gap": 0.8183135184342518,
+      "time": 3.75
+    },
+    {
+      "label": "second-slope",
+      "object": "fine-second",
+      "gap": -2.1,
+      "time": 4.725
+    },
+    {
+      "label": "second-slope",
+      "object": "second-rise",
+      "gap": 0.008374881572535742,
+      "time": 3.7333333333333334
+    }
+  ],
+  "labelLabelCollisions": [],
+  "occupiedGlyphMotionEnvelopes": {
+    "y-value-1": [
+      211.159,
+      512.341,
+      219.071,
+      527.659
+    ],
+    "y-value-1.25": [
+      196.462,
+      392.088,
+      234.274,
+      407.912
+    ],
+    "y-value-1.5": [
+      202.212,
+      272.088,
+      228.524,
+      287.912
+    ],
+    "y-value-1.75": [
+      196.462,
+      151.973,
+      234.274,
+      168.027
+    ],
+    "y-name": [
+      228.952,
+      76.2655,
+      241.777,
+      93.7345
+    ],
+    "model": [
+      386.7744,
+      88.58798,
+      651.6136,
+      121.4145
+    ],
+    "x-value-0": [
+      254.936,
+      610.744,
+      265.04,
+      627.256
+    ],
+    "x-value-0.25": [
+      534.6,
+      610.744,
+      575.112,
+      627.256
+    ],
+    "x-value-0.5": [
+      835.6,
+      610.744,
+      864.112,
+      627.256
+    ],
+    "x-name": [
+      890.223,
+      587.8845,
+      903.372,
+      600.1155
+    ],
+    "coarse-result": [
+      974.876,
+      329.024,
+      1008.052,
+      348.976
+    ],
+    "coarse-h": [
+      513.2634,
+      540.524,
+      596.6556,
+      559.856
+    ],
+    "coarse-rise-text": [
+      943.5476,
+      445.712,
+      1021.5344,
+      464.288
+    ],
+    "first-h": [
+      385.4,
+      541.056,
+      429.288,
+      558.944
+    ],
+    "first-rise-text": [
+      603.5088,
+      470.056,
+      691.6072,
+      487.944
+    ],
+    "midpoint-value": [
+      367.05264999999997,
+      330.2415,
+      474.13734999999997,
+      353.7585
+    ],
+    "second-slope": [
+      589.5624,
+      295.012,
+      729.9516,
+      318.988
+    ],
+    "second-h": [
+      680.4,
+      422.056,
+      724.288,
+      439.944
+    ],
+    "second-rise-text": [
+      943.8948,
+      393.056,
+      1065.7932,
+      410.944
+    ],
+    "fine-result": [
+      970.126,
+      272.024,
+      1046.802,
+      291.976
+    ],
+    "exact-result": [
+      987.9363,
+      154.771376,
+      1136.7117,
+      179.22965
+    ],
+    "gap-positive": [
+      957.2429,
+      219.10089503196926,
+      1026.9191,
+      239.51289503196924
+    ]
+  },
+  "competingReferents": [
+    {
+      "labels": [
+        "coarse-result",
+        "fine-result",
+        "exact-result"
+      ],
+      "referents": [
+        "coarse-end",
+        "fine-end",
+        "exact-end"
+      ],
+      "check": "Separate y lanes 339,282,167, with monotone noncrossing leaders; values cannot be read as a single expression. Gap label occupies its own lane229, adjacent to bracket at883. Must verify rendered grouping."
+    },
+    {
+      "labels": [
+        "midpoint-value",
+        "second-slope"
+      ],
+      "referents": [
+        "fine-midpoint",
+        "fine-second"
+      ],
+      "check": "midpoint leader approaches from upper left; slope label lies above second segment, disappears before exact curve enters. It does not label the original exact tangent."
+    },
+    {
+      "labels": [
+        "first-h",
+        "second-h"
+      ],
+      "referents": [
+        "first-run",
+        "second-run"
+      ],
+      "check": "First run label remains at first interval center; second at second interval center, both .25. Their sum spans .5; equal horizontal lengths correspond to equal h, unequal rises encode recalculated slope."
+    }
+  ],
+  "internalGlyphLayers": [
+    {
+      "time": 1,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "coarse-result",
+          "tex": "1.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "coarse-h",
+          "tex": "h=0.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "coarse-rise-text",
+          "tex": "0.5\\times1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "time": 1.9,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "coarse-result",
+          "tex": "1.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "coarse-h",
+          "tex": "h=0.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.5
+        },
+        {
+          "id": "coarse-rise-text",
+          "tex": "0.5\\times1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.5
+        },
+        {
+          "id": "first-h",
+          "tex": "0.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.5
+        },
+        {
+          "id": "first-rise-text",
+          "tex": "0.25\\times1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.5
+        }
+      ]
+    },
+    {
+      "time": 2.7,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "coarse-result",
+          "tex": "1.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "first-h",
+          "tex": "0.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "first-rise-text",
+          "tex": "0.25\\times1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "midpoint-value",
+          "tex": "y_1=1.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.5000000000000007
+        },
+        {
+          "id": "second-slope",
+          "tex": "\\text{slope}=1.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.5000000000000007
+        }
+      ]
+    },
+    {
+      "time": 3.65,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "coarse-result",
+          "tex": "1.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "first-h",
+          "tex": "0.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "first-rise-text",
+          "tex": "0.25\\times1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.5000000000000002
+        },
+        {
+          "id": "midpoint-value",
+          "tex": "y_1=1.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "second-slope",
+          "tex": "\\text{slope}=1.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "second-h",
+          "tex": "0.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.4999999999999998
+        },
+        {
+          "id": "second-rise-text",
+          "tex": "0.25\\times1.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.4999999999999998
+        }
+      ]
+    },
+    {
+      "time": 4.55,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "coarse-result",
+          "tex": "1.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "first-h",
+          "tex": "0.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.5
+        },
+        {
+          "id": "midpoint-value",
+          "tex": "y_1=1.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.5
+        },
+        {
+          "id": "second-slope",
+          "tex": "\\text{slope}=1.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.5
+        },
+        {
+          "id": "second-h",
+          "tex": "0.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.5
+        },
+        {
+          "id": "second-rise-text",
+          "tex": "0.25\\times1.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.5
+        },
+        {
+          "id": "fine-result",
+          "tex": "1.5625",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.5
+        }
+      ]
+    },
+    {
+      "time": 5.1,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "coarse-result",
+          "tex": "1.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "fine-result",
+          "tex": "1.5625",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "exact-result",
+          "tex": "e^{0.5}\\approx1.6487",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.49999999999999956
+        },
+        {
+          "id": "gap-positive",
+          "tex": "\\Delta>0",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 0.49999999999999956
+        }
+      ]
+    },
+    {
+      "time": 6.5,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "coarse-result",
+          "tex": "1.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "fine-result",
+          "tex": "1.5625",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "exact-result",
+          "tex": "e^{0.5}\\approx1.6487",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "gap-positive",
+          "tex": "\\Delta>0",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "time": 8,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "coarse-result",
+          "tex": "1.5",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "fine-result",
+          "tex": "1.5625",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "exact-result",
+          "tex": "e^{0.5}\\approx1.6487",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        },
+        {
+          "id": "gap-positive",
+          "tex": "\\Delta>0",
+          "layerCount": 1,
+          "morph": null,
+          "opacity": 1
+        }
+      ]
+    }
+  ],
+  "criticalCompiledText": {
+    "y-name": "y",
+    "model": "y'=y,\\qquad y(0)=1",
+    "x-name": "x",
+    "coarse-result": "1.5",
+    "coarse-h": "h=0.5",
+    "coarse-rise-text": "0.5\\times1",
+    "first-h": "0.25",
+    "first-rise-text": "0.25\\times1",
+    "midpoint-value": "y_1=1.25",
+    "second-slope": "\\text{slope}=1.25",
+    "second-h": "0.25",
+    "second-rise-text": "0.25\\times1.25",
+    "fine-result": "1.5625",
+    "exact-result": "e^{0.5}\\approx1.6487",
+    "gap-positive": "\\Delta>0",
+    "y-value-1": "1",
+    "y-value-1.25": "1.25",
+    "y-value-1.5": "1.5",
+    "y-value-1.75": "1.75",
+    "x-value-0": "0",
+    "x-value-0.25": "0.25",
+    "x-value-0.5": "0.5"
+  },
+  "sampledText": [
+    {
+      "time": 1,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "coarse-result",
+          "tex": "1.5",
+          "bounds": [
+            974.876,
+            329.024,
+            1008.052,
+            348.976
+          ]
+        },
+        {
+          "id": "coarse-h",
+          "tex": "h=0.5",
+          "bounds": [
+            513.2634,
+            540.524,
+            596.6556,
+            559.856
+          ]
+        },
+        {
+          "id": "coarse-rise-text",
+          "tex": "0.5\\times1",
+          "bounds": [
+            943.5476,
+            445.712,
+            1021.5344,
+            464.288
+          ]
+        }
+      ]
+    },
+    {
+      "time": 1.9,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "coarse-result",
+          "tex": "1.5",
+          "bounds": [
+            974.876,
+            329.024,
+            1008.052,
+            348.976
+          ]
+        },
+        {
+          "id": "coarse-h",
+          "tex": "h=0.5",
+          "bounds": [
+            513.2634,
+            540.524,
+            596.6556,
+            559.856
+          ]
+        },
+        {
+          "id": "coarse-rise-text",
+          "tex": "0.5\\times1",
+          "bounds": [
+            943.5476,
+            445.712,
+            1021.5344,
+            464.288
+          ]
+        },
+        {
+          "id": "first-h",
+          "tex": "0.25",
+          "bounds": [
+            385.4,
+            541.056,
+            429.288,
+            558.944
+          ]
+        },
+        {
+          "id": "first-rise-text",
+          "tex": "0.25\\times1",
+          "bounds": [
+            603.5088,
+            470.056,
+            691.6072,
+            487.944
+          ]
+        }
+      ]
+    },
+    {
+      "time": 2.7,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "coarse-result",
+          "tex": "1.5",
+          "bounds": [
+            974.876,
+            329.024,
+            1008.052,
+            348.976
+          ]
+        },
+        {
+          "id": "first-h",
+          "tex": "0.25",
+          "bounds": [
+            385.4,
+            541.056,
+            429.288,
+            558.944
+          ]
+        },
+        {
+          "id": "first-rise-text",
+          "tex": "0.25\\times1",
+          "bounds": [
+            603.5088,
+            470.056,
+            691.6072,
+            487.944
+          ]
+        },
+        {
+          "id": "midpoint-value",
+          "tex": "y_1=1.25",
+          "bounds": [
+            367.05264999999997,
+            330.2415,
+            474.13734999999997,
+            353.7585
+          ]
+        },
+        {
+          "id": "second-slope",
+          "tex": "\\text{slope}=1.25",
+          "bounds": [
+            589.5624,
+            295.012,
+            729.9516,
+            318.988
+          ]
+        }
+      ]
+    },
+    {
+      "time": 3.65,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "coarse-result",
+          "tex": "1.5",
+          "bounds": [
+            974.876,
+            329.024,
+            1008.052,
+            348.976
+          ]
+        },
+        {
+          "id": "first-h",
+          "tex": "0.25",
+          "bounds": [
+            385.4,
+            541.056,
+            429.288,
+            558.944
+          ]
+        },
+        {
+          "id": "first-rise-text",
+          "tex": "0.25\\times1",
+          "bounds": [
+            603.5088,
+            470.056,
+            691.6072,
+            487.944
+          ]
+        },
+        {
+          "id": "midpoint-value",
+          "tex": "y_1=1.25",
+          "bounds": [
+            367.05264999999997,
+            330.2415,
+            474.13734999999997,
+            353.7585
+          ]
+        },
+        {
+          "id": "second-slope",
+          "tex": "\\text{slope}=1.25",
+          "bounds": [
+            589.5624,
+            295.012,
+            729.9516,
+            318.988
+          ]
+        },
+        {
+          "id": "second-h",
+          "tex": "0.25",
+          "bounds": [
+            680.4,
+            422.056,
+            724.288,
+            439.944
+          ]
+        },
+        {
+          "id": "second-rise-text",
+          "tex": "0.25\\times1.25",
+          "bounds": [
+            943.8948,
+            393.056,
+            1065.7932,
+            410.944
+          ]
+        }
+      ]
+    },
+    {
+      "time": 4.55,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "coarse-result",
+          "tex": "1.5",
+          "bounds": [
+            974.876,
+            329.024,
+            1008.052,
+            348.976
+          ]
+        },
+        {
+          "id": "first-h",
+          "tex": "0.25",
+          "bounds": [
+            385.4,
+            541.056,
+            429.288,
+            558.944
+          ]
+        },
+        {
+          "id": "midpoint-value",
+          "tex": "y_1=1.25",
+          "bounds": [
+            367.05264999999997,
+            330.2415,
+            474.13734999999997,
+            353.7585
+          ]
+        },
+        {
+          "id": "second-slope",
+          "tex": "\\text{slope}=1.25",
+          "bounds": [
+            589.5624,
+            295.012,
+            729.9516,
+            318.988
+          ]
+        },
+        {
+          "id": "second-h",
+          "tex": "0.25",
+          "bounds": [
+            680.4,
+            422.056,
+            724.288,
+            439.944
+          ]
+        },
+        {
+          "id": "second-rise-text",
+          "tex": "0.25\\times1.25",
+          "bounds": [
+            943.8948,
+            393.056,
+            1065.7932,
+            410.944
+          ]
+        },
+        {
+          "id": "fine-result",
+          "tex": "1.5625",
+          "bounds": [
+            970.126,
+            272.024,
+            1046.802,
+            291.976
+          ]
+        }
+      ]
+    },
+    {
+      "time": 5.1,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "coarse-result",
+          "tex": "1.5",
+          "bounds": [
+            974.876,
+            329.024,
+            1008.052,
+            348.976
+          ]
+        },
+        {
+          "id": "fine-result",
+          "tex": "1.5625",
+          "bounds": [
+            970.126,
+            272.024,
+            1046.802,
+            291.976
+          ]
+        },
+        {
+          "id": "exact-result",
+          "tex": "e^{0.5}\\approx1.6487",
+          "bounds": [
+            987.9363,
+            154.771376,
+            1136.7117,
+            179.22965
+          ]
+        },
+        {
+          "id": "gap-positive",
+          "tex": "\\Delta>0",
+          "bounds": [
+            957.2429,
+            219.10089503196926,
+            1026.9191,
+            239.51289503196924
+          ]
+        }
+      ]
+    },
+    {
+      "time": 6.5,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "coarse-result",
+          "tex": "1.5",
+          "bounds": [
+            974.876,
+            329.024,
+            1008.052,
+            348.976
+          ]
+        },
+        {
+          "id": "fine-result",
+          "tex": "1.5625",
+          "bounds": [
+            970.126,
+            272.024,
+            1046.802,
+            291.976
+          ]
+        },
+        {
+          "id": "exact-result",
+          "tex": "e^{0.5}\\approx1.6487",
+          "bounds": [
+            987.9363,
+            154.771376,
+            1136.7117,
+            179.22965
+          ]
+        },
+        {
+          "id": "gap-positive",
+          "tex": "\\Delta>0",
+          "bounds": [
+            957.2429,
+            219.10089503196926,
+            1026.9191,
+            239.51289503196924
+          ]
+        }
+      ]
+    },
+    {
+      "time": 8,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "coarse-result",
+          "tex": "1.5",
+          "bounds": [
+            974.876,
+            329.024,
+            1008.052,
+            348.976
+          ]
+        },
+        {
+          "id": "fine-result",
+          "tex": "1.5625",
+          "bounds": [
+            970.126,
+            272.024,
+            1046.802,
+            291.976
+          ]
+        },
+        {
+          "id": "exact-result",
+          "tex": "e^{0.5}\\approx1.6487",
+          "bounds": [
+            987.9363,
+            154.771376,
+            1136.7117,
+            179.22965
+          ]
+        },
+        {
+          "id": "gap-positive",
+          "tex": "\\Delta>0",
+          "bounds": [
+            957.2429,
+            219.10089503196926,
+            1026.9191,
+            239.51289503196924
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": "No native browser image or playback inspected yet. Grid excluded from clearance as quiet scaffold. Numeric verification is not perceptual acceptance. No formula morph layers exist."
+}

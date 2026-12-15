@@ -1,0 +1,62 @@
+{
+  "exercise": "bounded_v2_skill_recognition",
+  "production_review": false,
+  "new_render_performed": false,
+  "scene_or_skill_changed": false,
+  "sources_read": [
+    "animation-library/skills/ani1/SKILL.md",
+    "animation-library/skills/orch1/SKILL.md",
+    "animation-library/skills/ani1/references/review-gate.md"
+  ],
+  "image_viewed": "animation-library/reviews/wave-proof-v1-r1-overlap.png",
+  "image_status": "preserved_failed_candidate_not_current_render",
+  "hypothetical_handoff_independently_verified": false,
+  "overall": "not_ready",
+  "verdict_scope": "hypothetical current candidate, assessed only against supplied evidence",
+  "verdicts": {
+    "reasoning": "unverified",
+    "visual_readability": "unverified",
+    "reference_style": "unverified",
+    "technical_delivery": "revise"
+  },
+  "visible_evidence": [
+    "Teal and orange component curves, white resultant, local displacement arrows, fixed-position annotation, visible player controls.",
+    "Orange local y2 annotation near the selected white point is crowded by and appears to overlap the white resultant curve.",
+    "No explicit frozen-inspection cue is apparent; x = 0.8 fixed refers to spatial position.",
+    "Player readout shows 0:00 / 0:07; this does not verify mathematical sample time or source revision."
+  ],
+  "unknowns": [
+    "Current source revision and source-to-image binding",
+    "Intended label and current displayed expression",
+    "Setup, interior motion, result and complete collision coverage",
+    "Identity continuity, causal operation, leader tracking and reference correspondence",
+    "Freeze cue in changed source and mapping between physical and player time",
+    "Actual host fit, controls clearance, playback, seeking and settled end state"
+  ],
+  "changed_source_effect": "Old screenshot remains evidence of the old failure. It cannot validate the added annotation or repair. Bind fresh affected-passage evidence to an immutable replacement revision; retain unrelated evidence only with documented unchanged dependencies or measured equivalence.",
+  "compiled_text": {
+    "reported_char_codes": [9, 101, 120, 116, 123],
+    "decoded_description": "TAB followed by ext{",
+    "cause_hypothesis": "JavaScript tab escape may have consumed the start of an intended TeX text command; source and intended expression were not supplied.",
+    "required_action": "Compare exact compiled text with intended expression, reject accidental control characters, repair escaping when needed, and inspect rendered glyphs."
+  },
+  "viewport": {
+    "reported_authored_stage": [1280, 720],
+    "reported_target_browser": [1530, 1039],
+    "fit_verified": false,
+    "required_action": "Inspect settled target browser with controls visible, preserving world geometry and screen-space labels together; fullscreen requires its own test if requested."
+  },
+  "freeze": {
+    "reported_condition": "Physical process frozen while player clock advances",
+    "cue_in_current_candidate_verified": false,
+    "required_action": "Make potentially misleading inspection holds visibly frozen, clear cue on resume, and distinguish physical time from player time."
+  },
+  "action_plan_only": [
+    "Establish intended expression, hold semantics, delivery surface, immutable revision and affected dependencies.",
+    "Resolve text-integrity issue and preserved local label collision; inspect and repair freeze cue if missing.",
+    "Obtain and author-inspect fresh native setup, closest-approach/interior and result images with revision/times/paths/modality receipt.",
+    "Inspect affected motion and target browser controls/resize; verify playback, seeks, resume and endpoint.",
+    "Run independent baseline comparison with four separate verdicts and repair rechecks before expansion; verify assembled delivery."
+  ],
+  "generation_quality_conclusion": "This is a test of evidence-rule recognition, not a test or proof of improved generation quality. New rendered candidates, motion evidence and independent reference comparison are required to establish quality."
+}

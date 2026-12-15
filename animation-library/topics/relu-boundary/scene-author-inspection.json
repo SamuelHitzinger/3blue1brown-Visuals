@@ -1,0 +1,609 @@
+{
+  "sourceSha256": "7bcd0bb2fed763d0c14b4d47b3f04e08512c618a94ce27eb0526f6b66b8fe0a8",
+  "sourcePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\relu-boundary\\scene.js",
+  "manifestPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\captures.json",
+  "manifestSha256": "824c86ac7dc45be3a506787318d67f722b6cf850b1f4b009db7df0298ceb5561",
+  "imageCount": 27,
+  "allSuppliedImagesPersonallyViewed": true,
+  "images": [
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-0.jpg",
+      "imageSha256": "49da669da0cf887c7e02ef9b964b0911e13689f7e2078128d58b645ef81d818b",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-0.txt",
+      "axSha256": "92335126ba81f4152e1eb5cfb7bccb094eb6372019992c13d618fc726abb43e4",
+      "requestedTime": 0,
+      "actualTime": 0,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Empty dark explanation canvas with player navigation/transport visible. No inherited mathematical objects.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-4.jpg",
+      "imageSha256": "0a1bddb8ca0a566eb4cdded53ff260c987e3bbb85950c92f185bedb2135a1f11",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-4.txt",
+      "axSha256": "5795280c4f4c7b825a4dc66c501e9f457d7b65d22e476327373706f5198cfc89",
+      "requestedTime": 4,
+      "actualTime": 4,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Input-2 readout and feature marker share orange identity. Teal activation iszero, separate activation magnitude ruler is explicitly labeled. Score and a definition readable. Boundary marker sits on neutral baseline1/2.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-6.jpg",
+      "imageSha256": "1611fb6bbabaed0b2577bd80e32f475c2190c387e24ce3b3cc0e48c8c664e03d",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-6.txt",
+      "axSha256": "d7fad6980dc4bdc27ca989b336e231f82d81ac20f09c347be0f262be7c0760d1",
+      "requestedTime": 6,
+      "actualTime": 6,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Input-1 still yields zero activation while the blue flat boundary trace extends from-2 to-1. Same orange point/guide retains input identity. No negative activation magnitude is implied.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-12.jpg",
+      "imageSha256": "ca988fe59125b4fca24a1be73d76068aba5caa4c948573c73ccd4cb2e2f6e836",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-12.txt",
+      "axSha256": "ce9ba061c51aedf2afb63920dd57b85765812a132ca74fe8d7d1cf1c5bbdc719",
+      "requestedTime": 12,
+      "actualTime": 12,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Input1 produces teal activation length1. Negative boundary piece remains; positive boundary point is absent until the contribution is constructed. Feature space is distinct from left scalar magnitude.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-16.jpg",
+      "imageSha256": "d8da111b30e878d6cd933b914238906e8b38da3b4e549fbdaa0a1f871984d639",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-16.txt",
+      "axSha256": "37dec408c0d889f398bb30740b95d48c1b5a056c82e27dc43665d4eeda90ebe7",
+      "requestedTime": 16,
+      "actualTime": 16,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Original length2 retained and equal-length copy appears next to it. Local ×1/2 denotes the pending operation on thecopy, not a current measured equality. Label clears the copy tip.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-17.jpg",
+      "imageSha256": "0ffc8450b6343a917bacdcb4ce169352e29e1f5f0806a319d8a2c9e88219ce92",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-17.txt",
+      "axSha256": "0933d2f0c0f589d5bd21adab3f345b99424c457342267018cb324bd1c1e81d2f",
+      "requestedTime": 17,
+      "actualTime": 17,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Original2 stays fixed while copied teal length is partway through shrinking. Local ×1/2 has unambiguous copy ownership. No competing incoming boundary relation yet.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-20.75.jpg",
+      "imageSha256": "549b1a99e840c03aacdd27ebac5694b1997a5c0993aac45df69f33b0a19d0709",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-20.75.txt",
+      "axSha256": "212c5ab0a03be70ed676abc421a73d25ca348eb364c206f7324ff823ec2cf234",
+      "requestedTime": 20.75,
+      "actualTime": 20.75,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Half-length copy translates across the plane and crosses the retained flat piece. Original activation remains2 and selected input remains2. Boundary point/equation are absent, so the transit segment is not marked as a completed ordinate. Ordered states establish the transfer; no uninterrupted motion viewed.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-22.5.jpg",
+      "imageSha256": "4c437173634d08592733fda966b8d36a353b3d8ed800cee9cd6c0418ce5d8516",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-22.5.txt",
+      "axSha256": "aaf3f1d6b528bf6bb8f9fa9921b0cf9368cd3b93467d36795f17e5507c8061aa",
+      "requestedTime": 22.5,
+      "actualTime": 22.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Copy has landed at selected x2 with its base at baseline1/2 and tip at1.5. Boundary point and completed relation fade in together; old halving label is absent. Original activation2 remains for comparison.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-28.5.jpg",
+      "imageSha256": "362c284cdfd18f791af525cdaef64854d10e5e4415dedf37fc679b78dd635128",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-28.5.txt",
+      "axSha256": "da79a1050eda11b08c78bb41ea0693d35d1af56b2b8dcc3a57c4e639a5cefaf5",
+      "requestedTime": 28.5,
+      "actualTime": 28.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "At input1, original activation length1 and graph contributionlength1/2 visibly correspond. Copy rises from baseline and meets orange point. Sloped trace develops fromx2 towardx1.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-31.jpg",
+      "imageSha256": "bbadd31267be4ac310d7882bfa7de57be1dc01b2783872fae99affe0d0f8fb0e",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-31.txt",
+      "axSha256": "5dc0a09f51840c8c8428d15d5c45e27416f58291359f01ae71e4d6fa5b7d101b",
+      "requestedTime": 31,
+      "actualTime": 31,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "At hinge x0, activation and weighted contribution bothzero. The two blue pieces meet continuously at1/2. No unique ordinary derivative is asserted.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-36.jpg",
+      "imageSha256": "0a24978b6a41f8c657f469b4f2159d7f406ec9e0ed2ce21f6a82176e2789ccb8",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-36.txt",
+      "axSha256": "c623e83a0aec0f5b2a75570dccfc578fcc55d16f266ef1e9deb8536f58f94053",
+      "requestedTime": 36,
+      "actualTime": 36,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Input2 restored, originalactivation2, contribution1 and point(2,1.5). Complete two-piece boundary retained with neutral baseline distinct from teal contribution.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-39.6.jpg",
+      "imageSha256": "b58f62c4cd0e6a62ec139bbde24e12534aca14b6e449d52c6b1e1bbcd26d56c3",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-39.6.txt",
+      "axSha256": "e962396e0475519c91dc877f439772e5f708b1ae6da7f36f837f71309408cdd2",
+      "requestedTime": 39.6,
+      "actualTime": 39.599998474121094,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Test apparatus enters together: white total-y arrow from featurey0, white test point initially on orange boundary point, linear-y label, violet evaluated score and signed-difference label. Complete equality1.50−0.5−(1/2)·2.00=0.00 is readable at partial entrance opacity. No double counting of baseline/contribution.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-41.7.jpg",
+      "imageSha256": "66a24767a19f9bbd4443753917c84ecbc441fc5496deb99c61b382fade8ca76e",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-41.7.txt",
+      "axSha256": "d3fe896e478a2268e810c3ca98808cafa4574b82d4d7d48c37f68d9660abb171",
+      "requestedTime": 41.7,
+      "actualTime": 41.70000076293945,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "At fixedinput2/activation2, white y ordinate grows to1.65 while teal contribution stays1. Violet arrow points upward from boundary to white test point. Numerical evaluation gives0.15. Raw y is measured fromzero; contribution is measured from baseline.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-43.2.jpg",
+      "imageSha256": "060057a88aa4a23dd8495bfd7668acdacef25d15123123b78f618d15eb89712c",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-43.2.txt",
+      "axSha256": "50a0bcb3ec12d28dc72788b10498e04d7f01a11083680b25877eff23fdeb4e8f",
+      "requestedTime": 43.2,
+      "actualTime": 43.20000076293945,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Positive hold at(2,1.8): white totaly1.80, unchanged activation2 and weightedcontribution1. Violet arrow points from boundary1.5 upward to test1.8; complete equality1.80−0.5−(1/2)·2.00=0.30. Labels and bottom fraction clear controls.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-47.7.jpg",
+      "imageSha256": "7b93f85d3bdd8344a435f22fa01aba0e2d27444088adfd8422d1419c1ab20397",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-47.7.txt",
+      "axSha256": "e7fbc8363fe078adf7145eede5ff72015072551dcef330832e4a567a7b15a128",
+      "requestedTime": 47.7,
+      "actualTime": 47.70000076293945,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Zero crossing: white test point coincides with zero-score boundary point, residual arrow collapses, white y arrow remains1.50 and evaluated score reads0.00. No negativezero, duplicated glyphs or obsolete positive-result layer observed.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-49.2.jpg",
+      "imageSha256": "552d4cc47edcf8144548b56ea6762e4f6fc8c3d0b94f05e8ad860bfd455c67dd",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-49.2.txt",
+      "axSha256": "9502c4c73669b66fbc869ee3d2f1fa3c39c2da5766809343f07edbda110fe872",
+      "requestedTime": 49.2,
+      "actualTime": 49.20000076293945,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Negative hold at(2,1.2): white totaly1.20 remains upward fromzero, violet residual points downward from boundary1.5 to test1.2. Originalactivation2 and weightedcontribution1 remain fixed. Complete expression evaluates−0.30; totaly is not confused with negative score.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-52.6.jpg",
+      "imageSha256": "61302e93f14fc959fd11c02bc93dc8b0c703db162b56e01d11b852c02c50e861",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-52.6.txt",
+      "axSha256": "492db7da171cdf6512b848ca28de6a563bbae754ff04bf5862c9a36729610fe3",
+      "requestedTime": 52.6,
+      "actualTime": 52.599998474121094,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Outgoing test point, rawy arrow, linear-y label, residual and evaluation fade together at fixedx2. Retained activation and boundary remain. No incoming negative-branch test overlaps this exit.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-58.jpg",
+      "imageSha256": "2fadd6e887fc7091318c611c60cee011f489e58371e36a3e999dda50e9f479be",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-58.txt",
+      "axSha256": "91b34e3124738f2a7c229840b4e19c4cec41e9ffe1882a408ed08829508d7907",
+      "requestedTime": 58,
+      "actualTime": 58,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Negative-branch test enters atx−1 withactivation0. Upward residual from baseline0.5 to test0.8 appears with complete0.80−0.5−(1/2)·0.00=0.30. Old raw-y/linear-y annotations are absent; new test owns the evaluation.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-58.5.jpg",
+      "imageSha256": "bab20ec79741928b73fc61e1a51dd25cbec35abd64fe14d8a9f1426dc998b586",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-58.5.txt",
+      "axSha256": "51901ed1d70d0a23e128fb0ceac2dabbad904e62876a697f3ebb9abb20c1e0bd",
+      "requestedTime": 58.5,
+      "actualTime": 58.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Positive hold at(−1,0.8): zeroactivation, horizontal boundary0.5, upward violet residual and result0.30 agree. No class label substitutes for actual score calculation.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-63.jpg",
+      "imageSha256": "24bbefecdd33f02a017b9bc969f28143d55fab3db0bd78e0e7c6dc358f8f301e",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-63.txt",
+      "axSha256": "b19128d5731a434b728305b2c3d2a5ba372458c3853ab910a4f81fb0231f9269",
+      "requestedTime": 63,
+      "actualTime": 63,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Negative-branch zero crossing: white test point sits on baseline/boundary0.5, residual collapses, complete evaluation0.50−0.5−(1/2)·0.00=0.00. Orange featurex marker remains separately on horizontalxaxis.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-64.5.jpg",
+      "imageSha256": "eb5260f97da68c05967c5d1dcd583e1c8cac4c8cf2a4bc95abf96fd260b53190",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-64.5.txt",
+      "axSha256": "20891698231e9bf5ce2baff7d3eeabdcd48a30ac1d2b4e4eb04ff90a174c1e6a",
+      "requestedTime": 64.5,
+      "actualTime": 64.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Negative hold at(−1,0.2): violet residual points downward from boundary0.5 to white test0.2; complete0.20−0.5−(1/2)·0.00=−0.30. Residual overlays a faint input guide but its violet arrowhead and white endpoint make the signed relation readable.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-67.9.jpg",
+      "imageSha256": "6ef0ef31f6ffab0b472d5dc85bb31a3bf38d1a2fab1de55826d3bd16e7d65b4b",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-67.9.txt",
+      "axSha256": "18deca10ad3a0352ebb3ca7815ed6b80ee4537933644e2425a8c45b4f0c7f0e9",
+      "requestedTime": 67.9,
+      "actualTime": 67.9000015258789,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Test-specific negative-branch annotation and residual fade together, retaining the completed mathematical world. No incoming test label or contradictory equation is visible.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-71.3.jpg",
+      "imageSha256": "0fab079036c2150bc457775b3090052022b32358af55e4e847472251bc15007b",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-71.3.txt",
+      "axSha256": "2c200bbd38643c73ab8adddcec4ba138939344cff16be220047ea3c871805db3",
+      "requestedTime": 71.3,
+      "actualTime": 71.30000305175781,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Final positive input2 and activation2 restored. Weighted copy1 still based at1/2, tip1.5; blue boundary pieces and original score remain. Test-specific equation and arrows have exited.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-74.999.jpg",
+      "imageSha256": "2785d6d84c4ff7dd10673504ae2725992995ce04c8885d17c5e61d2d3b8f2448",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\canonical-74.999.txt",
+      "axSha256": "9c84b8ac3c1424fb581b2dbb5e32216486590f794d31b74b389a5b253f4e557a",
+      "requestedTime": 74.999,
+      "actualTime": 74.9990005493164,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Settled final construction matches71.3 during final hold. No recap card replaces earned geometry. All labels remain within navigation/transport clearance.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\tall-43.2.jpg",
+      "imageSha256": "3772668536f50f4c88309500247ca737579c713a6247b93061f8b7cb676590ae",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\tall-43.2.txt",
+      "axSha256": "50a0bcb3ec12d28dc72788b10498e04d7f01a11083680b25877eff23fdeb4e8f",
+      "requestedTime": 43.2,
+      "actualTime": 43.20000076293945,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "decodedDimensions": [
+        1530,
+        1039
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Uniformly fitted tall-stage positive test. White totaly, teal contribution, violet upward score and complete0.30 evaluation retain proportions and readable separation. Mathematical row clears transport; black top/bottom margins show stage fit.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\tall-64.5.jpg",
+      "imageSha256": "064b7411366a055d1842cff23394e608ae2fdb8c9362d7335c7a0f3890e6f48d",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\tall-64.5.txt",
+      "axSha256": "20891698231e9bf5ce2baff7d3eeabdcd48a30ac1d2b4e4eb04ff90a174c1e6a",
+      "requestedTime": 64.5,
+      "actualTime": 64.5,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "decodedDimensions": [
+        1530,
+        1039
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Tall negative-branch test retains down-pointing residual, zeroactivation and complete−0.30 evaluation. No clipping, control obstruction or world/label scaling mismatch.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\tall-74.999.jpg",
+      "imageSha256": "0cb5b325b799047c071ef19b9fd4faef046a1ece8adf3826938b3f2689006f54",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\scene-7bcd0bb2fed7\\tall-74.999.txt",
+      "axSha256": "9c84b8ac3c1424fb581b2dbb5e32216486590f794d31b74b389a5b253f4e557a",
+      "requestedTime": 74.999,
+      "actualTime": 74.9990005493164,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "decodedDimensions": [
+        1530,
+        1039
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with view_image; source-bound native browser still plus AX sidecar. No playback personally watched.",
+      "findings": "Tall endpoint preserves complete boundary and original/copy relationship with correct proportions. Navigation and transport are visible, and explanatory content remains clear.",
+      "materialDefectObserved": false
+    }
+  ],
+  "discoveryProvenance": "Author personally viewed all27 current-source native images before receiving any independent full-scene verdict or perceptual defect cue. Parent supplied capture manifest and review scope only. No source edits made after viewing.",
+  "prepublicationFinding": {
+    "path": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\relu-boundary\\full-preflight-history.md",
+    "kind": "Author-discovered native glyph-bound assertion, before publication; not an image finding or published corrective cycle",
+    "historicalSourceRetained": false,
+    "limitation": "First full-scene source bytes and failing intermediate report were not separately saved. No historical candidate has been reconstructed. Exact error and corrective coordinates are documented factually in full-preflight-history.md."
+  },
+  "materialFindings": [],
+  "combinedMeaning": "Original score and activation definition remain complete. ×1/2 operates locally on retained-copy geometry, then exits before boundary relation. Teal contribution starts atbaseline1/2; its tip is boundary ordinate. White raw-y arrow starts atfeaturey0 and changes while x2/a2 arefixed. Violet residual starts at boundary and ends atwhite testpoint, pointing up forpositive and down fornegative scores. Complete numerical expressions show y−0.5−(1/2)a without counting the contribution twice. Test apparatus/evaluation enter and exit together; old positive-test annotations exit before negative-branch entrance. Zero crossings showcollapsedresidual and0.00. No formula morphs or superposed old/new glyph layers were observed.",
+  "signedHolds": [
+    {
+      "time": 43.2,
+      "input": [
+        2,
+        1.8
+      ],
+      "activation": 2,
+      "expectedScore": 0.3,
+      "displayedExpression": "f=1.80−0.5−(1/2)·2.00=0.30",
+      "residualDirection": "up"
+    },
+    {
+      "time": 49.2,
+      "input": [
+        2,
+        1.2
+      ],
+      "activation": 2,
+      "expectedScore": -0.3,
+      "displayedExpression": "f=1.20−0.5−(1/2)·2.00=−0.30",
+      "residualDirection": "down"
+    },
+    {
+      "time": 58.5,
+      "input": [
+        -1,
+        0.8
+      ],
+      "activation": 0,
+      "expectedScore": 0.3,
+      "displayedExpression": "f=0.80−0.5−(1/2)·0.00=0.30",
+      "residualDirection": "up"
+    },
+    {
+      "time": 64.5,
+      "input": [
+        -1,
+        0.2
+      ],
+      "activation": 0,
+      "expectedScore": -0.3,
+      "displayedExpression": "f=0.20−0.5−(1/2)·0.00=−0.30",
+      "residualDirection": "down"
+    }
+  ],
+  "referenceComparison": "The finite activation copy is transformed and transplanted into an existing world, preserving original length and baseline as in the approved component mechanism. Geometry and related local algebra dominate; there is no card sequence or static title/inset/footer slogan. The lower row is a point-specific mathematical evaluation tied by violet color to the actual directed residual. Full-scene temporal pacing and resemblance to reference motion remain unverified by author still inspection.",
+  "controlsAndAspect": "24canonical1280×720 stills and3tall1530×1039 stills were viewed. Mathematical labels, finite components and numerical fraction row clear visible navigation and transport. Tall witnesses uniformly fit labels and world together with black top/bottom margins. No fullscreen API, uninterrupted playback, play/pause or seek behavior was personally exercised.",
+  "uncoveredIntervals": "All open intervals between supplied canonical still times remain visually unobserved:0,4,6,12,16,17,20.75,22.5,28.5,31,36,39.6,41.7,43.2,47.7,49.2,52.6,58,58.5,63,64.5,67.9,71.3,74.999. Tall only43.2,64.5,74.999. Exact75s endpoint is native executed-state evidence, not a screenshot. Numerical4501-state coverage is separate from perceptual coverage.",
+  "status": "Author current-source full receipt complete; no material defect independently observed in supplied stills. Independent full four-part gate pending; this receipt is not acceptance."
+}

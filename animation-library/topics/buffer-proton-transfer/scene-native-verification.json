@@ -1,0 +1,52 @@
+{
+  "topic": "buffer-proton-transfer",
+  "candidate": "scene",
+  "sourceSha256": "31aeb29c0c6bde1e85e1649887fcd3be84159f77e5583405f5c78d4345580678",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\buffer-proton-transfer\\candidates\\scene-31aeb29c0c6b.js",
+  "skillVersion": "v7",
+  "skillHashes": {
+    "ani1": "e1665aa9bdd1cc5ed4296fb42fb2a8e81da945e4f2c1cb1598c8a5d871d2c051",
+    "orch1": "9aa4ae93983401f681855c74f51f0a5b40f96c295f6eafc62fdedaf8010e7626"
+  },
+  "nativeDuration": 78,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 29,
+      "stateSha256": "0726d5dc81d4b3a23be7f8a480a734229f0fdecf9954bb762e5138e983098db4"
+    },
+    {
+      "time": 0.25,
+      "objects": 29,
+      "stateSha256": "5cb1139bdfeec3ca6c2a8e585edae95083382a95dc0029e17cadb76d8a90a329"
+    },
+    {
+      "time": 19.5,
+      "objects": 29,
+      "stateSha256": "b0c05edec500e426befc5af5ff42bab9e53a18f75afcb29d1db076356e5ae38b"
+    },
+    {
+      "time": 39,
+      "objects": 49,
+      "stateSha256": "da7834a16ca3b6384bf44361c921c53a563fda25c6531704bb46822a3740e488"
+    },
+    {
+      "time": 58.5,
+      "objects": 59,
+      "stateSha256": "8686335ffd41f8dfca5db44da08cea68e25af4241784cbb8a313823162044964"
+    },
+    {
+      "time": 78,
+      "objects": 63,
+      "stateSha256": "4df43c0fe5de6b5459f27d04c959c3e9f57610b23bb5601271cb77c24d1dea5c"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

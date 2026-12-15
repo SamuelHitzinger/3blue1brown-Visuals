@@ -1,0 +1,104 @@
+{
+  "source_sha256": "bc2497f842ad4b82aaaec06094eca81606066ab8008e6f5760a85e1e8509a285",
+  "duration": 8,
+  "engine": "unchanged vendor animlib dist/core.js",
+  "sample_count": 481,
+  "critical_text_checks": {
+    "model-scope": "classical same-site model",
+    "event-scope": "selected events; time is illustrative",
+    "shape-scope": "shapes mark identity, not chemical recognition",
+    "enzyme-label": "enzyme",
+    "site-label": "one active site",
+    "inhibitor-glyph": "I",
+    "inhibitor-label": "inhibitor",
+    "substrate-glyph": "S",
+    "substrate-label": "substrate",
+    "product-glyph": "P",
+    "product-label": "product"
+  },
+  "invariants": [
+    "I and S/P preserve object IDs and colors",
+    "molecular distance always exceeds summed maximal radii",
+    "S stationary throughout I departure and empty-site hold",
+    "I stationary during S binding and conversion",
+    "I retains geometry and never becomes P",
+    "P exists only after S bound; same substrate-product object released",
+    "every molecule glyph shares body coordinates",
+    "external molecule labels retain constant offsets",
+    "endpoint settled from 6.4 through 8"
+  ],
+  "measured": {
+    "minMoleculeSeparation": 0.95,
+    "minLabelGap": 0.22565500000000016,
+    "minLabelObjectGap": 0.38777500000000004,
+    "closest": {
+      "time": 0,
+      "ids": [
+        "model-scope",
+        "event-scope"
+      ]
+    }
+  },
+  "swept_annotation_bounds_world": {
+    "model-scope": {
+      "l": -4.98149,
+      "r": -1.9130000000000003,
+      "b": 2.877775,
+      "t": 3.0822249999999998
+    },
+    "event-scope": {
+      "l": -5.1382,
+      "r": -1.76088,
+      "b": 2.4478799999999996,
+      "t": 2.65212
+    },
+    "shape-scope": {
+      "l": -5.30396,
+      "r": -0.8918599999999999,
+      "b": -2.729,
+      "t": -2.5309999999999997
+    },
+    "enzyme-label": {
+      "l": -3.02053,
+      "r": -1.67989,
+      "b": -0.13692,
+      "t": 0.13692
+    },
+    "site-label": {
+      "l": -3.04448,
+      "r": -1.3558000000000001,
+      "b": -0.9752000000000001,
+      "t": -0.7847999999999999
+    },
+    "inhibitor-label": {
+      "l": 0.7090050000000001,
+      "r": 4.390415,
+      "b": 0.697775,
+      "t": 2.602225
+    },
+    "substrate-label": {
+      "l": 0.9775400000000001,
+      "r": 6.37362,
+      "b": -0.822225,
+      "t": -0.617775
+    },
+    "product-label": {
+      "l": 1.063815,
+      "r": 6.275745,
+      "b": -1.29876,
+      "t": -0.59124
+    }
+  },
+  "annotation_scope": "Native MathJax glyph contours; all annotation pairs, molecule circle envelopes, stage/control margins; enzyme-label and site-label deliberately inhabit enzyme body. Outline/leader perceptual check pending native images.",
+  "visual_status": "uninspected pending centralized source-bound witness",
+  "witness_times": [
+    0,
+    1.6,
+    2.65,
+    3.4,
+    4.4,
+    5.2,
+    6.4,
+    8
+  ]
+}

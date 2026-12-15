@@ -1,0 +1,27 @@
+{
+  "reviewer": "/root",
+  "skillVersion": "v2",
+  "purpose": "Independent content and visual review targets; these are not candidate verdicts.",
+  "topics": [
+    {
+      "topic": "merge-invariant",
+      "targets": ["Sorted source runs make exposed heads their respective minima.","Each emission copies or moves exactly one identity; every original token appears once in final output.","Equal five tokens preserve original order through left-first tie rule.","Prefix invariant is visible through actual compare/select/move, not merely captioned.","Split tree, if shown, preserves same six token identities and makes merge recurrence legible."],
+      "sources": ["https://algs4.cs.princeton.edu/25applications/","https://www.cs.princeton.edu/courses/archive/spring24/cos510/sf/vfa/Merge.html"],
+      "sourceAccess": "Princeton search results substantiate stability definition and split/sort/merge structure. Direct javadoc fetch returned403; no claim to have read inaccessible code. Concrete comparison/identity checks will use candidate source and elementary ordering reasoning."
+    },
+    {
+      "topic": "competitive-occupancy",
+      "targets": ["Declared classical same-site model; mutual exclusion is the general competitive property, same precise binding site is a model choice.","Only unoccupied enzyme binds substrate or inhibitor; no simultaneous occupancy or substrate-forced inhibitor ejection.","Product comes from substrate, never inhibitor.","Scripted events illustrate states, not measured average kinetic rates.","Any increased-substrate comparison keeps inhibitor condition fixed and respects random-event versus average behavior.","Any kinetic formula must state applicable model and distinguish apparent Km from asymptotic Vmax."],
+      "sources": ["https://www.ncbi.nlm.nih.gov/books/NBK92001/"],
+      "sourceAccess": "NIH-hosted Assay Guidance Manual competitive-inhibition section retrieved via indexed search text; direct open returned browser challenge. Search text distinguishes mutually exclusive binding from overly narrow same-site definition."
+    },
+    {
+      "topic": "gradient-projection",
+      "targets": ["Fixed p and unit u, with equal geometric scales where dot product is represented.","A signed projection determines derivative; projection-vector direction alone is insufficient to show negative scalar rate.","Finite difference tends to local slope while field-height geometry remains linked to displacement.","Tangent direction gives zero first-order change, not constant field along straight line.","Camera, labels and surface do not sever domain direction from corresponding rise."],
+      "ownDerivation": "For f=x^2+2y^2,p=(1,1),g=(2,4): [f(p+h*u)-f(p)]/h =2*u_x+4*u_y+h*(u_x^2+2*u_y^2). Tangent unit direction (2,-1)/sqrt5 gives derivative0 but f(p+h*u)=3+(6/5)h^2. Opposite directions negate derivative. Maximum magnitude is sqrt20.",
+      "sources": ["https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient"],
+      "sourceAccess": "Publisher page directly inspected: directional derivative limit, unit-vector dot product and gradient/level-curve relationship. Example algebra independently derived."
+    }
+  ],
+  "crossTopic": ["Current native author-inspected screenshot receipt must bind exact candidate hash and sampled times.","Independent parent live gate remains separate.","Critical evaluated text and visible glyphs agree; no accidental control characters.","Actual fitted viewport and controls readable.","Preserve topic-appropriate causal objects, local notation, stable color identities; reject generic presentation structure."]
+}

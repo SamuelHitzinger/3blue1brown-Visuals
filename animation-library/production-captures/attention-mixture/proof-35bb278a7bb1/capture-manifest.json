@@ -1,0 +1,107 @@
+{
+  "sourceSha256": "35bb278a7bb14f55d7d139452b39aede4cf31fd5711ddc17cf385505b3ba6cc8",
+  "capturedBy": "/root",
+  "reason": "Production browser unavailable; capture assistance.",
+  "modality": "Native slider-seek stills, no playback in capture receipt.",
+  "captures": [
+    {
+      "requestedTime": 0.6,
+      "ax": "Browser tab: 6, Title: \"One query mixes three values · Animation library\", URL: \"http://127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\".\nThere has been no change in the accessibility tree.\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 0.6000000238418579, Details: 0.6, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/0.600-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 1.3,
+      "ax": "Browser tab: 6, Title: \"One query mixes three values · Animation library\", URL: \"http://127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\".\n1 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\n\t2 container One query mixes three values animation player\n\t\t3 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One query mixes three values, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One query mixes three values · motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/candidates/proof-35bb278a7bb1.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 1.2999999523162842, Details: 1.3, ID: scrubber\n\t\t\t\t\t18 text 0:01 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 1.2999999523162842, Details: 1.3, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/1.300-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 1.8,
+      "ax": "Browser tab: 6, Title: \"One query mixes three values · Animation library\", URL: \"http://127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\".\n1 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\n\t2 container One query mixes three values animation player\n\t\t3 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One query mixes three values, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One query mixes three values · motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/candidates/proof-35bb278a7bb1.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 1.7999999523162842, Details: 1.8, ID: scrubber\n\t\t\t\t\t18 text 0:01 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 1.7999999523162842, Details: 1.8, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/1.800-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 2.3,
+      "ax": "Browser tab: 6, Title: \"One query mixes three values · Animation library\", URL: \"http://127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\".\n1 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\n\t2 container One query mixes three values animation player\n\t\t3 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One query mixes three values, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One query mixes three values · motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/candidates/proof-35bb278a7bb1.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 2.299999952316284, Details: 2.3, ID: scrubber\n\t\t\t\t\t18 text 0:02 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 2.299999952316284, Details: 2.3, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/2.300-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 2.8,
+      "ax": "Browser tab: 6, Title: \"One query mixes three values · Animation library\", URL: \"http://127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\".\n1 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\n\t2 container One query mixes three values animation player\n\t\t3 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One query mixes three values, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One query mixes three values · motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/candidates/proof-35bb278a7bb1.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 2.799999952316284, Details: 2.8, ID: scrubber\n\t\t\t\t\t18 text 0:02 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 2.799999952316284, Details: 2.8, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/2.800-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 3.442,
+      "ax": "Browser tab: 6, Title: \"One query mixes three values · Animation library\", URL: \"http://127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\".\n1 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\n\t2 container One query mixes three values animation player\n\t\t3 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One query mixes three values, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One query mixes three values · motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/candidates/proof-35bb278a7bb1.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 3.441999912261963, Details: 3.442, ID: scrubber\n\t\t\t\t\t18 text 0:03 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 3.441999912261963, Details: 3.442, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/3.442-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 3.725,
+      "ax": "Browser tab: 6, Title: \"One query mixes three values · Animation library\", URL: \"http://127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\".\n1 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\n\t2 container One query mixes three values animation player\n\t\t3 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One query mixes three values, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One query mixes three values · motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/candidates/proof-35bb278a7bb1.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 3.7249999046325684, Details: 3.725, ID: scrubber\n\t\t\t\t\t18 text 0:03 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 3.7249999046325684, Details: 3.725, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/3.725-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 4.5,
+      "ax": "Browser tab: 6, Title: \"One query mixes three values · Animation library\", URL: \"http://127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\".\n1 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\n\t2 container One query mixes three values animation player\n\t\t3 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One query mixes three values, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One query mixes three values · motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/candidates/proof-35bb278a7bb1.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 4.5, ID: scrubber\n\t\t\t\t\t18 text 0:04 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 4.5, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/4.500-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 5.2,
+      "ax": "Browser tab: 6, Title: \"One query mixes three values · Animation library\", URL: \"http://127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\".\n1 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\n\t2 container One query mixes three values animation player\n\t\t3 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One query mixes three values, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One query mixes three values · motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/candidates/proof-35bb278a7bb1.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 5.199999809265137, Details: 5.2, ID: scrubber\n\t\t\t\t\t18 text 0:05 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 5.199999809265137, Details: 5.2, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/5.200-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 7.8,
+      "ax": "Browser tab: 6, Title: \"One query mixes three values · Animation library\", URL: \"http://127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\".\n1 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6\n\t2 container One query mixes three values animation player\n\t\t3 AXWebArea One query mixes three values · Animation library, URL: 127.0.0.1:5175/?topic=attention-mixture&mode=proof&t=0.6&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: One query mixes three values, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text One query mixes three values · motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/candidates/proof-35bb278a7bb1.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 7.800000190734863, Details: 7.8, ID: scrubber\n\t\t\t\t\t18 text 0:07 / 0:07\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 7.800000190734863, Details: 7.8, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/7.800-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 7.8,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-35bb278a7bb1/7.800-1530x1039.png",
+      "viewport": [
+        1530,
+        1039
+      ],
+      "note": "Tall endpoint from independent tab4; production tab6 retained1280x720."
+    }
+  ]
+}

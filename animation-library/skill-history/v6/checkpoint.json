@@ -1,0 +1,43 @@
+{
+  "version": "v6",
+  "status": "released for batch7 prospective generation",
+  "afterCompletedLessons": 18,
+  "acceptedSeconds": 1308.7,
+  "batchCompletedLessons": 3,
+  "batchAcceptedSeconds": 220,
+  "evidence": [
+    "../../reviews/batch-06-full-gates.json",
+    "../../reviews/batch-06-proof-gates.json",
+    "../../reviews/batch-06-checkpoint-preparation.json",
+    "../../reviews/batch-06-parent-integrity.json",
+    "../../batches/batch-06-production.json"
+  ],
+  "evaluation": {
+    "reasoningAndStyle": "All three complete lessons maintain continuous subject constructions: same population units reveal aggregation reversal; radius/momentum product and equal-time arcs earn angular-rate scaling; intact triplets, tRNA ownership and peptide identity earn translation elongation. No generic title-chart-footer substitution in inspected passages.",
+    "failureCoverage": "Two authors independently caught label association failures in full-image inspection. Correct glyph boxes were insufficient. Translation proof also had a wrong biological pair preserved by a literal-echo verifier; production intercepted it.",
+    "v5Observed": "Aggregation and angular formula replacements retain clear expressions without internal overlapping layers in inspected transitions. Observational success, not causal efficacy.",
+    "reviewCorrection": "Parent missed original angular label association and made a later freeze-cue false-positive report. Cue report retracted after original-detail image inspection; no unnecessary production edit."
+  },
+  "changes": [
+    {
+      "id": "independent-subject-relation",
+      "prediction": "Critical relation expectations derive independently of scene literals; compiled participants checked against definitions, calculations or primary subject evidence.",
+      "regressionRisk": "No universal external citation burden or encyclopedic audit."
+    },
+    {
+      "id": "competing-label-grouping",
+      "prediction": "Inspect direct neighboring-label grouping and intended versus competing referents even when no connector/collision exists.",
+      "regressionRisk": "No universal minimum gap, forced detached captions or ban on tightly set correct notation."
+    }
+  ],
+  "baseline": "Observed v5 failures and repair provenance preserved before edits: translation proof wrongCCU; angular clock/s0; translation adjacent5prime3prime. This is production evidence, not randomized control.",
+  "preserved": "Downloaded originals SHA-verified unchanged; prior versions, failed candidates, native checks, captures and author receipts retained.0 collection MP4s.",
+  "validation": {
+    "syntax": "Both copied skills pass quick_validate.py.",
+    "localLinks": "All5 relative markdown links resolve.",
+    "collectionIntegrity": "18 immutable accepted scenes rehashed by parent;1308.7seconds;3current batch full gates;0MP4.",
+    "recognitionExercise": "Fresh fork-none reviewer actually viewed all3 baseline and6mixed native case images. It identified noncanonical U/U pair, adjacent strand-end grouping and clock/arc association; accepted repaired groups and correctly marked freeze cue present. All technical delivery verdicts remained unverified from stills. Parent read complete response. No prior reviews, source-map or desired verdict supplied. One recognition sample, not controlled generation efficacy. See ../../reviews/v6-regression-response.json.",
+    "newSubjectForwardTest": "Release batch7 euler-step-error, motional-emf-strip and selection-frequency under exact hashes.json identities. Each proof/full still requires current-source author image inspection and independent native gates."
+  },
+  "claimLimit": "No controlled generation improvement, causal skill effect, reduced defect rate or every-frame perceptual quality established."
+}

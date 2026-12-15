@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "study_date": "2026-10-06",
+  "status": "initial_reference_study_not_parity_certification",
+  "method": {
+    "actual_video_frames_inspected": true,
+    "continuous_full_videos_watched": false,
+    "audio_heard": false,
+    "generated_film_compared": false,
+    "transcripts_copied": false,
+    "limitations": [
+      "Playback was muted; prosody and speech naturalness remain unassessed.",
+      "Sparse frames do not establish smoothness or audiovisual synchronization.",
+      "Other creators' transcripts were not recovered.",
+      "Historical caption timings may differ from later video edits.",
+      "Browser screenshots are research evidence, not distributable plugin artwork."
+    ]
+  },
+  "sources": [
+    {
+      "id": "3b1b-gpt",
+      "creator": "3Blue1Brown",
+      "title": "Transformers, the tech behind LLMs | Deep Learning Chapter 5",
+      "url": "https://www.youtube.com/watch?v=wjZofJX0v4M",
+      "duration_seconds_observed": 1633,
+      "evidence_types": [
+        "sampled_video_frames",
+        "official_chapters",
+        "creator_lesson_adaptation",
+        "official_sentence_timings"
+      ],
+      "text_sources": [
+        "https://www.3blue1brown.com/lessons/gpt/",
+        "https://github.com/3b1b/captions/blob/main/2024/gpt/english/sentence_timings.json"
+      ],
+      "chapters": [
+        {
+          "start": 747,
+          "end": 1105,
+          "role": "word embeddings"
+        },
+        {
+          "start": 1105,
+          "end": 1222,
+          "role": "contextual embeddings"
+        },
+        {
+          "start": 1222,
+          "end": 1342,
+          "role": "unembedding"
+        },
+        {
+          "start": 1342,
+          "end": 1563,
+          "role": "softmax and temperature"
+        }
+      ],
+      "narrative_timings": [
+        {
+          "start": 824.18,
+          "end": 831.78,
+          "role": "contrast three coordinates with higher dimensionality"
+        },
+        {
+          "start": 832.28,
+          "end": 840.44,
+          "role": "name the specific dimensionality"
+        },
+        {
+          "start": 841.18,
+          "end": 860.48,
+          "role": "explain projection bridge before using it"
+        },
+        {
+          "start": 874.98,
+          "end": 885.9,
+          "role": "nearest-neighbor concrete example"
+        },
+        {
+          "start": 898.3,
+          "end": 913.2,
+          "role": "paired vector differences"
+        },
+        {
+          "start": 927.0,
+          "end": 940.78,
+          "role": "correct imperfect analogy"
+        }
+      ],
+      "frames": [
+        {
+          "seconds": 876,
+          "file": "frames/3b1b-1436.jpg",
+          "quality": "verified_full_browser_screenshot",
+          "observation": "Yellow target vector and white candidate share an oblique 3D grid."
+        },
+        {
+          "seconds": 901,
+          "file": "frames/3b1b-1501.jpg",
+          "quality": "verified_video_crop",
+          "observation": "Two persistent colored vectors with color-matched subtraction expression."
+        },
+        {
+          "seconds": 906,
+          "file": "frames/3b1b-1506.jpg",
+          "quality": "verified_video_crop",
+          "observation": "Same vector pair retained while difference construction begins."
+        },
+        {
+          "seconds": 912,
+          "file": "frames/3b1b-1512.jpg",
+          "quality": "verified_video_crop",
+          "observation": "Second vector pair, yellow connecting differences, approximate-equality expression."
+        }
+      ],
+      "unsaved_observations": [
+        {
+          "seconds": 820,
+          "observation": "Word list beside oblique coordinate vectors."
+        },
+        {
+          "seconds": 881,
+          "observation": "Same yellow target with added dim comparison vectors; attempted saved crop was invalid."
+        }
+      ],
+      "inference": "Preserve semantic object identity while explaining relationships; projection caveat and correction are part of completeness."
+    },
+    {
+      "id": "3b1b-attention",
+      "creator": "3Blue1Brown",
+      "title": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
+      "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc",
+      "evidence_types": [
+        "actual_creator_transcript",
+        "creator_lesson_adaptation"
+      ],
+      "text_sources": [
+        "https://github.com/3b1b/captions/blob/main/2024/attention/english/transcript.txt",
+        "https://www.3blue1brown.com/lessons/attention/"
+      ],
+      "frames": [],
+      "inference": "Intended behavior precedes operations and compact notation. Hypothetical examples are labeled. A failed naive masking approach motivates the correct construction."
+    },
+    {
+      "id": "scienceclic-relativity",
+      "creator": "ScienceClic English",
+      "title": "A new way to visualize General Relativity",
+      "url": "https://www.youtube.com/watch?v=wrwgIjBUYVc",
+      "duration_seconds_observed": 692,
+      "evidence_types": [
+        "sampled_video_frames",
+        "creator_description"
+      ],
+      "frames": [
+        {
+          "seconds": 150,
+          "file": "frames/scienceclic-0230.jpg",
+          "quality": "verified_video_crop",
+          "observation": "Dented grid with Sun and Earth explicitly marked by red cross."
+        },
+        {
+          "seconds": 240,
+          "file": "frames/scienceclic-0400.jpg",
+          "quality": "verified_video_crop",
+          "observation": "Earth and curved track on gridded surface."
+        },
+        {
+          "seconds": 391,
+          "file": "frames/scienceclic-0631.jpg",
+          "quality": "verified_video_crop",
+          "observation": "Earth and apple surrounded by volumetric lattice."
+        }
+      ],
+      "inference": "Expose the limitation of an appealing analogy; choose representation from the missing mechanism."
+    },
+    {
+      "id": "ariseff-flows",
+      "creator": "Ari Seff",
+      "channel_url": "https://www.youtube.com/@ariseffai",
+      "title": "What are Normalizing Flows?",
+      "url": "https://www.youtube.com/watch?v=i7LjDvsLWCg",
+      "duration_seconds_observed": 750,
+      "evidence_types": [
+        "sampled_video_frames",
+        "visible_chapter_labels"
+      ],
+      "frames": [
+        {
+          "seconds": 120,
+          "file": "frames/ariseff-0200.jpg",
+          "quality": "verified_video_crop",
+          "observation": "Change-of-variables formula with green latent variable."
+        },
+        {
+          "seconds": 178,
+          "file": "frames/ariseff-0258-full.jpg",
+          "quality": "partial_viewport_not_composition_benchmark",
+          "observation": "Source and destination coordinate systems; source square visible, top formula outside viewport."
+        }
+      ],
+      "unsaved_observations": [
+        {
+          "seconds": 171,
+          "observation": "Jacobian above Z and X coordinate systems with filled source square."
+        }
+      ],
+      "inference": "Tie symbolic density correction to concrete local area transformation; do not confuse an equation reveal with demonstrating the transformation."
+    },
+    {
+      "id": "reducible-pagerank",
+      "creator": "Reducible",
+      "title": "PageRank: A Trillion Dollar Algorithm",
+      "url": "https://www.youtube.com/watch?v=JGQe4kiPnrU",
+      "duration_seconds_observed": 1525,
+      "evidence_types": [
+        "sampled_video_frames",
+        "creator_chapters"
+      ],
+      "chapters": [
+        {
+          "start": 386,
+          "role": "stationary distributions"
+        },
+        {
+          "start": 440,
+          "role": "irreducibility"
+        },
+        {
+          "start": 551,
+          "role": "periodicity"
+        },
+        {
+          "start": 735,
+          "role": "ergodic theorem"
+        },
+        {
+          "start": 812,
+          "role": "computing stationary distributions"
+        },
+        {
+          "start": 1063,
+          "role": "practical computation"
+        },
+        {
+          "start": 1169,
+          "role": "PageRank"
+        }
+      ],
+      "frames": [
+        {
+          "seconds": 458,
+          "file": "frames/reducible-questions-full.jpg",
+          "quality": "partial_viewport_not_composition_benchmark",
+          "observation": "Directed graph alongside distinct uniqueness and convergence questions."
+        }
+      ],
+      "inference": "Existence, uniqueness, convergence and practical computation deserve distinct explanation obligations."
+    },
+    {
+      "id": "artem-manifolds",
+      "creator": "Artem Kirsanov",
+      "title": "Neural manifolds - The Geometry of Behaviour",
+      "url": "https://www.youtube.com/watch?v=QHj9uVmwA_0",
+      "duration_seconds_observed": 1396,
+      "evidence_types": [
+        "sampled_video_frames",
+        "visible_chapter_labels"
+      ],
+      "frames": [
+        {
+          "seconds": 856,
+          "file": "frames/artem-1416-full.jpg",
+          "quality": "verified_full_browser_screenshot",
+          "observation": "Rat, direction dial and oblique coordinate frame coexist."
+        },
+        {
+          "seconds": 866,
+          "file": "frames/artem-1426-full.jpg",
+          "quality": "verified_full_browser_screenshot",
+          "observation": "Rat remains; direction dial and coordinate orientation change."
+        }
+      ],
+      "unsaved_observations": [
+        {
+          "seconds": 715,
+          "observation": "Three-axis frame."
+        },
+        {
+          "seconds": 734,
+          "observation": "Presenter with manifold illustrations."
+        }
+      ],
+      "inference": "Maintain physical or behavioral anchor beside abstract geometry; sampled orientation changes alone do not prove a faithful measured mapping."
+    },
+    {
+      "id": "3b1b-eigenvectors",
+      "creator": "3Blue1Brown",
+      "title": "Eigenvectors and eigenvalues",
+      "url": "https://www.youtube.com/watch?v=PFDu9oVAE-g",
+      "evidence_types": [
+        "sampled_video_frames",
+        "public_transcript_or_creator_caption_timings"
+      ],
+      "study": "eigenvector-reference-study.md",
+      "local_evidence_manifest": "frames/eigen-2026-10-06/manifest.json",
+      "frames": [
+        {
+          "seconds": 164,
+          "file": "frames/eigen-2026-10-06/first-paused.png",
+          "quality": "full viewport",
+          "sha256": "1c25273ccf0d047e856d39c9a210313d91253b5372314d057ccceadb2109facd"
+        },
+        {
+          "seconds": 174,
+          "file": "frames/eigen-2026-10-06/02-54.png",
+          "quality": "full viewport",
+          "sha256": "9bff7fa4bb2dda3e8f758b220cd640e107078a7726fed0436ddc5deeec57f117"
+        },
+        {
+          "seconds": null,
+          "file": "frames/eigen-2026-10-06/playback-1.png",
+          "quality": "cropped video top",
+          "sha256": "241116fefaa27696a19a83a04bfe3b73cd66fe63a0648d010f92dbd06ffbbe73"
+        },
+        {
+          "seconds": null,
+          "file": "frames/eigen-2026-10-06/playback-2.png",
+          "quality": "full viewport",
+          "sha256": "1efefa7e0bfbde910fa7a5662699501ac5fe188e70a1aa42a6b6c31eb72da26e"
+        },
+        {
+          "seconds": 181.536006,
+          "file": "frames/eigen-2026-10-06/03-01-536.png",
+          "quality": "full viewport",
+          "sha256": "1c8b4d4f3480e741139cf4b6c7facb230576420fd5c54468ba22f19e17d26631"
+        },
+        {
+          "seconds": 191.536006,
+          "file": "frames/eigen-2026-10-06/03-11-536.png",
+          "quality": "cropped video top",
+          "sha256": "95f0edb99a0be3e686e2d99c0a718cc8d5bf529d64566b954226a0721c4a154d"
+        },
+        {
+          "seconds": 201.536006,
+          "file": "frames/eigen-2026-10-06/03-21-536.png",
+          "quality": "full viewport",
+          "sha256": "1b37bd93d4bdd4ba903659d73c0881e5aeb9f1a9663506e0b06542eaadbb0b67"
+        },
+        {
+          "seconds": 211.536006,
+          "file": "frames/eigen-2026-10-06/03-31-536.png",
+          "quality": "full viewport",
+          "sha256": "f7ad2909231ea2ca6ec8865f0d1a9bdac6a643913fcf666e43fa55dcd20d1626"
+        },
+        {
+          "seconds": 246.536008,
+          "file": "frames/eigen-2026-10-06/04-06-536.png",
+          "quality": "full viewport",
+          "sha256": "02b7c8507a959e78819cf6c353bdbedf5b2946a678bbd0dc3b2cab0b9894b6be"
+        },
+        {
+          "seconds": 251.536008,
+          "file": "frames/eigen-2026-10-06/04-11-536.png",
+          "quality": "full viewport",
+          "sha256": "31ac2a491fe0b029f42d506bec1a6e8ab0b957c386a09b93b19608baf7813b95"
+        },
+        {
+          "seconds": 256.536007,
+          "file": "frames/eigen-2026-10-06/04-16-536.png",
+          "quality": "full viewport",
+          "sha256": "9b06c6db06d84e779461236d75c0984ed9c956f1c2d160f1358fe5a4018fb90d"
+        },
+        {
+          "seconds": 261.536006,
+          "file": "frames/eigen-2026-10-06/04-21-536.png",
+          "quality": "full viewport",
+          "sha256": "7e47ff4db2fae637a121c3087d8d2d914aa97ac9216acfd9e251b1bc72035503"
+        }
+      ],
+      "continuous_playback_review": false,
+      "audio_review": false,
+      "distribution": "Original written analysis only; reference screenshots/transcript excluded"
+    },
+    {
+      "id": "3b1b-divergence",
+      "creator": "3Blue1Brown",
+      "title": "Divergence and curl",
+      "url": "https://www.youtube.com/watch?v=rB83DpBJQsE",
+      "evidence_types": [
+        "sampled_video_frames",
+        "public_transcript_or_creator_caption_timings"
+      ],
+      "study": "divergence-reference-study.md",
+      "local_evidence_manifest": "frames/divergence-2026-10-06/manifest.json",
+      "frames": [
+        {
+          "seconds": 171.297394,
+          "file": "frames/divergence-2026-10-06/02-51-297.png",
+          "quality": "full browser viewport; paused DOM clock",
+          "sha256": "259df04be38bf386693e39439fc88a91dbf5bf65ab6144ed5bfbdc177477a89a"
+        },
+        {
+          "seconds": 186.297394,
+          "file": "frames/divergence-2026-10-06/03-06-297.png",
+          "quality": "full browser viewport; paused DOM clock",
+          "sha256": "4223c658c3ffaefb07b19fc30e0c04817b1819e4fde44ae75157e57f2596bdfa"
+        },
+        {
+          "seconds": 201.297394,
+          "file": "frames/divergence-2026-10-06/03-21-297.png",
+          "quality": "full browser viewport; paused DOM clock",
+          "sha256": "e6ff4e16cfde1b23a9a0d643060306e6085f6d34e75ffc2c1dbaf5a0bcbb566d"
+        },
+        {
+          "seconds": 216.297394,
+          "file": "frames/divergence-2026-10-06/03-36-297.png",
+          "quality": "full browser viewport; paused DOM clock",
+          "sha256": "6cfc7814372dc63ee272b2e7fb4ebd88a5990163954fd37be260efe5152d882b"
+        },
+        {
+          "seconds": 231.297394,
+          "file": "frames/divergence-2026-10-06/03-51-297.png",
+          "quality": "full browser viewport; paused DOM clock",
+          "sha256": "df907493c70b707cf1d1ac26b906c862f4f52fb6019148996f5e5c61f9095ca0"
+        },
+        {
+          "seconds": 246.297394,
+          "file": "frames/divergence-2026-10-06/04-06-297.png",
+          "quality": "full browser viewport; paused DOM clock",
+          "sha256": "ea6ca72addb175039d25999f424917a106839de039bcc8075f1bc8fa30352db4"
+        }
+      ],
+      "continuous_playback_review": false,
+      "audio_review": false,
+      "distribution": "Original written analysis only; reference screenshots/transcript excluded",
+      "local_query_extension": {
+        "manifest": "frames/divergence-local-query-2026-10-06/manifest.json",
+        "selected_source_quality": "1080p60",
+        "reported_video_size": [
+          1920,
+          1080
+        ],
+        "displayed_css_size_approx": [
+          873,
+          491
+        ],
+        "native_reference_screenshots": false,
+        "usable_paused_samples": [
+          {
+            "seconds": 216.297394,
+            "file": "frames/divergence-local-query-2026-10-06/frame-216-297.png",
+            "sha256": "548f69e1df6de58b3ca521dc8603b74d5d6974c31888cbf9535f8711be9138b5"
+          },
+          {
+            "seconds": 221.297394,
+            "file": "frames/divergence-local-query-2026-10-06/frame-221-297-full.png",
+            "sha256": "5a2b3add67760da60ef7abff810e359c310607d952fd23f48464c4e710b80c17"
+          },
+          {
+            "seconds": 226.297394,
+            "file": "frames/divergence-local-query-2026-10-06/frame-226-297-full.png",
+            "sha256": "2385db0f6ddb2a149d2be7c22b2cf3ba860f935eec1658834e25ac1feed351aa"
+          },
+          {
+            "seconds": 231.297394,
+            "file": "frames/divergence-local-query-2026-10-06/frame-231-297-full.png",
+            "sha256": "4351d92f63ae04a8f6c2f7f01cfdf38c80a41a4d361c59d4563f99a120b426d9"
+          },
+          {
+            "seconds": 236.297394,
+            "file": "frames/divergence-local-query-2026-10-06/frame-236-297-full.png",
+            "sha256": "7f654c56bdeb120845b7f6034f23625abeb79daf486f00cefd6643f574e345d4"
+          },
+          {
+            "seconds": 241.297394,
+            "file": "frames/divergence-local-query-2026-10-06/frame-241-297-full.png",
+            "sha256": "933bb0a474b7ba771e54cc6c0ac5e5951f6e0ed3884df35a33144a72f48fd2bf"
+          },
+          {
+            "seconds": 246.297394,
+            "file": "frames/divergence-local-query-2026-10-06/frame-246-297-full.png",
+            "sha256": "9200d70a147926cbc2500c05dc581c32249954d2224028a03837600fea574779"
+          }
+        ],
+        "scope": "Seven unobstructed paused browser states; clipped captures excluded; fixed readout and colored coordinate/query correspondence; not continuous playback or audio review"
+      },
+      "physical_handoff_extension": {
+        "manifest": "research/frames/divergence-handoff-2026-10-06/manifest.json",
+        "frames": 4,
+        "interval_seconds": [
+          251.297394,
+          266.297394
+        ],
+        "observation": "Local scalar query followed by concrete obstacle flow under a stable conditional physical qualification.",
+        "scope": "Paused browser samples; source 1080p, displayed about 873x491; exact transition and continuous playback unverified.",
+        "distribution": "Reference screenshots excluded."
+      },
+      "fluid_interpretation_extension": {
+        "study": "divergence-fluid-interpretation-study.md",
+        "manifest": "frames/divergence-fluid-interpretation-2026-10-06/manifest.json",
+        "sample_times_seconds": [
+          140,
+          145,
+          150,
+          155,
+          160,
+          165,
+          170
+        ],
+        "observations": "Phenomenon precedes scalar interpretation; selective neighborhoods brighten within retained field context.",
+        "limits": "Seven settled paused states only; no continuous playback or audio. Initial fast-seek captures excluded. Reference source/sink imagery does not establish conserved material transport.",
+        "distribution": "Original study only; reference pixels excluded."
+      }
+    },
+    {
+      "id": "3b1b-calculus-local-context",
+      "creator": "3Blue1Brown",
+      "title": "Integration and the fundamental theorem of calculus | Chapter 8, Essence of calculus",
+      "url": "https://www.youtube.com/watch?v=rfG8ce4nNh0",
+      "official_lesson": "https://www.3blue1brown.com/lessons/integration/",
+      "study": "research/calculus-local-context-study.md",
+      "local_evidence_manifest": "research/frames/calculus-local-increment-2026-10-06/manifest.json",
+      "evidence_types": [
+        "eight_paused_browser_frames",
+        "browser_exported_transcript",
+        "official_lesson"
+      ],
+      "interval_seconds": [
+        622.888933,
+        657.888933
+      ],
+      "observation": "Global graph/area retained while local strip and dimensions receive emphasis; no observed local zoom.",
+      "continuous_playback_review": false,
+      "audio_review": false,
+      "distribution": "Original study only; screenshots and transcript excluded."
+    }
+  ],
+  "completion_gate": {
+    "reference_parity_claim_allowed": false,
+    "needed": [
+      "full generated film review",
+      "continuous matched mechanism-sequence comparison",
+      "listening-capable narration review",
+      "independent critic with timecoded findings"
+    ],
+    "non_ml_reference_extension": "Eigenvector and divergence sampled-frame studies added; continuous comparison still needed"
+  },
+  "implementation_study": {
+    "file": "animation-source-study.md",
+    "source": "https://github.com/3b1b/videos/blob/f986605165fb9077f58f39b8cd227bb74c722fc4/_2024/transformers/embedding.py",
+    "revision": "f986605165fb9077f58f39b8cd227bb74c722fc4",
+    "exact_content_verified": true,
+    "caveat": "Source revision postdates sampled video; not a guaranteed released-edit reconstruction."
+  }
+}

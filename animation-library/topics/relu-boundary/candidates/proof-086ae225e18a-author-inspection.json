@@ -1,0 +1,304 @@
+{
+  "sourceSha256": "086ae225e18ad9e9baa234d210c98f647d7fdf2d611819d7bd7fa870394520c3",
+  "sourcePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\relu-boundary\\proof.js",
+  "manifestPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\captures.json",
+  "manifestSha256": "5dc2b642d7638a0199e9b493b60eb12ee0602099b33bd93cada2a5f2be5c6489",
+  "imageCount": 14,
+  "allSuppliedImagesPersonallyViewed": true,
+  "images": [
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-0.jpg",
+      "imageSha256": "a641c4de086126e9ad93da8e4a95a12b45d32d0b6afb58605df12bdb0057ee06",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-0.txt",
+      "axSha256": "f664e1783dfeefbc79ff6e5046f1bb4e3b4ab1d0283f463f65e9ea07dbfd74e1",
+      "requestedTime": 0,
+      "actualTime": 0,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with native view_image; source-bound browser still plus AX sidecar. No playback watched.",
+      "findings": "Empty dark explanation canvas; navigation and transport visible. No inherited mathematical objects. Initial state consistent with intended entry.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-0.9.jpg",
+      "imageSha256": "7a2dc6cdfe0afe0ffaf438a63ec87dfa9d2be5c95510856a431af5524b03d583",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-0.9.txt",
+      "axSha256": "5ddf54bc5c9217fe4ba85779068ad1e9306281b5f923306fd1b0ca5f78a7a8fa",
+      "requestedTime": 0.9,
+      "actualTime": 0.8999999761581421,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with native view_image; source-bound browser still plus AX sidecar. No playback watched.",
+      "findings": "Negative selected input -2 is orange in the input readout and on the feature x axis. Teal activation is a zero dot at the separate magnitude ruler. Orange boundary point sits at baseline1/2. Score and a definition readable; feature space and activation magnitude explicitly distinguished.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-1.4.jpg",
+      "imageSha256": "c5a4596ef25a9e2b088ed08d775ef37e37c128e3b1543394511054e01bc0c10e",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-1.4.txt",
+      "axSha256": "ceae302dc87082cde62ce8683aa831627823142de4d8775a065294ebec6930e2",
+      "requestedTime": 1.4,
+      "actualTime": 1.399999976158142,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with native view_image; source-bound browser still plus AX sidecar. No playback watched.",
+      "findings": "Input -1, zero activation, and boundary point at1/2 remain linked by color and vertical guide. The blue trace from-2 to-1 is horizontal. Negative input has not been shown as negative activation.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-2.45.jpg",
+      "imageSha256": "9bae7606f7983c853b00cccf42f7e799a6674ba4a6155b9173aa8ba25b4e0458",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-2.45.txt",
+      "axSha256": "5fd4313858bbe4f45a1d1535258226360afccf0131453187a170aa9d2278c302",
+      "requestedTime": 2.45,
+      "actualTime": 2.450000047683716,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with native view_image; source-bound browser still plus AX sidecar. No playback watched.",
+      "findings": "Input1.1 produces a positive teal activation near magnitude1.1. Existing negative boundary segment remains. No positive boundary dot asserts a completed y value before the weight/transfer operation. Selected feature x remains below the baseline.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-3.2.jpg",
+      "imageSha256": "02bd8b4cf1d444873cf2673f2bce55b5d8cc2d15ba2824cc1fabe7b88344bdc9",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-3.2.txt",
+      "axSha256": "552b14368265d328b94a5853286c91ad08b9f32dfc9109986d5ca5474c37fcea",
+      "requestedTime": 3.2,
+      "actualTime": 3.200000047683716,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with native view_image; source-bound browser still plus AX sidecar. No playback watched.",
+      "findings": "Original activation2 retained at left. A separate equal-length teal copy appears to its right; ×1/2 belongs locally above the copy. This is a target operation at its start, not an assertion that the still-full copy already measures half. The closest label/copy approach is visibly clear.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-3.525.jpg",
+      "imageSha256": "b2a0b4814436e8beecffa8af1936a26a87658fe2988857053f8513b0550a5323",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-3.525.txt",
+      "axSha256": "081f75ab846b4fd8f7500303714dadfb5e272546083dfb52ae536a41581115d2",
+      "requestedTime": 3.525,
+      "actualTime": 3.5250000953674316,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with native view_image; source-bound browser still plus AX sidecar. No playback watched.",
+      "findings": "Original length2 retained while the neighboring copy has shortened partway. ×1/2 still belongs to the copy. No boundary-equation annotation competes with this operation; no glyph overprint.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-4.475.jpg",
+      "imageSha256": "95a2f55be7665d848b61fbb02ff081bde9b4b87c7cef75963dcaf800cecbed2a",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-4.475.txt",
+      "axSha256": "8eb8202aeefbf5265d14ba1b01e1d4560eb2720650b0e3e44571bc1faf23dd19",
+      "requestedTime": 4.475,
+      "actualTime": 4.474999904632568,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with native view_image; source-bound browser still plus AX sidecar. No playback watched.",
+      "findings": "Half-length teal copy is in transit across the feature plane, intersecting the blue flat trace. Selected orange input remains at2; original activation2 remains atleft. Halving label has exited and boundary equation/dot are absent. This intermediate copy is a transferring length, not yet a boundary ordinate; sequence context is needed to read that motion.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-4.95.jpg",
+      "imageSha256": "63de31b16f5ddf663d05fa28ac2213c2962428beada66d62b48e41e70eed0a38",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-4.95.txt",
+      "axSha256": "d044f4cd5c668bdf15dc6bb1b04d232e94df5dee53a8084fc8d0f22d8eb0f37b",
+      "requestedTime": 4.95,
+      "actualTime": 4.949999809265137,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with native view_image; source-bound browser still plus AX sidecar. No playback watched.",
+      "findings": "Copy now rests on baseline1/2 at selected x2, reaching the orange boundary point at1.5. Original activation2 is still present. Incoming blue boundary equation is partly faded in but legible; ×1/2 operation label is absent. Retained activation definition and incoming feature equation have distinct spatial ownership.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-5.55.jpg",
+      "imageSha256": "bab62fd4752ef99ec2ad7a4cea5c80341ab41435b11711ded1dc90aaad3acfc5",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-5.55.txt",
+      "axSha256": "c3501c9e060550f9ac20a30b1160210d8a0fcb3f44e01e3ef933cfcbeb9a8b35",
+      "requestedTime": 5.55,
+      "actualTime": 5.550000190734863,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with native view_image; source-bound browser still plus AX sidecar. No playback watched.",
+      "findings": "At input1, original activation is1 and the graph copy extends half that physical length above baseline1/2. The upper orange dot lies at the tip and the sloped trace reaches it from x2. Feature x marker, baseline, and contribution remain distinct.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-6.05.jpg",
+      "imageSha256": "3e88c1db1ee9d7d5120c8fbf636738a1fc675bc85b78ad29de438fb109df9e7e",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-6.05.txt",
+      "axSha256": "bc106c05b85f227ac45612d695e95d5dce5fe0086fe1f3d5dd4f544bd572f787",
+      "requestedTime": 6.05,
+      "actualTime": 6.050000190734863,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with native view_image; source-bound browser still plus AX sidecar. No playback watched.",
+      "findings": "At x0, activation and weighted copy collapse tozero. Orange boundary point meets the joint of the horizontal and sloped blue pieces at baseline1/2. No derivative annotation or false unique derivative at the kink is present.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-6.65.jpg",
+      "imageSha256": "e976084869029408efc0c210a31ac2af66d57949318f98daa072f08b8f489a93",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-6.65.txt",
+      "axSha256": "3992863e909592efa00b4cd7e8f94b3fd29a9bab84c9eb321e996e624d7b3582",
+      "requestedTime": 6.65,
+      "actualTime": 6.650000095367432,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with native view_image; source-bound browser still plus AX sidecar. No playback watched.",
+      "findings": "Returned input2, original activation2, weighted contribution1 and upper dot1.5. Both finite boundary pieces are retained and joined. Completed blue boundary equation is readable and consistent with the score above.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-7.799.jpg",
+      "imageSha256": "e82f502824c4bd387b22be895c69f26d7bb93487abd6d3cfdd34e187143590a5",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\canonical-7.799.txt",
+      "axSha256": "eccafc1f6fbe537c5d4dc0231aaf9c411f9d5460a164919156317ca3de46ba63",
+      "requestedTime": 7.799,
+      "actualTime": 7.798999786376953,
+      "viewport": [
+        1280,
+        720
+      ],
+      "decodedDimensions": [
+        1280,
+        720
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with native view_image; source-bound browser still plus AX sidecar. No playback watched.",
+      "findings": "Settled result matches6.65: original activation, half-sized transferred ordinate, baseline and completed boundary survive during the reading hold. All explanation stays above transport; fractions and labels remain readable.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\tall-4.475.jpg",
+      "imageSha256": "82d34b8b7ed23b6d2b97bc5ec3b78e1c39fba3baff482f2223f5cc1ef5c2acad",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\tall-4.475.txt",
+      "axSha256": "923fa6987fce6d7fc4826864fbcc7c7658c0cb5e41256ce510d0f254ae439a50",
+      "requestedTime": 4.475,
+      "actualTime": 4.474999904632568,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "decodedDimensions": [
+        1530,
+        1039
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with native view_image; source-bound browser still plus AX sidecar. No playback watched.",
+      "findings": "Tall host uniformly fits the whole stage, including labels and control strip, with black space above/below. Transfer interior matches canonical4.475; no clipping or aspect distortion. Transit ambiguity is unchanged, not introduced by resizing.",
+      "materialDefectObserved": false
+    },
+    {
+      "imagePath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\tall-7.799.jpg",
+      "imageSha256": "b05bbb690462a73886188c10338451f01fb7d81330bab75c57dd402e6432b496",
+      "axPath": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\production-captures\\relu-boundary\\proof-086ae225e18a\\tall-7.799.txt",
+      "axSha256": "fdbc2c7171fb2b913a54ac4dc5e2f5c29baff894fd5b27ef6b94826cb5a78924",
+      "requestedTime": 7.799,
+      "actualTime": 7.798999786376953,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "decodedDimensions": [
+        1530,
+        1039
+      ],
+      "encoding": "JPEG",
+      "modality": "Personally viewed with native view_image; source-bound browser still plus AX sidecar. No playback watched.",
+      "findings": "Tall result retains the same geometrical proportions and mathematical/annotation relationships as canonical result. Navigation and transport remain visible; no material label clipping or control overlap.",
+      "materialDefectObserved": false
+    }
+  ],
+  "discoveryProvenance": "Author inspected all14 images before any parent perceptual verdict or defect cue. Parent provided only capture manifest and inspection scope. No repairs performed; frozen proof source unchanged.",
+  "materialFindings": [],
+  "reviewFocus": [
+    {
+      "time": 4.475,
+      "issue": "The translated copy crosses the existing horizontal trace. The absence of a boundary-point marker and incoming boundary equation makes this an intermediate transfer, but stills cannot certify whether the0.75-second motion makes ownership sufficiently clear. Independent motion gate should inspect this passage.",
+      "isConfirmedDefect": false
+    }
+  ],
+  "combinedMeaning": "The score uses the retained a definition. Copy-halving label belongs to the temporary copy and has exited before boundary-equation entrance. In the result, the teal segment represents contributiona/2 above baseline1/2, not the full ordinate. Its tip, not its length fromzero, is the boundary y. Orange marks identify the same selected x in the input readout and feature plane. No simultaneous outgoing and incoming operation labels compete.",
+  "referenceComparison": "The proof transfers a retained finite component into an existing mathematical construction, analogous to approved component copy/transform/translation. A large unboxed feature plane shares the frame with local activation length and algebra. It avoids a centered headline/inset chart/footer or recap card. It is sparser and uses two explicit representations because activation is not a feature coordinate. Matching temporal quality remains unverified.",
+  "controlsAndAspect": "All viewed mathematical labels and strokes clear canonical navigation y0–44 and transport y640–720. Both1530×1039 witnesses show a uniformly fitted1280×720 stage with black top/bottom space; no observed world/label separation. Fullscreen API, play/pause and seeking behavior not personally exercised.",
+  "uncoveredIntervals": "These are14 isolated stills. Every open interval between requested sample times is visually unobserved; canonical samples0,.9,1.4,2.45,3.2,3.525,4.475,4.95,5.55,6.05,6.65,7.799. Tall only4.475 and7.799. Exact7.8 endpoint is covered by native executed state, not a screenshot. No uninterrupted playback or perceptual pacing claim.",
+  "status": "Author inspection receipt complete; no material defect independently observed in supplied stills. Await independent four-part proof gate; not an acceptance verdict."
+}

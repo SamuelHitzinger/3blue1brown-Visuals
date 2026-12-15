@@ -1,0 +1,48 @@
+--- animation-library\skill-history\v6\ANI1.md
++++ animation-library\skills\ani1\SKILL.md
+@@ -120,11 +120,17 @@
+ annotation-to-object contact while preventing strokes from crossing glyphs.
+ Trace the whole connector route past nearby competing referents. Reaching the
+ right endpoint is insufficient if the route visually assigns it to another label.
++Crossing another curve alone is not a failure: judge the visible endpoint, color,
++line weight, and competing referents together.
+ Also read neighboring labels as a group without their connectors: proximity can
+ attach an arc label to a clock or combine two endpoint labels into one expression
+ even when glyph bounds never overlap. Make each label's intended object or group
+ clear through local placement and anchoring. Judge the resulting meaning, not a
+ universal minimum gap; closely set notation can be correct.
++Include outgoing and incoming annotations while both are visible, even when they
++are separate objects. If their combined display obscures which operation is
++current, finish the old label's exit before the new entrance or clarify ownership
++spatially. Co-visible labels are allowed when their relationship stays clear.
+ 
+ **Render one representative 3–8 second motion proof first.** Include setup, the
+ hard explanatory transformation, endpoint, and hold at delivery aspect ratio.
+--- animation-library\skill-history\v6\ORCH1.md
++++ animation-library\skills\orch1\SKILL.md
+@@ -66,7 +66,11 @@
+ independently of authored literals, using a definition, calculation, or primary
+ subject source; agreement with an author's expected string alone is insufficient.
+ Include direct label grouping and competing referents even without connectors or
+-glyph overlap. Judge local association rather than imposing a universal gap.
++glyph overlap. Request an interior witness where outgoing and incoming annotations
++are co-visible, including separate objects. Judge their combined meaning and
++ownership rather than imposing a universal gap or banning co-visible labels.
++Assess a leader's endpoint, color, and line weight with nearby referents; crossing
++another curve alone does not establish a wrong association.
+ A correct slope or endpoint does not certify
+ the finite geometry shown. Record who first found each defect and whether a
+ parent cue preceded author inspection; repair counts alone are not evidence of
+--- animation-library\skill-history\v6\ani1-references\review-gate.md
++++ animation-library\skills\ani1\references\review-gate.md
+@@ -70,6 +70,10 @@
+ misidentify a subtotal as a finished result? Inspect boundaries and holds as well
+ as individual values. Distinguish target-operation labels during construction
+ from assertions of current measurements; check equality when construction settles.
++Include co-visible outgoing/incoming annotations, even across separate objects:
++can the viewer distinguish their operations and ownership at the interior time?
++For crossing leaders, judge the endpoint and visual hierarchy; a curve intersection
++alone is not evidence of wrong association.
+ 
+ During formula morphs, inspect internal old/new glyph layers as well as neighboring
+ objects. Check that common operators and unchanged results retain their anchors;

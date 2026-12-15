@@ -1,0 +1,9313 @@
+{
+  "source_sha256": "6326c309ed588d0803f97f71addb487151609e9e3f736f9e9f6c3d69ab054dfc",
+  "duration": 76.00000000000003,
+  "status": "native independent subject and glyph checks passed; rendered inspection pending",
+  "sampleRateHz": 60,
+  "samples": 4561,
+  "independentDerivation": {
+    "definition": "y_next=y+h*f(x,y),f=y;N=1/h",
+    "coarse": [
+      [
+        0,
+        1
+      ],
+      [
+        0.5,
+        1.5
+      ],
+      [
+        1,
+        2.25
+      ]
+    ],
+    "fine": [
+      [
+        0,
+        1
+      ],
+      [
+        0.25,
+        1.25
+      ],
+      [
+        0.5,
+        1.5625
+      ],
+      [
+        0.75,
+        1.953125
+      ],
+      [
+        1,
+        2.44140625
+      ]
+    ],
+    "originalExact": [
+      1,
+      2.718281828459045
+    ],
+    "restartedExact": {
+      "anchor": [
+        0.5,
+        1.5
+      ],
+      "incomingSlope": 1,
+      "derivativeAtAnchor": 1.5,
+      "endpoint": [
+        1,
+        2.4730819060501923
+      ],
+      "formula": "1.5*exp(x-.5)"
+    },
+    "expectedErrors": {
+      "local": 0.2230819060501923,
+      "coarseGlobal": 0.4682818284590451,
+      "fineGlobal": 0.2768755784590451
+    },
+    "maxRestartChordError": 0.00008515877486470202
+  },
+  "nativeRelations": [
+    "same origin and existing approximate points remain continuous through reframe",
+    "each finite Euler segment has its own approximate-anchor slope",
+    "growing run/rise components meet the moving endpoint",
+    "step counts2 and4 end at the same x1",
+    "original exp(x) path vertices checked independently",
+    "restarted exact curve starts at(.5,1.5), distinct from original exp(.5)",
+    "local and global brackets span their stated native endpoint ordinates",
+    "fine endpoint hidden while local exact endpoint is nearby; local leader gone before full global bracket enters"
+  ],
+  "criticalCompiledText": {
+    "model": "y'=y,\\qquad y(0)=1",
+    "coarse-h": "\\text{choose }h=0.5",
+    "coarse-rise-text": "0.5\\times1",
+    "coarse-half-value": "1.5",
+    "coarse-arithmetic": "1+0.5\\times1=1.5",
+    "step-rule": "y_{n+1}=y_n+h\\,y_n",
+    "first-h": "h=0.25",
+    "first-rise-text": "0.25\\times1",
+    "midpoint-value": "y_1=1.25",
+    "second-slope": "f(0.25,1.25)=1.25",
+    "second-h": "h=0.25",
+    "second-rise-text": "0.25\\times1.25",
+    "fine-half-value": "1.5625",
+    "exact-half-value": "e^{0.5}\\approx1.6487",
+    "half-gap-positive": "\\Delta>0",
+    "exact-end-value": "e\\approx2.7183",
+    "coarse-second-h": "h=0.5",
+    "coarse-second-slope": "\\text{slope}=1.5",
+    "coarse-second-rise-text": "0.5\\times1.5",
+    "coarse-end-value": "2.25",
+    "third-h": "h=0.25",
+    "third-slope": "\\text{slope}=1.5625",
+    "third-rise-text": "0.25\\times1.5625",
+    "third-point-value": "y_3=1.953125",
+    "fourth-slope": "\\text{slope}=1.953125",
+    "fourth-h": "h=0.25",
+    "fourth-rise-text": "0.25\\times1.953125",
+    "fine-end-value": "y_4=2.44140625",
+    "fine-global-name": "\\text{accumulated error}",
+    "fine-global-value": "e-y_4\\approx0.2769",
+    "restart-formula": "z(x)=1.5e^{x-0.5}",
+    "restart-anchor-value": "z(0.5)=1.5",
+    "restart-end-value": "1.5e^{0.5}\\approx2.4731",
+    "local-error-name": "\\text{local step error}",
+    "local-error-value": "\\delta\\approx0.2231",
+    "coarse-global-name": "\\text{accumulated error}",
+    "coarse-global-value": "e-2.25\\approx0.4683"
+  },
+  "labelStrokeCollisions": [],
+  "labelLabelCollisions": [],
+  "stageProblems": [],
+  "closestGlyphStrokeApproaches": [
+    {
+      "label": "x-value-0.75",
+      "object": "x-tick-0.75",
+      "gap": 12.024000000000024,
+      "time": 32.11666666666667
+    },
+    {
+      "label": "x-value-0",
+      "object": "x-tick-0",
+      "gap": 12.144000000000029,
+      "time": 0.21666666666666667
+    },
+    {
+      "label": "x-value-0.25",
+      "object": "x-tick-0.25",
+      "gap": 12.144000000000029,
+      "time": 0.21666666666666667
+    },
+    {
+      "label": "x-value-0.5",
+      "object": "x-tick-0.5",
+      "gap": 12.144000000000029,
+      "time": 0.21666666666666667
+    },
+    {
+      "label": "x-value-1",
+      "object": "x-tick-1",
+      "gap": 12.408000000000039,
+      "time": 32.11666666666667
+    },
+    {
+      "label": "fourth-h",
+      "object": "coarse-second",
+      "gap": 14.479978203348027,
+      "time": 44.416666666666664
+    },
+    {
+      "label": "y-name",
+      "object": "y-axis",
+      "gap": 17.62300000000001,
+      "time": 0.23333333333333334
+    },
+    {
+      "label": "first-h",
+      "object": "coarse-run",
+      "gap": 19.012000000000036,
+      "time": 12.283333333333333
+    },
+    {
+      "label": "y-value-1.25",
+      "object": "y-tick-1.25",
+      "gap": 19.125999999999998,
+      "time": 0.21666666666666667
+    },
+    {
+      "label": "y-value-1.75",
+      "object": "y-tick-1.75",
+      "gap": 19.125999999999998,
+      "time": 0.21666666666666667
+    },
+    {
+      "label": "first-h",
+      "object": "first-run",
+      "gap": 19.162000000000035,
+      "time": 12.8
+    },
+    {
+      "label": "first-h",
+      "object": "first-rise",
+      "gap": 19.162000000000035,
+      "time": 12.8
+    },
+    {
+      "label": "third-h",
+      "object": "coarse-second",
+      "gap": 19.601813885367815,
+      "time": 40.28333333333333
+    },
+    {
+      "label": "coarse-h",
+      "object": "coarse-run",
+      "gap": 19.624000000000002,
+      "time": 3.6166666666666667
+    },
+    {
+      "label": "coarse-h",
+      "object": "first-run",
+      "gap": 19.774,
+      "time": 13.3
+    },
+    {
+      "label": "coarse-h",
+      "object": "first-rise",
+      "gap": 19.774,
+      "time": 13.3
+    },
+    {
+      "label": "x-value-0.75",
+      "object": "interval",
+      "gap": 20.024000000000022,
+      "time": 32.1
+    },
+    {
+      "label": "x-value-0",
+      "object": "interval",
+      "gap": 20.144000000000027,
+      "time": 0.23333333333333334
+    },
+    {
+      "label": "x-value-0.25",
+      "object": "interval",
+      "gap": 20.144000000000027,
+      "time": 0.23333333333333334
+    },
+    {
+      "label": "x-value-0.5",
+      "object": "interval",
+      "gap": 20.144000000000027,
+      "time": 0.23333333333333334
+    },
+    {
+      "label": "second-h",
+      "object": "second-run",
+      "gap": 20.161999999999978,
+      "time": 19.183333333333334
+    },
+    {
+      "label": "second-h",
+      "object": "second-rise",
+      "gap": 20.161999999999978,
+      "time": 19.183333333333334
+    },
+    {
+      "label": "x-value-1",
+      "object": "interval",
+      "gap": 20.408000000000037,
+      "time": 32.1
+    },
+    {
+      "label": "fourth-h",
+      "object": "fourth-run",
+      "gap": 20.911999999999978,
+      "time": 44.833333333333336
+    },
+    {
+      "label": "fourth-h",
+      "object": "fourth-rise",
+      "gap": 20.911999999999978,
+      "time": 44.833333333333336
+    },
+    {
+      "label": "restart-anchor-value",
+      "object": "restart-anchor-leader",
+      "gap": 21.011150937421156,
+      "time": 54.483333333333334
+    },
+    {
+      "label": "coarse-second-h",
+      "object": "coarse-second-run",
+      "gap": 21.161999999999978,
+      "time": 35.233333333333334
+    },
+    {
+      "label": "coarse-second-h",
+      "object": "coarse-second-rise",
+      "gap": 21.161999999999978,
+      "time": 35.233333333333334
+    },
+    {
+      "label": "midpoint-value",
+      "object": "midpoint-leader",
+      "gap": 21.307308992035072,
+      "time": 14.083333333333334
+    },
+    {
+      "label": "coarse-h",
+      "object": "x-tick-0.25",
+      "gap": 21.544000000000004,
+      "time": 3.216666666666667
+    },
+    {
+      "label": "third-h",
+      "object": "coarse-midpoint",
+      "gap": 22.989016280665105,
+      "time": 40.28333333333333
+    },
+    {
+      "label": "third-h",
+      "object": "third-run",
+      "gap": 23.161999999999978,
+      "time": 40.55
+    },
+    {
+      "label": "third-h",
+      "object": "third-rise",
+      "gap": 23.161999999999978,
+      "time": 40.55
+    },
+    {
+      "label": "y-value-1.5",
+      "object": "y-tick-1.5",
+      "gap": 24.875999999999998,
+      "time": 0.21666666666666667
+    },
+    {
+      "label": "y-value-2.5",
+      "object": "y-tick-2.5",
+      "gap": 24.875999999999998,
+      "time": 32.11666666666667
+    },
+    {
+      "label": "y-value-1.25",
+      "object": "y-axis",
+      "gap": 25.125999999999998,
+      "time": 0.23333333333333334
+    },
+    {
+      "label": "y-value-1.75",
+      "object": "y-axis",
+      "gap": 25.125999999999998,
+      "time": 0.23333333333333334
+    },
+    {
+      "label": "second-slope",
+      "object": "fine-half-point",
+      "gap": 26.08441094341237,
+      "time": 20.05
+    },
+    {
+      "label": "x-value-0",
+      "object": "y-axis",
+      "gap": 26.144000000000027,
+      "time": 32
+    },
+    {
+      "label": "fourth-h",
+      "object": "third-rise",
+      "gap": 26.309200000000033,
+      "time": 44.416666666666664
+    }
+  ],
+  "occupiedGlyphMotionEnvelopes": {
+    "y-value-1": [
+      171.159,
+      512.341,
+      219.071,
+      557.659
+    ],
+    "y-value-1.25": [
+      156.462,
+      392.088,
+      234.274,
+      497.912
+    ],
+    "y-value-1.5": [
+      162.212,
+      272.088,
+      228.524,
+      437.912
+    ],
+    "y-value-1.75": [
+      156.462,
+      151.973,
+      234.274,
+      378.027
+    ],
+    "y-name": [
+      187.952,
+      76.2655,
+      241.777,
+      93.7345
+    ],
+    "model": [
+      386.7744,
+      88.58798,
+      651.6136,
+      121.4145
+    ],
+    "x-value-0": [
+      214.936,
+      610.744,
+      265.04,
+      627.256
+    ],
+    "x-value-0.25": [
+      347.1,
+      610.744,
+      575.112,
+      627.256
+    ],
+    "x-value-0.5": [
+      500.6,
+      610.744,
+      864.112,
+      627.256
+    ],
+    "x-name": [
+      848.223,
+      587.8845,
+      903.372,
+      600.1155
+    ],
+    "coarse-h": [
+      471.1974,
+      540.524,
+      638.3436,
+      559.856
+    ],
+    "coarse-rise-text": [
+      950.5476,
+      440.712,
+      1028.5344,
+      459.288
+    ],
+    "coarse-half-value": [
+      974.876,
+      329.024,
+      1008.052,
+      348.976
+    ],
+    "coarse-arithmetic": [
+      903.2266,
+      390.902,
+      1097.6374,
+      411.098
+    ],
+    "step-rule": [
+      903.44125,
+      487.823,
+      1095.39127,
+      512.176298
+    ],
+    "first-h": [
+      360.8092,
+      539.912,
+      454.1128,
+      558.528
+    ],
+    "first-rise-text": [
+      603.5088,
+      470.056,
+      691.6072,
+      487.944
+    ],
+    "midpoint-value": [
+      367.05264999999997,
+      330.2415,
+      474.13734999999997,
+      353.7585
+    ],
+    "second-slope": [
+      540.5423,
+      230.5,
+      765.5657,
+      257.5
+    ],
+    "second-h": [
+      655.8092,
+      420.912,
+      749.1128,
+      439.528
+    ],
+    "second-rise-text": [
+      943.8948,
+      393.056,
+      1065.7932,
+      410.944
+    ],
+    "fine-half-value": [
+      970.126,
+      272.024,
+      1046.802,
+      291.976
+    ],
+    "exact-half-value": [
+      987.9363,
+      154.771376,
+      1136.7117,
+      179.22965
+    ],
+    "half-gap-positive": [
+      957.2429,
+      219.10089503196926,
+      1026.9191,
+      239.51289503196924
+    ],
+    "y-value-2": [
+      170.4,
+      302.341,
+      179.577,
+      317.659
+    ],
+    "y-value-2.5": [
+      161.453,
+      182.088,
+      188.524,
+      197.912
+    ],
+    "x-value-0.75": [
+      642.1,
+      610.624,
+      682.612,
+      627.376
+    ],
+    "x-value-1": [
+      805.992,
+      611.008,
+      814.248,
+      626.992
+    ],
+    "exact-end-value": [
+      989.2554,
+      90.577,
+      1110.6366,
+      109.423
+    ],
+    "coarse-second-h": [
+      622.3092,
+      451.912,
+      702.6128,
+      470.528
+    ],
+    "coarse-second-slope": [
+      511.3124,
+      218.012,
+      638.2016,
+      241.988
+    ],
+    "coarse-second-rise-text": [
+      951.8948,
+      418.056,
+      1047.7932,
+      435.944
+    ],
+    "coarse-end-value": [
+      1005.669,
+      330.024,
+      1054.302,
+      349.976
+    ],
+    "third-h": [
+      542.0592,
+      438.912,
+      635.3628,
+      457.528
+    ],
+    "third-slope": [
+      476.1712,
+      228.456,
+      637.3608,
+      251.544
+    ],
+    "third-rise-text": [
+      935.8948,
+      411.056,
+      1083.7932,
+      428.944
+    ],
+    "third-point-value": [
+      379.0507,
+      282.677,
+      534.1693,
+      305.323
+    ],
+    "fourth-slope": [
+      519.1712,
+      157.456,
+      706.3608,
+      180.544
+    ],
+    "fourth-h": [
+      689.5592,
+      342.912,
+      782.8628,
+      361.528
+    ],
+    "fourth-rise-text": [
+      922.8948,
+      391.056,
+      1096.7932,
+      408.944
+    ],
+    "fine-end-value": [
+      979.55265,
+      255.093,
+      1167.63735,
+      278.907
+    ],
+    "fine-global-name": [
+      954.376,
+      155.54,
+      1141.768,
+      172.46
+    ],
+    "fine-global-value": [
+      958.2438999999999,
+      195.1065,
+      1137.6211,
+      218.8935
+    ],
+    "restart-formula": [
+      418.543,
+      87.99264,
+      619.91917,
+      122.0085
+    ],
+    "restart-anchor-value": [
+      310.1862,
+      346,
+      441.3978,
+      372
+    ],
+    "restart-end-value": [
+      976.5475,
+      163.6772,
+      1143.7025,
+      186.32375
+    ],
+    "local-error-name": [
+      971.788,
+      207.344,
+      1124.164,
+      228.656
+    ],
+    "local-error-value": [
+      987.4714,
+      248.0235,
+      1107.5296,
+      267.9765
+    ],
+    "coarse-global-name": [
+      954.376,
+      172.54,
+      1141.768,
+      189.46
+    ],
+    "coarse-global-value": [
+      946.75,
+      220.7535,
+      1149.142,
+      239.6265
+    ]
+  },
+  "internalGlyphLayers": [
+    {
+      "time": 2,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 4,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-h",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 7,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-h",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-rise-text",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 10,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-h",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-rise-text",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-half-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-arithmetic",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "step-rule",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 13,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-h",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-rise-text",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-half-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-arithmetic",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "step-rule",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "first-h",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "first-rise-text",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 16,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-half-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "first-h",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "first-rise-text",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "midpoint-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "second-slope",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 19.5,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-half-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "first-h",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "first-rise-text",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "midpoint-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "second-slope",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "second-h",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "second-rise-text",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 22,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-half-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fine-half-value",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 27,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-half-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fine-half-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-half-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "half-gap-positive",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 30.75,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 33,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-end-value",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 35.5,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-second-h",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-second-slope",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-second-rise-text",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 38,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-end-value",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 41,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "third-h",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "third-slope",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "third-rise-text",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 43,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "third-h",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "third-rise-text",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "third-point-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fourth-slope",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 45.5,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "third-h",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "third-rise-text",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "third-point-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fourth-slope",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fourth-h",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fourth-rise-text",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 48,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fine-end-value",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 52,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fine-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fine-global-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fine-global-value",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 55,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "restart-formula",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "restart-anchor-value",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 57.5,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "restart-formula",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "restart-anchor-value",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 61,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "restart-formula",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "restart-anchor-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "restart-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "local-error-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "local-error-value",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 64,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-global-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-global-value",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 67,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-global-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-global-value",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 71,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fine-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fine-global-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fine-global-value",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 74,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fine-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fine-global-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fine-global-value",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    },
+    {
+      "time": 76,
+      "formulaMorphLayerCount": 0,
+      "allVisibleLatexLayers": [
+        {
+          "id": "y-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-1.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "model",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.25",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "y-value-2.5",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-0.75",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "x-value-1",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "exact-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "coarse-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fine-end-value",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fine-global-name",
+          "layerCount": 1,
+          "morph": null
+        },
+        {
+          "id": "fine-global-value",
+          "layerCount": 1,
+          "morph": null
+        }
+      ]
+    }
+  ],
+  "textSamples": [
+    {
+      "time": 2,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        }
+      ]
+    },
+    {
+      "time": 4,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "coarse-h",
+          "tex": "\\text{choose }h=0.5",
+          "opacity": 0.7407407407407407,
+          "bounds": [
+            471.1974,
+            540.524,
+            638.3436,
+            559.856
+          ]
+        }
+      ]
+    },
+    {
+      "time": 7,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "coarse-h",
+          "tex": "\\text{choose }h=0.5",
+          "opacity": 1,
+          "bounds": [
+            471.1974,
+            540.524,
+            638.3436,
+            559.856
+          ]
+        },
+        {
+          "id": "coarse-rise-text",
+          "tex": "0.5\\times1",
+          "opacity": 0.7407407407407407,
+          "bounds": [
+            950.5476,
+            440.712,
+            1028.5344,
+            459.288
+          ]
+        }
+      ]
+    },
+    {
+      "time": 10,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "coarse-h",
+          "tex": "\\text{choose }h=0.5",
+          "opacity": 1,
+          "bounds": [
+            471.1974,
+            540.524,
+            638.3436,
+            559.856
+          ]
+        },
+        {
+          "id": "coarse-rise-text",
+          "tex": "0.5\\times1",
+          "opacity": 1,
+          "bounds": [
+            950.5476,
+            440.712,
+            1028.5344,
+            459.288
+          ]
+        },
+        {
+          "id": "coarse-half-value",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            974.876,
+            329.024,
+            1008.052,
+            348.976
+          ]
+        },
+        {
+          "id": "coarse-arithmetic",
+          "tex": "1+0.5\\times1=1.5",
+          "opacity": 1,
+          "bounds": [
+            903.2266,
+            390.902,
+            1097.6374,
+            411.098
+          ]
+        },
+        {
+          "id": "step-rule",
+          "tex": "y_{n+1}=y_n+h\\,y_n",
+          "opacity": 1,
+          "bounds": [
+            903.44125,
+            487.823,
+            1095.39127,
+            512.176298
+          ]
+        }
+      ]
+    },
+    {
+      "time": 13,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "coarse-h",
+          "tex": "\\text{choose }h=0.5",
+          "opacity": 0.5,
+          "bounds": [
+            471.1974,
+            540.524,
+            638.3436,
+            559.856
+          ]
+        },
+        {
+          "id": "coarse-rise-text",
+          "tex": "0.5\\times1",
+          "opacity": 0.5,
+          "bounds": [
+            950.5476,
+            440.712,
+            1028.5344,
+            459.288
+          ]
+        },
+        {
+          "id": "coarse-half-value",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            974.876,
+            329.024,
+            1008.052,
+            348.976
+          ]
+        },
+        {
+          "id": "coarse-arithmetic",
+          "tex": "1+0.5\\times1=1.5",
+          "opacity": 0.5,
+          "bounds": [
+            903.2266,
+            390.902,
+            1097.6374,
+            411.098
+          ]
+        },
+        {
+          "id": "step-rule",
+          "tex": "y_{n+1}=y_n+h\\,y_n",
+          "opacity": 0.5,
+          "bounds": [
+            903.44125,
+            487.823,
+            1095.39127,
+            512.176298
+          ]
+        },
+        {
+          "id": "first-h",
+          "tex": "h=0.25",
+          "opacity": 0.5,
+          "bounds": [
+            360.8092,
+            539.912,
+            454.1128,
+            558.528
+          ]
+        },
+        {
+          "id": "first-rise-text",
+          "tex": "0.25\\times1",
+          "opacity": 0.5,
+          "bounds": [
+            603.5088,
+            470.056,
+            691.6072,
+            487.944
+          ]
+        }
+      ]
+    },
+    {
+      "time": 16,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "coarse-half-value",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            974.876,
+            329.024,
+            1008.052,
+            348.976
+          ]
+        },
+        {
+          "id": "first-h",
+          "tex": "h=0.25",
+          "opacity": 1,
+          "bounds": [
+            360.8092,
+            539.912,
+            454.1128,
+            558.528
+          ]
+        },
+        {
+          "id": "first-rise-text",
+          "tex": "0.25\\times1",
+          "opacity": 1,
+          "bounds": [
+            603.5088,
+            470.056,
+            691.6072,
+            487.944
+          ]
+        },
+        {
+          "id": "midpoint-value",
+          "tex": "y_1=1.25",
+          "opacity": 1,
+          "bounds": [
+            367.05264999999997,
+            330.2415,
+            474.13734999999997,
+            353.7585
+          ]
+        },
+        {
+          "id": "second-slope",
+          "tex": "f(0.25,1.25)=1.25",
+          "opacity": 1,
+          "bounds": [
+            540.5423,
+            230.5,
+            765.5657,
+            257.5
+          ]
+        }
+      ]
+    },
+    {
+      "time": 19.5,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "coarse-half-value",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            974.876,
+            329.024,
+            1008.052,
+            348.976
+          ]
+        },
+        {
+          "id": "first-h",
+          "tex": "h=0.25",
+          "opacity": 1,
+          "bounds": [
+            360.8092,
+            539.912,
+            454.1128,
+            558.528
+          ]
+        },
+        {
+          "id": "first-rise-text",
+          "tex": "0.25\\times1",
+          "opacity": 0.5,
+          "bounds": [
+            603.5088,
+            470.056,
+            691.6072,
+            487.944
+          ]
+        },
+        {
+          "id": "midpoint-value",
+          "tex": "y_1=1.25",
+          "opacity": 1,
+          "bounds": [
+            367.05264999999997,
+            330.2415,
+            474.13734999999997,
+            353.7585
+          ]
+        },
+        {
+          "id": "second-slope",
+          "tex": "f(0.25,1.25)=1.25",
+          "opacity": 1,
+          "bounds": [
+            540.5423,
+            230.5,
+            765.5657,
+            257.5
+          ]
+        },
+        {
+          "id": "second-h",
+          "tex": "h=0.25",
+          "opacity": 0.5,
+          "bounds": [
+            655.8092,
+            420.912,
+            749.1128,
+            439.528
+          ]
+        },
+        {
+          "id": "second-rise-text",
+          "tex": "0.25\\times1.25",
+          "opacity": 0.5,
+          "bounds": [
+            943.8948,
+            393.056,
+            1065.7932,
+            410.944
+          ]
+        }
+      ]
+    },
+    {
+      "time": 22,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "coarse-half-value",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            974.876,
+            329.024,
+            1008.052,
+            348.976
+          ]
+        },
+        {
+          "id": "fine-half-value",
+          "tex": "1.5625",
+          "opacity": 1,
+          "bounds": [
+            970.126,
+            272.024,
+            1046.802,
+            291.976
+          ]
+        }
+      ]
+    },
+    {
+      "time": 27,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            211.159,
+            512.341,
+            219.071,
+            527.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            392.088,
+            234.274,
+            407.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            202.212,
+            272.088,
+            228.524,
+            287.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            196.462,
+            151.973,
+            234.274,
+            168.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            228.952,
+            76.2655,
+            241.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            254.936,
+            610.744,
+            265.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            534.6,
+            610.744,
+            575.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            835.6,
+            610.744,
+            864.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            890.223,
+            587.8845,
+            903.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "coarse-half-value",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            974.876,
+            329.024,
+            1008.052,
+            348.976
+          ]
+        },
+        {
+          "id": "fine-half-value",
+          "tex": "1.5625",
+          "opacity": 1,
+          "bounds": [
+            970.126,
+            272.024,
+            1046.802,
+            291.976
+          ]
+        },
+        {
+          "id": "exact-half-value",
+          "tex": "e^{0.5}\\approx1.6487",
+          "opacity": 1,
+          "bounds": [
+            987.9363,
+            154.771376,
+            1136.7117,
+            179.22965
+          ]
+        },
+        {
+          "id": "half-gap-positive",
+          "tex": "\\Delta>0",
+          "opacity": 1,
+          "bounds": [
+            957.2429,
+            219.10089503196926,
+            1026.9191,
+            239.51289503196924
+          ]
+        }
+      ]
+    },
+    {
+      "time": 30.75,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            191.159,
+            527.341,
+            199.071,
+            542.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            176.462,
+            437.088,
+            214.274,
+            452.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            182.212,
+            347.088,
+            208.524,
+            362.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            176.462,
+            256.973,
+            214.274,
+            273.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            208.452,
+            76.2655,
+            221.277,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            234.936,
+            610.744,
+            245.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            440.85,
+            610.744,
+            481.362,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            668.1,
+            610.744,
+            696.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            869.223,
+            587.8845,
+            882.372,
+            600.1155
+          ]
+        }
+      ]
+    },
+    {
+      "time": 33,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            171.159,
+            542.341,
+            179.071,
+            557.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            482.088,
+            194.274,
+            497.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            162.212,
+            422.088,
+            188.524,
+            437.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            361.973,
+            194.274,
+            378.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            187.952,
+            76.2655,
+            200.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            214.936,
+            610.744,
+            225.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            347.1,
+            610.744,
+            387.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            500.6,
+            610.744,
+            529.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            848.223,
+            587.8845,
+            861.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "y-value-2",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            170.4,
+            302.341,
+            179.577,
+            317.659
+          ]
+        },
+        {
+          "id": "y-value-2.5",
+          "tex": "2.5",
+          "opacity": 1,
+          "bounds": [
+            161.453,
+            182.088,
+            188.524,
+            197.912
+          ]
+        },
+        {
+          "id": "x-value-0.75",
+          "tex": "0.75",
+          "opacity": 1,
+          "bounds": [
+            642.1,
+            610.624,
+            682.612,
+            627.376
+          ]
+        },
+        {
+          "id": "x-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            805.992,
+            611.008,
+            814.248,
+            626.992
+          ]
+        },
+        {
+          "id": "exact-end-value",
+          "tex": "e\\approx2.7183",
+          "opacity": 1,
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ]
+        }
+      ]
+    },
+    {
+      "time": 35.5,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            171.159,
+            542.341,
+            179.071,
+            557.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            482.088,
+            194.274,
+            497.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            162.212,
+            422.088,
+            188.524,
+            437.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            361.973,
+            194.274,
+            378.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            187.952,
+            76.2655,
+            200.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            214.936,
+            610.744,
+            225.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            347.1,
+            610.744,
+            387.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            500.6,
+            610.744,
+            529.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            848.223,
+            587.8845,
+            861.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "y-value-2",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            170.4,
+            302.341,
+            179.577,
+            317.659
+          ]
+        },
+        {
+          "id": "y-value-2.5",
+          "tex": "2.5",
+          "opacity": 1,
+          "bounds": [
+            161.453,
+            182.088,
+            188.524,
+            197.912
+          ]
+        },
+        {
+          "id": "x-value-0.75",
+          "tex": "0.75",
+          "opacity": 1,
+          "bounds": [
+            642.1,
+            610.624,
+            682.612,
+            627.376
+          ]
+        },
+        {
+          "id": "x-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            805.992,
+            611.008,
+            814.248,
+            626.992
+          ]
+        },
+        {
+          "id": "exact-end-value",
+          "tex": "e\\approx2.7183",
+          "opacity": 1,
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ]
+        },
+        {
+          "id": "coarse-second-h",
+          "tex": "h=0.5",
+          "opacity": 0.5,
+          "bounds": [
+            622.3092,
+            451.912,
+            702.6128,
+            470.528
+          ]
+        },
+        {
+          "id": "coarse-second-slope",
+          "tex": "\\text{slope}=1.5",
+          "opacity": 0.5,
+          "bounds": [
+            511.3124,
+            218.012,
+            638.2016,
+            241.988
+          ]
+        },
+        {
+          "id": "coarse-second-rise-text",
+          "tex": "0.5\\times1.5",
+          "opacity": 0.5,
+          "bounds": [
+            951.8948,
+            418.056,
+            1047.7932,
+            435.944
+          ]
+        }
+      ]
+    },
+    {
+      "time": 38,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            171.159,
+            542.341,
+            179.071,
+            557.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            482.088,
+            194.274,
+            497.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            162.212,
+            422.088,
+            188.524,
+            437.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            361.973,
+            194.274,
+            378.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            187.952,
+            76.2655,
+            200.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            214.936,
+            610.744,
+            225.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            347.1,
+            610.744,
+            387.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            500.6,
+            610.744,
+            529.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            848.223,
+            587.8845,
+            861.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "y-value-2",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            170.4,
+            302.341,
+            179.577,
+            317.659
+          ]
+        },
+        {
+          "id": "y-value-2.5",
+          "tex": "2.5",
+          "opacity": 1,
+          "bounds": [
+            161.453,
+            182.088,
+            188.524,
+            197.912
+          ]
+        },
+        {
+          "id": "x-value-0.75",
+          "tex": "0.75",
+          "opacity": 1,
+          "bounds": [
+            642.1,
+            610.624,
+            682.612,
+            627.376
+          ]
+        },
+        {
+          "id": "x-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            805.992,
+            611.008,
+            814.248,
+            626.992
+          ]
+        },
+        {
+          "id": "exact-end-value",
+          "tex": "e\\approx2.7183",
+          "opacity": 1,
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "tex": "2.25",
+          "opacity": 1,
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ]
+        }
+      ]
+    },
+    {
+      "time": 41,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            171.159,
+            542.341,
+            179.071,
+            557.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            482.088,
+            194.274,
+            497.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            162.212,
+            422.088,
+            188.524,
+            437.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            361.973,
+            194.274,
+            378.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            187.952,
+            76.2655,
+            200.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            214.936,
+            610.744,
+            225.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            347.1,
+            610.744,
+            387.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            500.6,
+            610.744,
+            529.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            848.223,
+            587.8845,
+            861.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "y-value-2",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            170.4,
+            302.341,
+            179.577,
+            317.659
+          ]
+        },
+        {
+          "id": "y-value-2.5",
+          "tex": "2.5",
+          "opacity": 1,
+          "bounds": [
+            161.453,
+            182.088,
+            188.524,
+            197.912
+          ]
+        },
+        {
+          "id": "x-value-0.75",
+          "tex": "0.75",
+          "opacity": 1,
+          "bounds": [
+            642.1,
+            610.624,
+            682.612,
+            627.376
+          ]
+        },
+        {
+          "id": "x-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            805.992,
+            611.008,
+            814.248,
+            626.992
+          ]
+        },
+        {
+          "id": "exact-end-value",
+          "tex": "e\\approx2.7183",
+          "opacity": 1,
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "tex": "2.25",
+          "opacity": 1,
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ]
+        },
+        {
+          "id": "third-h",
+          "tex": "h=0.25",
+          "opacity": 0.5,
+          "bounds": [
+            542.0592,
+            438.912,
+            635.3628,
+            457.528
+          ]
+        },
+        {
+          "id": "third-slope",
+          "tex": "\\text{slope}=1.5625",
+          "opacity": 0.5,
+          "bounds": [
+            476.1712,
+            228.456,
+            637.3608,
+            251.544
+          ]
+        },
+        {
+          "id": "third-rise-text",
+          "tex": "0.25\\times1.5625",
+          "opacity": 0.5,
+          "bounds": [
+            935.8948,
+            411.056,
+            1083.7932,
+            428.944
+          ]
+        }
+      ]
+    },
+    {
+      "time": 43,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            171.159,
+            542.341,
+            179.071,
+            557.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            482.088,
+            194.274,
+            497.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            162.212,
+            422.088,
+            188.524,
+            437.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            361.973,
+            194.274,
+            378.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            187.952,
+            76.2655,
+            200.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            214.936,
+            610.744,
+            225.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            347.1,
+            610.744,
+            387.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            500.6,
+            610.744,
+            529.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            848.223,
+            587.8845,
+            861.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "y-value-2",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            170.4,
+            302.341,
+            179.577,
+            317.659
+          ]
+        },
+        {
+          "id": "y-value-2.5",
+          "tex": "2.5",
+          "opacity": 1,
+          "bounds": [
+            161.453,
+            182.088,
+            188.524,
+            197.912
+          ]
+        },
+        {
+          "id": "x-value-0.75",
+          "tex": "0.75",
+          "opacity": 1,
+          "bounds": [
+            642.1,
+            610.624,
+            682.612,
+            627.376
+          ]
+        },
+        {
+          "id": "x-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            805.992,
+            611.008,
+            814.248,
+            626.992
+          ]
+        },
+        {
+          "id": "exact-end-value",
+          "tex": "e\\approx2.7183",
+          "opacity": 1,
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "tex": "2.25",
+          "opacity": 1,
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ]
+        },
+        {
+          "id": "third-h",
+          "tex": "h=0.25",
+          "opacity": 1,
+          "bounds": [
+            542.0592,
+            438.912,
+            635.3628,
+            457.528
+          ]
+        },
+        {
+          "id": "third-rise-text",
+          "tex": "0.25\\times1.5625",
+          "opacity": 1,
+          "bounds": [
+            935.8948,
+            411.056,
+            1083.7932,
+            428.944
+          ]
+        },
+        {
+          "id": "third-point-value",
+          "tex": "y_3=1.953125",
+          "opacity": 1,
+          "bounds": [
+            379.0507,
+            282.677,
+            534.1693,
+            305.323
+          ]
+        },
+        {
+          "id": "fourth-slope",
+          "tex": "\\text{slope}=1.953125",
+          "opacity": 1,
+          "bounds": [
+            519.1712,
+            157.456,
+            706.3608,
+            180.544
+          ]
+        }
+      ]
+    },
+    {
+      "time": 45.5,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            171.159,
+            542.341,
+            179.071,
+            557.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            482.088,
+            194.274,
+            497.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            162.212,
+            422.088,
+            188.524,
+            437.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            361.973,
+            194.274,
+            378.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            187.952,
+            76.2655,
+            200.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            214.936,
+            610.744,
+            225.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            347.1,
+            610.744,
+            387.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            500.6,
+            610.744,
+            529.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            848.223,
+            587.8845,
+            861.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "y-value-2",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            170.4,
+            302.341,
+            179.577,
+            317.659
+          ]
+        },
+        {
+          "id": "y-value-2.5",
+          "tex": "2.5",
+          "opacity": 1,
+          "bounds": [
+            161.453,
+            182.088,
+            188.524,
+            197.912
+          ]
+        },
+        {
+          "id": "x-value-0.75",
+          "tex": "0.75",
+          "opacity": 1,
+          "bounds": [
+            642.1,
+            610.624,
+            682.612,
+            627.376
+          ]
+        },
+        {
+          "id": "x-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            805.992,
+            611.008,
+            814.248,
+            626.992
+          ]
+        },
+        {
+          "id": "exact-end-value",
+          "tex": "e\\approx2.7183",
+          "opacity": 1,
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "tex": "2.25",
+          "opacity": 1,
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ]
+        },
+        {
+          "id": "third-h",
+          "tex": "h=0.25",
+          "opacity": 0.5,
+          "bounds": [
+            542.0592,
+            438.912,
+            635.3628,
+            457.528
+          ]
+        },
+        {
+          "id": "third-rise-text",
+          "tex": "0.25\\times1.5625",
+          "opacity": 0.5,
+          "bounds": [
+            935.8948,
+            411.056,
+            1083.7932,
+            428.944
+          ]
+        },
+        {
+          "id": "third-point-value",
+          "tex": "y_3=1.953125",
+          "opacity": 1,
+          "bounds": [
+            379.0507,
+            282.677,
+            534.1693,
+            305.323
+          ]
+        },
+        {
+          "id": "fourth-slope",
+          "tex": "\\text{slope}=1.953125",
+          "opacity": 1,
+          "bounds": [
+            519.1712,
+            157.456,
+            706.3608,
+            180.544
+          ]
+        },
+        {
+          "id": "fourth-h",
+          "tex": "h=0.25",
+          "opacity": 0.5,
+          "bounds": [
+            689.5592,
+            342.912,
+            782.8628,
+            361.528
+          ]
+        },
+        {
+          "id": "fourth-rise-text",
+          "tex": "0.25\\times1.953125",
+          "opacity": 0.5,
+          "bounds": [
+            922.8948,
+            391.056,
+            1096.7932,
+            408.944
+          ]
+        }
+      ]
+    },
+    {
+      "time": 48,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            171.159,
+            542.341,
+            179.071,
+            557.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            482.088,
+            194.274,
+            497.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            162.212,
+            422.088,
+            188.524,
+            437.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            361.973,
+            194.274,
+            378.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            187.952,
+            76.2655,
+            200.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            214.936,
+            610.744,
+            225.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            347.1,
+            610.744,
+            387.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            500.6,
+            610.744,
+            529.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            848.223,
+            587.8845,
+            861.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "y-value-2",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            170.4,
+            302.341,
+            179.577,
+            317.659
+          ]
+        },
+        {
+          "id": "y-value-2.5",
+          "tex": "2.5",
+          "opacity": 1,
+          "bounds": [
+            161.453,
+            182.088,
+            188.524,
+            197.912
+          ]
+        },
+        {
+          "id": "x-value-0.75",
+          "tex": "0.75",
+          "opacity": 1,
+          "bounds": [
+            642.1,
+            610.624,
+            682.612,
+            627.376
+          ]
+        },
+        {
+          "id": "x-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            805.992,
+            611.008,
+            814.248,
+            626.992
+          ]
+        },
+        {
+          "id": "exact-end-value",
+          "tex": "e\\approx2.7183",
+          "opacity": 1,
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "tex": "2.25",
+          "opacity": 1,
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ]
+        },
+        {
+          "id": "fine-end-value",
+          "tex": "y_4=2.44140625",
+          "opacity": 1,
+          "bounds": [
+            979.55265,
+            255.093,
+            1167.63735,
+            278.907
+          ]
+        }
+      ]
+    },
+    {
+      "time": 52,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            171.159,
+            542.341,
+            179.071,
+            557.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            482.088,
+            194.274,
+            497.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            162.212,
+            422.088,
+            188.524,
+            437.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            361.973,
+            194.274,
+            378.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            187.952,
+            76.2655,
+            200.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            214.936,
+            610.744,
+            225.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            347.1,
+            610.744,
+            387.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            500.6,
+            610.744,
+            529.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            848.223,
+            587.8845,
+            861.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "y-value-2",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            170.4,
+            302.341,
+            179.577,
+            317.659
+          ]
+        },
+        {
+          "id": "y-value-2.5",
+          "tex": "2.5",
+          "opacity": 1,
+          "bounds": [
+            161.453,
+            182.088,
+            188.524,
+            197.912
+          ]
+        },
+        {
+          "id": "x-value-0.75",
+          "tex": "0.75",
+          "opacity": 1,
+          "bounds": [
+            642.1,
+            610.624,
+            682.612,
+            627.376
+          ]
+        },
+        {
+          "id": "x-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            805.992,
+            611.008,
+            814.248,
+            626.992
+          ]
+        },
+        {
+          "id": "exact-end-value",
+          "tex": "e\\approx2.7183",
+          "opacity": 1,
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "tex": "2.25",
+          "opacity": 1,
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ]
+        },
+        {
+          "id": "fine-end-value",
+          "tex": "y_4=2.44140625",
+          "opacity": 1,
+          "bounds": [
+            979.55265,
+            255.093,
+            1167.63735,
+            278.907
+          ]
+        },
+        {
+          "id": "fine-global-name",
+          "tex": "\\text{accumulated error}",
+          "opacity": 1,
+          "bounds": [
+            954.376,
+            155.54,
+            1141.768,
+            172.46
+          ]
+        },
+        {
+          "id": "fine-global-value",
+          "tex": "e-y_4\\approx0.2769",
+          "opacity": 1,
+          "bounds": [
+            958.2438999999999,
+            195.1065,
+            1137.6211,
+            218.8935
+          ]
+        }
+      ]
+    },
+    {
+      "time": 55,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            171.159,
+            542.341,
+            179.071,
+            557.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            482.088,
+            194.274,
+            497.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            162.212,
+            422.088,
+            188.524,
+            437.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            361.973,
+            194.274,
+            378.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            187.952,
+            76.2655,
+            200.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            214.936,
+            610.744,
+            225.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            347.1,
+            610.744,
+            387.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            500.6,
+            610.744,
+            529.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            848.223,
+            587.8845,
+            861.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "y-value-2",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            170.4,
+            302.341,
+            179.577,
+            317.659
+          ]
+        },
+        {
+          "id": "y-value-2.5",
+          "tex": "2.5",
+          "opacity": 1,
+          "bounds": [
+            161.453,
+            182.088,
+            188.524,
+            197.912
+          ]
+        },
+        {
+          "id": "x-value-0.75",
+          "tex": "0.75",
+          "opacity": 1,
+          "bounds": [
+            642.1,
+            610.624,
+            682.612,
+            627.376
+          ]
+        },
+        {
+          "id": "x-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            805.992,
+            611.008,
+            814.248,
+            626.992
+          ]
+        },
+        {
+          "id": "exact-end-value",
+          "tex": "e\\approx2.7183",
+          "opacity": 1,
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "tex": "2.25",
+          "opacity": 1,
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ]
+        },
+        {
+          "id": "restart-formula",
+          "tex": "z(x)=1.5e^{x-0.5}",
+          "opacity": 1,
+          "bounds": [
+            418.543,
+            87.99264,
+            619.91917,
+            122.0085
+          ]
+        },
+        {
+          "id": "restart-anchor-value",
+          "tex": "z(0.5)=1.5",
+          "opacity": 1,
+          "bounds": [
+            310.1862,
+            346,
+            441.3978,
+            372
+          ]
+        }
+      ]
+    },
+    {
+      "time": 57.5,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            171.159,
+            542.341,
+            179.071,
+            557.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            482.088,
+            194.274,
+            497.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            162.212,
+            422.088,
+            188.524,
+            437.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            361.973,
+            194.274,
+            378.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            187.952,
+            76.2655,
+            200.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            214.936,
+            610.744,
+            225.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            347.1,
+            610.744,
+            387.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            500.6,
+            610.744,
+            529.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            848.223,
+            587.8845,
+            861.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "y-value-2",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            170.4,
+            302.341,
+            179.577,
+            317.659
+          ]
+        },
+        {
+          "id": "y-value-2.5",
+          "tex": "2.5",
+          "opacity": 1,
+          "bounds": [
+            161.453,
+            182.088,
+            188.524,
+            197.912
+          ]
+        },
+        {
+          "id": "x-value-0.75",
+          "tex": "0.75",
+          "opacity": 1,
+          "bounds": [
+            642.1,
+            610.624,
+            682.612,
+            627.376
+          ]
+        },
+        {
+          "id": "x-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            805.992,
+            611.008,
+            814.248,
+            626.992
+          ]
+        },
+        {
+          "id": "exact-end-value",
+          "tex": "e\\approx2.7183",
+          "opacity": 1,
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "tex": "2.25",
+          "opacity": 1,
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ]
+        },
+        {
+          "id": "restart-formula",
+          "tex": "z(x)=1.5e^{x-0.5}",
+          "opacity": 1,
+          "bounds": [
+            418.543,
+            87.99264,
+            619.91917,
+            122.0085
+          ]
+        },
+        {
+          "id": "restart-anchor-value",
+          "tex": "z(0.5)=1.5",
+          "opacity": 1,
+          "bounds": [
+            310.1862,
+            346,
+            441.3978,
+            372
+          ]
+        }
+      ]
+    },
+    {
+      "time": 61,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            171.159,
+            542.341,
+            179.071,
+            557.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            482.088,
+            194.274,
+            497.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            162.212,
+            422.088,
+            188.524,
+            437.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            361.973,
+            194.274,
+            378.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            187.952,
+            76.2655,
+            200.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            214.936,
+            610.744,
+            225.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            347.1,
+            610.744,
+            387.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            500.6,
+            610.744,
+            529.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            848.223,
+            587.8845,
+            861.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "y-value-2",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            170.4,
+            302.341,
+            179.577,
+            317.659
+          ]
+        },
+        {
+          "id": "y-value-2.5",
+          "tex": "2.5",
+          "opacity": 1,
+          "bounds": [
+            161.453,
+            182.088,
+            188.524,
+            197.912
+          ]
+        },
+        {
+          "id": "x-value-0.75",
+          "tex": "0.75",
+          "opacity": 1,
+          "bounds": [
+            642.1,
+            610.624,
+            682.612,
+            627.376
+          ]
+        },
+        {
+          "id": "x-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            805.992,
+            611.008,
+            814.248,
+            626.992
+          ]
+        },
+        {
+          "id": "exact-end-value",
+          "tex": "e\\approx2.7183",
+          "opacity": 1,
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "tex": "2.25",
+          "opacity": 1,
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ]
+        },
+        {
+          "id": "restart-formula",
+          "tex": "z(x)=1.5e^{x-0.5}",
+          "opacity": 1,
+          "bounds": [
+            418.543,
+            87.99264,
+            619.91917,
+            122.0085
+          ]
+        },
+        {
+          "id": "restart-anchor-value",
+          "tex": "z(0.5)=1.5",
+          "opacity": 1,
+          "bounds": [
+            310.1862,
+            346,
+            441.3978,
+            372
+          ]
+        },
+        {
+          "id": "restart-end-value",
+          "tex": "1.5e^{0.5}\\approx2.4731",
+          "opacity": 1,
+          "bounds": [
+            976.5475,
+            163.6772,
+            1143.7025,
+            186.32375
+          ]
+        },
+        {
+          "id": "local-error-name",
+          "tex": "\\text{local step error}",
+          "opacity": 1,
+          "bounds": [
+            971.788,
+            207.344,
+            1124.164,
+            228.656
+          ]
+        },
+        {
+          "id": "local-error-value",
+          "tex": "\\delta\\approx0.2231",
+          "opacity": 1,
+          "bounds": [
+            987.4714,
+            248.0235,
+            1107.5296,
+            267.9765
+          ]
+        }
+      ]
+    },
+    {
+      "time": 64,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            171.159,
+            542.341,
+            179.071,
+            557.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            482.088,
+            194.274,
+            497.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            162.212,
+            422.088,
+            188.524,
+            437.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            361.973,
+            194.274,
+            378.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            187.952,
+            76.2655,
+            200.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 0.6064139941690038,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            214.936,
+            610.744,
+            225.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            347.1,
+            610.744,
+            387.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            500.6,
+            610.744,
+            529.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            848.223,
+            587.8845,
+            861.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "y-value-2",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            170.4,
+            302.341,
+            179.577,
+            317.659
+          ]
+        },
+        {
+          "id": "y-value-2.5",
+          "tex": "2.5",
+          "opacity": 1,
+          "bounds": [
+            161.453,
+            182.088,
+            188.524,
+            197.912
+          ]
+        },
+        {
+          "id": "x-value-0.75",
+          "tex": "0.75",
+          "opacity": 1,
+          "bounds": [
+            642.1,
+            610.624,
+            682.612,
+            627.376
+          ]
+        },
+        {
+          "id": "x-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            805.992,
+            611.008,
+            814.248,
+            626.992
+          ]
+        },
+        {
+          "id": "exact-end-value",
+          "tex": "e\\approx2.7183",
+          "opacity": 1,
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "tex": "2.25",
+          "opacity": 1,
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ]
+        },
+        {
+          "id": "coarse-global-name",
+          "tex": "\\text{accumulated error}",
+          "opacity": 0.6064139941690038,
+          "bounds": [
+            954.376,
+            172.54,
+            1141.768,
+            189.46
+          ]
+        },
+        {
+          "id": "coarse-global-value",
+          "tex": "e-2.25\\approx0.4683",
+          "opacity": 0.6064139941690038,
+          "bounds": [
+            946.75,
+            220.7535,
+            1149.142,
+            239.6265
+          ]
+        }
+      ]
+    },
+    {
+      "time": 67,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            171.159,
+            542.341,
+            179.071,
+            557.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            482.088,
+            194.274,
+            497.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            162.212,
+            422.088,
+            188.524,
+            437.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            361.973,
+            194.274,
+            378.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            187.952,
+            76.2655,
+            200.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            214.936,
+            610.744,
+            225.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            347.1,
+            610.744,
+            387.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            500.6,
+            610.744,
+            529.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            848.223,
+            587.8845,
+            861.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "y-value-2",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            170.4,
+            302.341,
+            179.577,
+            317.659
+          ]
+        },
+        {
+          "id": "y-value-2.5",
+          "tex": "2.5",
+          "opacity": 1,
+          "bounds": [
+            161.453,
+            182.088,
+            188.524,
+            197.912
+          ]
+        },
+        {
+          "id": "x-value-0.75",
+          "tex": "0.75",
+          "opacity": 1,
+          "bounds": [
+            642.1,
+            610.624,
+            682.612,
+            627.376
+          ]
+        },
+        {
+          "id": "x-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            805.992,
+            611.008,
+            814.248,
+            626.992
+          ]
+        },
+        {
+          "id": "exact-end-value",
+          "tex": "e\\approx2.7183",
+          "opacity": 1,
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "tex": "2.25",
+          "opacity": 1,
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ]
+        },
+        {
+          "id": "coarse-global-name",
+          "tex": "\\text{accumulated error}",
+          "opacity": 1,
+          "bounds": [
+            954.376,
+            172.54,
+            1141.768,
+            189.46
+          ]
+        },
+        {
+          "id": "coarse-global-value",
+          "tex": "e-2.25\\approx0.4683",
+          "opacity": 1,
+          "bounds": [
+            946.75,
+            220.7535,
+            1149.142,
+            239.6265
+          ]
+        }
+      ]
+    },
+    {
+      "time": 71,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            171.159,
+            542.341,
+            179.071,
+            557.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            482.088,
+            194.274,
+            497.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            162.212,
+            422.088,
+            188.524,
+            437.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            361.973,
+            194.274,
+            378.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            187.952,
+            76.2655,
+            200.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            214.936,
+            610.744,
+            225.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            347.1,
+            610.744,
+            387.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            500.6,
+            610.744,
+            529.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            848.223,
+            587.8845,
+            861.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "y-value-2",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            170.4,
+            302.341,
+            179.577,
+            317.659
+          ]
+        },
+        {
+          "id": "y-value-2.5",
+          "tex": "2.5",
+          "opacity": 1,
+          "bounds": [
+            161.453,
+            182.088,
+            188.524,
+            197.912
+          ]
+        },
+        {
+          "id": "x-value-0.75",
+          "tex": "0.75",
+          "opacity": 1,
+          "bounds": [
+            642.1,
+            610.624,
+            682.612,
+            627.376
+          ]
+        },
+        {
+          "id": "x-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            805.992,
+            611.008,
+            814.248,
+            626.992
+          ]
+        },
+        {
+          "id": "exact-end-value",
+          "tex": "e\\approx2.7183",
+          "opacity": 1,
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "tex": "2.25",
+          "opacity": 1,
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ]
+        },
+        {
+          "id": "fine-end-value",
+          "tex": "y_4=2.44140625",
+          "opacity": 0.4999999999999307,
+          "bounds": [
+            979.55265,
+            255.093,
+            1167.63735,
+            278.907
+          ]
+        },
+        {
+          "id": "fine-global-name",
+          "tex": "\\text{accumulated error}",
+          "opacity": 0.4999999999999307,
+          "bounds": [
+            954.376,
+            155.54,
+            1141.768,
+            172.46
+          ]
+        },
+        {
+          "id": "fine-global-value",
+          "tex": "e-y_4\\approx0.2769",
+          "opacity": 0.4999999999999307,
+          "bounds": [
+            958.2438999999999,
+            195.1065,
+            1137.6211,
+            218.8935
+          ]
+        }
+      ]
+    },
+    {
+      "time": 74,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            171.159,
+            542.341,
+            179.071,
+            557.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            482.088,
+            194.274,
+            497.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            162.212,
+            422.088,
+            188.524,
+            437.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            361.973,
+            194.274,
+            378.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            187.952,
+            76.2655,
+            200.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            214.936,
+            610.744,
+            225.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            347.1,
+            610.744,
+            387.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            500.6,
+            610.744,
+            529.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            848.223,
+            587.8845,
+            861.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "y-value-2",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            170.4,
+            302.341,
+            179.577,
+            317.659
+          ]
+        },
+        {
+          "id": "y-value-2.5",
+          "tex": "2.5",
+          "opacity": 1,
+          "bounds": [
+            161.453,
+            182.088,
+            188.524,
+            197.912
+          ]
+        },
+        {
+          "id": "x-value-0.75",
+          "tex": "0.75",
+          "opacity": 1,
+          "bounds": [
+            642.1,
+            610.624,
+            682.612,
+            627.376
+          ]
+        },
+        {
+          "id": "x-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            805.992,
+            611.008,
+            814.248,
+            626.992
+          ]
+        },
+        {
+          "id": "exact-end-value",
+          "tex": "e\\approx2.7183",
+          "opacity": 1,
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "tex": "2.25",
+          "opacity": 1,
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ]
+        },
+        {
+          "id": "fine-end-value",
+          "tex": "y_4=2.44140625",
+          "opacity": 1,
+          "bounds": [
+            979.55265,
+            255.093,
+            1167.63735,
+            278.907
+          ]
+        },
+        {
+          "id": "fine-global-name",
+          "tex": "\\text{accumulated error}",
+          "opacity": 1,
+          "bounds": [
+            954.376,
+            155.54,
+            1141.768,
+            172.46
+          ]
+        },
+        {
+          "id": "fine-global-value",
+          "tex": "e-y_4\\approx0.2769",
+          "opacity": 1,
+          "bounds": [
+            958.2438999999999,
+            195.1065,
+            1137.6211,
+            218.8935
+          ]
+        }
+      ]
+    },
+    {
+      "time": 76,
+      "labels": [
+        {
+          "id": "y-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            171.159,
+            542.341,
+            179.071,
+            557.659
+          ]
+        },
+        {
+          "id": "y-value-1.25",
+          "tex": "1.25",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            482.088,
+            194.274,
+            497.912
+          ]
+        },
+        {
+          "id": "y-value-1.5",
+          "tex": "1.5",
+          "opacity": 1,
+          "bounds": [
+            162.212,
+            422.088,
+            188.524,
+            437.912
+          ]
+        },
+        {
+          "id": "y-value-1.75",
+          "tex": "1.75",
+          "opacity": 1,
+          "bounds": [
+            156.462,
+            361.973,
+            194.274,
+            378.027
+          ]
+        },
+        {
+          "id": "y-name",
+          "tex": "y",
+          "opacity": 1,
+          "bounds": [
+            187.952,
+            76.2655,
+            200.777,
+            93.7345
+          ]
+        },
+        {
+          "id": "model",
+          "tex": "y'=y,\\qquad y(0)=1",
+          "opacity": 1,
+          "bounds": [
+            386.7744,
+            88.58798,
+            651.6136,
+            121.4145
+          ]
+        },
+        {
+          "id": "x-value-0",
+          "tex": "0",
+          "opacity": 1,
+          "bounds": [
+            214.936,
+            610.744,
+            225.04,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.25",
+          "tex": "0.25",
+          "opacity": 1,
+          "bounds": [
+            347.1,
+            610.744,
+            387.612,
+            627.256
+          ]
+        },
+        {
+          "id": "x-value-0.5",
+          "tex": "0.5",
+          "opacity": 1,
+          "bounds": [
+            500.6,
+            610.744,
+            529.112,
+            627.256
+          ]
+        },
+        {
+          "id": "x-name",
+          "tex": "x",
+          "opacity": 1,
+          "bounds": [
+            848.223,
+            587.8845,
+            861.372,
+            600.1155
+          ]
+        },
+        {
+          "id": "y-value-2",
+          "tex": "2",
+          "opacity": 1,
+          "bounds": [
+            170.4,
+            302.341,
+            179.577,
+            317.659
+          ]
+        },
+        {
+          "id": "y-value-2.5",
+          "tex": "2.5",
+          "opacity": 1,
+          "bounds": [
+            161.453,
+            182.088,
+            188.524,
+            197.912
+          ]
+        },
+        {
+          "id": "x-value-0.75",
+          "tex": "0.75",
+          "opacity": 1,
+          "bounds": [
+            642.1,
+            610.624,
+            682.612,
+            627.376
+          ]
+        },
+        {
+          "id": "x-value-1",
+          "tex": "1",
+          "opacity": 1,
+          "bounds": [
+            805.992,
+            611.008,
+            814.248,
+            626.992
+          ]
+        },
+        {
+          "id": "exact-end-value",
+          "tex": "e\\approx2.7183",
+          "opacity": 1,
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "tex": "2.25",
+          "opacity": 1,
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ]
+        },
+        {
+          "id": "fine-end-value",
+          "tex": "y_4=2.44140625",
+          "opacity": 1,
+          "bounds": [
+            979.55265,
+            255.093,
+            1167.63735,
+            278.907
+          ]
+        },
+        {
+          "id": "fine-global-name",
+          "tex": "\\text{accumulated error}",
+          "opacity": 1,
+          "bounds": [
+            954.376,
+            155.54,
+            1141.768,
+            172.46
+          ]
+        },
+        {
+          "id": "fine-global-value",
+          "tex": "e-y_4\\approx0.2769",
+          "opacity": 1,
+          "bounds": [
+            958.2438999999999,
+            195.1065,
+            1137.6211,
+            218.8935
+          ]
+        }
+      ]
+    }
+  ],
+  "relationSamples": [
+    {
+      "time": 2,
+      "map": {
+        "origin": [
+          260,
+          520
+        ],
+        "sx": 1180,
+        "sy": 480
+      },
+      "endpoints": []
+    },
+    {
+      "time": 4,
+      "map": {
+        "origin": [
+          260,
+          520
+        ],
+        "sx": 1180,
+        "sy": 480
+      },
+      "endpoints": []
+    },
+    {
+      "time": 7,
+      "map": {
+        "origin": [
+          260,
+          520
+        ],
+        "sx": 1180,
+        "sy": 480
+      },
+      "endpoints": []
+    },
+    {
+      "time": 10,
+      "map": {
+        "origin": [
+          260,
+          520
+        ],
+        "sx": 1180,
+        "sy": 480
+      },
+      "endpoints": []
+    },
+    {
+      "time": 13,
+      "map": {
+        "origin": [
+          260,
+          520
+        ],
+        "sx": 1180,
+        "sy": 480
+      },
+      "endpoints": []
+    },
+    {
+      "time": 16,
+      "map": {
+        "origin": [
+          260,
+          520
+        ],
+        "sx": 1180,
+        "sy": 480
+      },
+      "endpoints": []
+    },
+    {
+      "time": 19.5,
+      "map": {
+        "origin": [
+          260,
+          520
+        ],
+        "sx": 1180,
+        "sy": 480
+      },
+      "endpoints": []
+    },
+    {
+      "time": 22,
+      "map": {
+        "origin": [
+          260,
+          520
+        ],
+        "sx": 1180,
+        "sy": 480
+      },
+      "endpoints": []
+    },
+    {
+      "time": 27,
+      "map": {
+        "origin": [
+          260,
+          520
+        ],
+        "sx": 1180,
+        "sy": 480
+      },
+      "endpoints": []
+    },
+    {
+      "time": 30.75,
+      "map": {
+        "origin": [
+          240,
+          535
+        ],
+        "sx": 885,
+        "sy": 360
+      },
+      "endpoints": []
+    },
+    {
+      "time": 33,
+      "map": {
+        "origin": [
+          220,
+          550
+        ],
+        "sx": 590,
+        "sy": 240
+      },
+      "endpoints": [
+        {
+          "id": "exact-end",
+          "position": [
+            1,
+            2.718281828459045
+          ],
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "time": 35.5,
+      "map": {
+        "origin": [
+          220,
+          550
+        ],
+        "sx": 590,
+        "sy": 240
+      },
+      "endpoints": [
+        {
+          "id": "coarse-end",
+          "position": [
+            0.75,
+            1.875
+          ],
+          "opacity": 0.5
+        },
+        {
+          "id": "exact-end",
+          "position": [
+            1,
+            2.718281828459045
+          ],
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "time": 38,
+      "map": {
+        "origin": [
+          220,
+          550
+        ],
+        "sx": 590,
+        "sy": 240
+      },
+      "endpoints": [
+        {
+          "id": "coarse-end",
+          "position": [
+            1,
+            2.25
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "exact-end",
+          "position": [
+            1,
+            2.718281828459045
+          ],
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "time": 41,
+      "map": {
+        "origin": [
+          220,
+          550
+        ],
+        "sx": 590,
+        "sy": 240
+      },
+      "endpoints": [
+        {
+          "id": "coarse-end",
+          "position": [
+            1,
+            2.25
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "exact-end",
+          "position": [
+            1,
+            2.718281828459045
+          ],
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "time": 43,
+      "map": {
+        "origin": [
+          220,
+          550
+        ],
+        "sx": 590,
+        "sy": 240
+      },
+      "endpoints": [
+        {
+          "id": "coarse-end",
+          "position": [
+            1,
+            2.25
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "exact-end",
+          "position": [
+            1,
+            2.718281828459045
+          ],
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "time": 45.5,
+      "map": {
+        "origin": [
+          220,
+          550
+        ],
+        "sx": 590,
+        "sy": 240
+      },
+      "endpoints": [
+        {
+          "id": "coarse-end",
+          "position": [
+            1,
+            2.25
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "fine-end",
+          "position": [
+            0.875,
+            2.197265625
+          ],
+          "opacity": 0.5
+        },
+        {
+          "id": "exact-end",
+          "position": [
+            1,
+            2.718281828459045
+          ],
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "time": 48,
+      "map": {
+        "origin": [
+          220,
+          550
+        ],
+        "sx": 590,
+        "sy": 240
+      },
+      "endpoints": [
+        {
+          "id": "coarse-end",
+          "position": [
+            1,
+            2.25
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "fine-end",
+          "position": [
+            1,
+            2.44140625
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "exact-end",
+          "position": [
+            1,
+            2.718281828459045
+          ],
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "time": 52,
+      "map": {
+        "origin": [
+          220,
+          550
+        ],
+        "sx": 590,
+        "sy": 240
+      },
+      "endpoints": [
+        {
+          "id": "coarse-end",
+          "position": [
+            1,
+            2.25
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "fine-end",
+          "position": [
+            1,
+            2.44140625
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "exact-end",
+          "position": [
+            1,
+            2.718281828459045
+          ],
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "time": 55,
+      "map": {
+        "origin": [
+          220,
+          550
+        ],
+        "sx": 590,
+        "sy": 240
+      },
+      "endpoints": [
+        {
+          "id": "coarse-end",
+          "position": [
+            1,
+            2.25
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "fine-end",
+          "position": [
+            1,
+            2.44140625
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "exact-end",
+          "position": [
+            1,
+            2.718281828459045
+          ],
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "time": 57.5,
+      "map": {
+        "origin": [
+          220,
+          550
+        ],
+        "sx": 590,
+        "sy": 240
+      },
+      "endpoints": [
+        {
+          "id": "coarse-end",
+          "position": [
+            1,
+            2.25
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "fine-end",
+          "position": [
+            1,
+            2.44140625
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "exact-end",
+          "position": [
+            1,
+            2.718281828459045
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "restart-end",
+          "position": [
+            0.75,
+            1.9260381250316119
+          ],
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "time": 61,
+      "map": {
+        "origin": [
+          220,
+          550
+        ],
+        "sx": 590,
+        "sy": 240
+      },
+      "endpoints": [
+        {
+          "id": "coarse-end",
+          "position": [
+            1,
+            2.25
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "fine-end",
+          "position": [
+            1,
+            2.44140625
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "exact-end",
+          "position": [
+            1,
+            2.718281828459045
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "restart-end",
+          "position": [
+            1,
+            2.4730819060501923
+          ],
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "time": 64,
+      "map": {
+        "origin": [
+          220,
+          550
+        ],
+        "sx": 590,
+        "sy": 240
+      },
+      "endpoints": [
+        {
+          "id": "coarse-end",
+          "position": [
+            1,
+            2.25
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "fine-end",
+          "position": [
+            1,
+            2.44140625
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "exact-end",
+          "position": [
+            1,
+            2.718281828459045
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "restart-end",
+          "position": [
+            1,
+            2.4730819060501923
+          ],
+          "opacity": 0.3
+        }
+      ]
+    },
+    {
+      "time": 67,
+      "map": {
+        "origin": [
+          220,
+          550
+        ],
+        "sx": 590,
+        "sy": 240
+      },
+      "endpoints": [
+        {
+          "id": "coarse-end",
+          "position": [
+            1,
+            2.25
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "fine-end",
+          "position": [
+            1,
+            2.44140625
+          ],
+          "opacity": 0
+        },
+        {
+          "id": "exact-end",
+          "position": [
+            1,
+            2.718281828459045
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "restart-end",
+          "position": [
+            1,
+            2.4730819060501923
+          ],
+          "opacity": 0.3
+        }
+      ]
+    },
+    {
+      "time": 71,
+      "map": {
+        "origin": [
+          220,
+          550
+        ],
+        "sx": 590,
+        "sy": 240
+      },
+      "endpoints": [
+        {
+          "id": "coarse-end",
+          "position": [
+            1,
+            2.25
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "fine-end",
+          "position": [
+            1,
+            2.44140625
+          ],
+          "opacity": 0.4999999999999307
+        },
+        {
+          "id": "exact-end",
+          "position": [
+            1,
+            2.718281828459045
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "restart-end",
+          "position": [
+            1,
+            2.4730819060501923
+          ],
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "time": 74,
+      "map": {
+        "origin": [
+          220,
+          550
+        ],
+        "sx": 590,
+        "sy": 240
+      },
+      "endpoints": [
+        {
+          "id": "coarse-end",
+          "position": [
+            1,
+            2.25
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "fine-end",
+          "position": [
+            1,
+            2.44140625
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "exact-end",
+          "position": [
+            1,
+            2.718281828459045
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "restart-end",
+          "position": [
+            1,
+            2.4730819060501923
+          ],
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "time": 76,
+      "map": {
+        "origin": [
+          220,
+          550
+        ],
+        "sx": 590,
+        "sy": 240
+      },
+      "endpoints": [
+        {
+          "id": "coarse-end",
+          "position": [
+            1,
+            2.25
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "fine-end",
+          "position": [
+            1,
+            2.44140625
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "exact-end",
+          "position": [
+            1,
+            2.718281828459045
+          ],
+          "opacity": 1
+        },
+        {
+          "id": "restart-end",
+          "position": [
+            1,
+            2.4730819060501923
+          ],
+          "opacity": 0
+        }
+      ]
+    }
+  ],
+  "competingReferents": [
+    {
+      "time": 52,
+      "group": "exact/fine/coarse endpoint labels",
+      "rule": "separate colored leader lanes; fine global gap lies strictly above fine leader; inspect actual grouping without leaders too"
+    },
+    {
+      "time": 61,
+      "group": "local endpoint / original exact endpoint / coarse endpoint",
+      "rule": "violet restart equation and anchor identify its own IVP; fine point/value hidden because native vertical separation from restart is only7.60px"
+    },
+    {
+      "time": 67,
+      "group": "coarse accumulated error",
+      "rule": "violet local value and endpoint leader hidden before taller bracket; compare original blue solution to same orange Euler endpoint"
+    }
+  ],
+  "limits": "Native state/geometry/text inspection only. Grid excluded as quiet scaffold. All visible non-grid stroke and point glyph contacts included, including dim retained paths. No fullscreen/playback/perceptual acceptance claimed.",
+  "directCompetingReferentMeasurements": [
+    {
+      "time": 52,
+      "labels": [
+        {
+          "id": "exact-end-value",
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ],
+          "ink": "#7EA8FF",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 181.45836578213493
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 227.80340506269874
+            },
+            {
+              "id": "fine-end",
+              "center": [
+                810,
+                204.0625
+              ],
+              "distanceFromGlyphBounds": 202.70454703683882
+            }
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ],
+          "ink": "#FFAC66",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 274.4241175959433
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 211.4005632371872
+            },
+            {
+              "id": "fine-end",
+              "center": [
+                810,
+                204.0625
+              ],
+              "distanceFromGlyphBounds": 232.70723461734056
+            }
+          ]
+        },
+        {
+          "id": "fine-end-value",
+          "bounds": [
+            979.55265,
+            255.093,
+            1167.63735,
+            278.907
+          ],
+          "ink": "#47D7C8",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 206.27603259217375
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 169.62912418279618
+            },
+            {
+              "id": "fine-end",
+              "center": [
+                810,
+                204.0625
+              ],
+              "distanceFromGlyphBounds": 177.06556145188847
+            }
+          ]
+        },
+        {
+          "id": "fine-global-name",
+          "bounds": [
+            954.376,
+            155.54,
+            1141.768,
+            172.46
+          ],
+          "ink": "#F0F2F8",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 145.48480886341724
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 163.880691284849
+            },
+            {
+              "id": "fine-end",
+              "center": [
+                810,
+                204.0625
+              ],
+              "distanceFromGlyphBounds": 147.7942738479742
+            }
+          ]
+        },
+        {
+          "id": "fine-global-value",
+          "bounds": [
+            958.2438999999999,
+            195.1065,
+            1137.6211,
+            218.8935
+          ],
+          "ink": "#F0F2F8",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 159.00260968623422
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 151.47233486501747
+            },
+            {
+              "id": "fine-end",
+              "center": [
+                810,
+                204.0625
+              ],
+              "distanceFromGlyphBounds": 148.24389999999994
+            }
+          ]
+        }
+      ],
+      "visibleEndpointIds": [
+        "exact-end",
+        "coarse-end",
+        "fine-end"
+      ],
+      "readingCheck": "Accumulated formula e-y4 identifies explicitly named teal y4 endpoint; three endpoint value lanes and colors remain separate."
+    },
+    {
+      "time": 61,
+      "labels": [
+        {
+          "id": "exact-end-value",
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ],
+          "ink": "#7EA8FF",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 181.45836578213493
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 227.80340506269874
+            },
+            {
+              "id": "restart-end",
+              "center": [
+                810,
+                196.46034254795387
+              ],
+              "distanceFromGlyphBounds": 199.26865640880374
+            }
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ],
+          "ink": "#FFAC66",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 274.4241175959433
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 211.4005632371872
+            },
+            {
+              "id": "restart-end",
+              "center": [
+                810,
+                196.46034254795387
+              ],
+              "distanceFromGlyphBounds": 236.90843833212762
+            }
+          ]
+        },
+        {
+          "id": "restart-formula",
+          "bounds": [
+            418.543,
+            87.99264,
+            619.91917,
+            122.0085
+          ],
+          "ink": "#C7A0FF",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 190.72022026228944
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 229.15616074140118
+            },
+            {
+              "id": "restart-end",
+              "center": [
+                810,
+                196.46034254795387
+              ],
+              "distanceFromGlyphBounds": 204.14161455292304
+            }
+          ]
+        },
+        {
+          "id": "restart-anchor-value",
+          "bounds": [
+            310.1862,
+            346,
+            441.3978,
+            372
+          ],
+          "ink": "#C7A0FF",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 423.4300294760088
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 380.89838782126657
+            },
+            {
+              "id": "restart-end",
+              "center": [
+                810,
+                196.46034254795387
+              ],
+              "distanceFromGlyphBounds": 397.78095856352314
+            }
+          ]
+        },
+        {
+          "id": "restart-end-value",
+          "bounds": [
+            976.5475,
+            163.6772,
+            1143.7025,
+            186.32375
+          ],
+          "ink": "#C7A0FF",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 168.5747477515324
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 178.30517258428736
+            },
+            {
+              "id": "restart-end",
+              "center": [
+                810,
+                196.46034254795387
+              ],
+              "distanceFromGlyphBounds": 166.8556869415401
+            }
+          ]
+        },
+        {
+          "id": "local-error-name",
+          "bounds": [
+            971.788,
+            207.344,
+            1124.164,
+            228.656
+          ],
+          "ink": "#C7A0FF",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 176.17564643826736
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 163.18983816402294
+            },
+            {
+              "id": "restart-end",
+              "center": [
+                810,
+                196.46034254795387
+              ],
+              "distanceFromGlyphBounds": 162.15366460099963
+            }
+          ]
+        },
+        {
+          "id": "local-error-value",
+          "bounds": [
+            987.4714,
+            248.0235,
+            1107.5296,
+            267.9765
+          ],
+          "ink": "#C7A0FF",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 209.01367753268028
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 177.47140000000002
+            },
+            {
+              "id": "restart-end",
+              "center": [
+                810,
+                196.46034254795387
+              ],
+              "distanceFromGlyphBounds": 184.81032715837205
+            }
+          ]
+        }
+      ],
+      "visibleEndpointIds": [
+        "exact-end",
+        "coarse-end",
+        "restart-end"
+      ],
+      "readingCheck": "Local group uses violet z reference, local name and delta value; fine endpoint/value absent."
+    },
+    {
+      "time": 67,
+      "labels": [
+        {
+          "id": "exact-end-value",
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ],
+          "ink": "#7EA8FF",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 181.45836578213493
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 227.80340506269874
+            },
+            {
+              "id": "restart-end",
+              "center": [
+                810,
+                196.46034254795387
+              ],
+              "distanceFromGlyphBounds": 199.26865640880374
+            }
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ],
+          "ink": "#FFAC66",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 274.4241175959433
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 211.4005632371872
+            },
+            {
+              "id": "restart-end",
+              "center": [
+                810,
+                196.46034254795387
+              ],
+              "distanceFromGlyphBounds": 236.90843833212762
+            }
+          ]
+        },
+        {
+          "id": "coarse-global-name",
+          "bounds": [
+            954.376,
+            172.54,
+            1141.768,
+            189.46
+          ],
+          "ink": "#F0F2F8",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 148.54080022085128
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 156.55516911299986
+            },
+            {
+              "id": "restart-end",
+              "center": [
+                810,
+                196.46034254795387
+              ],
+              "distanceFromGlyphBounds": 144.54561277253865
+            }
+          ]
+        },
+        {
+          "id": "coarse-global-value",
+          "bounds": [
+            946.75,
+            220.7535,
+            1149.142,
+            239.6265
+          ],
+          "ink": "#F0F2F8",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 160.04065566592053
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 137.14288899629466
+            },
+            {
+              "id": "restart-end",
+              "center": [
+                810,
+                196.46034254795387
+              ],
+              "distanceFromGlyphBounds": 138.89103642420523
+            }
+          ]
+        }
+      ],
+      "visibleEndpointIds": [
+        "exact-end",
+        "coarse-end",
+        "restart-end"
+      ],
+      "readingCheck": "Accumulated group uses original blue e and orange2.25; local endpoint label/leader absent."
+    },
+    {
+      "time": 74,
+      "labels": [
+        {
+          "id": "exact-end-value",
+          "bounds": [
+            989.2554,
+            90.577,
+            1110.6366,
+            109.423
+          ],
+          "ink": "#7EA8FF",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 181.45836578213493
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 227.80340506269874
+            },
+            {
+              "id": "fine-end",
+              "center": [
+                810,
+                204.0625
+              ],
+              "distanceFromGlyphBounds": 202.70454703683882
+            }
+          ]
+        },
+        {
+          "id": "coarse-end-value",
+          "bounds": [
+            1005.669,
+            330.024,
+            1054.302,
+            349.976
+          ],
+          "ink": "#FFAC66",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 274.4241175959433
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 211.4005632371872
+            },
+            {
+              "id": "fine-end",
+              "center": [
+                810,
+                204.0625
+              ],
+              "distanceFromGlyphBounds": 232.70723461734056
+            }
+          ]
+        },
+        {
+          "id": "fine-end-value",
+          "bounds": [
+            979.55265,
+            255.093,
+            1167.63735,
+            278.907
+          ],
+          "ink": "#47D7C8",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 206.27603259217375
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 169.62912418279618
+            },
+            {
+              "id": "fine-end",
+              "center": [
+                810,
+                204.0625
+              ],
+              "distanceFromGlyphBounds": 177.06556145188847
+            }
+          ]
+        },
+        {
+          "id": "fine-global-name",
+          "bounds": [
+            954.376,
+            155.54,
+            1141.768,
+            172.46
+          ],
+          "ink": "#F0F2F8",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 145.48480886341724
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 163.880691284849
+            },
+            {
+              "id": "fine-end",
+              "center": [
+                810,
+                204.0625
+              ],
+              "distanceFromGlyphBounds": 147.7942738479742
+            }
+          ]
+        },
+        {
+          "id": "fine-global-value",
+          "bounds": [
+            958.2438999999999,
+            195.1065,
+            1137.6211,
+            218.8935
+          ],
+          "ink": "#F0F2F8",
+          "distancesToVisibleEndpoints": [
+            {
+              "id": "exact-end",
+              "center": [
+                810,
+                137.61236116982917
+              ],
+              "distanceFromGlyphBounds": 159.00260968623422
+            },
+            {
+              "id": "coarse-end",
+              "center": [
+                810,
+                250
+              ],
+              "distanceFromGlyphBounds": 151.47233486501747
+            },
+            {
+              "id": "fine-end",
+              "center": [
+                810,
+                204.0625
+              ],
+              "distanceFromGlyphBounds": 148.24389999999994
+            }
+          ]
+        }
+      ],
+      "visibleEndpointIds": [
+        "exact-end",
+        "coarse-end",
+        "fine-end"
+      ],
+      "readingCheck": "Accumulated formula e-y4 identifies explicitly named teal y4 endpoint; three endpoint value lanes and colors remain separate."
+    }
+  ]
+}

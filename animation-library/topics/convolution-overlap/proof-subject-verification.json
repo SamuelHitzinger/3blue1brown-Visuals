@@ -1,0 +1,148 @@
+{
+  "source_sha256": "007328a4c3473197504e4449eb4ff1b825cfc8a06e0d4876fdd909eb549bde8e",
+  "duration": 7.799999999999985,
+  "engine": "unchanged actual animlib dist compileSource/evaluateScene, morphOutline, layoutLatexGeometry",
+  "sampleCount": 913,
+  "criticalText": {
+    "f-definition": "f(\\tau)=\\begin{cases}1&0\\le\\tau\\le3\\\\0&\\text{otherwise}\\end{cases}",
+    "h-definition": "h(u)=\\begin{cases}1&0\\le u\\le2\\\\0&\\text{otherwise}\\end{cases}",
+    "kernel-name": "h(x-\\tau)",
+    "product-name": "f(\\tau)h(x-\\tau)",
+    "area-measure": "\\text{area}=1\\times\\animnum{w}=\\animnum{a}",
+    "output-area-relation": "y(x)=\\int_{-\\infty}^{\\infty} f(\\tau)h(x-\\tau)\\,d\\tau",
+    "output-x-value": "x=\\animnum{x}",
+    "tau-name": "\\tau",
+    "output-x": "x",
+    "output-name": "y(x)"
+  },
+  "metrics": {
+    "maxAreaError": 1.4432899320127035e-15,
+    "maxOutputError": 1.2437967322753707e-15,
+    "maxSupportError": 1.1368683772161603e-13,
+    "maxFeedError": 0,
+    "maxRigidLengthError": 2.1316282072803006e-14
+  },
+  "visibleRelations": [
+    "fixed f support remains [0,3]",
+    "h(x-tau) support is [x-2,x]",
+    "product edges meet actual intersection coordinates",
+    "unit-height product width equals geometric area",
+    "initial copied width rotates rigidly into the same persistent output ordinate",
+    "after transfer, ordinate top, output sample and trail endpoint coincide",
+    "area connector starts at current product midpoint and ends at current output sample",
+    "zero-overlap geometry and role-expired guides/connector are removed"
+  ],
+  "semantics": {
+    "construction": [
+      1,
+      1.7
+    ],
+    "constructionMeaning": "The moving segment is a copied measured width, not yet an output ordinate. Output sample is created only after exact placement.",
+    "settled": "area = 1 × current width = current area, and y(x) equals that area at every plotted sample",
+    "argumentMapping": "u=x-tau; fixed tau axis, output x distinct; full lesson must earn reflection using tagged coordinate"
+  },
+  "closestGlyphApproach": {
+    "time": 0.2,
+    "a": "output-name",
+    "b": "output-area-relation",
+    "distance": 10.434844000000005
+  },
+  "closestGlyphStrokeApproach": {
+    "time": 1.525,
+    "label": "height-value-1",
+    "stroke": "output-ordinate",
+    "distance": 6.0533623695373535
+  },
+  "collisions": [],
+  "witness": [
+    {
+      "time": 0.2,
+      "x": 0.5,
+      "area": 0.5,
+      "output": null
+    },
+    {
+      "time": 0.8,
+      "x": 0.5,
+      "area": 0.5,
+      "output": null
+    },
+    {
+      "time": 1.35,
+      "x": 0.5,
+      "area": 0.5,
+      "output": null
+    },
+    {
+      "time": 1.525,
+      "x": 0.5,
+      "area": 0.5,
+      "output": null
+    },
+    {
+      "time": 1.7,
+      "x": 0.5,
+      "area": 0.5,
+      "output": [
+        844,
+        550
+      ]
+    },
+    {
+      "time": 2.65,
+      "x": 1.250000000000005,
+      "area": 1.250000000000005,
+      "output": [
+        895.0000000000003,
+        489.9999999999996
+      ]
+    },
+    {
+      "time": 3.6,
+      "x": 2,
+      "area": 2,
+      "output": [
+        946,
+        430
+      ]
+    },
+    {
+      "time": 4.25,
+      "x": 2.5000000000000115,
+      "area": 2,
+      "output": [
+        980.0000000000008,
+        430
+      ]
+    },
+    {
+      "time": 5.45,
+      "x": 4.000000000000014,
+      "area": 0.9999999999999853,
+      "output": [
+        1082.000000000001,
+        510.00000000000114
+      ]
+    },
+    {
+      "time": 6.3,
+      "x": 5,
+      "area": 0,
+      "output": [
+        1150,
+        590
+      ]
+    },
+    {
+      "time": 7.8,
+      "x": 5,
+      "area": 0,
+      "output": [
+        1150,
+        590
+      ]
+    }
+  ],
+  "status": "native subject checks pass; visually uninspected",
+  "limits": "Numerical/native outline bounds do not establish perceived legibility, style or motion quality. Awaiting native source-bound captures."
+}

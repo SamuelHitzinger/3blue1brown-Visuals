@@ -1,0 +1,186 @@
+{
+  "source": "animation-library/topics/attention-mixture/proof.js",
+  "sourceEditedDuringInspection": false,
+  "sourceSha256": "abab3d8c4f1993529d92702122d1a4ec316e68f126524971bcaa4d6b157093af",
+  "status": "All ten current-source stills inspected; no new material author finding; ready for independent gate",
+  "candidate": "animation-library/topics/attention-mixture/candidates/proof-abab3d8c4f19.js",
+  "captureManifest": "animation-library/production-captures/attention-mixture/proof-abab3d8c4f19/capture-manifest.json",
+  "verifiedFromStills": [
+    "Nearby violet and lower teal labels remain distinct at supplied scaling and translation samples.",
+    "No obsolete leader or guide remains.",
+    "No sampled glyph/stroke intersection.",
+    "Retained originals, scaled directions, and color identities remain visible.",
+    "Assembled teal-violet-orange endpoints meet head-to-tail.",
+    "White output starts at mixture origin and reaches final orange tip.",
+    "Displayed labels match intended expressions.",
+    "Canonical and tall stage preserve geometry/text and clear controls."
+  ],
+  "priorReceipts": [
+    "proof-author-inspection-r0.md/json",
+    "proof-author-inspection-r1.md/json"
+  ],
+  "resolvedFindings": [
+    {
+      "provenance": "Parent independently found material competing-referent issue in35bb after author had underweighted its long leader. This repair follows that explicit parent cue. Current author inspected all fresh images before receiving any r2 independent verdict.",
+      "id": "AM-PROOF-LEADER-OWNERSHIP-01",
+      "resolution": "Leader and anchor removed. Closer violet label offset(-15,40) and separate lower teal label offset(0,65) preserve direct local association without a competing connector."
+    },
+    {
+      "provenance": "Original detached-label defect was author-found inr0.",
+      "id": "AM-PROOF-LABEL-01",
+      "resolution": "Violet label now about43px from its midpoint instead of87px, retains fixed local relation across scale/translation, and has a separate lane from teal."
+    }
+  ],
+  "author": "/root/animation_library_orchestrator/attention_author_v3",
+  "limits": [
+    "No author playback or uninterrupted temporal pacing claim.",
+    "No claim to inspect every instant.",
+    "Independent four-part gate still required.",
+    "Full lesson remains gated."
+  ],
+  "modality": "Ten native stills individually viewed with view_image; no playback observed by author",
+  "remainingObservations": [
+    {
+      "severity": "minor",
+      "object": "weighted-label-1",
+      "finding": "Teal coefficient uses65px lower offset to leave room for violet. It is centered beneath the long horizontal teal vector, with unique color and no leader suggesting a competing owner."
+    },
+    {
+      "severity": "minor",
+      "object": "value-label-1",
+      "finding": "Original teal label remains farther above its tip than ideal; isolated long vector and stable identity retain association."
+    }
+  ],
+  "captures": [
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-abab3d8c4f19/0.600-1280x720.png",
+      "captureNote": null,
+      "requestedTime": 0.6,
+      "finding": "Setup unchanged: original vector identities and normalized fractions readable.",
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 0.6000000238418579,
+      "modality": "view_image of native slider-seek PNG",
+      "viewed": true
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-abab3d8c4f19/1.300-1280x720.png",
+      "captureNote": null,
+      "requestedTime": 1.3,
+      "finding": "Violet coefficient now lies below-left of its own long vector; teal coefficient is separately lower. No leader.",
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 1.2999999523162842,
+      "modality": "view_image of native slider-seek PNG",
+      "viewed": true
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-abab3d8c4f19/1.800-1280x720.png",
+      "captureNote": null,
+      "requestedTime": 1.8,
+      "finding": "Scaling retains the nearby violet relation and clear teal/orange lanes. No visible overlap.",
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 1.7999999523162842,
+      "modality": "view_image of native slider-seek PNG",
+      "viewed": true
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-abab3d8c4f19/2.800-1280x720.png",
+      "captureNote": null,
+      "requestedTime": 2.8,
+      "finding": "At scaled hold the violet coefficient stays near the short returning arrow, left of teal coefficient. No connector implies another referent.",
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 2.799999952316284,
+      "modality": "view_image of native slider-seek PNG",
+      "viewed": true
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-abab3d8c4f19/3.442-1280x720.png",
+      "captureNote": null,
+      "requestedTime": 3.442,
+      "finding": "Former competing-leader passage now has no leader. Violet and teal labels have distinct positions and stable colors; both clear of strokes.",
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 3.441999912261963,
+      "modality": "view_image of native slider-seek PNG",
+      "viewed": true
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-abab3d8c4f19/3.725-1280x720.png",
+      "captureNote": null,
+      "requestedTime": 3.725,
+      "finding": "Interior labels remain separate as their own arrows translate. Violet stays near its segment and teal remains lower.",
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 3.7249999046325684,
+      "modality": "view_image of native slider-seek PNG",
+      "viewed": true
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-abab3d8c4f19/4.500-1280x720.png",
+      "captureNote": null,
+      "requestedTime": 4.5,
+      "finding": "Completed chain incidence visible. Violet label is immediately below returning segment; teal label centered lower under long horizontal segment.",
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 4.5,
+      "modality": "view_image of native slider-seek PNG",
+      "viewed": true
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-abab3d8c4f19/5.200-1280x720.png",
+      "captureNote": null,
+      "requestedTime": 5.2,
+      "finding": "White output reaches actual final tip. Violet and teal direct associations remain readable.",
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 5.199999809265137,
+      "modality": "view_image of native slider-seek PNG",
+      "viewed": true
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-abab3d8c4f19/7.800-1280x720.png",
+      "captureNote": null,
+      "requestedTime": 7.8,
+      "finding": "Settled result preserves direct colored associations and visible three-segment sum. Controls clear.",
+      "viewport": [
+        1280,
+        720
+      ],
+      "actualSliderTime": 7.800000190734863,
+      "modality": "view_image of native slider-seek PNG",
+      "viewed": true
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-abab3d8c4f19/7.800-1530x1039.png",
+      "captureNote": "Tall tab4 endpoint; slider7.800000190734863.",
+      "requestedTime": 7.8,
+      "finding": "Tall stage fits labels and geometry together; local violet/teal distinction and endpoint incidence remain readable.",
+      "viewport": [
+        1530,
+        1039
+      ],
+      "actualSliderTime": 7.800000190734863,
+      "modality": "view_image of native slider-seek PNG",
+      "viewed": true
+    }
+  ]
+}

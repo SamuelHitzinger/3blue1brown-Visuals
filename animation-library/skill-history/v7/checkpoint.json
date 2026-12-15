@@ -1,0 +1,48 @@
+{
+  "version": "v7",
+  "status": "released for batch8 prospective generation",
+  "afterCompletedLessons": 21,
+  "acceptedSeconds": 1538.9,
+  "batchCompletedLessons": 3,
+  "batchAcceptedSeconds": 230.2,
+  "evidence": [
+    "../../reviews/batch-07-full-gates.json",
+    "../../reviews/batch-07-parent-integrity.json",
+    "../../batches/batch-07-production.json",
+    "../../reviews/euler-full-v6-r0-review.json",
+    "../../reviews/euler-full-v6-r1-accepted.json"
+  ],
+  "evaluation": {
+    "style": "All three complete lessons retain subject constructions: recalculated Euler steps and local restart, swept circuit area and mechanical work, persistent parental contributions and normalization. No generic title/chart/footer substitution in inspected passages.",
+    "observedFailure": "Euler A01 old/new teal rise labels remained simultaneously visible in a tight group despite nonoverlapping glyph bounds. Author independently found it; parent initially underweighted the image then confirmed after author cue. One published full correction.",
+    "nonfailure": "Euler A02 leader/curve intersections remain; endpoint, color and line weight identify intended referents. Parent did not require unnecessary edits.",
+    "v6Observed": "Independent subject derivations and source-bound actual-image review supported all three lessons. Zero published proof repairs; one full repair. Counts are observational, not causal skill effectiveness."
+  },
+  "changes": [
+    {
+      "id": "co-visible-annotation-ownership",
+      "prediction": "Inspect interior outgoing/incoming annotations together, including separate objects; resolve ambiguous current-operation ownership by scheduling or placement.",
+      "regressionRisk": "Do not ban co-visible correct labels, closely set notation or meaningful formula morphs."
+    },
+    {
+      "id": "crossing-context",
+      "prediction": "Judge leader intersections with visible endpoint and hierarchy, rather than automatically rejecting every crossing.",
+      "regressionRisk": "Do not excuse crossings that genuinely create competing ownership."
+    }
+  ],
+  "baseline": "Actual v6 production A01 failure and A02 false-positive risk preserved before edits. Not a randomized baseline or generation experiment.",
+  "preserved": "Original downloads rehashed unchanged; v6 snapshot, failed candidates, source-bound captures, repairs and author receipts retained. No MP4s.",
+  "validation": {
+    "syntax": "Both quick_validate.py calls passed.",
+    "localLinks": "All five local markdown links resolve.",
+    "collectionIntegrity": "Parent rehashed 21 immutable accepted scenes; 1538.9 seconds; zero MP4s; all scene review targets exist.",
+    "recognitionExercise": {
+      "response": "../../skill-tests/v7-recognition/response.md",
+      "result": "Fresh fork-none reviewer viewed all nine unchanged native case images and three baseline images. Independently flagged A old/current rise ownership, accepted repaired C and crossing E, accepted B operand replacement and D term relocation with explicit temporal limitations. Parent read complete narrative and viewed all nine cases.",
+      "limits": "One recognition sample with no answer cue; neither controlled generation efficacy nor reduced defect probability established. All technical gates correctly unverified from stills.",
+      "responseJsonSha256": "049a6711c4b0733e5f62a8e339d3fb645e154833541b57e98a557130ccae827f"
+    },
+    "newSubjectForwardTest": "Batch8 BFS, ReLU boundary, buffer proton transfer under exact hashes.json identities. Each proof and full lesson requires current-source author image inspection and independent native gates."
+  },
+  "claimLimit": "No causal generation improvement, every-frame quality or full-motion reference match established."
+}

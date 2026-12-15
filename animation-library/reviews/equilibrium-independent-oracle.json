@@ -1,0 +1,45 @@
+{
+  "status": "independent model oracle; no animation acceptance",
+  "model": {
+    "N": 12,
+    "kA": 0.5,
+    "kB": 1,
+    "unit": "per second"
+  },
+  "source": "https://www.dna.caltech.edu/courses/cs191/paperscs191/gillespie1.pdf",
+  "sourceRead": "Read paper indexed text pp37\u201338: unimolecular propensity is per-molecule constant times current count; state changes are discrete.",
+  "independentDerivation": "For independent A\u2194B particles, stationary B probability=.5/(.5+1)=1/3. Expected counts are8A/4B, with mean opposing flux4/s. Conditional rates at a particular count are .5*nA and1*nB; they need not agree on an illustrative trajectory.",
+  "anchors": [
+    {
+      "nA": 10,
+      "nB": 2,
+      "forward": 5,
+      "reverse": 2
+    },
+    {
+      "nA": 8,
+      "nB": 4,
+      "forward": 4,
+      "reverse": 4
+    },
+    {
+      "nA": 7,
+      "nB": 5,
+      "forward": 3.5,
+      "reverse": 5
+    },
+    {
+      "nA": 9,
+      "nB": 3,
+      "forward": 4.5,
+      "reverse": 3
+    }
+  ],
+  "renderedChecksPending": [
+    "Exactly12 persistent particle identities; each event changes one state and updates current count consistently.",
+    "Initial contribution lengths40 and80px sum320px each for reference8/4.",
+    "Reference calculation clearly stays tied to reference counts when current tally changes.",
+    "Illustrative event timings do not claim measured rate or stationary count constancy.",
+    "Full lesson visibly compares initial and balanced conditions with same constants."
+  ]
+}

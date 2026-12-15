@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "scene_sha256": "2140e8f69efe394d7cd6da49e71251130346e5886a5bc48362af37df07b30abd",
+  "reconstructed_prior_sha256": "1ef3a3434719563763c7ad41b8e5ebad5a1a11a59d91d070a68c62cca9087894",
+  "delta": "Only temporary transverse quotient x: -0.05 to +0.30; no numerical/state/camera/timing change",
+  "lower_z_label_right": -1.302922853350037,
+  "quotient_left": -1.1783302786206895,
+  "horizontal_gap": 0.12459257472934748,
+  "scope": "One-line byte identity and CPU label bounds; prior numerical/updater audit retained; no native pixel verdict"
+}

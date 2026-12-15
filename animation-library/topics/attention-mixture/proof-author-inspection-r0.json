@@ -1,0 +1,168 @@
+{
+  "findings": [
+    {
+      "times": [
+        2.8,
+        3.725,
+        4.5,
+        5.2,
+        7.8
+      ],
+      "suggestedRepair": "Route a local leader around the right of the chain or reposition this label using a phase-aware collision-free path; native bounds and new current-source images required.",
+      "id": "AM-PROOF-LABEL-01",
+      "issue": "Violet coefficient is 85px below its short vector and below the teal baseline at result; no leader links it to the violet segment. Unique color aids identity but spatial association is weak.",
+      "severity": "material readability",
+      "object": "weighted-label-3",
+      "discovery": "Author flagged larger offset as concern before captures, then confirmed issue by viewing native images. Orchestrator requested assessment of that already-author-flagged concern; no independent gate verdict inherited."
+    },
+    {
+      "issue": "Original teal label sits 85px above its tip; unique long horizontal vector preserves association but closer local placement or leader would improve it.",
+      "object": "value-label-1",
+      "id": "AM-PROOF-LABEL-02",
+      "severity": "minor",
+      "times": [
+        0.6,
+        1.3,
+        1.8,
+        2.8,
+        3.725,
+        4.5,
+        5.2,
+        7.8
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "finding": "Original vectors and normalized weights readable; original teal label is farther from its tip than ideal.",
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 0.6000000238418579,
+      "requestedTime": 0.6,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-84d5129192df/t0.600-1280x720.png",
+      "viewed": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "finding": "Copies retain identity/colors; scale operation beginning. Labels name target scaled vectors.",
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 1.2999999523162842,
+      "requestedTime": 1.3,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-84d5129192df/t1.300-1280x720.png",
+      "viewed": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "finding": "Scale interior clear; originals remain visible, weighted copies retain directions.",
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 1.7999999523162842,
+      "requestedTime": 1.8,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-84d5129192df/t1.800-1280x720.png",
+      "viewed": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "finding": "Scaled copies have correct directions/proportions. Violet coefficient association is weak: long unmarked offset.",
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 2.799999952316284,
+      "requestedTime": 2.8,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-84d5129192df/t2.800-1280x720.png",
+      "viewed": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "finding": "Closest native-check passage is visually clear of glyph strokes. Violet coefficient remains detached beneath construction.",
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 3.7249999046325684,
+      "requestedTime": 3.725,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-84d5129192df/t3.725-1280x720.png",
+      "viewed": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "finding": "Head-to-tail order teal, violet, orange is visible. Violet label sits beneath teal baseline, without leader.",
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 4.5,
+      "requestedTime": 4.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-84d5129192df/t4.500-1280x720.png",
+      "viewed": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "finding": "White output meets actual chain endpoint. Violet coefficient association remains weak.",
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 5.199999809265137,
+      "requestedTime": 5.2,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-84d5129192df/t5.200-1280x720.png",
+      "viewed": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "finding": "Settled output and head-to-tail chain correct; material violet association issue persists.",
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 7.800000190734863,
+      "requestedTime": 7.8,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-84d5129192df/t7.800-1280x720.png",
+      "viewed": true
+    },
+    {
+      "viewport": [
+        1530,
+        1039
+      ],
+      "finding": "Whole stage fitted with letterbox space; text and geometry scale together; controls clear. Same violet association defect persists.",
+      "modality": "view_image of native slider-seek PNG",
+      "actualSliderTime": 7.800000190734863,
+      "requestedTime": 7.8,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/attention-mixture/proof-84d5129192df/t7.800-1530x1039.png",
+      "viewed": true
+    }
+  ],
+  "status": "inspected; author requests annotation-association repair before acceptance",
+  "candidate": "animation-library/topics/attention-mixture/candidates/proof-84d5129192df.js",
+  "sourceEdited": false,
+  "unverified": [
+    "Uninterrupted playback and temporal pacing",
+    "Unsampled visual states",
+    "Independent four-part gate",
+    "Full lesson"
+  ],
+  "sourceSha256": "84d5129192df59d99b0f020a49741e4c8c907b104d2c625ceadacd23a720cdf7",
+  "captureManifest": "animation-library/production-captures/attention-mixture/proof-84d5129192df/capture-manifest.json",
+  "author": "/root/animation_library_orchestrator/attention_author_v3",
+  "source": "animation-library/topics/attention-mixture/proof.js",
+  "modality": "Nine native still images individually viewed through view_image; no observed playback",
+  "verifiedFromStills": [
+    "All three original vectors retain visible identities.",
+    "Scaled copy directions and relative lengths match native verification.",
+    "Assembled order1,3,2 has touching defining endpoints.",
+    "White output starts at mixture origin and ends at final orange tip.",
+    "Compiled expressions display as intended.",
+    "No glyph/stroke overlap seen in supplied sampled frames.",
+    "1280x720 and1530x1039 preserve geometry/text together and clear controls."
+  ]
+}

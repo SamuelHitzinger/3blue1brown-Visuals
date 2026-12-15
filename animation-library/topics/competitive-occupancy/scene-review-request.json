@@ -1,0 +1,63 @@
+{
+  "source_sha256": "13d40a25f395b4c4b93eef23edbf1bab7386281c673cf97d7bfc1489ae061c68",
+  "duration": 72,
+  "source": "scene.js",
+  "status": "awaiting live review",
+  "setup_times": [
+    0,
+    25,
+    30,
+    33
+  ],
+  "hardest_interior_times": [
+    8.6,
+    14,
+    25,
+    28.5,
+    31.5,
+    34.5,
+    38,
+    41,
+    42.25,
+    42.75,
+    43.25,
+    44.5,
+    46,
+    49.5,
+    51.5,
+    55,
+    58,
+    62.5,
+    66.5
+  ],
+  "result_times": [
+    19,
+    52,
+    67,
+    72
+  ],
+  "viewport": [
+    1280,
+    720
+  ],
+  "host_viewport": [
+    1530,
+    1039
+  ],
+  "controls": {
+    "top": [
+      0,
+      44
+    ],
+    "bottom": [
+      640,
+      720
+    ]
+  },
+  "topic": "competitive-occupancy",
+  "candidate": "scene",
+  "skillVersion": "v2",
+  "sourceSha256": "13d40a25f395b4c4b93eef23edbf1bab7386281c673cf97d7bfc1489ae061c68",
+  "url": "http://127.0.0.1:5175/?topic=competitive-occupancy",
+  "independentReviewer": "/root"
+}

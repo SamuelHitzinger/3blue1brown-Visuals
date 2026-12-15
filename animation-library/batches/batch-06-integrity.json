@@ -1,0 +1,263 @@
+{
+  "checkedAt": "2026-10-10T04:30:25.1869185Z",
+  "scope": "Published complete candidate hashes, batch6 current author receipt bindings, unchanged engine source snapshot, encoded video absence",
+  "candidates": [
+    {
+      "topic": "basis-images",
+      "path": "topics/basis-images/candidates/scene-9761937fbd75.js",
+      "sha256": "9761937fbd7518ae63edd07d6d78517fafe9a51943480b10e5b150bc85627617",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "neuron-gradient",
+      "path": "topics/neuron-gradient/candidates/scene-69bdba6bb011.js",
+      "sha256": "69bdba6bb0111fadb2954cfdb6c7676c66d3f854d9fd104d97f25c2f24fed0aa",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "membrane-diffusion",
+      "path": "topics/membrane-diffusion/candidates/scene-843c6cb57a53.js",
+      "sha256": "843c6cb57a53d0f684d07e12cfa102db0b9803a8e20d5b4674896a1476297b75",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "sn2-inversion",
+      "path": "topics/sn2-inversion/candidates/scene-4d8783a1408e.js",
+      "sha256": "4d8783a1408e3b71d5b119ce1688a1d3d70c8910ab809df554eac84837b268d4",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "wave-superposition",
+      "path": "topics/wave-superposition/candidates/scene-a67fcf1875f9.js",
+      "sha256": "a67fcf1875f9f062687673e5119e47b9f25882f0d0edac7807b3099ac4980b65",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "bayes-evidence",
+      "path": "topics/bayes-evidence/candidates/scene-57a6cfc3b3e2.js",
+      "sha256": "57a6cfc3b3e221ca5a6fe6b423e928ad4327ed8289b3edddc51c5505816b5365",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "merge-invariant",
+      "path": "topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "sha256": "53e2a56058cf765ee2f6833afcf936d2a30998eef305e9e1bddc5cc3732c15f3",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "competitive-occupancy",
+      "path": "topics/competitive-occupancy/candidates/scene-13d40a25f395.js",
+      "sha256": "13d40a25f395b4c4b93eef23edbf1bab7386281c673cf97d7bfc1489ae061c68",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "gradient-projection",
+      "path": "topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "sha256": "36ce19748504a910f2cbb8a163570273c4c13c7b9568e62ee6ab6edb85a12a7a",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "attention-mixture",
+      "path": "topics/attention-mixture/candidates/scene-d87dc41e4ad5.js",
+      "sha256": "d87dc41e4ad5bef341b6531e6092cdad4257e5a7780475d4d77324ff6586459c",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "replication-direction",
+      "path": "topics/replication-direction/candidates/scene-7a76e325e2d4.js",
+      "sha256": "7a76e325e2d4be6fa1990080c5944b91e38747817ca4236ecd55ee1773d76c5c",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "multiplicity-count",
+      "path": "topics/multiplicity-count/candidates/scene-b732ab007463.js",
+      "sha256": "b732ab0074633943ccc2717afcdc254eccfa24f17149db6afcb3ced09e4f198e",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "determinant-area",
+      "path": "topics/determinant-area/candidates/scene-8644f95649a3.js",
+      "sha256": "8644f95649a3a7acb200f33effb2c6916116c3ff9135af8f0f8e5c7a901f723c",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "convolution-overlap",
+      "path": "topics/convolution-overlap/candidates/scene-5c4d1b20de42.js",
+      "sha256": "5c4d1b20de42696f53fc443b877ef851b64b5e7f22fc910617b1b47b87fd5c2e",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "dynamic-equilibrium",
+      "path": "topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js",
+      "sha256": "0ddad06153e737e087c0319f9b4480349bb799dc968eb0264a1b0088f8193d45",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "angular-momentum-radius",
+      "path": "topics/angular-momentum-radius/candidates/scene-0d098899912e.js",
+      "sha256": "0d098899912e049fb94bff20cf19b2b5a81a83db431778a46ff809d39504cc37",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "aggregation-reversal",
+      "path": "topics/aggregation-reversal/candidates/scene-3db45226a014.js",
+      "sha256": "3db45226a014c5fa39923fb1c8ea12f1698c1621b42c2aac87e1fc3ea59b381c",
+      "matches": true,
+      "status": "accepted after independent live review"
+    },
+    {
+      "topic": "translation-frame",
+      "path": "topics/translation-frame/candidates/scene-781a07f3239a.js",
+      "sha256": "781a07f3239a4620e638461dce91130906403821bccb3d56c5327e99d4ca16cc",
+      "matches": true,
+      "status": "accepted after independent live review"
+    }
+  ],
+  "engineSource": [
+    {
+      "path": "src/audio.ts",
+      "sha256": "945a753a0cfd937b76eef4c768b2a9b6c7e0b5fbebf9b9c543eed128f66f3c88",
+      "matches": true
+    },
+    {
+      "path": "src/cache.ts",
+      "sha256": "1be6f449bfa80dddb16948946bf19a666524dfa172f052d90469a6c69fff7324",
+      "matches": true
+    },
+    {
+      "path": "src/compiler-client.ts",
+      "sha256": "e66cca1b9bae580dc9601b1018ae21b556e12c5cafc01cf85ab085c1c998cb23",
+      "matches": true
+    },
+    {
+      "path": "src/compiler-worker.ts",
+      "sha256": "13ff4ed6ce8dce0b382a60f92b865a854e48c317252e847f3a791324ae4520ae",
+      "matches": true
+    },
+    {
+      "path": "src/compiler.ts",
+      "sha256": "d1343bd67c089eb81dfc1af00e5da9102f6af012f13ae858ec781439950b39f6",
+      "matches": true
+    },
+    {
+      "path": "src/controls.ts",
+      "sha256": "80865874ba87f7a40fe8ce23844cfef6d13eb760025443252225cc967db1aa81",
+      "matches": true
+    },
+    {
+      "path": "src/core.ts",
+      "sha256": "4dab5bd3a645a8b14397e4f44fe1b13148ee61a192164bd3db76f172ff4995b6",
+      "matches": true
+    },
+    {
+      "path": "src/geometry.ts",
+      "sha256": "d1419a4db8885ec49ae57f282bc9a12cc3c07b87463c7b6cde8f00d8f75c8518",
+      "matches": true
+    },
+    {
+      "path": "src/index.ts",
+      "sha256": "4d84d091cad7d2b80b8cada1a6a5ae6c3b46f8b592a333f64317ab4cc1cbea82",
+      "matches": true
+    },
+    {
+      "path": "src/interaction.ts",
+      "sha256": "0b2ffe4554cadb83fbd5747deda1066182f575641d8e6d076c7a6b353ad3bbd0",
+      "matches": true
+    },
+    {
+      "path": "src/latex.ts",
+      "sha256": "b01071cebe0074261fb1ac4cc4e70cedd3bb42de20ced8e2d57ae624e6b027bd",
+      "matches": true
+    },
+    {
+      "path": "src/player.ts",
+      "sha256": "582d1c7dc1ee3890e81ae439324e65a20bc1f00793a5b62b1b1c1a9e0cd9bec4",
+      "matches": true
+    },
+    {
+      "path": "src/renderer.ts",
+      "sha256": "9ee263145ae4ab8acdbb9d7e8133fee21e8e75a9fcefd2fabfe8b3c3e7efb3ed",
+      "matches": true
+    },
+    {
+      "path": "src/runtime.ts",
+      "sha256": "7f4f0c1139282dfc45fdafb575da61eb488f802e4304bb23f0ea03775ac0701b",
+      "matches": true
+    },
+    {
+      "path": "src/sequence.ts",
+      "sha256": "361ecbcf07ad71a76e9c835fc8c2324e58504c437208648e1a27123ac12315c3",
+      "matches": true
+    },
+    {
+      "path": "src/timeline.ts",
+      "sha256": "d606ca8bb5c61fded954c826da6503b7e4ea3a1ecc3f5fe3485f5f5c90529fb6",
+      "matches": true
+    },
+    {
+      "path": "src/types.ts",
+      "sha256": "0614ef67ba2c7d346988279b417f1ad5d30151a4b265ada8926ea1394ca51fda",
+      "matches": true
+    },
+    {
+      "path": "docs/reference.md",
+      "sha256": "448019d49aba8c5549790ac185d2a87209d747e4d8543031d259d74bb327eb22",
+      "matches": true
+    },
+    {
+      "path": "README.md",
+      "sha256": "384943447d9bf02cbf4edd708d9673c6162e4918a9d65291a38f78ebab326d32",
+      "matches": true
+    },
+    {
+      "path": "package.json",
+      "sha256": "314b61934eeefc5d3aa6486985c4de12b15304f7576a9b6963e0f5e947f65b60",
+      "matches": true
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "efd3166033de265ac3341d0dea26d476c945226ace02d377b050e880baec0383",
+      "matches": true
+    },
+    {
+      "path": "tsconfig.build.json",
+      "sha256": "4dae882377891d3369649a47281ddcf01940c6d6f4b9ea1fdbb524fefb27f63d",
+      "matches": true
+    }
+  ],
+  "receipts": [
+    {
+      "topic": "angular-momentum-radius",
+      "path": "topics/angular-momentum-radius/candidates/scene-0d098899912e-author-inspection.json",
+      "matches": true
+    },
+    {
+      "topic": "aggregation-reversal",
+      "path": "topics/aggregation-reversal/candidates/scene-3db45226a014-author-inspection.json",
+      "matches": true
+    },
+    {
+      "topic": "translation-frame",
+      "path": "topics/translation-frame/candidates/scene-781a07f3239a-author-inspection.json",
+      "matches": true
+    }
+  ],
+  "mp4Files": [],
+  "limitations": "Hash integrity is separate from perceptual/scientific gates; no every-frame review or browser fullscreen claim."
+}

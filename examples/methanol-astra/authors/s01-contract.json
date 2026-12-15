@@ -1,0 +1,24 @@
+{
+  "scene": "s01",
+  "duration": 40,
+  "revision_note": "Revision 1: moved s01-tetrahedral label x from 2.25 to 3.2, y retained at .75, to clear the carbon sphere at t=17 and yaw=-.72. No other scene changes.",
+  "entry": "Empty dark canvas; no inherited objects.",
+  "cues": [
+    {"time": [0, 3], "action": "Reveal one native 3D methanol and its local CH3OH formula."},
+    {"time": [3, 10], "action": "Identify the local hydroxyl O-H group with a thin leader; hold, then fade annotation."},
+    {"time": [10, 19], "action": "Camera yaw .55 to -.72 exposes the front/back carbon-bound H pair; hold endpoint."},
+    {"time": [19, 24], "action": "Fade close-up labels, move the original methanol rigidly to reactants() and widen camera."},
+    {"time": [24, 31], "action": "Reveal second methanol and three oxygen molecules sequentially, with paired O2 rods."},
+    {"time": [31, 40], "action": "Earn local counts 2 CH3OH and 3 O2; annotate reactive oxygen from air, N2 omitted; hold."}
+  ],
+  "exit": {
+    "layout": "Exact runtime reactants() positions, all 18 atoms and symbols opacity 1.",
+    "atom_ids": ["C1", "C2", "H1", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "O1", "O2", "O3", "O4", "O5", "O6", "O7", "O8"],
+    "bond_ids": ["r-bond-0", "r-bond-1", "r-bond-2", "r-bond-3", "r-bond-4", "r-bond-5", "r-bond-6", "r-bond-7", "r-bond-8", "r-bond-9", "r-bond-10", "r-bond-11", "r-bond-12", "r-double-10", "r-double-11", "r-double-12"],
+    "oxygen_bonds": "r-bond-10..12 at y offset -.075; r-double-10..12 at y offset +.075; radius .045.",
+    "camera": {"target": [0, 0, 0], "height": 10.8, "distance": 26, "yaw": 0.12, "pitch": 0.12, "perspective": 1},
+    "visible_annotations": ["s01-fuel-count", "s01-oxygen-count", "s01-air", "s01-nitrogen-omitted"],
+    "hidden_annotations": ["s01-methanol", "s01-hydroxyl", "s01-hydroxyl-leader", "s01-tetrahedral"],
+    "handoff": "All objects kept. Successor owns fading all s01-prefixed annotations. Reactant connectivity remains intact."
+  }
+}

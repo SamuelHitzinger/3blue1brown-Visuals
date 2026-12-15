@@ -1,0 +1,52 @@
+{
+  "topic": "aggregation-reversal",
+  "candidate": "proof",
+  "sourceSha256": "e643ff363d99cc228dfd7da11d32b45b2c2473a2722d203035ab2b06f3142be2",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\aggregation-reversal\\candidates\\proof-e643ff363d99.js",
+  "skillVersion": "v5",
+  "skillHashes": {
+    "ani1": "b28906f91c7bfb23e68b90b5f804a55ac9a1f2b748a2a52deff8319c585f4fe1",
+    "orch1": "208ce05de25d4f31d9720bf892105389c3cd45f2b123a5c803cfd1d234bfab0e"
+  },
+  "nativeDuration": 8,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 134,
+      "stateSha256": "68977b1fe17a46d7362cda75c143fb849e23f58f51ec5fadef1afb1ed5dc93d2"
+    },
+    {
+      "time": 0.25,
+      "objects": 134,
+      "stateSha256": "70c1b26b2ea605899c28f0065d86075116157c74ca5e04fa3d77edff14cd7f29"
+    },
+    {
+      "time": 2,
+      "objects": 134,
+      "stateSha256": "b570855fa7614bb8025cd3fda00b0888aa79a3df58db90ac5461e760afce0ac4"
+    },
+    {
+      "time": 4,
+      "objects": 140,
+      "stateSha256": "8cc2b2ae7ce41416468342038c9504af8667a56f7ecfcaa3bbd78e85792501b3"
+    },
+    {
+      "time": 6,
+      "objects": 146,
+      "stateSha256": "74587b6c82a96c689cabea9531a91cb2655d2d1c25e48724424018c0534adf06"
+    },
+    {
+      "time": 8,
+      "objects": 146,
+      "stateSha256": "74587b6c82a96c689cabea9531a91cb2655d2d1c25e48724424018c0534adf06"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

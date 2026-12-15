@@ -1,0 +1,2633 @@
+{
+  "source_sha256": "0ddad06153e737e087c0319f9b4480349bb799dc968eb0264a1b0088f8193d45",
+  "duration": 72,
+  "sampleCount": 8675,
+  "status": "native domain/text/geometry checks passed; visually uninspected",
+  "maxLengthError": 5.684341886080802e-14,
+  "maxEndpointError": 0,
+  "domainOracle": {
+    "model": "Independent two-state particles; stationary binomial A count with pA=kB/(kA+kB)=2/3.",
+    "probabilitySum": 0.9999999999999993,
+    "expectedA": 7.999999999999995,
+    "expectedB": 4.000000000000005,
+    "varianceA": 2.6666666666666643,
+    "expectedDirectionalRates": [
+      3.9999999999999973,
+      4.000000000000005
+    ],
+    "maxDetailedBalanceError": 1.1102230246251565e-16,
+    "initialConditionalRates": [
+      5,
+      2
+    ],
+    "note": "Nonzero stationary variance proves exact current count constancy is not implied. Displayed selected events are illustrative, not draws from this distribution."
+  },
+  "closestGlyphPair": {
+    "time": 42.03333333333333,
+    "labels": [
+      "event-note",
+      "expected-conservation"
+    ],
+    "gap": 6
+  },
+  "closestParticleStroke": {
+    "time": 35.725,
+    "particle": "particle-8",
+    "stroke": "common-start",
+    "gap": 5.75
+  },
+  "collisions": [],
+  "controlIssues": [],
+  "compiledCriticalText": {
+    "forward-k": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+    "reverse-k": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+    "initial-forward-total": "10\\times0.5=5\\,\\mathrm{s}^{-1}",
+    "initial-reverse-total": "2\\times1=2\\,\\mathrm{s}^{-1}",
+    "balanced-forward-total": "8\\times0.5=4\\,\\mathrm{s}^{-1}",
+    "balanced-reverse-total": "4\\times1=4\\,\\mathrm{s}^{-1}",
+    "stationary-equation": "0.5\\,\\mathbb{E}[N_A]=\\mathbb{E}[N_B]",
+    "expected-conservation": "\\mathbb{E}[N_A]+\\mathbb{E}[N_B]=12",
+    "expected-counts": "\\mathbb{E}[N_A]=8,\\quad\\mathbb{E}[N_B]=4"
+  },
+  "events": [
+    {
+      "t": 24,
+      "i": 8,
+      "color": "#FFAC66",
+      "A": 9
+    },
+    {
+      "t": 27,
+      "i": 9,
+      "color": "#FFAC66",
+      "A": 8
+    },
+    {
+      "t": 54,
+      "i": 0,
+      "color": "#FFAC66",
+      "A": 7
+    },
+    {
+      "t": 57.1,
+      "i": 9,
+      "color": "#47D7C8",
+      "A": 8
+    },
+    {
+      "t": 59.4,
+      "i": 10,
+      "color": "#47D7C8",
+      "A": 9
+    },
+    {
+      "t": 62,
+      "i": 4,
+      "color": "#FFAC66",
+      "A": 8
+    },
+    {
+      "t": 64.7,
+      "i": 5,
+      "color": "#FFAC66",
+      "A": 7
+    }
+  ],
+  "witnessStates": [
+    {
+      "time": 0.8,
+      "current": {
+        "A": 10,
+        "B": 2,
+        "conditionalRates": [
+          5,
+          2
+        ]
+      },
+      "referenceExpected": null,
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "snapshot-initial",
+        "current-count"
+      ]
+    },
+    {
+      "time": 5.6,
+      "current": {
+        "A": 10,
+        "B": 2,
+        "conditionalRates": [
+          5,
+          2
+        ]
+      },
+      "referenceExpected": null,
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "snapshot-initial",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "initial-scope",
+        "conditional-name"
+      ]
+    },
+    {
+      "time": 10,
+      "current": {
+        "A": 10,
+        "B": 2,
+        "conditionalRates": [
+          5,
+          2
+        ]
+      },
+      "referenceExpected": null,
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "snapshot-initial",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "initial-scope",
+        "conditional-name"
+      ]
+    },
+    {
+      "time": 11.6,
+      "current": {
+        "A": 10,
+        "B": 2,
+        "conditionalRates": [
+          5,
+          2
+        ]
+      },
+      "referenceExpected": null,
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "snapshot-initial",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "initial-scope",
+        "conditional-name"
+      ]
+    },
+    {
+      "time": 13.5,
+      "current": {
+        "A": 10,
+        "B": 2,
+        "conditionalRates": [
+          5,
+          2
+        ]
+      },
+      "referenceExpected": null,
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "snapshot-initial",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "initial-scope",
+        "conditional-name",
+        "initial-forward-total",
+        "initial-reverse-total",
+        "initial-drift"
+      ]
+    },
+    {
+      "time": 20,
+      "current": {
+        "A": 10,
+        "B": 2,
+        "conditionalRates": [
+          5,
+          2
+        ]
+      },
+      "referenceExpected": null,
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "snapshot-initial",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "initial-scope",
+        "conditional-name",
+        "initial-forward-total",
+        "initial-reverse-total",
+        "initial-drift"
+      ]
+    },
+    {
+      "time": 21.7,
+      "current": {
+        "A": 10,
+        "B": 2,
+        "conditionalRates": [
+          5,
+          2
+        ]
+      },
+      "referenceExpected": null,
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "snapshot-initial",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "initial-scope",
+        "conditional-name",
+        "initial-length-A-label",
+        "initial-length-B-label"
+      ]
+    },
+    {
+      "time": 23.4,
+      "current": {
+        "A": 10,
+        "B": 2,
+        "conditionalRates": [
+          5,
+          2
+        ]
+      },
+      "referenceExpected": null,
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "initial-length-A-label",
+        "initial-length-B-label"
+      ]
+    },
+    {
+      "time": 29.5,
+      "current": {
+        "A": 8,
+        "B": 4,
+        "conditionalRates": [
+          4,
+          4
+        ]
+      },
+      "referenceExpected": null,
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "initial-length-A-label",
+        "initial-length-B-label",
+        "event-note",
+        "balanced-snapshot-cue",
+        "balanced-current-scope",
+        "balanced-conditional-name"
+      ]
+    },
+    {
+      "time": 34.2,
+      "current": {
+        "A": 8,
+        "B": 4,
+        "conditionalRates": [
+          4,
+          4
+        ]
+      },
+      "referenceExpected": null,
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "initial-length-A-label",
+        "initial-length-B-label",
+        "event-note",
+        "balanced-snapshot-cue",
+        "balanced-current-scope",
+        "balanced-conditional-name"
+      ]
+    },
+    {
+      "time": 36,
+      "current": {
+        "A": 8,
+        "B": 4,
+        "conditionalRates": [
+          4,
+          4
+        ]
+      },
+      "referenceExpected": null,
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "initial-length-A-label",
+        "initial-length-B-label",
+        "event-note",
+        "balanced-snapshot-cue",
+        "balanced-current-scope",
+        "balanced-conditional-name",
+        "balanced-forward-total",
+        "balanced-reverse-total"
+      ]
+    },
+    {
+      "time": 41,
+      "current": {
+        "A": 8,
+        "B": 4,
+        "conditionalRates": [
+          4,
+          4
+        ]
+      },
+      "referenceExpected": null,
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "initial-length-A-label",
+        "initial-length-B-label",
+        "event-note",
+        "balanced-snapshot-cue",
+        "balanced-current-scope",
+        "balanced-conditional-name",
+        "balanced-forward-total",
+        "balanced-reverse-total"
+      ]
+    },
+    {
+      "time": 42.5,
+      "current": {
+        "A": 8,
+        "B": 4,
+        "conditionalRates": [
+          4,
+          4
+        ]
+      },
+      "referenceExpected": null,
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "event-note",
+        "balanced-snapshot-cue",
+        "balanced-forward-total",
+        "balanced-reverse-total",
+        "stationary-scope",
+        "expected-name",
+        "stationary-equation",
+        "expected-conservation"
+      ]
+    },
+    {
+      "time": 48.4,
+      "current": {
+        "A": 8,
+        "B": 4,
+        "conditionalRates": [
+          4,
+          4
+        ]
+      },
+      "referenceExpected": {
+        "A": 8,
+        "B": 4,
+        "expectedRates": [
+          4,
+          4
+        ]
+      },
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "event-note",
+        "balanced-snapshot-cue",
+        "balanced-forward-total",
+        "balanced-reverse-total",
+        "stationary-equation",
+        "expected-conservation",
+        "expected-counts",
+        "reference-rate-name"
+      ]
+    },
+    {
+      "time": 53.3,
+      "current": {
+        "A": 8,
+        "B": 4,
+        "conditionalRates": [
+          4,
+          4
+        ]
+      },
+      "referenceExpected": {
+        "A": 8,
+        "B": 4,
+        "expectedRates": [
+          4,
+          4
+        ]
+      },
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "event-note",
+        "balanced-forward-total",
+        "balanced-reverse-total",
+        "stationary-equation",
+        "expected-conservation",
+        "expected-counts",
+        "reference-rate-name",
+        "fluctuation-cue"
+      ]
+    },
+    {
+      "time": 67.3,
+      "current": {
+        "A": 7,
+        "B": 5,
+        "conditionalRates": [
+          3.5,
+          5
+        ]
+      },
+      "referenceExpected": {
+        "A": 8,
+        "B": 4,
+        "expectedRates": [
+          4,
+          4
+        ]
+      },
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "event-note",
+        "balanced-forward-total",
+        "balanced-reverse-total",
+        "stationary-equation",
+        "expected-conservation",
+        "expected-counts",
+        "reference-rate-name",
+        "final-inspection-cue"
+      ]
+    },
+    {
+      "time": 72,
+      "current": {
+        "A": 7,
+        "B": 5,
+        "conditionalRates": [
+          3.5,
+          5
+        ]
+      },
+      "referenceExpected": {
+        "A": 8,
+        "B": 4,
+        "expectedRates": [
+          4,
+          4
+        ]
+      },
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "event-note",
+        "balanced-forward-total",
+        "balanced-reverse-total",
+        "stationary-equation",
+        "expected-conservation",
+        "expected-counts",
+        "reference-rate-name",
+        "final-inspection-cue"
+      ]
+    },
+    {
+      "time": 23.4,
+      "current": {
+        "A": 10,
+        "B": 2,
+        "conditionalRates": [
+          5,
+          2
+        ]
+      },
+      "referenceExpected": null,
+      "visibleLabels": [
+        "model",
+        "tally-name",
+        "current-count",
+        "forward-k",
+        "reverse-k",
+        "initial-length-A-label",
+        "initial-length-B-label"
+      ]
+    }
+  ],
+  "glyphBounds": [
+    {
+      "time": 0.8,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 0.8,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 0.8,
+      "id": "snapshot-initial",
+      "tex": "\\text{Initial tally frozen for inspection}",
+      "boundsPixels": [
+        221.231,
+        160.5465,
+        538.9300000000001,
+        181.4535
+      ]
+    },
+    {
+      "time": 0.8,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 5.6,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 5.6,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 5.6,
+      "id": "snapshot-initial",
+      "tex": "\\text{Initial tally frozen for inspection}",
+      "boundsPixels": [
+        221.231,
+        160.5465,
+        538.9300000000001,
+        181.4535
+      ]
+    },
+    {
+      "time": 5.6,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 5.6,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 5.6,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 5.6,
+      "id": "initial-scope",
+      "tex": "\\text{For this tally: }10A,\\ 2B",
+      "boundsPixels": [
+        868.1995999999999,
+        140.96,
+        1104.3283999999999,
+        163.04
+      ]
+    },
+    {
+      "time": 5.6,
+      "id": "conditional-name",
+      "tex": "\\text{conditional mean rates}",
+      "boundsPixels": [
+        874.2315,
+        181.8925,
+        1097.7455,
+        198.1075
+      ]
+    },
+    {
+      "time": 10,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 10,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 10,
+      "id": "snapshot-initial",
+      "tex": "\\text{Initial tally frozen for inspection}",
+      "boundsPixels": [
+        221.231,
+        160.5465,
+        538.9300000000001,
+        181.4535
+      ]
+    },
+    {
+      "time": 10,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 10,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 10,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 10,
+      "id": "initial-scope",
+      "tex": "\\text{For this tally: }10A,\\ 2B",
+      "boundsPixels": [
+        868.1995999999999,
+        140.96,
+        1104.3283999999999,
+        163.04
+      ]
+    },
+    {
+      "time": 10,
+      "id": "conditional-name",
+      "tex": "\\text{conditional mean rates}",
+      "boundsPixels": [
+        874.2315,
+        181.8925,
+        1097.7455,
+        198.1075
+      ]
+    },
+    {
+      "time": 11.6,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 11.6,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 11.6,
+      "id": "snapshot-initial",
+      "tex": "\\text{Initial tally frozen for inspection}",
+      "boundsPixels": [
+        221.231,
+        160.5465,
+        538.9300000000001,
+        181.4535
+      ]
+    },
+    {
+      "time": 11.6,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 11.6,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 11.6,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 11.6,
+      "id": "initial-scope",
+      "tex": "\\text{For this tally: }10A,\\ 2B",
+      "boundsPixels": [
+        868.1995999999999,
+        140.96,
+        1104.3283999999999,
+        163.04
+      ]
+    },
+    {
+      "time": 11.6,
+      "id": "conditional-name",
+      "tex": "\\text{conditional mean rates}",
+      "boundsPixels": [
+        874.2315,
+        181.8925,
+        1097.7455,
+        198.1075
+      ]
+    },
+    {
+      "time": 13.5,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 13.5,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 13.5,
+      "id": "snapshot-initial",
+      "tex": "\\text{Initial tally frozen for inspection}",
+      "boundsPixels": [
+        221.231,
+        160.5465,
+        538.9300000000001,
+        181.4535
+      ]
+    },
+    {
+      "time": 13.5,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 13.5,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 13.5,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 13.5,
+      "id": "initial-scope",
+      "tex": "\\text{For this tally: }10A,\\ 2B",
+      "boundsPixels": [
+        868.1995999999999,
+        140.96,
+        1104.3283999999999,
+        163.04
+      ]
+    },
+    {
+      "time": 13.5,
+      "id": "conditional-name",
+      "tex": "\\text{conditional mean rates}",
+      "boundsPixels": [
+        874.2315,
+        181.8925,
+        1097.7455,
+        198.1075
+      ]
+    },
+    {
+      "time": 13.5,
+      "id": "initial-forward-total",
+      "tex": "10\\times0.5=5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        845.2645,
+        307.51264000000003,
+        1046.17255,
+        334.6885
+      ]
+    },
+    {
+      "time": 13.5,
+      "id": "initial-reverse-total",
+      "tex": "2\\times1=2\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        863.4445000000001,
+        482.51264000000003,
+        1027.0025500000002,
+        509.3585
+      ]
+    },
+    {
+      "time": 13.5,
+      "id": "initial-drift",
+      "tex": "\\text{mean drift: }5-2=3\\quad A\\to B",
+      "boundsPixels": [
+        788.3201,
+        541.823,
+        1090.1859,
+        558.797
+      ]
+    },
+    {
+      "time": 20,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 20,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 20,
+      "id": "snapshot-initial",
+      "tex": "\\text{Initial tally frozen for inspection}",
+      "boundsPixels": [
+        221.231,
+        160.5465,
+        538.9300000000001,
+        181.4535
+      ]
+    },
+    {
+      "time": 20,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 20,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 20,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 20,
+      "id": "initial-scope",
+      "tex": "\\text{For this tally: }10A,\\ 2B",
+      "boundsPixels": [
+        868.1995999999999,
+        140.96,
+        1104.3283999999999,
+        163.04
+      ]
+    },
+    {
+      "time": 20,
+      "id": "conditional-name",
+      "tex": "\\text{conditional mean rates}",
+      "boundsPixels": [
+        874.2315,
+        181.8925,
+        1097.7455,
+        198.1075
+      ]
+    },
+    {
+      "time": 20,
+      "id": "initial-forward-total",
+      "tex": "10\\times0.5=5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        845.2645,
+        307.51264000000003,
+        1046.17255,
+        334.6885
+      ]
+    },
+    {
+      "time": 20,
+      "id": "initial-reverse-total",
+      "tex": "2\\times1=2\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        863.4445000000001,
+        482.51264000000003,
+        1027.0025500000002,
+        509.3585
+      ]
+    },
+    {
+      "time": 20,
+      "id": "initial-drift",
+      "tex": "\\text{mean drift: }5-2=3\\quad A\\to B",
+      "boundsPixels": [
+        788.3201,
+        541.823,
+        1090.1859,
+        558.797
+      ]
+    },
+    {
+      "time": 21.7,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 21.7,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 21.7,
+      "id": "snapshot-initial",
+      "tex": "\\text{Initial tally frozen for inspection}",
+      "boundsPixels": [
+        221.231,
+        160.5465,
+        538.9300000000001,
+        181.4535
+      ]
+    },
+    {
+      "time": 21.7,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 21.7,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 21.7,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 21.7,
+      "id": "initial-scope",
+      "tex": "\\text{For this tally: }10A,\\ 2B",
+      "boundsPixels": [
+        868.1995999999999,
+        140.96,
+        1104.3283999999999,
+        163.04
+      ]
+    },
+    {
+      "time": 21.7,
+      "id": "conditional-name",
+      "tex": "\\text{conditional mean rates}",
+      "boundsPixels": [
+        874.2315,
+        181.8925,
+        1097.7455,
+        198.1075
+      ]
+    },
+    {
+      "time": 21.7,
+      "id": "initial-length-A-label",
+      "tex": "\\text{initial }5",
+      "boundsPixels": [
+        571.45,
+        342.84,
+        636.05,
+        357.16
+      ]
+    },
+    {
+      "time": 21.7,
+      "id": "initial-length-B-label",
+      "tex": "\\text{initial }2",
+      "boundsPixels": [
+        332.45,
+        524.95,
+        397.05,
+        539.05
+      ]
+    },
+    {
+      "time": 23.4,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 23.4,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 23.4,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 23.4,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 23.4,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 23.4,
+      "id": "initial-length-A-label",
+      "tex": "\\text{initial }5",
+      "boundsPixels": [
+        571.45,
+        342.84,
+        636.05,
+        357.16
+      ]
+    },
+    {
+      "time": 23.4,
+      "id": "initial-length-B-label",
+      "tex": "\\text{initial }2",
+      "boundsPixels": [
+        332.45,
+        524.95,
+        397.05,
+        539.05
+      ]
+    },
+    {
+      "time": 29.5,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 29.5,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 29.5,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 29.5,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 29.5,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 29.5,
+      "id": "initial-length-A-label",
+      "tex": "\\text{initial }5",
+      "boundsPixels": [
+        571.45,
+        342.84,
+        636.05,
+        357.16
+      ]
+    },
+    {
+      "time": 29.5,
+      "id": "initial-length-B-label",
+      "tex": "\\text{initial }2",
+      "boundsPixels": [
+        332.45,
+        524.95,
+        397.05,
+        539.05
+      ]
+    },
+    {
+      "time": 29.5,
+      "id": "event-note",
+      "tex": "\\text{Event timing is illustrative, not a rate measurement}",
+      "boundsPixels": [
+        646.59,
+        601,
+        1090.79,
+        619
+      ]
+    },
+    {
+      "time": 29.5,
+      "id": "balanced-snapshot-cue",
+      "tex": "\\text{New tally frozen for construction}",
+      "boundsPixels": [
+        218.11450000000002,
+        160.5465,
+        542.1385,
+        181.4535
+      ]
+    },
+    {
+      "time": 29.5,
+      "id": "balanced-current-scope",
+      "tex": "\\text{For this tally: }8A,\\ 4B",
+      "boundsPixels": [
+        874.1995999999999,
+        140.96,
+        1098.3283999999999,
+        163.04
+      ]
+    },
+    {
+      "time": 29.5,
+      "id": "balanced-conditional-name",
+      "tex": "\\text{conditional mean rates}",
+      "boundsPixels": [
+        874.2315,
+        181.8925,
+        1097.7455,
+        198.1075
+      ]
+    },
+    {
+      "time": 34.2,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 34.2,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 34.2,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 34.2,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 34.2,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 34.2,
+      "id": "initial-length-A-label",
+      "tex": "\\text{initial }5",
+      "boundsPixels": [
+        571.45,
+        342.84,
+        636.05,
+        357.16
+      ]
+    },
+    {
+      "time": 34.2,
+      "id": "initial-length-B-label",
+      "tex": "\\text{initial }2",
+      "boundsPixels": [
+        332.45,
+        524.95,
+        397.05,
+        539.05
+      ]
+    },
+    {
+      "time": 34.2,
+      "id": "event-note",
+      "tex": "\\text{Event timing is illustrative, not a rate measurement}",
+      "boundsPixels": [
+        646.59,
+        601,
+        1090.79,
+        619
+      ]
+    },
+    {
+      "time": 34.2,
+      "id": "balanced-snapshot-cue",
+      "tex": "\\text{New tally frozen for construction}",
+      "boundsPixels": [
+        218.11450000000002,
+        160.5465,
+        542.1385,
+        181.4535
+      ]
+    },
+    {
+      "time": 34.2,
+      "id": "balanced-current-scope",
+      "tex": "\\text{For this tally: }8A,\\ 4B",
+      "boundsPixels": [
+        874.1995999999999,
+        140.96,
+        1098.3283999999999,
+        163.04
+      ]
+    },
+    {
+      "time": 34.2,
+      "id": "balanced-conditional-name",
+      "tex": "\\text{conditional mean rates}",
+      "boundsPixels": [
+        874.2315,
+        181.8925,
+        1097.7455,
+        198.1075
+      ]
+    },
+    {
+      "time": 36,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 36,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 36,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 36,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 36,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 36,
+      "id": "initial-length-A-label",
+      "tex": "\\text{initial }5",
+      "boundsPixels": [
+        571.45,
+        342.84,
+        636.05,
+        357.16
+      ]
+    },
+    {
+      "time": 36,
+      "id": "initial-length-B-label",
+      "tex": "\\text{initial }2",
+      "boundsPixels": [
+        332.45,
+        524.95,
+        397.05,
+        539.05
+      ]
+    },
+    {
+      "time": 36,
+      "id": "event-note",
+      "tex": "\\text{Event timing is illustrative, not a rate measurement}",
+      "boundsPixels": [
+        646.59,
+        601,
+        1090.79,
+        619
+      ]
+    },
+    {
+      "time": 36,
+      "id": "balanced-snapshot-cue",
+      "tex": "\\text{New tally frozen for construction}",
+      "boundsPixels": [
+        218.11450000000002,
+        160.5465,
+        542.1385,
+        181.4535
+      ]
+    },
+    {
+      "time": 36,
+      "id": "balanced-current-scope",
+      "tex": "\\text{For this tally: }8A,\\ 4B",
+      "boundsPixels": [
+        874.1995999999999,
+        140.96,
+        1098.3283999999999,
+        163.04
+      ]
+    },
+    {
+      "time": 36,
+      "id": "balanced-conditional-name",
+      "tex": "\\text{conditional mean rates}",
+      "boundsPixels": [
+        874.2315,
+        181.8925,
+        1097.7455,
+        198.1075
+      ]
+    },
+    {
+      "time": 36,
+      "id": "balanced-forward-total",
+      "tex": "8\\times0.5=4\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        851.5645,
+        307.51264000000003,
+        1038.67255,
+        334.6885
+      ]
+    },
+    {
+      "time": 36,
+      "id": "balanced-reverse-total",
+      "tex": "4\\times1=4\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        862.7845,
+        482.51264000000003,
+        1027.0025500000002,
+        509.3585
+      ]
+    },
+    {
+      "time": 41,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 41,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 41,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 41,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 41,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 41,
+      "id": "initial-length-A-label",
+      "tex": "\\text{initial }5",
+      "boundsPixels": [
+        571.45,
+        342.84,
+        636.05,
+        357.16
+      ]
+    },
+    {
+      "time": 41,
+      "id": "initial-length-B-label",
+      "tex": "\\text{initial }2",
+      "boundsPixels": [
+        332.45,
+        524.95,
+        397.05,
+        539.05
+      ]
+    },
+    {
+      "time": 41,
+      "id": "event-note",
+      "tex": "\\text{Event timing is illustrative, not a rate measurement}",
+      "boundsPixels": [
+        646.59,
+        601,
+        1090.79,
+        619
+      ]
+    },
+    {
+      "time": 41,
+      "id": "balanced-snapshot-cue",
+      "tex": "\\text{New tally frozen for construction}",
+      "boundsPixels": [
+        218.11450000000002,
+        160.5465,
+        542.1385,
+        181.4535
+      ]
+    },
+    {
+      "time": 41,
+      "id": "balanced-current-scope",
+      "tex": "\\text{For this tally: }8A,\\ 4B",
+      "boundsPixels": [
+        874.1995999999999,
+        140.96,
+        1098.3283999999999,
+        163.04
+      ]
+    },
+    {
+      "time": 41,
+      "id": "balanced-conditional-name",
+      "tex": "\\text{conditional mean rates}",
+      "boundsPixels": [
+        874.2315,
+        181.8925,
+        1097.7455,
+        198.1075
+      ]
+    },
+    {
+      "time": 41,
+      "id": "balanced-forward-total",
+      "tex": "8\\times0.5=4\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        851.5645,
+        307.51264000000003,
+        1038.67255,
+        334.6885
+      ]
+    },
+    {
+      "time": 41,
+      "id": "balanced-reverse-total",
+      "tex": "4\\times1=4\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        862.7845,
+        482.51264000000003,
+        1027.0025500000002,
+        509.3585
+      ]
+    },
+    {
+      "time": 42.5,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 42.5,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 42.5,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 42.5,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 42.5,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 42.5,
+      "id": "event-note",
+      "tex": "\\text{Event timing is illustrative, not a rate measurement}",
+      "boundsPixels": [
+        646.59,
+        601,
+        1090.79,
+        619
+      ]
+    },
+    {
+      "time": 42.5,
+      "id": "balanced-snapshot-cue",
+      "tex": "\\text{New tally frozen for construction}",
+      "boundsPixels": [
+        218.11450000000002,
+        160.5465,
+        542.1385,
+        181.4535
+      ]
+    },
+    {
+      "time": 42.5,
+      "id": "balanced-forward-total",
+      "tex": "8\\times0.5=4\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        851.5645,
+        307.51264000000003,
+        1038.67255,
+        334.6885
+      ]
+    },
+    {
+      "time": 42.5,
+      "id": "balanced-reverse-total",
+      "tex": "4\\times1=4\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        862.7845,
+        482.51264000000003,
+        1027.0025500000002,
+        509.3585
+      ]
+    },
+    {
+      "time": 42.5,
+      "id": "stationary-scope",
+      "tex": "\\text{At stationary balance}",
+      "boundsPixels": [
+        870.0125,
+        140.5,
+        1102.0625,
+        163.5
+      ]
+    },
+    {
+      "time": 42.5,
+      "id": "expected-name",
+      "tex": "\\text{expected rates are equal}",
+      "boundsPixels": [
+        868.01,
+        179.788,
+        1104.289,
+        200.212
+      ]
+    },
+    {
+      "time": 42.5,
+      "id": "stationary-equation",
+      "tex": "0.5\\,\\mathbb{E}[N_A]=\\mathbb{E}[N_B]",
+      "boundsPixels": [
+        839.1728,
+        538,
+        1028.9072,
+        562
+      ]
+    },
+    {
+      "time": 42.5,
+      "id": "expected-conservation",
+      "tex": "\\mathbb{E}[N_A]+\\mathbb{E}[N_B]=12",
+      "boundsPixels": [
+        829.196,
+        571,
+        1039.868,
+        595
+      ]
+    },
+    {
+      "time": 48.4,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 48.4,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 48.4,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 48.4,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 48.4,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 48.4,
+      "id": "event-note",
+      "tex": "\\text{Event timing is illustrative, not a rate measurement}",
+      "boundsPixels": [
+        646.59,
+        601,
+        1090.79,
+        619
+      ]
+    },
+    {
+      "time": 48.4,
+      "id": "balanced-snapshot-cue",
+      "tex": "\\text{New tally frozen for construction}",
+      "boundsPixels": [
+        218.11450000000002,
+        160.5465,
+        542.1385,
+        181.4535
+      ]
+    },
+    {
+      "time": 48.4,
+      "id": "balanced-forward-total",
+      "tex": "8\\times0.5=4\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        851.5645,
+        307.51264000000003,
+        1038.67255,
+        334.6885
+      ]
+    },
+    {
+      "time": 48.4,
+      "id": "balanced-reverse-total",
+      "tex": "4\\times1=4\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        862.7845,
+        482.51264000000003,
+        1027.0025500000002,
+        509.3585
+      ]
+    },
+    {
+      "time": 48.4,
+      "id": "stationary-equation",
+      "tex": "0.5\\,\\mathbb{E}[N_A]=\\mathbb{E}[N_B]",
+      "boundsPixels": [
+        839.1728,
+        538,
+        1028.9072,
+        562
+      ]
+    },
+    {
+      "time": 48.4,
+      "id": "expected-conservation",
+      "tex": "\\mathbb{E}[N_A]+\\mathbb{E}[N_B]=12",
+      "boundsPixels": [
+        829.196,
+        571,
+        1039.868,
+        595
+      ]
+    },
+    {
+      "time": 48.4,
+      "id": "expected-counts",
+      "tex": "\\mathbb{E}[N_A]=8,\\quad\\mathbb{E}[N_B]=4",
+      "boundsPixels": [
+        831.1536,
+        139,
+        1100.4044,
+        165
+      ]
+    },
+    {
+      "time": 48.4,
+      "id": "reference-rate-name",
+      "tex": "\\text{Reference expected rates}",
+      "boundsPixels": [
+        864.3299999999999,
+        179.6615,
+        1107.4859999999999,
+        200.3385
+      ]
+    },
+    {
+      "time": 53.3,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 53.3,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 53.3,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 53.3,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 53.3,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 53.3,
+      "id": "event-note",
+      "tex": "\\text{Event timing is illustrative, not a rate measurement}",
+      "boundsPixels": [
+        646.59,
+        601,
+        1090.79,
+        619
+      ]
+    },
+    {
+      "time": 53.3,
+      "id": "balanced-forward-total",
+      "tex": "8\\times0.5=4\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        851.5645,
+        307.51264000000003,
+        1038.67255,
+        334.6885
+      ]
+    },
+    {
+      "time": 53.3,
+      "id": "balanced-reverse-total",
+      "tex": "4\\times1=4\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        862.7845,
+        482.51264000000003,
+        1027.0025500000002,
+        509.3585
+      ]
+    },
+    {
+      "time": 53.3,
+      "id": "stationary-equation",
+      "tex": "0.5\\,\\mathbb{E}[N_A]=\\mathbb{E}[N_B]",
+      "boundsPixels": [
+        839.1728,
+        538,
+        1028.9072,
+        562
+      ]
+    },
+    {
+      "time": 53.3,
+      "id": "expected-conservation",
+      "tex": "\\mathbb{E}[N_A]+\\mathbb{E}[N_B]=12",
+      "boundsPixels": [
+        829.196,
+        571,
+        1039.868,
+        595
+      ]
+    },
+    {
+      "time": 53.3,
+      "id": "expected-counts",
+      "tex": "\\mathbb{E}[N_A]=8,\\quad\\mathbb{E}[N_B]=4",
+      "boundsPixels": [
+        831.1536,
+        139,
+        1100.4044,
+        165
+      ]
+    },
+    {
+      "time": 53.3,
+      "id": "reference-rate-name",
+      "tex": "\\text{Reference expected rates}",
+      "boundsPixels": [
+        864.3299999999999,
+        179.6615,
+        1107.4859999999999,
+        200.3385
+      ]
+    },
+    {
+      "time": 53.3,
+      "id": "fluctuation-cue",
+      "tex": "\\text{Illustrative conversions; counts fluctuate}",
+      "boundsPixels": [
+        187.94,
+        161.111,
+        571.884,
+        180.889
+      ]
+    },
+    {
+      "time": 67.3,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 67.3,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 67.3,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 67.3,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 67.3,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 67.3,
+      "id": "event-note",
+      "tex": "\\text{Event timing is illustrative, not a rate measurement}",
+      "boundsPixels": [
+        646.59,
+        601,
+        1090.79,
+        619
+      ]
+    },
+    {
+      "time": 67.3,
+      "id": "balanced-forward-total",
+      "tex": "8\\times0.5=4\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        851.5645,
+        307.51264000000003,
+        1038.67255,
+        334.6885
+      ]
+    },
+    {
+      "time": 67.3,
+      "id": "balanced-reverse-total",
+      "tex": "4\\times1=4\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        862.7845,
+        482.51264000000003,
+        1027.0025500000002,
+        509.3585
+      ]
+    },
+    {
+      "time": 67.3,
+      "id": "stationary-equation",
+      "tex": "0.5\\,\\mathbb{E}[N_A]=\\mathbb{E}[N_B]",
+      "boundsPixels": [
+        839.1728,
+        538,
+        1028.9072,
+        562
+      ]
+    },
+    {
+      "time": 67.3,
+      "id": "expected-conservation",
+      "tex": "\\mathbb{E}[N_A]+\\mathbb{E}[N_B]=12",
+      "boundsPixels": [
+        829.196,
+        571,
+        1039.868,
+        595
+      ]
+    },
+    {
+      "time": 67.3,
+      "id": "expected-counts",
+      "tex": "\\mathbb{E}[N_A]=8,\\quad\\mathbb{E}[N_B]=4",
+      "boundsPixels": [
+        831.1536,
+        139,
+        1100.4044,
+        165
+      ]
+    },
+    {
+      "time": 67.3,
+      "id": "reference-rate-name",
+      "tex": "\\text{Reference expected rates}",
+      "boundsPixels": [
+        864.3299999999999,
+        179.6615,
+        1107.4859999999999,
+        200.3385
+      ]
+    },
+    {
+      "time": 67.3,
+      "id": "final-inspection-cue",
+      "tex": "\\text{Current tally frozen for inspection}",
+      "boundsPixels": [
+        212.7095,
+        160.5465,
+        548.2565,
+        181.4535
+      ]
+    },
+    {
+      "time": 72,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 72,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 72,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 72,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 72,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 72,
+      "id": "event-note",
+      "tex": "\\text{Event timing is illustrative, not a rate measurement}",
+      "boundsPixels": [
+        646.59,
+        601,
+        1090.79,
+        619
+      ]
+    },
+    {
+      "time": 72,
+      "id": "balanced-forward-total",
+      "tex": "8\\times0.5=4\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        851.5645,
+        307.51264000000003,
+        1038.67255,
+        334.6885
+      ]
+    },
+    {
+      "time": 72,
+      "id": "balanced-reverse-total",
+      "tex": "4\\times1=4\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        862.7845,
+        482.51264000000003,
+        1027.0025500000002,
+        509.3585
+      ]
+    },
+    {
+      "time": 72,
+      "id": "stationary-equation",
+      "tex": "0.5\\,\\mathbb{E}[N_A]=\\mathbb{E}[N_B]",
+      "boundsPixels": [
+        839.1728,
+        538,
+        1028.9072,
+        562
+      ]
+    },
+    {
+      "time": 72,
+      "id": "expected-conservation",
+      "tex": "\\mathbb{E}[N_A]+\\mathbb{E}[N_B]=12",
+      "boundsPixels": [
+        829.196,
+        571,
+        1039.868,
+        595
+      ]
+    },
+    {
+      "time": 72,
+      "id": "expected-counts",
+      "tex": "\\mathbb{E}[N_A]=8,\\quad\\mathbb{E}[N_B]=4",
+      "boundsPixels": [
+        831.1536,
+        139,
+        1100.4044,
+        165
+      ]
+    },
+    {
+      "time": 72,
+      "id": "reference-rate-name",
+      "tex": "\\text{Reference expected rates}",
+      "boundsPixels": [
+        864.3299999999999,
+        179.6615,
+        1107.4859999999999,
+        200.3385
+      ]
+    },
+    {
+      "time": 72,
+      "id": "final-inspection-cue",
+      "tex": "\\text{Current tally frozen for inspection}",
+      "boundsPixels": [
+        212.7095,
+        160.5465,
+        548.2565,
+        181.4535
+      ]
+    },
+    {
+      "time": 23.4,
+      "id": "model",
+      "tex": "A\\rightleftharpoons B\\quad\\text{closed, well-mixed first-order model}",
+      "boundsPixels": [
+        379.1854,
+        72.71499999999997,
+        901.3545999999999,
+        97.28500000000003
+      ]
+    },
+    {
+      "time": 23.4,
+      "id": "tally-name",
+      "tex": "12\\text{ particles; schematic tally positions}",
+      "boundsPixels": [
+        211.243,
+        123.12200000000001,
+        561.813,
+        142.878
+      ]
+    },
+    {
+      "time": 23.4,
+      "id": "current-count",
+      "tex": "\\text{Current tally: }\\animnum{a}A+\\animnum{b}B=12",
+      "boundsPixels": [
+        160.40210000000002,
+        558.58,
+        569.7329,
+        583.42
+      ]
+    },
+    {
+      "time": 23.4,
+      "id": "forward-k",
+      "tex": "A\\to B:\\quad k_A=0.5\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        832.2962,
+        232.488664,
+        1113.83438,
+        261.5124
+      ]
+    },
+    {
+      "time": 23.4,
+      "id": "reverse-k",
+      "tex": "B\\to A:\\quad k_B=1\\,\\mathrm{s}^{-1}",
+      "boundsPixels": [
+        843.1,
+        407.526464,
+        1103.0333799999999,
+        436.4746
+      ]
+    },
+    {
+      "time": 23.4,
+      "id": "initial-length-A-label",
+      "tex": "\\text{initial }5",
+      "boundsPixels": [
+        571.45,
+        342.84,
+        636.05,
+        357.16
+      ]
+    },
+    {
+      "time": 23.4,
+      "id": "initial-length-B-label",
+      "tex": "\\text{initial }2",
+      "boundsPixels": [
+        332.45,
+        524.95,
+        397.05,
+        539.05
+      ]
+    }
+  ],
+  "semanticChecks": [
+    "Initial10/2 actual contributions assemble400px and160px, conditional5/s versus2/s.",
+    "Same fixed constants and same12 particle IDs; two illustrative conversions change eligible contributions.",
+    "Balanced8/4 contributions assemble320px each; stationary expected counts satisfy linear expected-rate balance and conservation.",
+    "Current event counts7/5,8/4,9/3,8/4,7/5 do not replace fixed8/4 expected reference.",
+    "No LaTeX morphs: each visible expression has one complete geometry; no unmatched internal operands crossfade.",
+    "Rails absent before all later events; active owner leaders excluded only from intentional circle incidence."
+  ],
+  "limits": "Native numerical and glyph-outline checks, not visual/style or playback certification. Actual current-source images pending."
+}

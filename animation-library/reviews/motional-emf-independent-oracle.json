@@ -1,0 +1,44 @@
+{
+  "reviewer": "/root",
+  "scope": "Derived vector cross products and flux-rate consistency for specified rod/rail model before authored proof.",
+  "coordinates": {
+    "x": "right",
+    "y": "up",
+    "z": "out of page"
+  },
+  "inputs": {
+    "B": [
+      0,
+      0,
+      "-B"
+    ],
+    "velocity": [
+      "v",
+      0,
+      0
+    ],
+    "rodCurrentDirection": [
+      0,
+      1,
+      0
+    ],
+    "positiveLoop": "counterclockwise, normal+z"
+  },
+  "relations": {
+    "positiveChargeForce": "q*v cross B=+q*v*B*y",
+    "flux": "Phi=-B*ell*x",
+    "increment": "DeltaPhi=-B*ell*DeltaX",
+    "emf": "-dPhi/dt=+B*ell*v in CCW direction",
+    "current": "I=emf/R for negligible inductance",
+    "rodMagneticForce": "I*ell*y cross(-B*z)=-I*ell*B*x",
+    "appliedPower": "I*ell*B*v=emf*I=I^2R"
+  },
+  "geometryChecks": [
+    "Swept-strip edges coincide with actual old/new rod positions and rail separation.",
+    "Total flux and incremental flux occupy distinct regions/labels.",
+    "If velocity or interval changes, displacement/increment/rate remain dimensionally consistent.",
+    "Conventional-current path closes: rod up, top left, resistor down, bottom right.",
+    "Mechanical input supplies dissipation; field is not free energy.",
+    "Frozen teaching time does not imply stopped physical current evolution without a cue."
+  ]
+}

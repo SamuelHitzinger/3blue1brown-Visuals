@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "explanation-studio",
+  "version": "0.1.0",
+  "description": "Research, author, narrate, render and critically improve continuous mathematical explanation videos with Manim.",
+  "author": {"name": "Explanation Studio"},
+  "keywords": ["manim", "explanation", "visualization", "video", "narration"],
+  "extensions": {"com.openai": {"interface": {
+    "displayName": "Explanation Studio",
+    "shortDescription": "Narrated visual explanations built from reasoning",
+    "longDescription": "Turn topics or lecture notes into source-grounded visual scripts, continuous Manim animation, measured neural narration and evidence-based review. Requires a local execution environment for rendering.",
+    "developerName": "Explanation Studio",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": ["Create a complete narrated visual explanation of this topic.", "Turn these lecture notes into an animated explanation video."]
+  }}}
+}

@@ -1,0 +1,161 @@
+{
+  "skillVersion": "v4",
+  "reviewer": "/root",
+  "accepted": [
+    {
+      "topic": "determinant-area",
+      "candidate": "scene",
+      "sha256": "8644f95649a3a7acb200f33effb2c6916116c3ff9135af8f0f8e5c7a901f723c",
+      "duration": 76,
+      "skillVersion": "v4",
+      "reviewer": "/root",
+      "status": "accepted after independent full live review",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "playbackSamples": [
+        67.214,
+        67.706
+      ],
+      "pauseObservedTime": 67.815,
+      "seekTimes": [
+        76,
+        67,
+        67.5,
+        68
+      ],
+      "canonicalImagesViewed": [
+        67.8
+      ],
+      "reasoning": "Persistent unit square and mapped tiled region show equal horizontal widths under shear, then changed widths at fixed height. Region collapses to a line at a=0; reflected material regains positive area with opposite ordered-basis orientation. The family M=[[a,s],[0,1]] earns signed scaling and |det| without pretending to derive general ad-bc.",
+      "style": "Persistent geometric world and mapped material retain prior style merits. Final local formula now preserves both equalities and numeric result, replacing only the justified operand. No duplicated right-hand side or changed numeric identity. Momentary empty operand slot is a visible transition, not a settled mathematical claim; complete valid relation holds68\u201376.",
+      "technical": "Current immutable SHA/source link matched. Fresh play and explicit pause observed; current nine captures have verified dimensions, seek times and hashes. Full native geometry checks still pass. Numerical and raster evidence scopes kept distinct.",
+      "discoveryProvenance": "Convergent independent discovery: parent saved review before receiving author finding, and author reported original12-image finding before any parent cue. No wall-clock priority claim. Author initiated narrow repair; parent corroborated and requested stable common result as repair constraint.",
+      "evidence": [
+        "../production-captures/determinant-area/scene-8644f95649a3/capture-manifest.json",
+        "determinant-full-v4-r0-revise.json"
+      ],
+      "limits": "Sampled native playback/screenshots; unchanged intervals supported by prior actual review plus exact native equivalence. No every-frame perceptual claim or browser-fullscreen API verification.",
+      "authorRepairCycles": 1,
+      "parentCorrectiveCycles": 0,
+      "authorRenderReceipt": "../topics/determinant-area/candidates/scene-8644f95649a3-author-inspection.json",
+      "authorInspection": "Read complete nine-image current-source receipt. Author actually viewed setup, exact singular hold, negative state,67.2/67.5/67.8/68 and both endpoints. No new material finding. Temporary empty operand recognized as transition, not settled equation. Original r0 receipt retained; source untouched.",
+      "priorFinding": {
+        "id": "DET-FULL-R0-01",
+        "times": "67\u201368s; observed live67.403 and canonical67.5",
+        "object": "image-area latex morph",
+        "issue": "Final transform preserves only area glyph. Unmatched old and new right-hand sides crossfade on top of each other: multiplication, determinant magnitude, equality and two displaced copies of unchanged1.50 overlap. Geometry is already settled, so this is avoidable annotation crowding rather than a geometric construction intermediate. Stable numeric result loses its visual identity.",
+        "requiredCorrection": "Preserve the area label, equality and unchanged result1.50 as stable matching parts. Change only the product operand into determinant magnitude through explicit correspondence or a brief non-overlapping replacement. Keep original geometry, timing and long final reading hold. Reinspect native interior67.2\u201367.8 and settled68.",
+        "severity": "localized readability and stable-term correspondence; not a mathematics or whole-composition failure"
+      },
+      "repairVerification": "Read full native repair verifier/report and exact revised source. All9121 unrelated states match r0; pre67 area glyph contours identical. At1001 transition samples common area/eq1/eq2/result shapes stay at exact anchors and at most one middle operand is visible. Native live67.214 shows only fading product,67.706 shows only appearing determinant magnitude; canonical67.8 and tall68/76 legible. Original geometry review remains applicable through exact state equivalence.",
+      "priorFullReview": "determinant-full-v4-r0-revise.json"
+    },
+    {
+      "topic": "convolution-overlap",
+      "candidate": "scene",
+      "sha256": "5c4d1b20de42696f53fc443b877ef851b64b5e7f22fc910617b1b47b87fd5c2e",
+      "duration": 76,
+      "skillVersion": "v4",
+      "reviewer": "/root",
+      "status": "accepted after independent full live review",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "playbackSamples": [
+        12.686,
+        20.133,
+        22.203,
+        42.709,
+        51.719,
+        60.204,
+        65.214
+      ],
+      "pauseObservedTime": 22.702,
+      "seekTimes": [
+        75.999,
+        12.5,
+        22,
+        42.5,
+        51.5,
+        60,
+        65
+      ],
+      "canonicalImagesViewed": [
+        14,
+        43.517,
+        49.7
+      ],
+      "reasoning": "Retained h(u) and violet u=.5 point establish identity. Reflection carries tag to tau=-.5 and reverses support; translation gives tau=x-u and hence u=x-tau. Product is exact intersection[0,3] with[x-2,x] at unit height. A rigid copied width becomes corresponding output height, then persistent sample traces rise, plateau and fall; zero established before and after positive area. Whole-real-line integral binds tau while x remains output parameter. Unequal widths correctly produce plateau2..3.",
+      "style": "Same functional world develops through tagged mapping, actual overlap and transferred area measure. Input stays fixed, original h remains for reflection, color roles track f/h/product/tag. Local expressions support actual geometric operations. Final relation remains beside earned output rather than becoming a separate conclusion card. No fixed heading/footer template. Sparse early lower field reserves space for subsequent product/output construction.",
+      "readability": "Observed controls remain clear in canonical and tall viewports. Transfer clears height tick1 at43.517; product-to-sample feed stays attached and avoids formula. Current x and product/output area remain distinct. Sequential area-to-integral change49\u201350 has only one RHS visible; current canonical49.7 readable with stable lhs/equality.",
+      "technical": "Read full source and complete verify-scene.mjs/report.4550 nonempty native states check fixed support, directed tag correspondence, actual native morphOutline product/width geometry, equal40px transfer length, output incidence and retained trace, feed endpoints, exact compiled expressions, glyph bounds/control region and sequential RHS baseline/visibility. Hash and immutable link matched.24 native captures verified by time, actual dimensions and hashes; live play/pause/backward seeks observed.",
+      "productionProvenance": "Before full preflight, orchestrator cued internal formula-crossfade risk from determinant. Author separated RHS visibility preventively. Record as production-cued preflight mitigation; not unaided discovery or proof v4 caused improved output. No published full repair yet.",
+      "authorRepairCycles": 0,
+      "parentCorrectiveCycles": 0,
+      "authorRenderReceipt": "../topics/convolution-overlap/candidates/scene-5c4d1b20de42-author-inspection.json",
+      "evidence": [
+        "../production-captures/convolution-overlap/scene-5c4d1b20de42/capture-manifest.json",
+        "convolution-independent-oracle.json"
+      ],
+      "limits": "Sampled native playback and stills; not uninterrupted every-frame perceptual coverage. Browser fullscreen API unverified. Lesson develops this unit-height rectangular convolution example, not a general quadrature method.",
+      "authorInspection": "Read complete current24-image receipt. Author actually viewed and hash-checked each source-bound PNG, including tagged reflection, transfer, sequential integral passage and both final viewports. No material finding. Author correctly distinguishes zero-width construction guide at50 from positive area, and43.517 captured time from requested43.516667. Production-cued preflight provenance retained. Source untouched."
+    },
+    {
+      "topic": "dynamic-equilibrium",
+      "candidate": "scene",
+      "sha256": "0ddad06153e737e087c0319f9b4480349bb799dc968eb0264a1b0088f8193d45",
+      "duration": 72,
+      "skillVersion": "v4",
+      "reviewer": "/root",
+      "status": "accepted after independent full live review",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "playbackSamples": [
+        11.033,
+        34.249,
+        42.336,
+        59.56
+      ],
+      "pauseObservedTime": 65.055,
+      "seekTimes": [
+        21.5,
+        5.6,
+        10.8,
+        34,
+        42.1,
+        59.3
+      ],
+      "canonicalImagesViewed": [
+        13.5,
+        36,
+        71.999
+      ],
+      "reasoning": "Same12 particles own per-particle rate contributions. Ten40px segments and two80px segments assemble unequal conditional totals5/s and2/s. Two explicitly illustrative conversions change eligible contributions; eight40px and four80px segments assemble equal320px totals. Initial-length ghosts make the changed totals visible under fixed constants. Stationary expected-rate balance plus conservation gives expected8/4, distinct from later current7/5 and9/3 counts. Selected events are not presented as a sampled stationary trajectory or a rate measurement.",
+      "style": "Particle/contribution world persists through both constructions; component identity, color roles and lengths carry the inference. Equal-length bars earn equal mean rates without equal populations. Short model/scope labels and local rate equations serve this construction; no reset into conclusion cards. More textual scoping than Euler baseline is justified by current-versus-expected stochastic quantities. Geometry owns the main reasoning despite a relatively text-dense late lower-right corner.",
+      "readability": "Canonical setup/endpoints and tall live interiors remain legible with controls. Ownership leaders clear particles; assembled rails avoid current particles and disappear before later pulses. At42.336 both expectation equations and event-timing note are distinct; six-pixel authored gap is tight but readable. Later fixed reference equations are explicitly labeled expected while current tally changes. No old/new internal TeX crossfade observed.",
+      "technical": "Read entire immutable scene, verify-scene implementation and hash-bound native/domain reports.8675 samples cover particle/count conservation, actual segment length/endpoints and ownership, critical compiled text, rails removal, control and glyph clearances. Stationary binomial oracle checks nonzero variance8/3 and expected directional rates4/s; does not assert displayed events are random samples.19 captures hash/time/dimension/source-link verified. Live play/pause and both seek directions observed.",
+      "productionProvenance": "Internal text-layer risk was cued by orchestrator before full preflight; instantaneous scoped-label replacement is production-cued preventive handling, not unaided discovery. Proof rail defect had author-triggered repair; no full published repair.",
+      "authorRepairCycles": 0,
+      "parentCorrectiveCycles": 0,
+      "evidence": [
+        "../production-captures/dynamic-equilibrium/scene-0ddad06153e7/capture-manifest.json",
+        "equilibrium-independent-oracle.json"
+      ],
+      "limits": "Sampled native playback and stills, not uninterrupted every-frame review. Browser fullscreen API unverified. Lesson covers a closed independent first-order two-state model, not all chemical equilibria.",
+      "authorRenderReceipt": "../topics/dynamic-equilibrium/candidates/scene-0ddad06153e7-author-inspection.json",
+      "authorInspection": "Read complete19-image narrative receipt and structured metadata. All current-source images viewed/hash checked; no material scene finding. Author distinguishes stills from playback, exact endpoint native state from near-end raster, and explicitly excludes unsupplied57.1/62 pulse images. Source untouched.",
+      "captureEncoding": "Actual JPEG bytes under legacy .png names; PIL content detection used for dimensions. Original bytes and hashes preserved. See capture-encoding-audit.json."
+    }
+  ]
+}

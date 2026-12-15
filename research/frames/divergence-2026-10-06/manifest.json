@@ -1,0 +1,47 @@
+{
+  "source": "https://www.youtube.com/watch?v=rB83DpBJQsE",
+  "date": "2026-10-06",
+  "clock_evidence": "Paused DOM video.currentTime after UI seeking",
+  "video_dimensions_observed": [
+    854,
+    480
+  ],
+  "full_page_viewport": true,
+  "continuous_playback_review": false,
+  "audio_review": false,
+  "transcript_method": "Browser content.exportYouTubeTranscript; authored or unspecified English captions",
+  "transcript_sha256": "b45f1f293a35a6a7b9e36e671a7ed9359ea858a18a9c04e9ab016a655f1ac6c3",
+  "distribution": "Screenshots and transcript excluded from plugin archive",
+  "frames": [
+    {
+      "file": "02-51-297.png",
+      "seconds": 171.297394,
+      "sha256": "259df04be38bf386693e39439fc88a91dbf5bf65ab6144ed5bfbdc177477a89a"
+    },
+    {
+      "file": "03-06-297.png",
+      "seconds": 186.297394,
+      "sha256": "4223c658c3ffaefb07b19fc30e0c04817b1819e4fde44ae75157e57f2596bdfa"
+    },
+    {
+      "file": "03-21-297.png",
+      "seconds": 201.297394,
+      "sha256": "e6ff4e16cfde1b23a9a0d643060306e6085f6d34e75ffc2c1dbaf5a0bcbb566d"
+    },
+    {
+      "file": "03-36-297.png",
+      "seconds": 216.297394,
+      "sha256": "6cfc7814372dc63ee272b2e7fb4ebd88a5990163954fd37be260efe5152d882b"
+    },
+    {
+      "file": "03-51-297.png",
+      "seconds": 231.297394,
+      "sha256": "df907493c70b707cf1d1ac26b906c862f4f52fb6019148996f5e5c61f9095ca0"
+    },
+    {
+      "file": "04-06-297.png",
+      "seconds": 246.297394,
+      "sha256": "ea6ca72addb175039d25999f424917a106839de039bcc8075f1bc8fa30352db4"
+    }
+  ]
+}

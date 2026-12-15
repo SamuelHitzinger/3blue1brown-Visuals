@@ -1,0 +1,132 @@
+{
+  "status": "excluded",
+  "reason": "Seek commands outran visible presentation; screenshot clocks lagged requested media.currentTime. Do not use these captures for timestamp claims.",
+  "frames": [
+    {
+      "paused": true,
+      "rect": {
+        "bottom": 419.0000305175781,
+        "height": 491.0000305175781,
+        "left": 16,
+        "right": 889.0000610351562,
+        "top": -72,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": -72
+      },
+      "seconds": 140,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-140-000.png",
+      "sha256": "fe4c3b7b2d2a68b6a37c7cf566666e0871ee8717f0c820275a1fe6d6d16849c5"
+    },
+    {
+      "paused": true,
+      "rect": {
+        "bottom": 419.0000305175781,
+        "height": 491.0000305175781,
+        "left": 16,
+        "right": 889.0000610351562,
+        "top": -72,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": -72
+      },
+      "seconds": 145,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-145-000.png",
+      "sha256": "c1a2b6706007b58666d4f476b5f61cd62d1249f7672e657787909813a7159407"
+    },
+    {
+      "paused": true,
+      "rect": {
+        "bottom": 419.0000305175781,
+        "height": 491.0000305175781,
+        "left": 16,
+        "right": 889.0000610351562,
+        "top": -72,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": -72
+      },
+      "seconds": 150,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-150-000.png",
+      "sha256": "cd14a07c10f188db3b595a5d36505f823f3973c4ae1970499526e2a45c7fd230"
+    },
+    {
+      "paused": true,
+      "rect": {
+        "bottom": 559.0000305175781,
+        "height": 491.0000305175781,
+        "left": 16,
+        "right": 889.0000610351562,
+        "top": 68,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 155,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-155-000.png",
+      "sha256": "5aaa1f53337f583bee6cbeec5d65c777788487e2aeff654fb38a5d3e1ff61418"
+    },
+    {
+      "paused": true,
+      "rect": {
+        "bottom": 559.0000305175781,
+        "height": 491.0000305175781,
+        "left": 16,
+        "right": 889.0000610351562,
+        "top": 68,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 160,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-160-000.png",
+      "sha256": "2cc02eb0044800b20c89585d4f1138e93afbe4c05027bb968056584b59fd73e5"
+    },
+    {
+      "paused": true,
+      "rect": {
+        "bottom": 559.0000305175781,
+        "height": 491.0000305175781,
+        "left": 16,
+        "right": 889.0000610351562,
+        "top": 68,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 165,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-165-000.png",
+      "sha256": "b4a790f073d334eec57372c078bdcd2575ca6bf885ffe5e656d999bd299ea8f3"
+    },
+    {
+      "paused": true,
+      "rect": {
+        "bottom": 559.0000305175781,
+        "height": 491.0000305175781,
+        "left": 16,
+        "right": 889.0000610351562,
+        "top": 68,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 170,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-170-000.png",
+      "sha256": "4297bfac41c808efddba57cf60c086126c1bb87c7eaeed2ae9d9f846b8112274"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "topic": "multiplicity-count",
+  "candidate": "scene",
+  "sha256": "ff3a0f1dd926f0c4661c144545ee8e655b857228a223dc251e8cfac18c398275",
+  "reviewer": "/root",
+  "status": "material expression issue independently found; author inspection still in progress",
+  "finding": {
+    "id": "MC-FULL-RUNNING-SUM-01",
+    "provenance": "Parent observed current canonical72.8 capture and read full source/verifier before current author receipt arrived; not yet disclosed to author.",
+    "time": 72.8,
+    "display": "P(n_L=2) = 1/16 + 1/16",
+    "problem": "Event probability is6/16 under stated model, but intermediate running numerator is presented as its value. Static trailing+1/16 additionally appears to add another term to an already incremented numerator. Source keeps this cue through numerator6, which would display6/16+1/16. Exact compiled-text and numerator-state checks do not test meaning of combined equation.",
+    "requiredRepair": "Distinguish partial accumulated mass from completed event probability. Associate each increment with its actual selected arrangement; avoid a trailing term that double-counts current highlighted member. Show P(n_L=2)=6/16 only once all six weights are accumulated. Preserve complete enumeration and visible class membership."
+  },
+  "limits": "Review ongoing; final gate and discovery comparison await author receipt."
+}

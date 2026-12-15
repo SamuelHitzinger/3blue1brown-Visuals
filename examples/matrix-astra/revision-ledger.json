@@ -1,0 +1,156 @@
+{
+  "format": 1,
+  "policy": {
+    "max_corrective_revisions_per_scene": 3,
+    "max_full_film_reviews": 2
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "author": "/root/astra_matrix_orchestrator/scene01_author",
+      "revision": 1,
+      "status": "accepted and encoded; independent review, native boundary and media checks passed",
+      "duration": 32,
+      "source_sha256": "22bd9fa4a5877c279cf66bd9d9fad1a4e8b16b90bd6dd29f51a9e2c2fa6f9254",
+      "initial": "output/matrix-astra/scenes/initial/initial.png",
+      "endpoint": "output/matrix-astra/scenes/s01/endpoint.png",
+      "executed_state": "output/matrix-astra/scenes/s01/endpoint-state.json",
+      "review": "Independent parent reviewer inspected dense native rotation/shear samples and result. Reasoning, readability, reference style ready; actual normal-speed perceptual playback unavailable.",
+      "issues": [
+        {
+          "revision": 0,
+          "time": "14.5-26",
+          "object": "main-l1",
+          "severity": "minor",
+          "evidence": "e1 label contacted yellow historical trail",
+          "correction": "Author moved label locally below its tip during result, restoring it before reset",
+          "resolved": true
+        }
+      ],
+      "equivalence": "Revision 1 executed endpoint JSON exactly equals revision 0; explanatory content and duration unchanged."
+    },
+    {
+      "id": "s02",
+      "author": "/root/astra_matrix_orchestrator/scene02_author",
+      "revision": 1,
+      "status": "accepted and encoded; independent review, native boundary and media checks passed",
+      "duration": 32,
+      "source_sha256": "464697b66e9ef56b92284c892eed6a644dae75649108aaa156b401a580aad013",
+      "dependency": "s01 current native endpoint, exact equality verified",
+      "endpoint": "output/matrix-astra/scenes/s02/endpoint.png",
+      "executed_state": "output/matrix-astra/scenes/s02/endpoint-state.json",
+      "issues": [
+        {
+          "revision": 0,
+          "time": "26.3-32",
+          "object": "result-SR",
+          "severity": "readability",
+          "correction": "Shared matrix helper widens columns and bracket padding",
+          "resolved": true
+        },
+        {
+          "revision": 0,
+          "time": "7.6-23.8",
+          "object": "coordinate tuples",
+          "severity": "minor",
+          "correction": "Author lowers isolated comma glyph baselines and moves green tuple away from bright axis",
+          "resolved": true
+        }
+      ],
+      "review": "Independent root reviewer ready on ordered native samples; normal-speed playback unavailable. Every-frame origin and linear-combination checks passed."
+    },
+    {
+      "id": "s03",
+      "author": "/root/astra_matrix_orchestrator/scene03_author",
+      "revision": 0,
+      "status": "accepted and encoded; independent review, native boundary and media checks passed",
+      "duration": 26,
+      "source_sha256": "4ecb4db2e3e7a04dc90b495ea4fd49eaccc09e5e44ca3ec7f1a17b81b870208a",
+      "dependency": "s02 accepted endpoint; exact native equality verified",
+      "endpoint": "output/matrix-astra/scenes/s03/endpoint.png",
+      "executed_state": "output/matrix-astra/scenes/s03/endpoint-state.json",
+      "infrastructure_repairs": [
+        "Explicit native LaTeX morph maps required; author supplied local maps",
+        "Repeated trail opacity tracks replaced with first-reveal events to meet native track budget"
+      ],
+      "preemptive_author_revision": "Basis labels hide during dotted route comparison and restore after cleanup, preserving endpoint."
+    },
+    {
+      "id": "s04",
+      "author": "/root/astra_matrix_orchestrator/scene04_author",
+      "revision": 1,
+      "status": "accepted and encoded; independent review, native boundary and media checks passed",
+      "duration": 36,
+      "source_sha256": "cd545f756bed7e00f7f55ac56bb29e8edfb7ddae3a919d15e67fe14bf47f7667",
+      "dependency": "s03 accepted actual endpoint; exact native equality verified",
+      "endpoint": "output/matrix-astra/scenes/s04/endpoint.png",
+      "executed_state": "output/matrix-astra/scenes/s04/endpoint-state.json",
+      "issues": [
+        {
+          "revision": 0,
+          "time": "22-25",
+          "object": "wrong entrywise product",
+          "severity": "explanatory",
+          "evidence": "Wrong result and unfamiliar Hadamard symbol appear, but matching-input-entry operation is not yet visible",
+          "correction": "Highlight matching input cell pairs while revealing their wrong-product cells",
+          "resolved": true
+        }
+      ],
+      "equivalence": "Revision 1 endpoint JSON exactly equals revision 0"
+    },
+    {
+      "id": "s05",
+      "author": "/root/astra_matrix_orchestrator/scene05_author",
+      "revision": 0,
+      "status": "accepted and encoded; independent review, native boundary and media checks passed",
+      "duration": 24,
+      "source_sha256": "3a93cd0d3b304eebf64e3167923707add3683ef3a365059fe378d06ad332d7c5",
+      "dependency": "s04 revision 1 accepted executed endpoint; exact native equality verified",
+      "endpoint": "output/matrix-astra/scenes/s05/endpoint.png",
+      "executed_state": "output/matrix-astra/scenes/s05/endpoint-state.json",
+      "issues": []
+    },
+    {
+      "id": "s06",
+      "author": "/root/astra_matrix_orchestrator/scene06_author",
+      "revision": 0,
+      "status": "accepted and encoded; independent review, native boundary and media checks passed",
+      "duration": 38,
+      "source_sha256": "489ad4d8cf4fdbf6670d08dacf83c97df104ca94fd9ccaa01aeb6a777755749a",
+      "dependency": "s05 accepted executed endpoint; exact native equality verified",
+      "endpoint": "output/matrix-astra/scenes/s06/endpoint.png",
+      "executed_state": "output/matrix-astra/scenes/s06/endpoint-state.json",
+      "issues": []
+    },
+    {
+      "id": "s07",
+      "author": "/root/astra_matrix_orchestrator/scene07_author",
+      "revision": 0,
+      "status": "accepted and encoded; independent review, native boundary and media checks passed",
+      "duration": 36,
+      "source_sha256": "784951d4cf62eca817fe01a64b38325662e30febde62bf435f5b9265308049f5",
+      "dependency": "s06 accepted executed endpoint; exact native equality verified",
+      "endpoint": "output/matrix-astra/scenes/s07/endpoint.png",
+      "executed_state": "output/matrix-astra/scenes/s07/endpoint-state.json",
+      "issues": []
+    }
+  ],
+  "active_scene": null,
+  "active_author": null,
+  "reviewer": "/root",
+  "runtime_locked": true,
+  "global_offsets": [
+    0,
+    32,
+    64,
+    90,
+    126,
+    150,
+    188,
+    224
+  ],
+  "full_film_reviews_completed": 1,
+  "final_assembly_status": "accepted; all four independent sampled-review verdicts ready, all 6720 frames decoded, six boundaries passed",
+  "final_review": "output/matrix-astra/final-review.json",
+  "remaining_limit": "Normal-speed continuous perceptual playback unavailable; explicitly unverified"
+}

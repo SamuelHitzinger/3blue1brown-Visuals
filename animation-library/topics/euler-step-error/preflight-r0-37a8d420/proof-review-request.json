@@ -1,0 +1,148 @@
+{
+  "source": "proof.js",
+  "source_sha256": "37a8d420da9ed2270f6e4e5b6213d5b9fbb55be52a168c0dc12efddf91570996",
+  "duration": 8,
+  "status": "preflight requires repair",
+  "setup": [
+    1
+  ],
+  "hardestInterior": [
+    1.9,
+    2.7,
+    3.65,
+    4.55
+  ],
+  "result": [
+    5.1,
+    6.5,
+    8
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "controls": {
+    "navigation": [
+      0,
+      44
+    ],
+    "transport": [
+      640,
+      720
+    ]
+  },
+  "closestGlyphStrokeApproaches": [
+    {
+      "label": "second-slope",
+      "object": "fine-end",
+      "gap": -5.5,
+      "time": 3.691666666666667
+    },
+    {
+      "label": "second-slope",
+      "object": "fine-second",
+      "gap": -2.1,
+      "time": 3.691666666666667
+    },
+    {
+      "label": "second-slope",
+      "object": "second-rise",
+      "gap": -0.75,
+      "time": 3.691666666666667
+    },
+    {
+      "label": "second-slope",
+      "object": "coarse-segment",
+      "gap": 7.019607441261449,
+      "time": 2.4833333333333334
+    },
+    {
+      "label": "x-value-0",
+      "object": "x-tick-0",
+      "gap": 12.144000000000029,
+      "time": 0.18333333333333332
+    },
+    {
+      "label": "x-value-0.25",
+      "object": "x-tick-0.25",
+      "gap": 12.144000000000029,
+      "time": 0.18333333333333332
+    },
+    {
+      "label": "x-value-0.5",
+      "object": "x-tick-0.5",
+      "gap": 12.144000000000029,
+      "time": 0.18333333333333332
+    },
+    {
+      "label": "y-name",
+      "object": "y-axis",
+      "gap": 17.62300000000001,
+      "time": 0.2
+    },
+    {
+      "label": "y-value-1.25",
+      "object": "y-tick-1.25",
+      "gap": 19.125999999999998,
+      "time": 0.18333333333333332
+    },
+    {
+      "label": "y-value-1.75",
+      "object": "y-tick-1.75",
+      "gap": 19.125999999999998,
+      "time": 0.18333333333333332
+    }
+  ],
+  "competingReferents": [
+    {
+      "labels": [
+        "coarse-result",
+        "fine-result",
+        "exact-result"
+      ],
+      "referents": [
+        "coarse-end",
+        "fine-end",
+        "exact-end"
+      ],
+      "check": "Separate y lanes 339,282,167, with monotone noncrossing leaders; values cannot be read as a single expression. Gap label occupies its own lane229, adjacent to bracket at883. Must verify rendered grouping."
+    },
+    {
+      "labels": [
+        "midpoint-value",
+        "second-slope"
+      ],
+      "referents": [
+        "fine-midpoint",
+        "fine-second"
+      ],
+      "check": "midpoint leader approaches from upper left; slope label lies above second segment, disappears before exact curve enters. It does not label the original exact tangent."
+    },
+    {
+      "labels": [
+        "first-h",
+        "second-h"
+      ],
+      "referents": [
+        "first-run",
+        "second-run"
+      ],
+      "check": "First run label remains at first interval center; second at second interval center, both .25. Their sum spans .5; equal horizontal lengths correspond to equal h, unequal rises encode recalculated slope."
+    }
+  ],
+  "nativeRelations": [
+    "initial and coarse segment/end preserve exact identity",
+    "both growing Euler segments keep their actual slope at their own approximate anchor",
+    "moving run/rise components meet the current moving endpoints at every sample",
+    "two equal horizontal increments share exactly the coarse total interval",
+    "exact native path vertices are exp(x)",
+    "gap caps have the actual exact/fine ordinates at x=.5"
+  ],
+  "request": "Publish immutable snapshot; supply source-bound native JPG captures at setup, first-step interior, new slope, second-step interior, exact-reveal interior and result. Author will view every supplied image and save receipt before independent four-gate review. No full expansion yet."
+}

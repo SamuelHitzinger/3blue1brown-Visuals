@@ -1,0 +1,60 @@
+{
+  "topic": "replication-direction",
+  "candidate": "scene",
+  "sha256": "283efa5fb0cd3a453129414ddf7569b8e1591b512c803cc10fcf9545b7c44e38",
+  "duration": 63.5,
+  "skillVersion": "v3",
+  "reviewer": "/root",
+  "status": "historical independent ready review; acceptance held for author-discovered tick-spacing repair",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "ready",
+    "reference_style": "ready",
+    "technical_delivery": "ready"
+  },
+  "parentCorrectiveCycles": 0,
+  "method": "Immutable snapshot hash and native source link verified; full source, style contract, 3811-sample report and verifier coverage read. Independent native tab4 playback sampled through full lesson, plus explicit seeks; parent assisted production captures separately.",
+  "playbackSampleTimes": [
+    3.19,
+    13.026,
+    22.451,
+    33.048,
+    40.999,
+    46.881,
+    51.03,
+    59.528,
+    9.676
+  ],
+  "independentSeekTimes": [
+    63.499,
+    3,
+    8,
+    9.5,
+    43
+  ],
+  "pauseObservedTime": 12.953,
+  "productionCaptureTimes": [
+    3,
+    8,
+    9.8,
+    16,
+    21,
+    24,
+    34.4,
+    43,
+    45,
+    52.2,
+    63.499
+  ],
+  "reasoning": "Starts with antiparallel templates, supplies RNA 3-prime end, visibly adds DNA there, then repeats on opposite template. During opening the leading end advances toward fork while first upper fragment grows away. Newly exposed upper region is bracketed, a new RNA start appears there, then second fragment extends away while leading continues. Leading/lagging names follow this demonstrated constraint. Fixed primer starts, retained strands and moving active ends keep causal continuity.",
+  "style": "Persistent fork and growing backbones own frame. No detached chart, fixed title/footer or recap cards. Semantic colors distinguish parent, RNA, DNA and active ends. Local primer/3-prime labels travel with referents; useful completed geometry remains throughout. Topic-specific schematic transfers approved reference's operation-to-consequence method without arbitrary grid. Holds are explicitly marked for inspection.",
+  "readability": "Observed polarity labels, primer names, moving 3-prime labels, direction arrows, new-template bracket and final names clear neighboring strokes and player controls. Both canonical captures and tall fitted stage retain geometry/labels together. Direction annotations temporarily hidden during leading-end sweep and restored after settling.",
+  "technical": "Inspected native checks establish 99130 addition-incidence relations, persistent starts/pieces, monotone growth, new primer only after exposure, critical compiled text and glyph/stroke clearance. Native playback, explicit pause, automatic endpoint stop and backward/forward seeking observed. 63.499 slider sample is inside final hold; native duration63.49999999999997.",
+  "scope": "Generic polarity/fragmentation explanation, not full enzyme machinery or primer removal/ligation. Teaching timing, tick spacing and schematic fork offset do not encode physical rates or enzyme coordination.",
+  "evidence": [
+    "../production-captures/replication-direction/scene-283efa5fb0cd/capture-manifest.json",
+    "replication-full-v3-r0-end.png"
+  ],
+  "limits": "Sampled native playback screenshots, not continuous every-frame perceptual review. Browser fullscreen API unverified. Final acceptance held pending current author image receipt; no complete-lesson count increment yet.",
+  "subsequentAuthorFinding": "After parent review, author image inspection escalated varying base-tick density in fragmentB and terminal leading strand as a visual-consistency concern. Parent had seen density variation and treated it as schematic, not a blocking defect. Preserve distinct assessment provenance; current full remains unaccepted. New candidate must receive affected native-image inspection and independent recheck."
+}

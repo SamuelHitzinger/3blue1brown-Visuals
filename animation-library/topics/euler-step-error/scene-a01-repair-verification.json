@@ -1,0 +1,147 @@
+{
+  "baseline_sha256": "6326c309ed588d0803f97f71addb487151609e9e3f736f9e9f6c3d69ab054dfc",
+  "source_sha256": "7793f0536d0a21f2a4c1ebe80aa280b6e009198319a07826a267a20707b0b597",
+  "status": "dense native equivalence and A01 noncoexistence passed; fresh image inspection pending",
+  "duration": 76.00000000000003,
+  "sampleRateHz": 120,
+  "samples": 9121,
+  "allowedDifference": {
+    "element": "third-rise-text",
+    "property": "opacity",
+    "interval": [
+      42,
+      47
+    ],
+    "change": "exit moves from44–47 to42–42.5 within existing reading transition"
+  },
+  "changedSamples": 599,
+  "maxOpacityDifference": 1,
+  "maxConcurrentOpacityProduct": 0,
+  "everyOtherExecutedFieldIdentical": true,
+  "allExecutedFieldsIdenticalOutsideApprovedInterval": true,
+  "sourceDiffLines": [
+    77,
+    80
+  ],
+  "exactDiff": "scene-a01-repair.diff",
+  "samplesAtTransitions": [
+    {
+      "time": 42,
+      "oldThirdOpacity": 1,
+      "newThirdOpacity": 1,
+      "fourthOpacity": null,
+      "thirdTex": "0.25\\times1.5625",
+      "fourthTex": null
+    },
+    {
+      "time": 42.25,
+      "oldThirdOpacity": 1,
+      "newThirdOpacity": 0.5,
+      "fourthOpacity": null,
+      "thirdTex": "0.25\\times1.5625",
+      "fourthTex": null
+    },
+    {
+      "time": 42.5,
+      "oldThirdOpacity": 1,
+      "newThirdOpacity": 0,
+      "fourthOpacity": null,
+      "thirdTex": "0.25\\times1.5625",
+      "fourthTex": null
+    },
+    {
+      "time": 43,
+      "oldThirdOpacity": 1,
+      "newThirdOpacity": 0,
+      "fourthOpacity": null,
+      "thirdTex": "0.25\\times1.5625",
+      "fourthTex": null
+    },
+    {
+      "time": 44,
+      "oldThirdOpacity": 1,
+      "newThirdOpacity": 0,
+      "fourthOpacity": 0,
+      "thirdTex": "0.25\\times1.5625",
+      "fourthTex": "0.25\\times1.953125"
+    },
+    {
+      "time": 44.25,
+      "oldThirdOpacity": 0.9803240740740741,
+      "newThirdOpacity": 0,
+      "fourthOpacity": 0.019675925925925927,
+      "thirdTex": "0.25\\times1.5625",
+      "fourthTex": "0.25\\times1.953125"
+    },
+    {
+      "time": 44.5,
+      "oldThirdOpacity": 0.9259259259259259,
+      "newThirdOpacity": 0,
+      "fourthOpacity": 0.07407407407407407,
+      "thirdTex": "0.25\\times1.5625",
+      "fourthTex": "0.25\\times1.953125"
+    },
+    {
+      "time": 44.75,
+      "oldThirdOpacity": 0.84375,
+      "newThirdOpacity": 0,
+      "fourthOpacity": 0.15625,
+      "thirdTex": "0.25\\times1.5625",
+      "fourthTex": "0.25\\times1.953125"
+    },
+    {
+      "time": 45,
+      "oldThirdOpacity": 0.7407407407407407,
+      "newThirdOpacity": 0,
+      "fourthOpacity": 0.25925925925925924,
+      "thirdTex": "0.25\\times1.5625",
+      "fourthTex": "0.25\\times1.953125"
+    },
+    {
+      "time": 45.5,
+      "oldThirdOpacity": 0.5,
+      "newThirdOpacity": 0,
+      "fourthOpacity": 0.5,
+      "thirdTex": "0.25\\times1.5625",
+      "fourthTex": "0.25\\times1.953125"
+    },
+    {
+      "time": 46,
+      "oldThirdOpacity": 0.2592592592592593,
+      "newThirdOpacity": 0,
+      "fourthOpacity": 0.7407407407407407,
+      "thirdTex": "0.25\\times1.5625",
+      "fourthTex": "0.25\\times1.953125"
+    },
+    {
+      "time": 47,
+      "oldThirdOpacity": 0,
+      "newThirdOpacity": 0,
+      "fourthOpacity": 1,
+      "thirdTex": "0.25\\times1.5625",
+      "fourthTex": "0.25\\times1.953125"
+    },
+    {
+      "time": 48,
+      "oldThirdOpacity": 0,
+      "newThirdOpacity": 0,
+      "fourthOpacity": 0,
+      "thirdTex": "0.25\\times1.5625",
+      "fourthTex": "0.25\\times1.953125"
+    },
+    {
+      "time": 76,
+      "oldThirdOpacity": 0,
+      "newThirdOpacity": 0,
+      "fourthOpacity": 0,
+      "thirdTex": "0.25\\times1.5625",
+      "fourthTex": "0.25\\times1.953125"
+    }
+  ],
+  "semantics": "Third target rise0.25×1.5625 fully visible before42; exits42–42.5. New fourth target rise0.25×1.953125 begins44. The1.5s intervening absence is between two separate local annotations, not an incomplete equation slot. Settled fourth expression unchanged.",
+  "provenance": {
+    "A01": "Author visual inspection origin; parent confirmed after initially underweighting.",
+    "A02": "Parent judged numerical leader crossings nonblocking because thin colored leaders reach their own highlighted points. No leader repair performed; dense equivalence proves them unchanged."
+  },
+  "limits": "Native equivalence is not fresh visual acceptance; prior6326 screenshots cannot certify repaired annotation timing."
+}

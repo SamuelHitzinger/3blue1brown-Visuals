@@ -1,0 +1,49 @@
+{
+  "topic": "multiplicity-count",
+  "candidate": "scene",
+  "sha256": "ff3a0f1dd926f0c4661c144545ee8e655b857228a223dc251e8cfac18c398275",
+  "duration": 84.2,
+  "skillVersion": "v3",
+  "reviewer": "/root",
+  "status": "revise; immutable failed candidate retained",
+  "verdicts": {
+    "reasoning": "revise",
+    "visual_readability": "ready",
+    "reference_style": "revise",
+    "technical_delivery": "ready"
+  },
+  "parentCorrectiveCycles": 0,
+  "authorRepairCycles": 1,
+  "discovery": "Convergent independent finding. Parent recorded72.8 equation defect in multiplicity-full-v3-r0-interim.json before receiving orchestrator report of author discovering same error. Author repair dispatched before parent cue. Archived16-image author receipt read; source unchanged at inspection. Separate discovery, no claim about wall-clock priority.",
+  "method": "Read full source, contract, native verifier implementation and report. Matched immutable source link and SHA. Native independent tab4 playback and seeks; separate tab6 assisted author still capture. Sixteen PNG dimensions and candidate hash checked, per-image hashes recorded.",
+  "playbackSampleTimes": [
+    0.691,
+    8.182,
+    21.813,
+    32.157,
+    46.984,
+    57.095,
+    73.907,
+    62.219
+  ],
+  "independentSeekTimes": [
+    84.2,
+    0.5,
+    76.8,
+    62
+  ],
+  "pauseObservedTime": 63.269,
+  "reasoning": "Explicit independent fair L/R choice model, sixteen actual assignments, identity-preserving classification and counted1,4,6,4,1 are coherent. Each assignment weight1/16 follows model. However displayed intermediate equations falsely identify partial accumulation as completed event probability. At76.8, P(n_L=2)=6/16+1/16 falsely gives7/16. Final probabilities are correct but do not repair this teaching passage.",
+  "style": "Continuous arrangement world owns frame, semantic colors track identities, retained diagrams make class sizes visible. Compartment rectangles are subject geometry rather than presentation cards. Temporary setup text and counting captions serve actual objects. Complete final array remains as evidence rather than resetting to recap. One material mismatch remains: algebra must describe the visible accumulation truthfully at every step, with increment belonging to actual current member rather than a detached trailing term.",
+  "readability": "Canonical11.467 and12.175 compact transfer images preserve readable identities and clear circular outlines; canonical62.65,70.5,72.8 and tall live samples preserve rows, counts, brackets and controls. Source report17.68px identity size and2.74px own-circle clearance are consistent with sampled images. Small L/R labels are quieter but distinct. No material overlap found.",
+  "technical": "2533 native samples check actual identity-side incidence against separately nested binary enumeration, rigid group transforms, native column counts, bracket spans, glyph bounds and stage margins. Verifier does not validate meaning of combined equation. Native play, pause, backward/forward seek and automatic stop84.2 observed. Canonical1280x720 and tall1530x1039 fit checked.",
+  "requiredRepair": "Show truthful partial accumulated probability mass, visibly adding each actual member's1/16 exactly once. Do not assert P(n_L=2) until all six contributions are counted. Remove or spatially separate increment from accumulated total so no intermediate false equality or double counting remains. Preserve complete probability derivation, not count-only substitute.",
+  "recheck": "All six addition event boundaries and holds, final6/16, neighboring labels, controls, and preservation of earlier complete enumeration. New immutable hash, current author receipt and independent native repaired playback required.",
+  "evidence": [
+    "multiplicity-full-v3-r0-interim.json",
+    "multiplicity-full-v3-r0-sum-error.png",
+    "../production-captures/multiplicity-count/scene-ff3a0f1dd926/capture-manifest.json"
+  ],
+  "limits": "Sampled native playback and seek images, not uninterrupted every-frame perceptual coverage. Browser fullscreen API unverified. No full acceptance or complete-lesson count increment.",
+  "authorRenderReceipt": "../topics/multiplicity-count/candidates/scene-ff3a0f1dd926-author-inspection.json"
+}

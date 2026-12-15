@@ -1,0 +1,31 @@
+{
+  "topic":"selection-frequency",
+  "candidate":"scene",
+  "sourceSha256":"821781d11cca4b9531f64dbb8bd7f34381b260a9a3b7f38c52f7679823f1899d",
+  "duration":82,
+  "reviewer":"/root",
+  "status":"Independent rendered full review complete; author receipt pending",
+  "verdicts":{"reasoning":"ready","visualReadability":"ready","referenceStyle":"ready","technicalDelivery":"ready"},
+  "evidence":{
+    "nativeCaptures":"../production-captures/selection-frequency/scene-821781d11cca/captures.json",
+    "viewedCanonicalTimes":[0,5.6,13,22,25,26.05,28,35.6,43.3,43.6,44.2,48,51.4,52,52.6,57,61.4,62.4,65,66.1,67,69,71,73.4,74.2,75.5,77.5,78,81.999],
+    "viewedTallTimes":[67,81.999],
+    "captureIntegrity":"All31 actual JPEG hashes, dimensions, AX times and immutable source links verified; candidate SHA checked.",
+    "livePlayback":"Play advances24.222 to28.091, then explicit Pause; forward seek65 followed by play65.230. Ordered31 images supply actual sampled transition evidence, not uninterrupted perceptual coverage.",
+    "nativeVerifier":"Read complete verify-scene.mjs:9841 executed states check same parent identities, inherited color, family connectors, equal unit sizes, closest unit approaches, glyph enclosures, control bounds, internal formula layers and stable normalization operators. Settled scalar evaluator relates actual operands to independently declared finite measure, with equal-weight checks over additional frequencies. Parent did not rerun author verifier.",
+    "independentSubjectOracle":"selection-full-independent-oracle.json",
+    "reference":"Same approved v6 component and derivative references viewed during prior proof reviews. Finite biological contribution construction replaces vectors; no arbitrary axes required. No full reference playback claim."
+  },
+  "findings":[
+    "5.6 explicitly derives initial4/(4+8)=1/3 from four A and eight a parent circles.13 identifies illustrative weights and expected mass, not exact offspring census. Every original parent identity remains throughout.",
+    "22–28 first units and four extra A-family units descend along own connections into one evenly spaced16-unit pool. At closest26.05 units remain visually distinct. Full numerical denominator8+8 appears only after assembly; original parents are not counted again.",
+    "43.3–48 replaces corresponding operands while preserving operators. Both groups rescale by original12:4/12 times2 and8/12 times1 each yield2/3, and normalization remains1/2. The display keeps total as2/3+2/3 rather than explicitly simplifying to4/3; it does not call that weighted total a probability. This differs from plan's proposed explicit4/3 note but preserves its mathematical distinction.",
+    "51.4–57 clears case equality before exposing p wA and(1-p)wa in full weighted denominator. Brief invisible operands at52 belong to a visible replacement operation, not a false settled result. Stable prefix, fraction bar and plus keep anchors.",
+    "62.4–73.4 explicitly says equal weights: recalculate expected units. Four extra A expectations return to their own unchanged parents and disappear; first unit from each parent remains. Cue prevents reading this as mutation, offspring deaths or another generation. Reflow restores uniform12-unit spacing. Closest return66.1 stays distinct.",
+    "74.2–81.999 complete4+8 control yields1/3 then p/[p+(1-p)]=p. Full bracket covers actual current units. Original frequency remains visible for comparison; no universal selection-increases-A claim is made.",
+    "One family/contribution world dominates; parent groups, contribution brackets and local normalization develop continuously. Row-based composition serves actual count/normalizer correspondence. It is not an inset chart under a changing title with detached takeaway footer. Colors retain allele identity; final state is earned comparison, not recap card.",
+    "Canonical and tall samples keep labels within stage and clear of transport. Parent glyphs remain inside own circles; close square pairs do not merge. No material readability or reasoning failure found."
+  ],
+  "materialIssues":[],
+  "limits":"Saved before reading author full inspection or receiving its visual verdict.31 stills, source/native checks and sparse playback establish bounded evidence; no uninterrupted perceptual or fullscreen API claim. Silent native live delivery, no MP4."
+}

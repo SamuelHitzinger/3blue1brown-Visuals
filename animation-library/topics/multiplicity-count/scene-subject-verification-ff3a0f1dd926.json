@@ -1,0 +1,778 @@
+{
+  "source_sha256": "ff3a0f1dd926f0c4661c144545ee8e655b857228a223dc251e8cfac18c398275",
+  "duration": 84.20000000000007,
+  "status": "native subject and bounds checks passed; visually uninspected",
+  "sampleCount": 2533,
+  "engine": "unchanged native compiler/evaluator/latex; group-chain transform matches renderer.ts",
+  "nativeEnumeration": {
+    "assignments": [
+      {
+        "bits": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 0,
+        "k": 0,
+        "row": 0,
+        "id": "assignment-0000",
+        "target": [
+          130,
+          545
+        ],
+        "arrival": 12.5
+      },
+      {
+        "bits": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "index": 1,
+        "k": 1,
+        "row": 0,
+        "id": "assignment-0001",
+        "target": [
+          385,
+          545
+        ],
+        "arrival": 15.5
+      },
+      {
+        "bits": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "index": 2,
+        "k": 1,
+        "row": 1,
+        "id": "assignment-0010",
+        "target": [
+          385,
+          481
+        ],
+        "arrival": 18.5
+      },
+      {
+        "bits": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "index": 3,
+        "k": 2,
+        "row": 0,
+        "id": "assignment-0011",
+        "target": [
+          640,
+          545
+        ],
+        "arrival": 21.5
+      },
+      {
+        "bits": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "index": 4,
+        "k": 1,
+        "row": 2,
+        "id": "assignment-0100",
+        "target": [
+          385,
+          417
+        ],
+        "arrival": 24.5
+      },
+      {
+        "bits": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "index": 5,
+        "k": 2,
+        "row": 1,
+        "id": "assignment-0101",
+        "target": [
+          640,
+          481
+        ],
+        "arrival": 27.5
+      },
+      {
+        "bits": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "index": 6,
+        "k": 2,
+        "row": 2,
+        "id": "assignment-0110",
+        "target": [
+          640,
+          417
+        ],
+        "arrival": 30.5
+      },
+      {
+        "bits": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "index": 7,
+        "k": 3,
+        "row": 0,
+        "id": "assignment-0111",
+        "target": [
+          895,
+          545
+        ],
+        "arrival": 33.5
+      },
+      {
+        "bits": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "index": 8,
+        "k": 1,
+        "row": 3,
+        "id": "assignment-1000",
+        "target": [
+          385,
+          353
+        ],
+        "arrival": 36.5
+      },
+      {
+        "bits": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "index": 9,
+        "k": 2,
+        "row": 3,
+        "id": "assignment-1001",
+        "target": [
+          640,
+          353
+        ],
+        "arrival": 39.5
+      },
+      {
+        "bits": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "index": 10,
+        "k": 2,
+        "row": 4,
+        "id": "assignment-1010",
+        "target": [
+          640,
+          289
+        ],
+        "arrival": 42.5
+      },
+      {
+        "bits": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "index": 11,
+        "k": 3,
+        "row": 1,
+        "id": "assignment-1011",
+        "target": [
+          895,
+          481
+        ],
+        "arrival": 45.5
+      },
+      {
+        "bits": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "index": 12,
+        "k": 2,
+        "row": 5,
+        "id": "assignment-1100",
+        "target": [
+          640,
+          225
+        ],
+        "arrival": 48.5
+      },
+      {
+        "bits": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "index": 13,
+        "k": 3,
+        "row": 2,
+        "id": "assignment-1101",
+        "target": [
+          895,
+          417
+        ],
+        "arrival": 51.5
+      },
+      {
+        "bits": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "index": 14,
+        "k": 3,
+        "row": 3,
+        "id": "assignment-1110",
+        "target": [
+          895,
+          353
+        ],
+        "arrival": 54.5
+      },
+      {
+        "bits": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "index": 15,
+        "k": 4,
+        "row": 0,
+        "id": "assignment-1111",
+        "target": [
+          1150,
+          545
+        ],
+        "arrival": 57.5
+      }
+    ],
+    "nativeClassCounts": [
+      1,
+      4,
+      6,
+      4,
+      1
+    ],
+    "probabilities": [
+      0.0625,
+      0.25,
+      0.375,
+      0.25,
+      0.0625
+    ],
+    "oracle": "Independent nested binary loops, compared with actual native identity-side incidence for every recorded diagram."
+  },
+  "exactCompiledText": {
+    "model-name": "\\text{Model: four distinguishable identities}",
+    "independence": "\\text{independent choices}",
+    "choice-product": "2\\times2\\times2\\times2=16\\ \\text{assignments}",
+    "enumerating": "\\text{enumerating alternatives}",
+    "enumeration-complete": "16\\ \\text{distinct assignments}",
+    "microstate-weight": "P(\\text{each assignment})=\\left(\\frac12\\right)^4=\\frac1{16}",
+    "middle-probability-name": "P(n_L=2)=",
+    "fixed-denominator": "16",
+    "equal-weight-addition": "+\\frac1{16}",
+    "probability-rule": "\\text{equally weighted assignments:}\\quad P=\\Omega/16",
+    "focal-left": "L",
+    "focal-right": "R",
+    "focal-0-identity": "A",
+    "choice-0": "L\\ \\text{or}\\ R",
+    "choice-probability-0": "\\frac12\\qquad\\frac12",
+    "focal-1-identity": "B",
+    "choice-1": "L\\ \\text{or}\\ R",
+    "choice-probability-1": "\\frac12\\qquad\\frac12",
+    "focal-2-identity": "C",
+    "choice-2": "L\\ \\text{or}\\ R",
+    "choice-probability-2": "\\frac12\\qquad\\frac12",
+    "focal-3-identity": "D",
+    "choice-3": "L\\ \\text{or}\\ R",
+    "choice-probability-3": "\\frac12\\qquad\\frac12",
+    "class-label-0": "n_L=0",
+    "multiplicity-0": "\\Omega=1",
+    "class-probability-0": "P=\\frac{1}{16}",
+    "class-label-1": "n_L=1",
+    "multiplicity-1": "\\Omega=4",
+    "class-probability-1": "P=\\frac{4}{16}",
+    "class-label-2": "n_L=2",
+    "multiplicity-2": "\\Omega=6",
+    "class-probability-2": "P=\\frac{6}{16}",
+    "class-label-3": "n_L=3",
+    "multiplicity-3": "\\Omega=4",
+    "class-probability-3": "P=\\frac{4}{16}",
+    "class-label-4": "n_L=4",
+    "multiplicity-4": "\\Omega=1",
+    "class-probability-4": "P=\\frac{1}{16}",
+    "probability-numerator-0": "0",
+    "probability-numerator-1": "1",
+    "probability-numerator-2": "2",
+    "probability-numerator-3": "3",
+    "probability-numerator-4": "4",
+    "probability-numerator-5": "5",
+    "probability-numerator-6": "6",
+    "assignment-0000-0-identity": "A",
+    "assignment-0000-1-identity": "B",
+    "assignment-0000-2-identity": "C",
+    "assignment-0000-3-identity": "D",
+    "assignment-0000-left": "L",
+    "assignment-0000-right": "R",
+    "assignment-0001-0-identity": "A",
+    "assignment-0001-1-identity": "B",
+    "assignment-0001-2-identity": "C",
+    "assignment-0001-3-identity": "D",
+    "assignment-0001-left": "L",
+    "assignment-0001-right": "R",
+    "assignment-0010-0-identity": "A",
+    "assignment-0010-1-identity": "B",
+    "assignment-0010-2-identity": "C",
+    "assignment-0010-3-identity": "D",
+    "assignment-0010-left": "L",
+    "assignment-0010-right": "R",
+    "assignment-0011-0-identity": "A",
+    "assignment-0011-1-identity": "B",
+    "assignment-0011-2-identity": "C",
+    "assignment-0011-3-identity": "D",
+    "assignment-0011-left": "L",
+    "assignment-0011-right": "R",
+    "assignment-0100-0-identity": "A",
+    "assignment-0100-1-identity": "B",
+    "assignment-0100-2-identity": "C",
+    "assignment-0100-3-identity": "D",
+    "assignment-0100-left": "L",
+    "assignment-0100-right": "R",
+    "assignment-0101-0-identity": "A",
+    "assignment-0101-1-identity": "B",
+    "assignment-0101-2-identity": "C",
+    "assignment-0101-3-identity": "D",
+    "assignment-0101-left": "L",
+    "assignment-0101-right": "R",
+    "assignment-0110-0-identity": "A",
+    "assignment-0110-1-identity": "B",
+    "assignment-0110-2-identity": "C",
+    "assignment-0110-3-identity": "D",
+    "assignment-0110-left": "L",
+    "assignment-0110-right": "R",
+    "assignment-0111-0-identity": "A",
+    "assignment-0111-1-identity": "B",
+    "assignment-0111-2-identity": "C",
+    "assignment-0111-3-identity": "D",
+    "assignment-0111-left": "L",
+    "assignment-0111-right": "R",
+    "assignment-1000-0-identity": "A",
+    "assignment-1000-1-identity": "B",
+    "assignment-1000-2-identity": "C",
+    "assignment-1000-3-identity": "D",
+    "assignment-1000-left": "L",
+    "assignment-1000-right": "R",
+    "assignment-1001-0-identity": "A",
+    "assignment-1001-1-identity": "B",
+    "assignment-1001-2-identity": "C",
+    "assignment-1001-3-identity": "D",
+    "assignment-1001-left": "L",
+    "assignment-1001-right": "R",
+    "assignment-1010-0-identity": "A",
+    "assignment-1010-1-identity": "B",
+    "assignment-1010-2-identity": "C",
+    "assignment-1010-3-identity": "D",
+    "assignment-1010-left": "L",
+    "assignment-1010-right": "R",
+    "assignment-1011-0-identity": "A",
+    "assignment-1011-1-identity": "B",
+    "assignment-1011-2-identity": "C",
+    "assignment-1011-3-identity": "D",
+    "assignment-1011-left": "L",
+    "assignment-1011-right": "R",
+    "assignment-1100-0-identity": "A",
+    "assignment-1100-1-identity": "B",
+    "assignment-1100-2-identity": "C",
+    "assignment-1100-3-identity": "D",
+    "assignment-1100-left": "L",
+    "assignment-1100-right": "R",
+    "assignment-1101-0-identity": "A",
+    "assignment-1101-1-identity": "B",
+    "assignment-1101-2-identity": "C",
+    "assignment-1101-3-identity": "D",
+    "assignment-1101-left": "L",
+    "assignment-1101-right": "R",
+    "assignment-1110-0-identity": "A",
+    "assignment-1110-1-identity": "B",
+    "assignment-1110-2-identity": "C",
+    "assignment-1110-3-identity": "D",
+    "assignment-1110-left": "L",
+    "assignment-1110-right": "R",
+    "assignment-1111-0-identity": "A",
+    "assignment-1111-1-identity": "B",
+    "assignment-1111-2-identity": "C",
+    "assignment-1111-3-identity": "D",
+    "assignment-1111-left": "L",
+    "assignment-1111-right": "R"
+  },
+  "compiledLabelsObserved": [
+    "model-name",
+    "independence",
+    "focal-0-identity",
+    "choice-0",
+    "choice-probability-0",
+    "focal-1-identity",
+    "choice-1",
+    "choice-probability-1",
+    "focal-2-identity",
+    "choice-2",
+    "choice-probability-2",
+    "focal-3-identity",
+    "choice-3",
+    "choice-probability-3",
+    "choice-product",
+    "enumerating",
+    "focal-left",
+    "focal-right",
+    "class-label-0",
+    "class-label-1",
+    "class-label-2",
+    "class-label-3",
+    "class-label-4",
+    "assignment-0000-left",
+    "assignment-0000-right",
+    "assignment-0000-0-identity",
+    "assignment-0000-1-identity",
+    "assignment-0000-2-identity",
+    "assignment-0000-3-identity",
+    "assignment-0001-left",
+    "assignment-0001-right",
+    "assignment-0001-0-identity",
+    "assignment-0001-1-identity",
+    "assignment-0001-2-identity",
+    "assignment-0001-3-identity",
+    "assignment-0010-left",
+    "assignment-0010-right",
+    "assignment-0010-0-identity",
+    "assignment-0010-1-identity",
+    "assignment-0010-2-identity",
+    "assignment-0010-3-identity",
+    "assignment-0011-left",
+    "assignment-0011-right",
+    "assignment-0011-0-identity",
+    "assignment-0011-1-identity",
+    "assignment-0011-2-identity",
+    "assignment-0011-3-identity",
+    "assignment-0100-left",
+    "assignment-0100-right",
+    "assignment-0100-0-identity",
+    "assignment-0100-1-identity",
+    "assignment-0100-2-identity",
+    "assignment-0100-3-identity",
+    "assignment-0101-left",
+    "assignment-0101-right",
+    "assignment-0101-0-identity",
+    "assignment-0101-1-identity",
+    "assignment-0101-2-identity",
+    "assignment-0101-3-identity",
+    "assignment-0110-left",
+    "assignment-0110-right",
+    "assignment-0110-0-identity",
+    "assignment-0110-1-identity",
+    "assignment-0110-2-identity",
+    "assignment-0110-3-identity",
+    "assignment-0111-left",
+    "assignment-0111-right",
+    "assignment-0111-0-identity",
+    "assignment-0111-1-identity",
+    "assignment-0111-2-identity",
+    "assignment-0111-3-identity",
+    "assignment-1000-left",
+    "assignment-1000-right",
+    "assignment-1000-0-identity",
+    "assignment-1000-1-identity",
+    "assignment-1000-2-identity",
+    "assignment-1000-3-identity",
+    "assignment-1001-left",
+    "assignment-1001-right",
+    "assignment-1001-0-identity",
+    "assignment-1001-1-identity",
+    "assignment-1001-2-identity",
+    "assignment-1001-3-identity",
+    "assignment-1010-left",
+    "assignment-1010-right",
+    "assignment-1010-0-identity",
+    "assignment-1010-1-identity",
+    "assignment-1010-2-identity",
+    "assignment-1010-3-identity",
+    "assignment-1011-left",
+    "assignment-1011-right",
+    "assignment-1011-0-identity",
+    "assignment-1011-1-identity",
+    "assignment-1011-2-identity",
+    "assignment-1011-3-identity",
+    "assignment-1100-left",
+    "assignment-1100-right",
+    "assignment-1100-0-identity",
+    "assignment-1100-1-identity",
+    "assignment-1100-2-identity",
+    "assignment-1100-3-identity",
+    "assignment-1101-left",
+    "assignment-1101-right",
+    "assignment-1101-0-identity",
+    "assignment-1101-1-identity",
+    "assignment-1101-2-identity",
+    "assignment-1101-3-identity",
+    "assignment-1110-left",
+    "assignment-1110-right",
+    "assignment-1110-0-identity",
+    "assignment-1110-1-identity",
+    "assignment-1110-2-identity",
+    "assignment-1110-3-identity",
+    "assignment-1111-left",
+    "assignment-1111-right",
+    "assignment-1111-0-identity",
+    "assignment-1111-1-identity",
+    "assignment-1111-2-identity",
+    "assignment-1111-3-identity",
+    "enumeration-complete",
+    "multiplicity-0",
+    "multiplicity-1",
+    "multiplicity-2",
+    "multiplicity-3",
+    "multiplicity-4",
+    "microstate-weight",
+    "middle-probability-name",
+    "fixed-denominator",
+    "equal-weight-addition",
+    "probability-numerator-1",
+    "probability-numerator-2",
+    "probability-numerator-3",
+    "probability-numerator-4",
+    "probability-numerator-5",
+    "probability-numerator-6",
+    "probability-rule",
+    "class-probability-0",
+    "class-probability-1",
+    "class-probability-2",
+    "class-probability-3",
+    "class-probability-4"
+  ],
+  "minimumIdentityFontPixels": 17.68,
+  "closestGlyphStroke": {
+    "pixels": 2.7407361884046715,
+    "time": 11.466666666666667,
+    "label": "assignment-0000-2-identity",
+    "stroke": "assignment-0000-2-particle"
+  },
+  "minimumStageControlMargin": {
+    "pixels": 5.5,
+    "time": 77.23333333333333,
+    "element": "probability-rule"
+  },
+  "issues": [],
+  "witnesses": [
+    0,
+    0.5,
+    5.5,
+    8.5,
+    10.5,
+    11.3,
+    11.466666666666667,
+    11.65,
+    12.175,
+    19.5,
+    28.5,
+    46.175,
+    48,
+    55.5,
+    57.5,
+    58.15,
+    62.65,
+    67.5,
+    70.5,
+    72.8,
+    75.2,
+    77,
+    78,
+    84.2
+  ],
+  "actualSnapshots": [
+    {
+      "time": 0,
+      "retainedCount": 0,
+      "identities": 0,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 0.5,
+      "retainedCount": 0,
+      "identities": 4,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 5.5,
+      "retainedCount": 0,
+      "identities": 4,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 8.5,
+      "retainedCount": 0,
+      "identities": 4,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 10.5,
+      "retainedCount": 0,
+      "identities": 4,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 11.3,
+      "retainedCount": 1,
+      "identities": 4,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 11.466666666666667,
+      "retainedCount": 1,
+      "identities": 4,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 11.65,
+      "retainedCount": 1,
+      "identities": 4,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 12.175,
+      "retainedCount": 1,
+      "identities": 4,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 19.5,
+      "retainedCount": 3,
+      "identities": 16,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 28.5,
+      "retainedCount": 6,
+      "identities": 28,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 46.175,
+      "retainedCount": 12,
+      "identities": 52,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 48,
+      "retainedCount": 13,
+      "identities": 52,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 55.5,
+      "retainedCount": 15,
+      "identities": 64,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 57.5,
+      "retainedCount": 16,
+      "identities": 64,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 58.15,
+      "retainedCount": 16,
+      "identities": 64,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 62.65,
+      "retainedCount": 16,
+      "identities": 64,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 67.5,
+      "retainedCount": 16,
+      "identities": 64,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 70.5,
+      "retainedCount": 16,
+      "identities": 64,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 72.8,
+      "retainedCount": 16,
+      "identities": 64,
+      "probabilityNumerator": "1"
+    },
+    {
+      "time": 75.2,
+      "retainedCount": 16,
+      "identities": 64,
+      "probabilityNumerator": "4"
+    },
+    {
+      "time": 77,
+      "retainedCount": 16,
+      "identities": 64,
+      "probabilityNumerator": "6"
+    },
+    {
+      "time": 78,
+      "retainedCount": 16,
+      "identities": 64,
+      "probabilityNumerator": null
+    },
+    {
+      "time": 84.2,
+      "retainedCount": 16,
+      "identities": 64,
+      "probabilityNumerator": null
+    }
+  ],
+  "visibleRelations": [
+    "all four colored identities remain incident to their own glyph circles and in their actual L/R compartment",
+    "records travel as rigid scaled groups and stop above previous members of the same class",
+    "sixteen distinct native assignment IDs occur once, with every binary pattern represented",
+    "each tally belongs to an actual class member and each bracket spans exactly its members",
+    "each middle numerator step corresponds to one more equally weighted actual middle member; denominator16 remains fixed"
+  ],
+  "limits": "CPU native-state and glyph-bounds evidence only. Current-source native images and author inspection pending. No playback/fullscreen claim."
+}

@@ -1,0 +1,16 @@
+{
+  "delivery": "silent native live player at canonical 1280x720",
+  "model": "Four distinguishable A-D identities; independent L/R choices with probability 1/2 each",
+  "planned_beats": [
+    {"start": 0, "end": 8, "action": "Establish four identities, each fair L/R choice, independent model assumption and four-choice product"},
+    {"start": 8, "end": 10, "action": "Coherently transfer the four identities to the first large assignment; establish two compartments"},
+    {"start": 10, "end": 58, "action": "Enumerate all16 assignments; three seconds each: inspect focal assignment, shrink its record, route across clear top corridor, place above earlier records in its population class"},
+    {"start": 58, "end": 69.4, "action": "Tally actual rows and bracket each class, earning1,4,6,4,1"},
+    {"start": 69.4, "end": 72.4, "action": "Revisit independence and fair choices: each complete assignment has weight1/16"},
+    {"start": 72.4, "end": 77.2, "action": "Each of six middle members is highlighted: previous counted subtotal plus1/16 for0.5s, then updated subtotal alone for0.3s; fixed16 denominator"},
+    {"start": 77.2, "end": 79.2, "action": "Only after all6 contributions, name P(n_L=2)=6/16 and hold without any extra contribution"},
+    {"start": 79.2, "end": 86.2, "action": "Retain all16 actual diagrams, five multiplicities, and probabilities classcount/16"}
+  ],
+  "entry": {"canvas": "#080D18 empty", "camera": {"mode":"2d","height":720,"target":[0,0,0]}, "predecessor": null},
+  "expected_exit": {"distinct_retained_assignments":16,"class_counts":[1,4,6,4,1],"probabilities":[0.0625,0.25,0.375,0.25,0.0625],"physical_time_claim":false}
+}

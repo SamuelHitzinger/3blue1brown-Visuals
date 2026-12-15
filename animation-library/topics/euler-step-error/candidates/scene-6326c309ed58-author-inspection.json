@@ -1,0 +1,645 @@
+{
+  "source_sha256": "6326c309ed588d0803f97f71addb487151609e9e3f736f9e9f6c3d69ab054dfc",
+  "author": "euler_step_author_v6",
+  "date": "2026-10-10",
+  "status": "author still inspection complete; material concerns reported; source unchanged; independent full verdict pending",
+  "modality": "All27 supplied native JPEG stills personally viewed. Bytes/dimensions/hashes, actual AX slider times, immutable links and working/immutable source hash independently verified. Stills are not playback.",
+  "manifestPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/captures.json",
+  "manifestSha256": "ac695abb06b895bfff09f5d15b2f4437e2845bef43adec8467ad27763ab181dd",
+  "images": [
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-0.jpg",
+      "sha256": "2e3c9d4766b1f61df71c5418f24b129bd3dd9a5368d9b5773e58d4bc9fe890a5",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-0.txt",
+      "axSha256": "ba2f6ab67a94ca98262cb1758ea90b4123f60c0b550ce3b28ae1f9eab304ca51",
+      "requestedTime": 0,
+      "actualAXTime": 0,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Empty dark stage; native controls/navigation visible."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-2.jpg",
+      "sha256": "370529cfca9216f0c516efa8e53dca27a0cd3941ea4053d244fb5443ea8774ba",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-2.txt",
+      "axSha256": "b0c486c39bc2937c68f868642826e22cd250a31da5653f43af57760905d2d227",
+      "requestedTime": 2,
+      "actualAXTime": 2,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "IVP and initial point established before operation."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-4.jpg",
+      "sha256": "0a2cccc668c9d3440989911e53e1c45e5d62fedafedd3a29efa41b93512d3d4e",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-4.txt",
+      "axSha256": "a16ec6d43870657049ba2c77a028ac80d8b60259fd6cfe0bce5f4622e42256f8",
+      "requestedTime": 4,
+      "actualAXTime": 4,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Horizontal target step grows from original anchor; choose h=.5 explicitly names target."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-7.jpg",
+      "sha256": "ac2b0e220b6e8da82fe0ea88b7c87d9153736d06c765a1440189a6112c6eca28",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-7.txt",
+      "axSha256": "4f3f5d5e79c2e6c08403f1f4881f9496cc9f1260e1a4a98bd7ce4bf7d25ac198",
+      "requestedTime": 7,
+      "actualAXTime": 7,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Rise under construction remains vertical at x=.5; .5×1 is the completed target rise."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-10.jpg",
+      "sha256": "db22aeed74405b4c58368d62803263e381a05ca6d071bafeced62eae2ebe47aa",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-10.txt",
+      "axSha256": "72267b1ce05abf1fa238497a4d6b186ccc3f226e153f5c8a2760dcdf35a9ab86",
+      "requestedTime": 10,
+      "actualAXTime": 10,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Complete run/rise/diagonal, endpoint1.5, numeric arithmetic and generic recurrence are readable."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-13.jpg",
+      "sha256": "6b28fa7b97646da4b6e5ae80d468372d7af4756def675328c226d7c20f4d4d4a",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-13.txt",
+      "axSha256": "957e04033343d5b170349c5831f55f656073e0126cf63dde8e2d738511fcb985",
+      "requestedTime": 13,
+      "actualAXTime": 13,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "First short step grows from same anchor. Old orange target and rule fade while new teal h=.25 appears; no glyph contact in this still."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-16.jpg",
+      "sha256": "2d850aca9f857d44e69f9f931463e280db71d77448c5f07722e05ee6f79360b7",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-16.txt",
+      "axSha256": "012cd2fb073450e32a0003d1de847bae080ac6ac2aec953e1faee3e47dded69c",
+      "requestedTime": 16,
+      "actualAXTime": 16,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "First approximate point y1=1.25 has a leader; f(.25,1.25)=1.25 explicitly recalculates its slope."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-19p5.jpg",
+      "sha256": "c4ccb82685d95a1ba65939561b41a8aabc3e55a5c9a4b6712840d735345cafeb",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-19p5.txt",
+      "axSha256": "5f45ddcd30d0cdcd10a79c5609ed52f11b9bda0c57571e6df08c21f0396a3d20",
+      "requestedTime": 19.5,
+      "actualAXTime": 19.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Second short segment is steeper; moving run/rise meet its dot. Rise formulas are separated vertically here."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-27.jpg",
+      "sha256": "f9e11842d1fe87986df6a9ba88ce94bf0939ace5f0b4a6021d0cdf9d4ce91465",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-27.txt",
+      "axSha256": "f336f528d50f4a449ac5e7fc8678f5db1644a79380237463b82abe035486d46b",
+      "requestedTime": 27,
+      "actualAXTime": 27,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Same-x coarse/fine/exact endpoints and fine-to-exact bracket are readable; exact curve stays above approximate midpoint."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-30p75.jpg",
+      "sha256": "fe044fab81cc059e82841b594820c3cd10f6c9b38c441eccae25968e37a09617",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-30p75.txt",
+      "axSha256": "352a6e8c972f9efb9f0f4ba97bc9257adad79648eb43d1fc6f2e33d66a700761",
+      "requestedTime": 30.75,
+      "actualAXTime": 30.75,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Reframe interior preserves the initial anchor and each point/path correspondence. Old endpoint captions are absent. Tick labels travel coherently."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-35p5.jpg",
+      "sha256": "56bd9cd32165ba0583b84c6b233f046ca72fe03bc79448879a167f7a3000e6ed",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-35p5.txt",
+      "axSha256": "619b7e358e35605b2af2bdb53ce5209264e33c45637779537a585809e9cacc73",
+      "requestedTime": 35.5,
+      "actualAXTime": 35.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Coarse second step leaves(.5,1.5) with slope1.5, finite run/rise joined. Repaired slope label clears original blue curve."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-41.jpg",
+      "sha256": "a5f0c99a22ee0b224f53c6e2318c2835962efa8393d51d606da587be6ceae41b",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-41.txt",
+      "axSha256": "8a05a2efa1b74440c73eafe2cfe303e31fdf6eb6e41272000a9cd930d8700b46",
+      "requestedTime": 41,
+      "actualAXTime": 41,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Fine third step uses1.5625; target rise separated from its current triangle. Original exact curve and coarse endpoint persist."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-43.jpg",
+      "sha256": "8d9d3a10c4a72e9cf2a59ea95b236a675ce78e84309cb56a191f63654184063d",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-43.txt",
+      "axSha256": "5ee75dc20f38690505ef0a5d0a8390ef50baecba60900ad3331610f50e715fa6",
+      "requestedTime": 43,
+      "actualAXTime": 43,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "New y3=1.953125 and next slope are readable, but the y3 leader crosses the blue original-exact curve before reaching its teal dot: material competing-referent issue A02."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-45p5.jpg",
+      "sha256": "807dbedc9a36178b88dff5a65ca52cc3754b8f214cdee74cf21c8414677d1946",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-45p5.txt",
+      "axSha256": "7141107a312bf58b6050dfc0228a0f0ff5413a509b799cd410176f8a76db8c5c",
+      "requestedTime": 45.5,
+      "actualAXTime": 45.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Third/fourth rise formulas are both half-opaque and stacked with only2.112px glyph-box gap; their ownership is ambiguous as a group despite no overlap: material issue A01. y3 leader crossing remains."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-48.jpg",
+      "sha256": "8bb33fa8a6f4001489cad77db28df10d63cf7893c49c7e60475cfb044bdeb9dd",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-48.txt",
+      "axSha256": "c893d57a4add66d5c4e176ebdb7052e5f969f7588ebfd50779ce4329de5063ce",
+      "requestedTime": 48,
+      "actualAXTime": 48,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "All endpoints share x=1. Separate leader lanes identify e, y4=2.44140625 and2.25."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-52.jpg",
+      "sha256": "410a3a97ffd47b57a32021004c283e19253c8888e11627a0e1ad169c20a2ee78",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-52.txt",
+      "axSha256": "22e102d4d8c73a4a8bd883d9ca0dd23b721880c465d15328dadb54cb23678c2d",
+      "requestedTime": 52,
+      "actualAXTime": 52,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Accumulated error e-y4≈.2769 is tied to exact/fine bracket. y4 explicitly names teal endpoint. No clipping or endpoint-group ambiguity observed."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-55.jpg",
+      "sha256": "7cf77941b026c4eb96f875a90accaa526ee6843d75c5899d304526661f859299",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-55.txt",
+      "axSha256": "3b28cffb4601c5fb5d367d83174bd0cd9b67b47688cc101cf166038997a5c79c",
+      "requestedTime": 55,
+      "actualAXTime": 55,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Restart formula z(x)=1.5 exp(x-.5) and z(.5)=1.5 distinguish the local IVP. Fine endpoint/value hidden. Restart-anchor leader crosses original blue curve: material issue A02."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-57p5.jpg",
+      "sha256": "989046acd41c9a9cf6dc93c3614e4d8ff239480270b31e215eeeeaf21d776fee",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-57p5.txt",
+      "axSha256": "2afdbada3d05c3553138320a4185ffd6d4b6345cbc4184d3f8271bb2dd8a2bd4",
+      "requestedTime": 57.5,
+      "actualAXTime": 57.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Violet restarted exact curve grows from the selected approximate orange anchor, below original blue curve. The leader-crossing issue remains."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-61.jpg",
+      "sha256": "a7e6056625ab0c596ebba6b2c0faea2496e208993a2c84147f40f4ca8b5a28bd",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-61.txt",
+      "axSha256": "087f9a41ffccb7381bc4dca645758dabe5cd6b44a3e74d5fd359c94862e97601",
+      "requestedTime": 61,
+      "actualAXTime": 61,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Local bracket spans violet restart endpoint2.4731 to orange2.25; delta≈.2231 is distinct from original exact e. Fine endpoint/value absent, preventing7.6px point competition. Restart-anchor leader crossing remains."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-64.jpg",
+      "sha256": "9da75b305a8603911af803dc6a0d3ab09bf4ee116f4c30804d2922e4ed1e6157",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-64.txt",
+      "axSha256": "69a06e72b0ec09a8ba513770c2b5fea97d8ed9c686ef5ac3ea918839e4f70cf0",
+      "requestedTime": 64,
+      "actualAXTime": 64,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Local annotation/leader has cleared before taller original-to-coarse accumulated bracket enters. Formula e-2.25≈.4683 is readable."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-67.jpg",
+      "sha256": "1f1401cf6e88f14a65aa15f8653b3a3012e7db2d2229e265ec7e7c8a6c8d346f",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-67.txt",
+      "axSha256": "4970d48cf0be8ee8ad23daabab2fc5cc429b130642e3334b141f5c47deea65f4",
+      "requestedTime": 67,
+      "actualAXTime": 67,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Settled accumulated coarse error uses original blue exact endpoint, not dim violet endpoint. Original IVP restored."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-71.jpg",
+      "sha256": "f1166f4081a4ebbde740e21e47d7b12f9bcfa7279d49f6bfae9514649149a277",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-71.txt",
+      "axSha256": "8f71dcb8c9219cdb7d0c6db5b4e5194e3d1a041e80e84c9f657c0c1007ee9166",
+      "requestedTime": 71,
+      "actualAXTime": 71,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Fine path and y4 endpoint are returning, with fine accumulated bracket. Coarse2.25 remains visible."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-74.jpg",
+      "sha256": "7055832a24867a141305bca98efb2def6a209fb3b6136849a605ebb18d367e19",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-74.txt",
+      "axSha256": "c07d2b91e75c9c437a806907c389730b8ebb510496798f2f782788e546370bcc",
+      "requestedTime": 74,
+      "actualAXTime": 74,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Settled final comparison preserves original point, coarse and fine paths, shared x1 endpoints and accumulated fine error."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-76.jpg",
+      "sha256": "67d0f048203b5d044e5dc77daaa540e9989b76cf02ba704932f998d8492c4508",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/canonical-76.txt",
+      "axSha256": "7d65d576847a6fb50c9597512dcb12a50f54a9f0bea0eb567a553202e16a3b6d",
+      "requestedTime": 76,
+      "actualAXTime": 76,
+      "viewport": [
+        1280,
+        720
+      ],
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Final state matches74; controls do not obscure mathematical content."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/tall-52.jpg",
+      "sha256": "fbb2a869809c8b983fd2be4b5eb0d7cc1b3c0af25d553b56049a9ff3aa7d8576",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/tall-52.txt",
+      "axSha256": "4be80ab0ca39b5a00765eda2056de873d9fd18f3e67be6dd125a3fa2c65fbd5d",
+      "requestedTime": 52,
+      "actualAXTime": 52,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Accumulated error e-y4≈.2769 is tied to exact/fine bracket. y4 explicitly names teal endpoint. No clipping or endpoint-group ambiguity observed. Tall1530×1039 fit preserves geometry/text together with letterboxing; no clipping or control obstruction."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/tall-61.jpg",
+      "sha256": "c908b1a3cebd396580f70ea7163ccaacaeb44dc3203d683fc18cbba3048d70ff",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/tall-61.txt",
+      "axSha256": "773f078d9e4a7af811120493af0331b958c3afaf0929a190ccac095b673e0c8d",
+      "requestedTime": 61,
+      "actualAXTime": 61,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Local bracket spans violet restart endpoint2.4731 to orange2.25; delta≈.2231 is distinct from original exact e. Fine endpoint/value absent, preventing7.6px point competition. Restart-anchor leader crossing remains. Tall1530×1039 fit preserves geometry/text together with letterboxing; no clipping or control obstruction."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/tall-76.jpg",
+      "sha256": "a6c7f1575b213ea337f14cbb01f11792ccda1b6fbe2c634aaff79336d77753f9",
+      "axPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/euler-step-error/scene-6326c309ed58/tall-76.txt",
+      "axSha256": "fb8a49aadd6b504aa1a1c29cd5960c861eb0025804dc4154ee7491bf5cf79965",
+      "requestedTime": 76,
+      "actualAXTime": 76,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "immutableSource": "http://127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js",
+      "personallyViewed": true,
+      "imageTool": "tools.view_image via functions.exec",
+      "findings": "Final state matches74; controls do not obscure mathematical content. Tall1530×1039 fit preserves geometry/text together with letterboxing; no clipping or control obstruction."
+    }
+  ],
+  "materialIssues": [
+    {
+      "id": "A01",
+      "severity": "material readability/meaning concern",
+      "times": [
+        45.5
+      ],
+      "objects": [
+        "third-rise-text",
+        "fourth-rise-text"
+      ],
+      "finding": "Outgoing0.25×1.5625 and incoming0.25×1.953125 stack in the same right-hand caption region at50% opacity with2.112px vertical occupied-bound clearance. They read as a combined ambiguous group rather than clearly distinct rises. No glyph overlap is required for this defect.",
+      "provenance": "Author first observed current-source native still before receiving parent verdict.",
+      "proposedCorrection": "Separate their local placements or clear the old rise operand before the next rises; preserve a complete settled expression and avoid old/new overlap/group ambiguity. Recheck44–47s."
+    },
+    {
+      "id": "A02",
+      "severity": "material competing-referent concern",
+      "times": [
+        43,
+        45.5,
+        55,
+        57.5,
+        61
+      ],
+      "objects": [
+        "third-point-leader",
+        "restart-anchor-leader"
+      ],
+      "finding": "Both leaders reach the intended approximate point but cross the original blue exact curve en route, introducing a competing assignment. This is especially undesirable when distinguishing original versus restarted exact solutions.",
+      "nativeIntersections": [
+        {
+          "time": 43,
+          "leader": "third-point-leader",
+          "competingCurve": "exact-rest",
+          "crossingPixel": [
+            624.3580991246922,
+            313.72470604352037
+          ]
+        },
+        {
+          "time": 61,
+          "leader": "restart-anchor-leader",
+          "competingCurve": "exact-half",
+          "crossingPixel": [
+            491.39181521020004,
+            409.82573299780734
+          ]
+        }
+      ],
+      "provenance": "Author first observed current-source stills; native intersection calculation confirms routes afterward; no parent cue.",
+      "proposedCorrection": "Reroute each leader through clear space or relocate local labels to approach their approximate anchors without crossing the exact reference. Recheck42–47s and54–63s."
+    }
+  ],
+  "observations": [
+    "Subject endpoint values and local/global quantities in all inspected settled images agree with the independent derivation.",
+    "Original and restarted curves have distinct formulas/initial conditions; the route concerns above are perceptual ownership, not numerical errors.",
+    "Endpoint value lanes and bracket groupings at52/61/67/74/76 are readable.",
+    "Reference comparison: continuous mathematical world, preserved origins, purposeful component construction and stable colors; no detached recap card. This is not a style acceptance score."
+  ],
+  "uncoveredIntervals": [
+    "All continuous playback and times between supplied still samples are unobserved by author.",
+    "Tall aspect inspected only at52,61,76; no tall reframe or construction interior.",
+    "No author-operated play/pause, backward/forward seeking or fullscreen API test."
+  ],
+  "priorDefect": "Native preflight independently found coarse-second-slope versus exact-rest glyph intersection. Archived c30382be source/report precede repair. Current35.5 image shows repaired clearance.",
+  "sourceEditedAfterInspection": false
+}

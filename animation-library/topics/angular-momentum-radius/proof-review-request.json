@@ -1,0 +1,127 @@
+{
+  "source": "proof.js",
+  "source_sha256": "60cb8edf5b5536d746076285c550706bdfc60b977be639b77c469740bdf2284c",
+  "duration": 7.7999999999999865,
+  "status": "awaiting live review",
+  "setup": [
+    1
+  ],
+  "hardestInterior": [
+    2.5,
+    3.2,
+    4.2
+  ],
+  "result": [
+    5.2,
+    7.8
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "controls": {
+    "navigation": [
+      0,
+      44
+    ],
+    "transport": [
+      640,
+      720
+    ]
+  },
+  "closestGlyphStrokeApproaches": [
+    {
+      "label": "momentum-name",
+      "object": "initial-radius",
+      "clearancePixels": 18.833398718907223,
+      "time": 2.7416666666666667
+    },
+    {
+      "label": "radius-name",
+      "object": "radius-vector",
+      "clearancePixels": 18.955258416156024,
+      "time": 3.975
+    },
+    {
+      "label": "radius-name",
+      "object": "opposite-guides",
+      "clearancePixels": 19.455592503532966,
+      "time": 3.966666666666667
+    },
+    {
+      "label": "momentum-name",
+      "object": "tangent-momentum-head",
+      "clearancePixels": 20.98642467611163,
+      "time": 4.158333333333333
+    },
+    {
+      "label": "initial-radius-name",
+      "object": "product-opposite-r",
+      "clearancePixels": 25.696554654203712,
+      "time": 5.2
+    },
+    {
+      "label": "frozen-cue",
+      "object": "opposite-guides",
+      "clearancePixels": 27.103947352856835,
+      "time": 5.2
+    },
+    {
+      "label": "momentum-name",
+      "object": "tangent-momentum",
+      "clearancePixels": 27.28642467611163,
+      "time": 4.158333333333333
+    },
+    {
+      "label": "frozen-cue",
+      "object": "initial-radius",
+      "clearancePixels": 27.391999999999985,
+      "time": 0.2
+    },
+    {
+      "label": "momentum-name",
+      "object": "product-opposite-r",
+      "clearancePixels": 28.08641877245484,
+      "time": 4.158333333333333
+    },
+    {
+      "label": "initial-radius-name",
+      "object": "mass-B",
+      "clearancePixels": 28.5551278683808,
+      "time": 0.175
+    },
+    {
+      "label": "initial-radius-name",
+      "object": "product-opposite-p",
+      "clearancePixels": 28.65989643924201,
+      "time": 5.166666666666667
+    },
+    {
+      "label": "initial-radius-name",
+      "object": "opposite-guides",
+      "clearancePixels": 30.820408118638916,
+      "time": 1.75
+    }
+  ],
+  "visibleRelations": [
+    "Actual radius arrow axis-to-mass-A incidence",
+    "Actual tangential momentum roots at A and is perpendicular to radius",
+    "Product polygon adjacent sides equal the two actual vectors",
+    "Two masses remain opposite with identical contraction",
+    "Equal physical-time bearing marks project actual integrated phase onto persistent initial-radius circle",
+    "Frozen cue distinguishes reading holds from four seconds of physical contraction"
+  ],
+  "request": "Central native browser JPG capture only, actual file format check. Author must view every supplied current-source image before independent four-gate review; no full expansion yet.",
+  "topic": "angular-momentum-radius",
+  "candidate": "proof",
+  "skillVersion": "v5",
+  "sourceSha256": "60cb8edf5b5536d746076285c550706bdfc60b977be639b77c469740bdf2284c",
+  "url": "http://127.0.0.1:5175/?topic=angular-momentum-radius&mode=proof",
+  "independentReviewer": "/root"
+}

@@ -1,0 +1,71 @@
+{
+  "source_sha256": "bc2497f842ad4b82aaaec06094eca81606066ab8008e6f5760a85e1e8509a285",
+  "author_actually_viewed": true,
+  "inspection_tool": "tools.view_image",
+  "modality": "native player screenshots after direct URL seek; no playback inspected",
+  "images": [
+    {
+      "time": 0,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-bc2497f842ad/t0.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 4,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-bc2497f842ad/t4.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 4.4,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-bc2497f842ad/t4.40-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 5.2,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-bc2497f842ad/t5.20-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 6.4,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-bc2497f842ad/t6.40-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 6.4,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/proof-bc2497f842ad/t6.40-1530x1039.jpg",
+      "viewport": [
+        1530,
+        1039
+      ]
+    }
+  ],
+  "findings": [
+    "Bound substrate/product labels now visibly clear of lower pocket lip.",
+    "Mid-binding label clear at4.0; rightmost setup/release text remains inside stage.",
+    "Orange I and teal S/P identities clear; no simultaneous occupancy in inspected states.",
+    "Classical same-site, selected-events/time and symbolic-shape caveats legible.",
+    "Controls clear at canonical stage and fitted tall viewport."
+  ],
+  "unresolved_material_still_issues": [],
+  "status": "ready for independent live gate",
+  "limits": [
+    "No continuous playback inspected.",
+    "No browser fullscreen behavior inspected.",
+    "No independent style verdict or full-expansion acceptance claimed.",
+    "Earlier revision departure images are retained in r0 receipt, not counted as this source inspection."
+  ]
+}

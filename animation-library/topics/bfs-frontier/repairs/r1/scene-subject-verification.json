@@ -1,0 +1,5488 @@
+{
+  "source_sha256": "aa8f99c09f744c5a9226ba76fbc828787299c2ac83b9eac64c8a221cdf95e8ac",
+  "duration": 78,
+  "sampleCount": 2414,
+  "engine": "unchanged native animlib compiler/evaluator/finite geometry/MathJax glyph outlines",
+  "independentSubjectOracle": {
+    "walkSets": [
+      [
+        "S"
+      ],
+      [
+        "a",
+        "b"
+      ],
+      [
+        "S",
+        "c",
+        "t"
+      ],
+      [
+        "a",
+        "b",
+        "d"
+      ],
+      [
+        "S",
+        "c",
+        "t"
+      ],
+      [
+        "a",
+        "b",
+        "d"
+      ],
+      [
+        "S",
+        "c",
+        "t"
+      ]
+    ],
+    "distances": {
+      "S": 0,
+      "a": 1,
+      "b": 1,
+      "c": 2,
+      "t": 2,
+      "d": 3
+    },
+    "allowedParents": {
+      "a": [
+        "S"
+      ],
+      "b": [
+        "S"
+      ],
+      "c": [
+        "a",
+        "b"
+      ],
+      "d": [
+        "c",
+        "t"
+      ],
+      "t": [
+        "b"
+      ]
+    }
+  },
+  "actualExecutedScans": [
+    {
+      "id": "offer-S-a",
+      "start": 10,
+      "end": 11.4,
+      "u": "S",
+      "v": "a"
+    },
+    {
+      "id": "offer-S-b",
+      "start": 12.4,
+      "end": 13.8,
+      "u": "S",
+      "v": "b"
+    },
+    {
+      "id": "offer-a-S",
+      "start": 22,
+      "end": 23,
+      "u": "a",
+      "v": "S"
+    },
+    {
+      "id": "offer-a-c",
+      "start": 24,
+      "end": 26,
+      "u": "a",
+      "v": "c"
+    },
+    {
+      "id": "offer-b-S",
+      "start": 29,
+      "end": 30,
+      "u": "b",
+      "v": "S"
+    },
+    {
+      "id": "offer-b-c",
+      "start": 31,
+      "end": 33,
+      "u": "b",
+      "v": "c"
+    },
+    {
+      "id": "offer-b-t",
+      "start": 37,
+      "end": 39,
+      "u": "b",
+      "v": "t"
+    },
+    {
+      "id": "offer-c-d",
+      "start": 45,
+      "end": 47,
+      "u": "c",
+      "v": "d"
+    },
+    {
+      "id": "offer-t-d",
+      "start": 48,
+      "end": 50,
+      "u": "t",
+      "v": "d"
+    }
+  ],
+  "exhaustion": {
+    "at18": "All S adjacency entries actually scanned; t absent in length0/1 walk sets and not seen.",
+    "at43": "All S,a,b adjacency entries actually scanned; d absent in length0/1/2 walk sets and not seen. Minimum distance of any remaining unseen vertex is3."
+  },
+  "actualParents": {
+    "a": "S",
+    "b": "S",
+    "c": "a",
+    "t": "b",
+    "d": "c"
+  },
+  "backwardRoute": [
+    "t",
+    "b",
+    "S"
+  ],
+  "displayedPathSemantics": "Parsed both compiled path expressions, checked each adjacent pair against original graph and asserted displayed edge count equals path vertex count minus1.",
+  "criticalCompiledText": {
+    "edge-count-model": "\\text{count edges, not drawn length}",
+    "short-edge-one": "1",
+    "long-edge-one": "1",
+    "layer-0": "0\\ \\text{edges}",
+    "seen-name": "\\text{seen}",
+    "frontier-name": "\\text{frontier}",
+    "unseen-name": "\\text{gray: unseen}",
+    "parent-a-text": "\\operatorname{parent}(a)=S",
+    "root-exhausted": "\\text{all neighbors checked}",
+    "layer-1": "1\\ \\text{edge}",
+    "one-edge-complete": "\\text{every 1-edge endpoint}",
+    "t-lower-bound": "\\text{at least }2\\ \\text{edges}",
+    "parent-c-text": "\\operatorname{parent}(c)=a",
+    "layer-2": "2\\ \\text{edges}",
+    "reject-c-text": "\\text{seen: keep parent}",
+    "parent-t-text": "\\operatorname{parent}(t)=b",
+    "one-frontier-exhausted": "\\text{all 1-edge vertices expanded}",
+    "d-lower-bound": "\\text{at least }3\\ \\text{edges}",
+    "layer-3": "3\\ \\text{edges}",
+    "parent-d-text": "\\operatorname{parent}(d)=c",
+    "route-result": "S\\to b\\to t:\\quad 2\\ \\text{edges}",
+    "alternate-result": "S\\to a\\to c\\to d\\to t:\\quad 4\\ \\text{edges}",
+    "fewest-edges": "\\text{fewest edges}"
+  },
+  "annotationOwnership": [
+    "Seen/frontier/unseen roles introduced locally before discovery layer labels",
+    "Initial both1 marks denote one edge despite unequal finite geometric lengths",
+    "Root exhaustion and every-one-edge-endpoint note precede t discovery",
+    "c parent equation co-visible with orange duplicate note; both identify c and original parent",
+    "Duplicate c annotation and full leader removed before b-t operation",
+    "Lower-bound label removed when settled exact discovery/parent label appears",
+    "Saved-parent equations remain immutable during teal recovery and orange alternative",
+    "No LaTeX morph objects or overlapping internal old/new glyph layers"
+  ],
+  "closestGlyphApproach": {
+    "time": 39,
+    "a": "unweighted",
+    "b": "one-frontier-exhausted",
+    "distance": 0.12950000000000017,
+    "pixels": 11.655000000000015
+  },
+  "closestGlyphStrokeApproach": {
+    "time": 0.26666666666666666,
+    "label": "vertex-S",
+    "stroke": "node-S",
+    "distance": 0.048928894042968754,
+    "pixels": 4.403600463867188
+  },
+  "collisions": [],
+  "inspectedNativeStates": [
+    {
+      "time": 0.3,
+      "seen": [],
+      "parents": {},
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 3,
+      "seen": [],
+      "parents": {},
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "edge-count-model",
+          "tex": "\\text{count edges, not drawn length}",
+          "bounds": [
+            -2.4330499999999997,
+            2.915,
+            1.43905,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "short-edge-one",
+          "tex": "1",
+          "bounds": [
+            -0.64676,
+            1.89676,
+            -0.5504399999999999,
+            2.08324
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "long-edge-one",
+          "tex": "1",
+          "bounds": [
+            -0.19676,
+            -0.14324000000000003,
+            -0.10044,
+            0.043240000000000015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 8,
+      "seen": [
+        "S"
+      ],
+      "parents": {},
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "seen-name",
+          "tex": "\\text{seen}",
+          "bounds": [
+            -6.31036,
+            0.36033,
+            -5.8447000000000005,
+            0.47967
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "frontier-name",
+          "tex": "\\text{frontier}",
+          "bounds": [
+            -5.432675,
+            -1.44666,
+            -4.567865,
+            -1.2533400000000001
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unseen-name",
+          "tex": "\\text{gray: unseen}",
+          "bounds": [
+            3.6791000000000005,
+            1.071035,
+            5.12495,
+            1.2489649999999999
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 11,
+      "seen": [
+        "S"
+      ],
+      "parents": {},
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 12,
+      "seen": [
+        "S",
+        "a"
+      ],
+      "parents": {
+        "a": "S"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-a-text",
+          "tex": "\\operatorname{parent}(a)=S",
+          "bounds": [
+            -3.151564,
+            2.1599999999999997,
+            -1.4428359999999998,
+            2.44
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 14,
+      "seen": [
+        "S",
+        "a",
+        "b"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-a-text",
+          "tex": "\\operatorname{parent}(a)=S",
+          "bounds": [
+            -3.151564,
+            2.1599999999999997,
+            -1.4428359999999998,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "root-exhausted",
+          "tex": "\\text{all neighbors checked}",
+          "bounds": [
+            -5.885,
+            -1.5625,
+            -3.61175,
+            -1.3375
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-unseen",
+          "tex": "\\text{not reached}",
+          "bounds": [
+            0.4275650000000001,
+            -2.215175,
+            1.7735150000000002,
+            -2.0248250000000003
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 16,
+      "seen": [
+        "S",
+        "a",
+        "b"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "root-exhausted",
+          "tex": "\\text{all neighbors checked}",
+          "bounds": [
+            -5.885,
+            -1.5625,
+            -3.61175,
+            -1.3375
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-unseen",
+          "tex": "\\text{not reached}",
+          "bounds": [
+            0.4275650000000001,
+            -2.215175,
+            1.7735150000000002,
+            -2.0248250000000003
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "frontier-1-name",
+          "tex": "\\text{next frontier}",
+          "bounds": [
+            -3.0254899999999996,
+            2.20334,
+            -1.5753199999999996,
+            2.39666
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "one-edge-complete",
+          "tex": "\\text{every 1-edge endpoint}",
+          "bounds": [
+            -3.4739999999999998,
+            -2.2624999999999997,
+            -1.1329999999999998,
+            -2.0375
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 20,
+      "seen": [
+        "S",
+        "a",
+        "b"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "root-exhausted",
+          "tex": "\\text{all neighbors checked}",
+          "bounds": [
+            -5.885,
+            -1.5625,
+            -3.61175,
+            -1.3375
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-unseen",
+          "tex": "\\text{not reached}",
+          "bounds": [
+            0.4275650000000001,
+            -2.215175,
+            1.7735150000000002,
+            -2.0248250000000003
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "frontier-1-name",
+          "tex": "\\text{next frontier}",
+          "bounds": [
+            -3.0254899999999996,
+            2.20334,
+            -1.5753199999999996,
+            2.39666
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "one-edge-complete",
+          "tex": "\\text{every 1-edge endpoint}",
+          "bounds": [
+            -3.4739999999999998,
+            -2.2624999999999997,
+            -1.1329999999999998,
+            -2.0375
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-lower-bound",
+          "tex": "\\text{at least }2\\ \\text{edges}",
+          "bounds": [
+            0.20204,
+            -2.9259999999999997,
+            1.9976800000000001,
+            -2.674
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 22.5,
+      "seen": [
+        "S",
+        "a",
+        "b"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-unseen",
+          "tex": "\\text{not reached}",
+          "bounds": [
+            0.4275650000000001,
+            -2.215175,
+            1.7735150000000002,
+            -2.0248250000000003
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "one-edge-complete",
+          "tex": "\\text{every 1-edge endpoint}",
+          "bounds": [
+            -3.4739999999999998,
+            -2.2624999999999997,
+            -1.1329999999999998,
+            -2.0375
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-lower-bound",
+          "tex": "\\text{at least }2\\ \\text{edges}",
+          "bounds": [
+            0.20204,
+            -2.9259999999999997,
+            1.9976800000000001,
+            -2.674
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 25,
+      "seen": [
+        "S",
+        "a",
+        "b"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-unseen",
+          "tex": "\\text{not reached}",
+          "bounds": [
+            0.4275650000000001,
+            -2.215175,
+            1.7735150000000002,
+            -2.0248250000000003
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "one-edge-complete",
+          "tex": "\\text{every 1-edge endpoint}",
+          "bounds": [
+            -3.4739999999999998,
+            -2.2624999999999997,
+            -1.1329999999999998,
+            -2.0375
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-lower-bound",
+          "tex": "\\text{at least }2\\ \\text{edges}",
+          "bounds": [
+            0.20204,
+            -2.9259999999999997,
+            1.9976800000000001,
+            -2.674
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 27,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-unseen",
+          "tex": "\\text{not reached}",
+          "bounds": [
+            0.4275650000000001,
+            -2.215175,
+            1.7735150000000002,
+            -2.0248250000000003
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "one-edge-complete",
+          "tex": "\\text{every 1-edge endpoint}",
+          "bounds": [
+            -3.4739999999999998,
+            -2.2624999999999997,
+            -1.1329999999999998,
+            -2.0375
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-lower-bound",
+          "tex": "\\text{at least }2\\ \\text{edges}",
+          "bounds": [
+            0.20204,
+            -2.9259999999999997,
+            1.9976800000000001,
+            -2.674
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-2",
+          "tex": "2\\ \\text{edges}",
+          "bounds": [
+            0.6518000000000002,
+            2.915,
+            1.5527,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 30.5,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-unseen",
+          "tex": "\\text{not reached}",
+          "bounds": [
+            0.4275650000000001,
+            -2.215175,
+            1.7735150000000002,
+            -2.0248250000000003
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "one-edge-complete",
+          "tex": "\\text{every 1-edge endpoint}",
+          "bounds": [
+            -3.4739999999999998,
+            -2.2624999999999997,
+            -1.1329999999999998,
+            -2.0375
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-lower-bound",
+          "tex": "\\text{at least }2\\ \\text{edges}",
+          "bounds": [
+            0.20204,
+            -2.9259999999999997,
+            1.9976800000000001,
+            -2.674
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-2",
+          "tex": "2\\ \\text{edges}",
+          "bounds": [
+            0.6518000000000002,
+            2.915,
+            1.5527,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "old-S-label-b",
+          "tex": "\\text{seen}",
+          "bounds": [
+            -6.31036,
+            0.36033,
+            -5.8447000000000005,
+            0.47967
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 32,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-unseen",
+          "tex": "\\text{not reached}",
+          "bounds": [
+            0.4275650000000001,
+            -2.215175,
+            1.7735150000000002,
+            -2.0248250000000003
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "one-edge-complete",
+          "tex": "\\text{every 1-edge endpoint}",
+          "bounds": [
+            -3.4739999999999998,
+            -2.2624999999999997,
+            -1.1329999999999998,
+            -2.0375
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-lower-bound",
+          "tex": "\\text{at least }2\\ \\text{edges}",
+          "bounds": [
+            0.20204,
+            -2.9259999999999997,
+            1.9976800000000001,
+            -2.674
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-2",
+          "tex": "2\\ \\text{edges}",
+          "bounds": [
+            0.6518000000000002,
+            2.915,
+            1.5527,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 35,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-unseen",
+          "tex": "\\text{not reached}",
+          "bounds": [
+            0.4275650000000001,
+            -2.215175,
+            1.7735150000000002,
+            -2.0248250000000003
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "one-edge-complete",
+          "tex": "\\text{every 1-edge endpoint}",
+          "bounds": [
+            -3.4739999999999998,
+            -2.2624999999999997,
+            -1.1329999999999998,
+            -2.0375
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-lower-bound",
+          "tex": "\\text{at least }2\\ \\text{edges}",
+          "bounds": [
+            0.20204,
+            -2.9259999999999997,
+            1.9976800000000001,
+            -2.674
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-2",
+          "tex": "2\\ \\text{edges}",
+          "bounds": [
+            0.6518000000000002,
+            2.915,
+            1.5527,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "reject-c-text",
+          "tex": "\\text{seen: keep parent}",
+          "bounds": [
+            3.16974,
+            2.02568,
+            5.22382,
+            2.27432
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 37,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-unseen",
+          "tex": "\\text{not reached}",
+          "bounds": [
+            0.4275650000000001,
+            -2.215175,
+            1.7735150000000002,
+            -2.0248250000000003
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "one-edge-complete",
+          "tex": "\\text{every 1-edge endpoint}",
+          "bounds": [
+            -3.4739999999999998,
+            -2.2624999999999997,
+            -1.1329999999999998,
+            -2.0375
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-lower-bound",
+          "tex": "\\text{at least }2\\ \\text{edges}",
+          "bounds": [
+            0.20204,
+            -2.9259999999999997,
+            1.9976800000000001,
+            -2.674
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-2",
+          "tex": "2\\ \\text{edges}",
+          "bounds": [
+            0.6518000000000002,
+            2.915,
+            1.5527,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 38,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-unseen",
+          "tex": "\\text{not reached}",
+          "bounds": [
+            0.4275650000000001,
+            -2.215175,
+            1.7735150000000002,
+            -2.0248250000000003
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "one-edge-complete",
+          "tex": "\\text{every 1-edge endpoint}",
+          "bounds": [
+            -3.4739999999999998,
+            -2.2624999999999997,
+            -1.1329999999999998,
+            -2.0375
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "t-lower-bound",
+          "tex": "\\text{at least }2\\ \\text{edges}",
+          "bounds": [
+            0.20204,
+            -2.9259999999999997,
+            1.9976800000000001,
+            -2.674
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-2",
+          "tex": "2\\ \\text{edges}",
+          "bounds": [
+            0.6518000000000002,
+            2.915,
+            1.5527,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 40,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-2",
+          "tex": "2\\ \\text{edges}",
+          "bounds": [
+            0.6518000000000002,
+            2.915,
+            1.5527,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "one-frontier-exhausted",
+          "tex": "\\text{all 1-edge vertices expanded}",
+          "bounds": [
+            -3.796,
+            -2.2624999999999997,
+            -0.8007499999999999,
+            -2.0375
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 44,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-2",
+          "tex": "2\\ \\text{edges}",
+          "bounds": [
+            0.6518000000000002,
+            2.915,
+            1.5527,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "d-unseen",
+          "tex": "\\text{still unseen}",
+          "bounds": [
+            3.7586150000000003,
+            0.954825,
+            5.046515,
+            1.145175
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "d-lower-bound",
+          "tex": "\\text{at least }3\\ \\text{edges}",
+          "bounds": [
+            3.50204,
+            -0.876,
+            5.297680000000001,
+            -0.624
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 46,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-2",
+          "tex": "2\\ \\text{edges}",
+          "bounds": [
+            0.6518000000000002,
+            2.915,
+            1.5527,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "d-unseen",
+          "tex": "\\text{still unseen}",
+          "bounds": [
+            3.7586150000000003,
+            0.954825,
+            5.046515,
+            1.145175
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "d-lower-bound",
+          "tex": "\\text{at least }3\\ \\text{edges}",
+          "bounds": [
+            3.50204,
+            -0.876,
+            5.297680000000001,
+            -0.624
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 47.5,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "d",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b",
+        "d": "c"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-2",
+          "tex": "2\\ \\text{edges}",
+          "bounds": [
+            0.6518000000000002,
+            2.915,
+            1.5527,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-3",
+          "tex": "3\\ \\text{edges}",
+          "bounds": [
+            3.9494000000000002,
+            0.915,
+            4.8527000000000005,
+            1.185
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-d-text",
+          "tex": "\\operatorname{parent}(d)=c",
+          "bounds": [
+            3.5793760000000003,
+            -0.89,
+            5.225104,
+            -0.61
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 49,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "d",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b",
+        "d": "c"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-2",
+          "tex": "2\\ \\text{edges}",
+          "bounds": [
+            0.6518000000000002,
+            2.915,
+            1.5527,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-3",
+          "tex": "3\\ \\text{edges}",
+          "bounds": [
+            3.9494000000000002,
+            0.915,
+            4.8527000000000005,
+            1.185
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-d-text",
+          "tex": "\\operatorname{parent}(d)=c",
+          "bounds": [
+            3.5793760000000003,
+            -0.89,
+            5.225104,
+            -0.61
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 50.5,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "d",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b",
+        "d": "c"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-2",
+          "tex": "2\\ \\text{edges}",
+          "bounds": [
+            0.6518000000000002,
+            2.915,
+            1.5527,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-3",
+          "tex": "3\\ \\text{edges}",
+          "bounds": [
+            3.9494000000000002,
+            0.915,
+            4.8527000000000005,
+            1.185
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-d-text",
+          "tex": "\\operatorname{parent}(d)=c",
+          "bounds": [
+            3.5793760000000003,
+            -0.89,
+            5.225104,
+            -0.61
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 52,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "d",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b",
+        "d": "c"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-2",
+          "tex": "2\\ \\text{edges}",
+          "bounds": [
+            0.6518000000000002,
+            2.915,
+            1.5527,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-3",
+          "tex": "3\\ \\text{edges}",
+          "bounds": [
+            3.9494000000000002,
+            0.915,
+            4.8527000000000005,
+            1.185
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-d-text",
+          "tex": "\\operatorname{parent}(d)=c",
+          "bounds": [
+            3.5793760000000003,
+            -0.89,
+            5.225104,
+            -0.61
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "follow-parents",
+          "tex": "\\text{follow saved parents}",
+          "bounds": [
+            -5.779050000000001,
+            -1.9668700000000001,
+            -3.5232900000000003,
+            -1.73313
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 54,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "d",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b",
+        "d": "c"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-2",
+          "tex": "2\\ \\text{edges}",
+          "bounds": [
+            0.6518000000000002,
+            2.915,
+            1.5527,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-3",
+          "tex": "3\\ \\text{edges}",
+          "bounds": [
+            3.9494000000000002,
+            0.915,
+            4.8527000000000005,
+            1.185
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-d-text",
+          "tex": "\\operatorname{parent}(d)=c",
+          "bounds": [
+            3.5793760000000003,
+            -0.89,
+            5.225104,
+            -0.61
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "follow-parents",
+          "tex": "\\text{follow saved parents}",
+          "bounds": [
+            -5.779050000000001,
+            -1.9668700000000001,
+            -3.5232900000000003,
+            -1.73313
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 56.5,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "d",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b",
+        "d": "c"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-2",
+          "tex": "2\\ \\text{edges}",
+          "bounds": [
+            0.6518000000000002,
+            2.915,
+            1.5527,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-3",
+          "tex": "3\\ \\text{edges}",
+          "bounds": [
+            3.9494000000000002,
+            0.915,
+            4.8527000000000005,
+            1.185
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-d-text",
+          "tex": "\\operatorname{parent}(d)=c",
+          "bounds": [
+            3.5793760000000003,
+            -0.89,
+            5.225104,
+            -0.61
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "follow-parents",
+          "tex": "\\text{follow saved parents}",
+          "bounds": [
+            -5.779050000000001,
+            -1.9668700000000001,
+            -3.5232900000000003,
+            -1.73313
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 58,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "d",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b",
+        "d": "c"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "unweighted",
+          "tex": "\\text{unweighted graph}",
+          "bounds": [
+            -5.6246,
+            -2.608,
+            -3.7727600000000003,
+            -2.392
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-0",
+          "tex": "0\\ \\text{edges}",
+          "bounds": [
+            -5.40635,
+            0.7284999999999999,
+            -4.59257,
+            0.9715
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-1",
+          "tex": "1\\ \\text{edge}",
+          "bounds": [
+            -2.6792,
+            2.915,
+            -1.9045999999999998,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-2",
+          "tex": "2\\ \\text{edges}",
+          "bounds": [
+            0.6518000000000002,
+            2.915,
+            1.5527,
+            3.1849999999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "layer-3",
+          "tex": "3\\ \\text{edges}",
+          "bounds": [
+            3.9494000000000002,
+            0.915,
+            4.8527000000000005,
+            1.185
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-d-text",
+          "tex": "\\operatorname{parent}(d)=c",
+          "bounds": [
+            3.5793760000000003,
+            -0.89,
+            5.225104,
+            -0.61
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "follow-parents",
+          "tex": "\\text{follow saved parents}",
+          "bounds": [
+            -5.779050000000001,
+            -1.9668700000000001,
+            -3.5232900000000003,
+            -1.73313
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "route-result",
+          "tex": "S\\to b\\to t:\\quad 2\\ \\text{edges}",
+          "bounds": [
+            -3.0513735000000004,
+            -2.891205,
+            -0.1433565000000001,
+            -2.608795
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 60.75,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "d",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b",
+        "d": "c"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-d-text",
+          "tex": "\\operatorname{parent}(d)=c",
+          "bounds": [
+            3.5793760000000003,
+            -0.89,
+            5.225104,
+            -0.61
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "route-result",
+          "tex": "S\\to b\\to t:\\quad 2\\ \\text{edges}",
+          "bounds": [
+            -3.0513735000000004,
+            -2.891205,
+            -0.1433565000000001,
+            -2.608795
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 63,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "d",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b",
+        "d": "c"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-d-text",
+          "tex": "\\operatorname{parent}(d)=c",
+          "bounds": [
+            3.5793760000000003,
+            -0.89,
+            5.225104,
+            -0.61
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "route-result",
+          "tex": "S\\to b\\to t:\\quad 2\\ \\text{edges}",
+          "bounds": [
+            -3.0513735000000004,
+            -2.891205,
+            -0.1433565000000001,
+            -2.608795
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-1",
+          "tex": "1",
+          "bounds": [
+            -3.64676,
+            1.15676,
+            -3.55044,
+            1.34324
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 65,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "d",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b",
+        "d": "c"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-d-text",
+          "tex": "\\operatorname{parent}(d)=c",
+          "bounds": [
+            3.5793760000000003,
+            -0.89,
+            5.225104,
+            -0.61
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "route-result",
+          "tex": "S\\to b\\to t:\\quad 2\\ \\text{edges}",
+          "bounds": [
+            -3.0513735000000004,
+            -2.891205,
+            -0.1433565000000001,
+            -2.608795
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-1",
+          "tex": "1",
+          "bounds": [
+            -3.64676,
+            1.15676,
+            -3.55044,
+            1.34324
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-2",
+          "tex": "2",
+          "bounds": [
+            -0.656,
+            1.89676,
+            -0.54428,
+            2.08324
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 67,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "d",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b",
+        "d": "c"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-d-text",
+          "tex": "\\operatorname{parent}(d)=c",
+          "bounds": [
+            3.5793760000000003,
+            -0.89,
+            5.225104,
+            -0.61
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "route-result",
+          "tex": "S\\to b\\to t:\\quad 2\\ \\text{edges}",
+          "bounds": [
+            -3.0513735000000004,
+            -2.891205,
+            -0.1433565000000001,
+            -2.608795
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-1",
+          "tex": "1",
+          "bounds": [
+            -3.64676,
+            1.15676,
+            -3.55044,
+            1.34324
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-2",
+          "tex": "2",
+          "bounds": [
+            -0.656,
+            1.89676,
+            -0.54428,
+            2.08324
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-3",
+          "tex": "3",
+          "bounds": [
+            3.04176,
+            1.2538200000000002,
+            3.15796,
+            1.44618
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 68,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "d",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b",
+        "d": "c"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-d-text",
+          "tex": "\\operatorname{parent}(d)=c",
+          "bounds": [
+            3.5793760000000003,
+            -0.89,
+            5.225104,
+            -0.61
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "route-result",
+          "tex": "S\\to b\\to t:\\quad 2\\ \\text{edges}",
+          "bounds": [
+            -3.0513735000000004,
+            -2.891205,
+            -0.1433565000000001,
+            -2.608795
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-1",
+          "tex": "1",
+          "bounds": [
+            -3.64676,
+            1.15676,
+            -3.55044,
+            1.34324
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-2",
+          "tex": "2",
+          "bounds": [
+            -0.656,
+            1.89676,
+            -0.54428,
+            2.08324
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-3",
+          "tex": "3",
+          "bounds": [
+            3.04176,
+            1.2538200000000002,
+            3.15796,
+            1.44618
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-4",
+          "tex": "4",
+          "bounds": [
+            3.03784,
+            -1.24478,
+            3.16188,
+            -1.0552199999999998
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-result",
+          "tex": "S\\to a\\to c\\to d\\to t:\\quad 4\\ \\text{edges}",
+          "bounds": [
+            -2.346809,
+            2.908795,
+            1.8520789999999998,
+            3.1912049999999996
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 74,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "d",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b",
+        "d": "c"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-d-text",
+          "tex": "\\operatorname{parent}(d)=c",
+          "bounds": [
+            3.5793760000000003,
+            -0.89,
+            5.225104,
+            -0.61
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "route-result",
+          "tex": "S\\to b\\to t:\\quad 2\\ \\text{edges}",
+          "bounds": [
+            -3.0513735000000004,
+            -2.891205,
+            -0.1433565000000001,
+            -2.608795
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-1",
+          "tex": "1",
+          "bounds": [
+            -3.64676,
+            1.15676,
+            -3.55044,
+            1.34324
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-2",
+          "tex": "2",
+          "bounds": [
+            -0.656,
+            1.89676,
+            -0.54428,
+            2.08324
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-3",
+          "tex": "3",
+          "bounds": [
+            3.04176,
+            1.2538200000000002,
+            3.15796,
+            1.44618
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-4",
+          "tex": "4",
+          "bounds": [
+            3.03784,
+            -1.24478,
+            3.16188,
+            -1.0552199999999998
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-result",
+          "tex": "S\\to a\\to c\\to d\\to t:\\quad 4\\ \\text{edges}",
+          "bounds": [
+            -2.346809,
+            2.908795,
+            1.8520789999999998,
+            3.1912049999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "fewest-edges",
+          "tex": "\\text{fewest edges}",
+          "bounds": [
+            -4.3329,
+            -2.12754,
+            -2.8696200000000003,
+            -1.87246
+          ],
+          "internalMorph": null
+        }
+      ]
+    },
+    {
+      "time": 78,
+      "seen": [
+        "S",
+        "a",
+        "b",
+        "c",
+        "d",
+        "t"
+      ],
+      "parents": {
+        "a": "S",
+        "b": "S",
+        "c": "a",
+        "t": "b",
+        "d": "c"
+      },
+      "labels": [
+        {
+          "id": "vertex-S",
+          "tex": "S",
+          "bounds": [
+            -5.09197,
+            -0.12359,
+            -4.89035,
+            0.12359
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-a",
+          "tex": "a",
+          "bounds": [
+            -2.37871,
+            1.47333,
+            -2.2178899999999997,
+            1.62667
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-b",
+          "tex": "b",
+          "bounds": [
+            -2.35933,
+            -1.41985,
+            -2.22945,
+            -1.18015
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-c",
+          "tex": "c",
+          "bounds": [
+            1.0379500000000002,
+            1.47296875,
+            1.17225,
+            1.62701
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-t",
+          "tex": "t",
+          "bounds": [
+            1.04509,
+            -1.40829,
+            1.15083,
+            -1.19171
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "vertex-d",
+          "tex": "d",
+          "bounds": [
+            4.32282,
+            0.08032000000000002,
+            4.48942,
+            0.31968
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-c-text",
+          "tex": "\\operatorname{parent}(c)=a",
+          "bounds": [
+            0.2781159999999999,
+            2.1599999999999997,
+            1.9210440000000002,
+            2.44
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-t-text",
+          "tex": "\\operatorname{parent}(t)=b",
+          "bounds": [
+            0.3021959999999999,
+            -2.2600000000000002,
+            1.9014440000000001,
+            -1.98
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "parent-d-text",
+          "tex": "\\operatorname{parent}(d)=c",
+          "bounds": [
+            3.5793760000000003,
+            -0.89,
+            5.225104,
+            -0.61
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "route-result",
+          "tex": "S\\to b\\to t:\\quad 2\\ \\text{edges}",
+          "bounds": [
+            -3.0513735000000004,
+            -2.891205,
+            -0.1433565000000001,
+            -2.608795
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-1",
+          "tex": "1",
+          "bounds": [
+            -3.64676,
+            1.15676,
+            -3.55044,
+            1.34324
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-2",
+          "tex": "2",
+          "bounds": [
+            -0.656,
+            1.89676,
+            -0.54428,
+            2.08324
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-3",
+          "tex": "3",
+          "bounds": [
+            3.04176,
+            1.2538200000000002,
+            3.15796,
+            1.44618
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-count-4",
+          "tex": "4",
+          "bounds": [
+            3.03784,
+            -1.24478,
+            3.16188,
+            -1.0552199999999998
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "alternate-result",
+          "tex": "S\\to a\\to c\\to d\\to t:\\quad 4\\ \\text{edges}",
+          "bounds": [
+            -2.346809,
+            2.908795,
+            1.8520789999999998,
+            3.1912049999999996
+          ],
+          "internalMorph": null
+        },
+        {
+          "id": "fewest-edges",
+          "tex": "\\text{fewest edges}",
+          "bounds": [
+            -4.3329,
+            -2.12754,
+            -2.8696200000000003,
+            -1.87246
+          ],
+          "internalMorph": null
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "canonical": [
+      1280,
+      720
+    ],
+    "navigation": [
+      0,
+      44
+    ],
+    "transport": [
+      640,
+      720
+    ],
+    "host": [
+      1530,
+      1039
+    ],
+    "space": "all graph and labels in world space; uniform host fit",
+    "fullscreen": "unverified"
+  },
+  "status": "native subject and bounds checks pass; visually uninspected",
+  "limits": "Native data is not perceptual acceptance. Current-source native captures and independent full gate required."
+}

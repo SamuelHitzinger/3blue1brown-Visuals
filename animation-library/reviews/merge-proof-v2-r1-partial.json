@@ -1,0 +1,30 @@
+{
+  "topic": "merge-invariant",
+  "candidate": "proof",
+  "sha256": "07d6e135b9ea90f52cd5026306c10bf4540742279b95f7707ee94263d716469f",
+  "status": "not accepted; author reinspection requires further repair",
+  "reviewer": "/root",
+  "method": "Native browser playback samples and backward/forward seeks, plus production stills; no all-frame inspection.",
+  "seekTimes": [
+    0,
+    3.4,
+    4.325,
+    8
+  ],
+  "playbackSampleTimes": [
+    0.207,
+    2.516,
+    6.787
+  ],
+  "productionStillTimes": [
+    3.4,
+    4.325,
+    7.2
+  ],
+  "observations": "Badge containment fixed and legible, identities stable, tie emits left5 before right5, sorted prefix correct. Endpoint and backward seek work. Parent did not catch rail crossing; author current receipt identified it at2.3.",
+  "blockingFinding": "Static run rail crosses moving value2. Replacement04cf1b28 source must receive new author and parent review.",
+  "evidence": [
+    "merge-proof-v2-r1-end.png"
+  ],
+  "replacement": "04cf1b28c9f6b59bc0736c40e9af58627731015eac2d3086a5ef53dc1739200c"
+}

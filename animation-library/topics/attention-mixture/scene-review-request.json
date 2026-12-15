@@ -1,0 +1,63 @@
+{
+  "topic": "attention-mixture",
+  "candidate": "scene",
+  "skillVersion": "v3",
+  "source": "scene.js",
+  "sourceSha256": "d87dc41e4ad5bef341b6531e6092cdad4257e5a7780475d4d77324ff6586459c",
+  "source_sha256": "d87dc41e4ad5bef341b6531e6092cdad4257e5a7780475d4d77324ff6586459c",
+  "duration": 74.99999999999966,
+  "status": "awaiting live review",
+  "setup": [
+    0.7,
+    4
+  ],
+  "hardestInterior": [
+    7,
+    12,
+    16,
+    23,
+    29,
+    33.5,
+    38.5,
+    44.5,
+    48,
+    51.5,
+    56.5,
+    59,
+    64.5,
+    66,
+    67.5
+  ],
+  "result": [
+    69,
+    75
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "closestGlyphStrokeApproach": {
+    "time": 20.3,
+    "label": "raw-1",
+    "object": "division-link-0",
+    "clearancePixels": 3.49698486328125
+  },
+  "visibleRelations": [
+    "Raw score comes from query norm times signed key projection; zero projections have actual right-angle markers.",
+    "All three raw scores use the same sqrt2 factor.",
+    "Exponential bars have lengths proportional to actual exponentials and meet contiguously at the shared total.",
+    "Weights are positive, sum to one, and correspond to exp_i/Z.",
+    "Original values are fixed while weighted copies retain their color, direction and multiplier.",
+    "Assembled copied vectors meet head-to-tail; white output meets the actual final tip.",
+    "Query turn updates raw/scaled/exp/Z/weights/vector lengths/output using one shared query."
+  ],
+  "request": "Current immutable source-bound captures with controls; author will view all supplied images before independent full gate. Include query-turn interior and settled tall viewport.",
+  "url": "http://127.0.0.1:5175/?topic=attention-mixture",
+  "independentReviewer": "/root"
+}

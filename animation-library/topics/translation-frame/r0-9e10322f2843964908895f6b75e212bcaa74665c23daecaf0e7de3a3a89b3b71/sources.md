@@ -1,0 +1,9 @@
+# Sources and model assumptions
+
+Directly read publisher OpenStax Biology2e15.5 on 2026-10-10, especially elongation paragraphs and Figure15.18 text: https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis . Supports A-site incoming charged tRNA, peptide transfer leaving peptide on A-site tRNA, then translocation A→P and depleted P→E, with ribosome advance three bases toward3′. Only the shared generic elongation sequence is used. No organism-specific rate, factors, initiation cycle or generic free-amino-acid condensation mechanism is copied.
+
+NCBI Bookshelf Brown, Genomes, Synthesis and Processing of the Proteome https://www.ncbi.nlm.nih.gov/books/NBK21111/ : search-result excerpt explicitly states antiparallel pairing of codon/anticodon and mRNA5′→3′ reading. Direct page open was browser-check blocked; no full-read claim.
+
+Schmeing et al./ribosome mechanism review https://pmc.ncbi.nlm.nih.gov/articles/PMC2783306/ : search-result excerpt supports mRNA5′→3′ and protein growth from its N terminus. Direct page open browser-check blocked; no full-read claim. OpenStax's directly read transfer description also grounds C-terminal extension: the incoming amino acid is joined to the preceding peptide's carboxyl end; no detailed chemistry animation is attempted.
+
+Original illustrative choices: arbitrary internal mRNA fragment5′-GCU UUU GGU AAA UCU-3′; selected codons GGU→Gly, AAA→Lys, UCU→Ser. Existing chain length3 is illustrative, not initiation. Schematic anticodons3′-CCU-5′ and3′-UUU-5′ are aligned beneath tRNA above the mRNA codons. Spatial size, flexing path and slow teaching time are explanatory and not physical measurements. Each peptide bead denotes a residue. Orange bonds between beads denote peptide connectivity; colored vertical attachment strokes denote tRNA linkage. The mRNA is retained intact, not consumed. No termination shown.

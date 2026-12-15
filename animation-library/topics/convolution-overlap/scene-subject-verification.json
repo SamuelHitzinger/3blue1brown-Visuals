@@ -1,0 +1,429 @@
+{
+  "source_sha256": "5c4d1b20de42696f53fc443b877ef851b64b5e7f22fc910617b1b47b87fd5c2e",
+  "duration": 75.99999999999986,
+  "engine": "unchanged actual native animlib compile/evaluate/morphOutline/MathJax layout",
+  "framesChecked": 4550,
+  "metrics": {
+    "maxSupportError": 1.1368683772161603e-13,
+    "maxTagError": 1.1368683772161603e-13,
+    "maxAreaError": 8.881784197001252e-16,
+    "maxOutputError": 5.684341886080802e-14,
+    "maxFeedError": 0,
+    "maxTrailDistance": 5.549516171688151e-14,
+    "maxRigidError": 2.1316282072803006e-14
+  },
+  "criticalCompiledText": {
+    "f-definition": "f(\\tau)=\\begin{cases}1&0\\le\\tau\\le3\\\\0&\\text{otherwise}\\end{cases}",
+    "h-definition": "h(u)=\\begin{cases}1&0\\le u\\le2\\\\0&\\text{otherwise}\\end{cases}",
+    "original-tag-name": "u=0.5",
+    "reflection-operation": "\\text{reflect about }\\tau=0",
+    "translation-operation": "\\text{translate by }x",
+    "product-name": "f(\\tau)h(x-\\tau)",
+    "area-measure": "\\text{area}=1\\times\\animnum{w}=\\animnum{a}",
+    "output-area-lhs": "y(x)=",
+    "tau-name": "\\tau",
+    "output-x": "x"
+  },
+  "finalRhs": "\\int_{-\\infty}^{\\infty}f(\\tau)h(x-\\tau)\\,d\\tau",
+  "closestGlyphApproach": {
+    "time": 44,
+    "a": "output-area-lhs",
+    "b": "output-area-relation",
+    "distance": 10.886399999999924
+  },
+  "closestGlyphStrokeApproach": {
+    "time": 43.516666666666666,
+    "label": "height-value-1",
+    "stroke": "output-ordinate",
+    "distance": 5.6119303703308105
+  },
+  "collisions": [],
+  "internalMorphChecks": {
+    "visibleInternalMorphSamples": 0,
+    "rhsOldNewOverlap": "No animated TeX morph for RHS; fade out old operand, hidden instantaneous swap, fade in new. Stable lhs/equals remain separate. Both visible operands align to the same native MathJax baseline.",
+    "provenance": "Orchestrator supplied cross-scene risk cue before full preflight; no claim of independent defect detection."
+  },
+  "visibleRelations": [
+    "f support stays0..3",
+    "original h reference and u0.5 tag remain through reflection",
+    "same tag is always one quarter of directed kernel top edge from u0 endpoint",
+    "reflection sends tagged tau0.5 to−0.5 and reverses endpoint order",
+    "translation keeps tau=x−0.5 and kernel support[x−2,x]",
+    "current product rectangle is exact support intersection at height1",
+    "product width and current area equality agree",
+    "initial copied width keeps length40px and becomes true ordinate",
+    "sample lies on retained output trace; ordinate endpoint and feed endpoint coincide",
+    "whole-real-line integral binds tau, x remains output parameter",
+    "zero-role area/feed guides removed at finalzero"
+  ],
+  "semanticConstructionWindows": [
+    {
+      "range": [
+        6,
+        9
+      ],
+      "meaning": "Copy placement, not a current tau mapping assertion."
+    },
+    {
+      "range": [
+        12,
+        16
+      ],
+      "meaning": "Reflection about tau0 is an operation under construction; current tagged tau readout is measured."
+    },
+    {
+      "range": [
+        42,
+        44
+      ],
+      "meaning": "A copied width moves into place; current output sample begins only when settled."
+    },
+    {
+      "range": [
+        49,
+        50
+      ],
+      "meaning": "RHS notation changes sequentially, no two visible operands; stable lhs/equals remain."
+    }
+  ],
+  "witnessStates": [
+    {
+      "time": 0.8,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 6,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 7.5,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 9,
+      "tagTau": 0.5,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 12,
+      "tagTau": 0.49999999999999994,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 13,
+      "tagTau": 0.34374999999999595,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 14,
+      "tagTau": -6.660721357181705e-15,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 15,
+      "tagTau": -0.34375000000000594,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 16,
+      "tagTau": -0.5,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 20,
+      "tagTau": -0.5,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 20.5,
+      "tagTau": -0.5,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 21,
+      "x": 6.217248937900877e-15,
+      "tagTau": -0.4999999999999938,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 23,
+      "x": 0.5000000000000062,
+      "tagTau": 6.217248937900877e-15,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 25,
+      "x": 1,
+      "tagTau": 0.5,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 28,
+      "x": 1,
+      "tagTau": 0.5,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 31,
+      "x": 0.9999999999999876,
+      "tagTau": 0.49999999999998757,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 32,
+      "x": 0.49999999999998757,
+      "tagTau": -1.2434497875801753e-14,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 33,
+      "x": 0,
+      "area": 0,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 35,
+      "x": 0,
+      "area": 0,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 37.5,
+      "x": 0.2500000000000047,
+      "area": 0.2500000000000047,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 40,
+      "x": 0.5,
+      "area": 0.5,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 42,
+      "x": 0.5,
+      "area": 0.5,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 43,
+      "x": 0.5,
+      "area": 0.5,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 43.5,
+      "x": 0.5,
+      "area": 0.5,
+      "output": null,
+      "rhs": null
+    },
+    {
+      "time": 44,
+      "x": 0.5,
+      "area": 0.5,
+      "output": [
+        844,
+        550
+      ],
+      "rhs": {
+        "tex": "\\text{area}",
+        "opacity": 1
+      }
+    },
+    {
+      "time": 46,
+      "x": 0.5,
+      "area": 0.5,
+      "output": [
+        844,
+        550
+      ],
+      "rhs": {
+        "tex": "\\text{area}",
+        "opacity": 1
+      }
+    },
+    {
+      "time": 48,
+      "x": 0.24999999999996447,
+      "area": 0.24999999999996447,
+      "output": [
+        826.9999999999976,
+        570.0000000000028
+      ],
+      "rhs": {
+        "tex": "\\text{area}",
+        "opacity": 1
+      }
+    },
+    {
+      "time": 49.2,
+      "x": 0,
+      "area": 0,
+      "output": [
+        810,
+        590
+      ],
+      "rhs": {
+        "tex": "\\text{area}",
+        "opacity": 0.49999999999945643
+      }
+    },
+    {
+      "time": 49.4,
+      "x": 0,
+      "area": 0,
+      "output": [
+        810,
+        590
+      ],
+      "rhs": {
+        "tex": "\\int_{-\\infty}^{\\infty}f(\\tau)h(x-\\tau)\\,d\\tau",
+        "opacity": 1.6829032644712263e-25
+      }
+    },
+    {
+      "time": 49.7,
+      "x": 0,
+      "area": 0,
+      "output": [
+        810,
+        590
+      ],
+      "rhs": {
+        "tex": "\\int_{-\\infty}^{\\infty}f(\\tau)h(x-\\tau)\\,d\\tau",
+        "opacity": 0.500000000000366
+      }
+    },
+    {
+      "time": 50,
+      "x": 5.684341886080802e-14,
+      "area": 5.684341886080802e-14,
+      "output": [
+        810.0000000000039,
+        589.9999999999955
+      ],
+      "rhs": {
+        "tex": "\\int_{-\\infty}^{\\infty}f(\\tau)h(x-\\tau)\\,d\\tau",
+        "opacity": 1
+      }
+    },
+    {
+      "time": 52.5,
+      "x": 1.0000000000000568,
+      "area": 1.0000000000000568,
+      "output": [
+        878.0000000000039,
+        509.99999999999545
+      ],
+      "rhs": {
+        "tex": "\\int_{-\\infty}^{\\infty}f(\\tau)h(x-\\tau)\\,d\\tau",
+        "opacity": 1
+      }
+    },
+    {
+      "time": 57,
+      "x": 2,
+      "area": 2,
+      "output": [
+        946,
+        430
+      ],
+      "rhs": {
+        "tex": "\\int_{-\\infty}^{\\infty}f(\\tau)h(x-\\tau)\\,d\\tau",
+        "opacity": 1
+      }
+    },
+    {
+      "time": 61,
+      "x": 2.5000000000000355,
+      "area": 2,
+      "output": [
+        980.0000000000024,
+        430
+      ],
+      "rhs": {
+        "tex": "\\int_{-\\infty}^{\\infty}f(\\tau)h(x-\\tau)\\,d\\tau",
+        "opacity": 1
+      }
+    },
+    {
+      "time": 66,
+      "x": 4.000000000000047,
+      "area": 0.9999999999999527,
+      "output": [
+        1082.0000000000032,
+        510.00000000000375
+      ],
+      "rhs": {
+        "tex": "\\int_{-\\infty}^{\\infty}f(\\tau)h(x-\\tau)\\,d\\tau",
+        "opacity": 1
+      }
+    },
+    {
+      "time": 69,
+      "x": 5,
+      "area": 0,
+      "output": [
+        1150,
+        590
+      ],
+      "rhs": {
+        "tex": "\\int_{-\\infty}^{\\infty}f(\\tau)h(x-\\tau)\\,d\\tau",
+        "opacity": 1
+      }
+    },
+    {
+      "time": 75.999,
+      "x": 5,
+      "area": 0,
+      "output": [
+        1150,
+        590
+      ],
+      "rhs": {
+        "tex": "\\int_{-\\infty}^{\\infty}f(\\tau)h(x-\\tau)\\,d\\tau",
+        "opacity": 1
+      }
+    },
+    {
+      "time": 76,
+      "x": 5,
+      "area": 0,
+      "output": [
+        1150,
+        590
+      ],
+      "rhs": {
+        "tex": "\\int_{-\\infty}^{\\infty}f(\\tau)h(x-\\tau)\\,d\\tau",
+        "opacity": 1
+      }
+    }
+  ],
+  "status": "native checks pass; current full source visually uninspected",
+  "limits": "Native numerical and occupied-outline checks only. No full-source rendered image or playback inspected yet."
+}

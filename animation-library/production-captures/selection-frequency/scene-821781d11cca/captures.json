@@ -1,0 +1,501 @@
+{
+  "sourceSha256": "821781d11cca4b9531f64dbb8bd7f34381b260a9a3b7f38c52f7679823f1899d",
+  "captures": [
+    {
+      "requestedTime": 0,
+      "image": "canonical-0.jpg",
+      "ax": "canonical-0.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "a1c99b084b4d7e15f44b22e0d74ccf8a8926aa7b528ec153cfb5838b09bf6567",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 0.0
+    },
+    {
+      "requestedTime": 5.6,
+      "image": "canonical-5p6.jpg",
+      "ax": "canonical-5p6.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "2634ab38f0d5602fdc46d04bf9097ca78c704bbb8bf3dcee47aa7c3e400cd226",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 5.599999904632568
+    },
+    {
+      "requestedTime": 13,
+      "image": "canonical-13.jpg",
+      "ax": "canonical-13.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "b229006bde316753abca7a3e0de1deed4104e331fe3694334b6310acc4cc7d08",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 13.0
+    },
+    {
+      "requestedTime": 22,
+      "image": "canonical-22.jpg",
+      "ax": "canonical-22.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "33ac6b2af9bfcb207c2cd5730c5a9fdf724fd4fde98a799f60152810166336b7",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 22.0
+    },
+    {
+      "requestedTime": 25,
+      "image": "canonical-25.jpg",
+      "ax": "canonical-25.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "ce43f1b279dc25b75af28239e77c9ee17726d4e21f73e38725dc36d14bf9e11c",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 25.0
+    },
+    {
+      "requestedTime": 26.05,
+      "image": "canonical-26p05.jpg",
+      "ax": "canonical-26p05.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "71edb59f230583f48a56e90bb5a1ff59e0e27e31bd189ce057f6d9d8388e1c65",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 26.049999237060547
+    },
+    {
+      "requestedTime": 28,
+      "image": "canonical-28.jpg",
+      "ax": "canonical-28.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "03c71540e4884ce91c2902a7498bd07e845dc849e2b231f9881710778dd219db",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 28.0
+    },
+    {
+      "requestedTime": 35.6,
+      "image": "canonical-35p6.jpg",
+      "ax": "canonical-35p6.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "d203c4789c4ae994551aa4fff833de9790ba1a9dfac9e971a3b6e5788458fb08",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 35.599998474121094
+    },
+    {
+      "requestedTime": 43.3,
+      "image": "canonical-43p3.jpg",
+      "ax": "canonical-43p3.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "665272a225c9fbb245f9c2f5b504f4e02f1fa1832d5029bfb7c7e7a1d619cd9c",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 43.29999923706055
+    },
+    {
+      "requestedTime": 43.6,
+      "image": "canonical-43p6.jpg",
+      "ax": "canonical-43p6.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "54e6b4d7ea5a1d0cf0b3ccecf0f5be0351d488e5743cb939c0cf339430ba09c0",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 43.599998474121094
+    },
+    {
+      "requestedTime": 44.2,
+      "image": "canonical-44p2.jpg",
+      "ax": "canonical-44p2.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "3f65b3cca4ae16c43f1f3a591c7a014244f5cad774cd476c3ca3f6101d37dbc9",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 44.20000076293945
+    },
+    {
+      "requestedTime": 48,
+      "image": "canonical-48.jpg",
+      "ax": "canonical-48.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "9ca4ad1bf50b58887b93855e296d2396d1c93f81e979f608a584c68bcd265784",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 48.0
+    },
+    {
+      "requestedTime": 51.4,
+      "image": "canonical-51p4.jpg",
+      "ax": "canonical-51p4.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "7df8241f9b2402c145047753886746d1c0ccc101ff3ed9a09db9707923539fcf",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 51.400001525878906
+    },
+    {
+      "requestedTime": 52,
+      "image": "canonical-52.jpg",
+      "ax": "canonical-52.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "36ebd89450c85024d1f8629a2e113a713446d22338696dcbc171ae146fe54003",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 52.0
+    },
+    {
+      "requestedTime": 52.6,
+      "image": "canonical-52p6.jpg",
+      "ax": "canonical-52p6.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "dc6687a35f79e447df75809484b09ba703270ced395f0f91b76ea60bd3652f1c",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 52.599998474121094
+    },
+    {
+      "requestedTime": 57,
+      "image": "canonical-57.jpg",
+      "ax": "canonical-57.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "431b30e6d06f66d7c2f11284ec15c1a7b5ac9b2079094cc9e99891d5402e401d",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 57.0
+    },
+    {
+      "requestedTime": 61.4,
+      "image": "canonical-61p4.jpg",
+      "ax": "canonical-61p4.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "024d82a37a61b4f3fc334c3ba8c1714d4707f7c0f39383640b21c4b44dc4c787",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 61.400001525878906
+    },
+    {
+      "requestedTime": 62.4,
+      "image": "canonical-62p4.jpg",
+      "ax": "canonical-62p4.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "b8bd63e1902927eb2664774a4111225132e1c49e439192be06239de94e1dfe14",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 62.400001525878906
+    },
+    {
+      "requestedTime": 65,
+      "image": "canonical-65.jpg",
+      "ax": "canonical-65.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "c45c42b43dfbb56d4d78d1094bbadac0bbefb99a5712ff1efc3ead4199bd3373",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 65.0
+    },
+    {
+      "requestedTime": 66.1,
+      "image": "canonical-66p1.jpg",
+      "ax": "canonical-66p1.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "2d0e4e7393a48330892ddf5be58f58b1b47290fc9c6134d601edab6cd3090f07",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 66.0999984741211
+    },
+    {
+      "requestedTime": 67,
+      "image": "canonical-67.jpg",
+      "ax": "canonical-67.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "5b7dc865009297bab17a0b98255af6f5d3ec1f5ed7cdab759a1dd403223aef35",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 67.0
+    },
+    {
+      "requestedTime": 69,
+      "image": "canonical-69.jpg",
+      "ax": "canonical-69.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "6afceb0e89e9f6dcf2bb49872a1759006a58bad54ea612762a3b7e61a4849191",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 69.0
+    },
+    {
+      "requestedTime": 71,
+      "image": "canonical-71.jpg",
+      "ax": "canonical-71.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "4fe3c74cd20c2dd431c903f89c8ccb052c760b9252fe87d76efbe3ac87083a8d",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 71.0
+    },
+    {
+      "requestedTime": 73.4,
+      "image": "canonical-73p4.jpg",
+      "ax": "canonical-73p4.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "38c256f573b92595e8530332d934e3d007ec3ef7191147e55b94b57a42e5c4f5",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 73.4000015258789
+    },
+    {
+      "requestedTime": 74.2,
+      "image": "canonical-74p2.jpg",
+      "ax": "canonical-74p2.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "28d8f779f0a7a0cda99a37c2d11d33c4450562cec3cf92ef731b58e00f4deb8f",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 74.19999694824219
+    },
+    {
+      "requestedTime": 75.5,
+      "image": "canonical-75p5.jpg",
+      "ax": "canonical-75p5.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "a420eef351565ada0aa638a00d9b8090c0f016840dcee9b7bf4fa059c5496e39",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 75.5
+    },
+    {
+      "requestedTime": 77.5,
+      "image": "canonical-77p5.jpg",
+      "ax": "canonical-77p5.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "fbf7722c5262ec8ee3ace0e908352f2828a7c55bb37e2f27da8648dbf4794912",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 77.5
+    },
+    {
+      "requestedTime": 78,
+      "image": "canonical-78.jpg",
+      "ax": "canonical-78.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "6927e64291631f7a4a9ebb1ef85a396e43fecab0c148446ea01cc72d33c33ec5",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 78.0
+    },
+    {
+      "requestedTime": 81.999,
+      "image": "canonical-81p999.jpg",
+      "ax": "canonical-81p999.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "8f16c86cb518037f7cdf4cff15ad9b4166d708fc07e599411a83bd54cd39eaaf",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 81.9990005493164
+    },
+    {
+      "requestedTime": 67,
+      "image": "tall-67.jpg",
+      "ax": "tall-67.txt",
+      "viewport": [
+        1530,
+        1039
+      ],
+      "sha256": "86a5222b12857379a45b5a846ca7ce5c3bef572914f7afd12fb09407da878dbb",
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 67.0
+    },
+    {
+      "requestedTime": 81.999,
+      "image": "tall-81p999.jpg",
+      "ax": "tall-81p999.txt",
+      "viewport": [
+        1530,
+        1039
+      ],
+      "sha256": "e9dcde554cf21401d6517b8301e7720830ec9d9bc227eadfccdff8436c5e498e",
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 81.9990005493164
+    }
+  ]
+}

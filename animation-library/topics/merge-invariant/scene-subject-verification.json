@@ -1,0 +1,129 @@
+{
+  "source_sha256": "53e2a56058cf765ee2f6833afcf936d2a30998eef305e9e1bddc5cc3732c15f3",
+  "duration": 74,
+  "engine": "unchanged vendor/shared/animlib/dist/core.js",
+  "modality": "native compile/evaluateScene and native MathJax glyph contours; visual inspection pending",
+  "samples": 8881,
+  "checks": [
+    "six persistent token identities and exact values at every sample",
+    "original-position marks co-move at fixed offsets",
+    "value and badge glyph contour radius below 29px inside own 33px circle",
+    "run-origin colors remain fixed",
+    "completed prefix sorted and no larger than all remaining values",
+    "completed prefix positions immutable",
+    "comparison ownership on actual exposed heads",
+    "p2 emitted before p5 on equal keys",
+    "all glyph contours swept against other tokens and labels and control footprint"
+  ],
+  "measurements": {
+    "minGlyphTokenClearance": 6.011000000000024,
+    "minGlyphPairClearance": 15.220000000000027,
+    "minimumTokenClearance": 7.190720764515532,
+    "closest": {
+      "time": 56,
+      "label": "sorted-prefix-4",
+      "token": "token-p2",
+      "distance": 6.011000000000024
+    }
+  },
+  "exactCompiledTextAssertions": {
+    "compare-0": [
+      "2>1",
+      19
+    ],
+    "compare-1": [
+      "2<5",
+      27
+    ],
+    "compare-2": [
+      "5=5",
+      36
+    ],
+    "compare-3": [
+      "8>5",
+      44
+    ],
+    "compare-4": [
+      "8>7",
+      52
+    ],
+    "tie-rule": [
+      "\\text{equal keys: take left }p_2\\text{ first}",
+      36
+    ],
+    "prefix-bound-4": [
+      "7\\le 8",
+      57
+    ],
+    "stable-order": [
+      "p_2\\ \\text{before}\\ p_5",
+      70
+    ],
+    "sorted-prefix-5": [
+      "1\\le2\\le5\\le5\\le7\\le8",
+      70
+    ],
+    "head-left-bound": [
+      "2\\le 5,\\ 8",
+      12
+    ],
+    "head-right-bound": [
+      "1\\le 5,\\ 7",
+      12
+    ],
+    "buried-reason": [
+      "\\text{Nothing behind a head can be smaller.}",
+      12
+    ],
+    "head-suffices": [
+      "\\text{So compare only the two heads.}",
+      16
+    ],
+    "compare-5": [
+      "\\text{right run empty}",
+      60
+    ],
+    "remaining-rule": [
+      "\\text{Only }8\\text{ remains; append it.}",
+      60
+    ],
+    "merge-node": [
+      "\\text{merge}",
+      70
+    ]
+  },
+  "endpoint": {
+    "prefix": [
+      "p4",
+      "p1",
+      "p2",
+      "p5",
+      "p6",
+      "p3"
+    ],
+    "values": [
+      1,
+      2,
+      5,
+      5,
+      7,
+      8
+    ],
+    "remaining": []
+  },
+  "witness": {
+    "setup": 1,
+    "split": 7,
+    "headReason": 16,
+    "hardestInterior": 29.65,
+    "tie": 36,
+    "tieFlight": 39,
+    "exhausted": 60,
+    "lastFlight": 63,
+    "result": 72
+  },
+  "limits": [
+    "Repaired source stills/playback not yet viewed.",
+    "Glyph bounds exclude comparison connectors."
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "sourceSha256": "7297661170bbdc631796e629c63a70efb89fd0deb094ca88a5893dbcff3836b2",
+  "duration": 8,
+  "engine": "unchanged animlib dist/core.js",
+  "nativeSamples": 481,
+  "deterministicStates": [
+    {
+      "time": 0,
+      "stateSha256": "e7fda40a9bcecededdd84bdd62e6bebfccfba644a4526390991599a85bc53da4",
+      "objects": 105
+    },
+    {
+      "time": 1,
+      "stateSha256": "dd7b2fd7548430da62a2315fa344bd73247b4b224f39cf3bcd196929ad4911c9",
+      "objects": 122
+    },
+    {
+      "time": 2,
+      "stateSha256": "c55a6110fe02f57761f43e625d0d7a5527d4717a904c89b23ed9a85e108e5535",
+      "objects": 122
+    },
+    {
+      "time": 3,
+      "stateSha256": "f6567ae7a671b000b44c011319bfcdce7bb23ce958375da78ec72ff03c02f360",
+      "objects": 126
+    },
+    {
+      "time": 3.6,
+      "stateSha256": "82c499c96da67a1fc3f4d22f633382d88a86db6d542a9d6ef17e8defef4004a9",
+      "objects": 126
+    },
+    {
+      "time": 4.8,
+      "stateSha256": "ab91366e16c5f918eabd18450ed5cca68dda16cae4015711a74ced683ce2271a",
+      "objects": 131
+    },
+    {
+      "time": 5.4,
+      "stateSha256": "76cd977840571bca6ad7999fdc4a78889ab478f2f4c7e3b05b2d5d62745cb47f",
+      "objects": 131
+    },
+    {
+      "time": 8,
+      "stateSha256": "76cd977840571bca6ad7999fdc4a78889ab478f2f4c7e3b05b2d5d62745cb47f",
+      "objects": 131
+    }
+  ],
+  "arithmetic": {
+    "population": 100,
+    "defective": 10,
+    "sound": 90,
+    "sensitivity": 0.8,
+    "falsePositiveRate": 0.1,
+    "positiveDefective": 8,
+    "positiveSound": 9,
+    "positiveTotal": 17,
+    "posterior": 0.47058823529411764,
+    "prior": 0.1
+  },
+  "checks": {
+    "classConservation": true,
+    "selectedMembership": true,
+    "equalUnitAreas": true,
+    "rigidTranslation": true,
+    "colorsPreserved": true,
+    "denominatorVisibleBeforeEquation": true,
+    "repeatCompilationAndSeek": true,
+    "importantBounds": true
+  },
+  "maximumTranslationError": 8.881784197001252e-16,
+  "occupiedBounds": [
+    115.8399999999999,
+    82.56059999999998,
+    1182.35125,
+    597.1103999999999
+  ],
+  "boundsMethod": "native MathJax contour vertices, rectangle corners and line vertices plus stroke extent at 60Hz; fixed camera 90 px per unit",
+  "criticalIntervals": [
+    [
+      1,
+      3
+    ],
+    [
+      3,
+      3.6
+    ],
+    [
+      3.6,
+      4.8
+    ],
+    [
+      4.8,
+      5.4
+    ],
+    [
+      5.4,
+      8
+    ]
+  ],
+  "limitations": [
+    "Author native subject verification only; no visual self-pass. Independent live player review remains pending."
+  ]
+}

@@ -1,0 +1,819 @@
+Manim Community v0.21.0
+
+[10/06/26 00:59:34] INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 0: _MethodAnimation(ValueTracker), etc.:   0%|          | 0/4 [00:00<?, ?it/s]
+                                                                                        
+                    INFO     Animation 0 : Partial     scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00000.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 1: Create(Axes of 2 submobjects), etc.:   0%|          | 0/4 [00:00<?, ?it/s]
+                                                                                       
+                    INFO     Animation 1 : Partial     scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00001.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 2: Transform(VGroup of 96 submobjects), etc.:   0%|          | 0/3 [00:00<?, ?it/s]
+                                                                                             
+                    INFO     Animation 2 : Partial     scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00002.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 3: _MethodAnimation(ValueTracker):   0%|          | 0/4 [00:00<?, ?it/s]
+                                                                                  
+                    INFO     Animation 3 : Partial     scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00003.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 4: FadeIn(VGroup of 3 submobjects):   0%|          | 0/5 [00:00<?, ?it/s]
+Animation 4: FadeIn(VGroup of 3 submobjects): 100%|##########| 5/5 [00:00<00:00, 43.55it/s]
+                                                                                           
+                    INFO     Animation 4 : Partial     scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00004.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 5: GrowArrow(Arrow), etc.:   0%|          | 0/6 [00:00<?, ?it/s]
+Animation 5: GrowArrow(Arrow), etc.:  83%|########3 | 5/6 [00:00<00:00, 45.49it/s]
+                                                                                  
+                    INFO     Animation 5 : Partial     scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00005.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 6: Indicate(Dot):   0%|          | 0/4 [00:00<?, ?it/s]
+                                                                 
+                    INFO     Animation 6 : Partial     scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00006.mp4'                               
+[10/06/26 00:59:35] INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 7: _MethodAnimation(ValueTracker):   0%|          | 0/10 [00:00<?, ?it/s]
+Animation 7: _MethodAnimation(ValueTracker):  50%|#####     | 5/10 [00:00<00:00, 45.91it/s]
+Animation 7: _MethodAnimation(ValueTracker): 100%|##########| 10/10 [00:00<00:00, 46.71it/s]
+                                                                                            
+                    INFO     Animation 7 : Partial     scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00007.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 8: Indicate(Line):   0%|          | 0/5 [00:00<?, ?it/s]
+Animation 8: Indicate(Line): 100%|##########| 5/5 [00:00<00:00, 47.32it/s]
+                                                                          
+                    INFO     Animation 8 : Partial     scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00008.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 9: _MethodAnimation(ValueTracker), etc.:   0%|          | 0/5 [00:00<?, ?it/s]
+Animation 9: _MethodAnimation(ValueTracker), etc.: 100%|##########| 5/5 [00:00<00:00, 39.69it/s]
+                                                                                                
+                    INFO     Animation 9 : Partial     scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00009.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 10: _MethodAnimation(ValueTracker):   0%|          | 0/3 [00:00<?, ?it/s]
+                                                                                   
+                    INFO     Animation 10 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00010.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 11: Create(ParametricFunction), etc.:   0%|          | 0/5 [00:00<?, ?it/s]
+Animation 11: Create(ParametricFunction), etc.: 100%|##########| 5/5 [00:00<00:00, 42.77it/s]
+                                                                                             
+                    INFO     Animation 11 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00011.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Waiting 12:   0%|          | 0/2 [00:00<?, ?it/s]
+                                                 
+                    INFO     Animation 12 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00012.mp4'                               
+[10/06/26 00:59:36] INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 13: _MethodAnimation(ValueTracker):   0%|          | 0/6 [00:00<?, ?it/s]
+                                                                                   
+                    INFO     Animation 13 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00013.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 14: _MethodAnimation(ValueTracker):   0%|          | 0/4 [00:00<?, ?it/s]
+                                                                                   
+                    INFO     Animation 14 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00014.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 15: FadeOut(ParametricFunction), etc.:   0%|          | 0/5 [00:00<?, ?it/s]
+                                                                                      
+                    INFO     Animation 15 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00015.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 16: FadeIn(VGroup of 2 submobjects), etc.:   0%|          | 0/5 [00:00<?, ?it/s]
+                                                                                          
+                    INFO     Animation 16 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00016.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 17: _MethodAnimation(ValueTracker):   0%|          | 0/6 [00:00<?, ?it/s]
+                                                                                   
+                    INFO     Animation 17 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00017.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 18: Indicate(VGroup of 2 submobjects):   0%|          | 0/4 [00:00<?, ?it/s]
+                                                                                      
+                    INFO     Animation 18 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00018.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 19: TransformFromCopy(SVGMobject), etc.:   0%|          | 0/2 [00:00<?, ?it/s]
+                                                                                        
+                    INFO     Animation 19 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00019.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 20: _MethodAnimation(ValueTracker), etc.:   0%|          | 0/4 [00:00<?, ?it/s]
+                                                                                         
+                    INFO     Animation 20 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00020.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 21: _MethodAnimation(ValueTracker):   0%|          | 0/3 [00:00<?, ?it/s]
+                                                                                   
+                    INFO     Animation 21 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00021.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 22: _MethodAnimation(ValueTracker), etc.:   0%|          | 0/5 [00:00<?, ?it/s]
+                                                                                         
+[10/06/26 00:59:37] INFO     Animation 22 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00022.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Waiting 23:   0%|          | 0/1 [00:00<?, ?it/s]
+                                                 
+                    INFO     Animation 23 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00023.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 24: Create(ParametricFunction), etc.:   0%|          | 0/3 [00:00<?, ?it/s]
+                                                                                     
+                    INFO     Animation 24 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00024.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 25: _MethodAnimation(ValueTracker):   0%|          | 0/10 [00:00<?, ?it/s]
+Animation 25: _MethodAnimation(ValueTracker):  70%|#######   | 7/10 [00:00<00:00, 66.39it/s]
+                                                                                            
+                    INFO     Animation 25 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00025.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Waiting 26:   0%|          | 0/2 [00:00<?, ?it/s]
+                                                 
+                    INFO     Animation 26 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00026.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 27: Create(Circle), etc.:   0%|          | 0/4 [00:00<?, ?it/s]
+                                                                         
+                    INFO     Animation 27 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00027.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 28: FadeIn(Arrow), etc.:   0%|          | 0/5 [00:00<?, ?it/s]
+Animation 28: FadeIn(Arrow), etc.: 100%|##########| 5/5 [00:00<00:00, 42.26it/s]
+                                                                                
+[10/06/26 00:59:38] INFO     Animation 28 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00028.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 29: _MethodAnimation(ValueTracker):   0%|          | 0/3 [00:00<?, ?it/s]
+                                                                                   
+                    INFO     Animation 29 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00029.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 30: TransformFromCopy(Line), etc.:   0%|          | 0/3 [00:00<?, ?it/s]
+                                                                                  
+                    INFO     Animation 30 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00030.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Waiting 31:   0%|          | 0/4 [00:00<?, ?it/s]
+                                                 
+                    INFO     Animation 31 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00031.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 32: _MethodAnimation(ValueTracker):   0%|          | 0/3 [00:00<?, ?it/s]
+                                                                                   
+                    INFO     Animation 32 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00032.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 33: _MethodAnimation(ValueTracker):   0%|          | 0/4 [00:00<?, ?it/s]
+Animation 33: _MethodAnimation(ValueTracker): 100%|##########| 4/4 [00:00<00:00, 38.67it/s]
+                                                                                           
+                    INFO     Animation 33 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00033.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 34: _MethodAnimation(ValueTracker):   0%|          | 0/4 [00:00<?, ?it/s]
+                                                                                   
+                    INFO     Animation 34 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00034.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 35: _MethodAnimation(ValueTracker):   0%|          | 0/4 [00:00<?, ?it/s]
+                                                                                   
+[10/06/26 00:59:39] INFO     Animation 35 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00035.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 36: _MethodAnimation(ValueTracker):   0%|          | 0/5 [00:00<?, ?it/s]
+Animation 36: _MethodAnimation(ValueTracker):  80%|########  | 4/5 [00:00<00:00, 34.57it/s]
+                                                                                           
+                    INFO     Animation 36 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00036.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 37: _MethodAnimation(ValueTracker):   0%|          | 0/4 [00:00<?, ?it/s]
+                                                                                   
+                    INFO     Animation 37 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00037.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Waiting 38:   0%|          | 0/2 [00:00<?, ?it/s]
+                                                 
+                    INFO     Animation 38 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00038.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 39: _MethodAnimation(ValueTracker):   0%|          | 0/11 [00:00<?, ?it/s]
+Animation 39: _MethodAnimation(ValueTracker):  82%|########1 | 9/11 [00:00<00:00, 79.77it/s]
+                                                                                            
+                    INFO     Animation 39 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00039.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Waiting 40:   0%|          | 0/4 [00:00<?, ?it/s]
+                                                 
+                    INFO     Animation 40 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00040.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 41: Create(ParametricFunction), etc.:   0%|          | 0/4 [00:00<?, ?it/s]
+                                                                                     
+                    INFO     Animation 41 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00041.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 42: Transform(VMobject):   0%|          | 0/4 [00:00<?, ?it/s]
+                                                                        
+                    INFO     Animation 42 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00042.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 43: Transform(VMobject):   0%|          | 0/4 [00:00<?, ?it/s]
+                                                                        
+[10/06/26 00:59:40] INFO     Animation 43 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00043.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Waiting 44:   0%|          | 0/3 [00:00<?, ?it/s]
+                                                 
+                    INFO     Animation 44 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00044.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 45: _MethodAnimation(ValueTracker):   0%|          | 0/9 [00:00<?, ?it/s]
+Animation 45: _MethodAnimation(ValueTracker):  78%|#######7  | 7/9 [00:00<00:00, 62.05it/s]
+                                                                                           
+                    INFO     Animation 45 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00045.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Waiting 46:   0%|          | 0/6 [00:00<?, ?it/s]
+                                                 
+                    INFO     Animation 46 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00046.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 47: _MethodAnimation(ValueTracker):   0%|          | 0/9 [00:00<?, ?it/s]
+Animation 47: _MethodAnimation(ValueTracker):  33%|###3      | 3/9 [00:00<00:00, 20.91it/s]
+Animation 47: _MethodAnimation(ValueTracker):  67%|######6   | 6/9 [00:00<00:00, 21.89it/s]
+Animation 47: _MethodAnimation(ValueTracker): 100%|##########| 9/9 [00:00<00:00, 22.16it/s]
+                                                                                           
+[10/06/26 00:59:41] INFO     Animation 47 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00047.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 48: _MethodAnimation(ValueTracker):   0%|          | 0/6 [00:00<?, ?it/s]
+Animation 48: _MethodAnimation(ValueTracker):  50%|#####     | 3/6 [00:00<00:00, 22.71it/s]
+Animation 48: _MethodAnimation(ValueTracker): 100%|##########| 6/6 [00:00<00:00, 22.62it/s]
+                                                                                           
+                    INFO     Animation 48 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00048.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 49: _MethodAnimation(ValueTracker):   0%|          | 0/7 [00:00<?, ?it/s]
+Animation 49: _MethodAnimation(ValueTracker):  57%|#####7    | 4/7 [00:00<00:00, 31.06it/s]
+                                                                                           
+                    INFO     Animation 49 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00049.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 50: _MethodAnimation(ValueTracker):   0%|          | 0/8 [00:00<?, ?it/s]
+Animation 50: _MethodAnimation(ValueTracker):  50%|#####     | 4/8 [00:00<00:00, 31.67it/s]
+Animation 50: _MethodAnimation(ValueTracker): 100%|##########| 8/8 [00:00<00:00, 31.28it/s]
+                                                                                           
+[10/06/26 00:59:42] INFO     Animation 50 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00050.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 51: _MethodAnimation(ValueTracker):   0%|          | 0/11 [00:00<?, ?it/s]
+Animation 51: _MethodAnimation(ValueTracker):  45%|####5     | 5/11 [00:00<00:00, 40.23it/s]
+Animation 51: _MethodAnimation(ValueTracker):  91%|######### | 10/11 [00:00<00:00, 39.97it/s]
+                                                                                             
+                    INFO     Animation 51 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00051.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Waiting 52:   0%|          | 0/4 [00:00<?, ?it/s]
+                                                 
+                    INFO     Animation 52 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00052.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 53: _MethodAnimation(ValueTracker):   0%|          | 0/11 [00:00<?, ?it/s]
+Animation 53: _MethodAnimation(ValueTracker):  82%|########1 | 9/11 [00:00<00:00, 83.91it/s]
+                                                                                            
+                    INFO     Animation 53 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00053.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Waiting 54:   0%|          | 0/4 [00:00<?, ?it/s]
+                                                 
+[10/06/26 00:59:43] INFO     Animation 54 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00054.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Waiting 55:   0%|          | 0/3 [00:00<?, ?it/s]
+                                                 
+                    INFO     Animation 55 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00055.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 56: _MethodAnimation(ValueTracker):   0%|          | 0/5 [00:00<?, ?it/s]
+Animation 56: _MethodAnimation(ValueTracker):  80%|########  | 4/5 [00:00<00:00, 38.15it/s]
+                                                                                           
+                    INFO     Animation 56 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00056.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Waiting 57:   0%|          | 0/3 [00:00<?, ?it/s]
+                                                 
+                    INFO     Animation 57 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00057.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Animation 58: _MethodAnimation(ValueTracker):   0%|          | 0/3 [00:00<?, ?it/s]
+                                                                                   
+                    INFO     Animation 58 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00058.mp4'                               
+                    INFO     Caching disabled.             cairo_renderer.py:81
+
+Waiting 59:   0%|          | 0/1 [00:00<?, ?it/s]
+                                                 
+                    INFO     Animation 59 : Partial    scene_file_writer.py:192
+                             movie file written in                             
+                             'C:\Users\samue\OneDrive\                         
+                             Documents\ChatGPT\Explana                         
+                             tion Video                                        
+                             Skill\examples\heat\media                         
+                             \videos\scene\480p15\part                         
+                             ial_movie_files\HeatFilm\                         
+                             uncached_00059.mp4'                               
+                    INFO     Combining to Movie file.  scene_file_writer.py:952
+                    INFO                              scene_file_writer.py:1103
+                             File ready at                                     
+                             'C:\Users\samue\OneDrive                          
+                             \Documents\ChatGPT\Expla                          
+                             nation Video                                      
+                             Skill\examples\heat\medi                          
+                             a\videos\scene\480p15\He                          
+                             atFilm.mp4'                                       
+                                                                               
+                    INFO     Rendered HeatFilm                     scene.py:290
+                             Played 60 animations                              

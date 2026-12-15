@@ -1,0 +1,2687 @@
+{
+  "source": "explorer.js",
+  "sha256": "6afc7d0d12a22f5f7cc2c85f35f65d37f746571e2de3bdaa3f9dd56635f8d8c9",
+  "compiledStates": 16,
+  "status": "pass",
+  "results": [
+    {
+      "molecule": "methanol",
+      "representation": "ball-and-stick",
+      "labels": true,
+      "atoms": 6,
+      "bondRods": 5,
+      "measured": {
+        "carbonAngles": [
+          109.90985201023602,
+          109.90823067598986,
+          109.90823067598986,
+          109.03270559530534,
+          109.03270559530534,
+          109.02503345872013
+        ]
+      },
+      "annotationBounds": [
+        {
+          "canvas": [
+            1280,
+            720
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            800
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            1039
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1280,
+            616
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            695
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            935
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            360
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "molecule": "methanol",
+      "representation": "ball-and-stick",
+      "labels": false,
+      "atoms": 6,
+      "bondRods": 5,
+      "measured": {
+        "carbonAngles": [
+          109.90985201023602,
+          109.90823067598986,
+          109.90823067598986,
+          109.03270559530534,
+          109.03270559530534,
+          109.02503345872013
+        ]
+      },
+      "annotationBounds": [
+        {
+          "canvas": [
+            1280,
+            720
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            800
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            1039
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1280,
+            616
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            695
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            935
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            360
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "molecule": "methanol",
+      "representation": "space-filling",
+      "labels": true,
+      "atoms": 6,
+      "bondRods": 0,
+      "measured": {
+        "carbonAngles": [
+          109.90985201023602,
+          109.90823067598986,
+          109.90823067598986,
+          109.03270559530534,
+          109.03270559530534,
+          109.02503345872013
+        ]
+      },
+      "annotationBounds": [
+        {
+          "canvas": [
+            1280,
+            720
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            800
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            1039
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1280,
+            616
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            695
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            935
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            360
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "molecule": "methanol",
+      "representation": "space-filling",
+      "labels": false,
+      "atoms": 6,
+      "bondRods": 0,
+      "measured": {
+        "carbonAngles": [
+          109.90985201023602,
+          109.90823067598986,
+          109.90823067598986,
+          109.03270559530534,
+          109.03270559530534,
+          109.02503345872013
+        ]
+      },
+      "annotationBounds": [
+        {
+          "canvas": [
+            1280,
+            720
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            800
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            1039
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1280,
+            616
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            695
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            935
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            360
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999986,
+              "right": 138.05639999999997,
+              "top": 24.1998,
+              "bottom": 53.798636
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "molecule": "oxygen",
+      "representation": "ball-and-stick",
+      "labels": true,
+      "atoms": 2,
+      "bondRods": 2,
+      "measured": {},
+      "annotationBounds": [
+        {
+          "canvas": [
+            1280,
+            720
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            800
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            1039
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1280,
+            616
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            695
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            935
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            360
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "molecule": "oxygen",
+      "representation": "ball-and-stick",
+      "labels": false,
+      "atoms": 2,
+      "bondRods": 2,
+      "measured": {},
+      "annotationBounds": [
+        {
+          "canvas": [
+            1280,
+            720
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            800
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            1039
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1280,
+            616
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            695
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            935
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            360
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "molecule": "oxygen",
+      "representation": "space-filling",
+      "labels": true,
+      "atoms": 2,
+      "bondRods": 0,
+      "measured": {},
+      "annotationBounds": [
+        {
+          "canvas": [
+            1280,
+            720
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            800
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            1039
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1280,
+            616
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            695
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            935
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            360
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "molecule": "oxygen",
+      "representation": "space-filling",
+      "labels": false,
+      "atoms": 2,
+      "bondRods": 0,
+      "measured": {},
+      "annotationBounds": [
+        {
+          "canvas": [
+            1280,
+            720
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            800
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            1039
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1280,
+            616
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            695
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            935
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            360
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999982,
+              "right": 60.46306199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "molecule": "carbon dioxide",
+      "representation": "ball-and-stick",
+      "labels": true,
+      "atoms": 3,
+      "bondRods": 4,
+      "measured": {
+        "OCO": 180
+      },
+      "annotationBounds": [
+        {
+          "canvas": [
+            1280,
+            720
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            800
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            1039
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1280,
+            616
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            695
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            935
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            360
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "molecule": "carbon dioxide",
+      "representation": "ball-and-stick",
+      "labels": false,
+      "atoms": 3,
+      "bondRods": 4,
+      "measured": {
+        "OCO": 180
+      },
+      "annotationBounds": [
+        {
+          "canvas": [
+            1280,
+            720
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            800
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            1039
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1280,
+            616
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            695
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            935
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            360
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "molecule": "carbon dioxide",
+      "representation": "space-filling",
+      "labels": true,
+      "atoms": 3,
+      "bondRods": 0,
+      "measured": {
+        "OCO": 180
+      },
+      "annotationBounds": [
+        {
+          "canvas": [
+            1280,
+            720
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            800
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            1039
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1280,
+            616
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            695
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            935
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            360
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "molecule": "carbon dioxide",
+      "representation": "space-filling",
+      "labels": false,
+      "atoms": 3,
+      "bondRods": 0,
+      "measured": {
+        "OCO": 180
+      },
+      "annotationBounds": [
+        {
+          "canvas": [
+            1280,
+            720
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            800
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            1039
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1280,
+            616
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            695
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            935
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            360
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.99999999999998,
+              "right": 85.01106199999998,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "molecule": "water",
+      "representation": "ball-and-stick",
+      "labels": true,
+      "atoms": 3,
+      "bondRods": 2,
+      "measured": {
+        "HOH": 104.49999999999999
+      },
+      "annotationBounds": [
+        {
+          "canvas": [
+            1280,
+            720
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999957,
+              "right": 88.04239999999994,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            800
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 24.000000000000014,
+              "right": 88.0424,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            1039
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999957,
+              "right": 88.04239999999994,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1280,
+            616
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999957,
+              "right": 88.04239999999994,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            695
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 24.000000000000014,
+              "right": 88.0424,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            935
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999957,
+              "right": 88.04239999999994,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            360
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 24.000000000000014,
+              "right": 88.0424,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "molecule": "water",
+      "representation": "ball-and-stick",
+      "labels": false,
+      "atoms": 3,
+      "bondRods": 2,
+      "measured": {
+        "HOH": 104.49999999999999
+      },
+      "annotationBounds": [
+        {
+          "canvas": [
+            1280,
+            720
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999957,
+              "right": 88.04239999999994,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            800
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 24.000000000000014,
+              "right": 88.0424,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            1039
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999957,
+              "right": 88.04239999999994,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1280,
+            616
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999957,
+              "right": 88.04239999999994,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            695
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 24.000000000000014,
+              "right": 88.0424,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            935
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999957,
+              "right": 88.04239999999994,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            360
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 24.000000000000014,
+              "right": 88.0424,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 23.999999999999986,
+              "right": 144.61499999999998,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "molecule": "water",
+      "representation": "space-filling",
+      "labels": true,
+      "atoms": 3,
+      "bondRods": 0,
+      "measured": {
+        "HOH": 104.49999999999999
+      },
+      "annotationBounds": [
+        {
+          "canvas": [
+            1280,
+            720
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999957,
+              "right": 88.04239999999994,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            800
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 24.000000000000014,
+              "right": 88.0424,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            1039
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999957,
+              "right": 88.04239999999994,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1280,
+            616
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999957,
+              "right": 88.04239999999994,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            695
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 24.000000000000014,
+              "right": 88.0424,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            935
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999957,
+              "right": 88.04239999999994,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            360
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 24.000000000000014,
+              "right": 88.0424,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "molecule": "water",
+      "representation": "space-filling",
+      "labels": false,
+      "atoms": 3,
+      "bondRods": 0,
+      "measured": {
+        "HOH": 104.49999999999999
+      },
+      "annotationBounds": [
+        {
+          "canvas": [
+            1280,
+            720
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999957,
+              "right": 88.04239999999994,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            800
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 24.000000000000014,
+              "right": 88.0424,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            1039
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999957,
+              "right": 88.04239999999994,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1280,
+            616
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999957,
+              "right": 88.04239999999994,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            695
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 24.000000000000014,
+              "right": 88.0424,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            1530,
+            935
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 23.999999999999957,
+              "right": 88.04239999999994,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        },
+        {
+          "canvas": [
+            640,
+            360
+          ],
+          "bounds": [
+            {
+              "id": "molecule-formula",
+              "left": 24.000000000000014,
+              "right": 88.0424,
+              "top": 24.465,
+              "bottom": 53.535
+            },
+            {
+              "id": "model-note",
+              "left": 24.000000000000007,
+              "right": 134.16,
+              "top": 64.0075,
+              "bottom": 75.9925
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "preservedFrom": "b1c9acb07ebd3a255fc1a45ffe11d5ccb8e7f1ed6d015906786290e54cd7a204",
+  "preservation": "All compiled molecule elements, controls and camera tracks equal predecessor in all 16 states. Only formula/note screen placements changed.",
+  "limits": "Numerical native compilation/evaluation only. Visual inspection and browser interaction are separate receipts."
+}

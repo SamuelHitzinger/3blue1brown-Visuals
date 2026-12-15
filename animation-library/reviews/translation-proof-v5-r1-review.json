@@ -1,0 +1,54 @@
+{
+  "topic": "translation-frame",
+  "candidate": "proof",
+  "sha256": "2507c2f96213cb8bc6e19267721747af7fd963f2032032ac7e356e2a5bc89f90",
+  "duration": 8,
+  "skillVersion": "v5",
+  "reviewer": "/root",
+  "status": "independent rendered review ready; author current receipt pending",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "ready",
+    "reference_style": "ready",
+    "technical_delivery": "ready"
+  },
+  "canonicalImagesViewed": [
+    1.5,
+    2.89,
+    2.9,
+    5
+  ],
+  "livePlaybackSamples": [
+    1.69,
+    4.546
+  ],
+  "pauseObservedTime": 7.471,
+  "seekTimes": [
+    1.5,
+    2.2,
+    8
+  ],
+  "tallViews": [
+    1.69,
+    4.546,
+    2.2,
+    8
+  ],
+  "reasoning": "Actual displayed5prime GGU3prime pairs with3prime CCA5prime; AAA/UUU also valid. Anticodons remain paired while donor acceptor arm bends. Same three-residue chain loses Gly attachment exactly as fourth-residue bond to incoming Lys appears; Lys attachment persists. Intact transcript and both paired tRNAs then move exactly one codon left within fixed ribosome, ending Gly E, Lys-chain P, UCU empty A. Schematic label prevents atomistic trajectory claim. No kinetics scale implied.",
+  "style": "Large molecular schematic owns frame. Local site letters and nearby tRNA names connect directly to persistent objects. Orange chain continuity and colored tRNA attachment make transfer visible without explanatory footer. Position displacement, surviving triplets, and fixed E/P/A frame earn progression. Native component continuity transfers approved baseline mechanism to biology without artificial axes.",
+  "readability": "Corrected base legible in setup.2.89 and2.9 boundary witnesses distinguish donor linkage removal and new peptide bond. Local labels avoid enclosure and strands. Tall endpoint retains complete transcript and unoccluded controls. No material readability issue found in inspected states.",
+  "technical": "Read complete original source and repaired diff intent, complete updated verifier, bound native metrics and critical compiled labels.961 states assert complement map from actual compiled letters, pairing incidence, triplet spacing, unique chain IDs, ownership switch and190px displacement. Report has no collisions or glyph overlap.11 actual source-bound JPG captures independently checked for format,dimensions,SHA,time. Native play/pause and backward-forward seeks observed.",
+  "repairProvenance": {
+    "productionTriggered": 1,
+    "parentTriggered": 0,
+    "authorIndependentDetection": false,
+    "originalSha256": "9e10322f2843964908895f6b75e212bcaa74665c23daecaf0e7de3a3a89b3b71",
+    "originalDefect": "CCU incorrectly paired to GGU; original literal-preservation test falsely counted as antiparallel-pairing evidence.",
+    "repair": "Single displayed base U\u2192A and independent complement oracle; production report states961-state equivalence outside changedglyph; parent has not independently rerun equivalence."
+  },
+  "evidence": [
+    "../production-captures/translation-frame/proof-2507c2f96213/capture-manifest.json",
+    "translation-independent-oracle.json"
+  ],
+  "limits": "Short hard-operation proof, not full lesson. Full must establish decoding setup and second cycle at readable pace. Still samples/live sampled playback do not cover everyframe. Fullscreen API unverified. Author receipt required before release."
+}

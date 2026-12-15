@@ -1,0 +1,129 @@
+{
+  "topic": "dynamic-equilibrium",
+  "sourceSha256": "eabbe54a28b6ff3516b0f2cc99298eaffbff179093b6800cab89f3be7eff4514",
+  "operator": "/root",
+  "modality": "Native live slider-seek PNGs; parent capture assistance, not author inspection or independent acceptance",
+  "captures": [
+    {
+      "requestedTime": 0.4,
+      "path": "0.400-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\".\n1 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\n\t2 container Equal rates, unequal populations animation player\n\t\t3 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Equal rates, unequal populations \u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/proof-eabbe54a28b6.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 0.4000000059604645, Details: 0.4, ID: scrubber\n\t\t\t\t\t18 text 0:00 / 0:08\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 0.4000000059604645, Details: 0.4, ID: scrubber",
+      "sha256": "6a060e785fbb3eca3df5d1eba8e6a27f057d25c071ec26ec1d22b328caf02fa0",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 0.4
+    },
+    {
+      "requestedTime": 1.3,
+      "path": "1.300-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\".\n1 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\n\t2 container Equal rates, unequal populations animation player\n\t\t3 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Equal rates, unequal populations \u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/proof-eabbe54a28b6.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 1.2999999523162842, Details: 1.3, ID: scrubber\n\t\t\t\t\t18 text 0:01 / 0:08\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 1.2999999523162842, Details: 1.3, ID: scrubber",
+      "sha256": "1868e9d9dafef5c620005a61285e5129245b38869b29b8a0b1cba11f07349632",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 1.3
+    },
+    {
+      "requestedTime": 2.35,
+      "path": "2.350-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\".\n1 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\n\t2 container Equal rates, unequal populations animation player\n\t\t3 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Equal rates, unequal populations \u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/proof-eabbe54a28b6.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 2.3499999046325684, Details: 2.35, ID: scrubber\n\t\t\t\t\t18 text 0:02 / 0:08\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 2.3499999046325684, Details: 2.35, ID: scrubber",
+      "sha256": "3e955e80c305c84a6b6c6c1396210b14ebdb99031a10cc47fa4b2793fa030c98",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 2.35
+    },
+    {
+      "requestedTime": 3.2,
+      "path": "3.200-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\".\n1 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\n\t2 container Equal rates, unequal populations animation player\n\t\t3 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Equal rates, unequal populations \u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/proof-eabbe54a28b6.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 3.200000047683716, Details: 3.2, ID: scrubber\n\t\t\t\t\t18 text 0:03 / 0:08\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 3.200000047683716, Details: 3.2, ID: scrubber",
+      "sha256": "d21a56d3500de73c106a59659470f25ce376d11f0e5c6c42c140153030bae712",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 3.2
+    },
+    {
+      "requestedTime": 4.6,
+      "path": "4.600-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\".\n1 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\n\t2 container Equal rates, unequal populations animation player\n\t\t3 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Equal rates, unequal populations \u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/proof-eabbe54a28b6.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 4.599999904632568, Details: 4.6, ID: scrubber\n\t\t\t\t\t18 text 0:04 / 0:08\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 4.599999904632568, Details: 4.6, ID: scrubber",
+      "sha256": "6483ba1d6c906e9925bde97b789602d3f2a8773b62004dc08ac4f2ecbc0e6bad",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 4.6
+    },
+    {
+      "requestedTime": 5.16,
+      "path": "5.160-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\".\n1 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\n\t2 container Equal rates, unequal populations animation player\n\t\t3 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Equal rates, unequal populations \u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/proof-eabbe54a28b6.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 5.159999847412109, Details: 5.16, ID: scrubber\n\t\t\t\t\t18 text 0:05 / 0:08\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 5.159999847412109, Details: 5.16, ID: scrubber",
+      "sha256": "6b708a3785b7154b23c7e15887b56518ef4b7d4d69c32e6a2b79a8c174a17b3d",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 5.16
+    },
+    {
+      "requestedTime": 5.82,
+      "path": "5.820-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\".\n1 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\n\t2 container Equal rates, unequal populations animation player\n\t\t3 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Equal rates, unequal populations \u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/proof-eabbe54a28b6.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 5.820000171661377, Details: 5.82, ID: scrubber\n\t\t\t\t\t18 text 0:05 / 0:08\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 5.820000171661377, Details: 5.82, ID: scrubber",
+      "sha256": "5b986dd9413bf6f20c5d1dcfb4e0121389633e28763e5e25eb2f4caf7bea8480",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 5.82
+    },
+    {
+      "requestedTime": 6.64,
+      "path": "6.640-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\".\n1 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\n\t2 container Equal rates, unequal populations animation player\n\t\t3 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Equal rates, unequal populations \u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/proof-eabbe54a28b6.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 6.639999866485596, Details: 6.64, ID: scrubber\n\t\t\t\t\t18 text 0:06 / 0:08\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 6.639999866485596, Details: 6.64, ID: scrubber",
+      "sha256": "ebe48287ab7d2b8645a2e1717cd7a54265e5b0ba9213ad9c56bde756335f91d4",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 6.64
+    },
+    {
+      "requestedTime": 7.4,
+      "path": "7.400-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\".\n1 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\n\t2 container Equal rates, unequal populations animation player\n\t\t3 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Equal rates, unequal populations \u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/proof-eabbe54a28b6.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 7.400000095367432, Details: 7.4, ID: scrubber\n\t\t\t\t\t18 text 0:07 / 0:08\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 7.400000095367432, Details: 7.4, ID: scrubber",
+      "sha256": "cc9c1d4516efd19e023cc7e340e9c20bcb3ef4cbbb739003ee55231972797afa",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 7.4
+    },
+    {
+      "requestedTime": 7.999,
+      "path": "7.999-1280x720.png",
+      "ax": "Browser tab: 6, Title: \"Equal rates, unequal populations \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\".\n1 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof\n\t2 container Equal rates, unequal populations animation player\n\t\t3 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Equal rates, unequal populations \u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/proof-eabbe54a28b6.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 7.999000072479248, Details: 7.999, ID: scrubber\n\t\t\t\t\t18 text 0:07 / 0:08\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 7.999000072479248, Details: 7.999, ID: scrubber",
+      "sha256": "d5d8df4193f79edfad6f80db583059fb07fc3ad3162e0af3c3a7e6cea08f258e",
+      "actualViewport": [
+        1280,
+        720
+      ],
+      "observedSliderTime": 7.999
+    },
+    {
+      "requestedTime": 7.999,
+      "path": "7.999-1530x1039.png",
+      "ax": "Browser tab: 4, Title: \"Equal rates, unequal populations \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof&t=7.999\".\n1 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof&t=7.999\n\t2 container Equal rates, unequal populations animation player\n\t\t3 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof&t=7.999&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Equal rates, unequal populations, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Equal rates, unequal populations \u00b7 motion proof\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/proof-eabbe54a28b6.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/proof-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 7.999000072479248, Details: 7.999, ID: scrubber\n\t\t\t\t\t18 text 0:07 / 0:08\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 1 AXWebArea Equal rates, unequal populations \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=dynamic-equilibrium&mode=proof&t=7.999",
+      "sha256": "7c6984fa230b95d8ec5e9ed784a23485329598cce03544b71fab10313263fc78",
+      "actualViewport": [
+        1530,
+        1039
+      ],
+      "observedSliderTime": 7.999
+    }
+  ]
+}

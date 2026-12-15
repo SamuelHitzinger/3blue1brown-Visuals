@@ -1,0 +1,62 @@
+{
+  "source": "proof.js",
+  "sourceSha256": "7cbdbf074406136ff02a88593b5e7618f0e9d72198b07ff244fdb33d523d2eb5",
+  "duration": 7.800000000000001,
+  "status": "awaiting live review",
+  "setup": [
+    1
+  ],
+  "hardestInterior": [
+    1.95,
+    2.7,
+    3.3,
+    4,
+    4.6
+  ],
+  "result": [
+    5.8,
+    7.8
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "controls": {
+    "navigation": [
+      0,
+      44
+    ],
+    "transport": [
+      640,
+      720
+    ]
+  },
+  "closestApproaches": {
+    "minGlyph": {
+      "distance": 15.984499999999997,
+      "time": 0.041666666666666664,
+      "labels": [
+        "selected-event",
+        "schematic-note"
+      ]
+    },
+    "minStroke": {
+      "distance": 5.558298079601826,
+      "time": 4.5,
+      "label": "atom-transferred-H-label",
+      "stroke": "new-O-H-bond"
+    }
+  },
+  "requestedRelations": "Stable selected H and glyph; fading old bond and emerging O−H bond; unchanged A/O/original-H; no wrong species labels during transfer; result local A−/water and net−1; source/time-bound JPEG native player stills with controls. Full expansion waits for independent four-part gate.",
+  "topic": "buffer-proton-transfer",
+  "candidate": "proof",
+  "skillVersion": "v7",
+  "url": "http://127.0.0.1:5175/?topic=buffer-proton-transfer&mode=proof",
+  "independentReviewer": "/root"
+}

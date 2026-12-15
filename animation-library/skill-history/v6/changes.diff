@@ -1,0 +1,63 @@
+--- v5/ANI1.md
++++ v6/ANI1.md
+@@ -76,6 +76,12 @@
+ comparative claim, make the changed opportunities or constraints visible in a
+ shared context. Added objects plus a conclusion label do not establish causation.
+ Use only checks relevant to the scene; do not add universal geometry scaffolding.
++Derive critical subject expectations from a definition, calculation, or primary
++subject source independently of the scene's chosen literals. Then check the
++actual depicted participants against that relation. Preserving an authored base
++sequence, for example, does not establish complementary pairing. A direct
++derivation is sufficient where it establishes the claim; check the lesson's
++critical relations rather than collecting unrelated facts.
+ Choose repeated marks by their depicted meaning, not authoring chunk boundaries.
+ Inspect whether spacing, size, or density implies an unintended quantity; preserve
+ variation when that variation carries the intended explanation.
+@@ -114,6 +120,11 @@
+ annotation-to-object contact while preventing strokes from crossing glyphs.
+ Trace the whole connector route past nearby competing referents. Reaching the
+ right endpoint is insufficient if the route visually assigns it to another label.
++Also read neighboring labels as a group without their connectors: proximity can
++attach an arc label to a clock or combine two endpoint labels into one expression
++even when glyph bounds never overlap. Make each label's intended object or group
++clear through local placement and anchoring. Judge the resulting meaning, not a
++universal minimum gap; closely set notation can be correct.
+ 
+ **Render one representative 3–8 second motion proof first.** Include setup, the
+ hard explanatory transformation, endpoint, and hold at delivery aspect ratio.
+--- v5/ORCH1.md
++++ v6/ORCH1.md
+@@ -62,7 +62,12 @@
+ Select a small number of scene-specific visible relations to verify alongside
+ numeric invariants: defining-point incidence, participant ownership, or the actual
+ interaction supporting a comparison. Include labels' own enclosures and obsolete
+-guide strokes in interior review. A correct slope or endpoint does not certify
++guide strokes in interior review. Derive those critical subject expectations
++independently of authored literals, using a definition, calculation, or primary
++subject source; agreement with an author's expected string alone is insufficient.
++Include direct label grouping and competing referents even without connectors or
++glyph overlap. Judge local association rather than imposing a universal gap.
++A correct slope or endpoint does not certify
+ the finite geometry shown. Record who first found each defect and whether a
+ parent cue preceded author inspection; repair counts alone are not evidence of
+ independent detection or improved generation.
+--- v5/ani1-references/review-gate.md
++++ v6/ani1-references/review-gate.md
+@@ -56,12 +56,16 @@
+ Inspect whether the displayed finite objects instantiate their claimed relation,
+ not merely whether associated numbers agree. Check defining points and current
+ participants, including sign changes and exhausted sets. Include glyph clearance
+-from their own enclosures and guide strokes whose role has ended. For comparative
++from their own enclosures and guide strokes whose role has ended. Establish the
++critical subject relation independently of authored literals before checking its
++depicted participants; correct transcription can preserve a wrong model.
++For comparative
+ mechanisms, identify what visibly changed under the shared conditions; added
+ objects and a final assertion alone do not earn the claim. Record defect discovery
+ provenance separately from who performed the repair.
+ 
+ Read the combined display: does a connector route suggest a competing referent,
++do nearby unconnected labels imply the wrong group despite clear glyph bounds,
+ does repeated spacing imply an unintended quantity, or does a complete expression
+ misidentify a subtotal as a finished result? Inspect boundaries and holds as well
+ as individual values. Distinguish target-operation labels during construction

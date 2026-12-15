@@ -1,0 +1,53 @@
+{
+  "topic": "dynamic-equilibrium",
+  "candidate": "proof",
+  "sha256": "412f9f5c2f9412d78b88d444d872c408e7e2e610dcb4550036b4bc77383a015c",
+  "duration": 8,
+  "skillVersion": "v4",
+  "reviewer": "/root",
+  "status": "accepted after independent live review of r1 repair",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "ready",
+    "reference_style": "ready",
+    "technical_delivery": "ready"
+  },
+  "playbackSamples": [
+    4.642,
+    6.663
+  ],
+  "seekTimes": [
+    7.999,
+    4.4,
+    6.4,
+    2.1
+  ],
+  "restartObservedTime": 0.214,
+  "discoveryProvenance": "Author reported specific6.64 rail contact before parent inspected that canonical image. Parent confirmed after cue. Parent earlier considered reference/current scope but had not independently recorded this contact. Count author-triggered1,parent-cued0.",
+  "authorRenderReceipt": "../topics/dynamic-equilibrium/candidates/proof-412f9f5c2f94-author-inspection.json",
+  "reasoning": "Eight40px and four80px per-particle contributions translate into equal320px sums. Separate unsynchronized illustrative events preserve12 identities and update current counts7/5,8/4,9/3; reference equations explicitly remain8/4. No measured event-rate claim. Full initial-to-balance explanation remains pending.",
+  "style": "Persistent particles and transported per-particle length segments still earn equal aggregate rates from unequal populations. Color roles remain fixed. Removing obsolete rails resolves false object ownership. Model assumptions and event timing cue are scientifically relevant; they do not replace the contribution construction. Reference sums remain visibly scoped to8A4B while current tally fluctuates.",
+  "scopeObservation": "Reference/current distinction is sufficient in sampled states, though full expansion should keep equations and reference geometry locally associated. No unrelated composition redesign required.",
+  "method": "Read full frozen source,961-sample native verifier and model assumptions. Independent tall native playback/seek screenshots, source-bound capture assistance, canonical6.64 after author cue. Independent model oracle and Gillespie source support propensity interpretation.",
+  "evidence": [
+    "../production-captures/dynamic-equilibrium/proof-412f9f5c2f94/capture-manifest.json",
+    "equilibrium-proof-v4-r0-revise.json",
+    "equilibrium-independent-oracle.json"
+  ],
+  "limits": "Sampled playback and stills, not continuous every-frame review. Full lesson and browser fullscreen API unverified.",
+  "authorRepairCycles": 1,
+  "parentCorrectiveCycles": 0,
+  "pauseObservedTime": 5.915,
+  "canonicalImagesViewed": [
+    6.64
+  ],
+  "priorFinding": {
+    "object": "common-end and particle-10",
+    "time": 6.64,
+    "issue": "Pulsing current particle visually joins the historical sum comparison rail, suggesting a false current-particle to rate-endpoint connection.",
+    "requiredCorrection": "Retire comparison rails after their equality hold and before illustrative conversions; inspect all event pulses in current-source rendering."
+  },
+  "repairVerification": "Read exact source diff: only remove(common-start/common-end) added after reference equality hold at4.6. Current immutable SHA and live link match. Read native repair verifier:961 states,552 identical prephase frames,49617 exact unaffected element comparisons; original contact reproduced\u22120.10px at6.65, repaired minimum particle/stroke gap60.05px. Viewed canonical6.64 and live tall6.663: pulsing particle has no obsolete comparison rail. Tall7.999 result and backward2.1 construction remain legible.",
+  "technical": "Play observed4.642 and6.663. Explicit pause5.915 confirmed in first playback run. Near-end second intended pause occurred after auto-stop and restarted at.214; do not count it as pause evidence. Slider seek2.1 stopped playback and restored construction. Current-source nine captures dimensions/times/hash/source-link checked.",
+  "authorInspection": "Read complete nine-image Markdown receipt and JSON provenance; matched every image hash. Author actually viewed all current-source captures, verified retirement around4.6 and affected pulse6.64; no new material finding. Source unchanged and original receipts preserved."
+}

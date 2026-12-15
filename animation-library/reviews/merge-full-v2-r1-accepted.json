@@ -1,0 +1,23 @@
+{
+  "topic": "merge-invariant",
+  "sha256": "53e2a56058cf765ee2f6833afcf936d2a30998eef305e9e1bddc5cc3732c15f3",
+  "duration": 74,
+  "skillVersion": "v2",
+  "reviewer": "/root",
+  "status": "accepted full lesson",
+  "verdicts": {"reasoning":"ready","visual_readability":"ready","reference_style":"ready","technical_delivery":"ready"},
+  "parentCorrectiveCycles": 0,
+  "authorFullPreSubmissionRepairs": 1,
+  "authorRenderReceipt": "../topics/merge-invariant/scene-author-inspection.json",
+  "method": "Exact immutable source/hash, native verification and verifier coverage, source-bound ten-image author receipt; independent native browser seeks across all stages and screenshots sampled during playback.",
+  "viewport": "Natural1530x1039 uniformly fitting canonical1280x720 stage. Current author captures include canonical and tall result. Shared host unchanged.",
+  "seekTimes": [0,4.5,7,16,22,29.65,36,44,47,52,55,59,60,63,74],
+  "playbackSampleTimes": [36.249,38.685,59.232,61.95,66.31],
+  "pauseObservedTimes": [43.316,67.321],
+  "evidence": ["merge-full-v2-r1-exhaustion.png","merge-full-v2-r1-end.png"],
+  "reasoning": "Specific input halves explicitly already sorted. Adjacent inequalities and head bounds earn exposed-head comparison. Each minimum head moves into a growing sorted prefix; remaining-head bounds stay consistent. Stable equal-key choice p2 before p5 preserves original order, with persistent identity badges and ghost input evidence. Exhausted right run leaves only8, appended correctly. Small final merge join connects the same runs/output; no unearned recursive-sorting or complexity claim.",
+  "style": "Persistent token world owns frame, meaningful comparison rings/leaders and transport, invariant notation beside current prefix, fixed run-origin colors and retained input. Result remains actual construction rather than recap card. Discrete comparisons and placements suit algorithm topic.",
+  "readability": "Own-token badges fit, sampled transports and glyphs remain clear. Repaired exhausted-state label has no obsolete comparison connector. Controls do not obscure explanation. Quiet original evidence remains secondary.",
+  "technical": "Published source hash matches inspected source and live Source link. Native8881samples check identities, own-enclosure glyph containment, head choices, sorted-prefix bounds, stable tie and absence of exhausted-state connector. Deterministic compile/seek report inspected. Browser play/pause, backward/forward seeks and74s end state observed.",
+  "limits": "Sampled live playback/stills, not uninterrupted every-frame perceptual coverage. Numerical glyph bounds exclude general comparison connectors; actual sampled display reviewed separately. Browser fullscreen API unverified."
+}

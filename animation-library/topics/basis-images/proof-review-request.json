@@ -1,0 +1,32 @@
+{
+  "topic": "basis-images",
+  "candidate": "proof",
+  "skillVersion": "v0",
+  "sourceSha256": "0154a23ee05b6ae4993ef0c233e7372f734eebe89a12133d280c06a9828c16d1",
+  "url": "http://127.0.0.1:5175/?topic=basis-images&mode=proof",
+  "duration": 7,
+  "intervals": [
+    {
+      "start": 0,
+      "end": 1,
+      "purpose": "Initial original vector and component identities"
+    },
+    {
+      "start": 1,
+      "end": 2.5,
+      "purpose": "Shear e2 to Ae2"
+    },
+    {
+      "start": 3,
+      "end": 4.5,
+      "purpose": "Translate transformed component head-to-tail"
+    },
+    {
+      "start": 4.5,
+      "end": 7,
+      "purpose": "Earn and hold resultant vector"
+    }
+  ],
+  "independentReviewer": "/root",
+  "status": "awaiting live review"
+}

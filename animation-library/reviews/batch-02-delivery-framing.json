@@ -1,0 +1,11 @@
+{
+  "finding": "At natural IAB viewport1530x1039, fixed camera-height wave proof crops left y/A label; intended1280x720 view shows it fully.",
+  "classification": "Shared delivery framing gap, distinct from scene-specific label overlap",
+  "candidate": "wave-superposition/proof-21ba22e79577.js",
+  "causeEvidence": "Wave source has fixed2D camera height; horizontal world field therefore varies with canvas aspect. SN2 also has screen-space annotations authored for1280x720, so changing only world camera would not keep all geometry aligned.",
+  "requestedRepair": "Orchestrator to contain and proportionally fit canonical native player composition in available fullscreen viewport using supported host mechanisms, without changing pinned scene source or engine.",
+  "verification": "Native iframe containment reviewed in source; actual2D Bayes/wave and3D SN2 inspected at1280x720 and1530x1039. Proportional fit preserves annotation/world alignment and keeps controls accessible. Play/pause, backward/forward seeking and pinned source-link identity observed. ResizeObserver settles after resize; immediate transient capture was replaced with settled evidence.",
+  "evidence": ["sn2-proof-v1-r2-fitted.png","wave-proof-v1-r2-fitted.png","bayes-proof-v1-end.png"],
+  "fullScreenCaveat": "Viewport fit and browser/OS fullscreen API behavior are separate; fullscreen API remains unverified unless an actual transition is observed.",
+  "counting": "Host framing work is an infrastructure repair, not a scene corrective cycle. Do not use its success as proof of skill-induced generation improvement."
+}

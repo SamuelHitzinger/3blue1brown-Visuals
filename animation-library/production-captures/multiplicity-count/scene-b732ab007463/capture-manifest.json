@@ -1,0 +1,159 @@
+{
+  "sourceSha256": "b732ab0074633943ccc2717afcdc254eccfa24f17149db6afcb3ced09e4f198e",
+  "capturedBy": "/root",
+  "reason": "Production browser unavailable; separate author image inspection required.",
+  "modality": "Native seek stills; canonical tab6 and tall tab4",
+  "captures": [
+    {
+      "requestedTime": 0.5,
+      "ax": "Browser tab: 6, Title: \"Many arrangements, one count \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=multiplicity-count&t=0.5\".\n0 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5\n\t1 container Many arrangements, one count animation player\n\t\t2 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Many arrangements, one count, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Many arrangements, one count\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/candidates/scene-b732ab007463.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 0.5, ID: scrubber\n\t\t\t\t\t17 text 0:00 / 1:26\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 0.5, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/0.500-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ],
+      "pngSha256": "a59589b02c53ec6608ae1904a2befa56e25c84ac1ba2b9e0a9200644ac6a60be"
+    },
+    {
+      "requestedTime": 10.5,
+      "ax": "Browser tab: 6, Title: \"Many arrangements, one count \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=multiplicity-count&t=0.5\".\n0 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5\n\t1 container Many arrangements, one count animation player\n\t\t2 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Many arrangements, one count, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Many arrangements, one count\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/candidates/scene-b732ab007463.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 10.5, ID: scrubber\n\t\t\t\t\t17 text 0:10 / 1:26\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 10.5, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/10.500-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ],
+      "pngSha256": "5c3c86979c29498af52120ee690e2112e993c617e1152fbebb8d536b467c6bd2"
+    },
+    {
+      "requestedTime": 11.467,
+      "ax": "Browser tab: 6, Title: \"Many arrangements, one count \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=multiplicity-count&t=0.5\".\n0 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5\n\t1 container Many arrangements, one count animation player\n\t\t2 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Many arrangements, one count, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Many arrangements, one count\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/candidates/scene-b732ab007463.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 11.467000007629395, Details: 11.467, ID: scrubber\n\t\t\t\t\t17 text 0:11 / 1:26\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 11.467000007629395, Details: 11.467, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/11.467-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ],
+      "pngSha256": "8e78cabf4d05fba234fbb3ec0b4d58c98cb2a177c486c7297d65b9a9e6a34fea"
+    },
+    {
+      "requestedTime": 57.5,
+      "ax": "Browser tab: 6, Title: \"Many arrangements, one count \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=multiplicity-count&t=0.5\".\n0 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5\n\t1 container Many arrangements, one count animation player\n\t\t2 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Many arrangements, one count, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Many arrangements, one count\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/candidates/scene-b732ab007463.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 57.5, ID: scrubber\n\t\t\t\t\t17 text 0:57 / 1:26\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 57.5, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/57.500-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ],
+      "pngSha256": "3a875863282ab5a427dc22258f60c41794cadad36a085770942c0ffbd9e37208"
+    },
+    {
+      "requestedTime": 70.5,
+      "ax": "Browser tab: 6, Title: \"Many arrangements, one count \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=multiplicity-count&t=0.5\".\n0 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5\n\t1 container Many arrangements, one count animation player\n\t\t2 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Many arrangements, one count, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Many arrangements, one count\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/candidates/scene-b732ab007463.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 70.5, ID: scrubber\n\t\t\t\t\t17 text 1:10 / 1:26\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 70.5, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/70.500-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ],
+      "pngSha256": "496b80ea60f31026bd773d7efa79aa6123e401562579315829e39c8825aca021"
+    },
+    {
+      "requestedTime": 72.8,
+      "ax": "Browser tab: 6, Title: \"Many arrangements, one count \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=multiplicity-count&t=0.5\".\n0 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5\n\t1 container Many arrangements, one count animation player\n\t\t2 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Many arrangements, one count, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Many arrangements, one count\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/candidates/scene-b732ab007463.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 72.80000305175781, Details: 72.8, ID: scrubber\n\t\t\t\t\t17 text 1:12 / 1:26\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 72.80000305175781, Details: 72.8, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/72.800-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ],
+      "pngSha256": "00a9ac04122e5297a6d53873f41aa0eaaea943670ae9aa53831232bec539b129"
+    },
+    {
+      "requestedTime": 73.05,
+      "ax": "Browser tab: 6, Title: \"Many arrangements, one count \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=multiplicity-count&t=0.5\".\n0 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5\n\t1 container Many arrangements, one count animation player\n\t\t2 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Many arrangements, one count, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Many arrangements, one count\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/candidates/scene-b732ab007463.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 73.05000305175781, Details: 73.05, ID: scrubber\n\t\t\t\t\t17 text 1:13 / 1:26\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 73.05000305175781, Details: 73.05, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/73.050-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ],
+      "pngSha256": "b01aa92ae1d1d2b7bf28e1cf4d92f159b55c80614d2fab59b6d96016bccf05bb"
+    },
+    {
+      "requestedTime": 75.2,
+      "ax": "Browser tab: 6, Title: \"Many arrangements, one count \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=multiplicity-count&t=0.5\".\n0 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5\n\t1 container Many arrangements, one count animation player\n\t\t2 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Many arrangements, one count, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Many arrangements, one count\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/candidates/scene-b732ab007463.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 75.19999694824219, Details: 75.2, ID: scrubber\n\t\t\t\t\t17 text 1:15 / 1:26\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 75.19999694824219, Details: 75.2, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/75.200-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ],
+      "pngSha256": "befd9551e3ba7636d1b9c233986c0c739bb6d55bc63db0e82693b99fdfb7cdbf"
+    },
+    {
+      "requestedTime": 75.45,
+      "ax": "Browser tab: 6, Title: \"Many arrangements, one count \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=multiplicity-count&t=0.5\".\n0 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5\n\t1 container Many arrangements, one count animation player\n\t\t2 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Many arrangements, one count, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Many arrangements, one count\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/candidates/scene-b732ab007463.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 75.44999694824219, Details: 75.45, ID: scrubber\n\t\t\t\t\t17 text 1:15 / 1:26\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 75.44999694824219, Details: 75.45, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/75.450-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ],
+      "pngSha256": "536b5ede49930f17a5b23a62419f91048baeccdc737e689bab8442176c1a54b2"
+    },
+    {
+      "requestedTime": 76.8,
+      "ax": "Browser tab: 6, Title: \"Many arrangements, one count \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=multiplicity-count&t=0.5\".\n0 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5\n\t1 container Many arrangements, one count animation player\n\t\t2 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Many arrangements, one count, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Many arrangements, one count\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/candidates/scene-b732ab007463.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 76.80000305175781, Details: 76.8, ID: scrubber\n\t\t\t\t\t17 text 1:16 / 1:26\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 76.80000305175781, Details: 76.8, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/76.800-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ],
+      "pngSha256": "ee4d1f0fa18693fc1cba22fb018175ce776a4e561440c1242a6c277492765500"
+    },
+    {
+      "requestedTime": 77.05,
+      "ax": "Browser tab: 6, Title: \"Many arrangements, one count \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=multiplicity-count&t=0.5\".\n0 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5\n\t1 container Many arrangements, one count animation player\n\t\t2 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Many arrangements, one count, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Many arrangements, one count\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/candidates/scene-b732ab007463.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 77.05000305175781, Details: 77.05, ID: scrubber\n\t\t\t\t\t17 text 1:17 / 1:26\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 77.05000305175781, Details: 77.05, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/77.050-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ],
+      "pngSha256": "3e456d55cfc88cd8fdfeafaaa83bebfc59c0fe9b968e6d0a1c3621c452ad3f1e"
+    },
+    {
+      "requestedTime": 78,
+      "ax": "Browser tab: 6, Title: \"Many arrangements, one count \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=multiplicity-count&t=0.5\".\n0 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5\n\t1 container Many arrangements, one count animation player\n\t\t2 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Many arrangements, one count, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Many arrangements, one count\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/candidates/scene-b732ab007463.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, integer) Description: Animation progress, Value: 78, ID: scrubber\n\t\t\t\t\t17 text 1:18 / 1:26\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, integer) Description: Animation progress, Value: 78, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/78.000-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ],
+      "pngSha256": "69b156d43bd43a940180f330b2a5a235f7327c32d27e752fc63f9f8d2d1047e0"
+    },
+    {
+      "requestedTime": 80,
+      "ax": "Browser tab: 6, Title: \"Many arrangements, one count \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=multiplicity-count&t=0.5\".\n0 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5\n\t1 container Many arrangements, one count animation player\n\t\t2 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Many arrangements, one count, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Many arrangements, one count\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/candidates/scene-b732ab007463.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, integer) Description: Animation progress, Value: 80, ID: scrubber\n\t\t\t\t\t17 text 1:20 / 1:26\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, integer) Description: Animation progress, Value: 80, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/80.000-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ],
+      "pngSha256": "1061e978988c524b666072e4a5e2da57bd213be0c83fa74edc1dcf2b7def3f25"
+    },
+    {
+      "requestedTime": 86.2,
+      "ax": "Browser tab: 6, Title: \"Many arrangements, one count \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=multiplicity-count&t=0.5\".\n0 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5\n\t1 container Many arrangements, one count animation player\n\t\t2 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=0.5&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Many arrangements, one count, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Many arrangements, one count\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/candidates/scene-b732ab007463.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 86.19999694824219, Details: 86.2, ID: scrubber\n\t\t\t\t\t17 text 1:26 / 1:26\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 86.19999694824219, Details: 86.2, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/86.200-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ],
+      "pngSha256": "12426369d6c4051d8aa9ec389e3e104271ed91eb1a05649e02d8a8ecbef112f9"
+    },
+    {
+      "requestedTime": 86.2,
+      "ax": "Browser tab: 4, Title: \"Many arrangements, one count \u00c2\u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=multiplicity-count&t=84.2\".\n0 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=84.2\n\t1 container Many arrangements, one count animation player\n\t\t2 AXWebArea Many arrangements, one count \u00c2\u00b7 Animation library, URL: 127.0.0.1:5175/?topic=multiplicity-count&t=84.2&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: Many arrangements, one count, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text Many arrangements, one count\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/candidates/scene-b732ab007463.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 86.19999694824219, Details: 86.2, ID: scrubber\n\t\t\t\t\t17 text 1:26 / 1:26\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 86.19999694824219, Details: 86.2, ID: scrubber",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/86.200-1530x1039.png",
+      "viewport": [
+        1530,
+        1039
+      ],
+      "pngSha256": "3247bef1004d46768d012c6927ecda71d5be193b4a3511a164c4c4dd9856763f"
+    }
+  ],
+  "integrity": "All15 PNG dimensions and immutable candidate hash verified; per-image hashes recorded."
+}

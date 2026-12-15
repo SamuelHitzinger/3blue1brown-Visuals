@@ -1,0 +1,18 @@
+{
+  "reviewer": "/root",
+  "skillVersion": "v1",
+  "findings": [
+    {
+      "topic": "wave-superposition",
+      "sha256": "b408ba3260fba768046e3523ec5d45792efdba2c6826741db5f053512220a430",
+      "seekTimes": [0,10,17,27.5,36,46,55,68],
+      "playbackSampleTimes": [18.709],
+      "verdicts": {"reasoning":"revise","visual_readability":"ready","reference_style":"ready","technical_delivery":"ready"},
+      "defect": "Physical-time cancellation instant held for43–49s while player clock runs; no visible indication that propagation time is frozen. Source documentation states pedagogical timing but learner cannot see it.",
+      "requiredRepair": "Add restrained local physical-time inspection qualifier during internal holds14–33s and43–49s; clear it when propagation resumes. Preserve construction, timing and no-energy-claim scope.",
+      "positiveEvidence": "Fixed material position established before movement. One head-to-tail sum expands to four pointwise constructions and solid resultant. Component traces, identities, local equations and grid remain continuous. Magnified-displacement and ordinate labels visibly separate. No material glyph collision observed.",
+      "evidence": ["wave-full-v1-cancellation.png"]
+    }
+  ],
+  "separateProductionPreflight": "SN2 malformed TeX caught by orchestrator source scan before parent rendered full gate; see batches/batch-02-method-retrospective.md. Do not relabel as parent visual finding."
+}

@@ -1,0 +1,15 @@
+# Attention mixture — v3 proof contract
+
+Delivery is silent native animlib, 1280×720 with navigation y=0–44 and transport y=640–720. The host uniformly fits this stage at 1530×1039. No audio or MP4. Engine: unchanged vendored animlib dist, snapshot 9acab7cf13327071d871ed1c46d464e3bcf4b8b0.
+
+I read ANI1 e9e3170b707b5d38cc2bafe65af0ba0ba2449b34e7e5c700a17410bed198fd88, ORCH1 71f27a4d2e738e39ee7e83c0509b7d6c482998135135f64610cd6359df6c02dd and review gate b7496096ee7bdebd46a28194d513c7c8912ee8b2782fe045acda5dc5f8cd8f10. I viewed all three bundled baseline PNGs. Approved components supplies the persistent original/copy/component operation and full-world grid; derivative supplies asymmetric local algebra. Rejected sine supplies the prohibited centered formula/inset chart/footer structure. Reference motion evidence is written timing/source description only, not playback.
+
+Original design: three colored values radiate from one fixed origin. Colored copies shrink by the already-normalized weights, retaining directions and identities, then translate to a head-to-tail chain in the same value-space world. A white vector grows from the chain origin to its final endpoint. This vector earns the weighted sum. Originals stay visible throughout. Local colored coefficients follow their own moving vector; algebra never recenters a whole changing equation.
+
+Proof implementation uses addition order v1, v3, v2; commutativity preserves the result and gives the returning violet segment its own visible position. Original and mixture origins are distinct dots in the same world. Moving labels use decimal weights (0.5,0.25,0.25), with the exact half/quarter normalization shown above. Native checks include constant label-to-vector offset, retained original incidence, and the renderer's actual triangular arrowhead perimeter. The violet label's larger vertical offset is a specific author-inspection focus.
+
+Identity/colors: v1 teal #47D7C8, v2 orange #FFAC66, v3 violet #C7A0FF. Each matching key/value pair will keep this identity in the full lesson. Output and syntax white #F0F2F8; scaffold muted #405875; background #080D18. Query/key compatibility and value coordinates are conceptually separate spaces, even though the illustrative dimensions are both 2. The proof uses value space only.
+
+Proof is a deliberately bounded 7.8 seconds: empty entry, establishment, scale, translate, output and reading hold. Full scope remains a 60–90 second causal chain: dot-product geometry, common sqrt(dk) scaling, exponentials, shared denominator normalization, value mixture, and query turn updating all linked quantities. No human linguistic or model-prediction causal interpretation, and no multihead lesson.
+
+Reject: colored dashboard cards, detached takeaway footer, formula-only explanation, hidden or relabeled originals, vector endpoints which only approximately meet, labels passing through strokes, or claiming source/native bounds equal rendered inspection. Author must view every centralized current-source image before gate submission.

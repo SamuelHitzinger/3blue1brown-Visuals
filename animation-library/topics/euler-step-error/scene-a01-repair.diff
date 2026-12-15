@@ -1,0 +1,8 @@
+--- candidates/scene-6326c309ed58.js
++++ scene.js
+@@ -77,1 +77,1 @@
+- const thirdLeader=line('third-point-leader',[pt(T),xy(570,303)],C.fine,1.2),thirdValue=tex('third-point-value',String.raw`y_3=1.953125`,457,294,26,C.fine),fourthSlope=tex('fourth-slope',String.raw`\text{slope}=1.953125`,613,169,26,C.fine);hide(ts);show(.5);s.wait(1.5);
++ const thirdLeader=line('third-point-leader',[pt(T),xy(570,303)],C.fine,1.2),thirdValue=tex('third-point-value',String.raw`y_3=1.953125`,457,294,26,C.fine),fourthSlope=tex('fourth-slope',String.raw`\text{slope}=1.953125`,613,169,26,C.fine);hide(ts,ty);show(.5);s.wait(1.5);
+@@ -80,1 +80,1 @@
+- queue.push(drawLine(fourth,[T,G]),fineEnd.moveTo(pt(G)),drawLine(fr,[T,[1,T[1]]]),drawLine(fv,[[1,T[1]],G]));hide(tr,tv,th,ty);show(3);fineObjects.push(fourth);
++ queue.push(drawLine(fourth,[T,G]),fineEnd.moveTo(pt(G)),drawLine(fr,[T,[1,T[1]]]),drawLine(fv,[[1,T[1]],G]));hide(tr,tv,th);show(3);fineObjects.push(fourth);

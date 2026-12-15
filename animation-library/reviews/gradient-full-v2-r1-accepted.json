@@ -1,0 +1,51 @@
+{
+  "topic": "gradient-projection",
+  "sha256": "36ce19748504a910f2cbb8a163570273c4c13c7b9568e62ee6ab6edb85a12a7a",
+  "duration": 78,
+  "skillVersion": "v2",
+  "reviewer": "/root",
+  "status": "accepted full lesson",
+  "verdicts": {
+    "visual_readability": "ready",
+    "technical_delivery": "ready",
+    "reasoning": "ready",
+    "reference_style": "ready"
+  },
+  "parentCorrectiveCycles": 1,
+  "authorRenderReceipt": "../topics/gradient-projection/candidates/scene-36ce19748504-author-inspection.json",
+  "method": "Source/diff, native2341sample checks, exact source hash and current9-image author receipt, independent browser seeks across full stages and screenshots during playback. No continuous every-frame inspection.",
+  "viewport": "Natural1530x1039 uniformly fitted canonical1280x720 stage; unchanged shared host.",
+  "seekTimes": [
+    0,
+    12,
+    21,
+    24.62,
+    27,
+    38,
+    43,
+    49,
+    54,
+    60,
+    67,
+    78
+  ],
+  "playbackSampleTimes": [
+    27.212,
+    31.807,
+    54.209,
+    58.982
+  ],
+  "pauseObservedTimes": [
+    37.579,
+    65.377
+  ],
+  "evidence": [
+    "gradient-full-v2-r1-negative-secant.png",
+    "gradient-full-v2-r1-end.png"
+  ],
+  "reasoning": "Fixed p=(1,1), f=x^2+2y^2, unit u=(3,1)/sqrt10. Actual positive/negative increments and secants converge to sqrt10; repaired drawn secant contains origin and sample for either sign. Transition hides quotient at h=0. Local linear model explicitly separates unit-run rise from actual finite change. Partial components2,4 build gradient; perpendicular projection and local rate remain linked while direction rotates. Tangent zero first-order rate coexists with visible actual6h^2/5 remainder.",
+  "style": "Persistent point/direction/level contour and actual slice develop into gradient and projection; local leaders follow geometry, colors preserve roles, transform earns named relation. Final comparison stays in same mathematical world; no recap card.",
+  "readability": "Compiled expressions and matching native glyphs readable; sampled transitions/rotations show no material label or control collision. Negative rate and blue actual remainder distinct.",
+  "technical": "Native norm, projection, finite difference and newly added finite-segment incidence checks inspected; exact source hash matched live source link. Play/pause, backward/forward seeking and78s endpoint observed.",
+  "limits": "Sampled native playback/stills. No uninterrupted whole-film or every-frame pacing claim; actual OS fullscreen unverified."
+}

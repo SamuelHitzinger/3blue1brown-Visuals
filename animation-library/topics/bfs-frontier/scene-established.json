@@ -1,0 +1,813 @@
+{
+  "source_sha256": "4dead36eb4c8d74e61954171049814f9d94211ecd9f331eef6e03a4caa823d54",
+  "time": 1,
+  "frame": {
+    "elements": [
+      {
+        "id": "edge-S-a",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -4.705133947076165,
+              0.16927495630812728
+            ],
+            [
+              -2.5948660529238343,
+              1.3807250436918728
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#536278",
+        "strokeWidth": 0.022,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "edge-S-b",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -4.693659432281906,
+              -0.147497310382786
+            ],
+            [
+              -2.6063405677180937,
+              -1.1525026896172141
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#536278",
+        "strokeWidth": 0.022,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "edge-a-c",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -1.9599999999999997,
+              1.55
+            ],
+            [
+              0.76,
+              1.55
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#536278",
+        "strokeWidth": 0.022,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "edge-b-c",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -2.0394340252317855,
+              -1.0815844035031144
+            ],
+            [
+              0.8394340252317858,
+              1.3315844035031144
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#536278",
+        "strokeWidth": 0.022,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "edge-c-d",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              1.4146859651099302,
+              1.4212648324550285
+            ],
+            [
+              4.08531403489007,
+              0.32873516754497145
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#536278",
+        "strokeWidth": 0.022,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "edge-b-t",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -1.9599999999999997,
+              -1.3
+            ],
+            [
+              0.76,
+              -1.3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#536278",
+        "strokeWidth": 0.022,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "edge-d-t",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              4.090475397662715,
+              0.05930699893759747
+            ],
+            [
+              1.4095246023372856,
+              -1.1593069989375975
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#536278",
+        "strokeWidth": 0.022,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "node-S",
+        "geometry": {
+          "kind": "circle",
+          "radius": 0.25
+        },
+        "position": [
+          -5,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#080D18",
+        "stroke": "#536278",
+        "strokeWidth": 0.022,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "vertex-S",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.34,
+          "tex": "S"
+        },
+        "position": [
+          -5,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "node-a",
+        "geometry": {
+          "kind": "circle",
+          "radius": 0.25
+        },
+        "position": [
+          -2.3,
+          1.55,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#080D18",
+        "stroke": "#536278",
+        "strokeWidth": 0.022,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "vertex-a",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.34,
+          "tex": "a"
+        },
+        "position": [
+          -2.3,
+          1.55,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "node-b",
+        "geometry": {
+          "kind": "circle",
+          "radius": 0.25
+        },
+        "position": [
+          -2.3,
+          -1.3,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#080D18",
+        "stroke": "#536278",
+        "strokeWidth": 0.022,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "vertex-b",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.34,
+          "tex": "b"
+        },
+        "position": [
+          -2.3,
+          -1.3,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "node-c",
+        "geometry": {
+          "kind": "circle",
+          "radius": 0.25
+        },
+        "position": [
+          1.1,
+          1.55,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#080D18",
+        "stroke": "#536278",
+        "strokeWidth": 0.022,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "vertex-c",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.34,
+          "tex": "c"
+        },
+        "position": [
+          1.1,
+          1.55,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "node-t",
+        "geometry": {
+          "kind": "circle",
+          "radius": 0.25
+        },
+        "position": [
+          1.1,
+          -1.3,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#080D18",
+        "stroke": "#536278",
+        "strokeWidth": 0.022,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "vertex-t",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.34,
+          "tex": "t"
+        },
+        "position": [
+          1.1,
+          -1.3,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "node-d",
+        "geometry": {
+          "kind": "circle",
+          "radius": 0.25
+        },
+        "position": [
+          4.4,
+          0.2,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#080D18",
+        "stroke": "#536278",
+        "strokeWidth": 0.022,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "vertex-d",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.34,
+          "tex": "d"
+        },
+        "position": [
+          4.4,
+          0.2,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "edge-count-model",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.3,
+          "tex": "\\text{count edges, not drawn length}"
+        },
+        "position": [
+          -0.5,
+          3.05,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "one-short-edge",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -1.9599999999999997,
+              1.55
+            ],
+            [
+              0.76,
+              1.55
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "one-long-edge",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -2.0394340252317855,
+              -1.0815844035031144
+            ],
+            [
+              0.8394340252317858,
+              1.3315844035031144
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "short-edge-one",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.28,
+          "tex": "1"
+        },
+        "position": [
+          -0.6,
+          1.99,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "long-edge-one",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.28,
+          "tex": "1"
+        },
+        "position": [
+          -0.15,
+          -0.05,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "unweighted",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 0.24,
+          "tex": "\\text{unweighted graph}"
+        },
+        "position": [
+          -4.7,
+          -2.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#536278",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      }
+    ],
+    "camera": {
+      "yaw": 0,
+      "pitch": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "height": 8,
+      "distance": 12,
+      "perspective": 0
+    },
+    "cameraAnimated": false,
+    "views": []
+  }
+}

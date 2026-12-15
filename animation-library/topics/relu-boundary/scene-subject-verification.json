@@ -1,0 +1,7498 @@
+{
+  "source_sha256": "7bcd0bb2fed763d0c14b4d47b3f04e08512c618a94ce27eb0526f6b66b8fe0a8",
+  "duration": 74.99999999999912,
+  "sampleCount": 4501,
+  "derivation": "From decoded selected x: a = x when x>0, else0. Solve0=y−1/2−a/2: y=(1+a)/2. Decode test(x,y), substitute in original score, and compare residual arrow endpoints and complete displayed expression. At fixedx2, independently check deltaf=deltay and retainedactivation2.",
+  "errors": {
+    "activation": 6.661338147750939e-16,
+    "weighted": 3.3306690738754696e-16,
+    "scoreAtBoundary": 3.3306690738754696e-16,
+    "transferLength": 0,
+    "signedScore": 5.273559366969494e-16,
+    "rawY": 0,
+    "linearYChange": 2.220446049250313e-16
+  },
+  "initialVisible": 0,
+  "criticalCompiledText": {
+    "score": "f(x,y)=y-\\frac12-\\frac12a",
+    "activation-formula": "a=\\max(0,x)",
+    "boundary-equation": "f=0:\\quad y=\\frac12+\\frac12a",
+    "halve-operation": "\\times\\frac12",
+    "baseline-label": "\\frac12",
+    "evaluated-score": "f=\\animnum{y}-0.5-\\frac12\\cdot\\animnum{a}=\\animnum{f}",
+    "linear-y-label": "\\text{linear }y",
+    "signed-score-name": "\\text{signed vertical difference}"
+  },
+  "collisions": [],
+  "closestApproaches": [
+    {
+      "label": "halve-operation",
+      "stroke": "weighted-copy",
+      "time": 16,
+      "clearance": 0.12524000000000005,
+      "pixels": 11.271600000000005
+    },
+    {
+      "label": "tick-label--2",
+      "stroke": "tick-x--2",
+      "time": 0.08333333333333333,
+      "clearance": 0.14672000000000018,
+      "pixels": 13.204800000000017
+    },
+    {
+      "label": "tick-label--1",
+      "stroke": "tick-x--1",
+      "time": 0.08333333333333333,
+      "clearance": 0.14672000000000018,
+      "pixels": 13.204800000000017
+    },
+    {
+      "label": "tick-label-1",
+      "stroke": "tick-x-1",
+      "time": 0.08333333333333333,
+      "clearance": 0.1557400000000002,
+      "pixels": 14.016600000000018
+    },
+    {
+      "label": "tick-label-2",
+      "stroke": "tick-x-2",
+      "time": 0.08333333333333333,
+      "clearance": 0.1557400000000002,
+      "pixels": 14.016600000000018
+    },
+    {
+      "label": "feature-origin",
+      "stroke": "feature-y-axis",
+      "time": 0.08333333333333333,
+      "clearance": 0.16369999999999996,
+      "pixels": 14.732999999999997
+    },
+    {
+      "label": "activation-zero",
+      "stroke": "activation-tick-0",
+      "time": 0.1,
+      "clearance": 0.17780000000000062,
+      "pixels": 16.002000000000056
+    },
+    {
+      "label": "activation-two",
+      "stroke": "activation-tick-2",
+      "time": 0.1,
+      "clearance": 0.1802200000000005,
+      "pixels": 16.219800000000046
+    },
+    {
+      "label": "feature-origin",
+      "stroke": "feature-x-axis",
+      "time": 0.08333333333333333,
+      "clearance": 0.18288000000000015,
+      "pixels": 16.459200000000013
+    },
+    {
+      "label": "feature-y",
+      "stroke": "feature-y-axis",
+      "time": 0.08333333333333333,
+      "clearance": 0.184245,
+      "pixels": 16.58205
+    },
+    {
+      "label": "feature-origin",
+      "stroke": "selected-guide",
+      "time": 7.7,
+      "clearance": 0.18488000000000016,
+      "pixels": 16.639200000000013
+    },
+    {
+      "label": "tick-label--2",
+      "stroke": "feature-x-axis",
+      "time": 0.08333333333333333,
+      "clearance": 0.1897200000000001,
+      "pixels": 17.07480000000001
+    },
+    {
+      "label": "tick-label--1",
+      "stroke": "feature-x-axis",
+      "time": 0.08333333333333333,
+      "clearance": 0.1897200000000001,
+      "pixels": 17.07480000000001
+    },
+    {
+      "label": "tick-label--2",
+      "stroke": "selected-guide",
+      "time": 0.1,
+      "clearance": 0.1917200000000001,
+      "pixels": 17.25480000000001
+    },
+    {
+      "label": "tick-label--1",
+      "stroke": "selected-guide",
+      "time": 5.866666666666666,
+      "clearance": 0.1917200000000001,
+      "pixels": 17.25480000000001
+    },
+    {
+      "label": "tick-label-1",
+      "stroke": "feature-x-axis",
+      "time": 0.08333333333333333,
+      "clearance": 0.19874000000000014,
+      "pixels": 17.886600000000012
+    },
+    {
+      "label": "tick-label-2",
+      "stroke": "feature-x-axis",
+      "time": 0.08333333333333333,
+      "clearance": 0.19874000000000014,
+      "pixels": 17.886600000000012
+    },
+    {
+      "label": "tick-label-1",
+      "stroke": "selected-guide",
+      "time": 11.966666666666667,
+      "clearance": 0.20074000000000014,
+      "pixels": 18.06660000000001
+    },
+    {
+      "label": "tick-label-2",
+      "stroke": "selected-guide",
+      "time": 13.95,
+      "clearance": 0.20074000000000014,
+      "pixels": 18.06660000000001
+    },
+    {
+      "label": "activation-zero",
+      "stroke": "activation-scale",
+      "time": 0.13333333333333333,
+      "clearance": 0.2478000000000009,
+      "pixels": 22.30200000000008
+    }
+  ],
+  "coVisibleOperationTransition": [
+    {
+      "time": 22,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 2.4233807008389023e-27,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.016666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.0008240740740767758,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.033333333333335,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.0032592592592650747,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.05,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.007250000000008302,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.066666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.012740740740751265,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.083333333333332,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.01967592592593841,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.1,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.028000000000016116,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.116666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.03765740740742527,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.133333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.04859259259261197,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.15,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.060750000000020656,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.166666666666668,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.07407407407409874,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.183333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.088509259259285,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.2,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.1040000000000266,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.216666666666665,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.120490740740768,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.233333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.13792592592595745,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.25,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.15625000000003197,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.266666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.17540740740743965,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.283333333333335,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.19534259259262923,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.3,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.21600000000003672,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.316666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.23732407407411069,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.333333333333332,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.2592592592592956,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.35,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.28175000000004075,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.366666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.304740740740781,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.383333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.32817592592596556,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.4,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.3520000000000389,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.416666666666668,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.3761574074074506,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.433333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.4005925925926348,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.45,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.42525000000004115,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.466666666666665,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.45007407407411404,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.483333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.47500925925930326,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.5,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.5000000000000426,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.516666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.5249907407407819,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.533333333333335,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.5499259259259709,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.55,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.5747500000000432,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.566666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.5994074074074489,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.583333333333332,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.6238425925926323,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.6,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.648000000000043,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.616666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.671824074074115,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.633333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.6952592592592982,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.65,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.7182500000000369,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.666666666666668,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.7407407407407802,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.683333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.7626759259259631,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.7,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.7840000000000349,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.716666666666665,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.80465740740744,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.733333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.8245925925926271,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.75,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.843750000000032,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.766666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.8620740740741036,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.783333333333335,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.8795092592592898,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.8,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.896000000000028,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.816666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.9114907407407661,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.833333333333332,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.9259259259259486,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.85,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.9392500000000229,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.866666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.9514074074074275,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.883333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.9623425925926099,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.9,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.9720000000000145,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.916666666666668,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.9803240740740877,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.933333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.9872592592592699,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.95,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.9927500000000079,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.966666666666665,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.9967407407407459,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 22.983333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 0.9991759259259289,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 23,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1
+    },
+    {
+      "time": 52.2,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 1,
+      "evaluationOpacity": 1
+    },
+    {
+      "time": 52.21666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.998716001157363,
+      "evaluationOpacity": 0.998716001157363
+    },
+    {
+      "time": 52.233333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.994936342592506,
+      "evaluationOpacity": 0.994936342592506
+    },
+    {
+      "time": 52.25,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9887695312498732,
+      "evaluationOpacity": 0.9887695312498732
+    },
+    {
+      "time": 52.266666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9803240740739093,
+      "evaluationOpacity": 0.9803240740739093
+    },
+    {
+      "time": 52.28333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9697084780090587,
+      "evaluationOpacity": 0.9697084780090587
+    },
+    {
+      "time": 52.3,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9570312499997657,
+      "evaluationOpacity": 0.9570312499997657
+    },
+    {
+      "time": 52.31666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9424008969904681,
+      "evaluationOpacity": 0.9424008969904681
+    },
+    {
+      "time": 52.333333333333336,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.925925925925623,
+      "evaluationOpacity": 0.925925925925623
+    },
+    {
+      "time": 52.35,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9077148437496687,
+      "evaluationOpacity": 0.9077148437496687
+    },
+    {
+      "time": 52.36666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.88787615740705,
+      "evaluationOpacity": 0.88787615740705
+    },
+    {
+      "time": 52.38333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.8665183738422111,
+      "evaluationOpacity": 0.8665183738422111
+    },
+    {
+      "time": 52.4,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.8437499999995963,
+      "evaluationOpacity": 0.8437499999995963
+    },
+    {
+      "time": 52.416666666666664,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.8196795428236503,
+      "evaluationOpacity": 0.8196795428236503
+    },
+    {
+      "time": 52.43333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.7944155092588174,
+      "evaluationOpacity": 0.7944155092588174
+    },
+    {
+      "time": 52.45,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.7680664062495306,
+      "evaluationOpacity": 0.7680664062495306
+    },
+    {
+      "time": 52.46666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.7407407407402568,
+      "evaluationOpacity": 0.7407407407402568
+    },
+    {
+      "time": 52.483333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.7125470196754294,
+      "evaluationOpacity": 0.7125470196754294
+    },
+    {
+      "time": 52.5,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.6835937499994929,
+      "evaluationOpacity": 0.6835937499994929
+    },
+    {
+      "time": 52.516666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.6539894386568916,
+      "evaluationOpacity": 0.6539894386568916
+    },
+    {
+      "time": 52.53333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.6238425925920701,
+      "evaluationOpacity": 0.6238425925920701
+    },
+    {
+      "time": 52.55,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.5932617187494729,
+      "evaluationOpacity": 0.5932617187494729
+    },
+    {
+      "time": 52.56666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.5623553240735308,
+      "evaluationOpacity": 0.5623553240735308
+    },
+    {
+      "time": 52.583333333333336,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.5312319155087148,
+      "evaluationOpacity": 0.5312319155087148
+    },
+    {
+      "time": 52.6,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.49999999999945643,
+      "evaluationOpacity": 0.49999999999945643
+    },
+    {
+      "time": 52.61666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.4687680844901999,
+      "evaluationOpacity": 0.4687680844901999
+    },
+    {
+      "time": 52.63333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.4376446759253896,
+      "evaluationOpacity": 0.4376446759253896
+    },
+    {
+      "time": 52.65,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.4067382812494702,
+      "evaluationOpacity": 0.4067382812494702
+    },
+    {
+      "time": 52.666666666666664,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.37615740740688586,
+      "evaluationOpacity": 0.37615740740688586
+    },
+    {
+      "time": 52.68333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.3460105613420812,
+      "evaluationOpacity": 0.3460105613420812
+    },
+    {
+      "time": 52.7,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.31640624999948797,
+      "evaluationOpacity": 0.31640624999948797
+    },
+    {
+      "time": 52.71666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.2874529803235759,
+      "evaluationOpacity": 0.2874529803235759
+    },
+    {
+      "time": 52.733333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.2592592592587769,
+      "evaluationOpacity": 0.2592592592587769
+    },
+    {
+      "time": 52.75,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.23193359374953515,
+      "evaluationOpacity": 0.23193359374953515
+    },
+    {
+      "time": 52.766666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.20558449074029517,
+      "evaluationOpacity": 0.20558449074029517
+    },
+    {
+      "time": 52.78333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.1803204571755015,
+      "evaluationOpacity": 0.1803204571755015
+    },
+    {
+      "time": 52.8,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.15624999999959832,
+      "evaluationOpacity": 0.15624999999959832
+    },
+    {
+      "time": 52.81666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.13348162615702075,
+      "evaluationOpacity": 0.13348162615702075
+    },
+    {
+      "time": 52.833333333333336,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.11212384259223285,
+      "evaluationOpacity": 0.11212384259223285
+    },
+    {
+      "time": 52.85,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.09228515624966882,
+      "evaluationOpacity": 0.09228515624966882
+    },
+    {
+      "time": 52.86666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.0740740740737732,
+      "evaluationOpacity": 0.0740740740737732
+    },
+    {
+      "time": 52.88333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.05759910300899018,
+      "evaluationOpacity": 0.05759910300899018
+    },
+    {
+      "time": 52.9,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.04296874999976452,
+      "evaluationOpacity": 0.04296874999976452
+    },
+    {
+      "time": 52.916666666666664,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.030291521990540526,
+      "evaluationOpacity": 0.030291521990540526
+    },
+    {
+      "time": 52.93333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.019675925925762616,
+      "evaluationOpacity": 0.019675925925762616
+    },
+    {
+      "time": 52.95,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.011230468749871991,
+      "evaluationOpacity": 0.011230468749871991
+    },
+    {
+      "time": 52.96666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.00506365740732051,
+      "evaluationOpacity": 0.00506365740732051
+    },
+    {
+      "time": 52.983333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.0012839988425483728,
+      "evaluationOpacity": 0.0012839988425483728
+    },
+    {
+      "time": 53,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0,
+      "evaluationOpacity": 0
+    },
+    {
+      "time": 53.016666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0,
+      "evaluationOpacity": 0
+    },
+    {
+      "time": 53.03333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0,
+      "evaluationOpacity": 0
+    },
+    {
+      "time": 53.05,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0,
+      "evaluationOpacity": 0
+    },
+    {
+      "time": 53.06666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0,
+      "evaluationOpacity": 0
+    },
+    {
+      "time": 53.083333333333336,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0,
+      "evaluationOpacity": 0
+    },
+    {
+      "time": 53.1,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0,
+      "evaluationOpacity": 0
+    },
+    {
+      "time": 57.5,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 8.980140109543053e-25,
+      "evaluationOpacity": 8.980140109543053e-25
+    },
+    {
+      "time": 57.516666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.0008240740741277809,
+      "evaluationOpacity": 0.0008240740741277809
+    },
+    {
+      "time": 57.53333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.0032592592593646695,
+      "evaluationOpacity": 0.0032592592593646695
+    },
+    {
+      "time": 57.55,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.0072500000001551185,
+      "evaluationOpacity": 0.0072500000001551185
+    },
+    {
+      "time": 57.56666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.012740740740946235,
+      "evaluationOpacity": 0.012740740740946235
+    },
+    {
+      "time": 57.583333333333336,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.019675925926177774,
+      "evaluationOpacity": 0.019675925926177774
+    },
+    {
+      "time": 57.6,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.02800000000029621,
+      "evaluationOpacity": 0.02800000000029621
+    },
+    {
+      "time": 57.61666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.037657407407746,
+      "evaluationOpacity": 0.037657407407746
+    },
+    {
+      "time": 57.63333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.0485925925929716,
+      "evaluationOpacity": 0.0485925925929716
+    },
+    {
+      "time": 57.65,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.060750000000417456,
+      "evaluationOpacity": 0.060750000000417456
+    },
+    {
+      "time": 57.666666666666664,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.07407407407452803,
+      "evaluationOpacity": 0.07407407407452803
+    },
+    {
+      "time": 57.68333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.08850925925974779,
+      "evaluationOpacity": 0.08850925925974779
+    },
+    {
+      "time": 57.7,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.10400000000052796,
+      "evaluationOpacity": 0.10400000000052796
+    },
+    {
+      "time": 57.71666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.12049074074129981,
+      "evaluationOpacity": 0.12049074074129981
+    },
+    {
+      "time": 57.733333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.13792592592651418,
+      "evaluationOpacity": 0.13792592592651418
+    },
+    {
+      "time": 57.75,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.1562500000006155,
+      "evaluationOpacity": 0.1562500000006155
+    },
+    {
+      "time": 57.766666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.17540740740804825,
+      "evaluationOpacity": 0.17540740740804825
+    },
+    {
+      "time": 57.78333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.19534259259325687,
+      "evaluationOpacity": 0.19534259259325687
+    },
+    {
+      "time": 57.8,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.21600000000068578,
+      "evaluationOpacity": 0.21600000000068578
+    },
+    {
+      "time": 57.81666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.2373240740747887,
+      "evaluationOpacity": 0.2373240740747887
+    },
+    {
+      "time": 57.833333333333336,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.25925925925999194,
+      "evaluationOpacity": 0.25925925925999194
+    },
+    {
+      "time": 57.85,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.2817500000007488,
+      "evaluationOpacity": 0.2817500000007488
+    },
+    {
+      "time": 57.86666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.30474074074150376,
+      "evaluationOpacity": 0.30474074074150376
+    },
+    {
+      "time": 57.88333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.32817592592670125,
+      "evaluationOpacity": 0.32817592592670125
+    },
+    {
+      "time": 57.9,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.35200000000078585,
+      "evaluationOpacity": 0.35200000000078585
+    },
+    {
+      "time": 57.916666666666664,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.37615740740820186,
+      "evaluationOpacity": 0.37615740740820186
+    },
+    {
+      "time": 57.93333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.4005925925933938,
+      "evaluationOpacity": 0.4005925925933938
+    },
+    {
+      "time": 57.95,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.42525000000081664,
+      "evaluationOpacity": 0.42525000000081664
+    },
+    {
+      "time": 57.96666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.4500740740748939,
+      "evaluationOpacity": 0.4500740740748939
+    },
+    {
+      "time": 57.983333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.4750092592600804,
+      "evaluationOpacity": 0.4750092592600804
+    },
+    {
+      "time": 58,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.5000000000008207,
+      "evaluationOpacity": 0.5000000000008207
+    },
+    {
+      "time": 58.016666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.524990740741559,
+      "evaluationOpacity": 0.524990740741559
+    },
+    {
+      "time": 58.03333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.5499259259267402,
+      "evaluationOpacity": 0.5499259259267402
+    },
+    {
+      "time": 58.05,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.5747500000008082,
+      "evaluationOpacity": 0.5747500000008082
+    },
+    {
+      "time": 58.06666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.5994074074082184,
+      "evaluationOpacity": 0.5994074074082184
+    },
+    {
+      "time": 58.083333333333336,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.6238425925933939,
+      "evaluationOpacity": 0.6238425925933939
+    },
+    {
+      "time": 58.1,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.6480000000007898,
+      "evaluationOpacity": 0.6480000000007898
+    },
+    {
+      "time": 58.11666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.6718240740748507,
+      "evaluationOpacity": 0.6718240740748507
+    },
+    {
+      "time": 58.13333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.695259259260021,
+      "evaluationOpacity": 0.695259259260021
+    },
+    {
+      "time": 58.15,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.7182500000007449,
+      "evaluationOpacity": 0.7182500000007449
+    },
+    {
+      "time": 58.166666666666664,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.7407407407414671,
+      "evaluationOpacity": 0.7407407407414671
+    },
+    {
+      "time": 58.18333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.7626759259266319,
+      "evaluationOpacity": 0.7626759259266319
+    },
+    {
+      "time": 58.2,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.7840000000006929,
+      "evaluationOpacity": 0.7840000000006929
+    },
+    {
+      "time": 58.21666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.8046574074080763,
+      "evaluationOpacity": 0.8046574074080763
+    },
+    {
+      "time": 58.233333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.8245925925932357,
+      "evaluationOpacity": 0.8245925925932357
+    },
+    {
+      "time": 58.25,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.8437500000006155,
+      "evaluationOpacity": 0.8437500000006155
+    },
+    {
+      "time": 58.266666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.8620740740746604,
+      "evaluationOpacity": 0.8620740740746604
+    },
+    {
+      "time": 58.28333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.8795092592598145,
+      "evaluationOpacity": 0.8795092592598145
+    },
+    {
+      "time": 58.3,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.8960000000005226,
+      "evaluationOpacity": 0.8960000000005226
+    },
+    {
+      "time": 58.31666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9114907407412353,
+      "evaluationOpacity": 0.9114907407412353
+    },
+    {
+      "time": 58.333333333333336,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9259259259263838,
+      "evaluationOpacity": 0.9259259259263838
+    },
+    {
+      "time": 58.35,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9392500000004196,
+      "evaluationOpacity": 0.9392500000004196
+    },
+    {
+      "time": 58.36666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9514074074077871,
+      "evaluationOpacity": 0.9514074074077871
+    },
+    {
+      "time": 58.38333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9623425925929306,
+      "evaluationOpacity": 0.9623425925929306
+    },
+    {
+      "time": 58.4,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9720000000002947,
+      "evaluationOpacity": 0.9720000000002947
+    },
+    {
+      "time": 58.416666666666664,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9803240740743236,
+      "evaluationOpacity": 0.9803240740743236
+    },
+    {
+      "time": 58.43333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9872592592594623,
+      "evaluationOpacity": 0.9872592592594623
+    },
+    {
+      "time": 58.45,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9927500000001567,
+      "evaluationOpacity": 0.9927500000001567
+    },
+    {
+      "time": 58.46666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.996740740740847,
+      "evaluationOpacity": 0.996740740740847
+    },
+    {
+      "time": 58.483333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9991759259259798,
+      "evaluationOpacity": 0.9991759259259798
+    },
+    {
+      "time": 58.5,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 1,
+      "evaluationOpacity": 1
+    },
+    {
+      "time": 67.5,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 1,
+      "evaluationOpacity": 1
+    },
+    {
+      "time": 67.51666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9987160011572989,
+      "evaluationOpacity": 0.9987160011572989
+    },
+    {
+      "time": 67.53333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9949363425923804,
+      "evaluationOpacity": 0.9949363425923804
+    },
+    {
+      "time": 67.55,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.988769531249689,
+      "evaluationOpacity": 0.988769531249689
+    },
+    {
+      "time": 67.56666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9803240740736692,
+      "evaluationOpacity": 0.9803240740736692
+    },
+    {
+      "time": 67.58333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9697084780087653,
+      "evaluationOpacity": 0.9697084780087653
+    },
+    {
+      "time": 67.6,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9570312499994218,
+      "evaluationOpacity": 0.9570312499994218
+    },
+    {
+      "time": 67.61666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9424008969900831,
+      "evaluationOpacity": 0.9424008969900831
+    },
+    {
+      "time": 67.63333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9259259259251789,
+      "evaluationOpacity": 0.9259259259251789
+    },
+    {
+      "time": 67.65,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.9077148437491817,
+      "evaluationOpacity": 0.9077148437491817
+    },
+    {
+      "time": 67.66666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.8878761574065226,
+      "evaluationOpacity": 0.8878761574065226
+    },
+    {
+      "time": 67.68333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.8665183738416462,
+      "evaluationOpacity": 0.8665183738416462
+    },
+    {
+      "time": 67.7,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.8437499999989968,
+      "evaluationOpacity": 0.8437499999989968
+    },
+    {
+      "time": 67.71666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.8196795428230188,
+      "evaluationOpacity": 0.8196795428230188
+    },
+    {
+      "time": 67.73333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.7944155092581568,
+      "evaluationOpacity": 0.7944155092581568
+    },
+    {
+      "time": 67.75,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.7680664062488551,
+      "evaluationOpacity": 0.7680664062488551
+    },
+    {
+      "time": 67.76666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.7407407407395581,
+      "evaluationOpacity": 0.7407407407395581
+    },
+    {
+      "time": 67.78333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.7125470196747102,
+      "evaluationOpacity": 0.7125470196747102
+    },
+    {
+      "time": 67.8,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.683593749998756,
+      "evaluationOpacity": 0.683593749998756
+    },
+    {
+      "time": 67.81666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.6539894386561398,
+      "evaluationOpacity": 0.6539894386561398
+    },
+    {
+      "time": 67.83333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.623842592591306,
+      "evaluationOpacity": 0.623842592591306
+    },
+    {
+      "time": 67.85,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.593261718748699,
+      "evaluationOpacity": 0.593261718748699
+    },
+    {
+      "time": 67.86666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.5623553240727635,
+      "evaluationOpacity": 0.5623553240727635
+    },
+    {
+      "time": 67.88333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.5312319155079168,
+      "evaluationOpacity": 0.5312319155079168
+    },
+    {
+      "time": 67.9,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.4999999999986571,
+      "evaluationOpacity": 0.4999999999986571
+    },
+    {
+      "time": 67.91666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.4687680844894019,
+      "evaluationOpacity": 0.4687680844894019
+    },
+    {
+      "time": 67.93333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.43764467592459577,
+      "evaluationOpacity": 0.43764467592459577
+    },
+    {
+      "time": 67.95,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.4067382812486833,
+      "evaluationOpacity": 0.4067382812486833
+    },
+    {
+      "time": 67.96666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.3761574074061087,
+      "evaluationOpacity": 0.3761574074061087
+    },
+    {
+      "time": 67.98333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.34601056134131647,
+      "evaluationOpacity": 0.34601056134131647
+    },
+    {
+      "time": 68,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.316406249998751,
+      "evaluationOpacity": 0.316406249998751
+    },
+    {
+      "time": 68.01666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.2874529803228567,
+      "evaluationOpacity": 0.2874529803228567
+    },
+    {
+      "time": 68.03333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.25925925925807813,
+      "evaluationOpacity": 0.25925925925807813
+    },
+    {
+      "time": 68.05,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.2319335937488597,
+      "evaluationOpacity": 0.2319335937488597
+    },
+    {
+      "time": 68.06666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.2055844907396457,
+      "evaluationOpacity": 0.2055844907396457
+    },
+    {
+      "time": 68.08333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.18032045717488054,
+      "evaluationOpacity": 0.18032045717488054
+    },
+    {
+      "time": 68.1,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.1562499999990088,
+      "evaluationOpacity": 0.1562499999990088
+    },
+    {
+      "time": 68.11666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.13348162615647485,
+      "evaluationOpacity": 0.13348162615647485
+    },
+    {
+      "time": 68.13333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.11212384259170549,
+      "evaluationOpacity": 0.11212384259170549
+    },
+    {
+      "time": 68.15,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.09228515624918165,
+      "evaluationOpacity": 0.09228515624918165
+    },
+    {
+      "time": 68.16666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.07407407407332911,
+      "evaluationOpacity": 0.07407407407332911
+    },
+    {
+      "time": 68.18333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.057599103008591834,
+      "evaluationOpacity": 0.057599103008591834
+    },
+    {
+      "time": 68.2,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.0429687499994148,
+      "evaluationOpacity": 0.0429687499994148
+    },
+    {
+      "time": 68.21666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.0302915219902421,
+      "evaluationOpacity": 0.0302915219902421
+    },
+    {
+      "time": 68.23333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.019675925925518367,
+      "evaluationOpacity": 0.019675925925518367
+    },
+    {
+      "time": 68.25,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.011230468749687805,
+      "evaluationOpacity": 0.011230468749687805
+    },
+    {
+      "time": 68.26666666666667,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.005063657407194833,
+      "evaluationOpacity": 0.005063657407194833
+    },
+    {
+      "time": 68.28333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0.001283998842484202,
+      "evaluationOpacity": 0.001283998842484202
+    },
+    {
+      "time": 68.3,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0,
+      "evaluationOpacity": 0
+    },
+    {
+      "time": 68.31666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0,
+      "evaluationOpacity": 0
+    },
+    {
+      "time": 68.33333333333333,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0,
+      "evaluationOpacity": 0
+    },
+    {
+      "time": 68.35,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0,
+      "evaluationOpacity": 0
+    },
+    {
+      "time": 68.36666666666666,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0,
+      "evaluationOpacity": 0
+    },
+    {
+      "time": 68.38333333333334,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0,
+      "evaluationOpacity": 0
+    },
+    {
+      "time": 68.4,
+      "oldOperationOpacity": 0,
+      "newBoundaryOpacity": 1,
+      "retainedActivationOpacity": 1,
+      "testPointOpacity": 0,
+      "evaluationOpacity": 0
+    }
+  ],
+  "signedSamples": [
+    {
+      "time": 39.6,
+      "x": 2.0000000000000004,
+      "y": 1.5,
+      "activation": 2.0000000000000004,
+      "expectedScore": -2.220446049250313e-16,
+      "displayedScore": 0,
+      "residualEndpoints": [
+        [
+          4.9,
+          0.15000000000000013
+        ],
+        [
+          4.9,
+          0.15000000000000013
+        ]
+      ],
+      "rawYVisible": true
+    },
+    {
+      "time": 41.7,
+      "x": 2.0000000000000004,
+      "y": 1.6500000000000035,
+      "activation": 2.0000000000000004,
+      "expectedScore": 0.15000000000000324,
+      "displayedScore": 0.15000000000000346,
+      "residualEndpoints": [
+        [
+          4.9,
+          0.15000000000000013
+        ],
+        [
+          4.9,
+          0.3450000000000046
+        ]
+      ],
+      "rawYVisible": true
+    },
+    {
+      "time": 43.2,
+      "x": 2.0000000000000004,
+      "y": 1.8000000000000003,
+      "activation": 2.0000000000000004,
+      "expectedScore": 0.30000000000000004,
+      "displayedScore": 0.30000000000000004,
+      "residualEndpoints": [
+        [
+          4.9,
+          0.15000000000000013
+        ],
+        [
+          4.9,
+          0.5400000000000003
+        ]
+      ],
+      "rawYVisible": true
+    },
+    {
+      "time": 46.2,
+      "x": 2.0000000000000004,
+      "y": 1.7999999999999758,
+      "activation": 2.0000000000000004,
+      "expectedScore": 0.2999999999999756,
+      "displayedScore": 0.2999999999999759,
+      "residualEndpoints": [
+        [
+          4.9,
+          0.15000000000000013
+        ],
+        [
+          4.9,
+          0.5399999999999688
+        ]
+      ],
+      "rawYVisible": true
+    },
+    {
+      "time": 47.7,
+      "x": 2.0000000000000004,
+      "y": 1.499999999999959,
+      "activation": 2.0000000000000004,
+      "expectedScore": -4.1300296516055823e-14,
+      "displayedScore": -4.1211478674085387e-14,
+      "residualEndpoints": [
+        [
+          4.9,
+          0.15000000000000013
+        ],
+        [
+          4.9,
+          0.14999999999994656
+        ]
+      ],
+      "rawYVisible": true
+    },
+    {
+      "time": 49.2,
+      "x": 2.0000000000000004,
+      "y": 1.2,
+      "activation": 2.0000000000000004,
+      "expectedScore": -0.30000000000000027,
+      "displayedScore": -0.30000000000000004,
+      "residualEndpoints": [
+        [
+          4.9,
+          0.15000000000000013
+        ],
+        [
+          4.9,
+          -0.24
+        ]
+      ],
+      "rawYVisible": true
+    },
+    {
+      "time": 52.6,
+      "x": 2.0000000000000004,
+      "y": 1.2,
+      "activation": 2.0000000000000004,
+      "expectedScore": -0.30000000000000027,
+      "displayedScore": -0.30000000000000004,
+      "residualEndpoints": [
+        [
+          4.9,
+          0.15000000000000013
+        ],
+        [
+          4.9,
+          -0.24
+        ]
+      ],
+      "rawYVisible": true
+    },
+    {
+      "time": 58,
+      "x": -1,
+      "y": 0.8,
+      "activation": 0,
+      "expectedScore": 0.30000000000000004,
+      "displayedScore": 0.3,
+      "residualEndpoints": [
+        [
+          -0.19999999999999996,
+          -1.15
+        ],
+        [
+          -0.19999999999999996,
+          -0.76
+        ]
+      ],
+      "rawYVisible": false
+    },
+    {
+      "time": 58.5,
+      "x": -1,
+      "y": 0.8,
+      "activation": 0,
+      "expectedScore": 0.30000000000000004,
+      "displayedScore": 0.3,
+      "residualEndpoints": [
+        [
+          -0.19999999999999996,
+          -1.15
+        ],
+        [
+          -0.19999999999999996,
+          -0.76
+        ]
+      ],
+      "rawYVisible": false
+    },
+    {
+      "time": 61.5,
+      "x": -1,
+      "y": 0.7999999999998907,
+      "activation": 0,
+      "expectedScore": 0.2999999999998907,
+      "displayedScore": 0.2999999999998906,
+      "residualEndpoints": [
+        [
+          -0.19999999999999996,
+          -1.15
+        ],
+        [
+          -0.19999999999999996,
+          -0.7600000000001422
+        ]
+      ],
+      "rawYVisible": false
+    },
+    {
+      "time": 63,
+      "x": -1,
+      "y": 0.4999999999998737,
+      "activation": 0,
+      "expectedScore": -1.2628786905111156e-13,
+      "displayedScore": -1.2647660696529759e-13,
+      "residualEndpoints": [
+        [
+          -0.19999999999999996,
+          -1.15
+        ],
+        [
+          -0.19999999999999996,
+          -1.1500000000001642
+        ]
+      ],
+      "rawYVisible": false
+    },
+    {
+      "time": 64.5,
+      "x": -1,
+      "y": 0.2,
+      "activation": 0,
+      "expectedScore": -0.3,
+      "displayedScore": -0.30000000000000004,
+      "residualEndpoints": [
+        [
+          -0.19999999999999996,
+          -1.15
+        ],
+        [
+          -0.19999999999999996,
+          -1.54
+        ]
+      ],
+      "rawYVisible": false
+    },
+    {
+      "time": 67.9,
+      "x": -1,
+      "y": 0.2,
+      "activation": 0,
+      "expectedScore": -0.3,
+      "displayedScore": -0.30000000000000004,
+      "residualEndpoints": [
+        [
+          -0.19999999999999996,
+          -1.15
+        ],
+        [
+          -0.19999999999999996,
+          -1.54
+        ]
+      ],
+      "rawYVisible": false
+    }
+  ],
+  "samples": [
+    {
+      "time": 0,
+      "input": -2,
+      "activation": 0,
+      "boundaryExpected": 0.5,
+      "visibleLabels": []
+    },
+    {
+      "time": 4,
+      "input": -2,
+      "activation": 0,
+      "boundaryExpected": 0.5,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        }
+      ]
+    },
+    {
+      "time": 6,
+      "input": -0.9999999999999964,
+      "activation": 0,
+      "boundaryExpected": 0.5,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        }
+      ]
+    },
+    {
+      "time": 8,
+      "input": 0,
+      "activation": 0,
+      "boundaryExpected": 0.5,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        }
+      ]
+    },
+    {
+      "time": 12,
+      "input": 1.0000000000000109,
+      "activation": 1.0000000000000107,
+      "boundaryExpected": 1.0000000000000053,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        }
+      ]
+    },
+    {
+      "time": 16,
+      "input": 2.0000000000000004,
+      "activation": 2,
+      "boundaryExpected": 1.5000000000000002,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "halve-operation",
+          "tex": "\\times\\frac12",
+          "bounds": [
+            -4.592079999999999,
+            1.15524,
+            -4.098739999999999,
+            1.84476
+          ]
+        }
+      ]
+    },
+    {
+      "time": 17,
+      "input": 2.0000000000000004,
+      "activation": 2,
+      "boundaryExpected": 1.5000000000000002,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "halve-operation",
+          "tex": "\\times\\frac12",
+          "bounds": [
+            -4.592079999999999,
+            1.15524,
+            -4.098739999999999,
+            1.84476
+          ]
+        }
+      ]
+    },
+    {
+      "time": 19.25,
+      "input": 2.0000000000000004,
+      "activation": 2,
+      "boundaryExpected": 1.5000000000000002,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "halve-operation",
+          "tex": "\\times\\frac12",
+          "bounds": [
+            -4.592079999999999,
+            1.15524,
+            -4.098739999999999,
+            1.84476
+          ]
+        }
+      ]
+    },
+    {
+      "time": 20.75,
+      "input": 2.0000000000000004,
+      "activation": 2,
+      "boundaryExpected": 1.5000000000000002,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        }
+      ]
+    },
+    {
+      "time": 22.5,
+      "input": 2.0000000000000004,
+      "activation": 2,
+      "boundaryExpected": 1.5000000000000002,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        }
+      ]
+    },
+    {
+      "time": 28.5,
+      "input": 1.0000000000000377,
+      "activation": 1.0000000000000377,
+      "boundaryExpected": 1.0000000000000189,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        }
+      ]
+    },
+    {
+      "time": 31,
+      "input": 8.738108276167409e-14,
+      "activation": 8.745141363201232e-14,
+      "boundaryExpected": 0.5000000000000437,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        }
+      ]
+    },
+    {
+      "time": 36,
+      "input": 1.9999999999999658,
+      "activation": 1.9999999999999656,
+      "boundaryExpected": 1.499999999999983,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        }
+      ]
+    },
+    {
+      "time": 39.6,
+      "input": 2.0000000000000004,
+      "activation": 2,
+      "boundaryExpected": 1.5000000000000002,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        },
+        {
+          "id": "test-y-value",
+          "tex": "y=\\animnum{y}",
+          "bounds": [
+            5.5378,
+            0.23112500000000002,
+            6.61745,
+            0.448875
+          ]
+        },
+        {
+          "id": "linear-y-label",
+          "tex": "\\text{linear }y",
+          "bounds": [
+            5.476640000000001,
+            0.978635,
+            6.332000000000001,
+            1.221365
+          ]
+        },
+        {
+          "id": "signed-score-name",
+          "tex": "\\text{signed vertical difference}",
+          "bounds": [
+            -3.06435,
+            -2.87021,
+            -0.7347699999999999,
+            -2.66979
+          ]
+        },
+        {
+          "id": "evaluated-score",
+          "tex": "f=\\animnum{y}-0.5-\\frac12\\cdot\\animnum{a}=\\animnum{f}",
+          "bounds": [
+            0.5567420000000003,
+            -3.06406,
+            5.247608,
+            -2.47594
+          ]
+        }
+      ]
+    },
+    {
+      "time": 41.7,
+      "input": 2.0000000000000004,
+      "activation": 2,
+      "boundaryExpected": 1.5000000000000002,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        },
+        {
+          "id": "test-y-value",
+          "tex": "y=\\animnum{y}",
+          "bounds": [
+            5.5378,
+            0.4261250000000046,
+            6.61745,
+            0.6438750000000046
+          ]
+        },
+        {
+          "id": "linear-y-label",
+          "tex": "\\text{linear }y",
+          "bounds": [
+            5.476640000000001,
+            0.978635,
+            6.332000000000001,
+            1.221365
+          ]
+        },
+        {
+          "id": "signed-score-name",
+          "tex": "\\text{signed vertical difference}",
+          "bounds": [
+            -3.06435,
+            -2.87021,
+            -0.7347699999999999,
+            -2.66979
+          ]
+        },
+        {
+          "id": "evaluated-score",
+          "tex": "f=\\animnum{y}-0.5-\\frac12\\cdot\\animnum{a}=\\animnum{f}",
+          "bounds": [
+            0.5567420000000003,
+            -3.06406,
+            5.247608,
+            -2.47594
+          ]
+        }
+      ]
+    },
+    {
+      "time": 43.2,
+      "input": 2.0000000000000004,
+      "activation": 2,
+      "boundaryExpected": 1.5000000000000002,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        },
+        {
+          "id": "test-y-value",
+          "tex": "y=\\animnum{y}",
+          "bounds": [
+            5.5378,
+            0.6211250000000001,
+            6.61745,
+            0.8388750000000003
+          ]
+        },
+        {
+          "id": "linear-y-label",
+          "tex": "\\text{linear }y",
+          "bounds": [
+            5.476640000000001,
+            0.978635,
+            6.332000000000001,
+            1.221365
+          ]
+        },
+        {
+          "id": "signed-score-name",
+          "tex": "\\text{signed vertical difference}",
+          "bounds": [
+            -3.06435,
+            -2.87021,
+            -0.7347699999999999,
+            -2.66979
+          ]
+        },
+        {
+          "id": "evaluated-score",
+          "tex": "f=\\animnum{y}-0.5-\\frac12\\cdot\\animnum{a}=\\animnum{f}",
+          "bounds": [
+            0.5567420000000003,
+            -3.06406,
+            5.247608,
+            -2.47594
+          ]
+        }
+      ]
+    },
+    {
+      "time": 46.2,
+      "input": 2.0000000000000004,
+      "activation": 2,
+      "boundaryExpected": 1.5000000000000002,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        },
+        {
+          "id": "test-y-value",
+          "tex": "y=\\animnum{y}",
+          "bounds": [
+            5.5378,
+            0.6211249999999688,
+            6.61745,
+            0.8388749999999687
+          ]
+        },
+        {
+          "id": "linear-y-label",
+          "tex": "\\text{linear }y",
+          "bounds": [
+            5.476640000000001,
+            0.978635,
+            6.332000000000001,
+            1.221365
+          ]
+        },
+        {
+          "id": "signed-score-name",
+          "tex": "\\text{signed vertical difference}",
+          "bounds": [
+            -3.06435,
+            -2.87021,
+            -0.7347699999999999,
+            -2.66979
+          ]
+        },
+        {
+          "id": "evaluated-score",
+          "tex": "f=\\animnum{y}-0.5-\\frac12\\cdot\\animnum{a}=\\animnum{f}",
+          "bounds": [
+            0.5567420000000003,
+            -3.06406,
+            5.247608,
+            -2.47594
+          ]
+        }
+      ]
+    },
+    {
+      "time": 47.7,
+      "input": 2.0000000000000004,
+      "activation": 2,
+      "boundaryExpected": 1.5000000000000002,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        },
+        {
+          "id": "test-y-value",
+          "tex": "y=\\animnum{y}",
+          "bounds": [
+            5.5378,
+            0.23112499999994657,
+            6.61745,
+            0.44887499999994657
+          ]
+        },
+        {
+          "id": "linear-y-label",
+          "tex": "\\text{linear }y",
+          "bounds": [
+            5.476640000000001,
+            0.978635,
+            6.332000000000001,
+            1.221365
+          ]
+        },
+        {
+          "id": "signed-score-name",
+          "tex": "\\text{signed vertical difference}",
+          "bounds": [
+            -3.06435,
+            -2.87021,
+            -0.7347699999999999,
+            -2.66979
+          ]
+        },
+        {
+          "id": "evaluated-score",
+          "tex": "f=\\animnum{y}-0.5-\\frac12\\cdot\\animnum{a}=\\animnum{f}",
+          "bounds": [
+            0.5567420000000003,
+            -3.06406,
+            5.247608,
+            -2.47594
+          ]
+        }
+      ]
+    },
+    {
+      "time": 49.2,
+      "input": 2.0000000000000004,
+      "activation": 2,
+      "boundaryExpected": 1.5000000000000002,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        },
+        {
+          "id": "test-y-value",
+          "tex": "y=\\animnum{y}",
+          "bounds": [
+            5.5378,
+            -0.158875,
+            6.61745,
+            0.05887500000000001
+          ]
+        },
+        {
+          "id": "linear-y-label",
+          "tex": "\\text{linear }y",
+          "bounds": [
+            5.476640000000001,
+            0.978635,
+            6.332000000000001,
+            1.221365
+          ]
+        },
+        {
+          "id": "signed-score-name",
+          "tex": "\\text{signed vertical difference}",
+          "bounds": [
+            -3.06435,
+            -2.87021,
+            -0.7347699999999999,
+            -2.66979
+          ]
+        },
+        {
+          "id": "evaluated-score",
+          "tex": "f=\\animnum{y}-0.5-\\frac12\\cdot\\animnum{a}=\\animnum{f}",
+          "bounds": [
+            0.5567420000000003,
+            -3.06406,
+            5.247608,
+            -2.47594
+          ]
+        }
+      ]
+    },
+    {
+      "time": 52.6,
+      "input": 2.0000000000000004,
+      "activation": 2,
+      "boundaryExpected": 1.5000000000000002,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        },
+        {
+          "id": "test-y-value",
+          "tex": "y=\\animnum{y}",
+          "bounds": [
+            5.5378,
+            -0.158875,
+            6.61745,
+            0.05887500000000001
+          ]
+        },
+        {
+          "id": "linear-y-label",
+          "tex": "\\text{linear }y",
+          "bounds": [
+            5.476640000000001,
+            0.978635,
+            6.332000000000001,
+            1.221365
+          ]
+        },
+        {
+          "id": "signed-score-name",
+          "tex": "\\text{signed vertical difference}",
+          "bounds": [
+            -3.06435,
+            -2.87021,
+            -0.7347699999999999,
+            -2.66979
+          ]
+        },
+        {
+          "id": "evaluated-score",
+          "tex": "f=\\animnum{y}-0.5-\\frac12\\cdot\\animnum{a}=\\animnum{f}",
+          "bounds": [
+            0.5567420000000003,
+            -3.06406,
+            5.247608,
+            -2.47594
+          ]
+        }
+      ]
+    },
+    {
+      "time": 56,
+      "input": -3.0785831400488165e-13,
+      "activation": 0,
+      "boundaryExpected": 0.5,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        }
+      ]
+    },
+    {
+      "time": 58,
+      "input": -1,
+      "activation": 0,
+      "boundaryExpected": 0.5,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        },
+        {
+          "id": "signed-score-name",
+          "tex": "\\text{signed vertical difference}",
+          "bounds": [
+            -3.06435,
+            -2.87021,
+            -0.7347699999999999,
+            -2.66979
+          ]
+        },
+        {
+          "id": "evaluated-score",
+          "tex": "f=\\animnum{y}-0.5-\\frac12\\cdot\\animnum{a}=\\animnum{f}",
+          "bounds": [
+            0.5567420000000003,
+            -3.06406,
+            5.247608,
+            -2.47594
+          ]
+        }
+      ]
+    },
+    {
+      "time": 58.5,
+      "input": -1,
+      "activation": 0,
+      "boundaryExpected": 0.5,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        },
+        {
+          "id": "signed-score-name",
+          "tex": "\\text{signed vertical difference}",
+          "bounds": [
+            -3.06435,
+            -2.87021,
+            -0.7347699999999999,
+            -2.66979
+          ]
+        },
+        {
+          "id": "evaluated-score",
+          "tex": "f=\\animnum{y}-0.5-\\frac12\\cdot\\animnum{a}=\\animnum{f}",
+          "bounds": [
+            0.5567420000000003,
+            -3.06406,
+            5.247608,
+            -2.47594
+          ]
+        }
+      ]
+    },
+    {
+      "time": 61.5,
+      "input": -1,
+      "activation": 0,
+      "boundaryExpected": 0.5,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        },
+        {
+          "id": "signed-score-name",
+          "tex": "\\text{signed vertical difference}",
+          "bounds": [
+            -3.06435,
+            -2.87021,
+            -0.7347699999999999,
+            -2.66979
+          ]
+        },
+        {
+          "id": "evaluated-score",
+          "tex": "f=\\animnum{y}-0.5-\\frac12\\cdot\\animnum{a}=\\animnum{f}",
+          "bounds": [
+            0.5567420000000003,
+            -3.06406,
+            5.247608,
+            -2.47594
+          ]
+        }
+      ]
+    },
+    {
+      "time": 63,
+      "input": -1,
+      "activation": 0,
+      "boundaryExpected": 0.5,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        },
+        {
+          "id": "signed-score-name",
+          "tex": "\\text{signed vertical difference}",
+          "bounds": [
+            -3.06435,
+            -2.87021,
+            -0.7347699999999999,
+            -2.66979
+          ]
+        },
+        {
+          "id": "evaluated-score",
+          "tex": "f=\\animnum{y}-0.5-\\frac12\\cdot\\animnum{a}=\\animnum{f}",
+          "bounds": [
+            0.5567420000000003,
+            -3.06406,
+            5.247608,
+            -2.47594
+          ]
+        }
+      ]
+    },
+    {
+      "time": 64.5,
+      "input": -1,
+      "activation": 0,
+      "boundaryExpected": 0.5,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        },
+        {
+          "id": "signed-score-name",
+          "tex": "\\text{signed vertical difference}",
+          "bounds": [
+            -3.06435,
+            -2.87021,
+            -0.7347699999999999,
+            -2.66979
+          ]
+        },
+        {
+          "id": "evaluated-score",
+          "tex": "f=\\animnum{y}-0.5-\\frac12\\cdot\\animnum{a}=\\animnum{f}",
+          "bounds": [
+            0.5567420000000003,
+            -3.06406,
+            5.247608,
+            -2.47594
+          ]
+        }
+      ]
+    },
+    {
+      "time": 67.9,
+      "input": -1,
+      "activation": 0,
+      "boundaryExpected": 0.5,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        },
+        {
+          "id": "signed-score-name",
+          "tex": "\\text{signed vertical difference}",
+          "bounds": [
+            -3.06435,
+            -2.87021,
+            -0.7347699999999999,
+            -2.66979
+          ]
+        },
+        {
+          "id": "evaluated-score",
+          "tex": "f=\\animnum{y}-0.5-\\frac12\\cdot\\animnum{a}=\\animnum{f}",
+          "bounds": [
+            0.5567420000000003,
+            -3.06406,
+            5.247608,
+            -2.47594
+          ]
+        }
+      ]
+    },
+    {
+      "time": 71.3,
+      "input": 2.0000000000000004,
+      "activation": 2,
+      "boundaryExpected": 1.5000000000000002,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        }
+      ]
+    },
+    {
+      "time": 75,
+      "input": 2.0000000000000004,
+      "activation": 2,
+      "boundaryExpected": 1.5000000000000002,
+      "visibleLabels": [
+        {
+          "id": "feature-x",
+          "tex": "x",
+          "bounds": [
+            6.211169999999999,
+            -1.874745,
+            6.37188,
+            -1.725255
+          ]
+        },
+        {
+          "id": "feature-y",
+          "tex": "y",
+          "bounds": [
+            1.42608,
+            1.8372449999999998,
+            1.58283,
+            2.0507549999999997
+          ]
+        },
+        {
+          "id": "feature-origin",
+          "tex": "0",
+          "bounds": [
+            1.23147,
+            -2.1491200000000004,
+            1.3283,
+            -1.9908800000000002
+          ]
+        },
+        {
+          "id": "feature-space",
+          "tex": "\\text{feature space}",
+          "bounds": [
+            3.098455,
+            2.178635,
+            4.600735,
+            2.4213649999999998
+          ]
+        },
+        {
+          "id": "tick-label--2",
+          "tex": "-2",
+          "bounds": [
+            -2.0221,
+            -2.14424,
+            -1.77064,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label--1",
+          "tex": "-1",
+          "bounds": [
+            -0.32209999999999994,
+            -2.14424,
+            -0.07547999999999996,
+            -1.9977200000000002
+          ]
+        },
+        {
+          "id": "tick-label-1",
+          "tex": "1",
+          "bounds": [
+            3.16326,
+            -2.15326,
+            3.2389400000000004,
+            -2.00674
+          ]
+        },
+        {
+          "id": "tick-label-2",
+          "tex": "2",
+          "bounds": [
+            4.856000000000001,
+            -2.15326,
+            4.94378,
+            -2.00674
+          ]
+        },
+        {
+          "id": "baseline-label",
+          "tex": "\\frac12",
+          "bounds": [
+            5.927,
+            -1.4744799999999998,
+            6.151,
+            -0.8255199999999999
+          ]
+        },
+        {
+          "id": "activation-formula",
+          "tex": "a=\\max(0,x)",
+          "bounds": [
+            -6.191635,
+            2.725,
+            -4.130065,
+            3.0749999999999997
+          ]
+        },
+        {
+          "id": "activation-name",
+          "tex": "\\text{activation magnitude}",
+          "bounds": [
+            -6.271610000000001,
+            2.23975,
+            -4.027165,
+            2.4602500000000003
+          ]
+        },
+        {
+          "id": "activation-zero",
+          "tex": "0",
+          "bounds": [
+            -6.346420000000001,
+            -1.67568,
+            -6.253800000000001,
+            -1.5243200000000001
+          ]
+        },
+        {
+          "id": "activation-two",
+          "tex": "2",
+          "bounds": [
+            -6.344,
+            0.92674,
+            -6.256220000000001,
+            1.07326
+          ]
+        },
+        {
+          "id": "selected-x-value",
+          "tex": "x=\\animnum{x}",
+          "bounds": [
+            -5.822656,
+            -2.45048,
+            -4.578944,
+            -2.23032
+          ]
+        },
+        {
+          "id": "same-input",
+          "tex": "\\text{selected input}",
+          "bounds": [
+            -5.90944,
+            -2.90656,
+            -4.49608,
+            -2.69344
+          ]
+        },
+        {
+          "id": "score",
+          "tex": "f(x,y)=y-\\frac12-\\frac12a",
+          "bounds": [
+            0.8546324999999999,
+            2.7451,
+            4.1565674999999995,
+            3.4549000000000003
+          ]
+        },
+        {
+          "id": "boundary-equation",
+          "tex": "f=0:\\quad y=\\frac12+\\frac12a",
+          "bounds": [
+            1.9244429999999995,
+            1.30524,
+            5.186437,
+            1.9947599999999999
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": "Native compiled state and native glyph outline bounds, not rendered-image or playback acceptance. No formula morph layers; numeric slots count in place. Author image inspection pending centralized capture."
+}

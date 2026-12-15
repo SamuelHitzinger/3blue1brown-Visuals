@@ -1,0 +1,58 @@
+[
+  {
+    "id": "s01",
+    "file": "s01.js",
+    "duration": 32,
+    "tracks": 2217,
+    "objects": 18,
+    "source_sha256": "22bd9fa4a5877c279cf66bd9d9fad1a4e8b16b90bd6dd29f51a9e2c2fa6f9254"
+  },
+  {
+    "id": "s02",
+    "file": "s02.js",
+    "duration": 32,
+    "tracks": 3166,
+    "objects": 29,
+    "source_sha256": "464697b66e9ef56b92284c892eed6a644dae75649108aaa156b401a580aad013"
+  },
+  {
+    "id": "s03",
+    "file": "s03.js",
+    "duration": 26,
+    "tracks": 3708,
+    "objects": 33,
+    "source_sha256": "4ecb4db2e3e7a04dc90b495ea4fd49eaccc09e5e44ca3ec7f1a17b81b870208a"
+  },
+  {
+    "id": "s04",
+    "file": "s04.js",
+    "duration": 36,
+    "tracks": 2169,
+    "objects": 57,
+    "source_sha256": "cd545f756bed7e00f7f55ac56bb29e8edfb7ddae3a919d15e67fe14bf47f7667"
+  },
+  {
+    "id": "s05",
+    "file": "s05.js",
+    "duration": 24,
+    "tracks": 2292,
+    "objects": 35,
+    "source_sha256": "3a93cd0d3b304eebf64e3167923707add3683ef3a365059fe378d06ad332d7c5"
+  },
+  {
+    "id": "s06",
+    "file": "s06.js",
+    "duration": 38,
+    "tracks": 4984,
+    "objects": 59,
+    "source_sha256": "489ad4d8cf4fdbf6670d08dacf83c97df104ca94fd9ccaa01aeb6a777755749a"
+  },
+  {
+    "id": "s07",
+    "file": "s07.js",
+    "duration": 36,
+    "tracks": 6839,
+    "objects": 62,
+    "source_sha256": "784951d4cf62eca817fe01a64b38325662e30febde62bf435f5b9265308049f5"
+  }
+]

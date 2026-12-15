@@ -1,0 +1,20 @@
+Browser tab: 4, Title: "A moving boundary generates emf · Animation library", URL: "http://127.0.0.1:5175/?topic=motional-emf-strip".
+1 AXWebArea A moving boundary generates emf · Animation library, URL: 127.0.0.1:5175/?topic=motional-emf-strip
+	2 container A moving boundary generates emf animation player
+		3 AXWebArea A moving boundary generates emf · Animation library, URL: 127.0.0.1:5175/?topic=motional-emf-strip&embedded=1
+			4 container viewer
+				5 image Description: A moving boundary generates emf, ID: canvas
+				6 container viewer-nav
+					7 link Description: Library, Value: 127.0.0.1:5175/
+					8 text A moving boundary generates emf
+					9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/motional-emf-strip/candidates/scene-00a668ed4072.js, ID: source-link
+					10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/motional-emf-strip/scene-review-request.json, ID: review-link
+				11 container
+					12 button Description: Play, ID: play
+					13 text Animation progress
+					14 slider (settable, float) Description: Animation progress, Value: 53.20000076293945, Details: 53.2, ID: scrubber
+					18 text 0:53 / 1:12
+					16 button Description: Fullscreen, ID: fullscreen
+				17 container Scene controls
+
+The focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 53.20000076293945, Details: 53.2, ID: scrubber

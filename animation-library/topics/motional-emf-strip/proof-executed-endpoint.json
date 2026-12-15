@@ -1,0 +1,2888 @@
+{
+  "sourceSha256": "8e8631e5e78e494545b689a4ff1353f488360bce77cdcae659cb125ba89d6b83",
+  "time": 7.799999999999992,
+  "frame": {
+    "elements": [
+      {
+        "id": "field-240-280-a",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -405,
+              85
+            ],
+            [
+              -395,
+              75
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-240-280-b",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -405,
+              75
+            ],
+            [
+              -395,
+              85
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-240-420-a",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -405,
+              -55
+            ],
+            [
+              -395,
+              -65
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-240-420-b",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -405,
+              -65
+            ],
+            [
+              -395,
+              -55
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-320-280-a",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -325,
+              85
+            ],
+            [
+              -315,
+              75
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-320-280-b",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -325,
+              75
+            ],
+            [
+              -315,
+              85
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-320-420-a",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -325,
+              -55
+            ],
+            [
+              -315,
+              -65
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-320-420-b",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -325,
+              -65
+            ],
+            [
+              -315,
+              -55
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-400-280-a",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -245,
+              85
+            ],
+            [
+              -235,
+              75
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-400-280-b",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -245,
+              75
+            ],
+            [
+              -235,
+              85
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-400-420-a",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -245,
+              -55
+            ],
+            [
+              -235,
+              -65
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-400-420-b",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -245,
+              -65
+            ],
+            [
+              -235,
+              -55
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-480-280-a",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -165,
+              85
+            ],
+            [
+              -155,
+              75
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-480-280-b",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -165,
+              75
+            ],
+            [
+              -155,
+              85
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-480-420-a",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -165,
+              -55
+            ],
+            [
+              -155,
+              -65
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-480-420-b",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -165,
+              -65
+            ],
+            [
+              -155,
+              -55
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-560-280-a",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -85,
+              85
+            ],
+            [
+              -75,
+              75
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-560-280-b",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -85,
+              75
+            ],
+            [
+              -75,
+              85
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-560-420-a",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -85,
+              -55
+            ],
+            [
+              -75,
+              -65
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-560-420-b",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -85,
+              -65
+            ],
+            [
+              -75,
+              -55
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-640-280-a",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -5,
+              85
+            ],
+            [
+              5,
+              75
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-640-280-b",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -5,
+              75
+            ],
+            [
+              5,
+              85
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-640-420-a",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -5,
+              -55
+            ],
+            [
+              5,
+              -65
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-640-420-b",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -5,
+              -65
+            ],
+            [
+              5,
+              -55
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-720-280-a",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              75,
+              85
+            ],
+            [
+              85,
+              75
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-720-280-b",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              75,
+              75
+            ],
+            [
+              85,
+              85
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-720-420-a",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              75,
+              -55
+            ],
+            [
+              85,
+              -65
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-720-420-b",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              75,
+              -65
+            ],
+            [
+              85,
+              -55
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.48,
+        "fill": "none",
+        "stroke": "#C7A0FF",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "orientation",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 23,
+          "tex": "\\text{CCW positive},\\quad\\hat n\\text{ out of page}"
+        },
+        "position": [
+          -310,
+          280,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "field-label",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 25,
+          "tex": "B\\text{ into page; uniform}"
+        },
+        "position": [
+          -330,
+          175,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#C7A0FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "physical-clock",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 27,
+          "tex": "\\tau=\\animnum{t}\\,\\mathrm{s}",
+          "numbers": {
+            "t": 2
+          },
+          "numberFormat": {
+            "digits": 1,
+            "decimals": 1
+          }
+        },
+        "position": [
+          -340,
+          235,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "rail-top",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -460,
+              120
+            ],
+            [
+              110,
+              120
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 2.3,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "rail-bottom",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -460,
+              -120
+            ],
+            [
+              110,
+              -120
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 2.3,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "return-top",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -460,
+              120
+            ],
+            [
+              -460,
+              40
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 2.3,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "return-bottom",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -460,
+              -40
+            ],
+            [
+              -460,
+              -120
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 2.3,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "resistor",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -460,
+              40
+            ],
+            [
+              -470,
+              30
+            ],
+            [
+              -450,
+              20
+            ],
+            [
+              -470,
+              10
+            ],
+            [
+              -450,
+              0
+            ],
+            [
+              -470,
+              -10
+            ],
+            [
+              -450,
+              -20
+            ],
+            [
+              -470,
+              -30
+            ],
+            [
+              -460,
+              -40
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 2.3,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "resistance",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 30,
+          "tex": "R"
+        },
+        "position": [
+          -505,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "length-bracket",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              128,
+              120
+            ],
+            [
+              140,
+              120
+            ],
+            [
+              140,
+              -120
+            ],
+            [
+              128,
+              -120
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.65,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1.1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "rod-length",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 31,
+          "tex": "\\ell"
+        },
+        "position": [
+          165,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "current-legend",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 22,
+          "tex": "I:\\ \\text{schematic conventional direction}"
+        },
+        "position": [
+          -315,
+          -214,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#FFAC66",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "model",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 22,
+          "tex": "\\text{one fixed }R;\\ \\text{negligible inductance}"
+        },
+        "position": [
+          -310,
+          -250,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "speed-value",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 25,
+          "tex": "v=1\\,\\mathrm{m/s}"
+        },
+        "position": [
+          370,
+          130,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "swept-strip",
+        "geometry": {
+          "kind": "path",
+          "points": [
+            [
+              -200,
+              -120
+            ],
+            [
+              -200,
+              120
+            ],
+            [
+              40,
+              120
+            ],
+            [
+              40,
+              -120
+            ]
+          ],
+          "closed": true
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.22,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "rod",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              40,
+              -120
+            ],
+            [
+              40,
+              120
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#7EA8FF",
+        "strokeWidth": 6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "junction-top",
+        "geometry": {
+          "kind": "circle",
+          "radius": 5
+        },
+        "position": [
+          40,
+          120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "junction-bottom",
+        "geometry": {
+          "kind": "circle",
+          "radius": 5
+        },
+        "position": [
+          40,
+          -120,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "current-rod",
+        "geometry": {
+          "kind": "arrow",
+          "points": [
+            [
+              40,
+              -33
+            ],
+            [
+              40,
+              30
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#FFAC66",
+        "strokeWidth": 3.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "current-top",
+        "geometry": {
+          "kind": "arrow",
+          "points": [
+            [
+              -320,
+              120
+            ],
+            [
+              -380,
+              120
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#FFAC66",
+        "strokeWidth": 3.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "current-bottom",
+        "geometry": {
+          "kind": "arrow",
+          "points": [
+            [
+              -380,
+              -120
+            ],
+            [
+              -320,
+              -120
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#FFAC66",
+        "strokeWidth": 3.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "start-boundary-248",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -200,
+              112
+            ],
+            [
+              -200,
+              103
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.8,
+        "fill": "none",
+        "stroke": "#56617A",
+        "strokeWidth": 1.5,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "start-boundary-268",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -200,
+              92
+            ],
+            [
+              -200,
+              83
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.8,
+        "fill": "none",
+        "stroke": "#56617A",
+        "strokeWidth": 1.5,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "start-boundary-288",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -200,
+              72
+            ],
+            [
+              -200,
+              63
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.8,
+        "fill": "none",
+        "stroke": "#56617A",
+        "strokeWidth": 1.5,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "start-boundary-308",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -200,
+              52
+            ],
+            [
+              -200,
+              43
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.8,
+        "fill": "none",
+        "stroke": "#56617A",
+        "strokeWidth": 1.5,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "start-boundary-328",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -200,
+              32
+            ],
+            [
+              -200,
+              23
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.8,
+        "fill": "none",
+        "stroke": "#56617A",
+        "strokeWidth": 1.5,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "start-boundary-348",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -200,
+              12
+            ],
+            [
+              -200,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.8,
+        "fill": "none",
+        "stroke": "#56617A",
+        "strokeWidth": 1.5,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "start-boundary-368",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -200,
+              -8
+            ],
+            [
+              -200,
+              -17
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.8,
+        "fill": "none",
+        "stroke": "#56617A",
+        "strokeWidth": 1.5,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "start-boundary-388",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -200,
+              -28
+            ],
+            [
+              -200,
+              -37
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.8,
+        "fill": "none",
+        "stroke": "#56617A",
+        "strokeWidth": 1.5,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "start-boundary-408",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -200,
+              -48
+            ],
+            [
+              -200,
+              -57
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.8,
+        "fill": "none",
+        "stroke": "#56617A",
+        "strokeWidth": 1.5,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "start-boundary-428",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -200,
+              -68
+            ],
+            [
+              -200,
+              -77
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.8,
+        "fill": "none",
+        "stroke": "#56617A",
+        "strokeWidth": 1.5,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "start-boundary-448",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -200,
+              -88
+            ],
+            [
+              -200,
+              -97
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.8,
+        "fill": "none",
+        "stroke": "#56617A",
+        "strokeWidth": 1.5,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "start-boundary-468",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -200,
+              -108
+            ],
+            [
+              -200,
+              -117
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.8,
+        "fill": "none",
+        "stroke": "#56617A",
+        "strokeWidth": 1.5,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "equal-time-boundary-248",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -80,
+              112
+            ],
+            [
+              -80,
+              104
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#47D7C8",
+        "strokeWidth": 1.1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "equal-time-boundary-268",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -80,
+              92
+            ],
+            [
+              -80,
+              84
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#47D7C8",
+        "strokeWidth": 1.1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "equal-time-boundary-288",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -80,
+              72
+            ],
+            [
+              -80,
+              64
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#47D7C8",
+        "strokeWidth": 1.1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "equal-time-boundary-308",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -80,
+              52
+            ],
+            [
+              -80,
+              44
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#47D7C8",
+        "strokeWidth": 1.1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "equal-time-boundary-388",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -80,
+              -28
+            ],
+            [
+              -80,
+              -36
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#47D7C8",
+        "strokeWidth": 1.1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "equal-time-boundary-408",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -80,
+              -48
+            ],
+            [
+              -80,
+              -56
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#47D7C8",
+        "strokeWidth": 1.1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "equal-time-boundary-428",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -80,
+              -68
+            ],
+            [
+              -80,
+              -76
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#47D7C8",
+        "strokeWidth": 1.1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "equal-time-boundary-448",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -80,
+              -88
+            ],
+            [
+              -80,
+              -96
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#47D7C8",
+        "strokeWidth": 1.1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "equal-time-boundary-468",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -80,
+              -108
+            ],
+            [
+              -80,
+              -116
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#47D7C8",
+        "strokeWidth": 1.1,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "freeze",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 23,
+          "tex": "\\text{Frozen inspection }(\\tau=2\\,\\mathrm{s})"
+        },
+        "position": [
+          360,
+          270,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "displacement-bracket",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -200,
+              -142
+            ],
+            [
+              -200,
+              -152
+            ],
+            [
+              40,
+              -152
+            ],
+            [
+              40,
+              -142
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#47D7C8",
+        "strokeWidth": 1.4,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "displacement",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 27,
+          "tex": "\\Delta x=v\\Delta t"
+        },
+        "position": [
+          -80,
+          -183,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "interval-first",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 21,
+          "tex": "1\\,\\mathrm{s}"
+        },
+        "position": [
+          -140,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "interval-second",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 21,
+          "tex": "1\\,\\mathrm{s}"
+        },
+        "position": [
+          -20,
+          -100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "area-operand",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 31,
+          "tex": "\\ell\\Delta x"
+        },
+        "position": [
+          420,
+          200,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "flux-prefix",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 31,
+          "tex": "\\Delta\\Phi=-B"
+        },
+        "position": [
+          274,
+          200,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "emf-rate",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 32,
+          "tex": "\\mathcal E=-\\frac{\\Delta\\Phi}{\\Delta t}"
+        },
+        "position": [
+          360,
+          10,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "emf-result",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 31,
+          "tex": "=B\\ell\\frac{\\Delta x}{\\Delta t}=B\\ell v"
+        },
+        "position": [
+          360,
+          -93,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "interval-total",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 24,
+          "tex": "\\Delta t=2\\,\\mathrm{s}\\quad\\text{(same interval)}"
+        },
+        "position": [
+          360,
+          -190,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      }
+    ],
+    "camera": {
+      "yaw": 0,
+      "pitch": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "height": 720,
+      "distance": 12,
+      "perspective": 0
+    },
+    "cameraAnimated": false,
+    "views": []
+  }
+}

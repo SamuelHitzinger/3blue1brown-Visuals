@@ -1,0 +1,47 @@
+{
+  "topic": "replication-direction",
+  "candidate": "proof",
+  "sha256": "d63c463eba939d1699dd54f89ec57b9d7db55e74f66c1c3dac4c149ccc6a97cf",
+  "duration": 7.6,
+  "skillVersion": "v3",
+  "status": "accepted for full expansion",
+  "reviewer": "/root",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "ready",
+    "reference_style": "ready",
+    "technical_delivery": "ready"
+  },
+  "parentCorrectiveCycles": 0,
+  "authorRenderReceipt": "../topics/replication-direction/candidates/proof-d63c463eba93-author-inspection.json",
+  "method": "Exact immutable source/hash, native verifier and913sample report, current five-image author receipt, independent review tab4 playback samples and seeks. Parent also assisted production still capture in separate tab6 when orchestrator browser unavailable.",
+  "productionCaptureTimes": [
+    1.1,
+    2.75,
+    5.15,
+    7.599
+  ],
+  "independentSeekTimes": [
+    2.75,
+    5.15,
+    7.599
+  ],
+  "playbackSampleTimes": [
+    0.159,
+    4.015,
+    6.681,
+    5.346
+  ],
+  "pauseObservedTime": 7.056,
+  "viewport": "Canonical1280x720 and settled1530x1039 capture checks; independent playback1530x1039.",
+  "reasoning": "Fixed antiparallel templates, two distinct RNA starts, fragments A/B extend at their3prime ends chemically5to3, opposite rightward fork opening. Local reading and synthesis arrows distinguish template3to5 reading from5to3 extension. Schematic proof does not claim enzyme trajectories or rates.",
+  "style": "Fork and persistent backbones own frame; no irrelevant coordinate grid or cards. Color follows DNA/RNA/active ends. Moving end labels track actual growth; accumulated strands preserve before/after relation.",
+  "readability": "Sampled RNA, polarity and end labels clear backbones, rings, neighboring labels and controls. Both fragment identities remain legible during growth and settled hold.",
+  "technical": "Native active-end incidence, identity, criticaltext and glyph/stroke checks inspected. Browser playback, pause, backward/forward seek and automatic endpoint stop observed. Slider End shows7.599 due0.001step while native duration7.599999999999998; within settled finalhold.",
+  "evidence": [
+    "replication-proof-v3-r0-end.png"
+  ],
+  "disprovedHypothesis": "Parent suspected moveTo([-20,0]) absolute-position misuse before capture. Actual runtime shows zero elementposition plus world-coordinate geometry, so offset is correct. Withdrawn before author inspection; no defect or repair counted.",
+  "fullExpansionRequirements": "Earn leading/lagging distinction from antiparallel templates and3prime extension, including newly placed primers as fork exposes template. Keep generic schematic scope and avoid implying illustrated timings establish physical rates or enzyme coordination.",
+  "limits": "Sampled stills/playback, not every-frame perceptual review. Proof acceptance is not full-lesson acceptance. Browser fullscreen API unverified."
+}

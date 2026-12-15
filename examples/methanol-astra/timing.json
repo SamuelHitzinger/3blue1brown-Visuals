@@ -1,0 +1,120 @@
+{
+  "revision": 2,
+  "duration": 120,
+  "fps": 30,
+  "audio": false,
+  "narration": null,
+  "caption_policy": "Silent, concise local molecular and conceptual labels. No narration-derived subtitles.",
+  "scenes": [
+    {
+      "id": "s01",
+      "global_start": 0,
+      "duration": 40,
+      "objective": "Recognize three-dimensional methanol and build the complete-combustion reactant inventory.",
+      "entry": "Empty declared dark canvas, no inherited objects.",
+      "exit": "All 18 atoms at reactants() coordinates with visible correct bonds, camera target[0,0,0],height10.8,distance26,yaw.12,pitch.12. Labels identify fuel and oxygen.",
+      "cues": [
+        [
+          0,
+          10,
+          "Methanol: carbon, oxygen and hydroxyl hydrogen; local CH3OH label."
+        ],
+        [
+          10,
+          19,
+          "Purposeful camera orbit exposes tetrahedral carbon and off-plane hydrogens."
+        ],
+        [
+          19,
+          31,
+          "Molecule moves coherently; second methanol and three O2 appear in molecular world."
+        ],
+        [
+          31,
+          40,
+          "Count 2 methanol + 3 oxygen; reactive oxygen component shown, nitrogen omitted."
+        ]
+      ]
+    },
+    {
+      "id": "s02",
+      "global_start": 40,
+      "duration": 40,
+      "objective": "Ignition enables reaction; radical steps connect fuel to oxidized carbon products.",
+      "entry": "Executed s01 endpoint plus verified deterministic replay and endpoint image.",
+      "exit": "Same 18-atom reactant inventory and settled s01 camera restored; energy/pathway annotations removed or hidden.",
+      "cues": [
+        [
+          0,
+          6,
+          "Molecules mix and move; ordinary contact alone does not guarantee reaction."
+        ],
+        [
+          6,
+          19,
+          "A schematic energy barrier: ignition energy carries a marker over the barrier."
+        ],
+        [
+          19,
+          32,
+          "Selected carbon-containing intermediates CH3OH, CH2O, HCO, CO, CO2; radical partners and many steps omitted."
+        ],
+        [
+          32,
+          40,
+          "Return attention to unchanged full atom inventory for overall accounting."
+        ]
+      ]
+    },
+    {
+      "id": "s03",
+      "global_start": 80,
+      "duration": 40,
+      "objective": "Show conserved atom rearrangement and qualitative net energy release.",
+      "entry": "Executed accepted s02 state/still and replay.",
+      "exit": "Products held, with same C1,C2,H1-H8,O1-O8; 2 linear CO2 and4 bent H2O(g), net exothermic relation tied to products.",
+      "cues": [
+        [
+          0,
+          4.2,
+          "Identify complete combustion and conserved C: 2, H: 8, O: 8 inventory; label schematic accounting."
+        ],
+        [
+          4.2,
+          5,
+          "Fade reactant connections."
+        ],
+        [
+          5,
+          13,
+          "Move all 18 persistent atoms continuously into product positions."
+        ],
+        [
+          13,
+          16,
+          "Form product bonds; identify 2 CO2 and 4 H2O(g), linear versus bent."
+        ],
+        [
+          16,
+          20,
+          "Reveal and hold balanced equation beside the earned products."
+        ],
+        [
+          20,
+          22,
+          "Translate product molecules rigidly into lower world; equation and accounting labels fade."
+        ],
+        [
+          22,
+          35,
+          "Grow shorter upward bond-breaking cost and longer downward formation release; net arrow measures energy to surroundings."
+        ],
+        [
+          35,
+          40,
+          "Hold final product models and qualitative net-energy ledger."
+        ]
+      ]
+    }
+  ]
+}

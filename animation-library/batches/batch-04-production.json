@@ -1,0 +1,76 @@
+{
+  "batch": 4,
+  "skillVersion": "v3",
+  "status": "three complete lessons independently accepted; v4 skill checkpoint pending",
+  "delivery": "native animlib live canvas with seeker; silent; no MP4",
+  "totalDuration": 224.7,
+  "collectionLessons": 12,
+  "collectionDuration": 864.7,
+  "topics": [
+    {
+      "id": "attention-mixture",
+      "duration": 75.0,
+      "proofSha256": "abab3d8c4f1993529d92702122d1a4ec316e68f126524971bcaa4d6b157093af",
+      "sceneSha256": "d87dc41e4ad5bef341b6531e6092cdad4257e5a7780475d4d77324ff6586459c",
+      "scene": "topics/attention-mixture/candidates/scene-d87dc41e4ad5.js",
+      "authorReceipt": "topics/attention-mixture/candidates/scene-d87dc41e4ad5-author-inspection.json",
+      "proofReview": "reviews/batch-04-proof-gates.json",
+      "sceneReview": "reviews/batch-04-full-gates.json"
+    },
+    {
+      "id": "replication-direction",
+      "duration": 63.5,
+      "proofSha256": "d63c463eba939d1699dd54f89ec57b9d7db55e74f66c1c3dac4c149ccc6a97cf",
+      "sceneSha256": "7a76e325e2d4be6fa1990080c5944b91e38747817ca4236ecd55ee1773d76c5c",
+      "scene": "topics/replication-direction/candidates/scene-7a76e325e2d4.js",
+      "authorReceipt": "topics/replication-direction/candidates/scene-7a76e325e2d4-author-inspection.json",
+      "proofReview": "reviews/batch-04-proof-gates.json",
+      "sceneReview": "reviews/batch-04-full-gates.json"
+    },
+    {
+      "id": "multiplicity-count",
+      "duration": 86.2,
+      "proofSha256": "5a7bd07cc036325982dfcb70802c55ea1fc97c255393941190d6e6ec10ce0890",
+      "sceneSha256": "b732ab0074633943ccc2717afcdc254eccfa24f17149db6afcb3ced09e4f198e",
+      "scene": "topics/multiplicity-count/candidates/scene-b732ab007463.js",
+      "authorReceipt": "topics/multiplicity-count/candidates/scene-b732ab007463-author-inspection.json",
+      "proofReview": "reviews/batch-04-proof-gates.json",
+      "sceneReview": "reviews/batch-04-full-gates.json"
+    }
+  ],
+  "productionObservation": "batches/batch-04-production-observations.md",
+  "integrity": "batches/batch-04-integrity.json",
+  "nextBatch": "batches/batch-05-plan.md",
+  "nextBatchDispatch": "held until parent copied-skill checkpoint release",
+  "limitations": [
+    "Author receipts inspect selected native stills; parent independently reviews live seeks and playback with coverage specified in each gate. No every-frame claim.",
+    "Browser fullscreen API remains unverified; viewport canvas fitting, play and seek reviewed.",
+    "Preflight changes are distinct from frozen-candidate repairs. Discovery provenance is not controlled evidence of skill effectiveness."
+  ],
+  "repairAccounting": [
+    {
+      "topic": "attention-mixture",
+      "proofAuthorTriggered": 1,
+      "proofParentTriggered": 1,
+      "fullAuthorTriggered": 0,
+      "fullParentTriggered": 0,
+      "note": "Original detached label found by author; routed-leader repair severity differed, parent requested next repair. Full draft layout adjustments are native preflight, not published-candidate repairs."
+    },
+    {
+      "topic": "replication-direction",
+      "proofAuthorTriggered": 0,
+      "proofParentTriggered": 0,
+      "fullAuthorTriggered": 1,
+      "fullParentTriggered": 0,
+      "note": "Parent moveTo hypothesis disproved. Full tick-density concern independently escalated by author after parent had treated spacing as schematic."
+    },
+    {
+      "topic": "multiplicity-count",
+      "proofAuthorTriggered": 0,
+      "proofParentTriggered": 0,
+      "fullAuthorTriggered": 1,
+      "fullParentTriggered": 0,
+      "note": "Author and parent independently found false intermediate equality without a prior cue. Author finding triggered production repair; parent corroborated."
+    }
+  ]
+}

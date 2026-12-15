@@ -1,0 +1,375 @@
+--- v7/ani1/references/realtime-interactions.md
++++ v7.1-realtime/ani1/references/realtime-interactions.md
+@@ -0,0 +1,110 @@
++# Authoring real-time interaction
++
++Read when the user requests interaction in an explanatory animation. Implement
++the requested actions in the selected renderer and keep the existing visual
++reasoning. The guidance applies to molecules, vectors, waves, mechanisms and other
++subjects; molecular springs are one possible interaction, not a default template.
++
++## Make the instructions executable
++
++Add a compact interaction contract to the scene's style/content contract. For
++each requested action, record:
++
++| Field | Decision to make |
++| --- | --- |
++| Trigger and target | Gesture or control; selectable object/parameter IDs; useful keyboard or touch equivalent. |
++| Effect and constraints | View-only change, model parameter, or temporary deformation; permitted range and subject invariants. |
++| Time and continuity | Behavior while playing, paused and seeking; preserve elapsed phase/play state unless instructions require otherwise; relationship to narration. |
++| Release and reset | Recovery target, clock, cancellation, replacement-object policy, and what each reset actually resets. |
++| Dependent display | Geometry, labels, connectors, equations and measurements that must update together. |
++| Witness | A short native interaction sequence with an observable outcome, including the difficult transition. |
++
++Separate explicit requirements from routine assumptions. Resolve ordinary choices
++within the authorized task; ask only when competing interpretations materially
++change the lesson. Do not silently replace “while it plays” with pause-to-explore.
++
++## Build on verified capabilities
++
++Inspect the actual engine revision and player examples. Distinguish native
++controls/orbit from picking, pan, deformation and redraw support. A local demo's
++custom API is not proof that the supplied upstream library has that API.
++
++Use supported APIs first. Where necessary, use a host adapter or a narrowly scoped
++local extension with explicit source ownership. Continue using the selected
++engine's real evaluation and renderer. Record added interfaces and changed files;
++preserve shared consumers and avoid claiming the extension is already upstream.
++
++## Keep state and clocks explicit
++
++Separate authored timeline state, persistent user parameters, camera/view state,
++and transient interaction state. Evaluate a consistent effective scene from them:
++
++```text
++timeline(time, parameters) → presentation/interaction transforms
++                          → attached geometry and annotations → native render
++```
++
++This is an evaluation responsibility, not a prescribed API name. Parameter
++updates may recompile a scene if the engine requires it; retain elapsed phase,
++play state and view, clear incompatible transient IDs, and show the resulting
++geometry and notation coherently. Do not force a restart merely because source
++was recompiled. If rebuilding is asynchronous, discard obsolete results and
++evaluate the replacement at the current lesson/audio time, not the request-time
++timestamp. If parameters invalidate a narrated claim, resolve that specific
++conflict through appropriate ranges, labels or agreed content changes.
++
++Specify whether recovery uses lesson time, simulation time or elapsed wall time.
++For instructions such as “always spring back,” use a bounded independent recovery
++clock and redraw while the lesson is paused. When pause is meant to freeze the
++simulation, freeze that state explicitly. Do not infer either policy universally.
++Keep narration on its existing clock; interaction must not silently restart audio.
++
++For playful dragging, one useful design is an offset from the current animated
++target. Hold the grabbed world position while the target moves; after release,
++decay the offset toward the current target with a stable damped response. Choose
++parameters for the subject and scale; do not copy fixed molecular spring values
++as a general law. Distinguish authored-shape recovery from physical equilibrium.
++
++## Make manipulation agree with the rendered world
++
++Use the effective camera, including user orbit/pan and presentation transforms,
++for picking and pointer-to-world conversion. Account for CSS canvas size and pixel
++coordinates. Resolve visible depth, drag plane/constraint and gesture ownership;
++object grabs must not simultaneously rotate the camera. Keep a useful grab offset
++and release ownership on pointer up, cancellation or lost capture. Rebind listeners
++if the renderer replaces its canvas and clean up active loops on disposal.
++
++Stable IDs bind movable objects to their labels and dependent geometry. Update
++leaders, bonds, handles and measurements from effective positions, not obsolete
++authored positions. Preserve meaningful endpoint/surface attachment and explicitly
++handle disappearing or replaced objects. Screen-space guidance may stay fixed;
++subject labels should keep their referents. Do not apply arbitrary-group picking
++assumptions from a simple sphere demo to a different scene graph.
++
++View reset, experiment reset and restart are different operations. Label and
++implement only the required operations. A view reset should not silently restart
++the explanation. Define what a seek does to transient manipulation separately
++from which parameters and camera choices persist.
++
++## Preserve style and verify behavior
++
++The construction remains the main visual object while controls occupy quiet,
++usable space. Start large enough to manipulate; pull back when the explanation
++needs more context without disabling requested camera input. Check labels during
++both authored and user movement. Fit actual annotation bounds after resize;
++recompute responsive transforms while paused rather than reusing a stale frame.
++
++Before expanding the lesson, demonstrate the hardest requested interaction in the
++actual player. Include input during advancing playback, changed parameters at the
++same phase, attached labels/connectors, and release/recovery. Add paused input,
++paused resize, reset, seeks, cancellation or audio checks when those behaviors are
++part of the contract. Choose meaningful parameter limits and a replacement case;
++do not require an exhaustive matrix unrelated to the task.
++
++Record source/runtime revision, viewport, sampled lesson time, input/control
++values, relevant target IDs, expected invariant and observed result. Capture view
++and transient state when reproducible through supported inspection; mark unknown
++values honestly. Stills demonstrate appearance, unit tests demonstrate numerical
++properties, and live input demonstrates interaction. None substitutes for the
++others. If native interaction cannot be exercised, mark that behavior unverified
++rather than certifying it from a screenshot or source review.
+--- v7/ani1/references/review-gate.md
++++ v7.1-realtime/ani1/references/review-gate.md
+@@ -12,6 +12,15 @@
+ Return four separate verdicts: **reasoning**, **visual readability**, **reference
+ style**, and **technical delivery**. Each is `ready`, `revise`, or `unverified`.
+ Do not average the results into a passing score.
++
++For requested real-time interaction, review the interaction contract and actual
++input in the native player. Inspect the changed geometry together with labels,
++connectors and control values while time advances. Include the contract's paused
++recovery/resize, seek, reset and parameter-change behavior. Record inputs and
++state with the source/runtime revision; screenshots alone leave interaction
++unverified. Use [real-time interaction authoring](realtime-interactions.md) for
++state, clock and attachment criteria. Apply these checks only to interactive
++scope, not to encoded-only delivery.
+ 
+ For the style verdict, answer with timestamps and visible evidence:
+ 
+--- v7/ani1/SKILL.md
++++ v7.1-realtime/ani1/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: 3blue1brown-explanation-style
+-description: Use whenever creating, editing, storyboarding, animating, or reviewing an explanatory visual video, live canvas lesson, mathematical animation, or scientific explainer for this user, including silent clips and requests without an explicit style name. Also use when matching 3Blue1Brown or an approved earlier explanation clip. Excludes ordinary static charts, unrelated websites, and non-explanatory entertainment videos.
++description: Use when creating, editing, storyboarding, or reviewing explanatory visual videos, real-time interactive canvas lessons, mathematical animations, or scientific explainers for this user, including silent clips, direct manipulation, and requests matching 3Blue1Brown or an approved earlier clip. Excludes ordinary static charts, unrelated websites, and non-explanatory entertainment videos.
+ ---
+ 
+ # 3Blue1Brown-style visual explanations
+@@ -86,6 +86,26 @@
+ Inspect whether spacing, size, or density implies an unintended quantity; preserve
+ variation when that variation carries the intended explanation.
+ 
++## Real-time interaction from instructions
++
++When instructions request live controls, dragging, camera movement, parameter
++changes, or other direct manipulation, read
++[real-time interaction authoring](references/realtime-interactions.md). Turn the
++requested actions into an explicit interaction contract before scene code. Include
++what changes, what stays invariant, behavior while playing/paused, and evidence
++that will demonstrate it. A seeker alone does not implement object interaction.
++
++Requested interaction during playback belongs in the running scene. A separate
++paused exploration view is an additional mode only when it fits the user's
++instructions. Preserve the object-led visual language under manipulation: labels,
++bonds, leaders and displayed values follow the same effective geometry. Resolve
++camera/annotation conflicts through layout or presentation changes that preserve
++the requested interaction.
++
++Use this mode only for requested interactive work; encoded-only lessons retain
++their normal workflow. A live canvas does not automatically require every gesture,
++a physics simulation, or a new control panel.
++
+ ## Production sequence
+ 
+ **Before scene code:** write a compact `style-contract.md` in the project. Identify
+--- v7/orch1/references/realtime-production.md
++++ v7.1-realtime/orch1/references/realtime-production.md
+@@ -0,0 +1,122 @@
++# Producing interactive explanations
++
++Use this branch when instructions request interaction in a real-time lesson.
++Preserve the chosen visual style and explanatory sequence. Live delivery alone
++does not require every gesture; encoded-only delivery does not require this branch.
++
++## Convert instructions into an acceptance contract
++
++For each requested action, record the trigger, target, visible effect, allowed
++range or constraint, protected invariants, dependent annotations and an observable
++native-player witness. Distinguish view changes, persistent model parameters and
++temporary deformation. Include behavior during playback and pause, recovery clock,
++seek/reset policy, cancellation and object replacement where applicable.
++
++Keep explicit requirements separate from routine assumptions. Resolve ordinary
++choices within the task; clarify only material contradictions. “While playing”
++means the running scene must accept the input. A pause-only exploration mode may
++supplement that behavior but cannot silently replace it.
++
++Specify clocks rather than inheriting an accidental implementation default.
++“Always spring back” needs recovery and redraw independent of paused lesson time;
++an instruction to freeze the simulation on pause needs a different policy. Keep
++narration tied to its canonical clock. Playful shape recovery is not evidence of
++physical equilibrium and should not be presented as such.
++
++## Establish capabilities and ownership before scene delegation
++
++Inspect the supplied library revision, current demo and source-level documentation.
++Classify each required behavior as verified native support, host adaptation or a
++necessary local extension. Orbit does not imply pan, selection does not imply
++depth-correct picking, and a previous demo's private callback is not an upstream
++API. Prove the evaluation/input/render path with a small native test.
++
++Use the selected engine's actual compiler/evaluator and renderer. Prefer supported
++interfaces; isolate necessary extensions, record their changed files and protect
++shared consumers. Do not silently modify an unrelated shared checkout or invent
++public methods. The user's authorized implementation scope permits ordinary local
++adapters; this checkpoint is not an extra permission gate.
++
++Assign responsibilities explicitly:
++
++| Owner | Responsibility |
++| --- | --- |
++| Orchestrator | Behavior contract, capability decision, shared interface and revision ledger, integration, independent acceptance. |
++| Host/runtime owner | Input arbitration, effective-camera picking, control plumbing, pointer capture/cancellation, redraw and resize, player replacement/disposal, runtime extensions. |
++| Scene author | Stable IDs, editable parameters, current authored targets, subject constraints, effective geometry and attached labels/connectors/values, boundary continuity. |
++| Independent reviewer | Exercise native inputs against the immutable candidate; inspect visual reasoning and behavior, report evidence and limits. |
++
++These are responsibilities, not mandatory extra agents or API names. One author
++may cover a small adapter and scene if ownership remains clear. Avoid concurrent
++edits to the same shared runtime or competing browser ownership.
++
++Add the following to each affected scene handoff: relevant user instructions and
++contract revision; actual tested interface/examples; allowed parameter ranges;
++stable target IDs; timeline, parameter, view and transient-state ownership;
++attachment rules; seek/reset/replacement policies; expected invariants and native
++input witnesses. Carry persistent user state across scene boundaries when the
++contract requires it. An endpoint screenshot cannot reconstruct that state.
++
++## Integrate one coherent effective scene
++
++Keep authored timeline state, persistent parameters, view state and transient
++interaction state separate. Agree where they combine before native rendering.
++Labels, leaders, bonds and displayed measurements must derive from the same
++effective positions as manipulated objects. Gesture ownership must prevent an
++object drag from also rotating the camera.
++
++Parameter or model changes should retain phase, play state and view unless the
++instructions require a reset. A supported scene recompile is acceptable: evaluate
++the replacement at current lesson/audio time, reject stale asynchronous results,
++clear incompatible grabbed IDs and rebuild dependent notation coherently. Do not
++restore a request-time timestamp after playback has advanced. Verify actual
++narration for parameter-dependent claims; resolve those conflicts specifically.
++
++Give scene authors a verified target/attachment mechanism rather than asking each
++to patch the render loop. Define what happens when a target disappears during a
++drag, a canvas is replaced, or a seek crosses a scene boundary. Keep camera reset,
++experiment reset and explanation restart distinct where those controls exist.
++Paused input and responsive resizing must redraw updated geometry and annotations
++without advancing lesson time or restarting audio.
++
++## Require interaction evidence, not only transport evidence
++
++Before full production, run the hardest requested gesture or parameter change
++inside the native player while time advances. Inspect intermediate deformation,
++attachments and recovery, not only a clean final frame. Retain the existing
++object-led style: controls should support the construction, not turn the lesson
++into a dashboard.
++
++Choose a small set of witnesses relevant to the contract:
++
++- Camera movement followed by picking/dragging, with gesture arbitration.
++- Parameter extremes and a model replacement while playing, including notation
++  and incompatible transient-state cleanup.
++- Release/recovery while playing or paused according to the chosen clock.
++- Pause/resume, backward/forward seek and each distinct reset actually provided.
++- Paused resize at a different aspect; pointer cancellation or canvas replacement
++  when the integration can encounter them.
++- Uninterrupted narration and truthful parameter-dependent claims when audio exists.
++
++Do not require an exhaustive cross-product or features outside the request.
++Numerical checks can establish invariants, picking transforms or convergence;
++stills establish appearance; native input establishes working behavior. Keep those
++claims separate. An independent reviewer should exercise the candidate, not merely
++repeat the author's statement that the gestures work.
++
++Record scene, host and runtime revisions; viewport; lesson time; input sequence;
++parameters and target IDs; expected invariant and observed result; evidence paths
++and modality. Capture view/transient state through supported inspection where
++available and mark unknowns honestly. Include author inspection and independent
++review separately. If native input cannot be exercised, report that behavior as
++unverified rather than treating a screenshot or passing unit test as acceptance.
++
++Tie evidence to an immutable integrated candidate. Changes to input routing,
++camera transforms, redraw, parameter replacement or the runtime invalidate
++affected interaction evidence even if scene code is unchanged. Recheck the affected
++cases without rerunning unrelated work.
++
++Deliver the live URL and launch command, editable source, concise controls guide,
++contract and revision manifest, added-interface documentation where needed, and
++observed verification results. Preserve unresolved limits explicitly. Do not claim
++fullscreen, mobile support or audio continuity unless those behaviors were tested.
+--- v7/orch1/SKILL.md
++++ v7.1-realtime/orch1/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: produce-animated-explainer-video
+-description: Use when a topic or scene-based script and an animation library must become a finished explanatory animation, as a live canvas lesson or encoded video, using scene subagents and continuous visual state, with synchronized narration when requested.
++description: Use when a topic or scene-based script and an animation library must become a finished explanatory animation, including real-time interactive canvas lessons, live parameter changes and direct manipulation, or encoded video, with scene subagents and synchronized narration when requested.
+ ---
+ 
+ # Produce an animated explainer
+@@ -11,9 +11,17 @@
+ 
+ Preserve supplied narration, facts, and scene order. Establish delivery mode (live player or encoded video) and audio mode first. With only a topic, create accurate content and scene instructions; create narration only when that mode calls for it. Resolve routine choices yourself; ask only about blocking ambiguity or contradictions.
+ 
++When instructions request interaction, read
++[real-time production](references/realtime-production.md). Translate each action
++into a behavior contract, including playback/paused behavior, continuity, recovery
++clock, resets and observable evidence. Verify the required native capabilities
++before assigning interfaces to authors. A seeker is transport, not direct object
++manipulation; a separate paused explorer does not satisfy interaction while playing.
++Apply this branch only to requested interactive scope.
++
+ Define each scene's learning objective, entry/exit conditions, persistent objects, and following-scene needs. Establish shared typography, color meanings, notation, layout, camera, and motion conventions. Motion should demonstrate relationships; establish objects before transforming them and hold important results long enough to read.
+ 
+-For narrated work, generate or ingest narration centrally, then align its actual audio to segments and phrase-level cues. Authors animate against these cues, rather than estimating durations or producing separate voices. For silent work, use explicit action windows and reading holds without generating audio. Maintain one global clock and consistent sampling. Fit actions and result holds into cue windows; expose impossible schedules rather than silently changing a fixed script or retiming speech.
++For narrated work, generate or ingest narration centrally, then align its actual audio to segments and phrase-level cues. Authors animate against these cues, rather than estimating durations or producing separate voices. For silent work, use explicit action windows and reading holds without generating audio. Maintain one canonical lesson/audio clock and consistent sampling; give auxiliary interaction clocks explicit ownership and pause policies. Fit actions and result holds into cue windows; expose impossible schedules rather than silently changing a fixed script or retiming speech.
+ 
+ Keep specifications, accepted revisions, dependencies, and review evidence in persistent project artifacts. Verify the backend's render and state-handoff path with a small smoke test before production.
+ 
+@@ -29,6 +37,7 @@
+ | Timing/style | Audio cues when applicable, action windows, shared visual conventions, intended viewport and occupied player-control regions |
+ | Backend | Real API/version, examples, module interface, candidate output location |
+ | Dependencies | Scene/candidate IDs and consumed state, specification, audio, and asset revisions |
++| Interaction, when requested | Behavior-contract revision; triggers and stable target IDs; parameters and invariants; state/clock ownership; play/pause, seek, recovery and replacement policies; verified host/scene interface; native input witnesses |
+ 
+ For scene one, supply the declared initial canvas/camera/objects and its reference still, with an empty previous-scene summary.
+ 
+@@ -41,6 +50,13 @@
+ ## 3. Author, execute, review, repair
+ 
+ Dispatch a separate author subagent per scene; resume its author for repairs. Generate dependent scenes after accepting their predecessors. Parallelize only work with fixed, independent inputs. Authors own scene code; the orchestrator owns shared specifications and acceptance.
++
++For interactive work, assign one owner to shared input, camera, player lifecycle
++and runtime integration. Scene authors own subject parameters, stable targets,
++effective geometry, attached annotations and content invariants. Agree and test
++their actual interface before dependent work; do not let scene authors invent
++incompatible hooks or independently patch the shared runtime. Prove the hardest
++requested interaction in the native player before expanding the lesson.
+ 
+ Ask the author to return an executable scene module, cue-based action schedule, declared dependencies/mutations, and expected exit state. Modules continue shared objects on the master timeline; standalone wrappers are for previews. Do not rebuild persistent objects from screenshots in independent blank scenes.
+ 
+@@ -97,6 +113,10 @@
+ 
+ Reject stale submissions. Changed consumed exit state or explanatory context invalidates dependent scenes and their review evidence; changed audio/duration invalidates affected timing. Reuse successors only when recorded dependencies and measured equivalence establish they remain valid. Resume from the revision ledger after interruptions.
+ 
++Changed interaction contracts, host adapters or runtime extensions also invalidate
++affected behavior evidence, even when scene source is unchanged. Record their
++revisions with the scene and rerun the relevant witnesses.
++
+ Use the user's budget; otherwise allow three revised-candidate execution/review cycles per scene and two full-delivery reviews. Initial candidates and infrastructure retries do not consume corrective cycles. Exhaustion with major defects means incomplete delivery, not relaxed acceptance.
+ 
+ ## 5. Integrate and verify delivery
+@@ -114,10 +134,18 @@
+ coverage or browser limitations. Do not generate MP4s merely to satisfy a video
+ workflow when the user requested live-only delivery.
+ 
++For requested interaction, require actual native input with advancing playback
++and the contract's pause, recovery, parameter-change, seek/reset and resize cases.
++Check geometry, annotations and control values together. Record inputs and state
++against scene, host and runtime revisions. Unit tests and stills support this
++review but cannot establish working gestures or uninterrupted audio. Mark
++unexercised behavior unverified; use the real-time production reference to bound
++the checks to requested features.
++
+ After host or framing changes, also inspect the actual browser aspect, including a
+ different aspect from the authored stage. Check world and screen-space annotations
+ together after resize has settled. The host may uniformly fit a canonical stage;
+ do not assume a fixed-height camera preserves horizontal visibility. Keep shared
+ host validation separate from each scene's content and style review.
+ 
+-Deliver the live URL and launch command or playable video, plus editable sources, content/timing, runtime manifest, captions when applicable, and a concise verification report tied to actual artifacts. Claim completion only with this evidence and no unresolved major defects; otherwise preserve the best artifacts and state the exact remaining work.
++Deliver the live URL and launch command or playable video, plus editable sources, content/timing, runtime manifest, captions when applicable, and a concise verification report tied to actual artifacts. Honor explicit limits on delivered files; retain supporting source and evidence internally when the user requests only the final media. Claim completion only with this evidence and no unresolved major defects; otherwise preserve the best artifacts and state the exact remaining work.

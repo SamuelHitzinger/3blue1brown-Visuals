@@ -1,0 +1,222 @@
+{
+  "proof_duration": 8,
+  "mode": "silent selected events; time is illustrative",
+  "beats": [
+    {
+      "start": 0,
+      "end": 0.55,
+      "event": "occupied-site setup"
+    },
+    {
+      "start": 0.55,
+      "end": 1.6,
+      "event": "substrate approaches but remains outside occupied site"
+    },
+    {
+      "start": 1.6,
+      "end": 2.15,
+      "event": "occupied approach hold"
+    },
+    {
+      "start": 2.15,
+      "end": 3.15,
+      "event": "inhibitor unbinds while substrate remains stationary"
+    },
+    {
+      "start": 3.15,
+      "end": 3.6,
+      "event": "empty pocket visible"
+    },
+    {
+      "start": 3.6,
+      "end": 4.4,
+      "event": "substrate binds open site"
+    },
+    {
+      "start": 4.4,
+      "end": 5.05,
+      "event": "bound substrate hold"
+    },
+    {
+      "start": 5.05,
+      "end": 5.4,
+      "event": "substrate becomes product"
+    },
+    {
+      "start": 5.4,
+      "end": 6.4,
+      "event": "product release"
+    },
+    {
+      "start": 6.4,
+      "end": 8,
+      "event": "product and unchanged inhibitor remain visible"
+    }
+  ],
+  "witness_times": [
+    0,
+    1.6,
+    2.65,
+    3.4,
+    4.4,
+    5.2,
+    6.4,
+    8
+  ],
+  "full_duration_target": 72,
+  "full_expansion": "authored after independent proof acceptance; pending full author images and independent gate",
+  "full_duration": 72,
+  "full_beats": [
+    {
+      "start": 0,
+      "end": 3,
+      "event": "Classical same-site model, occupied site and selected-event scope"
+    },
+    {
+      "start": 3,
+      "end": 5,
+      "event": "S approaches"
+    },
+    {
+      "start": 5,
+      "end": 8,
+      "event": "S remains separated from bound I"
+    },
+    {
+      "start": 8,
+      "end": 10,
+      "event": "I independently unbinds"
+    },
+    {
+      "start": 10,
+      "end": 12,
+      "event": "Open site hold"
+    },
+    {
+      "start": 12,
+      "end": 14,
+      "event": "S binds"
+    },
+    {
+      "start": 14,
+      "end": 16,
+      "event": "Bound S hold"
+    },
+    {
+      "start": 16,
+      "end": 17,
+      "event": "S becomes P"
+    },
+    {
+      "start": 17,
+      "end": 19,
+      "event": "P release"
+    },
+    {
+      "start": 19,
+      "end": 22,
+      "event": "Retain distinct product and unchanged inhibitor"
+    },
+    {
+      "start": 22,
+      "end": 24,
+      "event": "Move released P aside; same enzyme retained"
+    },
+    {
+      "start": 24,
+      "end": 27,
+      "event": "Lower substrate: S2 and unchanged I encounter-alternative links lead to the same open site; paths are not odds"
+    },
+    {
+      "start": 27,
+      "end": 30,
+      "event": "Remove possible links; chosen I returns and occupies site"
+    },
+    {
+      "start": 30,
+      "end": 33,
+      "event": "Higher substrate condition adds three representatives"
+    },
+    {
+      "start": 33,
+      "end": 36,
+      "event": "Substrates approach while I stays bound"
+    },
+    {
+      "start": 36,
+      "end": 40,
+      "event": "No forced ejection demonstration"
+    },
+    {
+      "start": 40,
+      "end": 42,
+      "event": "I independently unbinds"
+    },
+    {
+      "start": 42,
+      "end": 45,
+      "event": "Higher substrate: preserve I alternative, then add separate S3 S4 S5 links; common empty-site endpoint, no probability weights"
+    },
+    {
+      "start": 45,
+      "end": 47,
+      "event": "Selected S2 binds"
+    },
+    {
+      "start": 47,
+      "end": 49,
+      "event": "Bound S2 hold"
+    },
+    {
+      "start": 49,
+      "end": 50,
+      "event": "S2 becomes P2"
+    },
+    {
+      "start": 50,
+      "end": 52,
+      "event": "P2 release avoiding other molecules"
+    },
+    {
+      "start": 52,
+      "end": 54,
+      "event": "Retained high-substrate state"
+    },
+    {
+      "start": 54,
+      "end": 56,
+      "event": "I rebinds despite higher substrate"
+    },
+    {
+      "start": 56,
+      "end": 60,
+      "event": "I can still bind"
+    },
+    {
+      "start": 60,
+      "end": 62,
+      "event": "I independently unbinds"
+    },
+    {
+      "start": 62,
+      "end": 64,
+      "event": "Selected S3 binds"
+    },
+    {
+      "start": 64,
+      "end": 65,
+      "event": "S3 becomes P3"
+    },
+    {
+      "start": 65,
+      "end": 67,
+      "event": "P3 release"
+    },
+    {
+      "start": 67,
+      "end": 72,
+      "event": "Retained result; qualitative average trend distinct from illustrative event counts"
+    }
+  ],
+  "full_repair": "r1: visible low/high encounter alternatives; all original no-ejection and I-rebinding moments retained"
+}

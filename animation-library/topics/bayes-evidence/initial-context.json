@@ -1,0 +1,14 @@
+{
+  "previousSceneSummary":"",
+  "camera":{"mode":"2d","height":8,"target":[0,0,0]},
+  "background":"#080D18",
+  "viewport":[1280,720],
+  "controlOccupiedPixels":{"navigation":[0,44],"transport":[640,720]},
+  "importantSafeBounds":[30,55,1250,620],
+  "model":{"population":100,"defective":10,"sound":90,"sensitivity":0.8,"falsePositiveRate":0.1,"positiveDefective":8,"positiveSound":9,"positiveTotal":17,"interpretation":"hypothetical expected frequencies"},
+  "sourceGeometry":{"ids":"part-000..part-099","rowMajor":true,"columns":10,"firstCenter":[-5.65,1.8],"pitch":0.43,"squareSide":0.32},
+  "selectedIds":[0,1,2,3,4,5,6,7,10,11,12,13,14,15,16,17,18],
+  "colorRoles":{"defective":"#FFAC66","sound":"#47D7C8","positiveOutline":"#F0F2F8"},
+  "outgoingExpectation":{"copyTranslation":[6.35,0],"restrictedDenominator":17,"numerator":8,"conditionalProbability":0.47058823529411764},
+  "evidenceStatus":"declared initial state; native execution saved separately"
+}

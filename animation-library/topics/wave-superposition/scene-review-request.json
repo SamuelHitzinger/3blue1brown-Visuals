@@ -1,0 +1,122 @@
+{
+  "source_sha256": "a67fcf1875f9f062687673e5119e47b9f25882f0d0edac7807b3099ac4980b65",
+  "source": "scene.js",
+  "duration": 68,
+  "criticalIntervals": [
+    [
+      2,
+      3
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      14,
+      20
+    ],
+    [
+      25,
+      30
+    ],
+    [
+      33,
+      43
+    ],
+    [
+      43,
+      49
+    ],
+    [
+      49,
+      61
+    ],
+    [
+      61,
+      68
+    ]
+  ],
+  "freezeAnnotation": {
+    "text": "physical time frozen",
+    "compiledTex": "\\text{physical time frozen}",
+    "visibleIntervals": [
+      [
+        0,
+        6
+      ],
+      [
+        14,
+        33
+      ],
+      [
+        43,
+        49
+      ],
+      [
+        61,
+        68
+      ]
+    ],
+    "hiddenDuringPropagation": [
+      [
+        6,
+        14
+      ],
+      [
+        33,
+        43
+      ],
+      [
+        49,
+        61
+      ]
+    ],
+    "conservativePixelBounds": {
+      "left": 779.5,
+      "right": 1085.5,
+      "top": 102.6,
+      "bottom": 135
+    },
+    "check": "exact compiled TeX and no control characters verified at all 2041 samples; visibility matches frozen physical parameter",
+    "preservedExistingFrames": {
+      "baseline": "b408ba3260fba768046e3523ec5d45792efdba2c6826741db5f053512220a430",
+      "sampleCount": 28,
+      "method": "Deep equality of native evaluated frames excluding only the new annotation"
+    }
+  },
+  "reviewStatus": "pending independent live gate",
+  "viewport": [
+    1280,
+    720
+  ],
+  "controls": {
+    "nav": [
+      0,
+      44
+    ],
+    "transport": [
+      640,
+      720
+    ]
+  },
+  "inheritedProof": "d73ab8698bce9724a3748347aa0514f8b8e926595c788464f2da5393f34c40b7",
+  "checks": [
+    "physical time frozen qualifier appears at0–6,14–33,43–49,61–68 and clears during propagation",
+    "single medium and fixed material point before approach",
+    "readability of assumptions with initial packet direction",
+    "retained original plus head-to-tail copy at18–20",
+    "same operation on three more x values at25–30",
+    "all endpoints trace one white resultant",
+    "cancellation hold with opposite contributions retained",
+    "departing sign and direction continuity",
+    "orange reserved glyph envelope and moving leader; no new replica/label collisions",
+    "normal-speed motion plus reverse/forward seeking and settled endpoint"
+  ],
+  "topic": "wave-superposition",
+  "candidate": "scene",
+  "skillVersion": "v1",
+  "sourceSha256": "a67fcf1875f9f062687673e5119e47b9f25882f0d0edac7807b3099ac4980b65",
+  "url": "http://127.0.0.1:5175/?topic=wave-superposition",
+  "independentReviewer": "/root",
+  "status": "awaiting live review"
+}

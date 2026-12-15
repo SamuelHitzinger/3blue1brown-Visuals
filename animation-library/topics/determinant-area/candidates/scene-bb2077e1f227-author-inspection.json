@@ -1,0 +1,250 @@
+{
+  "topic": "determinant-area",
+  "candidate": "scene",
+  "revision": "r0",
+  "source_sha256": "bb2077e1f227aa4486c45635538982736ba0edb50d20558d0ec7a6e4718d9410",
+  "source_path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/topics/determinant-area/scene.js",
+  "candidate_path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/topics/determinant-area/candidates/scene-bb2077e1f227.js",
+  "inspectionDate": "2026-10-10",
+  "author": "/root/animation_library_orchestrator/determinant_author_v4",
+  "modality": "Still-only author inspection. Every one of12 current native live-player PNGs was opened through tools.view_image. No author-observed playback, CUA access or alternative renderer.",
+  "sourceBinding": {
+    "workingSourceHashVerified": true,
+    "immutableCandidateHashVerified": true,
+    "everyImageHashVerifiedAgainstManifest": true,
+    "manifestPath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/scene-bb2077e1f227/capture-manifest.json",
+    "sourceLinkInEveryAx": "/artifact/topics/determinant-area/candidates/scene-bb2077e1f227.js"
+  },
+  "images": [
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/scene-bb2077e1f227/8.000-1280x720.png",
+      "sha256": "19fdac0dbe5e59f6779a87b8bb0d28a413d392cf5c452b5c6e7231dc73340580",
+      "requestedTime": 8,
+      "observedSliderTime": 8,
+      "axSliderTime": 8,
+      "axEvidence": "Browser tab: 6, Title: \"Area keeps track of orientation Â· Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area\".\n1 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area\n\t2 container Area keeps track of orientation animation player\n\t\t3 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Area keeps track of orientation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/scene-bb2077e1f227.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 8, ID: scrubber\n\t\t\t\t\t18 text 0:08 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 8, ID: scrubber",
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "hashVerified": true,
+      "findings": "Both unit figures are established at a=1,s=0. The original comparison, tiled image, horizontal selected slice, endpoint dots, perpendicular height witness, and matrix are visible. Local lengths and labels are clear of diagram strokes and controls."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/scene-bb2077e1f227/12.400-1280x720.png",
+      "sha256": "8a196be9473d8e33cf8ab6ba19f68c33c28d970cdef55089fc61cb8063f62a9b",
+      "requestedTime": 12.4,
+      "observedSliderTime": 12.4,
+      "axSliderTime": 12.399999618530273,
+      "axEvidence": "Browser tab: 6, Title: \"Area keeps track of orientation Â· Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area\".\n1 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area\n\t2 container Area keeps track of orientation animation player\n\t\t3 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Area keeps track of orientation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/scene-bb2077e1f227.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 12.399999618530273, Details: 12.4, ID: scrubber\n\t\t\t\t\t18 text 0:12 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 12.399999618530273, Details: 12.4, ID: scrubber",
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "hashVerified": true,
+      "findings": "The shear midpoint reports s=0.35 while retaining a=1. The image tiles, upper corners, basis and selected row share the shear; the selected width remains1.00 and its endpoints visibly meet both boundary edges."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/scene-bb2077e1f227/25.000-1280x720.png",
+      "sha256": "4c99524bee32bd99a9d737229b121777d18670998ace1655bf96428ae5bcf6db",
+      "requestedTime": 25,
+      "observedSliderTime": 25,
+      "axSliderTime": 25,
+      "axEvidence": "Browser tab: 6, Title: \"Area keeps track of orientation Â· Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area\".\n1 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area\n\t2 container Area keeps track of orientation animation player\n\t\t3 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Area keeps track of orientation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/scene-bb2077e1f227.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 25, ID: scrubber\n\t\t\t\t\t18 text 0:25 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 25, ID: scrubber",
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "hashVerified": true,
+      "findings": "The scale midpoint reports a=1.25,s=0.70. All horizontal image widths have grown; the selected slice reads1.25 and the complete area expression reads1.25×1=1.25. Perpendicular height stays1, and the input unit remains unchanged."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/scene-bb2077e1f227/35.000-1280x720.png",
+      "sha256": "2560598cc3f808eb7559394f3130586b5a1375683a2e0f003ff40f6c56153571",
+      "requestedTime": 35,
+      "observedSliderTime": 35,
+      "axSliderTime": 35,
+      "axEvidence": "Browser tab: 6, Title: \"Area keeps track of orientation Â· Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area\".\n1 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area\n\t2 container Area keeps track of orientation animation player\n\t\t3 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Area keeps track of orientation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/scene-bb2077e1f227.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 35, ID: scrubber\n\t\t\t\t\t18 text 0:35 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 35, ID: scrubber",
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "hashVerified": true,
+      "findings": "The settled positive state has area1.50 and determinant1.50. The small counterclockwise arrow starts on the right-pointing first basis ray and ends on the second basis; its plus sign is separated from the arc and strokes. Removed fine-row/height annotations leave the order witness clear."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/scene-bb2077e1f227/48.800-1280x720.png",
+      "sha256": "5b5b44fd78f307bf88930369bca211958082813bb871f889d5e37b8e217e2840",
+      "requestedTime": 48.8,
+      "observedSliderTime": 48.8,
+      "axSliderTime": 48.79999923706055,
+      "axEvidence": "Browser tab: 6, Title: \"Area keeps track of orientation Â· Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area\".\n1 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area\n\t2 container Area keeps track of orientation animation player\n\t\t3 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Area keeps track of orientation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/scene-bb2077e1f227.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 48.79999923706055, Details: 48.8, ID: scrubber\n\t\t\t\t\t18 text 0:48 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 48.79999923706055, Details: 48.8, ID: scrubber",
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "hashVerified": true,
+      "findings": "The nearzero positive state appears almost collinear. Matrix, determinant and area show0.00 because values are rounded to two decimals; this image alone does not establish exact zero. The withdrawn orientation and length glyphs do not make an undefined-angle or zero-width annotation collision."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/scene-bb2077e1f227/50.000-1280x720.png",
+      "sha256": "36c2e068fb8b945a212504629f3c123d2170e61b686754440d45851160a0ef24",
+      "requestedTime": 50,
+      "observedSliderTime": 50,
+      "axSliderTime": 50,
+      "axEvidence": "Browser tab: 6, Title: \"Area keeps track of orientation Â· Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area\".\n1 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area\n\t2 container Area keeps track of orientation animation player\n\t\t3 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Area keeps track of orientation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/scene-bb2077e1f227.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 50, ID: scrubber\n\t\t\t\t\t18 text 0:50 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 50, ID: scrubber",
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "hashVerified": true,
+      "findings": "At the exact singular hold, the rendered image is one slanted line along the second basis, with the selected slice represented by coincident endpoint dots and the first basis collapsed at its origin. Area=0.00×1=0.00 and det M=0.00 are consistent with the separately verified exact native zero state."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/scene-bb2077e1f227/52.200-1280x720.png",
+      "sha256": "79a2049992e54f068b4678683cead5306e2445ea763dffc699c4ced65db84e11",
+      "requestedTime": 52.2,
+      "observedSliderTime": 52.2,
+      "axSliderTime": 52.20000076293945,
+      "axEvidence": "Browser tab: 6, Title: \"Area keeps track of orientation Â· Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area\".\n1 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area\n\t2 container Area keeps track of orientation animation player\n\t\t3 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Area keeps track of orientation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/scene-bb2077e1f227.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 52.20000076293945, Details: 52.2, ID: scrubber\n\t\t\t\t\t18 text 0:52 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 52.20000076293945, Details: 52.2, ID: scrubber",
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "hashVerified": true,
+      "findings": "The justnegative state is visually almost collinear and rounds the small negative coefficient/determinant to0.00. Its exact negative sign is native-state evidence, not discernible from this PNG. There is no premature clockwise orientation arrow at this tiny state."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/scene-bb2077e1f227/56.200-1280x720.png",
+      "sha256": "d54f976a9cbadc929a69f519b358fdaec133cc06cfeb5afce6e5ab89183392d7",
+      "requestedTime": 56.2,
+      "observedSliderTime": 56.2,
+      "axSliderTime": 56.20000076293945,
+      "axEvidence": "Browser tab: 6, Title: \"Area keeps track of orientation Â· Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area\".\n1 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area\n\t2 container Area keeps track of orientation animation player\n\t\t3 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Area keeps track of orientation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/scene-bb2077e1f227.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 56.20000076293945, Details: 56.2, ID: scrubber\n\t\t\t\t\t18 text 0:56 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 56.20000076293945, Details: 56.2, ID: scrubber",
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "hashVerified": true,
+      "findings": "The negative interior state visibly widens leftward: M e1 points left and the tile correspondence is reversed. The matrix and determinant read−0.75 while the complete area expression is0.75×1=0.75. Thus the depicted area is nonnegative despite the signed determinant."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/scene-bb2077e1f227/61.000-1280x720.png",
+      "sha256": "367041e4dc57a409d10ad18866da7c1bab7c3480a36d5b5356179eab1f59fc91",
+      "requestedTime": 61,
+      "observedSliderTime": 61,
+      "axSliderTime": 61,
+      "axEvidence": "Browser tab: 6, Title: \"Area keeps track of orientation Â· Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area\".\n1 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area\n\t2 container Area keeps track of orientation animation player\n\t\t3 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Area keeps track of orientation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/scene-bb2077e1f227.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 61, ID: scrubber\n\t\t\t\t\t18 text 1:01 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 61, ID: scrubber",
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "hashVerified": true,
+      "findings": "The negative endpoint has determinant−1.50 and geometric area1.50. The clockwise arc travels from the left-pointing first basis toward the second and its minus marker is clear. The input unit remains separate; the selected slice touches both edges of the reflected image."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/scene-bb2077e1f227/67.500-1280x720.png",
+      "sha256": "6281539374e1df93131b1dc08374321c5bf057776505a0e1d524bdf85a9f8b4f",
+      "requestedTime": 67.5,
+      "observedSliderTime": 67.5,
+      "axSliderTime": 67.5,
+      "axEvidence": "Browser tab: 6, Title: \"Area keeps track of orientation Â· Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area\".\n1 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area\n\t2 container Area keeps track of orientation animation player\n\t\t3 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Area keeps track of orientation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/scene-bb2077e1f227.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 67.5, ID: scrubber\n\t\t\t\t\t18 text 1:07 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 67.5, ID: scrubber",
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "hashVerified": true,
+      "findings": "BLOCKING DA-R0-01: the original product RHS and new absolute-determinant RHS are simultaneously visible and spatially overprinted during the LaTeX morph. The area anchor is stable, but overlapping symbols/numbers make the complete expression unreadable. This defect was independently found by the author from this image, before any source edit or parent defect cue."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/scene-bb2077e1f227/76.000-1280x720.png",
+      "sha256": "f6d049f2880118711f156bfe2ccea2204dfe3a0c4bd460c68ad7db2ca023112c",
+      "requestedTime": 76,
+      "observedSliderTime": 76,
+      "axSliderTime": 76,
+      "axEvidence": "Browser tab: 6, Title: \"Area keeps track of orientation Â· Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area\".\n1 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area\n\t2 container Area keeps track of orientation animation player\n\t\t3 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Area keeps track of orientation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/scene-bb2077e1f227.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 76, ID: scrubber\n\t\t\t\t\t18 text 1:16 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 76, ID: scrubber",
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "hashVerified": true,
+      "findings": "The final formula area=|det M|=1.50 is clear and consistent with det M=−1.50 above the geometry. Basis colors, clockwise order, material tiles and input unit remain. The final clear state does not excuse the transition overlap at67.5."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/scene-bb2077e1f227/76.000-1530x1039.png",
+      "sha256": "3a373f2d1413de31baf9cafc00ca9fd764cf8560dbe88c7b7a7d2ce5d45df15f",
+      "requestedTime": 76,
+      "observedSliderTime": 76,
+      "axSliderTime": 76,
+      "axEvidence": "Browser tab: 4, Title: \"Area keeps track of orientation Â· Animation library\", URL: \"http://127.0.0.1:5175/?topic=determinant-area&t=76\".\n1 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&t=76\n\t2 container Area keeps track of orientation animation player\n\t\t3 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&t=76&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Area keeps track of orientation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Area keeps track of orientation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/scene-bb2077e1f227.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/determinant-area/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 76, ID: scrubber\n\t\t\t\t\t18 text 1:16 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 1 AXWebArea Area keeps track of orientation Â· Animation library, URL: 127.0.0.1:5175/?topic=determinant-area&t=76",
+      "viewport": [
+        1530,
+        1039
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "hashVerified": true,
+      "findings": "The tall viewport uniformly fits the canonical stage with black bands. Input and transformed geometry, labels, final absolute-value expression, navigation and transport are visible without clipping. This establishes settled viewport fit, not browser-fullscreen behavior."
+    }
+  ],
+  "defects": [
+    {
+      "id": "DA-R0-01",
+      "source_sha256": "bb2077e1f227aa4486c45635538982736ba0edb50d20558d0ec7a6e4718d9410",
+      "time": 67.5,
+      "severity": "blocking visual readability during explanatory transition",
+      "object": "image-area LaTeX morph",
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/scene-bb2077e1f227/67.500-1280x720.png",
+      "imageSha256": "6281539374e1df93131b1dc08374321c5bf057776505a0e1d524bdf85a9f8b4f",
+      "observation": "BLOCKING DA-R0-01: the original product RHS and new absolute-determinant RHS are simultaneously visible and spatially overprinted during the LaTeX morph. The area anchor is stable, but overlapping symbols/numbers make the complete expression unreadable. This defect was independently found by the author from this image, before any source edit or parent defect cue.",
+      "cause": "Only the named area part is matched. Both unmatched right-hand sides crossfade in the same occupied area, so an inter-element bounds pass did not detect the intra-element overprint.",
+      "proposedRepair": "Keep the named area glyph and anchor fixed. First fade the old RHS to an area-only intermediate, then reveal the new RHS in a separate interval, so no old/new RHS compete. Inspect fresh67.2,67.5,67.8 and endpoint/context images; add a check for simultaneous unmatched RHS visibility.",
+      "discovery": {
+        "firstFinder": "author",
+        "specificParentCueBeforeFinding": false,
+        "sourceEditedBeforeReport": false,
+        "parentMessageSentBeforeAnyEdit": true
+      },
+      "status": "reported; source frozen; awaiting repair dispatch"
+    }
+  ],
+  "status": "author current-source image inspection complete; repair required for DA-R0-01; no acceptance claim",
+  "geometryAssessment": "No additional material geometric failure found in the inspected states. Ordered stills show shear-preserved widths, independent scaling, collapse to a line, reflected material with first basis pointing left, and coherent signed versus unsigned values. Exact all-point mapping and the singular state are separately established by the native verifier.",
+  "completeExpressionAssessment": "Settled/current expressions at8,12.4,25,35,50,56.2,61 and76 are coherent. At48.8 and52.2 two-decimal rounding loses the tiny positive/negative value, so the images are not asserted to prove exact zero there. At67.5 the full expression is unreadable because of internal old/new overlap and requires repair.",
+  "styleAssessment": "Geometry, persistent unit comparison, local algebra and stable basis colors remain the explanatory mechanism. The final determinant relation stays next to the retained region. The failed expression transition is a local readability defect, not a reason to reset or redesign the geometric scene.",
+  "limits": [
+    "No uninterrupted playback or full temporal coverage was observed by the author.",
+    "Native-state tests do not replace actual-image inspection; this receipt found an intra-element issue those tests missed.",
+    "Nearzero readouts are rounded and cannot establish the exact sign in those stills.",
+    "The independent full gate remains separate; proof acceptance does not certify this scene.",
+    "Source remains unchanged at the reported hash; no repaired candidate has been inspected."
+  ],
+  "provenance": {
+    "specificParentDefectCueBeforeInspection": false,
+    "parentVerdictReadOrInferred": false,
+    "all12ViewedBeforeReceipt": true,
+    "frozenSourceEdited": false
+  }
+}

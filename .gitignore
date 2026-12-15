@@ -1,0 +1,9 @@
+.venv/
+.runtime/
+.cache/
+__pycache__/
+*.pyc
+media/
+output/
+dist/
+.env

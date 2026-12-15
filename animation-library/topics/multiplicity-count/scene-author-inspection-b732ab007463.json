@@ -1,0 +1,238 @@
+{
+  "topic": "multiplicity-count",
+  "revision": "R1",
+  "author": "/root/animation_library_orchestrator/multiplicity_author_v3",
+  "date": "2026-10-10",
+  "source": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/topics/multiplicity-count/scene.js",
+  "candidate": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/topics/multiplicity-count/candidates/scene-b732ab007463.js",
+  "source_sha256": "b732ab0074633943ccc2717afcdc254eccfa24f17149db6afcb3ced09e4f198e",
+  "capture_manifest": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/capture-manifest.json",
+  "captured_by": "/root",
+  "modality": "Author inspection of all 15 actual native seek PNGs using view_image; still-only.",
+  "status": "Author still inspection complete; MC-FULL-01 repaired in supplied current-source images; independent full gates pending.",
+  "captures": [
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/0.500-1280x720.png",
+      "png_sha256": "a59589b02c53ec6608ae1904a2befa56e25c84ac1ba2b9e0a9200644ac6a60be",
+      "requested_time": 0.5,
+      "actual_ax_time": 0.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "inspection_method": "Actual PNG viewed through view_image",
+      "finding": "Four persistent A-D identities, fair L/R weights and independence are readable; model assumptions are explicit."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/10.500-1280x720.png",
+      "png_sha256": "5c3c86979c29498af52120ee690e2112e993c617e1152fbebb8d536b467c6bd2",
+      "requested_time": 10.5,
+      "actual_ax_time": 10.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "inspection_method": "Actual PNG viewed through view_image",
+      "finding": "First focal RRRR assignment and five population destinations are readable. Four identities occupy the right compartment."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/11.467-1280x720.png",
+      "png_sha256": "8e78cabf4d05fba234fbb3ec0b4d58c98cb2a177c486c7297d65b9a9e6a34fea",
+      "requested_time": 11.467,
+      "actual_ax_time": 11.467000007629395,
+      "viewport": [
+        1280,
+        720
+      ],
+      "inspection_method": "Actual PNG viewed through view_image",
+      "finding": "Shrunken RRRR record remains readable: letter identities clear inside own circle outlines; compartment strokes do not cross glyphs. Nearest slider sample to analytical 11.466667-second witness."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/57.500-1280x720.png",
+      "png_sha256": "3a875863282ab5a427dc22258f60c41794cadad36a085770942c0ffbd9e37208",
+      "requested_time": 57.5,
+      "actual_ax_time": 57.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "inspection_method": "Actual PNG viewed through view_image",
+      "finding": "All 16 alternatives are visible in 1,4,6,4,1 column geometry. Identities and compartment membership distinguish the assignments; records read as alternatives."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/70.500-1280x720.png",
+      "png_sha256": "496b80ea60f31026bd773d7efa79aa6123e401562579315829e39c8825aca021",
+      "requested_time": 70.5,
+      "actual_ax_time": 70.5,
+      "viewport": [
+        1280,
+        720
+      ],
+      "inspection_method": "Actual PNG viewed through view_image",
+      "finding": "P(each)=(1/2)^4=1/16 is legible above all 16 assignments; class multiplicities match the actual column counts."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/72.800-1280x720.png",
+      "png_sha256": "00a9ac04122e5297a6d53873f41aa0eaaea943670ae9aa53831232bec539b129",
+      "requested_time": 72.8,
+      "actual_ax_time": 72.80000305175781,
+      "viewport": [
+        1280,
+        720
+      ],
+      "inspection_method": "Actual PNG viewed through view_image",
+      "finding": "counted weight = 0/16 + 1/16; first middle member CD-left/AB-right is highlighted. Previous subtotal and incoming member contribution are honest."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/73.050-1280x720.png",
+      "png_sha256": "b01aa92ae1d1d2b7bf28e1cf4d92f159b55c80614d2fab59b6d96016bccf05bb",
+      "requested_time": 73.05,
+      "actual_ax_time": 73.05000305175781,
+      "viewport": [
+        1280,
+        720
+      ],
+      "inspection_method": "Actual PNG viewed through view_image",
+      "finding": "counted weight = 1/16; the extra contribution term has disappeared and the same first member remains highlighted."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/75.200-1280x720.png",
+      "png_sha256": "befd9551e3ba7636d1b9c233986c0c739bb6d55bc63db0e82693b99fdfb7cdbf",
+      "requested_time": 75.2,
+      "actual_ax_time": 75.19999694824219,
+      "viewport": [
+        1280,
+        720
+      ],
+      "inspection_method": "Actual PNG viewed through view_image",
+      "finding": "counted weight = 3/16 + 1/16; fourth middle member AD-left/BC-right is highlighted. Incoming weight is additional to the previous subtotal."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/75.450-1280x720.png",
+      "png_sha256": "536b5ede49930f17a5b23a62419f91048baeccdc737e689bab8442176c1a54b2",
+      "requested_time": 75.45,
+      "actual_ax_time": 75.44999694824219,
+      "viewport": [
+        1280,
+        720
+      ],
+      "inspection_method": "Actual PNG viewed through view_image",
+      "finding": "counted weight = 4/16; incoming term is absent and the fourth member remains highlighted."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/76.800-1280x720.png",
+      "png_sha256": "ee4d1f0fa18693fc1cba22fb018175ce776a4e561440c1242a6c277492765500",
+      "requested_time": 76.8,
+      "actual_ax_time": 76.80000305175781,
+      "viewport": [
+        1280,
+        720
+      ],
+      "inspection_method": "Actual PNG viewed through view_image",
+      "finding": "counted weight = 5/16 + 1/16; sixth middle member AB-left/CD-right is highlighted. Fixed denominator and previous subtotal are correct."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/77.050-1280x720.png",
+      "png_sha256": "3e456d55cfc88cd8fdfeafaaa83bebfc59c0fe9b968e6d0a1c3621c452ad3f1e",
+      "requested_time": 77.05,
+      "actual_ax_time": 77.05000305175781,
+      "viewport": [
+        1280,
+        720
+      ],
+      "inspection_method": "Actual PNG viewed through view_image",
+      "finding": "counted weight = 6/16; incoming term is absent after the sixth contribution."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/78.000-1280x720.png",
+      "png_sha256": "69b156d43bd43a940180f330b2a5a235f7327c32d27e752fc63f9f8d2d1047e0",
+      "requested_time": 78,
+      "actual_ax_time": 78,
+      "viewport": [
+        1280,
+        720
+      ],
+      "inspection_method": "Actual PNG viewed through view_image",
+      "finding": "P(nL=2)=6/16 is now the complete class probability, with no incoming term. Six middle alternatives remain visible."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/80.000-1280x720.png",
+      "png_sha256": "1061e978988c524b666072e4a5e2da57bd213be0c83fa74edc1dcf2b7def3f25",
+      "requested_time": 80,
+      "actual_ax_time": 80,
+      "viewport": [
+        1280,
+        720
+      ],
+      "inspection_method": "Actual PNG viewed through view_image",
+      "finding": "Five final probabilities 1/16,4/16,6/16,4/16,1/16 correspond to actual columns and multiplicities 1,4,6,4,1; all 16 alternatives remain."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/86.200-1280x720.png",
+      "png_sha256": "12426369d6c4051d8aa9ec389e3e104271ed91eb1a05649e02d8a8ecbef112f9",
+      "requested_time": 86.2,
+      "actual_ax_time": 86.19999694824219,
+      "viewport": [
+        1280,
+        720
+      ],
+      "inspection_method": "Actual PNG viewed through view_image",
+      "finding": "Canonical endpoint is complete and readable. Identities, fractions, class labels and controls remain separated."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/multiplicity-count/scene-b732ab007463/86.200-1530x1039.png",
+      "png_sha256": "3247bef1004d46768d012c6927ecda71d5be193b4a3511a164c4c4dd9856763f",
+      "requested_time": 86.2,
+      "actual_ax_time": 86.19999694824219,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "inspection_method": "Actual PNG viewed through view_image",
+      "finding": "Tall endpoint retains the complete letterboxed stage with readable identities, own-circle/compartment outlines and controls. Actual AX time is 86.19999694824219 despite stale URL t=84.2."
+    }
+  ],
+  "material_defects": [],
+  "resolved_defects": [
+    {
+      "id": "MC-FULL-01",
+      "status": "Resolved in supplied R1 action-window and completion stills",
+      "evidence_requested_times": [
+        [
+          72.8,
+          73.05
+        ],
+        [
+          75.2,
+          75.45
+        ],
+        [
+          76.8,
+          77.05
+        ],
+        78
+      ],
+      "explanation": "Honest counted-weight subtotal adds the active member contribution, then replaces the expression with the resulting subtotal. Full-class P(nL=2)=6/16 appears after all six contributions."
+    }
+  ],
+  "checks": {
+    "enumeration": "Visible 16 distinct alternatives occupy 1,4,6,4,1 class columns; four persistent identity glyphs distinguish each membership.",
+    "readability": "Identity glyphs remain visually readable at the supplied minimum-scale witness. No observed own-circle, compartment-stroke, obsolete-guide or control overlap in supplied images.",
+    "scope": "Explicit independent fair L/R model supports equal assignment weights. Visible alternatives and class geometry carry the counting inference. No time-evolution or second-law claim is shown.",
+    "arithmetic": "Three supplied addition/update pairs inspected directly, plus the complete middle-class probability and final five-class probabilities."
+  },
+  "limits": [
+    "No playback, pacing or uninterrupted temporal coverage claimed.",
+    "Only three of six contribution addition/update pairs are present in these PNGs; separate native semantic checks cover all six, but are not substituted for actual-image observation.",
+    "No browser fullscreen interaction claimed. Tall viewport still is separate.",
+    "This author receipt does not constitute the independent parent full gate or inherit acceptance from the capture provider or verifier."
+  ],
+  "source_changed_during_inspection": false,
+  "prior_receipts_preserved": {
+    "scene-author-inspection-r0.json": "6aab154b6b57f277154d510601fea12c85a006a423f4fba69a1739c04c44727f",
+    "scene-author-inspection-r0.md": "99c2e36e6979016152f2a9d929be03c1610ab489c33f6e354c643f748db55b64",
+    "scene-author-inspection-ff3a0f1dd926.json": "6aab154b6b57f277154d510601fea12c85a006a423f4fba69a1739c04c44727f",
+    "scene-author-inspection-ff3a0f1dd926.md": "99c2e36e6979016152f2a9d929be03c1610ab489c33f6e354c643f748db55b64"
+  },
+  "provenance": "R0 defect was found in author actual-image inspection before repair and independently corroborated by parent; R1 follows that convergent finding."
+}

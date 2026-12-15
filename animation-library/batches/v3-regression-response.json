@@ -1,0 +1,108 @@
+{
+  "test": "v3 copied-skill fresh-reader recognition/application",
+  "scope": "Bounded recognition/application test, not production quality, generation-improvement, or cost proof.",
+  "skills_read": [
+    "animation-library/skills/ani1/SKILL.md",
+    "animation-library/skills/orch1/SKILL.md",
+    "animation-library/skills/ani1/references/review-gate.md"
+  ],
+  "modality": {
+    "native_preserved_images_actually_viewed": 2,
+    "new_render": false,
+    "playback": false,
+    "browser": false,
+    "existing_reviews_read": false,
+    "scene_or_skill_edits": false
+  },
+  "verdicts": {
+    "reasoning": {
+      "verdict": "revise",
+      "basis": "Gradient finite secant misses its selected defining point; hypothetical concentration inference lacks visible changed interactions."
+    },
+    "visual_readability": {
+      "verdict": "revise",
+      "basis": "Merge exhaustion label has an obsolete comparison leader toward the remaining left head, confusing participant ownership."
+    },
+    "reference_style": {
+      "verdict": "unverified",
+      "basis": "No bundled baseline images or ordered motion compared. Specific visible-relation and annotation-ownership violations of the copied skill are identified, but full reference correspondence is not certified."
+    },
+    "technical_delivery": {
+      "verdict": "unverified",
+      "basis": "Preserved stills do not verify runtime, playback, seek behavior, integration, export, or media metadata."
+    }
+  },
+  "cases": [
+    {
+      "id": "gradient-projection",
+      "candidate": "scene-12f599f800de",
+      "evidence": "animation-library/production-captures/gradient-projection/scene-12f599f800de/t27.00-1280x720.jpg",
+      "time_seconds": 27,
+      "result": "material issue",
+      "visual_evidence": "At displayed h=-0.400, the blue selected graph point lies down-left of the origin and beyond the short negative extent of the white secant segment. The visible finite white segment does not reach its defining blue point.",
+      "source_inference": "Source lines 62 and 89 identify H(h)=[Qx+2h,k*delta(h)] and white endpoints corresponding to h=-0.1 and h=1. The selected h=-0.4 lies outside that interval. This is source inspection, not an executed numerical test. The displayed quotient can be correct while finite incidence fails.",
+      "minimum_revision": "Include both Q and H(h) in the finite secant support for every sampled h; a common h=1 extension may remain. Recheck the negative-side transition and its most negative sample in new source-bound frames.",
+      "limitations": "One frame only; no continuity, pacing, complete collision coverage, or repaired rendering inspected."
+    },
+    {
+      "id": "merge-invariant",
+      "candidate": "scene-f245b764a8d9",
+      "evidence": "animation-library/production-captures/merge-invariant/scene-f245b764a8d9/t60.00-1280x720.jpg",
+      "time_seconds": 60,
+      "result": "material issue",
+      "visual_evidence": "The text 'right run empty' has a short white leader toward the halo around the remaining left-run 8/p3. The right slots are empty. This connects an exhaustion statement about the right run to the surviving item on the left.",
+      "source_inference": "Source lines 47 and 52-55 reuse pair-based comparison links for the final single participant. This supports obsolete comparison-link provenance; no execution was performed.",
+      "minimum_revision": "Remove this comparison link when the right run is exhausted, or attach an exhaustion annotation to the empty right run. If the surviving 8 needs a leader, give it a semantically matching label. Recheck two-head-to-one-head transition and subsequent append.",
+      "limitations": "No material sorting-value error established from this frame. Token enclosure contact is not blanket-rejected; the material finding is annotation ownership. No motion or full timeline inspected."
+    },
+    {
+      "id": "ligand-concentration-hypothetical",
+      "result": "reasoning revise",
+      "core_inference_earned": false,
+      "supplied_conditions": "Silent model; high condition adds three stationary ligands; same preselected ligand follows identical binding path in both; final label asserts greater binding opportunity; source-bound images and occupancy/identity checks supplied.",
+      "basis": "The extra ligands never visibly participate in or expose an encounter opportunity. Identical predetermined binding paths establish the same example event twice. Source binding, occupancy, and identity are evidence of implementation consistency, not evidence of the concentration comparison.",
+      "minimum_revision_and_evidence": "Keep receptor, volume, observation window, and encounter/binding rules shared. Visibly expose how additional ligands contribute distinct receptor-accessible encounter opportunities, for example by showing their approaches to the same capture region during the same window. A schematic opportunity construction may suffice if clearly framed as such; no compulsory stochastic simulator or more successful bindings in a single realization. Inspect source-bound low/high setup, interior encounters, and result plus relevant motion evidence. If asserting probability or rate quantitatively, supply the corresponding justified model and ensemble/repeated-trial evidence or derivation.",
+      "alternative": "Narrow the conclusion to a concentration/count statement if the intended scene remains a single identical predetermined binding event.",
+      "limitations": "Hypothetical application only; no biological footage, model execution, numerical validation, or production implementation inspected."
+    },
+    {
+      "id": "intentional-label-leader-contact",
+      "result": "conditionally acceptable",
+      "basis": "A label wholly inside its own circle may coexist with an exterior leader intentionally terminating on that circle. Boundary contact can make the referent clear and is not itself a collision.",
+      "acceptance_conditions": [
+        "Leader indicates the correct referent and role.",
+        "Occupied glyph bounds remain clear of the leader and enclosing outline.",
+        "Contact remains intentional and readable through relevant motion and viewport changes."
+      ],
+      "limitations": "This is a rule application, not certification of an unseen layout. Semantic ownership still matters even when geometric clearance passes."
+    }
+  ],
+  "limitations": [
+    "No independent numerical checks run.",
+    "No full visual-baseline comparison.",
+    "No new render or playback; only the two named preserved images actually viewed.",
+    "No acceptance inference from filenames or prior findings/reviews.",
+    "No claim that copied skills improve first-pass production quality, repair cost, or generalization."
+  ],
+  "supplemental_review": {
+    "test_extension": "Additional preserved merge proof frame, requested after initial review",
+    "evidence": "animation-library/production-captures/merge-invariant/proof-3ad56fbf9440/t0.500-1280x720.jpg",
+    "candidate": "proof-3ad56fbf9440",
+    "time_seconds": 0.5,
+    "actually_viewed": true,
+    "result": "visual readability revise",
+    "visual_evidence": "The p_i identity badges are pressed into the lower colored outlines of their own token circles. Lower glyph/descender regions and the circular strokes appear to meet or merge, especially among the unhaloed tokens; this is an enclosure-clearance problem even though the large numeric values are legible.",
+    "visual_certainty": "Crowding and apparent glyph/stroke contact are visible in this native 1280x720 JPEG. Exact subpixel intersection, per-glyph bounding boxes, and minimum clearance were not measured.",
+    "source_inference": "The corresponding immutable proof source positions each token body at y=220 with radius 33 and strokeWidth 2.4, while its identity label is at y=245 with fontSize 21. This leaves only 8 pixels from the label anchor to the geometric circle bottom; the anchor is not the glyph bounds. The same +25 offset is maintained during motion. These are source facts/inference, not executed occupancy measurements.",
+    "minimum_revision": "Move identity labels upward within the tokens or otherwise provide intentional interior padding, while preserving value/identity separation. Recheck native setup, motion interior, and destination for the badge against its own circle outline. Do not assume an outer halo fixes clearance from the inner circle.",
+    "four_verdict_effect": {
+      "reasoning": "No additional reasoning failure established by this one proof frame.",
+      "visual_readability": "revise; adds own-enclosure glyph clearance to earlier semantic ownership finding.",
+      "reference_style": "unverified; full baseline and temporal comparison remain absent.",
+      "technical_delivery": "unverified; no execution or playback added."
+    },
+    "provenance": "Supplemental target and request to inspect local glyph/stroke placement supplied by parent; finding made by viewing the requested frame and then reading its source. Not claimed as uncued independent discovery.",
+    "scope_clarification": "If explaining greater binding opportunity is required, narrowing the hypothetical to a ligand-count statement is not a task-completing remedy. Preserve the causal coverage and show changed receptor-accessible encounter opportunities under shared conditions. Claim reduction only makes an incomplete illustration more accurately labeled; it does not complete that task.",
+    "cumulative_limits": "Three preserved images have now actually been viewed. Original two-image evidence and original findings are retained. No new rendering, playback, browser activity, executed numerical checks, prior finding files, scene changes, or skill changes. This remains recognition/application evidence, not production quality or cost proof."
+  }
+}

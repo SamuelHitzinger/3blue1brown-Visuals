@@ -1,0 +1,121 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=rfG8ce4nNh0",
+  "official_lesson": "https://www.3blue1brown.com/lessons/integration/",
+  "purpose": "Inspect global context retained through local-increment approximation",
+  "method": "Eight paused browser samples; source1920x1080, display873x491; controls/seek overlays retained; no continuous playback or audio judgment",
+  "transcript": "transcript.txt",
+  "frames": [
+    {
+      "paused": true,
+      "rect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 622.888933,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-622-889.png",
+      "sha256": "753ef670d1c48e3eefd8de64cd2b57056d786c98cd81e597dec7be8cf39c9572"
+    },
+    {
+      "paused": true,
+      "rect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 627.888933,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-627-889.png",
+      "sha256": "4ff8e1f06fb1037034104d817ed627cb9de1530f10859cc80e8ac3e37484196e"
+    },
+    {
+      "paused": true,
+      "rect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 632.888933,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-632-889.png",
+      "sha256": "8243c5b45306886d3f8ab955da0272416f26ef0f64a0d4cdf972247d6d117265"
+    },
+    {
+      "paused": true,
+      "rect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 637.888933,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-637-889.png",
+      "sha256": "18df304dff030f89629f0a30a0ba0356f8f4b56698db9ae3b6494cf6519a05d1"
+    },
+    {
+      "paused": true,
+      "rect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 642.888933,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-642-889.png",
+      "sha256": "6112a0e1914bda75ed792a2ea908d2edaf244aab395fe74718f1337eb665c6b1"
+    },
+    {
+      "paused": true,
+      "rect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 647.888933,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-647-889.png",
+      "sha256": "669e2aa55e5adfe19c98f28d385177b5e6b48bcce0ee9602ff30a8f9b8bc824f"
+    },
+    {
+      "paused": true,
+      "rect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 652.888933,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-652-889.png",
+      "sha256": "304e7e4ce92b6c6419547cccbe772e1905f930fd2e093ba06ce9f5d50830353b"
+    },
+    {
+      "paused": true,
+      "rect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "seconds": 657.888933,
+      "source_height": 1080,
+      "source_width": 1920,
+      "file": "frame-657-889.png",
+      "sha256": "ccc14b07b9607721e0dd0ed442c30bbf1611311c7f96bbd7d19004841d347377"
+    }
+  ]
+}

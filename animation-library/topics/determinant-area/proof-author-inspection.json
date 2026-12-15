@@ -1,0 +1,123 @@
+{
+  "topic": "determinant-area",
+  "revision": "r0",
+  "source_sha256": "cc98194d2d6662d9d08766e0154456944ff4b45f4f09b85740d2ed8c7baf49ff",
+  "source_path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/topics/determinant-area/proof.js",
+  "candidate_path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/topics/determinant-area/candidates/proof-cc98194d2d66.js",
+  "inspection_date": "2026-10-10",
+  "author": "/root/animation_library_orchestrator/determinant_author_v4",
+  "modality": "Still-only author inspection of seven native live-player slider-seek PNGs using tools.view_image. No CUA access, alternative renderer, or author-observed playback.",
+  "capture_manifest": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/proof-cc98194d2d66/capture-manifest.json",
+  "binding": {
+    "workingSourceHashVerified": true,
+    "immutableCandidateHashVerified": true,
+    "everyImageHashVerifiedAgainstManifest": true,
+    "manifestSourceSha256": "cc98194d2d6662d9d08766e0154456944ff4b45f4f09b85740d2ed8c7baf49ff",
+    "visibleSourceLink": "/artifact/topics/determinant-area/candidates/proof-cc98194d2d66.js",
+    "timesEvidence": "observedSliderTime in native capture manifest; fractional AX float approximations are recorded there"
+  },
+  "images": [
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/proof-cc98194d2d66/1.000-1280x720.png",
+      "sha256": "a8ef64d636d35d942ca5d29eb7abf96127fa8886743472ba5ff16dc537218d93",
+      "observedTime": 1,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "findings": "Both unit figures are established with equal horizontal levels. The selected slices have visible end dots on both edges and readable local length 1. Input area=1 is a current unit measurement; no output-area result is prematurely present. The shared height bracket is perpendicular and distinct from the orange second basis."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/proof-cc98194d2d66/1.400-1280x720.png",
+      "sha256": "8ce06e4740a1f53975faeac6340d40de5830115aa8338fd4a71df7e15716d70c",
+      "observedTime": 1.4,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "findings": "At the shear boundary s=0.00, both figures remain unit squares. The matrix family is symbolic and the separate readout reports the current s. No glyph touches a row, boundary, basis arrow, or player control."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/proof-cc98194d2d66/3.000-1280x720.png",
+      "sha256": "14a40fd376e37fae04757cb6d34c26139edcc26915a24e6a2b3220c03303fd59",
+      "observedTime": 3,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "findings": "At s=0.35, the image's top, middle slice and tiled interior share the rightward shear while its bottom basis stays fixed. The selected slice still spans between its two boundary contacts and visibly has the same width as the input slice. Rows stay at the input's heights. The image-basis label remains outside the orange slanted edge."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/proof-cc98194d2d66/4.600-1280x720.png",
+      "sha256": "31069bb19019bd4b0e9539f2c3891fd4664589d6d4a2e2f0da4497d91b021653",
+      "observedTime": 4.6,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "findings": "At the hard-operation endpoint s=0.70, the parallelogram retains the input's height. The marked slice and its two dots meet the boundary edges; all other representative horizontal slices remain aligned by height. The moving S_s e_2 label is clear of the diagonal and the height bracket. The current image-area expression has not yet appeared."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/proof-cc98194d2d66/5.400-1280x720.png",
+      "sha256": "78459b5e8f327f3a3b16b79b9e1751de1e252d13e317e1f53a8e67eecb08f4b7",
+      "observedTime": 5.4,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "findings": "The settled formula area=1×1=1 now appears beneath the image. Read as a complete relation, it uses the current horizontal unit width and the common perpendicular unit height. It does not assert that the orange slanted basis has length 1. All labels and geometry remain above the transport."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/proof-cc98194d2d66/8.000-1280x720.png",
+      "sha256": "b148eb726386b30e275250ac72315fc6a1ba06e3a8e879e78d20c563729530a3",
+      "observedTime": 8,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "findings": "The exact result state retains input unit, basis colors, endpoint dots, tiled image, horizontal slice and earned area expression. No diagram reset or detached recap card is visible. This still establishes the endpoint but not uninterrupted reading-hold duration."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/determinant-area/proof-cc98194d2d66/8.000-1530x1039.png",
+      "sha256": "e0f5cb116f94ab9c819b62ad8b3b0e1106ac5bf28d345613ebf091d92177a4a4",
+      "observedTime": 8,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "viewedWith": "tools.view_image",
+      "actuallyViewed": true,
+      "findings": "The settled taller viewport shows a uniformly fitted canonical stage with black space above/below. World geometry and labels remain together at the same proportions. Both outermost figure edges, all formulas, navigation and transport are visible; none is clipped or overlapped."
+    }
+  ],
+  "geometryFindings": "The current samples show common horizontal levels, constant slice width and endpoint incidence under shear, with the whole filled/tiled region following. Basis arrow tips stay on vertices and the input area unit remains. Continuous point correspondence and precise values are separately supported by source-bound native verification, not proven solely by seven stills.",
+  "expressionFindings": "At setup and start, s=0.00 truthfully reports the image; at t=3, s=0.35 matches the visible shear; t=4.6 and later report s=0.70. Matrix family S_s and local basis labels refer to the operation, while 1 labels the current horizontal slice. The shared height bracket's 1 labels perpendicular extent, not the slanted vector. Area=1×1=1 appears only at the settled result.",
+  "styleFindings": "Large input/image geometry and exact slice correspondence own the frame. Original input and transformed copy share consistent unit scale, color roles and quiet world grid. Local algebra remains next to its referents. The topic needs two displayed origins and a common height witness; this differs from the one-origin Euler baseline without using a title/chart/footer template. Both are original diagrams, not baseline imagery.",
+  "defects": [],
+  "blockingDefectFoundInInspectedStills": false,
+  "discoveryProvenance": {
+    "specificParentDefectCueBeforeInspection": false,
+    "parentSuppliedOnlyCaptureRequestAndImages": true,
+    "sourceEditedAfterFreeze": false,
+    "independentGateVerdictConsulted": false
+  },
+  "limits": [
+    "No author-observed normal-speed playback or uninterrupted motion coverage.",
+    "The seven stills do not certify intermediate times other than those listed.",
+    "Independent reasoning/readability/reference-style/technical-delivery acceptance is still pending.",
+    "Full-scene expansion is not authorized by this author receipt."
+  ],
+  "status": "author current-source still inspection complete; ready for independent gate; full expansion deferred"
+}

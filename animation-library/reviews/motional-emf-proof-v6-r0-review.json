@@ -1,0 +1,38 @@
+{
+  "topic": "motional-emf-strip",
+  "candidate": "proof",
+  "sourceSha256": "8e8631e5e78e494545b689a4ff1353f488360bce77cdcae659cb125ba89d6b83",
+  "duration": 7.799999999999992,
+  "reviewer": "/root",
+  "status": "Independent rendered review complete; author receipt pending",
+  "verdicts": {
+    "reasoning": "ready",
+    "visualReadability": "ready",
+    "referenceStyle": "ready",
+    "technicalDelivery": "ready"
+  },
+  "evidence": {
+    "nativeCaptures": "../production-captures/motional-emf-strip/proof-8e8631e5e78e/captures.json",
+    "viewedCanonicalTimes": [0.8, 1.7, 2.2, 2.7, 3.2, 3.4, 4.1, 5.5, 7.799],
+    "viewedTallTimes": [7.799],
+    "viewports": [[1280,720],[1530,1039]],
+    "livePlaybackObservedTimes": [1.403, 5.065, 0.158, 0.16, 4.97],
+    "browserChecks": "Backward seek from final hold to1.2 and play; current rod/strip and clock advance. Two late toggle attempts encountered already completed playback and restarted it; semantic Pause action then verified Play label at4.97. Canonical forward seeks through final hold verified. Fullscreen not tested.",
+    "endSampling": "Input7.8 rejected because compiled duration7.799999999999992; sampled settled final hold at7.799. No exact-endpoint screenshot claimed.",
+    "source": "../topics/motional-emf-strip/candidates/proof-8e8631e5e78e.js",
+    "independentSubjectOracle": "motional-emf-independent-oracle.json",
+    "nativeVerifierInspection": "Read full verify-proof.mjs and current report.937 native states check actual moving strip polygon, rod/rail/junction incidence, clock, flux derivative, current direction, text/stroke bounds and absence of internal LaTeX morphs. Parent did not rerun author verifier.",
+    "reference": "All three portable baseline images viewed in preceding goal turn; comparison uses continuous object/component mechanisms and stills, not full-motion reference playback."
+  },
+  "findings": [
+    "Initial blue rod and stationary circuit remain identifiable as rod moves right. Swept teal rectangle is bounded by the original rod position, actual current rod and rails; added area is visibly different from pre-existing loop area.",
+    "At1.7,2.2,2.7 the physical clock reads0.5,1.0,1.5s while strip width grows proportionally. At3.2 frozen-inspection cue is visible with clock2.0s; equal-width halves carry separate1s labels. These are interval partitions, not extra wires or carrier trajectories.",
+    "Current arrows point up rod, left along top rail and right along bottom rail, consistent with CCW positive normal out of page, inward field and positive rightward velocity. Closed return through resistor is visible. Full lesson still must earn current/force direction and mechanical energy input.",
+    "At3.4 the teal area operand is locally connected to swept strip. At4.1 the same operand travels through free space toward flux relation; its former leader is removed. Settled DeltaPhi=-B ell DeltaX uses the negative signed flux increment appropriate to stated normal. Rate equation and DeltaX/DeltaT give positive B ell v for constant speed.",
+    "Clock, field, freeze cue, length bracket, flux relation and rate equation remain distinct groups at canonical and fitted host aspects. No glyph/stroke collision or control overlap observed. Persistent assumptions under circuit are model qualifiers; they do not replace the visible causal construction.",
+    "Circuit owns the explanatory space; persistent reference boundary and transferred area operand carry reasoning into algebra. Color maps moving rod, swept area and conventional direction consistently. No decorative chapter recoloring, summary cards or detached conclusion slogan.",
+    "Representative hard proof is concise. Full lesson must supply setup and develop mechanical work/force relation within declared scope; this proof is not itself complete conceptual coverage."
+  ],
+  "materialIssues": [],
+  "limits": "Proof gate only, not full lesson acceptance. Ordered stills, sparse playback observations and native-state/source checks do not certify uninterrupted temporal viewing. Author receipt not read before saving this review."
+}

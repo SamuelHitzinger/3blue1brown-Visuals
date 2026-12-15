@@ -1,0 +1,132 @@
+{
+  "source": "scene.js",
+  "source_sha256": "821781d11cca4b9531f64dbb8bd7f34381b260a9a3b7f38c52f7679823f1899d",
+  "duration": 82,
+  "status": "awaiting live review",
+  "setup": [
+    0,
+    5.6,
+    13
+  ],
+  "hardestInterior": [
+    22,
+    25,
+    26.05,
+    28,
+    35.6,
+    43.3,
+    43.6,
+    44.2,
+    48,
+    51.4,
+    52,
+    52.6,
+    57,
+    61.4,
+    62.4,
+    65,
+    67,
+    66.1,
+    69,
+    71,
+    73.4,
+    74.2,
+    75.5,
+    77.5
+  ],
+  "result": [
+    78,
+    81.999
+  ],
+  "requestedTimes": [
+    0,
+    5.6,
+    13,
+    22,
+    25,
+    26.05,
+    28,
+    35.6,
+    43.3,
+    43.6,
+    44.2,
+    48,
+    51.4,
+    52,
+    52.6,
+    57,
+    61.4,
+    62.4,
+    65,
+    67,
+    66.1,
+    69,
+    71,
+    73.4,
+    74.2,
+    75.5,
+    77.5,
+    78,
+    81.999
+  ],
+  "closestApproaches": {
+    "units": {
+      "time": 26.05,
+      "pair": [
+        "unit-A4-1",
+        "unit-A4-2"
+      ],
+      "gapWorld": 0.04131811426272658,
+      "gapCanonicalPixels": 3.718630283645392
+    },
+    "returnUnits": {
+      "time": 66.1,
+      "pair": [
+        "unit-A4-1",
+        "unit-A4-2"
+      ],
+      "gapWorld": 0.04134110787171735,
+      "gapCanonicalPixels": 3.720699708454562
+    },
+    "parentGlyphOwnCircle": 0.07082500972260591
+  },
+  "requiredVisibleRelations": [
+    "same12 parent IDs/alleles through both weight choices",
+    "two expected A units versus one a unit produce complete16 denominator",
+    "common1/12 unit conversion leaves physical units intact and rescales both masses",
+    "general p*wA over full two-term weighted denominator",
+    "equal-weight counterfactual cue before reweighting then same-parent12-unit control",
+    "stable operators and isolated operand replacements, complete settled relations"
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "tallTimes": [
+    67,
+    81.999
+  ],
+  "controls": {
+    "navigationY": [
+      0,
+      44
+    ],
+    "transportY": [
+      640,
+      720
+    ]
+  },
+  "request": "Actual native current-source JPEGs with controls visible; millisecond neighbors for closest times if needed. Author must personally view every supplied image before independent full gate.",
+  "topic": "selection-frequency",
+  "candidate": "scene",
+  "skillVersion": "v6",
+  "sourceSha256": "821781d11cca4b9531f64dbb8bd7f34381b260a9a3b7f38c52f7679823f1899d",
+  "url": "http://127.0.0.1:5175/?topic=selection-frequency",
+  "independentReviewer": "/root"
+}

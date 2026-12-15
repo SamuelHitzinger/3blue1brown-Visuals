@@ -1,0 +1,30 @@
+{
+  "reviewer": "/root",
+  "scope": "Exact normalization of declared deterministic haploid contribution model.",
+  "initial": {
+    "A": 4,
+    "a": 8,
+    "total": 12,
+    "frequencyA": "1/3"
+  },
+  "fitnessWeights": {
+    "A": 2,
+    "a": 1
+  },
+  "expectedContribution": {
+    "A": 8,
+    "a": 8,
+    "total": 16,
+    "frequencyA": "1/2"
+  },
+  "recurrence": "p_next=p*wA/(p*wA+(1-p)*wa)",
+  "equalWeightControl": "wA=wa>0 implies p_next=p",
+  "frequencyChange": "p_next-p=p*(1-p)*(wA-wa)/(p*wA+(1-p)*wa)",
+  "checks": [
+    "Parent and descendant allele identities persist; no individual changes genotype.",
+    "Actual depicted weights and denominator include both classes.",
+    "Weighted expected contributions explicitly differ from guaranteed realized offspring in finite populations.",
+    "Changing relative weights changes frequency; equal positive weights preserve it.",
+    "Do not conflate selection, intention, acquired traits or drift."
+  ]
+}

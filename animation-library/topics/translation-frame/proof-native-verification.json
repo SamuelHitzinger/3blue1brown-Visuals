@@ -1,0 +1,52 @@
+{
+  "topic": "translation-frame",
+  "candidate": "proof",
+  "sourceSha256": "2507c2f96213cb8bc6e19267721747af7fd963f2032032ac7e356e2a5bc89f90",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\translation-frame\\candidates\\proof-2507c2f96213.js",
+  "skillVersion": "v5",
+  "skillHashes": {
+    "ani1": "b28906f91c7bfb23e68b90b5f804a55ac9a1f2b748a2a52deff8319c585f4fe1",
+    "orch1": "208ce05de25d4f31d9720bf892105389c3cd45f2b123a5c803cfd1d234bfab0e"
+  },
+  "nativeDuration": 8,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 0,
+      "stateSha256": "2a97559e51ef74564fcce3ebc79e16d8060d2d43a8a4190237de466729186be2"
+    },
+    {
+      "time": 0.25,
+      "objects": 64,
+      "stateSha256": "39b382d9121850cfac02f1baa35d5f074511e5889edd2a0e76ce4925ee4e70b9"
+    },
+    {
+      "time": 2,
+      "objects": 64,
+      "stateSha256": "243daebd9844b020784ea0bca145d1d6e9ba175c5bad8061f50e0d5dd6b22b44"
+    },
+    {
+      "time": 4,
+      "objects": 64,
+      "stateSha256": "71dc06fedcc7a11421808475f873c837d358416eefdb61fb4f13455b5dabdb68"
+    },
+    {
+      "time": 6,
+      "objects": 65,
+      "stateSha256": "15dfffb49d178eee5fa41d5ea4236090d8b2e28ba6286120bfbf2b686e0b2cb8"
+    },
+    {
+      "time": 8,
+      "objects": 65,
+      "stateSha256": "15dfffb49d178eee5fa41d5ea4236090d8b2e28ba6286120bfbf2b686e0b2cb8"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

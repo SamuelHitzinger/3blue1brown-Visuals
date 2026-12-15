@@ -1,0 +1,272 @@
+{
+  "topic": "aggregation-reversal",
+  "sourceSha256": "3db45226a014c5fa39923fb1c8ea12f1698c1621b42c2aac87e1fc3ea59b381c",
+  "operator": "/root",
+  "modality": "Native capture assistance; author inspection and independent review remain separate.",
+  "captures": [
+    {
+      "requestedTime": 0,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/0.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 0, ID: scrubber\n\t\t\t\t\t18 text 0:00 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 0, ID: scrubber",
+      "sha256": "8c81d4bec992fee1757dc78d410b7fb85103b7aa3803ec7342daf14ef82d411a",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 0.0
+    },
+    {
+      "requestedTime": 5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/5.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 5, ID: scrubber\n\t\t\t\t\t18 text 0:05 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 5, ID: scrubber",
+      "sha256": "84af45c7ed1a5fac74e369120c13598d95068312e50ec8d163f413158f6f87e8",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 5.0
+    },
+    {
+      "requestedTime": 10,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/10.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 10, ID: scrubber\n\t\t\t\t\t18 text 0:10 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 10, ID: scrubber",
+      "sha256": "518806ea60f3dcfd36e01daf059481b504cb5c75a7ed3f99329b548b5816efdf",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 10.0
+    },
+    {
+      "requestedTime": 14,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/14.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 14, ID: scrubber\n\t\t\t\t\t18 text 0:14 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 14, ID: scrubber",
+      "sha256": "e3d14d1fcc12586b00aace931a8e1c08339d6c4ce7aba6ad34944ece6874c400",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 14.0
+    },
+    {
+      "requestedTime": 20,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/20.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 20, ID: scrubber\n\t\t\t\t\t18 text 0:20 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 20, ID: scrubber",
+      "sha256": "ac172a3de580057bca152318b27a56cf6cba1567b0c7a1a91f2603cabafe98d3",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 20.0
+    },
+    {
+      "requestedTime": 24,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/24.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 24, ID: scrubber\n\t\t\t\t\t18 text 0:24 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 24, ID: scrubber",
+      "sha256": "733fe369c9d780753d385356e9b9dbfe29791ef57a03a958e913cb6345aa94ab",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 24.0
+    },
+    {
+      "requestedTime": 28,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/28.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 28, ID: scrubber\n\t\t\t\t\t18 text 0:28 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 28, ID: scrubber",
+      "sha256": "8e6a8a7560b0e1c66ee5cb79e8e394cbb313c096eb395e22c08a28e38003fc49",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 28.0
+    },
+    {
+      "requestedTime": 32.05,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/32.050-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 32.04999923706055, Details: 32.05, ID: scrubber\n\t\t\t\t\t18 text 0:32 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 32.04999923706055, Details: 32.05, ID: scrubber",
+      "sha256": "159f30f0d8520dcc789d7f74a10e52459e7d03596169ba901ae2255a7c0c6636",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 32.04999923706055
+    },
+    {
+      "requestedTime": 35,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/35.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 35, ID: scrubber\n\t\t\t\t\t18 text 0:35 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 35, ID: scrubber",
+      "sha256": "84beaa8e7323ee02b7832d776e45e0eadd205978d7a11db1d81fe60c8d66aa57",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 35.0
+    },
+    {
+      "requestedTime": 40.7,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/40.700-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 40.70000076293945, Details: 40.7, ID: scrubber\n\t\t\t\t\t18 text 0:40 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 40.70000076293945, Details: 40.7, ID: scrubber",
+      "sha256": "485210c33addb29f253b53c1da3781de89f7433abeab219db28cc280330e2c17",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 40.70000076293945
+    },
+    {
+      "requestedTime": 42.7,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/42.700-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 42.70000076293945, Details: 42.7, ID: scrubber\n\t\t\t\t\t18 text 0:42 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 42.70000076293945, Details: 42.7, ID: scrubber",
+      "sha256": "f53f8d99a405f1cc6996b96fd4f539c76358f3c17b4b83d5c8625f5f918c9304",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 42.70000076293945
+    },
+    {
+      "requestedTime": 45,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/45.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 45, ID: scrubber\n\t\t\t\t\t18 text 0:45 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 45, ID: scrubber",
+      "sha256": "f3714bac1411c2f54c1742c3379057554c961c5e6d658a388b63e33980b433c7",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 45.0
+    },
+    {
+      "requestedTime": 48.7,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/48.700-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 48.70000076293945, Details: 48.7, ID: scrubber\n\t\t\t\t\t18 text 0:48 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 48.70000076293945, Details: 48.7, ID: scrubber",
+      "sha256": "e9d6b99783f03386414d895dc8e92b971f2d0dc2217f837c5e4da7dcf75ef757",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 48.70000076293945
+    },
+    {
+      "requestedTime": 50.8,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/50.800-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 50.79999923706055, Details: 50.8, ID: scrubber\n\t\t\t\t\t18 text 0:50 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 50.79999923706055, Details: 50.8, ID: scrubber",
+      "sha256": "d5f247d95d3d39d3b7fa53bad67951576f07895058e5c6fe3a9f248f7c741447",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 50.79999923706055
+    },
+    {
+      "requestedTime": 54,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/54.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 54, ID: scrubber\n\t\t\t\t\t18 text 0:54 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 54, ID: scrubber",
+      "sha256": "5232c4711a64d0574dd95818e82df583af20aa67cb5d5ffbff62e8fd154b609a",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 54.0
+    },
+    {
+      "requestedTime": 56.45,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/56.450-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 56.45000076293945, Details: 56.45, ID: scrubber\n\t\t\t\t\t18 text 0:56 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 56.45000076293945, Details: 56.45, ID: scrubber",
+      "sha256": "e89bdaf2050517a791ca47e5cabf7ae9b8f3ade62b585ee94a80e0d24dcc3385",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 56.45000076293945
+    },
+    {
+      "requestedTime": 58,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/58.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 58, ID: scrubber\n\t\t\t\t\t18 text 0:58 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 58, ID: scrubber",
+      "sha256": "f44202ba9e43ef7bf5177875a9ae6637d39d0403a3581a43023488331a6a6313",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 58.0
+    },
+    {
+      "requestedTime": 61.45,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/61.450-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 61.45000076293945, Details: 61.45, ID: scrubber\n\t\t\t\t\t18 text 1:01 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 61.45000076293945, Details: 61.45, ID: scrubber",
+      "sha256": "d43830ca9a47695f248cdac673105303fec9422b5b84287a61854df737949351",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 61.45000076293945
+    },
+    {
+      "requestedTime": 64,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/64.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 64, ID: scrubber\n\t\t\t\t\t18 text 1:04 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 64, ID: scrubber",
+      "sha256": "0a1b27380a7c849adf57c0f8bc3b88d60510962f7edafb34fddb1cbde9e0c45c",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 64.0
+    },
+    {
+      "requestedTime": 70,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/70.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 70, ID: scrubber\n\t\t\t\t\t18 text 1:10 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 70, ID: scrubber",
+      "sha256": "a429388d6a05c3b3ab1a666adae3c0b4a629f9df3adb33859ce180d4a87503dd",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 70.0
+    },
+    {
+      "requestedTime": 76,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/76.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal\".\n1 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal\n\t2 container When the combined comparison reverses animation player\n\t\t3 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text When the combined comparison reverses\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 76, ID: scrubber\n\t\t\t\t\t18 text 1:16 / 1:16\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 76, ID: scrubber",
+      "sha256": "ea9436c6b947726d2427e244ca3175efd90ddea5620c3f92195d4be7142f2552",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 76.0
+    },
+    {
+      "requestedTime": 76,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/aggregation-reversal/scene-3db45226a014/76.000-1530x1039.jpg",
+      "ax": "Browser tab: 4, Title: \"When the combined comparison reverses \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=aggregation-reversal&t=76\".\n0 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&t=76\n\t1 container When the combined comparison reverses animation player\n\t\t2 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&t=76&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: When the combined comparison reverses, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text When the combined comparison reverses\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/scene-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, integer) Description: Animation progress, Value: 76, ID: scrubber\n\t\t\t\t\t17 text 1:16 / 1:16\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 0 AXWebArea When the combined comparison reverses \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=aggregation-reversal&t=76",
+      "sha256": "796adc464c8771cba5ad23005fb3b86eafa5f3a90bf94a64ef0f702ff807501e",
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 76.0
+    }
+  ]
+}

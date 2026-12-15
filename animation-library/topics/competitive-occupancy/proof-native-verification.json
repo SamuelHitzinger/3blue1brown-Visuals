@@ -1,0 +1,52 @@
+{
+  "topic": "competitive-occupancy",
+  "candidate": "proof",
+  "sourceSha256": "bc2497f842ad4b82aaaec06094eca81606066ab8008e6f5760a85e1e8509a285",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\competitive-occupancy\\candidates\\proof-bc2497f842ad.js",
+  "skillVersion": "v2",
+  "skillHashes": {
+    "ani1": "5ad3ac94e72239b767bd887bccc8d36576aa0ca4a0af365c93cac3c7e0f3a7a2",
+    "orch1": "d987d5d985034023f18bfffa4c8ba3b917f8798f941057975c756ff3450c5cfb"
+  },
+  "nativeDuration": 8,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 13,
+      "stateSha256": "c0d97bca1c051b98c0714a8d0bb75d7354d9e93b0d739cb422e97020af278c1f"
+    },
+    {
+      "time": 0.25,
+      "objects": 13,
+      "stateSha256": "c0d97bca1c051b98c0714a8d0bb75d7354d9e93b0d739cb422e97020af278c1f"
+    },
+    {
+      "time": 2,
+      "objects": 13,
+      "stateSha256": "22fb0a69221e6c8903da3e606425912fa40759856cb1e7a11f31fbdc5af2d884"
+    },
+    {
+      "time": 4,
+      "objects": 13,
+      "stateSha256": "016c50b985fcdfef7fc5194fa7d6d1df416359fb036475d81f3ce91cfc3b915c"
+    },
+    {
+      "time": 6,
+      "objects": 13,
+      "stateSha256": "5f5d729e272e5b43dff2d899c4f65a72fbcf33003d7813c555c2ef02f7ed0231"
+    },
+    {
+      "time": 8,
+      "objects": 13,
+      "stateSha256": "08458d4a895f70b52afe948fa2f0960d398481c051426ac320cac47191df9c7c"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "version": "v5",
+  "status": "released for batch6 prospective generation",
+  "afterCompletedLessons": 15,
+  "acceptedSeconds": 1088.7,
+  "batchCompletedLessons": 3,
+  "batchAcceptedSeconds": 224,
+  "evidence": [
+    "../../reviews/batch-05-full-gates.json",
+    "../../reviews/batch-05-proof-gates.json",
+    "../../reviews/batch-05-checkpoint-preparation.json",
+    "../../reviews/batch-05-parent-integrity.json",
+    "../../batches/batch-05-production.json"
+  ],
+  "evaluation": {
+    "reasoningAndStyle": "All three complete lessons preserve manipulations that earn conclusions: tiled area shear/scale/orientation, tagged functional reflection plus overlap-to-output transfer, per-particle rate sums with changing populations. No new generic chart/card composition found at reviewed states.",
+    "failureCoverage": "V4 combined-expression and obsolete-guide guidance remain relevant: author inspection caught underspecified integral domain and ended-role rail contact. These are detection outcomes, not proof of improved first drafts.",
+    "newGap": "Inter-object glyph/geometry checks missed two overlapping internal LaTeX layers and duplicated unchanged result. Author and parent independently found original determinant full defect.",
+    "productionCue": "Later convolution and equilibrium full authors were cued about internal text layers before preflight. Their clean initial published versions are not unaided discovery evidence."
+  },
+  "changes": [
+    {
+      "id": "internal-formula-layers",
+      "prediction": "Authors and reviewers inspect interior old/new glyph layers within one formula object, preserve common operators/results and choose actual operand correspondence or non-overlapping replacement.",
+      "regressionRisk": "Avoid banning meaningful glyph morphs or interpreting every short transitional empty operand as a settled incomplete equation."
+    }
+  ],
+  "baseline": "Observed v4 production failure inspected before edits, preserved at determinant-full-v4-r0-revise.json and source-bound67.5 raster. Observational baseline, not randomized no-guidance study.",
+  "preserved": "Downloaded originals SHA-verified unchanged; prior versions, rejected candidates, author receipts and accepted native sources retained.0 collection MP4s.",
+  "validation": {
+    "syntax": "Both working skill directories pass quick_validate.py.",
+    "localLinks": "All5 relative markdown links resolve.",
+    "collectionIntegrity": "Parent rehashed all15 accepted native scenes;1088.7s; three full gates;0 MP4s.",
+    "recognitionExercise": "Fresh fork-none reader actually viewed3 baseline and6 exercise images, caught internal formula overlap and duplicated unchanged result, recognized clean sequential operand replacement, and retained legitimate intermediate reflection. Complete response read by parent. No desired verdict supplied; no prior reviews read. One recognition sample, not repeated controlled generation experiment. See ../../reviews/v5-regression-response.json.",
+    "newSubjectForwardTest": "Release batch6 angular-momentum-radius, aggregation-reversal, translation-frame under exact hashes.json identities. Every proof and full lesson still requires author inspection and independent native review."
+  },
+  "claimLimit": "No controlled generation improvement, causal skill effect, reduced defect rate or every-frame perceptual quality established.",
+  "captureMetadata": "Read-only audit found227 JPEG images under legacy .png filenames. No pixels/hashes changed. Future browser capture files use.jpg; no animation-skill rule added for this environment-specific detail."
+}

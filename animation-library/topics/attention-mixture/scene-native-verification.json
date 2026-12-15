@@ -1,0 +1,52 @@
+{
+  "topic": "attention-mixture",
+  "candidate": "scene",
+  "sourceSha256": "d87dc41e4ad5bef341b6531e6092cdad4257e5a7780475d4d77324ff6586459c",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\attention-mixture\\candidates\\scene-d87dc41e4ad5.js",
+  "skillVersion": "v3",
+  "skillHashes": {
+    "ani1": "e9e3170b707b5d38cc2bafe65af0ba0ba2449b34e7e5c700a17410bed198fd88",
+    "orch1": "71f27a4d2e738e39ee7e83c0509b7d6c482998135135f64610cd6359df6c02dd"
+  },
+  "nativeDuration": 74.99999999999966,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 0,
+      "stateSha256": "2a97559e51ef74564fcce3ebc79e16d8060d2d43a8a4190237de466729186be2"
+    },
+    {
+      "time": 0.25,
+      "objects": 55,
+      "stateSha256": "45b327602203941637dea2362edd2802bfcab3c8290dd208ce68a76cc74f1574"
+    },
+    {
+      "time": 18.749999999999915,
+      "objects": 60,
+      "stateSha256": "db4f23690710a2425b930019f491e70f30669e250f3f986cb64006730c331e9f"
+    },
+    {
+      "time": 37.49999999999983,
+      "objects": 95,
+      "stateSha256": "dc18fab22de5a6efef3e0432c4fa41ab76243d8e07f7ffbfcbd89d097cde7005"
+    },
+    {
+      "time": 56.249999999999744,
+      "objects": 93,
+      "stateSha256": "c872da61a15ddf129010773f368c3e79ba50765ff4ce99439f47417c492b0a85"
+    },
+    {
+      "time": 74.99999999999966,
+      "objects": 98,
+      "stateSha256": "3929a27eedc081529c1a1e9b75eb9434c46995cfc1d031a4a9e516be4819f2df"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

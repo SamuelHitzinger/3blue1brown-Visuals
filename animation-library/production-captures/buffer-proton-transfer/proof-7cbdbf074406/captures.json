@@ -1,0 +1,197 @@
+{
+  "sourceSha256": "7cbdbf074406136ff02a88593b5e7618f0e9d72198b07ff244fdb33d523d2eb5",
+  "captures": [
+    {
+      "requestedTime": 0,
+      "image": "canonical-0.jpg",
+      "ax": "canonical-0.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "5e5b0a6745b6e73f944356992f148d72f019e3530c7fd58ddd267505e866b54d",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 0.0
+    },
+    {
+      "requestedTime": 1,
+      "image": "canonical-1.jpg",
+      "ax": "canonical-1.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "a7b43cc3a428ddf59351e940953c4c6af968869c5e6ba934163ea390a242433f",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 1.0
+    },
+    {
+      "requestedTime": 1.95,
+      "image": "canonical-1.95.jpg",
+      "ax": "canonical-1.95.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "bac22f67bcc9729adaf2c5b71b49ce6010001684d992f4e080b551fb40c5508a",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 1.9500000476837158
+    },
+    {
+      "requestedTime": 2.7,
+      "image": "canonical-2.7.jpg",
+      "ax": "canonical-2.7.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "79c7fae96f9ae03681b859ce6a2032bd6810a160eecdb34cd38aafef4e15ad15",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 2.700000047683716
+    },
+    {
+      "requestedTime": 3.3,
+      "image": "canonical-3.3.jpg",
+      "ax": "canonical-3.3.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "2f97c1fd27c86ab0193172e18f17e9230d7ac84306c138d0b5587e384029b454",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 3.299999952316284
+    },
+    {
+      "requestedTime": 4,
+      "image": "canonical-4.jpg",
+      "ax": "canonical-4.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "dcefd0efd5f2806f9bba4980ca989bd8a14143ea6f86ad0d80500fcfd0517d91",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 4.0
+    },
+    {
+      "requestedTime": 4.5,
+      "image": "canonical-4.5.jpg",
+      "ax": "canonical-4.5.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "4c2ffd36852b79ace17b1cf8ab5a341135ea981d651b444c08996068a4183315",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 4.5
+    },
+    {
+      "requestedTime": 4.6,
+      "image": "canonical-4.6.jpg",
+      "ax": "canonical-4.6.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "444a374e2f57639cfa2631c1e7949b8bc8b9f4954b228d23273238af7c8501d7",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 4.599999904632568
+    },
+    {
+      "requestedTime": 5.8,
+      "image": "canonical-5.8.jpg",
+      "ax": "canonical-5.8.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "5bc3d9ce3eb89c58131f785649da66cacc81b2044daffd858e60657de67b7cec",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 5.800000190734863
+    },
+    {
+      "requestedTime": 7.8,
+      "image": "canonical-7.8.jpg",
+      "ax": "canonical-7.8.txt",
+      "viewport": [
+        1280,
+        720
+      ],
+      "sha256": "6b1e46c948ab0a8d48f123f13c109f81732bbae68ce46b02c14c3f14623d9057",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 7.800000190734863
+    },
+    {
+      "requestedTime": 3.3,
+      "image": "tall-3.3.jpg",
+      "ax": "tall-3.3.txt",
+      "viewport": [
+        1530,
+        1039
+      ],
+      "sha256": "7e20d10b79a52894d317a809cd32ae8e4b358b0808bbb23f8fe9a8ef6e98e228",
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 3.299999952316284
+    },
+    {
+      "requestedTime": 7.8,
+      "image": "tall-7.8.jpg",
+      "ax": "tall-7.8.txt",
+      "viewport": [
+        1530,
+        1039
+      ],
+      "sha256": "d3d9d092637a0824ea5e0229185c5a74b6d707ab3a2668385c979c603368f021",
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 7.800000190734863
+    }
+  ]
+}

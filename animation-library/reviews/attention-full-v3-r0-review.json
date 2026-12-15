@@ -1,0 +1,22 @@
+{
+  "topic": "attention-mixture",
+  "candidate": "scene",
+  "sha256": "d87dc41e4ad5bef341b6531e6092cdad4257e5a7780475d4d77324ff6586459c",
+  "duration": 75,
+  "skillVersion": "v3",
+  "reviewer": "/root",
+  "status": "independent full review ready; current author receipt pending",
+  "verdicts": {"reasoning":"ready","visual_readability":"ready","reference_style":"ready","technical_delivery":"ready"},
+  "parentCorrectiveCycles": 0,
+  "method": "Read complete frozen source, native verifier implementation/report and full-plan. Matched native player immutable link and candidate hash. Assisted21-image author capture in separate tab6; independent tab4 live review and seeks. Reopened approved-components baseline image for direct still comparison.",
+  "playbackSampleTimes": [0.885,18.01,35.956,62.035,69.971,64.744,6.195,11.799],
+  "pauseObservedTimes": [74.492,17.122],
+  "independentSeekTimes": [74.999,0.7,64.5,38.5,6,8.5,20.3],
+  "additionalCanonicalImagesViewed": [7,33.5,44.5,56.5],
+  "reasoning": "Concrete2D query/key example establishes query norm times signed projection for first dot product and perpendicular zero projections for other keys. Same sqrt2 scale applies to all raw scores. Positive exponent lengths concatenate to an actual common total, then each ratio yields normalized weight. Original values persist while weighted copies shrink and assemble head-to-tail; white output joins actual sum endpoints. Fixed-norm query turn updates dot products, exponentials, common total, weights and value mixture together. No cosine-only or learned-importance claim. Scope is a single illustrative attention mixture, not full Transformer architecture.",
+  "style": "Geometry and actual calculation own shared world. Reference component-construction method transfers through persistent identity colors, copied/scaled vectors, local coefficients and an output earned by geometric addition. Score columns record actual operations and compact coherently with their query geometry; they are not chapter cards or a fixed title/chart/footer template. Shared exponential total and lower value construction remain as evidence. Separate named query/key and value spaces are required by topic; original-value labels occasionally distant but referents remain distinct by position and identity.",
+  "readability": "Observed projection measure/factors, perpendicular markers, score arrows, sum bars, normalization ratios, reframe and weighted assembly remain legible. Current closest20.3 raw-score/division sample has no overlap; full-opacity later division frame also clear. Canonical and settled tall stages fit labels and player controls together. During intentional fades intermediate text is dim; held states are readable. Moving weighted coefficients retain separate local positions with no competing leader route.",
+  "technical": "2791 native samples inspect dot products, shared normalization, positive weights/sum, actual bar lengths/incidence, fixed value geometry, weighted-vector directions/lengths, chain endpoints and output endpoint. Query rotation interpolation tolerances are explicit: norm3e-5, exponent3e-5, weight2e-5. Parent closed-form model independently matches native anchors63/66/69/75 within1e-6, including output geometry; this numeric evidence remains separate from visual review. Play, explicit pause, backward/forward seek and settled endpoint observed.21 PNG dimensions and source hash verified.",
+  "evidence": ["attention-full-v3-r0-end.png","attention-full-d87d-oracle-comparison.json","attention-full-independent-oracle.json","../production-captures/attention-mixture/scene-d87dc41e4ad5/capture-manifest.json"],
+  "limits": "Sampled native playback screenshots and seeks, not uninterrupted every-frame perceptual coverage. Browser fullscreen API unverified. Final capture74.999 is within settled hold before native duration74.99999999999966. Full acceptance awaits current author receipt; proof gate is not inherited as full acceptance."
+}

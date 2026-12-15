@@ -1,0 +1,51 @@
+{
+  "topic": "motional-emf-strip",
+  "candidate": "proof",
+  "source": "proof.js",
+  "sourceSha256": "8e8631e5e78e494545b689a4ff1353f488360bce77cdcae659cb125ba89d6b83",
+  "source_sha256": "8e8631e5e78e494545b689a4ff1353f488360bce77cdcae659cb125ba89d6b83",
+  "skillVersion": "v6",
+  "duration": 7.799999999999992,
+  "status": "awaiting live review",
+  "setup": [
+    0.8
+  ],
+  "hardestInterior": [
+    1.7,
+    2.2,
+    2.7,
+    3.4,
+    4.1,
+    5.5
+  ],
+  "result": [
+    7.8
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "closestGlyphApproach": {
+    "gap": 14.887640297911561,
+    "time": 3.2,
+    "labels": [
+      "current-legend",
+      "displacement"
+    ]
+  },
+  "closestStrokeApproach": {
+    "gap": 11.71875,
+    "time": 3.2,
+    "label": "interval-first",
+    "stroke": "rail-bottom"
+  },
+  "request": "Capture native setup, rod moving across equal-time midpoint, area operand transfer, rate result and tall host with controls. Author will personally inspect every supplied image; independent four-gate review must follow.",
+  "url": "http://127.0.0.1:5175/?topic=motional-emf-strip&mode=proof",
+  "independentReviewer": "/root"
+}

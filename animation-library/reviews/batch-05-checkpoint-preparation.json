@@ -1,0 +1,33 @@
+{
+  "status": "complete; three full lessons accepted and v5 released",
+  "skillVersionEvaluated": "v4",
+  "previousGoalTurn": "Progress: methanol live demo reload, play, pause and seeker produced fresh runtime evidence; active collection objective unchanged.",
+  "baselineFailures": [
+    {
+      "topic": "determinant-area",
+      "phase": "full",
+      "evidence": "determinant-full-v4-r0-revise.json",
+      "failure": "Internal unmatched old/new RHS layers overlap within one latex element despite native inter-element bounds passing. Unchanged1.50 appears twice.",
+      "discovery": "Convergent independent author and parent findings; no wall-clock priority claim; author-triggered repair and parent stable-anchor refinement."
+    },
+    {
+      "topic": "convolution-overlap",
+      "phase": "proof",
+      "evidence": "convolution-proof-v4-r1-accepted.json",
+      "failure": "Definite convolution domain omitted. Existing combined-expression guidance applies; no new redundant rule needed.",
+      "discovery": "Convergent independent findings before sharing."
+    },
+    {
+      "topic": "dynamic-equilibrium",
+      "phase": "proof",
+      "evidence": "equilibrium-proof-v4-r1-accepted.json",
+      "failure": "Old comparison rail touches pulsing participant. Existing obsolete-guide instruction applies; no new redundant rule needed.",
+      "discovery": "Author found; parent confirmed after cue."
+    }
+  ],
+  "proposedNarrowChange": "When formula morphs, inspect internal old/new glyph layers at interior times; preserve common operators and results, then map changed operands or use non-overlapping replacement when no correspondence exists. Keep meaningful glyph morphs legal.",
+  "regressionControl": "Sequential operand replacement may have an explicitly transitional blank slot; complete settled relation remains required. Do not demand all formula changes fade or ban meaningful morphs.",
+  "evidenceLimit": "Observed production failures support a narrow review recipe. Detection and repair do not prove better initial generation. Convolution/chemical full preventive handling was production-cued; no randomized causal efficacy or reduced defect-rate claim.",
+  "nextTest": "Fresh reader applies candidate skill to original and repaired formula captures, plus meaningful geometric construction control. Subsequent unrelated batch6 generation remains prospective test.",
+  "result": "../skill-history/v5/checkpoint.json"
+}

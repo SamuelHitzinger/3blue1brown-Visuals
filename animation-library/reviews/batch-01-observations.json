@@ -1,0 +1,25 @@
+{
+  "status": "Three full lessons accepted after targeted repairs; copied skills revised to v1",
+  "evaluatedSkillVersion": "v0",
+  "nextSkillVersion": "v1",
+  "attributionLimit": "Authors also received detailed causal topic briefs, runtime guidance, and targeted review corrections. Accepted outputs do not isolate skill effectiveness. New-subject results are forward observations, not a controlled causal comparison.",
+  "observations": [
+    {"id": "motion-bounds", "evidence": ["basis-proof-v0-r2-motion.png", "membrane-full-v0-r1-overlap.png"], "finding": "Clear endpoints did not prevent labels crossing moving arrows or stationary pore outlines during motion.", "classification": "Author layout error; recurring instruction gap in occupied-bound and motion-envelope checks", "candidateGuidance": "Plan text bounds and swept trajectories; inspect interior motion at closest approaches, not endpoints alone."},
+    {"id": "label-ownership", "evidence": ["gradient-proof-v0-r1-end.png", "membrane-proof-v0-r1-end.png"], "finding": "Values, change lengths, and residual labels collided; fixed leader no longer reached moving particle.", "classification": "Recurring annotation anchoring and space allocation gap", "candidateGuidance": "Give values and deltas separate local lanes where needed; derive leader endpoint from current referent state."},
+    {"id": "delivery-surface", "evidence": ["gradient-full-v0-r1-controls.png", "membrane-proof-v0-r1-end.png"], "finding": "Scene-only layouts overlapped native player transport; silent live delivery required overrides of original encoded-video/audio workflow.", "classification": "Delivery-mode instruction gap, not a renderer defect", "candidateGuidance": "Declare delivery/audio modes early; inspect actual player chrome and reserve its occupied region."},
+    {"id": "reproducibility", "evidence": ["../catalogue.json", "batch-01-full-gates.json"], "finding": "Author edits could replace editable source while review was underway. Immutable candidate snapshots now isolate review from work in progress.", "classification": "Orchestration publication workflow gap", "candidateGuidance": "Pin exact source revision for runtime review and invalidate prior verdicts on changed sources."}
+  ],
+  "preserve": [
+    "Object-owned topic world: coordinate plane for linear algebra; connected scalar lengths and area for neural gradient; membrane cross-section for biology.",
+    "Copying or transforming meaningful components before naming relation.",
+    "Stable object IDs, restrained semantic colors, local mathematical typography.",
+    "Separate actual scientific model from illustrative path; no unsupported claim that scripted sample proves average rate.",
+    "Independent rendered inspection; technical checks never substitute for perceptual review."
+  ],
+  "doNotInfer": [
+    "Palette alone guarantees reference style.",
+    "Every lesson needs a grid, three rulers, or a membrane.",
+    "Three repaired lessons prove revised skills improve unseen tasks.",
+    "Sparse playback screenshots establish every-frame or continuous motion quality."
+  ]
+}

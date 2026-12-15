@@ -1,0 +1,65 @@
+{
+  "source": "proof.js",
+  "source_sha256": "e643ff363d99cc228dfd7da11d32b45b2c2473a2722d203035ab2b06f3142be2",
+  "duration": 8,
+  "status": "awaiting live review",
+  "setup": [
+    0.8
+  ],
+  "hardestInterior": [
+    2,
+    2.7,
+    3.3,
+    4.35,
+    5.05
+  ],
+  "result": [
+    6.5,
+    8
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "witnesses": "proof-executed-witnesses.json",
+  "subjectVerification": "proof-subject-verification.json",
+  "closestApproaches": {
+    "minUnitGap": {
+      "distance": 0.019999999999998685,
+      "time": 1.7,
+      "objects": [
+        "unit-B-hard-0",
+        "unit-B-hard-1"
+      ]
+    },
+    "minLabelUnit": {
+      "distance": 0.24213099999999987,
+      "time": 3.85,
+      "objects": [
+        "A-population",
+        "unit-A-hard-20"
+      ]
+    },
+    "minLabelLabel": {
+      "distance": 0.19240000000000002,
+      "time": 0.025,
+      "objects": [
+        "B-easy-fraction",
+        "B-hard-fraction"
+      ]
+    }
+  },
+  "request": "Capture source-bound native browser JPEG images with controls visible. Preserve exact bytes and provide receipt. No author CUA available; author will view every supplied image before independent gate.",
+  "topic": "aggregation-reversal",
+  "candidate": "proof",
+  "skillVersion": "v5",
+  "sourceSha256": "e643ff363d99cc228dfd7da11d32b45b2c2473a2722d203035ab2b06f3142be2",
+  "url": "http://127.0.0.1:5175/?topic=aggregation-reversal&mode=proof",
+  "independentReviewer": "/root"
+}

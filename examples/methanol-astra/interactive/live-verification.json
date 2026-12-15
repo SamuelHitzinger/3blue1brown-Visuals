@@ -1,0 +1,1197 @@
+{
+  "status": "pass",
+  "source": "live-combustion.js",
+  "sha256": "147629f4caefd966640520b365d7608683bd97234142823ca321175b24a67d9c",
+  "duration": 120,
+  "compiledControlStates": 6,
+  "evaluatedFrames": 174,
+  "results": [
+    {
+      "fuel": "methanol",
+      "labels": true,
+      "criticalTimes": [
+        0,
+        5,
+        6,
+        9,
+        15,
+        18,
+        19,
+        22,
+        26,
+        37,
+        48,
+        49,
+        51.5,
+        54,
+        58,
+        62,
+        66,
+        70,
+        73,
+        76,
+        76.5,
+        77,
+        85,
+        94,
+        95,
+        98,
+        101,
+        104,
+        120
+      ],
+      "measures": [
+        {
+          "time": 0,
+          "atoms": 6,
+          "bondRods": 5,
+          "components": [
+            6
+          ]
+        },
+        {
+          "time": 26,
+          "atoms": 18,
+          "bondRods": 16,
+          "components": [
+            6,
+            6,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "time": 48,
+          "atoms": 18,
+          "bondRods": 16,
+          "components": [
+            6,
+            6,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "time": 76,
+          "atoms": 18,
+          "bondRods": 16,
+          "components": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 85,
+          "atoms": 18,
+          "bondRods": 16,
+          "components": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 98,
+          "atoms": 18,
+          "bondRods": 16,
+          "components": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 120,
+          "atoms": 18,
+          "bondRods": 16,
+          "components": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "minimumSeparationRatio": 1.1903861778094,
+      "narrowAnnotationBounds": {
+        "formula-fuel": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 22.361538461538462,
+          "left": 21.046153846153857,
+          "right": 96.06017076923077,
+          "top": 13.285253076923077,
+          "bottom": 32.75217983076923
+        },
+        "guide-fuel": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 13.153846153846153,
+          "left": 21.046153846153846,
+          "right": 263.4715384615385,
+          "top": 43.33534615384615,
+          "bottom": 55.3185
+        },
+        "formula-reactants": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 19.73076923076923,
+          "left": 21.046153846153846,
+          "right": 160.5711638076923,
+          "top": 14.430426923076922,
+          "bottom": 31.607127
+        },
+        "guide-inventory": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153864,
+          "right": 326.1022615384615,
+          "top": 43.634925,
+          "bottom": 55.01892115384615
+        },
+        "guide-schematic": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153846,
+          "right": 319.82919230769227,
+          "top": 43.634925,
+          "bottom": 55.01892115384615
+        },
+        "formula-products": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 19.73076923076923,
+          "left": 21.046153846153846,
+          "right": 146.3681076923077,
+          "top": 14.584326923076924,
+          "bottom": 31.454134615384618
+        },
+        "guide-products": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153846,
+          "right": 301.47984,
+          "top": 43.48872,
+          "bottom": 55.16512615384615
+        },
+        "formula-balanced": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 17.757692307692306,
+          "left": 21.04615384615383,
+          "right": 300.77775346153845,
+          "top": 15.289307307692308,
+          "bottom": 30.748337376923075
+        },
+        "guide-energy": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 11.838461538461539,
+          "left": 21.046153846153864,
+          "right": 339.2403230769231,
+          "top": 43.934503846153845,
+          "bottom": 54.71934230769231
+        }
+      }
+    },
+    {
+      "fuel": "methanol",
+      "labels": false,
+      "criticalTimes": [
+        0,
+        5,
+        6,
+        9,
+        15,
+        18,
+        19,
+        22,
+        26,
+        37,
+        48,
+        49,
+        51.5,
+        54,
+        58,
+        62,
+        66,
+        70,
+        73,
+        76,
+        76.5,
+        77,
+        85,
+        94,
+        95,
+        98,
+        101,
+        104,
+        120
+      ],
+      "measures": [
+        {
+          "time": 0,
+          "atoms": 6,
+          "bondRods": 5,
+          "components": [
+            6
+          ]
+        },
+        {
+          "time": 26,
+          "atoms": 18,
+          "bondRods": 16,
+          "components": [
+            6,
+            6,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "time": 48,
+          "atoms": 18,
+          "bondRods": 16,
+          "components": [
+            6,
+            6,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "time": 76,
+          "atoms": 18,
+          "bondRods": 16,
+          "components": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 85,
+          "atoms": 18,
+          "bondRods": 16,
+          "components": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 98,
+          "atoms": 18,
+          "bondRods": 16,
+          "components": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 120,
+          "atoms": 18,
+          "bondRods": 16,
+          "components": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "minimumSeparationRatio": 1.1903861778094,
+      "narrowAnnotationBounds": {
+        "formula-fuel": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 22.361538461538462,
+          "left": 21.046153846153857,
+          "right": 96.06017076923077,
+          "top": 13.285253076923077,
+          "bottom": 32.75217983076923
+        },
+        "guide-fuel": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 13.153846153846153,
+          "left": 21.046153846153846,
+          "right": 263.4715384615385,
+          "top": 43.33534615384615,
+          "bottom": 55.3185
+        },
+        "formula-reactants": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 19.73076923076923,
+          "left": 21.046153846153846,
+          "right": 160.5711638076923,
+          "top": 14.430426923076922,
+          "bottom": 31.607127
+        },
+        "guide-inventory": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153864,
+          "right": 326.1022615384615,
+          "top": 43.634925,
+          "bottom": 55.01892115384615
+        },
+        "guide-schematic": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153846,
+          "right": 319.82919230769227,
+          "top": 43.634925,
+          "bottom": 55.01892115384615
+        },
+        "formula-products": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 19.73076923076923,
+          "left": 21.046153846153846,
+          "right": 146.3681076923077,
+          "top": 14.584326923076924,
+          "bottom": 31.454134615384618
+        },
+        "guide-products": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153846,
+          "right": 301.47984,
+          "top": 43.48872,
+          "bottom": 55.16512615384615
+        },
+        "formula-balanced": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 17.757692307692306,
+          "left": 21.04615384615383,
+          "right": 300.77775346153845,
+          "top": 15.289307307692308,
+          "bottom": 30.748337376923075
+        },
+        "guide-energy": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 11.838461538461539,
+          "left": 21.046153846153864,
+          "right": 339.2403230769231,
+          "top": 43.934503846153845,
+          "bottom": 54.71934230769231
+        }
+      }
+    },
+    {
+      "fuel": "ethanol",
+      "labels": true,
+      "criticalTimes": [
+        0,
+        5,
+        6,
+        9,
+        15,
+        18,
+        19,
+        22,
+        26,
+        37,
+        48,
+        49,
+        51.5,
+        54,
+        58,
+        62,
+        66,
+        70,
+        73,
+        76,
+        76.5,
+        77,
+        85,
+        94,
+        95,
+        98,
+        101,
+        104,
+        120
+      ],
+      "measures": [
+        {
+          "time": 0,
+          "atoms": 9,
+          "bondRods": 8,
+          "components": [
+            9
+          ]
+        },
+        {
+          "time": 26,
+          "atoms": 15,
+          "bondRods": 14,
+          "components": [
+            9,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "time": 48,
+          "atoms": 15,
+          "bondRods": 14,
+          "components": [
+            9,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "time": 76,
+          "atoms": 15,
+          "bondRods": 14,
+          "components": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 85,
+          "atoms": 15,
+          "bondRods": 14,
+          "components": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 98,
+          "atoms": 15,
+          "bondRods": 14,
+          "components": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 120,
+          "atoms": 15,
+          "bondRods": 14,
+          "components": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "minimumSeparationRatio": 1.3809523809523807,
+      "narrowAnnotationBounds": {
+        "formula-fuel": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 22.361538461538462,
+          "left": 21.046153846153846,
+          "right": 105.8209823076923,
+          "top": 13.285253076923077,
+          "bottom": 32.75217983076923
+        },
+        "guide-fuel": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 13.153846153846153,
+          "left": 21.046153846153846,
+          "right": 263.4715384615385,
+          "top": 43.33534615384615,
+          "bottom": 55.3185
+        },
+        "formula-reactants": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 19.73076923076923,
+          "left": 21.046153846153835,
+          "right": 155.90680996153844,
+          "top": 14.430426923076922,
+          "bottom": 31.607127
+        },
+        "guide-inventory": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153864,
+          "right": 326.1022615384615,
+          "top": 43.634925,
+          "bottom": 55.01892115384615
+        },
+        "guide-schematic": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153846,
+          "right": 319.82919230769227,
+          "top": 43.634925,
+          "bottom": 55.01892115384615
+        },
+        "formula-products": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 19.73076923076923,
+          "left": 21.046153846153846,
+          "right": 146.3681076923077,
+          "top": 14.584326923076924,
+          "bottom": 31.454134615384618
+        },
+        "guide-products": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153846,
+          "right": 301.47984,
+          "top": 43.48872,
+          "bottom": 55.16512615384615
+        },
+        "formula-balanced": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 17.757692307692306,
+          "left": 21.046153846153846,
+          "right": 296.579835,
+          "top": 15.289307307692308,
+          "bottom": 30.748337376923075
+        },
+        "guide-energy": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 11.838461538461539,
+          "left": 21.046153846153864,
+          "right": 339.2403230769231,
+          "top": 43.934503846153845,
+          "bottom": 54.71934230769231
+        }
+      }
+    },
+    {
+      "fuel": "ethanol",
+      "labels": false,
+      "criticalTimes": [
+        0,
+        5,
+        6,
+        9,
+        15,
+        18,
+        19,
+        22,
+        26,
+        37,
+        48,
+        49,
+        51.5,
+        54,
+        58,
+        62,
+        66,
+        70,
+        73,
+        76,
+        76.5,
+        77,
+        85,
+        94,
+        95,
+        98,
+        101,
+        104,
+        120
+      ],
+      "measures": [
+        {
+          "time": 0,
+          "atoms": 9,
+          "bondRods": 8,
+          "components": [
+            9
+          ]
+        },
+        {
+          "time": 26,
+          "atoms": 15,
+          "bondRods": 14,
+          "components": [
+            9,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "time": 48,
+          "atoms": 15,
+          "bondRods": 14,
+          "components": [
+            9,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "time": 76,
+          "atoms": 15,
+          "bondRods": 14,
+          "components": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 85,
+          "atoms": 15,
+          "bondRods": 14,
+          "components": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 98,
+          "atoms": 15,
+          "bondRods": 14,
+          "components": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 120,
+          "atoms": 15,
+          "bondRods": 14,
+          "components": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "minimumSeparationRatio": 1.3809523809523807,
+      "narrowAnnotationBounds": {
+        "formula-fuel": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 22.361538461538462,
+          "left": 21.046153846153846,
+          "right": 105.8209823076923,
+          "top": 13.285253076923077,
+          "bottom": 32.75217983076923
+        },
+        "guide-fuel": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 13.153846153846153,
+          "left": 21.046153846153846,
+          "right": 263.4715384615385,
+          "top": 43.33534615384615,
+          "bottom": 55.3185
+        },
+        "formula-reactants": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 19.73076923076923,
+          "left": 21.046153846153835,
+          "right": 155.90680996153844,
+          "top": 14.430426923076922,
+          "bottom": 31.607127
+        },
+        "guide-inventory": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153864,
+          "right": 326.1022615384615,
+          "top": 43.634925,
+          "bottom": 55.01892115384615
+        },
+        "guide-schematic": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153846,
+          "right": 319.82919230769227,
+          "top": 43.634925,
+          "bottom": 55.01892115384615
+        },
+        "formula-products": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 19.73076923076923,
+          "left": 21.046153846153846,
+          "right": 146.3681076923077,
+          "top": 14.584326923076924,
+          "bottom": 31.454134615384618
+        },
+        "guide-products": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153846,
+          "right": 301.47984,
+          "top": 43.48872,
+          "bottom": 55.16512615384615
+        },
+        "formula-balanced": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 17.757692307692306,
+          "left": 21.046153846153846,
+          "right": 296.579835,
+          "top": 15.289307307692308,
+          "bottom": 30.748337376923075
+        },
+        "guide-energy": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 11.838461538461539,
+          "left": 21.046153846153864,
+          "right": 339.2403230769231,
+          "top": 43.934503846153845,
+          "bottom": 54.71934230769231
+        }
+      }
+    },
+    {
+      "fuel": "methane",
+      "labels": true,
+      "criticalTimes": [
+        0,
+        5,
+        6,
+        9,
+        15,
+        18,
+        19,
+        22,
+        26,
+        37,
+        48,
+        49,
+        51.5,
+        54,
+        58,
+        62,
+        66,
+        70,
+        73,
+        76,
+        76.5,
+        77,
+        85,
+        94,
+        95,
+        98,
+        101,
+        104,
+        120
+      ],
+      "measures": [
+        {
+          "time": 0,
+          "atoms": 5,
+          "bondRods": 4,
+          "components": [
+            5
+          ]
+        },
+        {
+          "time": 26,
+          "atoms": 9,
+          "bondRods": 8,
+          "components": [
+            5,
+            2,
+            2
+          ]
+        },
+        {
+          "time": 48,
+          "atoms": 9,
+          "bondRods": 8,
+          "components": [
+            5,
+            2,
+            2
+          ]
+        },
+        {
+          "time": 76,
+          "atoms": 9,
+          "bondRods": 8,
+          "components": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 85,
+          "atoms": 9,
+          "bondRods": 8,
+          "components": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 98,
+          "atoms": 9,
+          "bondRods": 8,
+          "components": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 120,
+          "atoms": 9,
+          "bondRods": 8,
+          "components": [
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "minimumSeparationRatio": 1.160550261705052,
+      "narrowAnnotationBounds": {
+        "formula-fuel": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 22.361538461538462,
+          "left": 21.046153846153846,
+          "right": 60.8943483,
+          "top": 13.459673076923076,
+          "bottom": 32.57878846153846
+        },
+        "guide-fuel": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 13.153846153846153,
+          "left": 21.04615384615383,
+          "right": 170.76323076923074,
+          "top": 44.69019230769231,
+          "bottom": 53.963653846153846
+        },
+        "formula-reactants": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 19.73076923076923,
+          "left": 21.046153846153835,
+          "right": 117.14374073076924,
+          "top": 14.584326923076924,
+          "bottom": 31.454134615384618
+        },
+        "guide-inventory": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153864,
+          "right": 326.1022615384615,
+          "top": 43.634925,
+          "bottom": 55.01892115384615
+        },
+        "guide-schematic": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153846,
+          "right": 319.82919230769227,
+          "top": 43.634925,
+          "bottom": 55.01892115384615
+        },
+        "formula-products": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 19.73076923076923,
+          "left": 21.046153846153846,
+          "right": 133.0893,
+          "top": 14.584326923076924,
+          "bottom": 31.454134615384618
+        },
+        "guide-products": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153846,
+          "right": 301.47984,
+          "top": 43.48872,
+          "bottom": 55.16512615384615
+        },
+        "formula-balanced": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 17.757692307692306,
+          "left": 21.046153846153846,
+          "right": 249.84869192307693,
+          "top": 15.427817307692306,
+          "bottom": 30.610644230769232
+        },
+        "guide-energy": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 11.838461538461539,
+          "left": 21.046153846153864,
+          "right": 339.2403230769231,
+          "top": 43.934503846153845,
+          "bottom": 54.71934230769231
+        }
+      }
+    },
+    {
+      "fuel": "methane",
+      "labels": false,
+      "criticalTimes": [
+        0,
+        5,
+        6,
+        9,
+        15,
+        18,
+        19,
+        22,
+        26,
+        37,
+        48,
+        49,
+        51.5,
+        54,
+        58,
+        62,
+        66,
+        70,
+        73,
+        76,
+        76.5,
+        77,
+        85,
+        94,
+        95,
+        98,
+        101,
+        104,
+        120
+      ],
+      "measures": [
+        {
+          "time": 0,
+          "atoms": 5,
+          "bondRods": 4,
+          "components": [
+            5
+          ]
+        },
+        {
+          "time": 26,
+          "atoms": 9,
+          "bondRods": 8,
+          "components": [
+            5,
+            2,
+            2
+          ]
+        },
+        {
+          "time": 48,
+          "atoms": 9,
+          "bondRods": 8,
+          "components": [
+            5,
+            2,
+            2
+          ]
+        },
+        {
+          "time": 76,
+          "atoms": 9,
+          "bondRods": 8,
+          "components": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 85,
+          "atoms": 9,
+          "bondRods": 8,
+          "components": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 98,
+          "atoms": 9,
+          "bondRods": 8,
+          "components": [
+            3,
+            3,
+            3
+          ]
+        },
+        {
+          "time": 120,
+          "atoms": 9,
+          "bondRods": 8,
+          "components": [
+            3,
+            3,
+            3
+          ]
+        }
+      ],
+      "minimumSeparationRatio": 1.160550261705052,
+      "narrowAnnotationBounds": {
+        "formula-fuel": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 22.361538461538462,
+          "left": 21.046153846153846,
+          "right": 60.8943483,
+          "top": 13.459673076923076,
+          "bottom": 32.57878846153846
+        },
+        "guide-fuel": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 13.153846153846153,
+          "left": 21.04615384615383,
+          "right": 170.76323076923074,
+          "top": 44.69019230769231,
+          "bottom": 53.963653846153846
+        },
+        "formula-reactants": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 19.73076923076923,
+          "left": 21.046153846153835,
+          "right": 117.14374073076924,
+          "top": 14.584326923076924,
+          "bottom": 31.454134615384618
+        },
+        "guide-inventory": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153864,
+          "right": 326.1022615384615,
+          "top": 43.634925,
+          "bottom": 55.01892115384615
+        },
+        "guide-schematic": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153846,
+          "right": 319.82919230769227,
+          "top": 43.634925,
+          "bottom": 55.01892115384615
+        },
+        "formula-products": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 19.73076923076923,
+          "left": 21.046153846153846,
+          "right": 133.0893,
+          "top": 14.584326923076924,
+          "bottom": 31.454134615384618
+        },
+        "guide-products": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 12.496153846153845,
+          "left": 21.046153846153846,
+          "right": 301.47984,
+          "top": 43.48872,
+          "bottom": 55.16512615384615
+        },
+        "formula-balanced": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 17.757692307692306,
+          "left": 21.046153846153846,
+          "right": 249.84869192307693,
+          "top": 15.427817307692306,
+          "bottom": 30.610644230769232
+        },
+        "guide-energy": {
+          "canvasWidth": 390,
+          "screenScale": 0.6576923076923077,
+          "effectiveEm": 11.838461538461539,
+          "left": 21.046153846153864,
+          "right": 339.2403230769231,
+          "top": 43.934503846153845,
+          "bottom": 54.71934230769231
+        }
+      }
+    }
+  ],
+  "scope": "Native compile/evaluation: independent stoichiometry, topology, surface contact, ideal angles, identity, controls, native desktop screen bounds and 390px host-transform containment. Narrow readability/control clearance, browser interaction and rendered visual inspection remain separate gates."
+}

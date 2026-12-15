@@ -1,0 +1,4663 @@
+{
+  "source_sha256": "8644f95649a3a7acb200f33effb2c6916116c3ff9135af8f0f8e5c7a901f723c",
+  "time": 8,
+  "frame": {
+    "elements": [
+      {
+        "id": "grid-x-0",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -640,
+              310
+            ],
+            [
+              -640,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-55",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -585,
+              310
+            ],
+            [
+              -585,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-110",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -530,
+              310
+            ],
+            [
+              -530,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-165",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -475,
+              310
+            ],
+            [
+              -475,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-220",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -420,
+              310
+            ],
+            [
+              -420,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-275",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -365,
+              310
+            ],
+            [
+              -365,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-330",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -310,
+              310
+            ],
+            [
+              -310,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-385",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -255,
+              310
+            ],
+            [
+              -255,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-440",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -200,
+              310
+            ],
+            [
+              -200,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-495",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -145,
+              310
+            ],
+            [
+              -145,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-550",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -90,
+              310
+            ],
+            [
+              -90,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-605",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -35,
+              310
+            ],
+            [
+              -35,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-660",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              20,
+              310
+            ],
+            [
+              20,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-715",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              75,
+              310
+            ],
+            [
+              75,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-770",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              130,
+              310
+            ],
+            [
+              130,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-825",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              185,
+              310
+            ],
+            [
+              185,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-880",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              240,
+              310
+            ],
+            [
+              240,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-935",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              295,
+              310
+            ],
+            [
+              295,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-990",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              350,
+              310
+            ],
+            [
+              350,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-1045",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              405,
+              310
+            ],
+            [
+              405,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-1100",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              460,
+              310
+            ],
+            [
+              460,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-1155",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              515,
+              310
+            ],
+            [
+              515,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-1210",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              570,
+              310
+            ],
+            [
+              570,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-x-1265",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              625,
+              310
+            ],
+            [
+              625,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-y-80",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -640,
+              280
+            ],
+            [
+              640,
+              280
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-y-135",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -640,
+              225
+            ],
+            [
+              640,
+              225
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-y-190",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -640,
+              170
+            ],
+            [
+              640,
+              170
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-y-245",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -640,
+              115
+            ],
+            [
+              640,
+              115
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-y-300",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -640,
+              60
+            ],
+            [
+              640,
+              60
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-y-355",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -640,
+              5
+            ],
+            [
+              640,
+              5
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-y-410",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -640,
+              -50
+            ],
+            [
+              640,
+              -50
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-y-465",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -640,
+              -105
+            ],
+            [
+              640,
+              -105
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-y-520",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -640,
+              -160
+            ],
+            [
+              640,
+              -160
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-y-575",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -640,
+              -215
+            ],
+            [
+              640,
+              -215
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "grid-y-630",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -640,
+              -270
+            ],
+            [
+              640,
+              -270
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.14,
+        "fill": "none",
+        "stroke": "#405875",
+        "strokeWidth": 0.6,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-tile-0-0",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              -520,
+              -160
+            ],
+            [
+              -465,
+              -160
+            ],
+            [
+              -465,
+              -105
+            ],
+            [
+              -520,
+              -105
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-tile-0-1",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              -465,
+              -160
+            ],
+            [
+              -410,
+              -160
+            ],
+            [
+              -410,
+              -105
+            ],
+            [
+              -465,
+              -105
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.065,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-tile-0-2",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              -410,
+              -160
+            ],
+            [
+              -355,
+              -160
+            ],
+            [
+              -355,
+              -105
+            ],
+            [
+              -410,
+              -105
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-tile-0-3",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              -355,
+              -160
+            ],
+            [
+              -300,
+              -160
+            ],
+            [
+              -300,
+              -105
+            ],
+            [
+              -355,
+              -105
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.065,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-tile-1-0",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              -520,
+              -105
+            ],
+            [
+              -465,
+              -105
+            ],
+            [
+              -465,
+              -50
+            ],
+            [
+              -520,
+              -50
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.065,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-tile-1-1",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              -465,
+              -105
+            ],
+            [
+              -410,
+              -105
+            ],
+            [
+              -410,
+              -50
+            ],
+            [
+              -465,
+              -50
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-tile-1-2",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              -410,
+              -105
+            ],
+            [
+              -355,
+              -105
+            ],
+            [
+              -355,
+              -50
+            ],
+            [
+              -410,
+              -50
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.065,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-tile-1-3",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              -355,
+              -105
+            ],
+            [
+              -300,
+              -105
+            ],
+            [
+              -300,
+              -50
+            ],
+            [
+              -355,
+              -50
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-tile-2-0",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              -520,
+              -50
+            ],
+            [
+              -465,
+              -50
+            ],
+            [
+              -465,
+              5
+            ],
+            [
+              -520,
+              5
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-tile-2-1",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              -465,
+              -50
+            ],
+            [
+              -410,
+              -50
+            ],
+            [
+              -410,
+              5
+            ],
+            [
+              -465,
+              5
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.065,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-tile-2-2",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              -410,
+              -50
+            ],
+            [
+              -355,
+              -50
+            ],
+            [
+              -355,
+              5
+            ],
+            [
+              -410,
+              5
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-tile-2-3",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              -355,
+              -50
+            ],
+            [
+              -300,
+              -50
+            ],
+            [
+              -300,
+              5
+            ],
+            [
+              -355,
+              5
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.065,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-tile-3-0",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              -520,
+              5
+            ],
+            [
+              -465,
+              5
+            ],
+            [
+              -465,
+              60
+            ],
+            [
+              -520,
+              60
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.065,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-tile-3-1",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              -465,
+              5
+            ],
+            [
+              -410,
+              5
+            ],
+            [
+              -410,
+              60
+            ],
+            [
+              -465,
+              60
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-tile-3-2",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              -410,
+              5
+            ],
+            [
+              -355,
+              5
+            ],
+            [
+              -355,
+              60
+            ],
+            [
+              -410,
+              60
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.065,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-tile-3-3",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              -355,
+              5
+            ],
+            [
+              -300,
+              5
+            ],
+            [
+              -300,
+              60
+            ],
+            [
+              -355,
+              60
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-unit-outline",
+        "geometry": {
+          "kind": "path",
+          "points": [
+            [
+              -520,
+              -160
+            ],
+            [
+              -300,
+              -160
+            ],
+            [
+              -300,
+              60
+            ],
+            [
+              -520,
+              60
+            ]
+          ],
+          "closed": true
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.55,
+        "fill": "none",
+        "stroke": "#7EA8FF",
+        "strokeWidth": 2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-row-1",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -520,
+              -123.33333333333331
+            ],
+            [
+              -300,
+              -123.33333333333331
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.28,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-row-2",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -520,
+              -86.66666666666669
+            ],
+            [
+              -300,
+              -86.66666666666669
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.28,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-row-4",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -520,
+              -13.333333333333371
+            ],
+            [
+              -300,
+              -13.333333333333371
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.28,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-row-5",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -520,
+              23.33333333333337
+            ],
+            [
+              -300,
+              23.33333333333337
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.28,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-slice",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -520,
+              -50
+            ],
+            [
+              -300,
+              -50
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 3.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-slice-end-0",
+        "geometry": {
+          "kind": "circle",
+          "radius": 4
+        },
+        "position": [
+          -520,
+          -50,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-slice-end-1",
+        "geometry": {
+          "kind": "circle",
+          "radius": 4
+        },
+        "position": [
+          -300,
+          -50,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-vertex-0",
+        "geometry": {
+          "kind": "circle",
+          "radius": 3.8
+        },
+        "position": [
+          -520,
+          -160,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-vertex-1",
+        "geometry": {
+          "kind": "circle",
+          "radius": 3.8
+        },
+        "position": [
+          -300,
+          -160,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-vertex-2",
+        "geometry": {
+          "kind": "circle",
+          "radius": 3.8
+        },
+        "position": [
+          -300,
+          60,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-vertex-3",
+        "geometry": {
+          "kind": "circle",
+          "radius": 3.8
+        },
+        "position": [
+          -520,
+          60,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-tile-0-0",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              70,
+              -160
+            ],
+            [
+              125,
+              -160
+            ],
+            [
+              125,
+              -105
+            ],
+            [
+              70,
+              -105
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.2,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-tile-0-1",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              125,
+              -160
+            ],
+            [
+              180,
+              -160
+            ],
+            [
+              180,
+              -105
+            ],
+            [
+              125,
+              -105
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.13,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-tile-0-2",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              180,
+              -160
+            ],
+            [
+              235,
+              -160
+            ],
+            [
+              235,
+              -105
+            ],
+            [
+              180,
+              -105
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.2,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-tile-0-3",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              235,
+              -160
+            ],
+            [
+              290,
+              -160
+            ],
+            [
+              290,
+              -105
+            ],
+            [
+              235,
+              -105
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.13,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-tile-1-0",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              70,
+              -105
+            ],
+            [
+              125,
+              -105
+            ],
+            [
+              125,
+              -50
+            ],
+            [
+              70,
+              -50
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.13,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-tile-1-1",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              125,
+              -105
+            ],
+            [
+              180,
+              -105
+            ],
+            [
+              180,
+              -50
+            ],
+            [
+              125,
+              -50
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.2,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-tile-1-2",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              180,
+              -105
+            ],
+            [
+              235,
+              -105
+            ],
+            [
+              235,
+              -50
+            ],
+            [
+              180,
+              -50
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.13,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-tile-1-3",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              235,
+              -105
+            ],
+            [
+              290,
+              -105
+            ],
+            [
+              290,
+              -50
+            ],
+            [
+              235,
+              -50
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.2,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-tile-2-0",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              70,
+              -50
+            ],
+            [
+              125,
+              -50
+            ],
+            [
+              125,
+              5
+            ],
+            [
+              70,
+              5
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.2,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-tile-2-1",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              125,
+              -50
+            ],
+            [
+              180,
+              -50
+            ],
+            [
+              180,
+              5
+            ],
+            [
+              125,
+              5
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.13,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-tile-2-2",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              180,
+              -50
+            ],
+            [
+              235,
+              -50
+            ],
+            [
+              235,
+              5
+            ],
+            [
+              180,
+              5
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.2,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-tile-2-3",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              235,
+              -50
+            ],
+            [
+              290,
+              -50
+            ],
+            [
+              290,
+              5
+            ],
+            [
+              235,
+              5
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.13,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-tile-3-0",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              70,
+              5
+            ],
+            [
+              125,
+              5
+            ],
+            [
+              125,
+              60
+            ],
+            [
+              70,
+              60
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.13,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-tile-3-1",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              125,
+              5
+            ],
+            [
+              180,
+              5
+            ],
+            [
+              180,
+              60
+            ],
+            [
+              125,
+              60
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.2,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-tile-3-2",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              180,
+              5
+            ],
+            [
+              235,
+              5
+            ],
+            [
+              235,
+              60
+            ],
+            [
+              180,
+              60
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.13,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-tile-3-3",
+        "geometry": {
+          "kind": "mesh",
+          "vertices": [
+            [
+              235,
+              5
+            ],
+            [
+              290,
+              5
+            ],
+            [
+              290,
+              60
+            ],
+            [
+              235,
+              60
+            ]
+          ],
+          "triangles": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              3
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.2,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-row-1",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              220,
+              0
+            ]
+          ]
+        },
+        "position": [
+          70,
+          -123.33333333333331,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.4,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-row-2",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              220,
+              0
+            ]
+          ]
+        },
+        "position": [
+          70,
+          -86.66666666666669,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.4,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-row-4",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              220,
+              0
+            ]
+          ]
+        },
+        "position": [
+          70,
+          -13.333333333333371,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.4,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-row-5",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              220,
+              0
+            ]
+          ]
+        },
+        "position": [
+          70,
+          23.33333333333337,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.4,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-slice",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              220,
+              0
+            ]
+          ]
+        },
+        "position": [
+          70,
+          -50,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 3.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-slice-end-0",
+        "geometry": {
+          "kind": "circle",
+          "radius": 4
+        },
+        "position": [
+          70,
+          -50,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-slice-end-1",
+        "geometry": {
+          "kind": "circle",
+          "radius": 4
+        },
+        "position": [
+          290,
+          -50,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-vertex-0",
+        "geometry": {
+          "kind": "circle",
+          "radius": 3.8
+        },
+        "position": [
+          70,
+          -160,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-vertex-1",
+        "geometry": {
+          "kind": "circle",
+          "radius": 3.8
+        },
+        "position": [
+          290,
+          -160,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-vertex-2",
+        "geometry": {
+          "kind": "circle",
+          "radius": 3.8
+        },
+        "position": [
+          290,
+          60,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-vertex-3",
+        "geometry": {
+          "kind": "circle",
+          "radius": 3.8
+        },
+        "position": [
+          70,
+          60,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#7EA8FF",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-edge-left",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              220
+            ]
+          ]
+        },
+        "position": [
+          70,
+          -160,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#7EA8FF",
+        "strokeWidth": 2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-edge-right",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              220
+            ]
+          ]
+        },
+        "position": [
+          290,
+          -160,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#7EA8FF",
+        "strokeWidth": 2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-edge-bottom",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              220,
+              0
+            ]
+          ]
+        },
+        "position": [
+          70,
+          -160,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#7EA8FF",
+        "strokeWidth": 2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-edge-top",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              220,
+              0
+            ]
+          ]
+        },
+        "position": [
+          70,
+          60,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#7EA8FF",
+        "strokeWidth": 2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-basis-e1",
+        "geometry": {
+          "kind": "arrow",
+          "points": [
+            [
+              -520,
+              -160
+            ],
+            [
+              -300,
+              -160
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.8,
+        "fill": "none",
+        "stroke": "#47D7C8",
+        "strokeWidth": 3.8,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-basis-e2",
+        "geometry": {
+          "kind": "arrow",
+          "points": [
+            [
+              -520,
+              -160
+            ],
+            [
+              -520,
+              60
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.8,
+        "fill": "none",
+        "stroke": "#FFAC66",
+        "strokeWidth": 3.8,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-basis-e1",
+        "geometry": {
+          "kind": "arrow",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              220,
+              0
+            ]
+          ]
+        },
+        "position": [
+          70,
+          -160,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#47D7C8",
+        "strokeWidth": 3.8,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-basis-e2",
+        "geometry": {
+          "kind": "arrow",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              220
+            ]
+          ]
+        },
+        "position": [
+          70,
+          -160,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "none",
+        "stroke": "#FFAC66",
+        "strokeWidth": 3.8,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-basis-label-e1",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 27,
+          "tex": "e_1"
+        },
+        "position": [
+          -410,
+          -191,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-basis-label-e2",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 27,
+          "tex": "e_2"
+        },
+        "position": [
+          -552,
+          -95,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#FFAC66",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-basis-label-e1",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 27,
+          "tex": "M e_1"
+        },
+        "position": [
+          180,
+          -191,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#47D7C8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-basis-label-e2",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 27,
+          "tex": "M e_2"
+        },
+        "position": [
+          70,
+          91,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#FFAC66",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-slice-length",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 25,
+          "tex": "1"
+        },
+        "position": [
+          -410,
+          -33,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "image-slice-length",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 25,
+          "tex": "\\animnum{w}",
+          "numbers": {
+            "w": 1
+          },
+          "numberFormat": {
+            "digits": 1,
+            "decimals": 2
+          }
+        },
+        "position": [
+          180,
+          -33,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "common-height",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -110,
+              60
+            ],
+            [
+              -110,
+              -160
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.7,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "common-height-top",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -120,
+              60
+            ],
+            [
+              -100,
+              60
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.7,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "common-height-bottom",
+        "geometry": {
+          "kind": "line",
+          "points": [
+            [
+              -120,
+              -160
+            ],
+            [
+              -100,
+              -160
+            ]
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 0.7,
+        "fill": "none",
+        "stroke": "#F0F2F8",
+        "strokeWidth": 1.2,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "height-name",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 24,
+          "tex": "\\text{height}"
+        },
+        "position": [
+          -110,
+          95,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "height-one",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 27,
+          "tex": "1"
+        },
+        "position": [
+          -135,
+          -85,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-unit-name",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 28,
+          "tex": "\\text{one area unit}"
+        },
+        "position": [
+          -410,
+          168,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "input-area",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 28,
+          "tex": "\\text{area}=1"
+        },
+        "position": [
+          -410,
+          -237,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "coordinate-map",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 27,
+          "tex": "M(x,y)=(ax+sy,y)"
+        },
+        "position": [
+          200,
+          272,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      },
+      {
+        "id": "current-matrix",
+        "geometry": {
+          "kind": "latex",
+          "fontSize": 30,
+          "tex": "M=\\begin{pmatrix}\\animnum{a}&\\animnum{s}\\\\0&1\\end{pmatrix}",
+          "numbers": {
+            "a": 1,
+            "s": 0
+          },
+          "numberFormat": {
+            "digits": 1,
+            "decimals": 2
+          }
+        },
+        "position": [
+          200,
+          195,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1,
+        "opacity": 1,
+        "fill": "#F0F2F8",
+        "stroke": "none",
+        "strokeWidth": 0.04,
+        "space": "world",
+        "viewportOffset": [
+          0,
+          0
+        ],
+        "persistent": false
+      }
+    ],
+    "camera": {
+      "yaw": 0,
+      "pitch": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "height": 720,
+      "distance": 12,
+      "perspective": 0
+    },
+    "cameraAnimated": false,
+    "views": []
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "topic": "bfs-frontier",
+  "candidate": "scene",
+  "sourceSha256": "4dead36eb4c8d74e61954171049814f9d94211ecd9f331eef6e03a4caa823d54",
+  "duration": 78,
+  "skillVersion": "v7",
+  "reviewer": "/root",
+  "status": "independent repair review complete; original author receipt pending",
+  "verdicts": {
+    "reasoning": "ready",
+    "visualReadability": "ready",
+    "referenceStyle": "ready",
+    "technicalDelivery": "ready"
+  },
+  "priorReview": "bfs-full-v7-r0-review.json",
+  "captureManifest": "../production-captures/bfs-frontier/scene-4dead36eb4c8/captures.json",
+  "captureManifestSha256": "d85b846e72349ca049d641042abba8539cbdff4687d7ea37f02f1610a5650a3d",
+  "imagesViewed": 10,
+  "canonicalTimes": [
+    3,
+    61.5,
+    63,
+    65,
+    67,
+    67.5,
+    68,
+    74,
+    78
+  ],
+  "tallTimes": [
+    78
+  ],
+  "repairEvidence": [
+    "Original35-image full review preserved. Actual old/new immutable source comparison confirms exactly lines70-73 differ, solely four ordinal labels. Complete repair verifier read: exact compiled/executed comparison excludes only four geometry.tex values, no positions, styles or timing. Report binds both SHA values and9361 executed comparisons.",
+    "At3 each unequal-length example edge still carries unit cost1. At61.5 explicit step1 is clear near completed first alternative edge.63 partial second-edge tracing retains prior step1;65 step2 enters after completed edge, third trace progresses;67 step3 alongside fourth trace.67.5/68 all four explicit ordinal labels and total4edges agree.",
+    "At74/78 teal two-edge path and orange four-edge path remain visibly distinct on same graph. Step labels now name traversal order rather than suggest unequal costs. Parent arrows retain blue ownership and named parent labels.",
+    "All10 actual JPEG images personally viewed. At61.5 closest stroke and67.5 closest glyph approach, expanded text remains clear. Tall78 preserves associations and does not collide with controls. Retained graph and two routes carry explanation without recap-card substitution.",
+    "All10 image/AX SHA, JPEG dimensions, actual slider times and immutable source links verified. Current-source playback starts after backwardseek60; observed60.192/Pause.",
+    "After current-source playback from60.192, observed natural end78 withPlay control. Not uninterrupted visual inspection."
+  ],
+  "issues": [],
+  "resolved": [
+    "A01 bare alternate-edge ordinal labels ambiguous with earlier unit-cost labels"
+  ],
+  "discoveryProvenance": "Original author discovered A01; parent initially underweighted, then reconsidered after author cue and independently substantiated. Repair executed by original author.",
+  "publishedCorrectiveCycles": 1,
+  "limits": "Sparse native stills and sampled playback. No uninterrupted motion coverage or browser fullscreen claim. New author receipt unread before this verdict. Unchanged full passages use preserved R0 inspection plus narrow immutable source/equivalence evidence."
+}

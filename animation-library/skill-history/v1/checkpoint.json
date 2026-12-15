@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "afterCompletedLessons": 3,
+  "acceptedSeconds": 208,
+  "evidence": ["../../reviews/batch-01-full-gates.json", "../../reviews/batch-01-proof-gates.json", "../../reviews/batch-01-observations.json"],
+  "changes": [
+    {"id": "annotation-motion", "files": ["ANI1.md", "ani1-references/review-gate.md"], "reason": "Vector labels and pore-transiting identities collided inside motion despite clear endpoints; fixed leaders lost targets.", "prediction": "Next authors plan full occupied bounds and closest approaches, maintain referent anchors, and deliver fewer motion-only readability failures.", "regressionRisk": "Over-conservative spacing can detach labels or shrink the construction. Preserve local connections and coherent reframing."},
+    {"id": "delivery-mode", "files": ["ANI1.md", "ORCH1.md"], "reason": "Original video/audio workflow did not directly express silent live delivery; player controls obscured canvas-only layouts.", "prediction": "Authors inspect actual player chrome, omit unrequested audio/MP4 generation, and report observed UI behaviors precisely.", "regressionRisk": "Do not remove encoded-video or narrated workflows when users request them; both remain conditional."},
+    {"id": "candidate-integrity", "files": ["ORCH1.md"], "reason": "Editable sources could change during independent review; immutable candidate publication resolved this.", "prediction": "Review artifacts and runtime source remain tied to the same revision; stale verdicts cannot silently transfer.", "regressionRisk": "Avoid requiring a particular hash system or repo workflow; equivalent immutable revisions suffice."}
+  ],
+  "preserved": "Original causal, object-owned, continuous style defaults; original downloaded skill files; rejected sources and screenshots; subject-specific representations.",
+  "validation": {"syntax": "Both working skills pass skill-creator quick_validate.py; review JSON parses; original download hashes unchanged", "preservedFailureExercise": "Fresh separate reviewer, given v1 skills, baseline images and three failed screenshots without prior findings, identified all three visible collision classes and applied targeted repair/source-binding rules. It correctly left temporal and source correctness unverified from stills. See ../../batches/v1-regression-response.json. Recognition/application check only; no generation-improvement claim.", "newSubjectForwardTest": "Batch 2 dispatched after regression exercise: SN2 inversion, wave superposition, Bayes conditioning. Pending generated proof and full lesson review."},
+  "claimLimit": "This is an evidence-backed revision, not demonstrated broad improvement. Baseline authors had detailed briefs and live corrections; topic/context differ in the next batch."
+}

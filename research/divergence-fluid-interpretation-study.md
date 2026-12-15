@@ -1,0 +1,9 @@
+# From field to physical interpretation
+
+Reference: [3Blue1Brown, Divergence and curl](https://www.youtube.com/watch?v=rB83DpBJQsE). Root inspected seven settled paused browser states at 140–170 seconds on 2026-10-06, plus the retained public transcript around 2:15–2:50. Evidence lives in `frames/divergence-fluid-interpretation-2026-10-06/manifest.json`.
+
+At 140 seconds the field fills the viewport with separated arrows. At 145 the same spatial pattern has a denser, flow-like representation. The 150–160 states selectively brighten neighborhoods. At 165–170 scalar notation and its interpretation appear while the field remains visible but subdued. These observations support introducing a phenomenon before its numerical description and using local emphasis within retained context. They do not establish continuous motion, conserved particle identity or exact transition duration. The transcript explicitly treats the source/sink appearance as an imagined interpretation; it is not evidence of mass-conserving material transport.
+
+The proposed pilot transfers that explanatory order, not the literal representation: distinguish fixed measurement from moving material, let the cohort move, establish its volume measurement, then resume the same cohort so the density relation predicts a visible change. The exact flow and conserved mass are original subject-specific modeling choices.
+
+Source video reports 1920×1080, displayed at approximately 873×491 in a full browser screenshot. No audio or uninterrupted playback was reviewed. An initial fast seek batch outran visible presentation; those seven captures are explicitly excluded in `fast-unsettled-manifest.json`. Replacement captures allowed 1.2 seconds after each subsequent seek and verified paused time/readiness. Reference images and transcript remain research-only, outside distribution.

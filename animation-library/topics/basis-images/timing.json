@@ -1,0 +1,9 @@
+{
+  "topic":"basis-images",
+  "duration":68,
+  "audio":"none",
+  "format":"one continuous native animlib scene",
+  "proof":{"duration":7,"cues":[[0,1,"Given original vector and unit components"],[1,2.5,"Shear e2 to Ae2"],[2.5,3,"Read image"],[3,4.5,"Translate image to complete head-to-tail sum"],[4.5,5,"Reveal resultant"],[5,7,"Read held result"]]},
+  "cues":[[0,5,"Establish v=(2,1)"],[5,8,"First e1 unit"],[8,11,"Copy and translate the second e1 unit"],[11,14,"Orange e2 completes the original vector"],[14,18,"Read v=2e1+e2"],[18,20,"Retain original ghosts and move a copy of e2 to origin"],[20,24,"Ae1=e1 supplies first column"],[24,27,"Shear e2 to Ae2=(1,1)"],[27,30,"Second basis image supplies second column"],[30,35,"Enclose the two image columns as A"],[35,39,"Two copies of Ae1 retain coefficient 2"],[39,43,"Translate Ae2 head-to-tail with fixed label offset"],[43,47,"Reveal and hold Av=(3,1)"],[47,54,"Read the earned numerical sum"],[54,68,"Generalize the same linear combination while retaining example"]],
+  "protected_invariants":["fixed coordinate origin","unit lengths remain coherent","original v=(2,1) ghost remains","component colors remain stable","final resultant=(3,1)"]
+}

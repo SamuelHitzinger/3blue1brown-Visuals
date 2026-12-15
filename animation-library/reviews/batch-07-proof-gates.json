@@ -1,0 +1,46 @@
+{
+  "batch": 7,
+  "skillVersion": "v6",
+  "status": "All three representative proofs accepted for full expansion",
+  "completeLessonsAcceptedInBatch": 0,
+  "checkpointEligible": false,
+  "proofs": [
+    {
+      "topic": "euler-step-error",
+      "sourceSha256": "e205e85b8ddb3902ac9cee349913165a3c4d05e19845fa22a29c0f5094f2c939",
+      "duration": 8,
+      "verdicts": {
+        "reasoning": "ready",
+        "visualReadability": "ready",
+        "referenceStyle": "ready",
+        "technicalDelivery": "ready"
+      },
+      "review": "euler-proof-v6-r0-review.json"
+    },
+    {
+      "topic": "motional-emf-strip",
+      "sourceSha256": "8e8631e5e78e494545b689a4ff1353f488360bce77cdcae659cb125ba89d6b83",
+      "duration": 7.799999999999992,
+      "verdicts": {
+        "reasoning": "ready",
+        "visualReadability": "ready",
+        "referenceStyle": "ready",
+        "technicalDelivery": "ready"
+      },
+      "review": "motional-emf-proof-v6-r0-review.json"
+    },
+    {
+      "topic": "selection-frequency",
+      "sourceSha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+      "duration": 7.999999999999989,
+      "verdicts": {
+        "reasoning": "ready",
+        "visualReadability": "ready",
+        "referenceStyle": "ready",
+        "technicalDelivery": "ready"
+      },
+      "review": "selection-proof-v6-r0-review.json"
+    }
+  ],
+  "limits": "Proofs do not count toward every-three-complete-lessons checkpoint. Full scenes and integrated delivery remain unaccepted."
+}

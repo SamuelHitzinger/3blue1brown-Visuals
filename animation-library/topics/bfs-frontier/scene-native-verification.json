@@ -1,0 +1,52 @@
+{
+  "topic": "bfs-frontier",
+  "candidate": "scene",
+  "sourceSha256": "4dead36eb4c8d74e61954171049814f9d94211ecd9f331eef6e03a4caa823d54",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\bfs-frontier\\candidates\\scene-4dead36eb4c8.js",
+  "skillVersion": "v7",
+  "skillHashes": {
+    "ani1": "e1665aa9bdd1cc5ed4296fb42fb2a8e81da945e4f2c1cb1598c8a5d871d2c051",
+    "orch1": "9aa4ae93983401f681855c74f51f0a5b40f96c295f6eafc62fdedaf8010e7626"
+  },
+  "nativeDuration": 78,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 0,
+      "stateSha256": "492673549b4381dc6253c99ce11105723d0fc4f5709b33ff4a75e6dfab6873df"
+    },
+    {
+      "time": 0.25,
+      "objects": 19,
+      "stateSha256": "b8ec255711c86bb8e9826e7da5d42deb21cec55c1507284c7b58bceae7c2b032"
+    },
+    {
+      "time": 19.5,
+      "objects": 35,
+      "stateSha256": "67d9dbe5c8e16bc739827fefa864d73cd9c6f4ffc912a9a115d0ff92fb50e788"
+    },
+    {
+      "time": 39,
+      "objects": 38,
+      "stateSha256": "309fc070ec6abf78251798116f6d2ff82668d722cb764e4ba813c04eee61e602"
+    },
+    {
+      "time": 58.5,
+      "objects": 45,
+      "stateSha256": "685b97ebbf2adf18fe2986dfda3b21f283ca8b4215e4d84cdd3335d14cfd57d9"
+    },
+    {
+      "time": 78,
+      "objects": 49,
+      "stateSha256": "4ba64cba2a3c55cd26c3d9bc43748ebf1be09a982196d48e7f1b41f86a3b16c3"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

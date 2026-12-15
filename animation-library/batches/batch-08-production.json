@@ -1,0 +1,158 @@
+{
+  "batch": 8,
+  "skillVersion": "v7",
+  "status": "Two full accepted; BFS repaired full author inspection and final gate pending",
+  "completedFullLessons": 2,
+  "checkpointEligible": false,
+  "proofs": [
+    {
+      "topic": "bfs-frontier",
+      "kind": "proof",
+      "revision": 0,
+      "batch": 8,
+      "skillVersion": "v7",
+      "sourceSha256": "d386b11848dba5e1d238ab998900acc96205e2ec9f3826fc6d877a62bf435264",
+      "status": "proof independently accepted; full lesson authoring",
+      "captureManifest": "production-captures/bfs-frontier/proof-d386b11848db/captures.json",
+      "authorReceipt": "topics/bfs-frontier/candidates/proof-d386b11848db-author-inspection.json",
+      "review": "reviews/bfs-proof-v7-r0-accepted.json"
+    },
+    {
+      "topic": "relu-boundary",
+      "kind": "proof",
+      "revision": 0,
+      "batch": 8,
+      "skillVersion": "v7",
+      "sourceSha256": "086ae225e18ad9e9baa234d210c98f647d7fdf2d611819d7bd7fa870394520c3",
+      "status": "proof independently accepted; full lesson authoring",
+      "captureManifest": "production-captures/relu-boundary/proof-086ae225e18a/captures.json",
+      "authorReceipt": "topics/relu-boundary/candidates/proof-086ae225e18a-author-inspection.json",
+      "review": "reviews/relu-proof-v7-r0-accepted.json"
+    },
+    {
+      "topic": "buffer-proton-transfer",
+      "kind": "proof",
+      "revision": 0,
+      "batch": 8,
+      "skillVersion": "v7",
+      "sourceSha256": "7cbdbf074406136ff02a88593b5e7618f0e9d72198b07ff244fdb33d523d2eb5",
+      "status": "proof independently accepted; full lesson authoring",
+      "captureManifest": "production-captures/buffer-proton-transfer/proof-7cbdbf074406/captures.json",
+      "authorReceipt": "topics/buffer-proton-transfer/candidates/proof-7cbdbf074406-author-inspection.json",
+      "review": "reviews/buffer-proof-v7-r0-accepted.json"
+    }
+  ],
+  "fullCandidates": [
+    {
+      "topic": "bfs-frontier",
+      "kind": "scene",
+      "revision": 0,
+      "batch": 8,
+      "skillVersion": "v7",
+      "sourceSha256": "aa8f99c09f744c5a9226ba76fbc828787299c2ac83b9eac64c8a221cdf95e8ac",
+      "duration": 78,
+      "status": "Superseded by frozen ordinal-label repair; original source and 35-image receipt preserved, final gate pending",
+      "captureManifest": "production-captures/bfs-frontier/scene-aa8f99c09f74/captures.json",
+      "discoveryProvenance": "Original author independent35image inspection; parent and production initially underweighted bare-numeral interpretation, parent confirmed material after author cue",
+      "authorReceipt": "topics/bfs-frontier/candidates/scene-aa8f99c09f74-author-inspection.json"
+    },
+    {
+      "topic": "relu-boundary",
+      "kind": "scene",
+      "revision": 0,
+      "batch": 8,
+      "skillVersion": "v7",
+      "sourceSha256": "7bcd0bb2fed763d0c14b4d47b3f04e08512c618a94ce27eb0526f6b66b8fe0a8",
+      "duration": 75,
+      "status": "full lesson accepted by independent live review",
+      "captureManifest": "production-captures/relu-boundary/scene-7bcd0bb2fed7/captures.json",
+      "authorReceipt": "topics/relu-boundary/candidates/scene-7bcd0bb2fed7-author-inspection.json",
+      "review": "reviews/relu-full-v7-r0-accepted.json"
+    },
+    {
+      "topic": "buffer-proton-transfer",
+      "kind": "scene",
+      "revision": 0,
+      "batch": 8,
+      "skillVersion": "v7",
+      "sourceSha256": "31aeb29c0c6bde1e85e1649887fcd3be84159f77e5583405f5c78d4345580678",
+      "duration": 78,
+      "status": "full lesson accepted by independent live review",
+      "captureManifest": "production-captures/buffer-proton-transfer/scene-31aeb29c0c6b/captures.json",
+      "authorReceipt": "topics/buffer-proton-transfer/candidates/scene-31aeb29c0c6b-author-inspection.json",
+      "review": "reviews/buffer-full-v7-r0-accepted.json"
+    },
+    {
+      "topic": "bfs-frontier",
+      "kind": "scene",
+      "revision": 1,
+      "batch": 8,
+      "skillVersion": "v7",
+      "sourceSha256": "4dead36eb4c8d74e61954171049814f9d94211ecd9f331eef6e03a4caa823d54",
+      "duration": 78,
+      "status": "Current 10-image original-author repair inspection active; independent final gate pending",
+      "preservation": "Four ordinal TeX labels only become step 1 through step 4; 9361 executed states otherwise identical",
+      "discoveryProvenance": "Author actual-image semantic ambiguity; parent confirmed after cue, one author-triggered published full repair",
+      "captureManifest": "production-captures/bfs-frontier/scene-4dead36eb4c8/captures.json"
+    }
+  ],
+  "delivery": "unchanged native animlib live silent canvas/seeker; no MP4",
+  "totalAcceptedDuration": 153,
+  "collectionAcceptedFullCount": 23,
+  "collectionAcceptedDuration": 1691.9,
+  "limits": "Independent parent gates; no inferred acceptance from native/source checks",
+  "discoveryProvenance": [
+    {
+      "topic": "bfs-frontier",
+      "stage": "published full r0",
+      "issue": "Bare alternative-route ordinals reuse earlier edge-unit numeral convention without explicit quantity-role cue",
+      "discoveredBy": "Original author actual 35-image inspection",
+      "parentRole": "Initially underweighted; confirmed material ambiguity after author cue",
+      "productionRole": "Four-still inspection initially missed material role ambiguity",
+      "repair": "Four TeX labels become explicit step 1 through step 4, preserving positions/timing/geometry",
+      "publishedCorrectiveCycles": 1
+    },
+    {
+      "topic": "relu-boundary",
+      "stage": "prepublication native bounds",
+      "issue": "Evaluation row exceeded declared bottom text limit",
+      "repair": "Moved evaluation and sign-label rows before freeze",
+      "preservationLimit": "Original unfrozen source and failing report not retained; exact initial failure documented from author transcript, no reconstructed source",
+      "publishedCorrectiveCycles": 0
+    },
+    {
+      "topic": "buffer-proton-transfer",
+      "stage": "prepublication author checks",
+      "issue": "Generator TeX escapes and omitted in-transit A-group material in initial total wording",
+      "repair": "Escaped generator literals and used conserved A-group total",
+      "preserved": "topics/buffer-proton-transfer/preflight-r0",
+      "publishedCorrectiveCycles": 0
+    }
+  ],
+  "imageInspection": [
+    {
+      "topic": "bfs-frontier",
+      "proof": 16,
+      "fullOriginal": 35,
+      "fullRepair": 10,
+      "repairReceiptStatus": "active",
+      "modality": "Author personally views source-bound native stills, parent separately samples live playback"
+    },
+    {
+      "topic": "relu-boundary",
+      "proof": 14,
+      "fullOriginal": 27,
+      "fullRepair": 0,
+      "receiptStatus": "archived and accepted"
+    },
+    {
+      "topic": "buffer-proton-transfer",
+      "proof": 12,
+      "fullOriginal": 36,
+      "fullRepair": 0,
+      "receiptStatus": "archived and accepted",
+      "parentExtra": "One dose witness at31s independently viewed by parent, separate manifest, not claimed in author36"
+    }
+  ],
+  "effectivenessLimit": "Observed inspection found and affected one published full candidate. No causal claim that v7 improved generation; topics and checks differ, and parent/production initially underweighted the label-role ambiguity."
+}

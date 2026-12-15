@@ -1,0 +1,38 @@
+{
+  "topic": "aggregation-reversal",
+  "sourceSha256": "3db45226a014c5fa39923fb1c8ea12f1698c1621b42c2aac87e1fc3ea59b381c",
+  "time": 76,
+  "browser": "Codex in-app browser",
+  "operation": "Clicked visible Fullscreen control, inspected expansion, clicked again and inspected restored view.",
+  "observedViewportBefore": [
+    1530,
+    1039
+  ],
+  "observedExpandedViewport": [
+    2195,
+    1235
+  ],
+  "observedRestoredViewport": [
+    1530,
+    1039
+  ],
+  "renderedResult": "Same complete geometry, exact76s seeker value and controls remain visible throughout; no clipping in expanded or restored endpoint.",
+  "sourceHandler": "web/main.ts invokes parent viewer.requestFullscreen() or parent document.exitFullscreen() according to fullscreenElement.",
+  "readOnlyDOMProbe": {
+    "fullscreenTag": null,
+    "iframeFullscreenTag": null,
+    "innerWidth": 2195,
+    "innerHeight": 1235
+  },
+  "interpretation": "User-facing Fullscreen control expansion/restoration verified by actual screenshots and viewport. Read-only DOM probe did not expose a fullscreenElement; do not claim direct API-state confirmation.",
+  "image": {
+    "path": "animation-library\\reviews\\aggregation-fullscreen-native.jpg",
+    "sha256": "66747c335b49d4ac6bd8eaf071bdc53509b58a1c03793f8696a18a2b6d1be07b",
+    "dimensions": [
+      2195,
+      1235
+    ],
+    "detectedFormat": "JPEG"
+  },
+  "limits": "Endpoint only; this does not verify every lesson or fullscreen during motion. No source edits or acceptance retroactive rewrite."
+}

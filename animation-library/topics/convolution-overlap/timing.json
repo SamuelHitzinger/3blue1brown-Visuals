@@ -1,0 +1,15 @@
+{
+  "proofDuration": 7.8,
+  "proof": [
+    {"range": [0, 0.2], "action": "empty canvas, explicit camera"},
+    {"range": [0.2, 1.0], "action": "establish fixed pulse, translated reflected kernel x=0.5, product interval and unit-height width measurement"},
+    {"range": [1.0, 1.7], "action": "copy and turn actual overlap width into the output ordinate"},
+    {"range": [1.7, 2.0], "action": "hold exact area-to-ordinate relation"},
+    {"range": [2.0, 3.3], "action": "grow partial overlap from x=0.5 to2"},
+    {"range": [3.3, 3.9], "action": "hold full overlap"},
+    {"range": [3.9, 4.6], "action": "translate x2 to3 while full area remains2"},
+    {"range": [4.6, 6.3], "action": "shrink overlap from2 to0 as x3 to5"},
+    {"range": [6.3, 7.8], "action": "hold zero product and zero output with earned trapezoidal trail"}
+  ],
+  "fullLessonPlanned": {"duration": 76, "status": "not authored; awaits explicit proof acceptance", "beats": ["establish f(tau), h(u)", "tag u=0.5 and reflect to tau=-u", "translate to tau=x-u; show reversed argument direction", "pointwise product and unit-height area", "turn area width into an output ordinate", "scan rising, plateau and falling intervals", "earn integral notation beside the retained output"]}
+}

@@ -1,0 +1,68 @@
+{
+  "topic": "translation-frame",
+  "candidate": "scene",
+  "sha256": "781a07f3239a4620e638461dce91130906403821bccb3d56c5327e99d4ca16cc",
+  "duration": 70,
+  "skillVersion": "v5",
+  "reviewer": "/root",
+  "status": "accepted complete lesson after independent native review",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "ready",
+    "reference_style": "ready",
+    "technical_delivery": "ready"
+  },
+  "canonicalImagesViewed": [
+    12.6,
+    19.5,
+    21.6,
+    25.5,
+    34,
+    45.5,
+    51.5,
+    60
+  ],
+  "tallImagesViewed": [
+    25.5,
+    51.5,
+    70
+  ],
+  "livePlaybackSamples": [
+    19.197,
+    30.368
+  ],
+  "explicitPauseTime": 30.368,
+  "seekTimes": [
+    19,
+    25.5,
+    51.5,
+    70
+  ],
+  "reasoning": "Intact oriented transcript, three-base reading frame and persistent peptide/tRNA identities. GGU/CCA, AAA/UUU and UCU/AGA pair antiparallel in correct columns. Existing chain switches from P donor to A incoming aminoacyl tRNA, adding residue at C while retaining N. Both150px translocations move paired mRNA/tRNAs relative to ribosome;100px whole-world reframe is distinct. Final five-residue chain in P on Ser and GCC in empty A. Teaching timing and schematic geometry explicitly qualified. No atomistic or initiation/termination claim.",
+  "style": "Molecular mechanism owns continuous scene; actual matched triplets, visible attachments and preserved peptide beads earn explanation. Semantic colors stay with tRNA identity. Whole-world reframe preserves relative geometry. Repaired polarity labels follow their own arm endpoints and remain legible in both cycles, keeping explanation local without panels or recap cards. Compared with approved reference component/derivative images and rejected chart template.",
+  "technical": "Parent directly verified source differs only by two helper-coordinate substitutions affecting six polarity-label positions. Read complete repair verifier and8401-state native deep-equivalence report, plus only full-verifier change30Hz to120Hz and current8403-state report: biological geometry,timing,identity,text all preserved; base pairing/frame/attachment errors at floating-point precision, no collisions.25 current JPEGs verified hash,encoding,dimensions,AXtime,source. Fresh live play/pause and seeking observed. Parent did not rerun production verifier.",
+  "finding": {
+    "id": "TF-POLARITY-GROUPING",
+    "severity": "material readability/association",
+    "observation": "Neighboring5-prime and3-prime glyphs read as combined5prime3prime between adjacent paired tRNAs, in both cycles, despite nonoverlapping glyph boxes. Parent sees this at25.5/34/51.5/60 and tall transfer interiors.",
+    "provenance": "Author explicitly identified material issue independently during25-image inspection before parent verdict. Parent earlier noticed crowding but had not classified material defect; subsequent confirmation is after author cue.",
+    "scope": "Repair polarity-label grouping only; retain correct bases, orientations, timing and molecular trajectories. Fresh affected-state review needed.",
+    "status": "resolved in viewed current-source states",
+    "resolution": "Each polarity label now sits above and slightly outside its own anticodon-arm endpoint. Neighboring labels no longer read as combined5prime3prime; arm provides own-group association during incoming motion, transfer, translocation and isolated endpoint. No detached caption introduced."
+  },
+  "evidence": [
+    "../production-captures/translation-frame/scene-781a07f3239a/capture-manifest.json",
+    "translation-full-v5-r0-revise.json",
+    "translation-full-independent-oracle.json"
+  ],
+  "authorReceipt": "../topics/translation-frame/candidates/scene-781a07f3239a-author-inspection.json",
+  "limits": "Fresh repair images and limited live states, with inherited unchanged-content review; not every-frame perceptual coverage. Fullscreen not tested for this candidate. No causal skill effect claim.",
+  "priorReview": "translation-full-v5-r0-revise.json",
+  "repairProvenance": {
+    "fullPublishedCorrectiveCycles": 1,
+    "discovery": "Original author current-image inspection, parent confirmed after cue",
+    "scope": "Polarity-label positions only",
+    "metrics": "Minimum occupied polarity gap33.15px, own versus competing endpoint advantage35.46px; scene-specific corroboration, not universal threshold."
+  },
+  "authorInspection": "Read complete25-image current-source receipt after saving independent review. Author actually inspected all22 canonical and3tall images, found repaired own-arm polarity association clear, no additional material finding; source unchanged. Stills/playback limitations explicit."
+}

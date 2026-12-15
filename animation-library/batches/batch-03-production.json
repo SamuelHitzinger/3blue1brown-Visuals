@@ -1,0 +1,48 @@
+{
+  "batch": 3,
+  "skillVersion": "v2",
+  "status": "three complete lessons independently accepted; v3 skill checkpoint pending",
+  "delivery": "native animlib live canvas with seeker; silent; no MP4",
+  "totalDuration": 224,
+  "topics": [
+    {
+      "id": "merge-invariant",
+      "duration": 74,
+      "proofSha256": "04cf1b28c9f6b59bc0736c40e9af58627731015eac2d3086a5ef53dc1739200c",
+      "sceneSha256": "53e2a56058cf765ee2f6833afcf936d2a30998eef305e9e1bddc5cc3732c15f3",
+      "scene": "topics/merge-invariant/candidates/scene-53e2a56058cf.js",
+      "authorReceipt": "topics/merge-invariant/candidates/scene-53e2a56058cf-author-inspection.json",
+      "proofReview": "reviews/batch-03-proof-gates.json",
+      "sceneReview": "reviews/batch-03-full-gates.json"
+    },
+    {
+      "id": "competitive-occupancy",
+      "duration": 72,
+      "proofSha256": "bc2497f842ad4b82aaaec06094eca81606066ab8008e6f5760a85e1e8509a285",
+      "sceneSha256": "13d40a25f395b4c4b93eef23edbf1bab7386281c673cf97d7bfc1489ae061c68",
+      "scene": "topics/competitive-occupancy/candidates/scene-13d40a25f395.js",
+      "authorReceipt": "topics/competitive-occupancy/candidates/scene-13d40a25f395-author-inspection.json",
+      "proofReview": "reviews/batch-03-proof-gates.json",
+      "sceneReview": "reviews/batch-03-full-gates.json"
+    },
+    {
+      "id": "gradient-projection",
+      "duration": 78,
+      "proofSha256": "b99fa72e49f62af45d7db8fcb5549e56b107b31ae817dcc35b049d3c989f2040",
+      "sceneSha256": "36ce19748504a910f2cbb8a163570273c4c13c7b9568e62ee6ab6edb85a12a7a",
+      "scene": "topics/gradient-projection/candidates/scene-36ce19748504.js",
+      "authorReceipt": "topics/gradient-projection/candidates/scene-36ce19748504-author-inspection.json",
+      "proofReview": "reviews/batch-03-proof-gates.json",
+      "sceneReview": "reviews/batch-03-full-gates.json"
+    }
+  ],
+  "productionObservation": "batches/batch-03-production-observations.md",
+  "integrity": "batches/batch-03-integrity.json",
+  "nextBatch": "batches/batch-04-plan.md",
+  "nextBatchDispatch": "held until parent copied-skill checkpoint release",
+  "limitations": [
+    "Author receipts inspect selected native stills; parent independently samples seeks and playback. No every-frame or continuous full-playback claim.",
+    "Browser fullscreen API remains unverified; native viewport canvas fitting, play and seek were reviewed.",
+    "Workflow observations are not controlled evidence of skill effectiveness."
+  ]
+}

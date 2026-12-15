@@ -1,0 +1,193 @@
+{
+  "proof": {
+    "duration": 8,
+    "actions": [
+      {
+        "compare": [
+          0.3,
+          0.7
+        ],
+        "emit": [
+          0.7,
+          1.45
+        ],
+        "identity": "p4"
+      },
+      {
+        "compare": [
+          1.65,
+          2.05
+        ],
+        "emit": [
+          2.05,
+          2.8
+        ],
+        "identity": "p1"
+      },
+      {
+        "compare": [
+          3,
+          3.95
+        ],
+        "emit": [
+          3.95,
+          4.7
+        ],
+        "identity": "p2",
+        "rule": "equal keys: left first"
+      },
+      {
+        "compare": [
+          4.9,
+          5.3
+        ],
+        "emit": [
+          5.3,
+          6.05
+        ],
+        "identity": "p5"
+      }
+    ],
+    "result_hold": [
+      6.25,
+      8
+    ],
+    "witness_times": [
+      0.5,
+      4.325,
+      7.2
+    ]
+  },
+  "full": {
+    "source_sha256": "53e2a56058cf765ee2f6833afcf936d2a30998eef305e9e1bddc5cc3732c15f3",
+    "status": "frozen repaired source; render witness requested",
+    "duration": 74,
+    "beats": [
+      {
+        "name": "original input and contiguous split",
+        "interval": [
+          0,
+          9
+        ]
+      },
+      {
+        "name": "sorted heads bound all buried values",
+        "interval": [
+          9,
+          18
+        ]
+      },
+      {
+        "name": "emit minimum1",
+        "compare": [
+          18,
+          21
+        ],
+        "transport": [
+          21,
+          23
+        ],
+        "hold": [
+          23,
+          26
+        ]
+      },
+      {
+        "name": "emit2",
+        "compare": [
+          26,
+          29
+        ],
+        "transport": [
+          29,
+          31
+        ],
+        "hold": [
+          31,
+          34
+        ]
+      },
+      {
+        "name": "stable left-five tie",
+        "compare": [
+          34,
+          38
+        ],
+        "transport": [
+          38,
+          40
+        ],
+        "hold": [
+          40,
+          43
+        ]
+      },
+      {
+        "name": "right-five follows",
+        "compare": [
+          43,
+          46
+        ],
+        "transport": [
+          46,
+          48
+        ],
+        "hold": [
+          48,
+          51
+        ]
+      },
+      {
+        "name": "emit7",
+        "compare": [
+          51,
+          54
+        ],
+        "transport": [
+          54,
+          56
+        ],
+        "hold": [
+          56,
+          59
+        ]
+      },
+      {
+        "name": "right empty append8",
+        "compare": [
+          59,
+          62
+        ],
+        "transport": [
+          62,
+          64
+        ],
+        "hold": [
+          64,
+          67
+        ]
+      },
+      {
+        "name": "join actual split/merge construction and hold",
+        "interval": [
+          67,
+          74
+        ]
+      }
+    ],
+    "witness_times": [
+      1,
+      4.5,
+      7,
+      16,
+      22,
+      29.65,
+      36,
+      39,
+      56,
+      60,
+      63,
+      72
+    ]
+  }
+}

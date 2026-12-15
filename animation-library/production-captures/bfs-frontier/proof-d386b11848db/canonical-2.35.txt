@@ -1,0 +1,20 @@
+Browser tab: 6, Title: "Why breadth-first layers find a shortest path · Animation library", URL: "http://127.0.0.1:5175/?topic=bfs-frontier&mode=proof".
+0 AXWebArea Why breadth-first layers find a shortest path · Animation library, URL: 127.0.0.1:5175/?topic=bfs-frontier&mode=proof
+	1 container Why breadth-first layers find a shortest path animation player
+		2 AXWebArea Why breadth-first layers find a shortest path · Animation library, URL: 127.0.0.1:5175/?topic=bfs-frontier&mode=proof&embedded=1
+			3 container viewer
+				4 image Description: Why breadth-first layers find a shortest path, ID: canvas
+				5 container viewer-nav
+					6 link Description: Library, Value: 127.0.0.1:5175/
+					7 text Why breadth-first layers find a shortest path · motion proof
+					8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/bfs-frontier/candidates/proof-d386b11848db.js, ID: source-link
+					9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/bfs-frontier/proof-review-request.json, ID: review-link
+				10 container
+					11 button Description: Play, ID: play
+					12 text Animation progress
+					13 slider (settable, float) Description: Animation progress, Value: 2.3499999046325684, Details: 2.35, ID: scrubber
+					17 text 0:02 / 0:08
+					15 button Description: Fullscreen, ID: fullscreen
+				16 container Scene controls
+
+The focused UI element is 13 slider (settable, float) Description: Animation progress, Value: 2.3499999046325684, Details: 2.35, ID: scrubber

@@ -1,0 +1,1007 @@
+{
+  "title": "Why local divergence becomes boundary flux",
+  "audience": "Calculus learner comfortable with vectors, dot products, partial derivatives and integrals as weighted limits.",
+  "assumed": [
+    "vectors",
+    "dot-product",
+    "partial-derivative",
+    "integral-as-limit",
+    "sphere-area-volume"
+  ],
+  "concepts": [
+    {
+      "id": "closed-boundary",
+      "requires": []
+    },
+    {
+      "id": "oriented-patch",
+      "requires": [
+        "closed-boundary"
+      ]
+    },
+    {
+      "id": "signed-flux",
+      "requires": [
+        "oriented-patch"
+      ]
+    },
+    {
+      "id": "cell-geometry",
+      "requires": [
+        "signed-flux"
+      ]
+    },
+    {
+      "id": "face-difference",
+      "requires": [
+        "cell-geometry"
+      ]
+    },
+    {
+      "id": "local-derivative",
+      "requires": [
+        "face-difference"
+      ]
+    },
+    {
+      "id": "divergence",
+      "requires": [
+        "local-derivative"
+      ]
+    },
+    {
+      "id": "local-meaning",
+      "requires": [
+        "divergence"
+      ]
+    },
+    {
+      "id": "internal-cancellation",
+      "requires": [
+        "local-meaning"
+      ]
+    },
+    {
+      "id": "boundary-only",
+      "requires": [
+        "internal-cancellation"
+      ]
+    },
+    {
+      "id": "volume-integral",
+      "requires": [
+        "boundary-only"
+      ]
+    },
+    {
+      "id": "boundary-limit",
+      "requires": [
+        "volume-integral"
+      ]
+    },
+    {
+      "id": "divergence-theorem",
+      "requires": [
+        "boundary-limit"
+      ]
+    },
+    {
+      "id": "sphere-field",
+      "requires": [
+        "divergence-theorem"
+      ]
+    },
+    {
+      "id": "sphere-flux",
+      "requires": [
+        "sphere-field"
+      ]
+    },
+    {
+      "id": "sphere-check",
+      "requires": [
+        "sphere-flux"
+      ]
+    },
+    {
+      "id": "scope-limits",
+      "requires": [
+        "sphere-check"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mit-v10",
+      "url": "https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/divergance_thm/",
+      "coverage": [
+        "closed-boundary",
+        "oriented-patch",
+        "signed-flux",
+        "cell-geometry",
+        "face-difference",
+        "local-derivative",
+        "divergence",
+        "local-meaning",
+        "internal-cancellation",
+        "boundary-only",
+        "volume-integral",
+        "boundary-limit",
+        "divergence-theorem",
+        "sphere-field",
+        "sphere-flux",
+        "sphere-check",
+        "scope-limits"
+      ],
+      "scope": "Central local-to-global lesson and Example1; Examples2–3 and formal simple-domain proof are explicit follow-ups."
+    }
+  ],
+  "beats": [
+    {
+      "id": "enclosed-question",
+      "narration": "A field assigns an arrow to each position. These arrows are values, not particle paths. Around a fixed region, some arrows point out and others point in. Can measurements made throughout the interior tell us the net outward flux through its complete boundary?",
+      "requires": [],
+      "teaches": [
+        "closed-boundary"
+      ],
+      "dimension": "3d",
+      "visual": "A true curved boundary encloses a stationary region D. Sampled field arrows remain anchored while a brief camera reveal distinguishes front and back. Label S as the entire boundary, not merely the visible front.",
+      "objects": [
+        "region-D",
+        "boundary-S",
+        "field-samples"
+      ],
+      "pause_after": 0,
+      "authored_duration": 14,
+      "cues": [
+        {
+          "phrase": "These arrows are values",
+          "action": "Identify fixed field samples; keep particles absent.",
+          "fraction": 0,
+          "time": 0,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "its complete boundary",
+          "action": "Complete back/front boundary reveal and settle.",
+          "fraction": 0.42,
+          "time": 5.88,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 0,
+      "duration": 14,
+      "end": 14
+    },
+    {
+      "id": "outward-patch",
+      "narration": "Select a small patch of the boundary. Its area is positive. The unit normal tells us which way counts as outward. The same patch area with the opposite normal would count flux in the opposite direction.",
+      "requires": [
+        "closed-boundary"
+      ],
+      "teaches": [
+        "oriented-patch"
+      ],
+      "dimension": "3d",
+      "visual": "Retain one patch from S; draw the perpendicular outward unit normal with an inside/outside cue. Trace both patch edges and reveal its positive area. Show the opposite normal as a labelled orientation comparison before restoring outward.",
+      "objects": [
+        "region-D",
+        "boundary-S",
+        "selected-patch",
+        "normal",
+        "patch-area"
+      ],
+      "pause_after": 0,
+      "authored_duration": 18,
+      "cues": [
+        {
+          "phrase": "Its area is positive",
+          "action": "Fill patch and reveal positive area.",
+          "fraction": 0.12,
+          "time": 16.16,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "The unit normal",
+          "action": "Show perpendicular unit outward normal.",
+          "fraction": 0.3,
+          "time": 19.4,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "opposite normal",
+          "action": "Compare orientation only, leaving area unchanged.",
+          "fraction": 0.57,
+          "time": 24.259999999999998,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 14,
+      "duration": 18,
+      "end": 32
+    },
+    {
+      "id": "signed-flux",
+      "narration": "Only the component through the patch contributes to flux. For these local test arrows, outward gives a positive dot product, tangential gives zero, and inward gives a negative value. Multiplying this signed component by the positive patch area approximates the flux through a small curved patch.",
+      "requires": [
+        "oriented-patch"
+      ],
+      "teaches": [
+        "signed-flux"
+      ],
+      "dimension": "3d",
+      "visual": "Label controlled local test vectors; project one vector onto the fixed normal. Change the test vector through outward, tangent and inward cases without pretending these are trajectories. Preserve the patch and area; assemble signed component times area with an approximation sign for the curved patch after the geometry.",
+      "objects": [
+        "selected-patch",
+        "normal",
+        "test-field-vector",
+        "normal-component",
+        "patch-area",
+        "flux-term"
+      ],
+      "pause_after": 0,
+      "authored_duration": 18,
+      "cues": [
+        {
+          "phrase": "Only the component",
+          "action": "Reveal the normal projection of the test vector.",
+          "fraction": 0,
+          "time": 32,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "tangential gives zero",
+          "action": "Set tangent vector and show zero normal component.",
+          "fraction": 0.28,
+          "time": 37.04,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "inward gives a negative",
+          "action": "Set inward vector; preserve positive area.",
+          "fraction": 0.48,
+          "time": 40.64,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "Multiplying this signed component",
+          "action": "Build the flux product and hold it.",
+          "fraction": 0.67,
+          "time": 44.06,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 32,
+      "duration": 18,
+      "end": 50
+    },
+    {
+      "id": "measuring-cell",
+      "narration": "Now use a small rectangular measuring cell. It stays fixed in space. Its six faces have outward normals, so opposite faces point in opposite directions. Each face area is a product of two side lengths; the volume uses all three.",
+      "requires": [
+        "signed-flux"
+      ],
+      "teaches": [
+        "cell-geometry"
+      ],
+      "dimension": "3d",
+      "visual": "Carry the oriented-patch role into one highlighted cell face; build other five faces around it. World edges show positive side lengths. Pair the opposite normals, then assemble face area and volume from the actual dimensions. State measuring cell, not moving fluid parcel.",
+      "objects": [
+        "cell",
+        "cell-faces",
+        "normals",
+        "side-lengths",
+        "face-area",
+        "cell-volume"
+      ],
+      "pause_after": 0,
+      "authored_duration": 18,
+      "cues": [
+        {
+          "phrase": "It stays fixed",
+          "action": "Keep cell stationary while introducing six face normals.",
+          "fraction": 0.1,
+          "time": 51.8,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "opposite faces",
+          "action": "Emphasize opposite x-face normals.",
+          "fraction": 0.35,
+          "time": 56.3,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "volume uses all three",
+          "action": "Build positive volume from retained edges.",
+          "fraction": 0.65,
+          "time": 61.7,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 50,
+      "duration": 18,
+      "end": 68
+    },
+    {
+      "id": "opposite-faces",
+      "narration": "Write the field components as M, N and P. For this normalized illustration, M equals one plus x squared. At both x faces the field points right, but the left outward normal points left. The two signed contributions are minus M at the left face times area, and plus M at the right face times the same area. Their sum is a difference, not the sum of two arrow lengths.",
+      "requires": [
+        "cell-geometry"
+      ],
+      "teaches": [
+        "face-difference"
+      ],
+      "dimension": "3d",
+      "visual": "Use the actual dimensionless field F=(1+x²,y,z). Keep common x-face area visible. At the lower corner (1,0,0), lower x=1 face and upper x=1+h face, show actual cyan vectors, opposite gold normals, and computed negative/positive flux. Reveal the difference while retaining both faces and positive area. These products are exact because M is constant across each x face.",
+      "objects": [
+        "cell",
+        "field-samples",
+        "left-face",
+        "right-face",
+        "left-normal",
+        "right-normal",
+        "face-area",
+        "signed-face-pair"
+      ],
+      "pause_after": 0,
+      "authored_duration": 28,
+      "cues": [
+        {
+          "phrase": "normalized illustration",
+          "action": "Define normalized coordinates/field and highlight M.",
+          "fraction": 0,
+          "time": 68,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "left outward normal points left",
+          "action": "Show same-direction field vectors against opposite normals.",
+          "fraction": 0.24,
+          "time": 74.72,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "two signed contributions",
+          "action": "Reveal minus/plus actual face values.",
+          "fraction": 0.48,
+          "time": 81.44,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "Their sum is a difference",
+          "action": "Combine only the accounting terms; keep geometry.",
+          "fraction": 0.72,
+          "time": 88.16,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 68,
+      "duration": 28,
+      "end": 96
+    },
+    {
+      "id": "local-quotient",
+      "narration": "Divide that face-pair flux by the cell volume. The common face area cancels, leaving the change in M divided by the separation h. At x equals one, our finite quotient is two plus h. Shrinking h makes it approach two, the x derivative here. A finite difference is not already a derivative. The limit is what removes the cell size.",
+      "requires": [
+        "face-difference"
+      ],
+      "teaches": [
+        "local-derivative"
+      ],
+      "dimension": "3d",
+      "visual": "Retain lower corner x=1 and visibly shrink the actual cell from h=.8 to .4, .2, .1. Compute exact finite quotient 2+h and separately display derivative 2. Match the shrinking h edge to the denominator; never replace equality with a derivative prematurely. End on limit notation with a real reading interval.",
+      "objects": [
+        "cell",
+        "signed-face-pair",
+        "face-area",
+        "cell-volume",
+        "h-edge",
+        "finite-quotient",
+        "derivative-limit"
+      ],
+      "pause_after": 0,
+      "authored_duration": 32,
+      "cues": [
+        {
+          "phrase": "common face area cancels",
+          "action": "Cancel matching positive area factors after division.",
+          "fraction": 0.04,
+          "time": 97.28,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "finite quotient is two plus h",
+          "action": "Show actual finite h=.8 value 2.8 versus derivative 2.",
+          "fraction": 0.26,
+          "time": 104.32,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "Shrinking h",
+          "action": "Shrink cell and update quotient through computed values.",
+          "fraction": 0.44,
+          "time": 110.08,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "The limit",
+          "action": "Hold limiting relation while finite cell stays explicitly finite.",
+          "fraction": 0.78,
+          "time": 120.96000000000001,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 96,
+      "duration": 32,
+      "end": 128
+    },
+    {
+      "id": "three-pairs",
+      "narration": "The y faces similarly measure how N changes in y, and the z faces measure how P changes in z. Add the three directional contributions. For a sufficiently small cell, net outward flux is approximately this sum times volume. The limiting sum is the divergence: one scalar measuring local net outward flux per unit volume.",
+      "requires": [
+        "local-derivative"
+      ],
+      "teaches": [
+        "divergence"
+      ],
+      "dimension": "3d",
+      "visual": "Restore h=1 explicitly at the same lower corner (1,0,0); this retained cell becomes B and remains one member of the eight-cell partition. Highlight each coordinate face pair in turn. Assemble actual x/y/z finite contributions and their derivative counterparts in matching colors. Name divergence only after all three derivatives have appeared; generic finite-cell statement uses approximation.",
+      "objects": [
+        "cell",
+        "six-face-pairs",
+        "directional-fluxes",
+        "derivative-terms",
+        "divergence-scalar"
+      ],
+      "pause_after": 0,
+      "authored_duration": 26,
+      "cues": [
+        {
+          "phrase": "y faces similarly",
+          "action": "Highlight y pair, its positive area and N difference.",
+          "fraction": 0.02,
+          "time": 128.52,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "z faces",
+          "action": "Reveal analogous z relation.",
+          "fraction": 0.22,
+          "time": 133.72,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "Add the three",
+          "action": "Assemble all three contributions without losing signs.",
+          "fraction": 0.44,
+          "time": 139.44,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "The limiting sum",
+          "action": "Name the scalar divergence and hold definition.",
+          "fraction": 0.7,
+          "time": 146.2,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 128,
+      "duration": 26,
+      "end": 154
+    },
+    {
+      "id": "meaning-and-units",
+      "narration": "Divergence is a signed local rate density, not an extra arrow. If the field is velocity, flux has volume-per-time units and divergence has inverse-time units. It describes fractional expansion of a small material volume. It does not, by itself, say that matter is created: mass balance also depends on density and storage.",
+      "requires": [
+        "divergence"
+      ],
+      "teaches": [
+        "local-meaning"
+      ],
+      "dimension": "3d",
+      "visual": "Keep the fixed measuring cell, field arrows and scalar record. Attach units to flux/volume ratio for the conditional velocity interpretation. A concise distinction separates the existing mathematical field from particle motion or mass creation; no expanding-box metaphor is substituted for the current argument.",
+      "objects": [
+        "cell",
+        "field-samples",
+        "divergence-scalar",
+        "units-ratio"
+      ],
+      "pause_after": 0,
+      "authored_duration": 18,
+      "cues": [
+        {
+          "phrase": "not an extra arrow",
+          "action": "Keep scalar separate from field arrows.",
+          "fraction": 0,
+          "time": 154,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "If the field is velocity",
+          "action": "Reveal conditional flux/volume units.",
+          "fraction": 0.27,
+          "time": 158.86,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "does not, by itself",
+          "action": "Hold mass-balance qualification near the scalar.",
+          "fraction": 0.63,
+          "time": 165.34,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 154,
+      "duration": 18,
+      "end": 172
+    },
+    {
+      "id": "shared-face",
+      "narration": "Place a neighboring measuring cell beside the first. At their shared face, each point has only one field value. That face points outward from the left cell and inward toward the right cell, so the cells use opposite outward normals. The same surface integral occurs once with a plus sign and once with a minus sign. Adding the cells cancels these accounting terms. The field itself has not disappeared.",
+      "requires": [
+        "local-meaning"
+      ],
+      "teaches": [
+        "internal-cancellation"
+      ],
+      "dimension": "3d",
+      "visual": "Use adjacent cells A=[0,1]×[0,1]² and B=[1,2]×[0,1]² in the same normalized field. Shared face x=1 has exact flux +2 from A and −2 from B. Show one spatial field sample at a selected point with two offset labelled normals referencing the identical face. A brief camera reveal exposes the interface. Pair the +2/−2 records; retain the cyan field when the sum becomes zero.",
+      "objects": [
+        "cell-A",
+        "cell-B",
+        "shared-face-x1",
+        "shared-field-vector",
+        "normal-A",
+        "normal-B",
+        "flux-A",
+        "flux-B"
+      ],
+      "pause_after": 0,
+      "authored_duration": 32,
+      "cues": [
+        {
+          "phrase": "At their shared face",
+          "action": "Complete adjacency; identify one persistent interface.",
+          "fraction": 0.08,
+          "time": 174.56,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "opposite outward normals",
+          "action": "Reveal both normals tied to their cell interiors.",
+          "fraction": 0.28,
+          "time": 180.96,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "once with a plus sign",
+          "action": "Construct exact +2 and −2 records from same face.",
+          "fraction": 0.49,
+          "time": 187.68,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "The field itself",
+          "action": "Cancel records; keep field and geometry visible.",
+          "fraction": 0.76,
+          "time": 196.32,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 172,
+      "duration": 32,
+      "end": 204
+    },
+    {
+      "id": "partition-cancellation",
+      "narration": "The same cancellation happens at every internal interface. In this eight-cell partition, each internal face belongs to two cells with opposite outward normals. Pair all of those terms. What remains is precisely the flux through the outside of the combined region. No internal face belongs to that outer boundary.",
+      "requires": [
+        "internal-cancellation"
+      ],
+      "teaches": [
+        "boundary-only"
+      ],
+      "dimension": "3d",
+      "visual": "Build actual 2×2×2 partition of [0,2]³. Persistent face IDs track 12 internal interfaces, each with two orientations, and 24 exterior face pieces. Highlight paired internal faces sequentially then in families; cancel signed records, not physical field arrows. Construct signed exterior face-pair contributions (−4+20),(0+8),(0+8), then add16+8+8=32. Retain the outer boundary through later subdivision.",
+      "objects": [
+        "partition-cells",
+        "internal-face-pairs",
+        "exterior-faces",
+        "field-samples",
+        "boundary-total"
+      ],
+      "pause_after": 0,
+      "authored_duration": 30,
+      "cues": [
+        {
+          "phrase": "eight-cell partition",
+          "action": "Build eight counted cells from the two-cell world.",
+          "fraction": 0,
+          "time": 204,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "Pair all of those terms",
+          "action": "Highlight and cancel all 12 internal interface pairs.",
+          "fraction": 0.25,
+          "time": 211.5,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "What remains",
+          "action": "Emphasize only 24 exterior face pieces and net 32.",
+          "fraction": 0.68,
+          "time": 224.4,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 204,
+      "duration": 30,
+      "end": 234
+    },
+    {
+      "id": "volume-sum",
+      "narration": "Inside, approximate each cell flux by its divergence sample times its volume. Our lower-corner samples give a total of twenty-four for this coarse partition, while exact outward flux is thirty-two. Refining the cells gives twenty-eight, then thirty. The discrepancy shrinks. In the limit these weighted local samples become the volume integral of divergence.",
+      "requires": [
+        "boundary-only"
+      ],
+      "teaches": [
+        "volume-integral"
+      ],
+      "dimension": "3d",
+      "visual": "Use exactly the visible cell membership and lower-x-corner sampling rule. For n³ cells with n=2,4,8 in the same region, display computed sums 24, 28, 30 and exact boundary flux 32 on one scale. Refinement is geometric; do not silently replace lower-corner samples with cell averages. Show counts 8, 64, 512 and positive volumes.",
+      "objects": [
+        "partition-cells",
+        "divergence-samples",
+        "cell-volumes",
+        "volume-sum",
+        "boundary-total",
+        "refinement-n"
+      ],
+      "pause_after": 0,
+      "authored_duration": 42,
+      "cues": [
+        {
+          "phrase": "lower-corner samples",
+          "action": "Mark all actual sample corners, then show one divergence value times its positive volume.",
+          "fraction": 0.05,
+          "time": 236.1,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "total of twenty-four",
+          "action": "Transfer all eight matching sample-times-volume products, then collect the two x-layer groups into24; retain exact32.",
+          "fraction": 0.24,
+          "time": 244.08,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "Refining the cells",
+          "action": "Retain outer boundary while adding subdivisions. Show actual per-layer membership, cell volume and sampled contribution before totals28 and30.",
+          "fraction": 0.45,
+          "time": 252.9,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "In the limit",
+          "action": "Reveal volume integral after shrinking discrepancy.",
+          "fraction": 0.85,
+          "time": 269.7,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 234,
+      "duration": 42,
+      "end": 276
+    },
+    {
+      "id": "smooth-boundary",
+      "narration": "A curved boundary is not exactly a finite staircase of boxes. Near a smooth patch, the small coordinate faces combine as oriented areas. As the cells shrink, the field varies less across that patch, and the combined flux approaches the smooth-surface flux. With a continuously differentiable field and a piecewise smooth boundary, the interior and boundary limits agree.",
+      "requires": [
+        "volume-integral"
+      ],
+      "teaches": [
+        "boundary-limit"
+      ],
+      "dimension": "3d",
+      "visual": "Explicitly label geometric limit. Replace only the region boundary representation with a curved patch and a local coordinate-face staircase. Show finite mismatch, outward normal components and combined oriented area, then refine. Keep signed area-vector correspondence visible; do not claim a finite voxel surface equals the curved surface. This is the proof-outline bridge, not the deferred analytic graph proof.",
+      "objects": [
+        "smooth-patch",
+        "staircase-faces",
+        "outward-normals",
+        "oriented-area-sum",
+        "field-samples",
+        "refinement-n"
+      ],
+      "pause_after": 0,
+      "authored_duration": 24,
+      "cues": [
+        {
+          "phrase": "not exactly",
+          "action": "Show finite staircase and smooth patch together.",
+          "fraction": 0,
+          "time": 276,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "combine as oriented areas",
+          "action": "Match coordinate face area-vectors to patch orientation.",
+          "fraction": 0.25,
+          "time": 282.0,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "As the cells shrink",
+          "action": "Refine while retaining visible approximation marker.",
+          "fraction": 0.49,
+          "time": 287.76,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "limits agree",
+          "action": "Hold conditions and limiting correspondence.",
+          "fraction": 0.78,
+          "time": 294.72,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 276,
+      "duration": 24,
+      "end": 300
+    },
+    {
+      "id": "theorem",
+      "narration": "That is the divergence theorem. The volume integral adds local divergence throughout D. The surface integral counts only outward flux through the complete boundary S. Their equality joins the local and global descriptions. Keep the assumptions: a closed piecewise smooth boundary and a field continuously differentiable across the enclosed region.",
+      "requires": [
+        "boundary-limit"
+      ],
+      "teaches": [
+        "divergence-theorem"
+      ],
+      "dimension": "3d",
+      "visual": "Retain region D and boundary S from the reconstructed world. The two accumulated quantities become the corresponding integrals with readable domains; outward normal is still visible on S. Completed theorem and assumptions hold cleanly.",
+      "objects": [
+        "region-D",
+        "boundary-S",
+        "normal",
+        "volume-integral",
+        "surface-integral",
+        "assumption-label"
+      ],
+      "pause_after": 0,
+      "authored_duration": 18,
+      "cues": [
+        {
+          "phrase": "volume integral",
+          "action": "Map accumulated cell contributions into the volume side.",
+          "fraction": 0.08,
+          "time": 301.44,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "surface integral",
+          "action": "Map retained exterior contributions into surface side.",
+          "fraction": 0.3,
+          "time": 305.4,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "Their equality",
+          "action": "Reveal equality only after both sides exist.",
+          "fraction": 0.53,
+          "time": 309.54,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 300,
+      "duration": 18,
+      "end": 318
+    },
+    {
+      "id": "radial-example",
+      "narration": "Now check an exact example: a sphere of radius a with the normalized radial field F equals r, the position vector. At every boundary point, r has length a and points in the outward-normal direction. Therefore its normal component is a everywhere on the sphere.",
+      "requires": [
+        "divergence-theorem"
+      ],
+      "teaches": [
+        "sphere-field"
+      ],
+      "dimension": "3d",
+      "visual": "Explicit field-and-region change. Build radial field from actual sphere sample points; show radius a, unit outward n=r/a and F=r at one selected point, then analogous samples around front and back. Stable camera shows actual 3D sphere, not a flat circle.",
+      "objects": [
+        "sphere-D",
+        "sphere-S",
+        "radius-a",
+        "position-r",
+        "sphere-normals",
+        "radial-field"
+      ],
+      "pause_after": 0,
+      "authored_duration": 22,
+      "cues": [
+        {
+          "phrase": "exact example",
+          "action": "Label new field/region and normalized values.",
+          "fraction": 0,
+          "time": 318,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "At every boundary point",
+          "action": "Connect selected radius, field vector and unit normal.",
+          "fraction": 0.26,
+          "time": 323.72,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "everywhere on the sphere",
+          "action": "Reveal correspondence across actual sphere samples.",
+          "fraction": 0.64,
+          "time": 332.08,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 318,
+      "duration": 22,
+      "end": 340
+    },
+    {
+      "id": "sphere-surface",
+      "narration": "Each sphere patch contributes a times its area. Add those positive areas: together they make the sphere area, four pi a squared. So the total outward flux is four pi a cubed. Unequal mesh patches do not count equally; it is their area, not the number of arrows, that we sum.",
+      "requires": [
+        "sphere-field"
+      ],
+      "teaches": [
+        "sphere-flux"
+      ],
+      "dimension": "3d",
+      "visual": "Use equal-area latitude-coordinate patches or explicitly calculated unequal area weights. Highlight selected patch flux aΔA; assemble actual patch areas to 4πa², then multiply by retained a. Preserve the sphere and all radial arrow roles; do not infer flux from arbitrary mesh count.",
+      "objects": [
+        "sphere-S",
+        "sphere-patches",
+        "patch-weights",
+        "normal-component-a",
+        "surface-result"
+      ],
+      "pause_after": 0,
+      "authored_duration": 24,
+      "cues": [
+        {
+          "phrase": "Each sphere patch",
+          "action": "Highlight one actual area-weighted contribution.",
+          "fraction": 0.04,
+          "time": 340.96,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "Add those positive areas",
+          "action": "Accumulate all actual patch weights.",
+          "fraction": 0.25,
+          "time": 346.0,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "total outward flux",
+          "action": "Complete a×4πa² and hold 4πa³.",
+          "fraction": 0.6,
+          "time": 354.4,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 340,
+      "duration": 24,
+      "end": 364
+    },
+    {
+      "id": "sphere-volume",
+      "narration": "For the same field, the three component derivatives are one, one and one. Divergence is three everywhere. The sphere volume is four pi a cubed divided by three, so the interior integral also gives four pi a cubed. This checks the theorem in one case; the cancellation argument explains why it works beyond this example.",
+      "requires": [
+        "sphere-flux"
+      ],
+      "teaches": [
+        "sphere-check"
+      ],
+      "dimension": "3d",
+      "visual": "Keep surface result visible. Highlight radial field component slopes along x,y,z, build scalar 3 and multiply the labelled exact sphere volume. Both independently computed results remain on one line only after construction. No arbitrary cube voxel count substitutes for exact sphere volume.",
+      "objects": [
+        "sphere-D",
+        "radial-field",
+        "component-slopes",
+        "sphere-volume",
+        "surface-result",
+        "volume-result"
+      ],
+      "pause_after": 0,
+      "authored_duration": 22,
+      "cues": [
+        {
+          "phrase": "three component derivatives",
+          "action": "Build 1+1+1 from the field components.",
+          "fraction": 0.04,
+          "time": 364.88,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "sphere volume",
+          "action": "Show exact sphere volume and its product with 3.",
+          "fraction": 0.3,
+          "time": 370.6,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "also gives",
+          "action": "Complete second result beside retained first.",
+          "fraction": 0.64,
+          "time": 378.08,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 364,
+      "duration": 22,
+      "end": 386
+    },
+    {
+      "id": "reconstruct-and-limits",
+      "narration": "The chain is local differences, shared-face cancellation, and refinement to the boundary. The exact sphere calculation agrees. An open patch is not the complete boundary, and a singularity inside breaks the smooth-field assumption used here. Those need additional analysis. Within this scope, local divergence and total outward boundary flux are two ways to count the same quantity.",
+      "requires": [
+        "sphere-check"
+      ],
+      "teaches": [
+        "scope-limits"
+      ],
+      "dimension": "3d",
+      "visual": "Return via retained semantic objects to the local face pair and neighboring-cell interface, then the enclosing sphere. Briefly mark a missing patch and an excluded singular point as out-of-scope conditions, not solved examples. End with complete boundary restored and theorem visible.",
+      "objects": [
+        "signed-face-pair",
+        "shared-face",
+        "boundary-S",
+        "theorem",
+        "scope-limits"
+      ],
+      "pause_after": 0,
+      "authored_duration": 20,
+      "cues": [
+        {
+          "phrase": "local differences",
+          "action": "Recall face-pair difference on actual cell.",
+          "fraction": 0,
+          "time": 386,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "shared-face cancellation",
+          "action": "Recall same interface with opposite normals.",
+          "fraction": 0.18,
+          "time": 389.6,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "An open patch",
+          "action": "Show boundary opening and assumption warning.",
+          "fraction": 0.44,
+          "time": 394.8,
+          "timing_basis": "authored_visual_timing"
+        },
+        {
+          "phrase": "Within this scope",
+          "action": "Restore complete smooth case and final theorem.",
+          "fraction": 0.72,
+          "time": 400.4,
+          "timing_basis": "authored_visual_timing"
+        }
+      ],
+      "start": 386,
+      "duration": 20,
+      "end": 406
+    }
+  ],
+  "visual_iteration_only": true,
+  "timing_basis": "authored_visual_timing",
+  "audio_status": "deferred; no synthesis/mux",
+  "review_status": "design_pending_independent_review",
+  "fresh_context_test": false,
+  "duration": 130.0,
+  "source_start": 276.0,
+  "proof_scope": "Source seconds 276–406; beat/cue clocks remain source-relative"
+}

@@ -1,0 +1,115 @@
+{
+  "source_sha256": "a67fcf1875f9f062687673e5119e47b9f25882f0d0edac7807b3099ac4980b65",
+  "duration": 68,
+  "engine": "unchanged vendor animlib dist/core.js; default compile budget",
+  "modality": "native compilation and evaluateScene; no visual self-pass",
+  "sampleCount": 2041,
+  "freezeAnnotation": {
+    "text": "physical time frozen",
+    "compiledTex": "\\text{physical time frozen}",
+    "visibleIntervals": [
+      [
+        0,
+        6
+      ],
+      [
+        14,
+        33
+      ],
+      [
+        43,
+        49
+      ],
+      [
+        61,
+        68
+      ]
+    ],
+    "hiddenDuringPropagation": [
+      [
+        6,
+        14
+      ],
+      [
+        33,
+        43
+      ],
+      [
+        49,
+        61
+      ]
+    ],
+    "conservativePixelBounds": {
+      "left": 779.5,
+      "right": 1085.5,
+      "top": 102.6,
+      "bottom": 135
+    },
+    "check": "exact compiled TeX and no control characters verified at all 2041 samples; visibility matches frozen physical parameter",
+    "preservedExistingFrames": {
+      "baseline": "b408ba3260fba768046e3523ec5d45792efdba2c6826741db5f053512220a430",
+      "sampleCount": 28,
+      "method": "Deep equality of native evaluated frames excluding only the new annotation"
+    }
+  },
+  "tolerance": {
+    "sum": 1e-8,
+    "fixedX": 1e-8,
+    "endpoint": 1e-8,
+    "analyticTranslation": 0.005
+  },
+  "measured": {
+    "sumError": 3.2612801348363973e-16,
+    "analyticError": 0.00312358383459288,
+    "endpointError": 8.881784197001252e-16,
+    "maxFixedXError": 0,
+    "replicaEndpointError": 7.771561172376096e-16,
+    "minOrangeLabelWaveClearanceWorld": 0.12849999999999992,
+    "minOrangeLabelWaveClearancePx": 11.564999999999992
+  },
+  "sampling": {
+    "spatialStep": 0.2,
+    "temporalKeyframeStep": 0.5,
+    "nativeInterpolation": "linear between analytically computed keyframes; resultant interpolation preserves exact sum"
+  },
+  "inspectedNativeTimes": [
+    0,
+    2,
+    3,
+    6,
+    10,
+    14,
+    15,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    33,
+    38,
+    43,
+    44,
+    49,
+    54,
+    58,
+    61,
+    68
+  ],
+  "tracks": 1350,
+  "claims": [
+    "fixed material x throughout",
+    "all 61 resultant coordinates equal component sum",
+    "all four pointwise chain endpoints lie on resultant after addition",
+    "exact cancellation at d=0",
+    "opposite-sign Gaussian packets preserve identity and translation direction",
+    "no energy or velocity claim",
+    "physical-time freezes visibly qualified"
+  ]
+}

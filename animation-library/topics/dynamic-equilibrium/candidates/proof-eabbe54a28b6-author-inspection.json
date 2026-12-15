@@ -1,0 +1,193 @@
+{
+  "topic": "dynamic-equilibrium",
+  "revision": "r0",
+  "source": "proof.js",
+  "source_sha256": "eabbe54a28b6ff3516b0f2cc99298eaffbff179093b6800cab89f3be7eff4514",
+  "author": "/root/animation_library_orchestrator/equilibrium_author_v4",
+  "captureOperator": "/root",
+  "modality": "11 native live slider-seek PNGs, actual view_image inspection; stills only",
+  "baseline": "All three ani1 approved/rejected baseline PNGs viewed before authoring.",
+  "authorStatus": "revise: obsolete comparison rail conflicts with pulsing particle",
+  "findings": [
+    {
+      "id": "DE-PROOF-R0-01",
+      "severity": "material readability/ownership",
+      "time": 6.64,
+      "objects": [
+        "particle-10",
+        "common-end"
+      ],
+      "description": "The emphasized current particle touches or nearly merges visually with the historical rate comparison rail. This can falsely connect a converting particle to the sum endpoint.",
+      "requiredRepair": "Retire both comparison rails after equality reading hold and before first illustrative conversion; verify affected events and full context from new-source native images.",
+      "discoveredBy": "/root/animation_library_orchestrator/equilibrium_author_v4",
+      "discoveryModality": "actual native still inspection",
+      "parentVerdictSupplied": false,
+      "parentCuePrecededDiscovery": false,
+      "sourceEdited": false
+    }
+  ],
+  "images": [
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/proof-eabbe54a28b6/0.400-1280x720.png",
+      "sha256": "6a060e785fbb3eca3df5d1eba8e6a27f057d25c071ec26ec1d22b328caf02fa0",
+      "requestedTime": 0.4,
+      "observedSliderTime": 0.4,
+      "actualAXSliderValue": 0.4000000059604645,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed": true,
+      "viewMethod": "tools.view_image native PNG, emitted image and visually inspected in this author turn",
+      "finding": "Setup: eight teal and four orange particles each own exactly one visible segment through an unambiguous short leader. Orange segments visibly double teal lengths. Snapshot cue, reference scope and fixed constants are legible. No control interference."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/proof-eabbe54a28b6/1.300-1280x720.png",
+      "sha256": "1868e9d9dafef5c620005a61285e5129245b38869b29b8a0b1cba11f07349632",
+      "requestedTime": 1.3,
+      "observedSliderTime": 1.3,
+      "actualAXSliderValue": 1.2999999523162842,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed": true,
+      "viewMethod": "tools.view_image native PNG, emitted image and visually inspected in this author turn",
+      "finding": "Frozen setup retained at boundary. Repeated spacing describes separate particles; attached lengths carry propensities. Current8/4 and reference8/4 agree. No visible text collision."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/proof-eabbe54a28b6/2.350-1280x720.png",
+      "sha256": "3e955e80c305c84a6b6c6c1396210b14ebdb99031a10cc47fa4b2793fa030c98",
+      "requestedTime": 2.35,
+      "observedSliderTime": 2.35,
+      "actualAXSliderValue": 2.3499999046325684,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed": true,
+      "viewMethod": "tools.view_image native PNG, emitted image and visually inspected in this author turn",
+      "finding": "Hard interior: same short/long segments translate toward contiguous sums. Ownership leaders have retired. Segments remain separated and particles fixed; no numerical total is asserted while summation is incomplete. Sample does not establish uninterrupted identity tracking."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/proof-eabbe54a28b6/3.200-1280x720.png",
+      "sha256": "d21a56d3500de73c106a59659470f25ce376d11f0e5c6c42c140153030bae712",
+      "requestedTime": 3.2,
+      "observedSliderTime": 3.2,
+      "actualAXSliderValue": 3.200000047683716,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed": true,
+      "viewMethod": "tools.view_image native PNG, emitted image and visually inspected in this author turn",
+      "finding": "Construction completion boundary: two visibly equal contiguous lengths share endpoints; rate total expressions and guide fade have not visibly developed at this exact boundary. No incoming segment is double-counted."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/proof-eabbe54a28b6/4.600-1280x720.png",
+      "sha256": "6483ba1d6c906e9925bde97b789602d3f2a8773b62004dc08ac4f2ecbc0e6bad",
+      "requestedTime": 4.6,
+      "observedSliderTime": 4.6,
+      "actualAXSliderValue": 4.599999904632568,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed": true,
+      "viewMethod": "tools.view_image native PNG, emitted image and visually inspected in this author turn",
+      "finding": "Completed rate equations show8×0.5=4 and4×1=4. Segment separators preserve8 versus4 contributors; common endpoint rails compare equal totals. The initial hold cue has just retired; no event yet changes counts."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/proof-eabbe54a28b6/5.160-1280x720.png",
+      "sha256": "6b708a3785b7154b23c7e15887b56518ef4b7d4d69c32e6a2b79a8c174a17b3d",
+      "requestedTime": 5.16,
+      "observedSliderTime": 5.16,
+      "actualAXSliderValue": 5.159999847412109,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed": true,
+      "viewMethod": "tools.view_image native PNG, emitted image and visually inspected in this author turn",
+      "finding": "First representative event: upper-left particle is orange and enlarged; tally correctly reads7A+5B=12. Reference8A,4B remains explicit above unchanged rate equations. Illustrative event/timing cues are legible."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/proof-eabbe54a28b6/5.820-1280x720.png",
+      "sha256": "5b986dd9413bf6f20c5d1dcfb4e0121389633e28763e5e25eb2f4caf7bea8480",
+      "requestedTime": 5.82,
+      "observedSliderTime": 5.82,
+      "actualAXSliderValue": 5.820000171661377,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed": true,
+      "viewMethod": "tools.view_image native PNG, emitted image and visually inspected in this author turn",
+      "finding": "Second separate event: bottom second particle is teal and enlarged; current8A+4B=12. Upper-left orange particle stays at its established position. The sequence is not a visibly synchronized pair."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/proof-eabbe54a28b6/6.640-1280x720.png",
+      "sha256": "ebe48287ab7d2b8645a2e1717cd7a54265e5b0ba9213ad9c56bde756335f91d4",
+      "requestedTime": 6.64,
+      "observedSliderTime": 6.64,
+      "actualAXSliderValue": 6.639999866485596,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed": true,
+      "viewMethod": "tools.view_image native PNG, emitted image and visually inspected in this author turn",
+      "finding": "Third separate event: bottom third particle is teal and enlarged; current9A+3B=12. MATERIAL FINDING: enlarged particle-10 visibly touches or nearly merges with common-end rail, suggesting a connection to rate endpoint. Retire comparison rails before events."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/proof-eabbe54a28b6/7.400-1280x720.png",
+      "sha256": "cc9c1d4516efd19e023cc7e340e9c20bcb3ef4cbbb739003ee55231972797afa",
+      "requestedTime": 7.4,
+      "observedSliderTime": 7.4,
+      "actualAXSliderValue": 7.400000095367432,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed": true,
+      "viewMethod": "tools.view_image native PNG, emitted image and visually inspected in this author turn",
+      "finding": "Final teaching hold: explicit current-tally-frozen cue; current9/3 differs from reference8/4. Equations remain scoped by reference heading. Rail now has clearance from unscaled particle but remains obsolete in live-count region."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/proof-eabbe54a28b6/7.999-1280x720.png",
+      "sha256": "d5d8df4193f79edfad6f80db583059fb07fc3ad3162e0af3c3a7e6cea08f258e",
+      "requestedTime": 7.999,
+      "observedSliderTime": 7.999,
+      "actualAXSliderValue": 7.999000072479248,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewed": true,
+      "viewMethod": "tools.view_image native PNG, emitted image and visually inspected in this author turn",
+      "finding": "Near-end canonical frame: all particles visible and current9/3 conserved. Frozen-inspection and illustrative-timing cues prevent stopped-chemistry or measured-rate claims. No glyph/control overlap."
+    },
+    {
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/dynamic-equilibrium/proof-eabbe54a28b6/7.999-1530x1039.png",
+      "sha256": "7c6984fa230b95d8ec5e9ed784a23485329598cce03544b71fab10313263fc78",
+      "requestedTime": 7.999,
+      "observedSliderTime": 7.999,
+      "actualAXSliderValue": 7.999000072479248,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "viewed": true,
+      "viewMethod": "tools.view_image native PNG, emitted image and visually inspected in this author turn",
+      "finding": "Near-end tall viewport: entire canonical composition, equations, cues and controls fit together after letterboxing. World/text relative positions retained. This still is not a browser fullscreen or resize-motion test."
+    }
+  ],
+  "semanticsAssessment": "Per-particle lengths and visible sum endpoints earn equal mean directional totals for the reference8/4 state. Current count labels truthfully become7/5,8/4,9/3. Explicit reference and illustrative-event cues separate these meanings. Persistent segments sit near changed particle rows after the events: stronger local reference placement may help, but no additional material claim is asserted without independent review.",
+  "limits": [
+    "No playback observed by this author.",
+    "Sparse stills cannot establish motion smoothness, attention timing, uninterrupted identity perception or play/pause/seek behavior.",
+    "Tall viewport inspected only at7.999s.",
+    "Native still near7.999s is not exact8s endpoint; exact endpoint checked separately through native evaluation.",
+    "This receipt is author inspection, not independent acceptance. Full expansion remains blocked on independent proof gate."
+  ]
+}

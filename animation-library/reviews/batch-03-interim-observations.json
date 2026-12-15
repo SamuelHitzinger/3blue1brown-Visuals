@@ -1,0 +1,39 @@
+{
+  "status": "All three full lessons accepted: competitive-occupancy72s, gradient-projection78s, merge-invariant74s. Historical issue entries below retain their discovery-time status; final outcomes are in batch-03-full-gates.json. Nine complete lessons total640s. Copied-skill checkpoint now due.",
+  "skillVersion": "v2",
+  "evidenceOfWorkflowChange": "Both current proof authors viewed source-bound native candidate images and saved receipts before independent live gates. Competitive-occupancy author detected lower-pocket-lip crowding in original0b5424... and repaired labels before parent gate; currentbc2497... reinspection receipt exists. Parent viewed original t4.4 image and verified repaired live state.",
+  "limits": "Shows inspection step executed and changed one candidate. Does not establish general generation improvement, all-frame quality, or final lesson quality. Parent corrections, different topics and detailed briefs remain confounders.",
+  "additionalEvidence": [
+    {
+      "topic": "merge-invariant",
+      "candidate": "proof",
+      "source": "3ad56fbf9440eb25e0697606b12f0520ef1fc205c43f463e192ad59192aa2469",
+      "issue": "Original-position badge crosses its own token enclosure; external-only glyph collision checks missed it.",
+      "origin": "Parent preliminary still suspicion sent to orchestrator; author then independently inspected all captures and measured exact own-enclosure defect. Not an unprompted author discovery.",
+      "repair": "Move badge5px upward at same font; add own-enclosure contour containment check. Replacement07d6e135 awaits fresh rendering."
+    },
+    {
+      "topic": "competitive-occupancy",
+      "candidate": "scene",
+      "source": "638212c9f8f1027aebc8ca4f0e82f498f7df46d59bb7006f629b5247ef1e980b",
+      "issue": "Final qualitative average trend not yet earned through visible open-site competition comparison; labels carry key inference.",
+      "origin": "Parent preliminary native browser review before author full receipt.",
+      "repair": "Targeted construction requested through orchestrator; no acceptance."
+    },
+    {
+      "topic": "merge-invariant",
+      "candidate": "proof07d6",
+      "issue": "Faint static run rail crosses moving numeral at2.3s.",
+      "origin": "Author fresh-render reinspection caught second issue; parent sampled live review missed it. Demonstrates complementary inspection, not guaranteed success.",
+      "repair": "Remove run rails from first emission, preserve labels/slots. Replacement04cf pending new rendered review."
+    },
+    {
+      "topic": "gradient-projection",
+      "candidate": "scene12f599",
+      "issue": "Negative-h white secant stops before actual sample despite correct numeric slope.",
+      "origin": "Parent source plus native production still t27 review.",
+      "repair": "Extend secant through current sample; add drawn-segment incidence check. Author current-image receipt and repaired candidate pending."
+    }
+  ],
+  "acceptedFullEvidence": "enzyme-full-v2-r1-accepted.json"
+}

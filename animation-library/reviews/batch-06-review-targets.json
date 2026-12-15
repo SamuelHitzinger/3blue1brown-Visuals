@@ -1,0 +1,48 @@
+{
+  "status": "v5 released; independent review preparation; awaiting batch6 candidates",
+  "topics": {
+    "angular-momentum-radius": {
+      "source": "https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum",
+      "sourceRead": "Publisher text directly opened: zero external torque conserves total angular momentum; inward work can raise rotational kinetic energy.",
+      "independentChecks": [
+        "For two identical point masses, I=2mr^2. At fixed L, halving r doubles tangential momentum and quadruples angular speed.",
+        "Actual phase increment must equal integral of omega over the depicted physical interval; radius-rate contributes radial velocity, not tangential momentum.",
+        "Fixed comparison intervals must share the same time meaning. Teaching freezes must not masquerade as physical stops."
+      ],
+      "independentOracle": "angular-momentum-independent-oracle.json"
+    },
+    "aggregation-reversal": {
+      "model": "Synthetic counts supplied by production brief; no empirical claim.",
+      "independentArithmetic": {
+        "A_easy": 0.9,
+        "B_easy": 0.8,
+        "A_hard": 0.4,
+        "B_hard": 0.3,
+        "A_total": "29/60",
+        "B_total": "43/60",
+        "A_equal_mix": 0.65,
+        "B_equal_mix": 0.55
+      },
+      "reviewTargets": [
+        "Retain success/failure and condition membership during aggregation; conserved denominators are60 each.",
+        "Weights are1/6,5/6 for A and5/6,1/6 for B, not an unweighted mean.",
+        "No causal interpretation follows from these counts alone."
+      ],
+      "sourceLimit": "PubMed direct open gave no usable text; no full-paper inspection claimed.",
+      "independentOracle": "aggregation-independent-oracle.json"
+    },
+    "translation-frame": {
+      "accessibleSource": "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis",
+      "sourceRead": "Publisher text directly read: 5-prime to3-prime mRNA traversal, N-to-C synthesis, charged tRNA entry at A, peptide transfer to A-site tRNA before its translocation to P; old uncharged tRNA moves toward E.",
+      "reviewTargets": [
+        "One codon step means three bases; retain mRNA and reading frame.",
+        "Track chain ownership before and after transfer and translocation; no chain duplication or amino-acid jump to wrong terminus.",
+        "If chemical detail is drawn, check chemistry separately rather than importing a generic free-amino-acid condensation diagram.",
+        "If a stop is included, verify release-factor mechanism; do not introduce stop amino-acid tRNA."
+      ],
+      "sourceLimit": "NCBI pages remain browser-check blocked. Publisher figure prose was read, not rendered figure geometry. Author must verify selected sequence and labels.",
+      "freshSourceRead": "Publisher elongation and termination text re-opened. A-site charged tRNA accepts chain before A-to-P translocation; old P tRNA goes to E; three-base step; N-to-C chain growth. Exact sequence/anticodon checks await author choice. No figure pixels inspected."
+    }
+  },
+  "scope": "Independent review preparation, not scene authorship or acceptance. Original visuals required."
+}

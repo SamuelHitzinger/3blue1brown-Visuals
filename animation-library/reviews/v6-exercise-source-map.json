@@ -1,0 +1,32 @@
+[
+  {
+    "case": "case-a",
+    "source": "production-captures/translation-frame/proof-9e10322f2843/1.500-1280x720.jpg",
+    "sha256": "2f94c121c919f15b34fcaf90b5d079febdf74762dba14201da0a29d56051a2fa"
+  },
+  {
+    "case": "case-b",
+    "source": "production-captures/angular-momentum-radius/scene-0d098899912e/50.000-1280x720.jpg",
+    "sha256": "3a1af08aaec9f1a1d77bd101231d3568671e030a7abcc9fa07ed45378fe2b4dc"
+  },
+  {
+    "case": "case-c",
+    "source": "production-captures/translation-frame/scene-05b39aee676a/25.500-1280x720.jpg",
+    "sha256": "179fdbd1a52c86ecbc99ef3336259aa6d2177c51b5f16d13a445857a243c4b52"
+  },
+  {
+    "case": "case-d",
+    "source": "production-captures/angular-momentum-radius/scene-c5ff79224862/50.000-1280x720.jpg",
+    "sha256": "982c627a72d6af3f0c2576069c9bbbebc76c52ed950f42348fe3746c55a2f41e"
+  },
+  {
+    "case": "case-e",
+    "source": "production-captures/translation-frame/scene-781a07f3239a/25.500-1280x720.jpg",
+    "sha256": "a0eaf7b9bbaf62926e55c063b22aff020ee4606a4a695583843f77193432d3ce"
+  },
+  {
+    "case": "case-f",
+    "source": "production-captures/angular-momentum-radius/scene-0d098899912e/30.020-1280x720.jpg",
+    "sha256": "dbcb4a659cb7496dabb0618c6b6f6ac290f8c78730746f1d88569163e81b4587"
+  }
+]

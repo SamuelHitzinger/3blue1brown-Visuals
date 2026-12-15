@@ -1,0 +1,139 @@
+{
+  "passed": true,
+  "duration": 406,
+  "full_frames": 24360,
+  "focus_start": 172,
+  "focus_end": 276,
+  "focus_frames": 6240,
+  "sourceclock": [
+    {
+      "beat": "shared-face",
+      "cue": 0,
+      "start": 174.56,
+      "end": 176.76,
+      "slack": 4.200000000000017
+    },
+    {
+      "beat": "shared-face",
+      "cue": 1,
+      "start": 180.96,
+      "end": 183.96,
+      "slack": 3.719999999999999
+    },
+    {
+      "beat": "shared-face",
+      "cue": 2,
+      "start": 187.68,
+      "end": 189.28,
+      "slack": 7.039999999999992
+    },
+    {
+      "beat": "shared-face",
+      "cue": 3,
+      "start": 196.32,
+      "end": 198.32,
+      "slack": 5.680000000000007
+    },
+    {
+      "beat": "partition-cancellation",
+      "cue": 0,
+      "start": 204,
+      "end": 207,
+      "slack": 4.5
+    },
+    {
+      "beat": "partition-cancellation",
+      "cue": 1,
+      "start": 211.5,
+      "end": 219.5,
+      "slack": 4.900000000000006
+    },
+    {
+      "beat": "partition-cancellation",
+      "cue": 2,
+      "start": 224.4,
+      "end": 232.9,
+      "slack": 1.0999999999999943
+    },
+    {
+      "beat": "volume-sum",
+      "cue": 0,
+      "start": 236.1,
+      "end": 238.6,
+      "slack": 5.480000000000018
+    },
+    {
+      "beat": "volume-sum",
+      "cue": 1,
+      "start": 244.08,
+      "end": 250.08,
+      "slack": 2.819999999999993
+    },
+    {
+      "beat": "volume-sum",
+      "cue": 2,
+      "start": 252.9,
+      "end": 266.9,
+      "slack": 2.8000000000000114
+    },
+    {
+      "beat": "volume-sum",
+      "cue": 3,
+      "start": 269.7,
+      "end": 271.2,
+      "slack": 4.800000000000011
+    }
+  ],
+  "exterior_signed_fluxes": [
+    -4.0,
+    20.0,
+    0.0,
+    8.0,
+    0.0,
+    8.0
+  ],
+  "layers": [
+    {
+      "n": 2,
+      "terms": [
+        8.0,
+        16.0
+      ],
+      "total": 24.0
+    },
+    {
+      "n": 4,
+      "terms": [
+        4.0,
+        6.0,
+        8.0,
+        10.0
+      ],
+      "total": 28.0
+    },
+    {
+      "n": 8,
+      "terms": [
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        4.5,
+        5.0,
+        5.5
+      ],
+      "total": 30.0
+    }
+  ],
+  "grid_additions": "exact differences n4 and n8",
+  "affine_reframe": "passed20points",
+  "hashes": {
+    "scene.py": "2ff9205dec9d2c37b3bba5c9e1a174d97fc980b1f2b2ef4654b70ce8b682582b",
+    "model.py": "3ae693a626512f608468b117b083f35c3ec70d0e468d008b8f885a2e3f939293",
+    "film.json": "c0e9fd90a7d04bfde9c02d081cac4b14469852217f4e4e075df8823127e3d56a",
+    "timeline.json": "754cbc26a891ed7186f4c0d3d92fff658bb929c11465b7519af4aa477965fef7",
+    "check.py": "8fcc220c38744231ada299737e914c0db8863b266ab0cec0e57d0d39c91467b8",
+    "build_timeline.py": "d431faaf77ef6588ca0d8e3ca55f663e9a31c2937de84ce74372ab2af4aade7e"
+  }
+}

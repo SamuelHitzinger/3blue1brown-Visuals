@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "decoded_frames_compared": 6240,
+  "decoded_pixel_equality": "SHA-256 of every corresponding decoded yuv420p frame",
+  "delivery_clock": "Exact frame i at i/60 seconds, from zero",
+  "raw_frames_off_delivery_clock": 752,
+  "raw_sha256": "29a856c539a1e0e12c67dcf54e18d16eef5a127471060c7f172502955b1e96cb",
+  "delivery_sha256": "311de5da8816f54905bfd0a6445521126e23ff4e96d0e191e306f3ced8484b18",
+  "scope": "Retiming/frame preservation only; visual craft independently reviewed"
+}

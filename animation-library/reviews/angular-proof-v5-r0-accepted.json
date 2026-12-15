@@ -1,0 +1,43 @@
+{
+  "topic": "angular-momentum-radius",
+  "candidate": "proof",
+  "sha256": "60cb8edf5b5536d746076285c550706bdfc60b977be639b77c469740bdf2284c",
+  "duration": 7.8,
+  "skillVersion": "v5",
+  "reviewer": "/root",
+  "status": "accepted after independent native proof review",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "ready",
+    "reference_style": "ready",
+    "technical_delivery": "ready"
+  },
+  "playbackSamples": [
+    2.718,
+    4.217
+  ],
+  "pauseObservedTime": 5.183,
+  "seekTimes": [
+    2.5,
+    4,
+    7.799
+  ],
+  "canonicalImagesViewed": [
+    1,
+    2.742,
+    7.799
+  ],
+  "tallResultObserved": 7.799,
+  "reasoning": "Fixed axis, equal opposite masses, actual radial and perpendicular tangential vectors form adjacent sides of a constant-area product rectangle. Radius halves while tangential momentum doubles. Integrated phase and physical clock support increasing equal-time bearing gaps. Freeze cue distinguishes endpoint hold from ongoing physical rotation. Full lesson must earn second radius factor and angular-rate relation.",
+  "style": "Continuous masses, initial-radius ghost, local vector labels, attached product area and bearing marks perform operation. Restrained semantic color and local algebra transfer approved component-construction mechanism. Right-hand static explanatory cluster acceptable in proof; full expansion must develop from objects rather than counters or detached prose.",
+  "readability": "Sampled interior vector labels clear geometry; area label intentionally inside product fill. Tall endpoint retains circular geometry and clear controls. No material collision or competing old/new formula layers observed.",
+  "technical": "Read complete frozen source and verifier in preceding review continuation; revalidated source SHA and current native report. 937 evaluated states: maximum relative area error4.91e-5, phase error2.70e-10rad, radius error.00274px; endpoint incidence0. Authored60Hz, evaluated120Hz. Observed play/pause and seeks; nine source-bound JPEG captures checked. Fullscreen API not verified.",
+  "authorRenderReceipt": "../topics/angular-momentum-radius/candidates/proof-60cb8edf5b55-author-inspection.json",
+  "authorInspection": "Read complete nine-image narrative receipt. Author viewed all supplied current-source images; reported no material finding and no scene change. Author still-image inspection does not establish playback. Parent interior and canonical views preceded receipt; final tall endpoint confirmation followed receipt.",
+  "provenance": "No published-candidate corrective cycle. Earlier source preflight artifact exists but not audited here; do not infer zero preflight revisions. Orchestrator clarified60Hz wording corrected before freeze, not new defect in frozen scene.",
+  "evidence": [
+    "../production-captures/angular-momentum-radius/proof-60cb8edf5b55/capture-manifest.json",
+    "angular-momentum-independent-oracle.json"
+  ],
+  "limits": "Representative motion proof, not complete lesson. Sampled perceptual coverage only. Exact7.8 endpoint supported numerically; rendered endpoint sample7.799. No causal claim that copied v5 skill caused result."
+}

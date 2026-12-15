@@ -1,0 +1,96 @@
+{
+  "source_sha256": "b99fa72e49f62af45d7db8fcb5549e56b107b31ae817dcc35b049d3c989f2040",
+  "modality": "native player screenshots after direct URL seek; no playback inspected",
+  "imagesActuallyViewed": true,
+  "inspectionTool": "tools.view_image",
+  "captures": [
+    {
+      "time": 0,
+      "source": "/artifact/topics/gradient-projection/candidates/proof-b99fa72e49f6.js",
+      "sample": "0.00 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/proof-b99fa72e49f6/t0.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 1.65,
+      "source": "/artifact/topics/gradient-projection/candidates/proof-b99fa72e49f6.js",
+      "sample": "1.65 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/proof-b99fa72e49f6/t1.65-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 2.25,
+      "source": "/artifact/topics/gradient-projection/candidates/proof-b99fa72e49f6.js",
+      "sample": "2.25 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/proof-b99fa72e49f6/t2.25-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 3.5,
+      "source": "/artifact/topics/gradient-projection/candidates/proof-b99fa72e49f6.js",
+      "sample": "3.50 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/proof-b99fa72e49f6/t3.50-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 5.4,
+      "source": "/artifact/topics/gradient-projection/candidates/proof-b99fa72e49f6.js",
+      "sample": "5.40 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/proof-b99fa72e49f6/t5.40-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 7.8,
+      "source": "/artifact/topics/gradient-projection/candidates/proof-b99fa72e49f6.js",
+      "sample": "7.80 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/proof-b99fa72e49f6/t7.80-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 7.8,
+      "source": "/artifact/topics/gradient-projection/candidates/proof-b99fa72e49f6.js",
+      "sample": "7.80 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/proof-b99fa72e49f6/t7.80-1530x1039.jpg",
+      "viewport": [
+        1530,
+        1039
+      ]
+    }
+  ],
+  "findings": {
+    "displayedTeX": "intended expressions visible",
+    "sampledGlyphClearance": "clear",
+    "pointAndGradientIdentity": "preserved across samples",
+    "signedProjectionAndLocalRise": "visibly agree at positive tangent and negative samples",
+    "localLinearInterpretation": "explicit local linear change label; no finite actual rise claim",
+    "controls": "clear at both captured viewport sizes",
+    "hostFit": "geometry and text uniformly fit"
+  },
+  "materialIssues": [],
+  "status": "ready for independent parent live proof gate",
+  "limits": [
+    "No playback inspected",
+    "No continuous motion acceptance",
+    "No independent style acceptance",
+    "No actual browser fullscreen interaction observed",
+    "No full expansion begun"
+  ]
+}

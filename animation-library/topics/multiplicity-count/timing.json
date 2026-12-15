@@ -1,0 +1,14 @@
+{
+  "proof_duration": 8,
+  "audio": "silent",
+  "delivery": "native live player",
+  "beats": [
+    {"start": 0, "end": 0.4, "action": "empty canvas; establish six assignments and two compartment headers"},
+    {"start": 0.4, "end": 1.2, "action": "read six distinct assignments before classification"},
+    {"start": 1.2, "end": 6.0, "action": "six rigid assignment transfers, each 0.65 seconds plus 0.15 seconds reading hold; class bracket accumulates actual rows"},
+    {"start": 6.0, "end": 8.0, "action": "six-member class held with earned multiplicity"}
+  ],
+  "expected_initial": {"time": 0, "visible_objects": 0, "camera_height": 720},
+  "expected_endpoint": {"time": 8, "class_center_x": 900, "left_count_per_assignment": 2, "right_count_per_assignment": 2, "distinct_assignments": 6},
+  "witness_times": [0, 0.4, 1.525, 2.325, 3.925, 5.525, 6, 8]
+}

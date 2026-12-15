@@ -1,0 +1,30 @@
+{
+  "delivery": "silent native live scene",
+  "proof_duration": 7.8,
+  "proof_windows": [
+    {"start":0,"end":0.8,"action":"established tetrahedral substrate and faint initial geometry"},
+    {"start":0.8,"end":2,"action":"nucleophile approaches opposite the leaving group"},
+    {"start":2,"end":5.4,"action":"one concerted exchange; retained substituents invert"},
+    {"time":3.7,"action":"planar transition-state geometry; both axial bonds partial"},
+    {"start":5.4,"end":7.8,"action":"final inverted geometry reading hold"}
+  ],
+  "planned_full_duration": 68,
+  "full_status": "proof gate accepted; full candidate awaiting independent live review",
+  "full_windows": [
+    {"start":0,"end":4,"action":"establish tetrahedral carbon, H, methyl group, ethyl group and leaving group"},
+    {"start":4,"end":6,"action":"nucleophile enters view"},
+    {"start":6,"end":8,"action":"local backside and opposite-side labels appear"},
+    {"start":8,"end":16,"action":"nucleophile moves toward carbon on the opposite side from LG"},
+    {"start":16,"end":20,"action":"read the aligned Nu–C–LG geometry"},
+    {"start":20,"end":22,"action":"retain faint initial bonds and group locations"},
+    {"start":22,"end":26,"action":"read initial comparison reference"},
+    {"start":26,"end":36,"action":"concurrent partial-bond exchange moves retained groups toward a plane"},
+    {"start":36,"end":42,"action":"explicitly frozen transition-state instant, two partial bonds, no-intermediate qualifier; inspection label fully readable 36.4–41.6"},
+    {"start":42,"end":52,"action":"continue the same exchange to the inverted tetrahedral product"},
+    {"start":52,"end":56,"action":"read inversion and unchanged group identities"},
+    {"start":56,"end":58,"action":"gently emphasize initial reference for direct comparison"},
+    {"start":58,"end":60,"action":"compare retained initial and final arrangements"},
+    {"start":60,"end":62,"action":"restore faint initial reference"},
+    {"start":62,"end":68,"action":"hold earned geometry and model scope"}
+  ]
+}

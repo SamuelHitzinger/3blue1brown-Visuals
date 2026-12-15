@@ -1,0 +1,22 @@
+{
+  "topic": "selection-frequency",
+  "candidate": "proof",
+  "sourceSha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+  "duration": 7.999999999999989,
+  "reviewer": "/root",
+  "status": "accepted for full expansion",
+  "review": "selection-proof-v6-r0-review.json",
+  "verdicts": {
+    "reasoning": "ready",
+    "visualReadability": "ready",
+    "referenceStyle": "ready",
+    "technicalDelivery": "ready"
+  },
+  "authorInspection": "../topics/selection-frequency/candidates/proof-772c7662f6d4-author-inspection.json",
+  "authorInspectionSha256": "6e24af5640829e6a4e9595201f78cafb81cab25c0c3c6c6776e71bbcc68e0b87",
+  "authorNarrativeSha256": "f44d54384e23173688ec24ea5e0c536354f30425a7bbad21525df9c3aab100b2",
+  "authorReceiptCheck": "Complete twelve-image narrative and limits read after independent review saved. Current image/AX/source hashes and times verified; no source change.",
+  "materialIssues": [],
+  "scope": "Representative proof only, not complete lesson. Expand while establishing model, notation and equal-weight control.",
+  "correctionProvenance": "Author-origin pre-freeze unit-size adjustment; production requested closest-approach witness. Earlier55d draft was not published/captured/reviewed. No published corrective cycle for772c."
+}

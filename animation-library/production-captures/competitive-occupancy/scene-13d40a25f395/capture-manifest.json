@@ -1,0 +1,126 @@
+{
+  "sourceSha256": "13d40a25f395b4c4b93eef23edbf1bab7386281c673cf97d7bfc1489ae061c68",
+  "modality": "native player screenshots after direct URL seek; no playback inspected",
+  "captures": [
+    {
+      "requestedTime": 0,
+      "actualSliderTime": 0,
+      "source": "/artifact/topics/competitive-occupancy/candidates/scene-13d40a25f395.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t0.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 25,
+      "actualSliderTime": 25,
+      "source": "/artifact/topics/competitive-occupancy/candidates/scene-13d40a25f395.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t25.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 28.5,
+      "actualSliderTime": 28.5,
+      "source": "/artifact/topics/competitive-occupancy/candidates/scene-13d40a25f395.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t28.50-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 38,
+      "actualSliderTime": 38,
+      "source": "/artifact/topics/competitive-occupancy/candidates/scene-13d40a25f395.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t38.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 42.25,
+      "actualSliderTime": 42.25,
+      "source": "/artifact/topics/competitive-occupancy/candidates/scene-13d40a25f395.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t42.25-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 42.75,
+      "actualSliderTime": 42.75,
+      "source": "/artifact/topics/competitive-occupancy/candidates/scene-13d40a25f395.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t42.75-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 43.25,
+      "actualSliderTime": 43.25,
+      "source": "/artifact/topics/competitive-occupancy/candidates/scene-13d40a25f395.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t43.25-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 44.5,
+      "actualSliderTime": 44.5,
+      "source": "/artifact/topics/competitive-occupancy/candidates/scene-13d40a25f395.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t44.50-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 46,
+      "actualSliderTime": 46,
+      "source": "/artifact/topics/competitive-occupancy/candidates/scene-13d40a25f395.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t46.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 58,
+      "actualSliderTime": 58,
+      "source": "/artifact/topics/competitive-occupancy/candidates/scene-13d40a25f395.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t58.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 72,
+      "actualSliderTime": 72,
+      "source": "/artifact/topics/competitive-occupancy/candidates/scene-13d40a25f395.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t72.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 72,
+      "actualSliderTime": 72,
+      "source": "/artifact/topics/competitive-occupancy/candidates/scene-13d40a25f395.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/competitive-occupancy/scene-13d40a25f395/t72.00-1530x1039.jpg",
+      "viewport": [
+        1530,
+        1039
+      ]
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "source_sha256": "12f599f800debe1536b21e0a16721b90db1bd122376f7b982b005c8e2da88b1b",
+  "modality": "native player screenshots after direct URL seek; no playback inspected",
+  "inspectionTool": "tools.view_image",
+  "imagesActuallyViewed": 14,
+  "captures": [
+    {
+      "requestedTime": 0,
+      "actualSliderTime": 0,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-12f599f800de.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-12f599f800de/t0.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 12,
+      "actualSliderTime": 12,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-12f599f800de.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-12f599f800de/t12.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 21,
+      "actualSliderTime": 21,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-12f599f800de.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-12f599f800de/t21.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 24.62,
+      "actualSliderTime": 24.62,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-12f599f800de.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-12f599f800de/t24.62-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 27,
+      "actualSliderTime": 27,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-12f599f800de.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-12f599f800de/t27.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 35.5,
+      "actualSliderTime": 35.5,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-12f599f800de.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-12f599f800de/t35.50-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 38,
+      "actualSliderTime": 38,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-12f599f800de.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-12f599f800de/t38.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 43,
+      "actualSliderTime": 43,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-12f599f800de.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-12f599f800de/t43.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 49,
+      "actualSliderTime": 49,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-12f599f800de.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-12f599f800de/t49.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 57,
+      "actualSliderTime": 57,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-12f599f800de.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-12f599f800de/t57.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 60,
+      "actualSliderTime": 60,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-12f599f800de.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-12f599f800de/t60.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 65,
+      "actualSliderTime": 65,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-12f599f800de.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-12f599f800de/t65.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 78,
+      "actualSliderTime": 78,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-12f599f800de.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-12f599f800de/t78.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 78,
+      "actualSliderTime": 78,
+      "source": "/artifact/topics/gradient-projection/candidates/scene-12f599f800de.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/scene-12f599f800de/t78.00-1530x1039.jpg",
+      "viewport": [
+        1530,
+        1039
+      ]
+    }
+  ],
+  "status": "revise: parent-triggered secant extent defect confirmed in actual image",
+  "findings": [
+    {
+      "time": 27,
+      "severity": "material",
+      "origin": "parent-triggered feedback confirmed by author image inspection",
+      "object": "local-line",
+      "finding": "At h=-0.400 the defining blue sample is left and below the origin, but the visible white secant ends at h=-0.1 and does not reach that sample.",
+      "repair": "Extend finite secant left endpoint to min(-0.1,h), with collinear height, and verify sample inclusion."
+    },
+    {
+      "times": [
+        0,
+        12,
+        21,
+        35.5
+      ],
+      "finding": "Actual field sample, blue height change, and shrinking signed displacement are readable; fixed unit direction and point remain clear."
+    },
+    {
+      "time": 24.62,
+      "finding": "Explicit positive-to-negative instructional switch is visible and quotient/h readouts are absent."
+    },
+    {
+      "times": [
+        38,
+        43,
+        49
+      ],
+      "finding": "Linear-model distinction, partial-rate components, and projection correspondence are clear in these sampled states."
+    },
+    {
+      "times": [
+        57,
+        60,
+        65
+      ],
+      "finding": "Positive, tangent-zero, and negative local rates match displayed signed projection values; critical TeX is visibly correct."
+    },
+    {
+      "time": 78,
+      "viewports": [
+        [
+          1280,
+          720
+        ],
+        [
+          1530,
+          1039
+        ]
+      ],
+      "finding": "Blue quadratic actual change remains distinct from zero first-order rise; fraction 6/5 and h squared display correctly; controls clear and host fit preserves text/geometry."
+    }
+  ],
+  "otherMaterialIssues": [],
+  "limits": [
+    "Native direct-seek stills only; no playback inspected",
+    "No continuous-motion acceptance",
+    "No full-scene independent acceptance",
+    "Receipt applies only to old SHA; repair needs new witness"
+  ]
+}

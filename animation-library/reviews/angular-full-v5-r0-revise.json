@@ -1,0 +1,65 @@
+{
+  "topic": "angular-momentum-radius",
+  "candidate": "scene",
+  "sha256": "c5ff79224862fccd0cbd6afa1380d688b468e66c3effb0e19e10f4d20e9f43e9",
+  "duration": 74,
+  "skillVersion": "v5",
+  "reviewer": "/root",
+  "status": "revise after author inspection finding; initial independent ready review preserved",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "revise",
+    "reference_style": "revise",
+    "technical_delivery": "ready"
+  },
+  "canonicalImagesViewed": [
+    7,
+    15,
+    30,
+    37,
+    43,
+    45,
+    50,
+    58,
+    18.517,
+    27.55,
+    41.45,
+    61.5
+  ],
+  "livePlaybackSamples": [
+    26.229,
+    30.985,
+    44.23
+  ],
+  "explicitPauseTime": 55.755,
+  "seekTimes": [
+    26,
+    44,
+    18.517,
+    73.999
+  ],
+  "tallNearEndpoint": 73.999,
+  "reasoning": "Two equal masses preserve opposite identity and fixed axis. Actual radius/tangential momentum boundaries define product area, so contraction halves radius and doubles tangential momentum; fixed mass connects this to tangential speed. Actual paths record initial and final one-physical-second arcs. A labeled rotated reference preserves initial radius and arclength, while final arc is twice as long on half radius. Its midpoint splits two equal lengths, and delta-theta=s/r then earns4x angle and omega inverse-square. Physical clock and freeze cue distinguish motion from reading/copy alignment. Inward-work qualification avoids energy conservation claim.",
+  "independentContentCheck": "Analytic model in angular-full-independent-oracle.json independently derives totalL1.76, contraction phase1.56, finalphase2.44, initial/final arc lengths.44/.88 and copy rotation2.64rad. Source/verifier agree. Polyline rendering approximations remain explicitly bounded.",
+  "style": "Continuous mass/vector world and attached product area transfer approved component construction. Same world then supports recorded arc comparison; reference rotation has explanatory purpose and physical time stays frozen. Local r,p_t,s0,2s0 labels retain referents and colors, with algebra confirming shown factors. Right-hand statements develop from same objects, without scene cards or decorative camera movement.",
+  "readability": "Reviewed established components, contraction, arc-copy interior, split arcs, formula transition and final work qualifier. Closest momentum/radius labels remain clear in18.517/27.55/41.45. Arcs and reference circles stay distinguishable; original arc is faint, rotated copy bright. Final retained geometry and controls fit tall host. No material issue in inspected samples.",
+  "technical": "Complete frozen source and verifier read.8881 native120Hz samples of30Hz authored interpolation include actual path outlines, vector endpoints, product area, phase/clock, arc radius/arclength, copy angle, glyph/stroke clearance and internal layers. Max area relative error.000216, arc radius error.112px, arc length relative error.000547, copy-angle error.000541rad. Source-bound25 actual JPGs checked hash,dimensions,encoding,AXtime. Live play/pause/backward-forward seek verified.",
+  "repairProvenance": {
+    "publishedFullCorrectiveCycles": 0,
+    "preflight": "Production reports author-found swept r0 label collisions repaired before freeze, plus authored rate reduction60\u219230Hz to stay within compile budget. Preserved preflight evidence, not independent parent findings.",
+    "authorCurrentReceipt": "Current25-image author inspection in progress; source unchanged pending complete receipt."
+  },
+  "evidence": [
+    "../production-captures/angular-momentum-radius/scene-c5ff79224862/capture-manifest.json",
+    "angular-full-independent-oracle.json"
+  ],
+  "limits": "Sampled visual states and limited live playback, not everyframe perceptual coverage. Final still73.999 precedes exact74 numeric endpoint. Fullscreen not tested for this candidate. No causal v5 improvement claim.",
+  "postReviewFinding": {
+    "discoverer": "author actual current-image inspection, before parent cue",
+    "parentSequence": "Initial independent review saved ready. Author then reported s0/clock association; parent reassessed existing50/58/tall73.999 images and agrees. This is parent-confirmed after cue, not independent detection.",
+    "passage": "46.5 onward, especially50/58 and final hold",
+    "defect": "White arc-length s0 label sits immediately below physical-clock expression and farther from its arc. Clear bounding boxes do not prevent wrong visual association.",
+    "revision": "Move physical clock to clear upper-left consistently, preserve arc-length label/reference geometry. Recheck setup, moving states and final arc comparison at both viewports.",
+    "boundaryNote": "Exact30 capture lacks frozen cue at floating-point transition. Laterhold30.985 shows it. Do not claim cue visible in exact30 still; request30.02 settled witness. No separate material freeze defect inferred."
+  }
+}

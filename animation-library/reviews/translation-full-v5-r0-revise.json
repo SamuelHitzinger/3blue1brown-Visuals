@@ -1,0 +1,65 @@
+{
+  "topic": "translation-frame",
+  "candidate": "scene",
+  "sha256": "05b39aee676a0e44fecd88b3b86ac2f9c49930b6ef2828cfe4bd2ff5d0c54935",
+  "duration": 70,
+  "skillVersion": "v5",
+  "reviewer": "/root",
+  "status": "revise local polarity-label association; unaffected full content independently reviewed",
+  "verdicts": {
+    "reasoning": "ready within schematic elongation scope",
+    "visual_readability": "revise",
+    "reference_style": "revise local label association; continuous mechanism otherwise ready",
+    "technical_delivery": "ready"
+  },
+  "canonicalImagesViewed": [
+    3.5,
+    7,
+    12.6,
+    19.5,
+    25.5,
+    26.99,
+    27,
+    34,
+    36,
+    39.4,
+    45.5,
+    51.5,
+    52.99,
+    53,
+    60,
+    70
+  ],
+  "tallImagesViewed": [
+    25.5,
+    51.5,
+    70
+  ],
+  "livePlaybackSamples": [
+    24.196,
+    30.048,
+    50.195,
+    58.672
+  ],
+  "explicitPauseTime": 58.672,
+  "seekTimes": [
+    24,
+    50
+  ],
+  "reasoning": "Intact oriented transcript, three-base reading frame and persistent peptide/tRNA identities. GGU/CCA, AAA/UUU and UCU/AGA pair antiparallel in correct columns. Existing chain switches from P donor to A incoming aminoacyl tRNA, adding residue at C while retaining N. Both150px translocations move paired mRNA/tRNAs relative to ribosome;100px whole-world reframe is distinct. Final five-residue chain in P on Ser and GCC in empty A. Teaching timing and schematic geometry explicitly qualified. No atomistic or initiation/termination claim.",
+  "style": "Molecular mechanism owns continuous scene; actual matched triplets, visible attachments and preserved peptide beads earn explanation. Labels track objects, semantic colors stable, no arbitrary axes, chapter cards or detached summary replacing construction. Whole-world reframe preserves relative geometry. Adjacent polarity labels weaken local correspondence despite otherwise faithful explanatory structure.",
+  "technical": "Read complete frozen source and full native verifier.4623 evaluated states sample all timeline30Hz plus120Hz critical intervals, checking actual compiled bases against independent complement map and orientations, intact18 bases, relative frames, attachment incidence, exclusive chain ownership, residue/bond identity, C/N endpoints, critical text and occupied bounds. Errors at floating-point precision; no geometry/glyph overlaps. Independently verified25 actual JPEGs with SHA/dimensions/AXtime/source link. Observed live play, explicit pause, backward/forward seeks and tall interiors/end.",
+  "finding": {
+    "id": "TF-POLARITY-GROUPING",
+    "severity": "material readability/association",
+    "observation": "Neighboring5-prime and3-prime glyphs read as combined5prime3prime between adjacent paired tRNAs, in both cycles, despite nonoverlapping glyph boxes. Parent sees this at25.5/34/51.5/60 and tall transfer interiors.",
+    "provenance": "Author explicitly identified material issue independently during25-image inspection before parent verdict. Parent earlier noticed crowding but had not classified material defect; subsequent confirmation is after author cue.",
+    "scope": "Repair polarity-label grouping only; retain correct bases, orientations, timing and molecular trajectories. Fresh affected-state review needed."
+  },
+  "evidence": [
+    "../production-captures/translation-frame/scene-05b39aee676a/capture-manifest.json",
+    "translation-independent-oracle.json"
+  ],
+  "authorReceipt": "pending; parent review saved before reading receipt",
+  "limits": "Sampled images and live states, not continuous all-frame perceptual review. Native numerical checks are sampled. No fullscreen control claim for this candidate. No causal skill improvement claim."
+}

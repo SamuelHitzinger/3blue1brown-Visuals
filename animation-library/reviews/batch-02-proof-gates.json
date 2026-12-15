@@ -1,0 +1,42 @@
+{
+  "skillVersion": "v1",
+  "reviewer": "/root",
+  "scope": "Proof expansion gates only; full lessons still require independent review.",
+  "method": "Source/content checks and native browser seeking, plus screenshots sampled during playback. No continuous every-frame visual claim.",
+  "delivery": "Canonical1280x720 native player uniformly fitted into actual browser viewport. Checked both1280x720 and natural1530x1039. Play/pause, backward seek and source binding observed; browser fullscreen API remains unverified.",
+  "accepted": [
+    {
+      "topic": "sn2-inversion",
+      "sha256": "afbf6a0a4858912fe0f119d43ddba6c0781a79c47d15edf8ef9c6ea8ba04295d",
+      "correctiveCycles": 1,
+      "verdicts": {"reasoning":"ready","visual_readability":"ready","reference_style":"ready","technical_delivery":"ready"},
+      "initialTimes": [0,2.479,3.7,6.8],
+      "recheckTimes": [5.017,6.8],
+      "repair": "Moved final inversion note clear of persistent ethyl-group label. Geometry, fixed camera and ghost comparison preserved.",
+      "evidence": ["sn2-proof-v1-inversion.png","sn2-proof-v1-r2-fitted.png"],
+      "fullRequirement": "Establish group roles and opposite approach, then give transition-state qualification an adequate reading interval before final configuration comparison."
+    },
+    {
+      "topic": "bayes-evidence",
+      "sha256": "7297661170bbdc631796e629c63a70efb89fd0deb094ca88a5893dbcff3836b2",
+      "correctiveCycles": 0,
+      "verdicts": {"reasoning":"ready","visual_readability":"ready","reference_style":"ready","technical_delivery":"ready"},
+      "sampledTimes": [0,1.592,3.7,7.5],
+      "evidence": ["bayes-proof-v1-end.png"],
+      "findings": "Coherent17-unit selection preserves orange/teal class identity, quiet original100-unit reference, and white positive-test outlines. Bracket identifies new denominator before fraction appears. No material collision observed.",
+      "fullRequirement": "Develop prior10/100, sensitivity8/10 and false-positive9/90 before selecting17 positives. Distinguish8/17 from8/10 and retain hypothetical expected-frequency framing."
+    },
+    {
+      "topic": "wave-superposition",
+      "sha256": "d73ab8698bce9724a3748347aa0514f8b8e926595c788464f2da5393f34c40b7",
+      "correctiveCycles": 1,
+      "verdicts": {"reasoning":"ready","visual_readability":"ready","reference_style":"ready","technical_delivery":"ready"},
+      "recheckTimes": [0,1.25,3.8,4.817,6.4],
+      "repair": "Orange component label moved outside full changing-curve envelope; bent leader continues tracking vector midpoint. Native arrow-copy and exact sum relations retained.",
+      "evidence": ["wave-proof-v1-r1-overlap.png","wave-proof-v1-r2-end.png","wave-proof-v1-r2-fitted.png"],
+      "minorNote": "Long thin leaders cross some curves but remain distinguishable and terminate at tracked construction. No glyph collision observed in rechecked states.",
+      "fullRequirement": "Earn spatial resultant from pointwise addition, establish one linear medium and fixed material position, and distinguish pedagogical pauses from physical propagation. Avoid unsupported energy statements."
+    }
+  ],
+  "interimSkillEvidence": "One initial proof passed; two required label repairs despite v1 explicit bounds guidance. Shared viewport fitting fixed separately. This does not establish causal improvement or justify broad efficacy claims. Wait for three full lessons before next skill revision."
+}

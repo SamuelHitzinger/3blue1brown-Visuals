@@ -1,0 +1,151 @@
+{
+  "url": "https://www.youtube.com/watch?v=rB83DpBJQsE",
+  "selectedQuality": "1080p60",
+  "scope": "Paused browser screenshot samples; source1920x1080 displayed at873x491; not native-resolution reference screenshots, continuous playback, or audio review. Clipped records excluded from claims. No video download.",
+  "records": [
+    {
+      "displayRect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "paused": true,
+      "readyState": 4,
+      "sourceHeight": 1080,
+      "sourceWidth": 1920,
+      "time": 216.297394,
+      "file": "frame-216-297.png",
+      "sha256": "548f69e1df6de58b3ca521dc8603b74d5d6974c31888cbf9535f8711be9138b5",
+      "clipped": false
+    },
+    {
+      "displayRect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": -72
+      },
+      "paused": true,
+      "readyState": 4,
+      "sourceHeight": 1080,
+      "sourceWidth": 1920,
+      "time": 221.297394,
+      "file": "frame-221-297.png",
+      "sha256": "cd20701905de33c87eaa2fa451701d84621cdd04cda231ec12eda0b654573edd",
+      "clipped": true
+    },
+    {
+      "displayRect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": -72
+      },
+      "paused": true,
+      "readyState": 4,
+      "sourceHeight": 1080,
+      "sourceWidth": 1920,
+      "time": 226.297394,
+      "file": "frame-226-297.png",
+      "sha256": "79ecea7adcb4a0c73d1178fd0fd6b362ce6410886efa4ebfe39d0c3e89364691",
+      "clipped": true
+    },
+    {
+      "displayRect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "paused": true,
+      "readyState": 4,
+      "sourceHeight": 1080,
+      "sourceWidth": 1920,
+      "time": 221.297394,
+      "clipped": false,
+      "file": "frame-221-297-full.png",
+      "sha256": "5a2b3add67760da60ef7abff810e359c310607d952fd23f48464c4e710b80c17"
+    },
+    {
+      "displayRect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "paused": true,
+      "readyState": 4,
+      "sourceHeight": 1080,
+      "sourceWidth": 1920,
+      "time": 226.297394,
+      "clipped": false,
+      "file": "frame-226-297-full.png",
+      "sha256": "2385db0f6ddb2a149d2be7c22b2cf3ba860f935eec1658834e25ac1feed351aa"
+    },
+    {
+      "displayRect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "paused": true,
+      "readyState": 4,
+      "sourceHeight": 1080,
+      "sourceWidth": 1920,
+      "time": 231.297394,
+      "clipped": false,
+      "file": "frame-231-297-full.png",
+      "sha256": "4351d92f63ae04a8f6c2f7f01cfdf38c80a41a4d361c59d4563f99a120b426d9"
+    },
+    {
+      "displayRect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "paused": true,
+      "readyState": 4,
+      "sourceHeight": 1080,
+      "sourceWidth": 1920,
+      "time": 236.297394,
+      "clipped": false,
+      "file": "frame-236-297-full.png",
+      "sha256": "7f654c56bdeb120845b7f6034f23625abeb79daf486f00cefd6643f574e345d4"
+    },
+    {
+      "displayRect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "paused": true,
+      "readyState": 4,
+      "sourceHeight": 1080,
+      "sourceWidth": 1920,
+      "time": 241.297394,
+      "clipped": false,
+      "file": "frame-241-297-full.png",
+      "sha256": "933bb0a474b7ba771e54cc6c0ac5e5951f6e0ed3884df35a33144a72f48fd2bf"
+    },
+    {
+      "displayRect": {
+        "height": 491.0000305175781,
+        "width": 873.0000610351562,
+        "x": 16,
+        "y": 68
+      },
+      "paused": true,
+      "readyState": 4,
+      "sourceHeight": 1080,
+      "sourceWidth": 1920,
+      "time": 246.297394,
+      "clipped": false,
+      "file": "frame-246-297-full.png",
+      "sha256": "9200d70a147926cbc2500c05dc581c32249954d2224028a03837600fea574779"
+    }
+  ]
+}

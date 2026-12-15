@@ -1,0 +1,36 @@
+[
+  {
+    "case": "A",
+    "orderedImages": [
+      "A-1.jpg"
+    ]
+  },
+  {
+    "case": "B",
+    "orderedImages": [
+      "B-1.jpg",
+      "B-2.jpg",
+      "B-3.jpg"
+    ]
+  },
+  {
+    "case": "C",
+    "orderedImages": [
+      "C-1.jpg"
+    ]
+  },
+  {
+    "case": "D",
+    "orderedImages": [
+      "D-1.jpg",
+      "D-2.jpg",
+      "D-3.jpg"
+    ]
+  },
+  {
+    "case": "E",
+    "orderedImages": [
+      "E-1.jpg"
+    ]
+  }
+]

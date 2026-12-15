@@ -1,0 +1,53 @@
+{
+  "topic": "sn2-inversion",
+  "candidate": "scene",
+  "skillVersion": "v1",
+  "sourceSha256": "4d8783a1408e3b71d5b119ce1688a1d3d70c8910ab809df554eac84837b268d4",
+  "url": "http://127.0.0.1:5175/?topic=sn2-inversion",
+  "duration": 68,
+  "independentReviewer": "/root",
+  "status": "awaiting live review",
+  "detailedReview": "scene-review-request.md",
+  "subjectVerification": "scene-execution.json",
+  "criticalIntervals": [
+    [
+      8,
+      20
+    ],
+    [
+      26,
+      36
+    ],
+    [
+      36,
+      42
+    ],
+    [
+      42,
+      52
+    ],
+    [
+      48,
+      52
+    ],
+    [
+      56,
+      62
+    ],
+    [
+      62,
+      68
+    ]
+  ],
+  "suggestedSeekTimes": [
+    0,
+    12,
+    26,
+    34,
+    39,
+    49,
+    52,
+    59,
+    68
+  ]
+}

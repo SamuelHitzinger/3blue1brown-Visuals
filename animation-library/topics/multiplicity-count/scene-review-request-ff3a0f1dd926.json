@@ -1,0 +1,65 @@
+{
+  "source": "scene.js",
+  "source_sha256": "ff3a0f1dd926f0c4661c144545ee8e655b857228a223dc251e8cfac18c398275",
+  "duration": 84.20000000000007,
+  "status": "awaiting live review",
+  "setup": [
+    0.5,
+    5.5,
+    10.5
+  ],
+  "hardestInterior": [
+    8.5,
+    11.3,
+    11.466666666666667,
+    11.65,
+    12.175,
+    19.5,
+    28.5,
+    46.175,
+    48,
+    55.5,
+    57.5,
+    58.15,
+    62.65,
+    67.5,
+    70.5,
+    72.8,
+    75.2,
+    77
+  ],
+  "result": [
+    78,
+    84.2
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "closestGlyphStroke": {
+    "pixels": 2.7407361884046715,
+    "time": 11.466666666666667,
+    "label": "assignment-0000-2-identity",
+    "stroke": "assignment-0000-2-particle"
+  },
+  "selectedVisibleRelations": [
+    "all four colored identities remain incident to their own glyph circles and in their actual L/R compartment",
+    "records travel as rigid scaled groups and stop above previous members of the same class",
+    "sixteen distinct native assignment IDs occur once, with every binary pattern represented",
+    "each tally belongs to an actual class member and each bracket spans exactly its members",
+    "each middle numerator step corresponds to one more equally weighted actual middle member; denominator16 remains fixed"
+  ],
+  "request": "Current-source native stills with controls, including compact16-assignment readability, counting, six weight additions, endpoint and tall endpoint. Author must inspect before independent full gate.",
+  "topic": "multiplicity-count",
+  "candidate": "scene",
+  "skillVersion": "v3",
+  "sourceSha256": "ff3a0f1dd926f0c4661c144545ee8e655b857228a223dc251e8cfac18c398275",
+  "url": "http://127.0.0.1:5175/?topic=multiplicity-count",
+  "independentReviewer": "/root"
+}

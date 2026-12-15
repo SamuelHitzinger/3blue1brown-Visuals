@@ -1,0 +1,123 @@
+{
+  "source_sha256": "8644f95649a3a7acb200f33effb2c6916116c3ff9135af8f0f8e5c7a901f723c",
+  "compared_source_sha256": "bb2077e1f227aa4486c45635538982736ba0edb50d20558d0ec7a6e4718d9410",
+  "status": "repair native checks passed; fresh native images still required",
+  "duration": 76,
+  "unaffectedStateComparison": {
+    "sampleCount": 9121,
+    "sampleRateHz": 120,
+    "allOtherElementsDeepEqual": true,
+    "cameraDeepEqual": true,
+    "imageAreaPositionOpacityScaleRotationUnchanged": true,
+    "pre67AreaGlyphFrames": 5952,
+    "pre67NativeGlyphContoursUnchanged": true
+  },
+  "intraExpressionVerification": {
+    "interval": [
+      67,
+      68
+    ],
+    "sampleCount": 1001,
+    "sampleRateHz": 1000,
+    "maxConcurrentOperands": 1,
+    "stableParts": [
+      "area",
+      "eq1",
+      "eq2",
+      "result"
+    ],
+    "stablePartsAtIdenticalNativeGlyphAnchors": true,
+    "unchangedResultValue": 1.5,
+    "unmappedOperandDoubleExposure": false,
+    "partBoundingBoxOverlap": false,
+    "minOperandClearanceFromFirstEqualityPixels": 33.45440000000001,
+    "samples": [
+      {
+        "time": 67,
+        "morphProgress": 0,
+        "visibleAlpha": {
+          "area": 1,
+          "eq1": 1,
+          "eq2": 1,
+          "result": 1,
+          "product": 1
+        },
+        "display": "area and both equality signs and result1.50 remain at exact native glyph anchors; only middle operand visibility changes"
+      },
+      {
+        "time": 67.2,
+        "morphProgress": 0.3520000000000082,
+        "visibleAlpha": {
+          "area": 1,
+          "eq1": 1,
+          "eq2": 1,
+          "result": 1,
+          "product": 0.6479999999999918
+        },
+        "display": "area and both equality signs and result1.50 remain at exact native glyph anchors; only middle operand visibility changes"
+      },
+      {
+        "time": 67.499,
+        "morphProgress": 0.9999880159999999,
+        "visibleAlpha": {
+          "area": 1,
+          "eq1": 1,
+          "eq2": 1,
+          "result": 1,
+          "product": 0.000011984000000131445
+        },
+        "display": "area and both equality signs and result1.50 remain at exact native glyph anchors; only middle operand visibility changes"
+      },
+      {
+        "time": 67.5,
+        "morphProgress": 0,
+        "visibleAlpha": {
+          "area": 1,
+          "eq1": 1,
+          "eq2": 1,
+          "result": 1,
+          "magnitude": 0
+        },
+        "display": "area and both equality signs and result1.50 remain at exact native glyph anchors; only middle operand visibility changes"
+      },
+      {
+        "time": 67.501,
+        "morphProgress": 0.000011984000000114365,
+        "visibleAlpha": {
+          "area": 1,
+          "eq1": 1,
+          "eq2": 1,
+          "result": 1,
+          "magnitude": 0.000011984000000114365
+        },
+        "display": "area and both equality signs and result1.50 remain at exact native glyph anchors; only middle operand visibility changes"
+      },
+      {
+        "time": 67.8,
+        "morphProgress": 0.6479999999999918,
+        "visibleAlpha": {
+          "area": 1,
+          "eq1": 1,
+          "eq2": 1,
+          "result": 1,
+          "magnitude": 0.6479999999999918
+        },
+        "display": "area and both equality signs and result1.50 remain at exact native glyph anchors; only middle operand visibility changes"
+      },
+      {
+        "time": 68,
+        "morphProgress": null,
+        "visibleAlpha": {
+          "area": 1,
+          "eq1": 1,
+          "magnitude": 1,
+          "eq2": 1,
+          "result": 1
+        },
+        "display": "area and both equality signs and result1.50 remain at exact native glyph anchors; only middle operand visibility changes"
+      }
+    ]
+  },
+  "scope": "Only formula part tags and67–68 operand replacement changed. The source before67 draws identical area glyph contours despite additional semantic part tags. The original motion, material, values and76s duration remain identical.",
+  "limits": "Native glyph contours and timeline visibility checks, not rendered perceptual acceptance. Fresh source-bound native images and independent gate remain required."
+}

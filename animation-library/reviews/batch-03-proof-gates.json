@@ -1,0 +1,103 @@
+{
+  "skillVersion": "v2",
+  "reviewer": "/root",
+  "scope": "Proof expansion gates only. Complete lessons still require independent review.",
+  "method": "Source/content and native-check review, live browser seeking, screenshots sampled during playback. No uninterrupted every-frame claim.",
+  "viewport": "Parent natural1530x1039 fitted canonical1280x720 stage. Production captured both sizes and authors inspected current renders. OS fullscreen unverified.",
+  "accepted": [
+    {
+      "topic": "gradient-projection",
+      "sha256": "b99fa72e49f62af45d7db8fcb5549e56b107b31ae817dcc35b049d3c989f2040",
+      "duration": 7.8,
+      "authorRenderReceipt": "../topics/gradient-projection/proof-author-inspection.json",
+      "parentCorrectiveCycles": 0,
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "seekTimes": [
+        0,
+        1.65,
+        3.5,
+        7.799
+      ],
+      "playbackSampleTimes": [
+        3.076,
+        5.864
+      ],
+      "findings": "Fixed point and gradient, rotating unit direction, perpendicular projection and same signed local rise remain connected. Actual level ellipse passes through p. Negative scalar sign follows orientation of u; local model explicitly named. No material collision observed. Author native937sample checks and intended compiled labels reviewed.",
+      "evidence": [
+        "gradient-proof-v2-zero.png",
+        "gradient-proof-v2-end.png"
+      ],
+      "fullRequirement": "Earn local linear model through fixed-direction finite-difference shrink before rotation. Distinguish unit-run linear-model rise from actual finite field change; tangent gives zero first-order change, not a constant straight-line field."
+    },
+    {
+      "topic": "competitive-occupancy",
+      "sha256": "bc2497f842ad4b82aaaec06094eca81606066ab8008e6f5760a85e1e8509a285",
+      "duration": 8,
+      "authorRenderReceipt": "../topics/competitive-occupancy/proof-author-inspection.json",
+      "authorPreSubmissionVisualRepairs": 1,
+      "parentCorrectiveCycles": 0,
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "seekTimes": [
+        0,
+        1.6,
+        4.4,
+        5.2,
+        8
+      ],
+      "playbackSampleTimes": [
+        2.656
+      ],
+      "findings": "One enzyme and site own frame. Occupied approach, independent inhibitor departure, substrate binding and S-to-P lineage remain clear. Repaired external labels clear lower lip. Inhibitor retains identity; scientific model/time/shape limits visible. Source and481sample native checks support no simultaneous occupancy or forced ejection.",
+      "evidence": [
+        "enzyme-proof-v2-product.png"
+      ],
+      "fullRequirement": "Extend into low/high substrate availability at fixed inhibitor condition, visibly distinguishing selected events from average behavior. Do not add unsupported kinetic parameters or make substrate forcibly eject bound inhibitor."
+    },
+    {
+      "topic": "merge-invariant",
+      "sha256": "04cf1b28c9f6b59bc0736c40e9af58627731015eac2d3086a5ef53dc1739200c",
+      "duration": 8,
+      "reviewer": "/root",
+      "status": "accepted for full expansion",
+      "verdicts": {
+        "visual_readability": "ready",
+        "technical_delivery": "ready",
+        "reference_style": "ready",
+        "reasoning": "ready"
+      },
+      "method": "Native live browser playback samples, backward/forward seek, exact immutable source/hash and native checks. No continuous all-frame inspection.",
+      "seekTimes": [
+        2.3,
+        0,
+        3.4,
+        8
+      ],
+      "playbackSampleTimes": [
+        0.207,
+        2.321,
+        6.37
+      ],
+      "evidence": [
+        "merge-proof-v2-r2-clearance.png",
+        "merge-proof-v2-r2-end.png"
+      ],
+      "findings": "Own-token badges remain clear; removed run rails resolve numeral crossing. Head comparisons and stable left-first tie retain token identities; output sorted1,2,5,5 and p2 precedes p5. Meaningful comparison followed by token transport; no generic recap template. 961-sample subject checks cover identities, stable order, prefix bounds, glyph containment and outside clearance.",
+      "fullRequirement": "Earn why minimum remaining item must be one of exposed sorted heads; preserve invariant and stable equal-key identities. Finish all six outputs and explain small split/merge tree without unsupported complexity claim.",
+      "limits": "Proof expansion gate only. Complete lesson still required. Actual OS fullscreen unverified.",
+      "authorRenderReceipt": "../topics/merge-invariant/proof-author-inspection.json",
+      "authorPreSubmissionVisualRepairs": 2,
+      "parentCorrectiveCycles": 0,
+      "repairProvenance": "First badge defect: parent suspected, author inspected/measured. Second rail defect: author fresh reinspection caught, parent earlier sampled playback missed. Neither prior candidate received completed parent gate."
+    }
+  ]
+}

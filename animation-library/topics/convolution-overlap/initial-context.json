@@ -1,0 +1,9 @@
+{
+  "predecessor": null,
+  "entry": {"canvas": "empty #080D18", "camera": {"height":720,"target":[0,0,0],"mode":"2d"}, "holdUntil":0.2},
+  "expectedSetup": {"x":0.5,"fSupport":[0,3],"translatedKernelSupport":[-1.5,0.5],"productSupport":[0,0.5],"productHeight":1,"area":0.5},
+  "expectedExit": {"x":5,"fSupport":[0,3],"translatedKernelSupport":[3,5],"productMeasure":0,"area":0,"outputOrdinate":0,"outputTrail":[[0.5,0.5],[2,2],[3,2],[5,0]]},
+  "identities": ["fixed-input","moving-kernel","product-area","overlap-width","output-ordinate","output-sample","output-trail","area-to-output"],
+  "coordinateMaps": {"integrationTauPixelX":"350+80*tau","inputBaseline":250,"productBaseline":390,"inputAndProductHeightPerUnit":80,"outputPixelX":"810+68*x","outputPixelY":"590-80*y"},
+  "executionEvidence": "Native initial and exact endpoint snapshots are separate files written by verify.mjs; this file contains expectations only."
+}

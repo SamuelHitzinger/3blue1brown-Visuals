@@ -1,0 +1,111 @@
+{
+  "delivery": "silent native live scene",
+  "proofDuration": 8,
+  "fullDurationTarget": 72,
+  "fullExpansion": "authored following parent proof acceptance",
+  "proof": [
+    {
+      "from": 0,
+      "to": 1,
+      "action": "Read existing source and neutral positive outlines"
+    },
+    {
+      "from": 1,
+      "to": 3,
+      "action": "Rigidly translate a copy of all seventeen selected units; retain faint source"
+    },
+    {
+      "from": 3,
+      "to": 3.6,
+      "action": "Reveal subset bracket and 17 positive count"
+    },
+    {
+      "from": 3.6,
+      "to": 4.8,
+      "action": "Hold restricted denominator before equation"
+    },
+    {
+      "from": 4.8,
+      "to": 5.4,
+      "action": "Reveal local 8/17 probability and approximately 47 percent"
+    },
+    {
+      "from": 5.4,
+      "to": 8,
+      "action": "Read earned result with source retained"
+    }
+  ],
+  "fullDuration": 72,
+  "full": [
+    {
+      "from": 0,
+      "to": 4,
+      "action": "Hypothetical 100-part population and random-sample qualification"
+    },
+    {
+      "from": 4,
+      "to": 11,
+      "action": "Population bracket and prior 10/100, then reading hold"
+    },
+    {
+      "from": 11,
+      "to": 15,
+      "action": "Isolate defective class, mark eight positives, reveal sensitivity 8/10"
+    },
+    {
+      "from": 15,
+      "to": 23,
+      "action": "Read sensitivity with its source set"
+    },
+    {
+      "from": 23,
+      "to": 24,
+      "action": "Raise sensitivity into clear corridor, then move above defective row"
+    },
+    {
+      "from": 24,
+      "to": 26,
+      "action": "Mark nine sound positives and attach false-positive rate 9/90"
+    },
+    {
+      "from": 26,
+      "to": 34,
+      "action": "Read false-positive rate"
+    },
+    {
+      "from": 34,
+      "to": 38,
+      "action": "Clear rate annotation and hold full marked population"
+    },
+    {
+      "from": 38,
+      "to": 40,
+      "action": "Accepted rigid translation of 17 copies; source remains faint"
+    },
+    {
+      "from": 40,
+      "to": 44,
+      "action": "Bracket 17 positives and hold restricted denominator"
+    },
+    {
+      "from": 44,
+      "to": 53,
+      "action": "Reveal 8/17 approximately 47 percent and read"
+    },
+    {
+      "from": 53,
+      "to": 61,
+      "action": "Emphasize orange numerator while denominator still spans all 17"
+    },
+    {
+      "from": 61,
+      "to": 63,
+      "action": "Restore all positive units to equal prominence"
+    },
+    {
+      "from": 63,
+      "to": 72,
+      "action": "Final reading hold with distinct source prior and sensitivity"
+    }
+  ]
+}

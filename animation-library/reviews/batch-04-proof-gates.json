@@ -1,0 +1,137 @@
+{
+  "skillVersion": "v3",
+  "reviewer": "/root",
+  "accepted": [
+    {
+      "topic": "replication-direction",
+      "candidate": "proof",
+      "sha256": "d63c463eba939d1699dd54f89ec57b9d7db55e74f66c1c3dac4c149ccc6a97cf",
+      "duration": 7.6,
+      "skillVersion": "v3",
+      "status": "accepted for full expansion",
+      "reviewer": "/root",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "parentCorrectiveCycles": 0,
+      "authorRenderReceipt": "../topics/replication-direction/candidates/proof-d63c463eba93-author-inspection.json",
+      "method": "Exact immutable source/hash, native verifier and913sample report, current five-image author receipt, independent review tab4 playback samples and seeks. Parent also assisted production still capture in separate tab6 when orchestrator browser unavailable.",
+      "productionCaptureTimes": [
+        1.1,
+        2.75,
+        5.15,
+        7.599
+      ],
+      "independentSeekTimes": [
+        2.75,
+        5.15,
+        7.599
+      ],
+      "playbackSampleTimes": [
+        0.159,
+        4.015,
+        6.681,
+        5.346
+      ],
+      "pauseObservedTime": 7.056,
+      "viewport": "Canonical1280x720 and settled1530x1039 capture checks; independent playback1530x1039.",
+      "reasoning": "Fixed antiparallel templates, two distinct RNA starts, fragments A/B extend at their3prime ends chemically5to3, opposite rightward fork opening. Local reading and synthesis arrows distinguish template3to5 reading from5to3 extension. Schematic proof does not claim enzyme trajectories or rates.",
+      "style": "Fork and persistent backbones own frame; no irrelevant coordinate grid or cards. Color follows DNA/RNA/active ends. Moving end labels track actual growth; accumulated strands preserve before/after relation.",
+      "readability": "Sampled RNA, polarity and end labels clear backbones, rings, neighboring labels and controls. Both fragment identities remain legible during growth and settled hold.",
+      "technical": "Native active-end incidence, identity, criticaltext and glyph/stroke checks inspected. Browser playback, pause, backward/forward seek and automatic endpoint stop observed. Slider End shows7.599 due0.001step while native duration7.599999999999998; within settled finalhold.",
+      "evidence": [
+        "replication-proof-v3-r0-end.png"
+      ],
+      "disprovedHypothesis": "Parent suspected moveTo([-20,0]) absolute-position misuse before capture. Actual runtime shows zero elementposition plus world-coordinate geometry, so offset is correct. Withdrawn before author inspection; no defect or repair counted.",
+      "fullExpansionRequirements": "Earn leading/lagging distinction from antiparallel templates and3prime extension, including newly placed primers as fork exposes template. Keep generic schematic scope and avoid implying illustrated timings establish physical rates or enzyme coordination.",
+      "limits": "Sampled stills/playback, not every-frame perceptual review. Proof acceptance is not full-lesson acceptance. Browser fullscreen API unverified."
+    },
+    {
+      "topic": "multiplicity-count",
+      "candidate": "proof",
+      "sha256": "5a7bd07cc036325982dfcb70802c55ea1fc97c255393941190d6e6ec10ce0890",
+      "duration": 8,
+      "skillVersion": "v3",
+      "reviewer": "/root",
+      "status": "accepted for full expansion",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "parentCorrectiveCycles": 0,
+      "independentSeekTimes": [
+        0.4,
+        2.325,
+        8
+      ],
+      "playbackSampleTimes": [
+        0.607,
+        3.308,
+        5.733,
+        2.539
+      ],
+      "pauseObservedTime": 6.263,
+      "method": "Independent native player tab4, source link matching immutable candidate, source and native verifier coverage inspected. Separate tab6 assisted production still capture at 0,.4,1.525,2.325,3.925,5.525,6,8 canonical plus settled tall endpoint; author receipt required separately.",
+      "reasoning": "Six distinct identity-preserving L/R assignments each contain two particles per side. Rigid translation groups alternatives without depicting physical transitions between arrangements. Growing bracket spans arrived assignments; multiplicity six appears after sixth arrival. This proof does not yet establish equiprobability or all sixteen states.",
+      "style": "Manipulable arrangements own frame. Repeated rectangles represent the actual two-compartment systems, not decorative cards. Stable colored identity glyphs remain within circles throughout transfer. Common bracket and local Omega formula name earned grouping; endpoint preserves all six alternatives. Topic warrants discrete arrangements instead of Euler grid/vectors. Empty source column records completed classification, not a recap panel.",
+      "readability": "Identity glyphs remain clear of their own circular enclosures, dividers and neighboring rows. During sampled transfer the moving row remains distinct. Formula and bracket clear seeker. Canonical captures and settled tall endpoint fit verified; transient resize frame excluded.",
+      "technical": "Inspected 961-sample verifier coverage: exact rendered assignment identities, per-row two/two split, coherent offsets, current bracket ownership, critical compiled text, own-enclosure and other stroke clearance. Source enumeration checked independently against sixteen Cartesian assignments. Native play, pause, backward/forward seek and automatic endpoint stop observed.",
+      "evidence": [
+        "multiplicity-proof-v3-r0-end.png",
+        "../production-captures/multiplicity-count/proof-5a7bd07cc036/capture-manifest.json"
+      ],
+      "fullExpansionRequirements": "Earn complete sixteen-assignment enumeration, class counts 1,4,6,4,1 and probability through explicit equiprobable model. Distinguish alternative assignments from deterministic time evolution. Preserve identity and causal counting construction; entropy optional only after earned count.",
+      "limits": "Sampled playback screenshots and seeks, not uninterrupted every-frame review. Browser fullscreen API unverified. Proof acceptance is not full-lesson acceptance.",
+      "authorRenderReceipt": "../topics/multiplicity-count/candidates/proof-5a7bd07cc036-author-inspection.json",
+      "authorInspection": "Read current nine-image receipt; all captures viewed, source unchanged, no material issue. Formula event infinitesimally after exact6s; final8s clear."
+    },
+    {
+      "topic": "attention-mixture",
+      "candidate": "proof",
+      "sha256": "abab3d8c4f1993529d92702122d1a4ec316e68f126524971bcaa4d6b157093af",
+      "duration": 7.8,
+      "skillVersion": "v3",
+      "reviewer": "/root",
+      "status": "accepted for full expansion",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "parentCorrectiveCycles": 1,
+      "authorPreGateRepairCycles": 1,
+      "method": "Current immutable source link, source and937-sample report checked. Separate native production capture tab6 plus tall tab4; independent tab4 seeks and playback of current repair. Rejected r0/r1 evidence retained.",
+      "independentSeekTimes": [
+        7.8,
+        2.8,
+        3.442,
+        1.3,
+        3.2
+      ],
+      "playbackSampleTimes": [
+        1.487,
+        5.745,
+        3.39
+      ],
+      "pauseObservedTime": 3.792,
+      "reasoning": "Given explicitly normalized weights, persistent value copies shrink by .5,.25,.25, retain directions and then translate into tip-to-tail sum. White output joins actual origin and last tip at(1.75,1). Addition order1,3,2 preserves same sum. Query/key scoring and softmax are deliberately not yet explained by this short proof.",
+      "style": "Shared value world, retained originals and coherent colored copies transfer approved component-construction mechanism. Result arises from visible weighted vector addition, with local coefficients moving with their vectors. No permanent title/chart/footer template or recap. Original teal label remains somewhat distant but isolated horizontal original and stable color make referent clear; nonmaterial.",
+      "repairRecheck": "Removed routed leader entirely. Violet coefficient now follows short segment with local(-15,40)offset; teal label has its own lower lane(0,65). At2.8,3.39,3.442 and endpoint, no loop competes for teal referent. The two labels remain legible and individually associated during same unchanged geometry/timing.",
+      "technical": "Native report confirms vector directions/weighted lengths, actual endpoint incidence and output;10.258px minimum checked glyph/stroke clearance. Playback, explicit pause, backward/forward seek and end/restart observed. Canonical and tall current-source images checked; controls clear.",
+      "evidence": [
+        "attention-proof-v3-r2-end.png",
+        "../production-captures/attention-mixture/proof-abab3d8c4f19/capture-manifest.json"
+      ],
+      "fullExpansionRequirements": "Earn q/key scaled dot-product scores, positive normalized weights and their mapping onto values before sum. Distinguish key/query space from value space; do not equate dot product with cosine without fixed norms. Preserve exact softmax normalization and endpoint relationship during any query change. Full explanation must not reduce to this given-weight proof.",
+      "limits": "Sampled playback screenshots and seeks, not uninterrupted every-frame perception. Browser fullscreen API unverified. Proof acceptance is not full-lesson acceptance.",
+      "authorRenderReceipt": "../topics/attention-mixture/candidates/proof-abab3d8c4f19-author-inspection.json",
+      "authorInspection": "Current ten-image receipt inspected; source unchanged. No new material finding. Prior author and parent findings retained separately."
+    }
+  ]
+}

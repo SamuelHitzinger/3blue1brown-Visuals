@@ -1,0 +1,78 @@
+{
+  "topic": "translation-frame",
+  "candidate": "scene",
+  "source": "scene.js",
+  "sourceSha256": "b81351e4c5a67f1c21ce6987531f08a17125f6c33e6b8a68494597dd54639b87",
+  "source_sha256": "b81351e4c5a67f1c21ce6987531f08a17125f6c33e6b8a68494597dd54639b87",
+  "duration": 70,
+  "skillVersion": "v5",
+  "status": "frozen for native browser captures; visually uninspected full lesson",
+  "setup": [
+    0,
+    3.5,
+    7,
+    12.6
+  ],
+  "hardestInterior": [
+    19.5,
+    21.6,
+    25.5,
+    26.99,
+    27,
+    28,
+    34,
+    39.4,
+    45.5,
+    47.6,
+    51.5,
+    52.99,
+    53,
+    54,
+    60
+  ],
+  "result": [
+    36,
+    62,
+    70
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "tallWitnesses": [
+    25.5,
+    51.5,
+    70
+  ],
+  "controls": {
+    "navigation": [
+      0,
+      44
+    ],
+    "transport": [
+      640,
+      720
+    ]
+  },
+  "closestGlyphStrokeApproach": {
+    "time": 62,
+    "label": "n-terminus",
+    "stroke": "ribosome-outline",
+    "distance": -0.990234375
+  },
+  "visibleRelations": [
+    "Actual triplet focus advances right along oriented intactmRNA",
+    "GGU/CCA,AAA/UUU,UCU/AGA canonical antiparallel pairing afterarrival",
+    "Original3peptide beads andN persist throughC-terminal residue4 and5 addition",
+    "Attachment ownership switchesGly→Lys at27s thenLys→Ser at53s before each translocation",
+    "Both one-codon shifts keep pairedRNA andtRNAs aligned; entireworld reframe preservesrelative geometry",
+    "FinalSer/chain inP,GCCemptyA,all18RNAbases/endlabels visible"
+  ],
+  "request": "Native source-bound JPEGs at representative setup/interior/exacttransfer-boundaries/reframe/end; every supplied image will be inspected by author. Independent full gates separate."
+}

@@ -1,0 +1,472 @@
+{
+  "source_sha256": "36ce19748504a910f2cbb8a163570273c4c13c7b9568e62ee6ab6edb85a12a7a",
+  "duration": 78.00000000000018,
+  "tracks": 4421,
+  "sampleCount": 2341,
+  "engine": "unchanged native animlib dist/core.js and native latex.js glyph contours",
+  "metrics": {
+    "maxNormError": 7.771561172376096e-16,
+    "maxProjectionError": 0.001991894742225055,
+    "maxRiseError": 0.0015319641518836136,
+    "maxPerpendicularError": 0.00199121216964385,
+    "maxActualChangeError": 0.00011038194444501492,
+    "maxSecantSlopeError": 8.881784197001252e-16,
+    "maxFieldPointError": 4.726604209672303e-16,
+    "maxSecantSampleDistance": 0.00005070260243926586,
+    "maxSecantSampleIntervalError": 0,
+    "maxSecantOriginError": 0
+  },
+  "finiteDifferenceConvergence": [
+    {
+      "h": 0.55,
+      "secant": 3.7672776601683804,
+      "derivative": 3.1622776601683795,
+      "error": 0.6050000000000009
+    },
+    {
+      "h": 0.18,
+      "secant": 3.360277660168376,
+      "derivative": 3.1622776601683795,
+      "error": 0.1979999999999964
+    },
+    {
+      "h": 0.025,
+      "secant": 3.189777660168396,
+      "derivative": 3.1622776601683795,
+      "error": 0.02750000000001629
+    },
+    {
+      "h": 0.001,
+      "secant": 3.1633776601687202,
+      "derivative": 3.1622776601683795,
+      "error": 0.0011000000003407173
+    },
+    {
+      "h": -0.55,
+      "secant": 2.5572776601683795,
+      "derivative": 3.1622776601683795,
+      "error": 0.605
+    },
+    {
+      "h": -0.18,
+      "secant": 2.9642776601683796,
+      "derivative": 3.1622776601683795,
+      "error": 0.19799999999999995
+    },
+    {
+      "h": -0.025,
+      "secant": 3.134777660168382,
+      "derivative": 3.1622776601683795,
+      "error": 0.027499999999997637
+    },
+    {
+      "h": -0.001,
+      "secant": 3.161177660168324,
+      "derivative": 3.1622776601683795,
+      "error": 0.001100000000055612
+    }
+  ],
+  "zeroCrossing": {
+    "time": 24.61764705882353,
+    "displayedQuotient": false,
+    "displayedHValue": false,
+    "qualifier": "h>0 to h<0 instructional transition"
+  },
+  "exactCompiledCriticalTextChecks": {
+    "field": "f(x,y)=x^2+2y^2",
+    "gradient-label": "\\nabla f(p)=(2,4)",
+    "unit-label": "\\|u\\|=1",
+    "point-label": "p=(1,1)",
+    "local-model": "\\text{local linear change}",
+    "projection-name": "\\text{signed projection}",
+    "rise-name": "\\text{signed rise}",
+    "run-label": "h=1",
+    "fixed-direction": "u=(3,1)/\\sqrt{10}",
+    "actual-title": "f(p+hu)-f(p)",
+    "secant-name": "\\Delta f/h",
+    "delta-label": "\\Delta f",
+    "partial-x": "f_x(p)=2",
+    "partial-y": "f_y(p)=4",
+    "directional-relation": "D_u f(p)=\\nabla f(p)\\cdot u",
+    "tangent-remainder": "f(p+hu)-3=\\tfrac65h^2",
+    "switch-side": "h>0\\;\\longrightarrow\\;h<0",
+    "h-value": "h=\\animnum{h}",
+    "rise-value": "\\animnum{r}",
+    "projection-value": "\\animnum{r}"
+  },
+  "labels": [
+    {
+      "id": "field",
+      "boundsWorld": [
+        -5.511686,
+        2.857237,
+        -2.89890738,
+        3.24275008
+      ],
+      "time": 0
+    },
+    {
+      "id": "level-label",
+      "boundsWorld": [
+        -6.0842,
+        -2.01375,
+        -5.5127999999999995,
+        -1.78625
+      ],
+      "time": 0
+    },
+    {
+      "id": "point-label",
+      "boundsWorld": [
+        -4.1998940000000005,
+        -2.695,
+        -3.0389660000000003,
+        -2.405
+      ],
+      "time": 0
+    },
+    {
+      "id": "unit-label",
+      "boundsWorld": [
+        -6.3055319999999995,
+        1.055,
+        -5.377358,
+        1.345
+      ],
+      "time": 0
+    },
+    {
+      "id": "h-label",
+      "boundsWorld": [
+        4.2352,
+        0.10482500000000002,
+        4.37209,
+        0.295175
+      ],
+      "time": 0
+    },
+    {
+      "id": "rise-value",
+      "boundsWorld": [
+        5.03952,
+        1.44324,
+        5.62092,
+        1.6809
+      ],
+      "time": 0
+    },
+    {
+      "id": "actual-title",
+      "boundsWorld": [
+        2.435367,
+        3.13,
+        4.851033,
+        3.4699999999999998
+      ],
+      "time": 0
+    },
+    {
+      "id": "sample-label",
+      "boundsWorld": [
+        -1.977953,
+        -1.62876,
+        -1.139447,
+        -1.37124
+      ],
+      "time": 0
+    },
+    {
+      "id": "h-value",
+      "boundsWorld": [
+        4.442603999999999,
+        -0.54856,
+        5.759556,
+        -0.35524
+      ],
+      "time": 0
+    },
+    {
+      "id": "delta-label",
+      "boundsWorld": [
+        5.00635,
+        -1.58815,
+        5.40745,
+        -1.31185
+      ],
+      "time": 0
+    },
+    {
+      "id": "secant-name",
+      "boundsWorld": [
+        4.833115,
+        1.825,
+        5.574635,
+        2.135
+      ],
+      "time": 0
+    },
+    {
+      "id": "fixed-direction",
+      "boundsWorld": [
+        -5.033683999999999,
+        2.1691415000000003,
+        -3.1602259999999998,
+        2.5134295
+      ],
+      "time": 0
+    },
+    {
+      "id": "switch-side",
+      "boundsWorld": [
+        -1.5835415,
+        1.87357,
+        0.5858614999999998,
+        2.08643
+      ],
+      "time": 24.1
+    },
+    {
+      "id": "local-model",
+      "boundsWorld": [
+        2.42612,
+        3.1605,
+        4.8729499999999994,
+        3.4395
+      ],
+      "time": 37.2
+    },
+    {
+      "id": "local-zero",
+      "boundsWorld": [
+        0.8814700000000001,
+        -0.32911999999999997,
+        0.9783000000000001,
+        -0.17088
+      ],
+      "time": 37.2
+    },
+    {
+      "id": "run-label",
+      "boundsWorld": [
+        4.137664,
+        -0.54559,
+        4.755586,
+        -0.35524
+      ],
+      "time": 37.2
+    },
+    {
+      "id": "rise-name",
+      "boundsWorld": [
+        4.6696,
+        1.8719999999999999,
+        5.7313600000000005,
+        2.088
+      ],
+      "time": 37.2
+    },
+    {
+      "id": "partial-x",
+      "boundsWorld": [
+        -2.03757,
+        -1.335,
+        -0.9613499999999999,
+        -1.065
+      ],
+      "time": 40.03333333333333
+    },
+    {
+      "id": "partial-y",
+      "boundsWorld": [
+        -0.62974,
+        0.45894254999999995,
+        0.43676000000000004,
+        0.7410749999999999
+      ],
+      "time": 40.03333333333333
+    },
+    {
+      "id": "gradient-label",
+      "boundsWorld": [
+        -2.599871,
+        2.595,
+        -0.7153189999999999,
+        2.905
+      ],
+      "time": 42.2
+    },
+    {
+      "id": "projection-name",
+      "boundsWorld": [
+        -1.336855,
+        1.8765,
+        0.3412250000000001,
+        2.0835
+      ],
+      "time": 46.766666666666666
+    },
+    {
+      "id": "projection-value",
+      "boundsWorld": [
+        -0.65436,
+        1.44324,
+        -0.07907999999999998,
+        1.67716
+      ],
+      "time": 46.766666666666666
+    },
+    {
+      "id": "directional-relation",
+      "boundsWorld": [
+        -1.7721500000000003,
+        -2.64,
+        0.5755100000000001,
+        -2.36
+      ],
+      "time": 50.2
+    },
+    {
+      "id": "tangent-remainder",
+      "boundsWorld": [
+        3.3017279999999998,
+        -1.73043916,
+        5.889236469999999,
+        -1.36955852
+      ],
+      "time": 73.2
+    }
+  ],
+  "labelStrokeCollisions": [],
+  "labelPairCollisions": [],
+  "boundaryIssues": [],
+  "sampledStates": [
+    {
+      "time": 0,
+      "u": [
+        0.9486832980505139,
+        0.31622776601683783
+      ],
+      "rate": 3.162277660168379,
+      "finiteH": 0.85
+    },
+    {
+      "time": 14,
+      "u": [
+        0.9486832980505139,
+        0.31622776601683783
+      ],
+      "rate": 3.162277660168379,
+      "finiteH": 0.18
+    },
+    {
+      "time": 21,
+      "u": [
+        0.9486832980505139,
+        0.31622776601683783
+      ],
+      "rate": 3.162277660168379,
+      "finiteH": 0.025000000000001178
+    },
+    {
+      "time": 27,
+      "u": [
+        0.9486832980505139,
+        0.31622776601683783
+      ],
+      "rate": 3.162277660168379,
+      "finiteH": -0.39999999999999997
+    },
+    {
+      "time": 32,
+      "u": [
+        0.9486832980505139,
+        0.31622776601683783
+      ],
+      "rate": 3.162277660168379,
+      "finiteH": -0.025000000000012724
+    },
+    {
+      "time": 36,
+      "u": [
+        0.9486832980505139,
+        0.31622776601683783
+      ],
+      "rate": 3.162277660168379,
+      "finiteH": -0.0010000000000015186
+    },
+    {
+      "time": 40,
+      "u": [
+        0.9486832980505139,
+        0.31622776601683783
+      ],
+      "rate": 3.162277660168379,
+      "finiteH": -0.0010000000000000009
+    },
+    {
+      "time": 43,
+      "u": [
+        0.9486832980505139,
+        0.31622776601683783
+      ],
+      "rate": 3.162277660168379,
+      "finiteH": -0.0010000000000000009
+    },
+    {
+      "time": 50,
+      "u": [
+        0.9486832980505139,
+        0.31622776601683783
+      ],
+      "rate": 3.162277660168379,
+      "finiteH": -0.0010000000000000009
+    },
+    {
+      "time": 54,
+      "u": [
+        0.9486832980505139,
+        0.31622776601683783
+      ],
+      "rate": 3.162277660168379,
+      "finiteH": -0.0010000000000000009
+    },
+    {
+      "time": 60,
+      "u": [
+        -0.8944271909998416,
+        0.44721359550010664
+      ],
+      "rate": 7.434053372890048e-13,
+      "finiteH": -0.0010000000000000009
+    },
+    {
+      "time": 67,
+      "u": [
+        -0.4472135955000646,
+        -0.8944271909998628
+      ],
+      "rate": -4.4721359549995805,
+      "finiteH": -0.0010000000000000009
+    },
+    {
+      "time": 73,
+      "u": [
+        -0.8944271909999154,
+        0.4472135954999581
+      ],
+      "rate": 1.5543122344752192e-15,
+      "finiteH": -0.0010000000000000009
+    },
+    {
+      "time": 78,
+      "u": [
+        -0.8944271909999154,
+        0.4472135954999581
+      ],
+      "rate": 1.5543122344752192e-15,
+      "finiteH": -0.0010000000000000009
+    }
+  ],
+  "status": "native verified; native repair rendering not inspected",
+  "limits": "Checks use native evaluated geometry and projected glyph bounds at 30 Hz, including interior interpolation samples. Secant interval and origin exact; sample collinearity tolerance 0.0001 world units accounts for native linear interpolation of actual quadratic height between keyframes. Source-bound new native browser witness and author receipt required."
+}

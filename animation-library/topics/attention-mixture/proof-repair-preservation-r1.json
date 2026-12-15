@@ -1,0 +1,11 @@
+{
+  "oldSourceSha256": "84d5129192df59d99b0f020a49741e4c8c907b104d2c625ceadacd23a720cdf7",
+  "sourceSha256": "35bb278a7bb14f55d7d139452b39aede4cf31fd5711ddc17cf385505b3ba6cc8",
+  "sampleCount": 937,
+  "duration": 7.800000000000001,
+  "status": "All original evaluated elements and camera deep-equal at every sampled time; only leader and endpoint anchor added.",
+  "addedElements": [
+    "violet-coefficient-leader",
+    "violet-coefficient-anchor"
+  ]
+}

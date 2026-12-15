@@ -1,0 +1,47 @@
+{
+  "topic": "neuron-gradient",
+  "candidate": "scene",
+  "skillVersion": "v0",
+  "sourceSha256": "69bdba6bb0111fadb2954cfdb6c7676c66d3f854d9fd104d97f25c2f24fed0aa",
+  "url": "http://127.0.0.1:5175/?topic=neuron-gradient",
+  "duration": 68,
+  "independentReviewer": "/root",
+  "status": "awaiting live review",
+  "intervals": [
+    {
+      "purpose": "Copied units and bias establish forward computation",
+      "start": 3,
+      "end": 8
+    },
+    {
+      "purpose": "Residual produces square and half-area loss",
+      "start": 15,
+      "end": 20
+    },
+    {
+      "purpose": "Local perturbation and return",
+      "start": 25,
+      "end": 32
+    },
+    {
+      "purpose": "Signed residual and local derivatives",
+      "start": 32.5,
+      "end": 43
+    },
+    {
+      "purpose": "Chain rule follows computational graph",
+      "start": 43,
+      "end": 49
+    },
+    {
+      "purpose": "Finite gradient update",
+      "start": 52,
+      "end": 58
+    },
+    {
+      "purpose": "Retained final geometry and loss",
+      "start": 60.7,
+      "end": 68
+    }
+  ]
+}

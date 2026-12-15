@@ -1,0 +1,20 @@
+{
+  "topic": "translation-frame",
+  "sourceSha256": "9e10322f2843964908895f6b75e212bcaa74665c23daecaf0e7de3a3a89b3b71",
+  "operator": "/root",
+  "purpose": "Production-orchestrator reported codon anticodon mismatch; source-bound rendered witness before repair.",
+  "captures": [
+    {
+      "requestedTime": 1.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/translation-frame/proof-9e10322f2843/1.500-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"One codon advances a growing chain \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=translation-frame&mode=proof&t=1.5\".\n0 AXWebArea One codon advances a growing chain \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&mode=proof&t=1.5\n\t1 container One codon advances a growing chain animation player\n\t\t2 AXWebArea One codon advances a growing chain \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&mode=proof&t=1.5&embedded=1\n\t\t\t3 container viewer\n\t\t\t\t4 image Description: One codon advances a growing chain, ID: canvas\n\t\t\t\t5 container viewer-nav\n\t\t\t\t\t6 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t7 text One codon advances a growing chain \u00b7 motion proof\n\t\t\t\t\t8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/proof-9e10322f2843.js, ID: source-link\n\t\t\t\t\t9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/translation-frame/proof-review-request.json, ID: review-link\n\t\t\t\t10 container\n\t\t\t\t\t11 button Description: Play, ID: play\n\t\t\t\t\t12 text Animation progress\n\t\t\t\t\t13 slider (settable, float) Description: Animation progress, Value: 1.5, ID: scrubber\n\t\t\t\t\t17 text 0:01 / 0:08\n\t\t\t\t\t15 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t16 container Scene controls\n\nThe focused UI element is 0 AXWebArea One codon advances a growing chain \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=translation-frame&mode=proof&t=1.5",
+      "sha256": "2f94c121c919f15b34fcaf90b5d079febdf74762dba14201da0a29d56051a2fa",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 1.5
+    }
+  ]
+}

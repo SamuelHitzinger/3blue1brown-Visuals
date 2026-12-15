@@ -1,0 +1,175 @@
+Browser tab: 6, Title: "Animation library", URL: "http://127.0.0.1:5175/".
+0 AXWebArea Animation library, URL: 127.0.0.1:5175/
+	1 container catalogue
+		2 container
+			3 text ORIGINAL EXPLANATIONS · ANIMLIB
+			4 heading Animation library, Value: 1
+				5 text Animation library
+			6 text Live constructions across disciplines. Every lesson preserves its source, review evidence, and skill version.
+		7 container topics
+			8 container
+				9 text Linear algebra · Batch 1 · v0 · accepted after independent live review
+				10 heading A matrix acts on the pieces, Value: 2
+					11 text A matrix acts on the pieces
+				12 text Follow two basis components through a shear and discover why matrix columns determine every vector image.
+				13 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=basis-images
+				14 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/basis-images/candidates/scene-9761937fbd75.js
+				15 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-01-full-gates.json
+			16 container
+				17 text Deep learning · Batch 1 · v0 · accepted after independent live review
+				18 heading How one weight learns, Value: 2
+					19 text How one weight learns
+				20 text A small weight change travels through one active ReLU neuron; local sensitivities multiply into a useful correction.
+				21 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=neuron-gradient
+				22 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/neuron-gradient/candidates/scene-69bdba6bb011.js
+				23 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-01-full-gates.json
+			24 container
+				25 text Biology · Batch 1 · v0 · accepted after independent live review
+				26 heading A channel changes the crossing, Value: 2
+					27 text A channel changes the crossing
+				28 text Track particles on both sides of a membrane to separate random molecular motion from net diffusion through a selective channel.
+				29 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=membrane-diffusion
+				30 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/membrane-diffusion/candidates/scene-843c6cb57a53.js
+				31 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-01-full-gates.json
+			32 container
+				33 text Organic chemistry · Batch 2 · v1 · accepted after independent live review
+				34 heading Why backside attack inverts the carbon, Value: 2
+					35 text Why backside attack inverts the carbon
+				36 text Follow one concerted substitution in three dimensions while retained substituents preserve identity and invert their arrangement.
+				37 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=sn2-inversion
+				38 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/sn2-inversion/candidates/scene-4d8783a1408e.js
+				39 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-02-full-gates.json
+			40 container
+				41 text Physics · Batch 2 · v1 · accepted after independent live review
+				42 heading When two wave packets meet, Value: 2
+					43 text When two wave packets meet
+				44 text Add component displacements at a fixed material point, watch cancellation, and follow the packets through one another.
+				45 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=wave-superposition
+				46 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/wave-superposition/candidates/scene-a67fcf1875f9.js
+				47 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-02-full-gates.json
+			48 container
+				49 text Statistics · Batch 2 · v1 · accepted after independent live review
+				50 heading Evidence changes the denominator, Value: 2
+					51 text Evidence changes the denominator
+				52 text Preserve a model population while positive-test selection reveals why eight of seventeen differs from eight of ten.
+				53 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=bayes-evidence
+				54 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/bayes-evidence/candidates/scene-57a6cfc3b3e2.js
+				55 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-02-full-gates.json
+			56 container
+				57 text Computer science · Batch 3 · v2 · accepted after independent live review
+				58 heading Why merging keeps the order, Value: 2
+					59 text Why merging keeps the order
+				60 text Compare exposed heads, preserve token identity, and build a sorted output whose invariant earns the merge.
+				61 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=merge-invariant
+				62 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/merge-invariant/candidates/scene-53e2a56058cf.js
+				63 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-03-full-gates.json
+			64 container
+				65 text Biochemistry · Batch 3 · v2 · accepted after independent live review
+				66 heading One active site, two competitors, Value: 2
+					67 text One active site, two competitors
+				68 text Follow substrate and inhibitor occupancy to distinguish blocked access, unbinding, and productive enzyme turnover.
+				69 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=competitive-occupancy
+				70 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/competitive-occupancy/candidates/scene-13d40a25f395.js
+				71 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-03-full-gates.json
+			72 container
+				73 text Multivariable calculus · Batch 3 · v2 · accepted after independent live review
+				74 heading A direction selects a rate, Value: 2
+					75 text A direction selects a rate
+				76 text Connect a local field change to the gradient projection as a unit direction turns at one fixed point.
+				77 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=gradient-projection
+				78 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/gradient-projection/candidates/scene-36ce19748504.js
+				79 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-03-full-gates.json
+			80 container
+				81 text Deep learning · Batch 4 · v3 · accepted after independent live review
+				82 heading One query mixes three values, Value: 2
+					83 text One query mixes three values
+				84 text Trace compatibility scores into normalized weights and a geometric value mixture.
+				85 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=attention-mixture
+				86 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/attention-mixture/candidates/scene-d87dc41e4ad5.js
+				87 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-04-full-gates.json
+			88 container
+				89 text Genetics · Batch 4 · v3 · accepted after independent live review
+				90 heading Why DNA replication uses fragments, Value: 2
+					91 text Why DNA replication uses fragments
+				92 text Follow strand orientation and3′ extension to derive continuous and fragmentary synthesis at one fork.
+				93 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=replication-direction
+				94 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/replication-direction/candidates/scene-7a76e325e2d4.js
+				95 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-04-full-gates.json
+			96 container
+				97 text Statistical mechanics · Batch 4 · v3 · accepted after independent live review
+				98 heading Many arrangements, one count, Value: 2
+					99 text Many arrangements, one count
+				100 text Classify sixteen equally weighted microscopic assignments to earn macrostate multiplicity.
+				101 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=multiplicity-count
+				102 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/multiplicity-count/candidates/scene-b732ab007463.js
+				103 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-04-full-gates.json
+			104 container
+				105 text Linear algebra · Batch 5 · v4 · accepted after independent live review
+				106 heading Area keeps track of orientation, Value: 2
+					107 text Area keeps track of orientation
+				108 text Use a shear correspondence and signed scaling to earn the determinant as oriented area change.
+				109 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=determinant-area
+				110 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/determinant-area/candidates/scene-8644f95649a3.js
+				111 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-05-full-gates.json
+			112 container
+				113 text Signal processing · Batch 5 · v4 · accepted after independent live review
+				114 heading An overlap becomes an output, Value: 2
+					115 text An overlap becomes an output
+				116 text Reflect and translate a kernel, then turn its actual product area into a convolution ordinate.
+				117 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=convolution-overlap
+				118 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/convolution-overlap/candidates/scene-5c4d1b20de42.js
+				119 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-05-full-gates.json
+			120 container
+				121 text Chemistry · Batch 5 · v4 · accepted after independent live review
+				122 heading Equal rates, unequal populations, Value: 2
+					123 text Equal rates, unequal populations
+				124 text Build opposing mean conversion rates from per-particle contributions while individual conversions continue.
+				125 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=dynamic-equilibrium
+				126 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/dynamic-equilibrium/candidates/scene-0ddad06153e7.js
+				127 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-05-full-gates.json
+			128 container
+				129 text Mechanics · Batch 6 · v5 · accepted after independent live review
+				130 heading Why pulling inward speeds rotation, Value: 2
+					131 text Why pulling inward speeds rotation
+				132 text Preserve the radius–tangential-momentum product, then earn the second radius factor in angular speed.
+				133 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=angular-momentum-radius
+				134 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-0d098899912e.js
+				135 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-06-full-gates.json
+			136 container
+				137 text Statistics · Batch 6 · v5 · accepted after independent live review
+				138 heading When the combined comparison reverses, Value: 2
+					139 text When the combined comparison reverses
+				140 text Combine the same subgroup populations to reveal how unequal mixture weights reverse an aggregate comparison.
+				141 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=aggregation-reversal
+				142 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/aggregation-reversal/candidates/scene-3db45226a014.js
+				143 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-06-full-gates.json
+			144 container
+				145 text Molecular biology · Batch 6 · v5 · accepted after independent live review
+				146 heading One codon advances a growing chain, Value: 2
+					147 text One codon advances a growing chain
+				148 text Track peptide ownership and the mRNA reading frame through transfer and one-codon translocation.
+				149 link Description: Open lesson, Value: 127.0.0.1:5175/?topic=translation-frame
+				150 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/translation-frame/candidates/scene-781a07f3239a.js
+				151 link Description: Review, Value: 127.0.0.1:5175/artifact/reviews/batch-06-full-gates.json
+			152 container
+				153 text Numerical analysis · Batch 7 · v6 · proof authoring
+				154 heading What an Euler step leaves behind, Value: 2
+					155 text What an Euler step leaves behind
+				156 text Compare recalculated short steps across the same interval and expose the remaining endpoint error. In production
+			157 container
+				158 text Electromagnetism · Batch 7 · v6 · proof authoring
+				159 heading A moving boundary generates emf, Value: 2
+					160 text A moving boundary generates emf
+				161 text Turn the actual swept flux strip into a rate while preserving the circuit and force directions. In production
+			162 container
+				163 text Evolutionary dynamics · Batch 7 · v6 · proof author queued
+				164 heading Unequal contributions change frequency, Value: 2
+					165 text Unequal contributions change frequency
+				166 text Preserve parental identities while unequal expected contributions change the normalized allele frequency. In production
+		167 container
+			168 link Description: Curriculum, Value: 127.0.0.1:5175/artifact/curriculum.json
+			169 link Description: Production ledger, Value: 127.0.0.1:5175/artifact/production-ledger.json
+			170 link Description: Animation skill, Value: 127.0.0.1:5175/artifact/skills/ani1/SKILL.md
+			171 link Description: Orchestrator skill, Value: 127.0.0.1:5175/artifact/skills/orch1/SKILL.md
+
+The focused UI element is 0 AXWebArea Animation library, URL: 127.0.0.1:5175/

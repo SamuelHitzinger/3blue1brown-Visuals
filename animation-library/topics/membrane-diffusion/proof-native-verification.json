@@ -1,0 +1,52 @@
+{
+  "topic": "membrane-diffusion",
+  "candidate": "proof",
+  "sourceSha256": "050b322f4da84093de011d2bb990b0862d61eef5e18d69cada77590970691885",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\membrane-diffusion\\candidates\\proof-050b322f4da8.js",
+  "skillVersion": "v0",
+  "skillHashes": {
+    "ani1": "593eee81ca32c7dfd79a00b7618adc6706a258fbec343bebc56f7f44b3cd9647",
+    "orch1": "a8f8dc1e4884fd6f5fcfd534eb460916499fe7c19c314b8bbe127185a3826890"
+  },
+  "nativeDuration": 7.500000000000001,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 119,
+      "stateSha256": "2102d9afe6d685c7715706ec5471212b9538cbf0b5aed36faf0a984c95bcc0b8"
+    },
+    {
+      "time": 0.25,
+      "objects": 119,
+      "stateSha256": "2102d9afe6d685c7715706ec5471212b9538cbf0b5aed36faf0a984c95bcc0b8"
+    },
+    {
+      "time": 1.8750000000000002,
+      "objects": 119,
+      "stateSha256": "498e6f320a1934aeeff2853ceec0ee9cff0ace8db3f969ac75c756343739ae0b"
+    },
+    {
+      "time": 3.7500000000000004,
+      "objects": 119,
+      "stateSha256": "5b82175f5a7118e53bab56fb39ec308f0c24fd0a548068c8cc5a1b4e3537be83"
+    },
+    {
+      "time": 5.625000000000001,
+      "objects": 119,
+      "stateSha256": "f2415c98b92b40468afbe371d3ddf27cae552f0e542efa4a28a0edfaa0d9e093"
+    },
+    {
+      "time": 7.500000000000001,
+      "objects": 120,
+      "stateSha256": "f6f4a9a866e6e405d1fa007c8e8d28eec9815f93912dc008a248ef845ea9f737"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

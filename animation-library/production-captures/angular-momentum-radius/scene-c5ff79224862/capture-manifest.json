@@ -1,0 +1,309 @@
+{
+  "topic": "angular-momentum-radius",
+  "sourceSha256": "c5ff79224862fccd0cbd6afa1380d688b468e66c3effb0e19e10f4d20e9f43e9",
+  "operator": "/root",
+  "modality": "Native capture assistance, separate from author inspection and independent review.",
+  "timingNotes": "18.517 replaces nearby18.5 request;27.55 replaces nearby27.542 request to sample native closest approach. Added0 and41.45.73.999 is near endpoint, not exact74.",
+  "captures": [
+    {
+      "requestedTime": 0,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/0.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 0, ID: scrubber\n\t\t\t\t\t18 text 0:00 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 0, ID: scrubber",
+      "sha256": "514b2d84e848f70ce91eb2ea9b6e794c0c3488750126a69d4c8c54ebb6c33d69",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 0.0
+    },
+    {
+      "requestedTime": 3,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/3.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 3, ID: scrubber\n\t\t\t\t\t18 text 0:03 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 3, ID: scrubber",
+      "sha256": "0055d5ecb9734266d2d363625853a323999c44a8c4c9a1f3d21e9e4ca3eff762",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 3.0
+    },
+    {
+      "requestedTime": 7,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/7.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 7, ID: scrubber\n\t\t\t\t\t18 text 0:07 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 7, ID: scrubber",
+      "sha256": "09651be616db561e11ddb8ced818a91aeb767c315cb51f2146eb9b349b96a466",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 7.0
+    },
+    {
+      "requestedTime": 11,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/11.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 11, ID: scrubber\n\t\t\t\t\t18 text 0:11 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 11, ID: scrubber",
+      "sha256": "10ba1aff41b65e13b50155f04885995c50d6cb5bd0465f6fd85f2c6c5001c6c7",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 11.0
+    },
+    {
+      "requestedTime": 15,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/15.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 15, ID: scrubber\n\t\t\t\t\t18 text 0:15 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 15, ID: scrubber",
+      "sha256": "7466912a0669c35168a61a0d03f2e471b04935e7e472ccd350831279158e6140",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 15.0
+    },
+    {
+      "requestedTime": 18.517,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/18.517-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 18.517000198364258, Details: 18.517, ID: scrubber\n\t\t\t\t\t18 text 0:18 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 18.517000198364258, Details: 18.517, ID: scrubber",
+      "sha256": "f0ff16f7553d526d0a3319fcaa6b7ff17f5b4212fbddd945db683bb311865d58",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 18.517000198364258
+    },
+    {
+      "requestedTime": 21,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/21.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 21, ID: scrubber\n\t\t\t\t\t18 text 0:21 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 21, ID: scrubber",
+      "sha256": "bda8f1af49c9ee11c9aa1cd283a4ec8572d4ab3da48b65a1d3b544d841062b94",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 21.0
+    },
+    {
+      "requestedTime": 27.55,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/27.550-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 27.549999237060547, Details: 27.55, ID: scrubber\n\t\t\t\t\t18 text 0:27 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 27.549999237060547, Details: 27.55, ID: scrubber",
+      "sha256": "376195e1402cc5e519d4acb3488da364ec9c65401e92b1b0c0475f26cca59eed",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 27.549999237060547
+    },
+    {
+      "requestedTime": 28.775,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/28.775-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 28.774999618530273, Details: 28.775, ID: scrubber\n\t\t\t\t\t18 text 0:28 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 28.774999618530273, Details: 28.775, ID: scrubber",
+      "sha256": "8cd22603ae6f4a722b45c0dc74d4ba87097b4ecbabb9648c0d33dec67e3fc275",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 28.774999618530273
+    },
+    {
+      "requestedTime": 30,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/30.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 30, ID: scrubber\n\t\t\t\t\t18 text 0:30 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 30, ID: scrubber",
+      "sha256": "2d912cea952a2ca1de1be5b2b3dbf019386498b342201b032fe9915c9e62e2b7",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 30.0
+    },
+    {
+      "requestedTime": 37,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/37.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 37, ID: scrubber\n\t\t\t\t\t18 text 0:37 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 37, ID: scrubber",
+      "sha256": "3ec2bf6004c5026d3916f9b57372bbb014ee1902a5a4ed655867f73de3386dd9",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 37.0
+    },
+    {
+      "requestedTime": 41,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/41.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 41, ID: scrubber\n\t\t\t\t\t18 text 0:41 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 41, ID: scrubber",
+      "sha256": "bacf8a69671a83a6498833a61847bea7af4e8abcbf20c22d2cfa44723900c0bf",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 41.0
+    },
+    {
+      "requestedTime": 41.45,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/41.450-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 41.45000076293945, Details: 41.45, ID: scrubber\n\t\t\t\t\t18 text 0:41 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 41.45000076293945, Details: 41.45, ID: scrubber",
+      "sha256": "dabed9998b7bd52935d00c6c1571d5ce227b19f7acb95a3d06876c7e827bb83c",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 41.45000076293945
+    },
+    {
+      "requestedTime": 43,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/43.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 43, ID: scrubber\n\t\t\t\t\t18 text 0:43 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 43, ID: scrubber",
+      "sha256": "42dc53116998cb67909d360a834e4d68701e9061c3aab48bf23078b0c84e8230",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 43.0
+    },
+    {
+      "requestedTime": 44.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/44.500-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 44.5, ID: scrubber\n\t\t\t\t\t18 text 0:44 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 44.5, ID: scrubber",
+      "sha256": "fd75ff85b3286155ab8beeb9abd30c7e83cee008b7482f5bc59f5dd6ce59c172",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 44.5
+    },
+    {
+      "requestedTime": 45,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/45.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 45, ID: scrubber\n\t\t\t\t\t18 text 0:45 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 45, ID: scrubber",
+      "sha256": "3957ed6cd453fd25ba4cd0cf3e229ec8c27ddfecfaa86a8d129ecd87411d7977",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 45.0
+    },
+    {
+      "requestedTime": 46.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/46.500-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 46.5, ID: scrubber\n\t\t\t\t\t18 text 0:46 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 46.5, ID: scrubber",
+      "sha256": "11029e791f3a77abb3e4f8b4484a9ed27c28f054e2402bfd75ad439d0cb62327",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 46.5
+    },
+    {
+      "requestedTime": 50,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/50.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 50, ID: scrubber\n\t\t\t\t\t18 text 0:50 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 50, ID: scrubber",
+      "sha256": "982c627a72d6af3f0c2576069c9bbbebc76c52ed950f42348fe3746c55a2f41e",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 50.0
+    },
+    {
+      "requestedTime": 54.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/54.500-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 54.5, ID: scrubber\n\t\t\t\t\t18 text 0:54 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 54.5, ID: scrubber",
+      "sha256": "b501bface91a8bbcda75e1832d16662d9a6edf1143bb8110b297b1ac3bc36671",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 54.5
+    },
+    {
+      "requestedTime": 58,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/58.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 58, ID: scrubber\n\t\t\t\t\t18 text 0:58 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 58, ID: scrubber",
+      "sha256": "f86f30a4e85c553f9be313c40f695f753ab9674ad36b69de9adbe3f02f35ea7a",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 58.0
+    },
+    {
+      "requestedTime": 61.5,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/61.500-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 61.5, ID: scrubber\n\t\t\t\t\t18 text 1:01 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 61.5, ID: scrubber",
+      "sha256": "6f9f02820e139e9b125ef778613bb8eb4a02cc445a6e1d49ffa71d7d5f766d66",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 61.5
+    },
+    {
+      "requestedTime": 65,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/65.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 65, ID: scrubber\n\t\t\t\t\t18 text 1:05 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 65, ID: scrubber",
+      "sha256": "2baecde0f1e304a6a48eae5889746cbf61c647a74fb82c714364b5b1de4e28a6",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 65.0
+    },
+    {
+      "requestedTime": 70,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/70.000-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, integer) Description: Animation progress, Value: 70, ID: scrubber\n\t\t\t\t\t18 text 1:10 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, integer) Description: Animation progress, Value: 70, ID: scrubber",
+      "sha256": "52a75687dd1fcee07dd56c4a1387eb7752a6caf9017dbdfbd0b8c27877c17235",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 70.0
+    },
+    {
+      "requestedTime": 73.999,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/73.999-1280x720.jpg",
+      "ax": "Browser tab: 6, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 73.9990005493164, Details: 73.999, ID: scrubber\n\t\t\t\t\t18 text 1:13 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 14 slider (settable, float) Description: Animation progress, Value: 73.9990005493164, Details: 73.999, ID: scrubber",
+      "sha256": "e7df57713cb0c608a52c65f6d95e39a5aa5b714ce4c505df223654f64c09a178",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 73.9990005493164
+    },
+    {
+      "requestedTime": 73.999,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/angular-momentum-radius/scene-c5ff79224862/73.999-1530x1039.jpg",
+      "ax": "Browser tab: 4, Title: \"Why pulling inward speeds rotation \u00b7 Animation library\", URL: \"http://127.0.0.1:5175/?topic=angular-momentum-radius&t=73.999\".\n1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&t=73.999\n\t2 container Why pulling inward speeds rotation animation player\n\t\t3 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&t=73.999&embedded=1\n\t\t\t4 container viewer\n\t\t\t\t5 image Description: Why pulling inward speeds rotation, ID: canvas\n\t\t\t\t6 container viewer-nav\n\t\t\t\t\t7 link Description: Library, Value: 127.0.0.1:5175/\n\t\t\t\t\t8 text Why pulling inward speeds rotation\n\t\t\t\t\t9 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/candidates/scene-c5ff79224862.js, ID: source-link\n\t\t\t\t\t10 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/angular-momentum-radius/scene-review-request.json, ID: review-link\n\t\t\t\t11 container\n\t\t\t\t\t12 button Description: Play, ID: play\n\t\t\t\t\t13 text Animation progress\n\t\t\t\t\t14 slider (settable, float) Description: Animation progress, Value: 73.9990005493164, Details: 73.999, ID: scrubber\n\t\t\t\t\t18 text 1:13 / 1:14\n\t\t\t\t\t16 button Description: Fullscreen, ID: fullscreen\n\t\t\t\t17 container Scene controls\n\nThe focused UI element is 1 AXWebArea Why pulling inward speeds rotation \u00b7 Animation library, URL: 127.0.0.1:5175/?topic=angular-momentum-radius&t=73.999",
+      "sha256": "1e3b53aca907e995e5c99783d63b38e32cbbb480ded03733e083feae28d8df17",
+      "dimensions": [
+        1530,
+        1039
+      ],
+      "detectedFormat": "JPEG",
+      "observedSliderTime": 73.9990005493164
+    }
+  ]
+}

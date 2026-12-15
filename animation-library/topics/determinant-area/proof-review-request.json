@@ -1,0 +1,93 @@
+{
+  "source": "proof.js",
+  "source_sha256": "cc98194d2d6662d9d08766e0154456944ff4b45f4f09b85740d2ed8c7baf49ff",
+  "duration": 8,
+  "status": "awaiting live review",
+  "setup": [
+    1
+  ],
+  "hardestInterior": [
+    1.4,
+    3,
+    4.6
+  ],
+  "result": [
+    5.4,
+    8
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "closestGlyphStrokeApproaches": [
+    {
+      "label": "image-slice-length",
+      "object": "image-row-5",
+      "clearancePixels": 6.575000000000012,
+      "time": 0.21666666666666667
+    },
+    {
+      "label": "input-slice-length",
+      "object": "input-row-5",
+      "clearancePixels": 6.575000000000012,
+      "time": 0.24166666666666667
+    },
+    {
+      "label": "input-slice-length",
+      "object": "input-slice",
+      "clearancePixels": 7.075000000000012,
+      "time": 0.175
+    },
+    {
+      "label": "image-slice-length",
+      "object": "image-slice",
+      "clearancePixels": 7.075000000000012,
+      "time": 0.175
+    },
+    {
+      "label": "image-basis-label-e2",
+      "object": "image-basis-e2",
+      "clearancePixels": 16.223262365253497,
+      "time": 4.6
+    },
+    {
+      "label": "image-basis-label-e2",
+      "object": "image-unit-outline",
+      "clearancePixels": 17.123262365253485,
+      "time": 4.6
+    },
+    {
+      "label": "image-basis-label-e1",
+      "object": "image-basis-e1",
+      "clearancePixels": 17.461650000000056,
+      "time": 0.175
+    },
+    {
+      "label": "image-basis-label-e1",
+      "object": "image-unit-outline",
+      "clearancePixels": 18.361650000000054,
+      "time": 0.175
+    }
+  ],
+  "visibleRelations": [
+    "each drawn horizontal slice terminates on both boundary edges and retains unit width",
+    "all sixteen image tiles cover the same figure without gaps; shared edges retain exact incidence",
+    "basis arrow tips equal their identified vertex positions",
+    "selected-slice dots equal the slice endpoints; local length glyph follows its midpoint",
+    "common height bracket spans both figures vertical extrema; it is not attached to the oblique basis",
+    "every image interior point uses the same current s as matrix readout, all input objects immutable"
+  ],
+  "request": "Supply native source-bound PNGs with navigation and transport visible. Author must view every supplied current-source image, save hash-bound receipt, and await independent proof acceptance before full expansion.",
+  "topic": "determinant-area",
+  "candidate": "proof",
+  "skillVersion": "v4",
+  "sourceSha256": "cc98194d2d6662d9d08766e0154456944ff4b45f4f09b85740d2ed8c7baf49ff",
+  "url": "http://127.0.0.1:5175/?topic=determinant-area&mode=proof",
+  "independentReviewer": "/root"
+}

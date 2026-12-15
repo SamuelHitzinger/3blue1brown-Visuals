@@ -1,0 +1,16 @@
+{
+  "title": "Column rule",
+  "visual_iteration_only": true,
+  "duration": 36,
+  "beats": [
+    {
+      "id": "scene",
+      "start": 0,
+      "duration": 36,
+      "end": 36,
+      "narration": "(visual only)",
+      "visual": "The panel adds R (blue brackets) and S (gold brackets) on one line above the SR result, written as S\u00b7R. Column 1 of R lights up green. On the left, the grid briefly returns to the intermediate (after-R) position, so the viewer can see that e1 sits exactly at this column (0,1). That green column slides out of R and lines up to the right of S. The panel then shows S\u00b7(0,1) = (1,1), while on the left S shears the grid and e1 moves to (1,1). The result drops into column 1 of SR, which pulses. The same steps repeat in red for column 2: S\u00b7(-1,0) = (-1,0). The helper products are cleared. Next, a muted wrong matrix [[0,-1],[0,0]] appears briefly in the panel, made by multiplying matching entries. Inside the left area, a small muted inset grid shows the plane under that matrix squashed onto a single line, beside the healthy teal-tinted SR grid. The wrong matrix is crossed out, and the inset and wrong matrix are removed. Finally the panel shows the general rule 'col_i(BA) = B \u00b7 col_i(A)'.",
+      "cues": []
+    }
+  ]
+}

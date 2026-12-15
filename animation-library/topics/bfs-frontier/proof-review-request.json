@@ -1,0 +1,84 @@
+{
+  "source": "proof.js",
+  "source_sha256": "d386b11848dba5e1d238ab998900acc96205e2ec9f3826fc6d877a62bf435264",
+  "duration": 8,
+  "status": "awaiting live review",
+  "setup": [
+    0.65,
+    1.3
+  ],
+  "hardestInterior": [
+    2,
+    2.5,
+    3,
+    3.6,
+    4.25,
+    4.8,
+    5.35,
+    6.05
+  ],
+  "result": [
+    8
+  ],
+  "closestGlyphApproach": {
+    "time": 2.35,
+    "a": "parent-c-text",
+    "b": "layer-2",
+    "distance": 0.4750000000000001,
+    "pixels": 42.75000000000001
+  },
+  "closestGlyphStrokeApproach": {
+    "time": 0.23333333333333334,
+    "label": "vertex-S",
+    "stroke": "node-S",
+    "distance": 0.04892852151393891,
+    "pixels": 4.403566936254502
+  },
+  "visibleRelations": [
+    "Exactly six stationary vertex identities and seven fixed undirected edges",
+    "All shorter-distance vertices seen before t discovery",
+    "One c, first parent a preserved through b-c offer and rejection",
+    "Same current a,b frontier retained until t discovery",
+    "Parent arrow finite endpoints match child and predecessor, reversing discovery direction",
+    "Recovered teal trace lies on retained t-b and b-S parent links",
+    "Orange discovery pulse ends outside glyph enclosure; duration carries no cost"
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "controls": {
+    "canonical": [
+      1280,
+      720
+    ],
+    "navigation": [
+      0,
+      44
+    ],
+    "transport": [
+      640,
+      720
+    ],
+    "host": [
+      1530,
+      1039
+    ],
+    "fit": "uniform, world labels",
+    "playbackAndSeeking": "unobserved; request native host check",
+    "fullscreen": "unverified"
+  },
+  "request": "Native source-bound JPEGs with navigation and seeker visible. Author will personally view every supplied current-source image, then write MD/JSON inspection receipt. Parent separate four-part proof gate required before full expansion.",
+  "topic": "bfs-frontier",
+  "candidate": "proof",
+  "skillVersion": "v7",
+  "sourceSha256": "d386b11848dba5e1d238ab998900acc96205e2ec9f3826fc6d877a62bf435264",
+  "url": "http://127.0.0.1:5175/?topic=bfs-frontier&mode=proof",
+  "independentReviewer": "/root"
+}

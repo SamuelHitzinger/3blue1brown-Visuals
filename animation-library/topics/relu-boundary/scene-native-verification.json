@@ -1,0 +1,52 @@
+{
+  "topic": "relu-boundary",
+  "candidate": "scene",
+  "sourceSha256": "7bcd0bb2fed763d0c14b4d47b3f04e08512c618a94ce27eb0526f6b66b8fe0a8",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\relu-boundary\\candidates\\scene-7bcd0bb2fed7.js",
+  "skillVersion": "v7",
+  "skillHashes": {
+    "ani1": "e1665aa9bdd1cc5ed4296fb42fb2a8e81da945e4f2c1cb1598c8a5d871d2c051",
+    "orch1": "9aa4ae93983401f681855c74f51f0a5b40f96c295f6eafc62fdedaf8010e7626"
+  },
+  "nativeDuration": 74.99999999999912,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 75,
+      "stateSha256": "4e9c53d66022b42aa72cf53eff70aed3309cd95df095635b99028b1c26dcdd4a"
+    },
+    {
+      "time": 0.25,
+      "objects": 75,
+      "stateSha256": "08a11d3d22a5465831a8496c519cd54ee13906405ba9ecfc0d103de5b23e4b66"
+    },
+    {
+      "time": 18.74999999999978,
+      "objects": 77,
+      "stateSha256": "bc9716e33f7df6fc503de330c5444becb5702a5a2a5e9820692394f6c5460800"
+    },
+    {
+      "time": 37.49999999999956,
+      "objects": 79,
+      "stateSha256": "6286fed6ed2e1e81752909e9ef02378be21142023e2f38fc17a842219b736c61"
+    },
+    {
+      "time": 56.24999999999934,
+      "objects": 86,
+      "stateSha256": "208b4ec9aedb5946f2857bbbdd18c7d43a4cef34f1bd8b25ff155b753860a22e"
+    },
+    {
+      "time": 74.99999999999912,
+      "objects": 86,
+      "stateSha256": "0d3350cdbfd136db1b689d52752bc11cda861a8d9eb1158180dad17ca2029f74"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

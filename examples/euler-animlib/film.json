@@ -1,0 +1,104 @@
+{
+  "title": "Multiplication by i — animlib WebGPU version",
+  "audience": "Viewer of the preceding complex-exponential explanation",
+  "assumed": [
+    "complex-plane",
+    "imaginary-unit",
+    "vector-components",
+    "derivative"
+  ],
+  "sources": [
+    {
+      "id": "reference",
+      "url": "https://www.youtube.com/watch?v=-j8PzkZ70Lg&t=270s",
+      "coverage": [
+        "quarter-turn",
+        "perpendicular-velocity"
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "quarter-turn",
+      "requires": [
+        "imaginary-unit",
+        "complex-plane",
+        "vector-components"
+      ]
+    },
+    {
+      "id": "perpendicular-velocity",
+      "requires": [
+        "quarter-turn",
+        "derivative"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "components",
+      "narration": "Silent visual description: multiplication by i turns each component through a quarter turn. Their sum turns through the same angle.",
+      "requires": [
+        "complex-plane",
+        "imaginary-unit",
+        "vector-components"
+      ],
+      "teaches": [
+        "quarter-turn"
+      ],
+      "visual": "The component 2 rotates to 2i. The component 3i rotates to -3, then translates tip-to-tail. The full vector 2+3i rotates to -3+2i.",
+      "objects": [
+        "plane",
+        "z",
+        "a",
+        "bi",
+        "ai",
+        "minus-b"
+      ],
+      "dimension": "2d",
+      "cues": [],
+      "pause_after": 0
+    },
+    {
+      "id": "velocity",
+      "narration": "Silent visual description: the derivative is i times the position, so the velocity points perpendicular to the position vector.",
+      "requires": [
+        "quarter-turn",
+        "derivative"
+      ],
+      "teaches": [
+        "perpendicular-velocity"
+      ],
+      "visual": "The component diagram slides away. A freshly typeset differential equation and perpendicular position/velocity vectors enter, followed by a complex coordinate plane.",
+      "objects": [
+        "equation",
+        "position",
+        "velocity",
+        "output-plane"
+      ],
+      "dimension": "2d",
+      "cues": [],
+      "pause_after": 0
+    }
+  ],
+  "production": {
+    "reference_interval_original_seconds": [
+      270,
+      300
+    ],
+    "reference_interval_six_minute_clip_seconds": [
+      30,
+      60
+    ],
+    "method": "Hand-authored Manim geometry and generated glyphs; numeric example 2+3i, teal/orange components, blue/violet position and velocity, navy background.",
+    "audio": "silent",
+    "duration_seconds": 30,
+    "target_dimensions": [
+      1280,
+      720
+    ],
+    "target_fps": 30,
+    "similarity": "Same explanatory sequence and 30-second event timing; deliberately varied geometry, numbers and colors."
+  },
+  "animation_engine": "3yellow3white main c842afa84838a72fd2f8a3acfe8b5d5db2789f97 / animlib WebGPU"
+}

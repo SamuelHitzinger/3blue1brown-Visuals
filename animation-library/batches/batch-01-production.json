@@ -1,0 +1,21 @@
+{
+  "batch": 1,
+  "skillVersion": "v0",
+  "status": "three complete lessons accepted by independent live review",
+  "totalSeconds": 208,
+  "delivery": "Live native animlib canvas, silent, with play/pause and seeker; no MP4",
+  "lessons": [
+    {"topic":"basis-images","seconds":68,"sourceSha256":"9761937fbd7518ae63edd07d6d78517fafe9a51943480b10e5b150bc85627617","proofCorrectiveCycles":3,"fullCorrectiveCycles":0},
+    {"topic":"neuron-gradient","seconds":68,"sourceSha256":"69bdba6bb0111fadb2954cfdb6c7676c66d3f854d9fd104d97f25c2f24fed0aa","proofCorrectiveCycles":1,"fullCorrectiveCycles":1},
+    {"topic":"membrane-diffusion","seconds":72,"sourceSha256":"843c6cb57a53d0f684d07e12cfa102db0b9803a8e20d5b4674896a1476297b75","proofCorrectiveCycles":1,"fullCorrectiveCycles":1}
+  ],
+  "independentProofGates": "reviews/batch-01-proof-gates.json",
+  "independentFullGates": "reviews/batch-01-full-gates.json",
+  "subsequentSkillCheckpoint": "skill-history/v1/checkpoint.json",
+  "regressionRecognitionExercise": "batches/v1-regression-response.json",
+  "limits": [
+    "Parent inspected live browser seeks and screenshots sampled during playback, not every frame or uninterrupted full playback.",
+    "Viewport-filling canvas and playback/seeking were observed. Browser/OS fullscreen API behavior remains unverified in the in-app browser.",
+    "Detailed causal briefs and targeted author repairs accompanied v0 skills; batch success does not isolate skill effectiveness."
+  ]
+}

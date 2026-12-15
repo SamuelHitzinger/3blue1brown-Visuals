@@ -1,0 +1,156 @@
+{
+  "topic": "convolution-overlap",
+  "revision": "r1",
+  "source": "proof.js",
+  "sourceSha256": "007328a4c3473197504e4449eb4ff1b825cfc8a06e0d4876fdd909eb549bde8e",
+  "author": "/root/animation_library_orchestrator/convolution_author_v4",
+  "captureManifest": "animation-library/production-captures/convolution-overlap/proof-007328a4c347/capture-manifest.json",
+  "inspectionModality": "All seven supplied current-source native slider-seek PNGs actually viewed through view_image; still-only author inspection",
+  "images": [
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/proof-007328a4c347/0.800-1280x720.png",
+      "sha256": "d731bfd74d962285ece7028f1bab5ffd6903d95b508c0b32760fcd26ad4b6685",
+      "requestedTime": 0.8,
+      "actualAXTime": 0.800000011920929,
+      "observedSliderTime": 0.8,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native rendered still",
+      "finding": "Setup: both integral limits are visible and separated from y(x), integrand and differential. Complete relation is a definite whole-real-line integral. Fixed f support0..3, orange kernel−1.5..0.5, height-one product0..0.5 and area0.50 agree. Output sample remains absent before transfer."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/proof-007328a4c347/1.525-1280x720.png",
+      "sha256": "f7b97b2251dfbd27c51a8cc9919941fb62db2e6db6195e723f8203a5cba54517",
+      "requestedTime": 1.525,
+      "actualAXTime": 1.524999976158142,
+      "observedSliderTime": 1.525,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native rendered still",
+      "finding": "Closest transfer pose: the copied width is still in transit beside output height tick1, with a visible gap. The definite integral and its lower limit remain clear of neighboring y(x) and x=0.50 labels. The traveling copy is a construction object, not a claimed current output value."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/proof-007328a4c347/1.700-1280x720.png",
+      "sha256": "87bc8a16441a86c848cca1d27cf02e2320306374678a6546a49da7344c9a1c51",
+      "requestedTime": 1.7,
+      "actualAXTime": 1.7000000476837158,
+      "observedSliderTime": 1.7,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native rendered still",
+      "finding": "Settled transfer: the copied width becomes the ordinate atx0.5 and reachesy0.5. Feed starts at current product midpoint and ends at the persistent sample. Area=1×0.50=0.50 matches that height. Integral limits introduce no new collision."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/proof-007328a4c347/4.250-1280x720.png",
+      "sha256": "1f159b0cb4f5ec611127ecb7d7dd9ef220e082b256ccf71ca5dea83c5c03ad57",
+      "requestedTime": 4.25,
+      "actualAXTime": 4.25,
+      "observedSliderTime": 4.25,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native rendered still",
+      "finding": "Plateau interior: x2.50 differs correctly from product width and output height2.00. Product interval0.5..2.5 stays inside f; sample and curve plateau coincide. Both pulse colors, product guides and thin feed route remain distinguishable. Definite integral is legible above the output construction."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/proof-007328a4c347/5.450-1280x720.png",
+      "sha256": "3dad1f52abd49fa4680e4d9eb27b0437b184fbf654be213a7fab8c41a5fdcf77",
+      "requestedTime": 5.45,
+      "actualAXTime": 5.449999809265137,
+      "observedSliderTime": 5.45,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native rendered still",
+      "finding": "Shrinking interior: atx4, overlap2..3 has width1, the area equality is1×1.00=1.00, and output sample sits aty1 on the descending trace. Feed reaches the sample without crossing the enlarged integral or nearby labels."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/proof-007328a4c347/7.799-1280x720.png",
+      "sha256": "7695023252d3baf40805a0c073e7da63f5163b3962b7d8859e1cd4477f59d936",
+      "requestedTime": 7.799,
+      "actualAXTime": 7.798999786376953,
+      "observedSliderTime": 7.799,
+      "viewport": [
+        1280,
+        720
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native rendered still",
+      "finding": "Canonical near-end: x5, zero positive product area, area=1×0.00=0.00, and output sample on baseline are consistent. Obsolete product ruler and feed are absent. Complete bounded-integral relation and neighboring labels remain legible with controls visible."
+    },
+    {
+      "imagePath": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/convolution-overlap/proof-007328a4c347/7.799-1530x1039.png",
+      "sha256": "c8b19170761514a02003a0fec9371cd1e8c654b8ba9bd7cea3bf8a87eab873a1",
+      "requestedTime": 7.799,
+      "actualAXTime": 7.798999786376953,
+      "observedSliderTime": 7.799,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "viewedWith": "functions.exec → tools.view_image",
+      "modality": "native rendered still",
+      "finding": "Tall near-end viewport: the same definite integral, zero-product and zero-output relations remain legible after uniform fitting. Both bounds are visible. World objects and glyphs stay together, with navigation and transport clear. Letterboxing is visible; browser fullscreen and playback are not established by this still."
+    }
+  ],
+  "allSuppliedCurrentImagesViewed": true,
+  "sourceAndImageHashesVerified": true,
+  "repairFinding": {
+    "id": "r0-unbounded-integral",
+    "status": "visually resolved in r1 supplied frames",
+    "currentExpression": "y(x)=\\int_{-\\infty}^{\\infty}f(\\tau)h(x-\\tau)\\,d\\tau",
+    "meaning": "For each output position x, integrate over all real tau. Tau is bound; x remains a parameter.",
+    "evidence": "Both explicit limits are visible in each of the seven captures. The full relation and neighboring labels are readable. This new inspection does not reuse the r0 images as repair evidence."
+  },
+  "newDefectsObserved": [],
+  "causalGeometry": "At setup, transfer, plateau, shrink and zero, the fixed support and translated reflected kernel define the actual shown product interval. The unit-height product area agrees with its width and, after transfer, with the persistent output sample ordinate. Routed feeds meet the intended sample and disappear for zero overlap. The proof trace starts atx0.5 as authored.",
+  "readability": "No new sampled glyph/stroke or control overlap observed. Closest transfer pose retains a visible gap to height tick1. Integral limits do not touch the output name, current x value, guides or controls.",
+  "referenceScope": "Retains the inspected asymmetric shared-world construction, stable input/kernel/area colors and copied-component operation. No new layout or style change was made. Independent style acceptance is not implied.",
+  "deliveryScope": "Canonical1280×720 setup/interiors/end plus settled1530×1039 end viewed with controls. No author playback, continuous perceptual coverage, seek-behavior test or browser-fullscreen claim.",
+  "status": "author still inspection complete; no unresolved author finding in supplied r1 frames; awaiting independent proof gate",
+  "originalReceiptsPreserved": [
+    {
+      "path": "proof-author-inspection-r0.md",
+      "sha256": "133451cc27c9a1798b4d70c87e6ea2e02aab3422b9eb81368a0ca914b0962f60"
+    },
+    {
+      "path": "proof-author-inspection-r0.json",
+      "sha256": "c846c0be07ea411ee03a8248260a5b18a09408aa7fb3d6951586d55d6a86360a"
+    },
+    {
+      "path": "proof-author-inspection-09016e6daa96.md",
+      "sha256": "133451cc27c9a1798b4d70c87e6ea2e02aab3422b9eb81368a0ca914b0962f60"
+    },
+    {
+      "path": "proof-author-inspection-09016e6daa96.json",
+      "sha256": "c846c0be07ea411ee03a8248260a5b18a09408aa7fb3d6951586d55d6a86360a"
+    },
+    {
+      "path": "candidates/proof-09016e6daa96-author-inspection.md",
+      "sha256": "133451cc27c9a1798b4d70c87e6ea2e02aab3422b9eb81368a0ca914b0962f60"
+    },
+    {
+      "path": "candidates/proof-09016e6daa96-author-inspection.json",
+      "sha256": "c846c0be07ea411ee03a8248260a5b18a09408aa7fb3d6951586d55d6a86360a"
+    }
+  ],
+  "limitations": [
+    "Only seven current-source stills were supplied and inspected.",
+    "Native equivalence verifies unchanged numerical states separately; it does not provide a visual or motion pass.",
+    "The full lesson still must visibly earn the x−tau reflection/mapping.",
+    "No scene-source edit or full expansion during this inspection turn."
+  ]
+}

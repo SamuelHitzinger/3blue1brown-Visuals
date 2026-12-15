@@ -1,0 +1,50 @@
+{
+  "source": "proof.js",
+  "source_sha256": "5a7bd07cc036325982dfcb70802c55ea1fc97c255393941190d6e6ec10ce0890",
+  "duration": 8.000000000000002,
+  "status": "awaiting live review",
+  "setup": [
+    0,
+    0.4
+  ],
+  "hardestInterior": [
+    1.525,
+    2.325,
+    3.925,
+    5.525
+  ],
+  "result": [
+    6,
+    8
+  ],
+  "closestGlyphStroke": {
+    "pixels": 4.003416556002085,
+    "time": 0.10833333333333334,
+    "label": "assignment-0011-2-identity",
+    "stroke": "assignment-0011-2-particle"
+  },
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "selectedVisibleRelations": [
+    "each identity glyph remains centered inside its own color circle",
+    "each assignment has exactly two whole identity circles on each side of its own moving divider",
+    "assignment bit identity persists through rigid transfer",
+    "one common bracket spans exactly the arrived prefix; superseded brackets are removed",
+    "six distinct rows each present once; earned multiplicity appears only after all six arrive"
+  ],
+  "request": "Capture native source-bound stage with navigation and seeker, then return images to author for actual inspection. Browser infrastructure unavailable at author dispatch. Do not count this as visually reviewed.",
+  "topic": "multiplicity-count",
+  "candidate": "proof",
+  "skillVersion": "v3",
+  "sourceSha256": "5a7bd07cc036325982dfcb70802c55ea1fc97c255393941190d6e6ec10ce0890",
+  "url": "http://127.0.0.1:5175/?topic=multiplicity-count&mode=proof",
+  "independentReviewer": "/root"
+}

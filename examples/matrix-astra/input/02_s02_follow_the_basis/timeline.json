@@ -1,0 +1,16 @@
+{
+  "title": "Follow e1 and e2",
+  "visual_iteration_only": true,
+  "duration": 32,
+  "beats": [
+    {
+      "id": "scene",
+      "start": 0,
+      "duration": 32,
+      "end": 32,
+      "narration": "(visual only)",
+      "visual": "v dims to keep attention on the basis arrows. The motions replay slowly. R rotates the grid while e1 and e2 leave thin trails in their own colours. At the halfway pose, small coordinate labels appear beside the arrow tips: e1 at (0,1) and e2 at (-1,0). S then shears the grid. e1 moves on to (1,1), while e2 stays at (-1,0), because the shear does not move horizontal vectors. Its unchanged label pulses once. The intermediate labels fade. An empty 2x2 bracket appears in the panel under the formula. The green final coordinates fly into column 1, the red ones into column 2, and the bracket fills in as [[1,-1],[1,0]] with green and red columns. Only then does the teal name 'SR' appear beside it. The trails and coordinate labels fade, and the final grid holds still for reading.",
+      "cues": []
+    }
+  ]
+}

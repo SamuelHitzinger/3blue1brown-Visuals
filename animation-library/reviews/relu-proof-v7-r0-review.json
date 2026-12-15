@@ -1,0 +1,54 @@
+{
+  "topic": "relu-boundary",
+  "candidate": "proof",
+  "sourceSha256": "086ae225e18ad9e9baa234d210c98f647d7fdf2d611819d7bd7fa870394520c3",
+  "duration": 7.8,
+  "skillVersion": "v7",
+  "reviewer": "/root",
+  "status": "independent review complete; author receipt pending",
+  "verdicts": {
+    "reasoning": "ready",
+    "visualReadability": "ready",
+    "referenceStyle": "ready",
+    "technicalDelivery": "ready"
+  },
+  "captureManifest": "../production-captures/relu-boundary/proof-086ae225e18a/captures.json",
+  "imagesViewed": 14,
+  "canonicalTimes": [
+    0,
+    0.9,
+    1.4,
+    2.45,
+    3.2,
+    3.525,
+    4.475,
+    4.95,
+    5.55,
+    6.05,
+    6.65,
+    7.799
+  ],
+  "tallTimes": [
+    4.475,
+    7.799
+  ],
+  "reasoningEvidence": [
+    "Independent pre-author oracle solves f=0 for y=.5+.5max(0,x). At negative inputs activation stays zero and traced ordinate is .5; positive branch contributes x/2.",
+    "At3.2 full activation2 is retained while a copy is halved;3.525 shows interior shrink;4.475 translates same finite length;4.95 places it on baseline at same selected x2.",
+    "At5.55 same weighted ordinate shrinks with x;6.05 reaches continuous hinge;6.65/7.799 restore x2, activation2, contribution1 and boundaryy1.5.",
+    "No unique derivative at hinge or training claim; signed point tests and explicit linear-y pathway remain required in full lesson."
+  ],
+  "visualEvidence": [
+    "Persistent component operation and same finite length transfer earn boundary geometry. Left activation is explicitly named, right axes identify feature space; no interchangeable dashboard cards or detached explanation footer.",
+    "Old halving label exits before transfer and incoming relation; retained activation relation and boundary relation have distinct ownership. No co-visible ambiguous operation or glyph layers observed.",
+    "Transfer crosses construction strokes but does not cover text or assert completed incidence while traveling. Result baseline and slope remain clear.",
+    "Canonical/tall controls clear all selected states. Quiet grid is visual scaffold; feature axes carry actual units."
+  ],
+  "technicalEvidence": [
+    "Native immutable source link verified for every capture;14 actual JPEG/dimensions/hash/AX times checked.",
+    "Playback observed .192 to7.799 endpoint Play; backwardseek3.2/resume3.402 then manualpause7.636.",
+    "Complete source and native verifier read;937states decode geometric input and check finite original/copy endpoints, constant transfer length and zero-score boundary. This is numerical evidence separate from image review."
+  ],
+  "issues": [],
+  "limits": "Sparse ordered native frames and sampled playback states; no uninterrupted perceptual coverage or fullscreen API claim. Proof only, complete60\u201390second lesson still pending. Author receipt not read before independent verdict."
+}

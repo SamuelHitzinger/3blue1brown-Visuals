@@ -1,0 +1,61 @@
+{
+  "topic": "aggregation-reversal",
+  "basis": "Exact arithmetic on declared synthetic counts; no empirical claim.",
+  "groups": {
+    "A": {
+      "easy": [
+        9,
+        10
+      ],
+      "hard": [
+        20,
+        50
+      ]
+    },
+    "B": {
+      "easy": [
+        40,
+        50
+      ],
+      "hard": [
+        3,
+        10
+      ]
+    }
+  },
+  "derived": {
+    "A": {
+      "rates": [
+        "9/10",
+        "2/5"
+      ],
+      "weights": [
+        "1/6",
+        "5/6"
+      ],
+      "successes": 29,
+      "denominator": 60,
+      "aggregate": "29/60",
+      "equalMixtureCounterfactual": "13/20"
+    },
+    "B": {
+      "rates": [
+        "4/5",
+        "3/10"
+      ],
+      "weights": [
+        "5/6",
+        "1/6"
+      ],
+      "successes": 43,
+      "denominator": 60,
+      "aggregate": "43/60",
+      "equalMixtureCounterfactual": "11/20"
+    }
+  },
+  "visualChecks": [
+    "Each denominator contains actual observed units or conserved lengths, not a label alone.",
+    "Condition and success membership survive aggregation; displayed totals equal sums of retained participants.",
+    "Weights differ between groups; causal effect cannot be inferred from these counts alone."
+  ]
+}

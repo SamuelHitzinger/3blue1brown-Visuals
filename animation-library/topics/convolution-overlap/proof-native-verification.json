@@ -1,0 +1,52 @@
+{
+  "topic": "convolution-overlap",
+  "candidate": "proof",
+  "sourceSha256": "007328a4c3473197504e4449eb4ff1b825cfc8a06e0d4876fdd909eb549bde8e",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\convolution-overlap\\candidates\\proof-007328a4c347.js",
+  "skillVersion": "v4",
+  "skillHashes": {
+    "ani1": "ba686fc9b372523a3634f26d726b970be263c93d2f219140ccb777c3660a260b",
+    "orch1": "66bb863a90161430720e9af257148c3d2978fa3a96803187418dfa6e16c4db1e"
+  },
+  "nativeDuration": 7.799999999999985,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 0,
+      "stateSha256": "2a97559e51ef74564fcce3ebc79e16d8060d2d43a8a4190237de466729186be2"
+    },
+    {
+      "time": 0.25,
+      "objects": 55,
+      "stateSha256": "5a3b54de91b5a4880f57fdf1625acab3e8732af54d8c547b24642bbb1fdd4421"
+    },
+    {
+      "time": 1.9499999999999962,
+      "objects": 59,
+      "stateSha256": "b5e005c6c0245b4fa116e1647fd25811219640f0c6d901ab60366bb919533b16"
+    },
+    {
+      "time": 3.8999999999999924,
+      "objects": 59,
+      "stateSha256": "0cea2f8c593e761bd4e2508a665c3087984c25c98886a8f98c2b399a768a58ba"
+    },
+    {
+      "time": 5.849999999999989,
+      "objects": 59,
+      "stateSha256": "a4b4607279094d64ed40137f80daa4d615801ed7c36b710f94f3d8852eed2687"
+    },
+    {
+      "time": 7.799999999999985,
+      "objects": 54,
+      "stateSha256": "1be70e1894b21c1909c930964041f7a04b4fd54a3dd9bced4ad80aac77cae602"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "topic": "attention-mixture",
+  "status": "independent review oracle from explicit full-plan model; not candidate validation",
+  "derivedBy": "/root",
+  "sourceOfModel": "../topics/attention-mixture/full-plan.md",
+  "scope": "Illustrative q/key/value model only; does not validate rendered incidence, label readability or completeness of explanation. Compare against frozen native candidate when available.",
+  "derivation": "With q=sqrt(2)(cos(theta),sin(theta)) and dk=2, scaled scores are (ln(2)cos(theta),sin(theta),-sin(theta)). Softmax shares denominator 2^cos(theta)+exp(sin(theta))+exp(-sin(theta)); output sums weights times fixed values (4,0),(1,3),(-2,1).",
+  "anchors": [
+    {
+      "queryAngleDegrees": 0,
+      "q": [
+        1.4142135623730951,
+        0.0
+      ],
+      "rawDotProducts": [
+        0.9802581434685472,
+        0.0,
+        0.0
+      ],
+      "scoresAfterSqrtDk": [
+        0.6931471805599453,
+        0.0,
+        0.0
+      ],
+      "exponentials": [
+        2.0,
+        1.0,
+        1.0
+      ],
+      "sharedDenominator": 4.0,
+      "weights": [
+        0.5,
+        0.25,
+        0.25
+      ],
+      "weightSum": 1.0,
+      "weightedValueSum": [
+        1.75,
+        1.0
+      ]
+    },
+    {
+      "queryAngleDegrees": 15,
+      "q": [
+        1.3660254037844388,
+        0.36602540378443865
+      ],
+      "rawDotProducts": [
+        0.9468566572064446,
+        0.36602540378443865,
+        -0.36602540378443865
+      ],
+      "scoresAfterSqrtDk": [
+        0.6695287631223032,
+        0.25881904510252074,
+        -0.25881904510252074
+      ],
+      "exponentials": [
+        1.9533166288916737,
+        1.2953993747569994,
+        0.7719627008370198
+      ],
+      "sharedDenominator": 4.020678704485693,
+      "weights": [
+        0.4858176373835703,
+        0.3221842554372175,
+        0.19199810717921212
+      ],
+      "weightSum": 1.0,
+      "weightedValueSum": [
+        1.8814585906130745,
+        1.1585508734908647
+      ]
+    },
+    {
+      "queryAngleDegrees": 30,
+      "q": [
+        1.2247448713915892,
+        0.7071067811865475
+      ],
+      "rawDotProducts": [
+        0.8489284545103328,
+        0.7071067811865475,
+        -0.7071067811865475
+      ],
+      "scoresAfterSqrtDk": [
+        0.6002830669264718,
+        0.49999999999999994,
+        -0.49999999999999994
+      ],
+      "exponentials": [
+        1.8226346549662422,
+        1.648721270700128,
+        0.6065306597126334
+      ],
+      "sharedDenominator": 4.077886585379003,
+      "weights": [
+        0.4469557004113798,
+        0.40430777957668335,
+        0.14873652001193696
+      ],
+      "weightSum": 1.0,
+      "weightedValueSum": [
+        1.8946575411983284,
+        1.361659858741987
+      ]
+    },
+    {
+      "queryAngleDegrees": 45,
+      "q": [
+        1.0000000000000002,
+        1.0000000000000002
+      ],
+      "rawDotProducts": [
+        0.6931471805599454,
+        1.0000000000000002,
+        -1.0000000000000002
+      ],
+      "scoresAfterSqrtDk": [
+        0.4901290717342736,
+        0.7071067811865477,
+        -0.7071067811865477
+      ],
+      "exponentials": [
+        1.6325269194381529,
+        2.0281149816474726,
+        0.49306869139523973
+      ],
+      "sharedDenominator": 4.1537105924808655,
+      "weights": [
+        0.393028566408403,
+        0.4882658376148808,
+        0.11870559597671611
+      ],
+      "weightSum": 0.9999999999999999,
+      "weightedValueSum": [
+        1.8229689112950607,
+        1.5835031088213585
+      ]
+    }
+  ],
+  "visualChecks": [
+    "Projection component and query length visibly earn raw dot product; score division does not silently use cosine.",
+    "Exponent lengths combine into actual common sum; weights divide by that shared sum.",
+    "Value-space coordinates remain independent of query/key-space scale and frame placement.",
+    "Same normalized weights drive all scaled value vectors and actual output endpoint throughout query turn."
+  ]
+}

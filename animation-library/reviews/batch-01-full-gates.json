@@ -1,0 +1,52 @@
+{
+  "batch": 1,
+  "skillVersion": "v0",
+  "reviewer": "/root",
+  "method": "Source/content checks plus native live browser seeks and screenshots sampled during playback at 1280x720. Not continuous visual coverage of every frame.",
+  "sharedDeliveryLimit": "Viewport-filling native canvas, play/pause, seeking and end state observed. Browser fullscreen button produced no visible transition in IAB; OS/browser fullscreen behavior unverified. No MP4 delivery.",
+  "lessons": [
+    {
+      "topic": "membrane-diffusion",
+      "sha256": "843c6cb57a53d0f684d07e12cfa102db0b9803a8e20d5b4674896a1476297b75",
+      "url": "http://127.0.0.1:5175/?topic=membrane-diffusion",
+      "seconds": 72,
+      "initialFullSha256": "d17e9bc8f8fe08f9815ca5cfb6878d955633b5d86fc3acf24881d51403f8ce78",
+      "initialSampledTimes": [7.8, 12.697, 21, 26, 29.5, 48.4, 64.703, 67.272, 72],
+      "repairSampledTimes": [7.8, 29.5, 48.4, 72],
+      "playbackSamples": [12.697, 64.703, 67.272],
+      "evidence": ["membrane-full-v0-r1-overlap.png", "membrane-full-v0-r2-final.png", "batch-01-proof-gates.json"],
+      "verdicts": {"reasoning": "ready", "visual_readability": "ready", "reference_style": "ready", "technical_delivery": "ready"},
+      "findings": "Persistent particles and membrane demonstrate blocked and permitted passage. Same per-particle crossing rate under stated well-mixed/no-crowding assumptions aggregates to unequal then balanced mean rates. Selected paths are explicitly illustrative, chemical selectivity is qualified, and equal inventories continue exchanging. Native 25ms checks conserve six particles, count sides, enforce gate/bilayer barriers, track labels, and verify displayed rates. Repair centers contrast labels inside particles and moves mean/balance annotations clear of bilayer. Passive labels do not overlap excluded label, which has already faded.",
+      "fullCorrectiveCycles": 1,
+      "limits": "Conceptual neutral-solute model, not molecular dynamics or universal pore selectivity. Live samples establish inspected states and playback advancement; every-frame visual inspection not claimed."
+    },
+    {
+      "topic": "basis-images",
+      "sha256": "9761937fbd7518ae63edd07d6d78517fafe9a51943480b10e5b150bc85627617",
+      "url": "http://127.0.0.1:5175/?topic=basis-images",
+      "seconds": 68,
+      "sampledTimes": [9.5, 20, 25.668, 40.5, 68],
+      "playbackSamples": [25.668],
+      "evidence": ["basis-full-v0-final.png", "batch-01-proof-gates.json"],
+      "verdicts": {"reasoning": "ready", "visual_readability": "ready", "reference_style": "ready", "technical_delivery": "ready"},
+      "findings": "Basis copies, shear, head-to-tail addition and matrix columns retain identities and stable colors. Numeric and general algebra follow construction. Final equations remain above player controls. Intermediate translated arrow label remains readable. Actual math checked: A=[[1,1],[0,1]], v=(2,1), Av=(3,1).",
+      "fullCorrectiveCycles": 0,
+      "limits": "Earlier proof needed three repairs. Faint reference trace crosses early label region without impairing legibility; no unresolved substantive defect observed. Exact temporal likeness to source reference not certified."
+    },
+    {
+      "topic": "neuron-gradient",
+      "sha256": "69bdba6bb0111fadb2954cfdb6c7676c66d3f854d9fd104d97f25c2f24fed0aa",
+      "url": "http://127.0.0.1:5175/?topic=neuron-gradient",
+      "seconds": 68,
+      "initialFullSha256": "76b695f050a1c62f8cf7e6f0927e0b5174a8067ce73de4edb2931f2943c0506f",
+      "initialSampledTimes": [8, 19.5, 26.184, 32.58, 42, 47, 55.218, 68],
+      "repairSampledTimes": [20, 47, 53.206, 55, 68],
+      "repairPlaybackSamples": [53.206],
+      "evidence": ["gradient-full-v0-r1-controls.png", "gradient-full-v0-r2-final.png", "batch-01-proof-gates.json"],
+      "verdicts": {"reasoning": "ready", "visual_readability": "ready", "reference_style": "ready", "technical_delivery": "ready"},
+      "findings": "Two copied input increments demonstrate dz/dw=2; active ReLU passes change; residual generates half-square loss. Local sensitivities compose to -4 before a finite eta=.1 update. w=1.4,a=1.8,L=.72 verified. Camera adjustment clears lower algebra and loss square from player controls. External loss value follows shrinking square and remains in viewport. Persistent construction, no generic recap card.",
+      "fullCorrectiveCycles": 1,
+      "limits": "Initial full lesson had material transport overlap. Corrected full inspection targeted affected framing and preserved mechanism; not an assertion of all-frame or continuous audiovisual review."
+    }
+  ]
+}

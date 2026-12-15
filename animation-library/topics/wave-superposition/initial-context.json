@@ -1,0 +1,12 @@
+{
+  "previousSceneSummary":"",
+  "sceneIndex":0,
+  "engine":"output/methanol-astra/vendor/shared/animlib",
+  "referencesViewed":["approved-components.png","approved-derivative.png","rejected-chart-template.png"],
+  "camera":{"mode":"2d","height":8,"target":[0,0,0]},
+  "world":{"equilibriumY":0,"materialX":0.8,"displayAmplitude":1.5,"packetWidth":1.4,"initialCenterD":-0.55},
+  "entry":"Teal and orange contribution curves share a coordinate world with their white sum; separate signed ordinates at fixed x are ready for head-to-tail operation.",
+  "protected":["material x=0.8","color roles","one medium","pointwise y=y1+y2","stable object ids"],
+  "expectedExit":{"centerD":1.8,"materialX":0.8,"sumEndpoint":"white resultant at fixed x","motion":"settled"},
+  "reviewStatus":"not visually accepted"
+}

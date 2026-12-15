@@ -1,0 +1,17 @@
+# Full lesson plan — accepted proof language, v4
+
+Proof412f9f5c2f94 was accepted independently in all four gates. This does not certify the full source. Full source is a separate72-second silent native scene; proof/source/receipts remain untouched.
+
+Persistent12-particle schematic tally uses the accepted fixed positions. Initially particles0–9 are A and10–11 are B. Particles8,9 are initially A in the lower tally row; their upward ownership leaders place contributions above them, so gathering into the upper sum crosses no particle. Each A contribution is40px; each B contribution80px. Fixed kA=.5 and kB=1 remain visible. Per-particle lengths encode conditional propensities, not measured event counts.
+
+0–5 establish10/2 frozen tally.5–10 expose12 eligible contributions and fixed rate constants.10–13.5 assemble10×40=400px versus2×80=160px, then name conditional rates5/s versus2/s.13.5–20 hold the initial imbalance.20–23.4 return SAME segments to participants and fade rate calculation; leave quiet initial-length comparison ghosts.24 and27 show two illustrative state conversions, with9/3 then8/4 current counts and unchanged particle positions/identities. These selected events demonstrate state change, not an equilibrium trajectory or rate measurement.
+
+29–36 freeze current8/4, re-expose eligible contributions with changed state and length on the SAME contribution IDs, then assemble8×40=320px and4×80=320px. Geometry now visibly shrinks the A sum and grows the B sum relative to quiet initial ghosts under identical constants.36–42 hold balanced conditional rates4/s each. Retire initial ghosts afterward.
+
+42–48 use local stationary relations. For this linear model, equality of expected rates gives0.5 E[N_A]=E[N_B]; conservation givesE[N_A]+E[N_B]=12. Their solved expected counts8/4 scope the retained equal reference sums.48–53 hold the reference expected-rate interpretation. The chosen8/4 microstate itself is not a stationary distribution, and a single finite event sequence does not establish stationarity.
+
+53 retire comparison rails BEFORE events, preserve clearly scoped reference sums and expected counts.54,57.1,59.4,62,64.7 show separate unsynchronized illustrative conversions. Current counts fluctuate7/5,8/4,9/3,8/4,7/5 while expected-count reference remains8/4. At67 freeze current tally explicitly for inspection; hold to72.
+
+Geometry/text contract: existing proof layout, camera720 and pixel coordinates, neutral syntax, state colors, quiet comparisons; no MP4/audio. Keep all content within native control margins. Algebra roles change by removing one semantic label and creating its replacement at the same anchor, never morphing unmatched text or double-exposing operands. No claim that compile or numerical success is visual acceptance. Preventive check of internal TeX transitions came from production peer review, not an observed defect in this source.
+
+Verification: native compilation/evaluation, exact particle identities and counts at every event, actual contribution lengths and endpoint incidence through both assemblies, same constants and total, initial/target/reference semantics at action boundaries, conditional versus stationary identities, obsolete rail absence before every later event, particle-to-stroke and glyph-to-glyph/stroke/control clearance. Save actual0/setup/72 states separately. Freeze full hash and witness times for native captures; inspect every supplied current-source image before independent full gate.

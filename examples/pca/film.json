@@ -1,0 +1,1372 @@
+{
+  "title": "Why PCA chooses eigenvectors",
+  "audience": "An interested adult who knows vectors and dot products; covariance and eigenvectors are new.",
+  "assumed": [
+    "vectors",
+    "dot_product"
+  ],
+  "sources": [
+    {
+      "id": "original-derivation",
+      "title": "Original derivation from dot products, squared distance, and a first-order rotation expansion",
+      "coverage": [
+        "projection",
+        "centering",
+        "unit_direction",
+        "coordinate",
+        "variance",
+        "squared_error",
+        "equivalence",
+        "weighted_vector",
+        "covariance",
+        "small_turn",
+        "first_order",
+        "sideways_derivative",
+        "eigenvector",
+        "eigenvalue",
+        "stationary_caveat",
+        "principal_component",
+        "orthogonal_components",
+        "rank_two",
+        "ties",
+        "high_dimension",
+        "view_limit",
+        "scaling",
+        "limits"
+      ],
+      "type": "self-contained mathematical derivation"
+    },
+    {
+      "id": "sklearn-pca",
+      "url": "https://scikit-learn.org/stable/modules/decomposition.html#pca",
+      "coverage": [
+        "centering",
+        "orthogonal_components",
+        "scaling"
+      ],
+      "note": "Checks centering, orthogonal retained variance, and absence of automatic feature scaling."
+    },
+    {
+      "id": "shlens-pca",
+      "url": "https://www.cs.cmu.edu/~elaw/papers/pca.pdf",
+      "coverage": [
+        "covariance",
+        "principal_component"
+      ],
+      "note": "Mathematical background, not copied narration."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "projection",
+      "requires": [
+        "vectors",
+        "dot_product"
+      ]
+    },
+    {
+      "id": "centering",
+      "requires": []
+    },
+    {
+      "id": "unit_direction",
+      "requires": [
+        "vectors"
+      ]
+    },
+    {
+      "id": "coordinate",
+      "requires": [
+        "projection",
+        "centering",
+        "unit_direction",
+        "dot_product"
+      ]
+    },
+    {
+      "id": "variance",
+      "requires": [
+        "coordinate"
+      ]
+    },
+    {
+      "id": "squared_error",
+      "requires": [
+        "projection"
+      ]
+    },
+    {
+      "id": "equivalence",
+      "requires": [
+        "variance",
+        "squared_error"
+      ]
+    },
+    {
+      "id": "weighted_vector",
+      "requires": [
+        "coordinate"
+      ]
+    },
+    {
+      "id": "covariance",
+      "requires": [
+        "weighted_vector"
+      ]
+    },
+    {
+      "id": "small_turn",
+      "requires": [
+        "unit_direction",
+        "coordinate"
+      ]
+    },
+    {
+      "id": "first_order",
+      "requires": [
+        "small_turn"
+      ]
+    },
+    {
+      "id": "sideways_derivative",
+      "requires": [
+        "first_order",
+        "covariance"
+      ]
+    },
+    {
+      "id": "eigenvector",
+      "requires": [
+        "sideways_derivative"
+      ]
+    },
+    {
+      "id": "eigenvalue",
+      "requires": [
+        "eigenvector",
+        "variance"
+      ]
+    },
+    {
+      "id": "stationary_caveat",
+      "requires": [
+        "eigenvector",
+        "eigenvalue"
+      ]
+    },
+    {
+      "id": "principal_component",
+      "requires": [
+        "stationary_caveat",
+        "equivalence"
+      ]
+    },
+    {
+      "id": "orthogonal_components",
+      "requires": [
+        "principal_component"
+      ]
+    },
+    {
+      "id": "rank_two",
+      "requires": [
+        "orthogonal_components",
+        "projection"
+      ]
+    },
+    {
+      "id": "ties",
+      "requires": [
+        "rank_two",
+        "eigenvalue"
+      ]
+    },
+    {
+      "id": "high_dimension",
+      "requires": [
+        "covariance",
+        "unit_direction"
+      ]
+    },
+    {
+      "id": "view_limit",
+      "requires": [
+        "high_dimension",
+        "coordinate"
+      ]
+    },
+    {
+      "id": "scaling",
+      "requires": [
+        "principal_component"
+      ]
+    },
+    {
+      "id": "limits",
+      "requires": [
+        "equivalence",
+        "principal_component"
+      ]
+    },
+    {
+      "id": "linear_objective",
+      "requires": [
+        "vectors"
+      ]
+    },
+    {
+      "id": "variance_covariance",
+      "requires": [
+        "variance",
+        "covariance",
+        "dot_product"
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "id": "question",
+      "narration": "Suppose each dot describes an object with two measurements. You can keep only one number per object. Which number would let you reconstruct the dots with the least error?",
+      "visual": "Reveal actual raw horizontal and vertical measurements from the visible grid origin for persistent gold19. Explicit example: move only its horizontal coordinate into one-number storage. Show hollow possible originals with the same retained coordinate and the actual vertical reconstruction gap.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [],
+      "requires": [],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.02127,
+          "phrase": "Suppose each dot describes an object with two measurements.",
+          "action": "Reveal actual raw horizontal and vertical measurements from the visible grid origin for persistent gold19."
+        },
+        {
+          "fraction": 0.387211,
+          "phrase": "You can keep only one number per object.",
+          "action": "Explicit example: move only its horizontal coordinate into one-number storage."
+        },
+        {
+          "fraction": 0.643731,
+          "phrase": "Which number would let you reconstruct the dots with the least error?",
+          "action": "Show hollow possible originals with the same retained coordinate and the actual vertical reconstruction gap."
+        }
+      ]
+    },
+    {
+      "id": "ruler",
+      "narration": "We will reconstruct every object on one shared straight line through the mean, minimizing average squared distance. Drop each point perpendicularly onto that line, then store its coordinate. Turning the line changes the reconstruction errors.",
+      "visual": "State the restricted optimization family before claiming an optimum. Reveal actual projection feet and perpendicular errors. Turn the same shared line and retain the actual projection geometry.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [
+        "projection",
+        "linear_objective"
+      ],
+      "requires": [
+        "vectors",
+        "dot_product"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "phrase": "We will reconstruct every object on one shared straight line through the mean, minimizing average squared distance.",
+          "action": "State the restricted optimization family before claiming an optimum.",
+          "fraction": 0.0
+        },
+        {
+          "phrase": "Drop each point perpendicularly onto that line, then store its coordinate.",
+          "action": "Reveal actual projection feet and perpendicular errors.",
+          "fraction": 0.4
+        },
+        {
+          "phrase": "Turning the line changes the reconstruction errors.",
+          "action": "Turn the same shared line and retain the actual projection geometry.",
+          "fraction": 0.7
+        }
+      ],
+      "timing_status": "authored_visual_timing_provisional",
+      "audio_status": "not_generated_for_revised_script"
+    },
+    {
+      "id": "centering",
+      "narration": "Remember the mean once for the whole dataset. Subtract it from every point before measuring its coordinate. To reconstruct the original measurements, add that shared mean back to a times u.",
+      "visual": "Show shared mean memory, mu=(0.62,0.40), separate from per-object coordinates. Translate the same 36-point cloud to centered coordinates. Show p-hat=mu+a u, linking reconstruction to the remembered mean.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [
+        "centering"
+      ],
+      "requires": [],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "phrase": "Remember the mean once for the whole dataset.",
+          "action": "Show shared mean memory, mu=(0.62,0.40), separate from per-object coordinates.",
+          "fraction": 0.0
+        },
+        {
+          "phrase": "Subtract it from every point before measuring its coordinate.",
+          "action": "Translate the same 36-point cloud to centered coordinates.",
+          "fraction": 0.277778
+        },
+        {
+          "phrase": "To reconstruct the original measurements, add that shared mean back to a times u.",
+          "action": "Show p-hat=mu+a u, linking reconstruction to the remembered mean.",
+          "fraction": 0.611111
+        }
+      ],
+      "timing_status": "authored_visual_timing_provisional",
+      "audio_status": "not_generated_for_revised_script"
+    },
+    {
+      "id": "unit_direction",
+      "narration": "Call the ruler direction u, and make its arrow exactly one unit long. Otherwise we could inflate every coordinate just by stretching the arrow. We want to compare directions fairly.",
+      "visual": "Keep the same centered point x, actual unit circle/u and real projection. After settling at 10 degrees, copy u into a separately labeled hypothetical scoring arrow; stretch that copy to 2u and show x dot (2u)=2(x dot u). The real projection does not follow the copy. Remove the hypothetical display before the signed-coordinate beat.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler",
+        "selected-x-vector",
+        "actual-unit-arrow",
+        "hypothetical-2u-arrow",
+        "dot-product-comparison"
+      ],
+      "teaches": [
+        "unit_direction"
+      ],
+      "requires": [
+        "vectors"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "phrase": "Call the ruler direction u, and make its arrow exactly one unit long.",
+          "action": "Settle actual unit direction at 10 degrees within 1.8 seconds, connect the same centered x to the selected point, then show its raw dot product.",
+          "fraction": 0.010269938021820416
+        },
+        {
+          "phrase": "Otherwise we could inflate every coordinate just by stretching the arrow.",
+          "action": "Copy u into an explicitly hypothetical translated arrow, stretch only this copy to 2u, and compare the doubled raw dot product while the real projection remains fixed.",
+          "fraction": 0.44245249193259234
+        },
+        {
+          "phrase": "We want to compare directions fairly.",
+          "action": "Remove the hypothetical arrow and comparison, retain the true unit ruler and the same 10-degree outgoing state.",
+          "fraction": 0.8304563847769298
+        }
+      ]
+    },
+    {
+      "id": "coordinate",
+      "narration": "For a centered point x, its coordinate on the ruler is the dot product, x dot u. The perpendicular drop gives its reconstruction. A negative coordinate places the shadow on the opposite side.",
+      "visual": "Track one positive point then one negative point with coordinate labels and exact projection feet.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [
+        "coordinate"
+      ],
+      "requires": [
+        "projection",
+        "centering",
+        "unit_direction",
+        "dot_product"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "For a centered point",
+          "action": "Track one positive point then one negative point with coordinate labels and exact projection feet."
+        }
+      ]
+    },
+    {
+      "id": "spread",
+      "narration": "Square these coordinates so both sides count positively, then average. Because we centered the cloud, their average coordinate is zero. This average square measures the spread retained on the ruler: the variance.",
+      "visual": "Carry gold19 and its antipodal partner into equal-scale signed-coordinate and square-area examples. Show all 36 signed coordinates with zero mean, then their actual squared-contribution columns. Divide every squared contribution by 36 and add all pieces into the true mean; label the resulting variance.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [
+        "variance"
+      ],
+      "requires": [
+        "coordinate"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "phrase": "Square these coordinates so both sides count positively, then average.",
+          "action": "Carry gold19 and its antipodal partner into equal-scale signed-coordinate and square-area examples.",
+          "fraction": 0.008564
+        },
+        {
+          "phrase": "Because we centered the cloud, their average coordinate is zero.",
+          "action": "Show all 36 signed coordinates with zero mean, then their actual squared-contribution columns.",
+          "fraction": 0.352479
+        },
+        {
+          "phrase": "This average square measures the spread retained on the ruler: the variance.",
+          "action": "Divide every squared contribution by 36 and add all pieces into the true mean; label the resulting variance.",
+          "fraction": 0.62998
+        }
+      ]
+    },
+    {
+      "id": "score",
+      "narration": "Now turn the ruler and watch that score. Along the long direction, the shadows spread apart. Across it, they bunch together. But why should keeping spread mean losing less information?",
+      "visual": "Continuously rotate ruler through long and short axes; actual variance gauge and projections respond together.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [],
+      "requires": [
+        "variance"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "Now turn the ruler",
+          "action": "Continuously rotate ruler through long and short axes; actual variance gauge and projections respond together."
+        }
+      ]
+    },
+    {
+      "id": "error_triangle",
+      "narration": "Look at our gold point. Its original vector, its retained projection, and its perpendicular error form a right triangle. The squared original length equals the squared projection plus the squared error.",
+      "visual": "Highlight the actual right triangle and encode retained/error squared lengths in adjacent bars.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [
+        "squared_error"
+      ],
+      "requires": [
+        "projection"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "Look at our gold",
+          "action": "Highlight the actual right triangle and encode retained/error squared lengths in adjacent bars."
+        }
+      ]
+    },
+    {
+      "id": "error_tradeoff",
+      "narration": "The original length does not change when we turn the ruler. So every increase in retained square is an equal decrease in error square. Averaging over all points gives exactly the same tradeoff.",
+      "visual": "Keep the single gold point scope and a fixed-total retained/error bar during a turn. Return the ruler while the two pieces exchange length at constant total. Show all 36 paired squared contributions, divide each by 36, and assemble mean retained/error segments; turn and preserve their common fixed total.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [
+        "equivalence"
+      ],
+      "requires": [
+        "variance",
+        "squared_error",
+        "linear_objective"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "phrase": "The original length does not change when we turn the ruler.",
+          "action": "Keep the single gold point scope and a fixed-total retained/error bar during a turn.",
+          "fraction": 0.0
+        },
+        {
+          "phrase": "So every increase in retained square is an equal decrease in error square.",
+          "action": "Return the ruler while the two pieces exchange length at constant total.",
+          "fraction": 0.2
+        },
+        {
+          "phrase": "Averaging over all points gives exactly the same tradeoff.",
+          "action": "Show all 36 paired squared contributions, divide each by 36, and assemble mean retained/error segments; turn and preserve their common fixed total.",
+          "fraction": 0.42
+        }
+      ],
+      "timing_status": "authored_visual_timing_provisional",
+      "audio_status": "existing_recording_reference_only_visual_timing_changed"
+    },
+    {
+      "id": "covariance_question",
+      "narration": "We could test every angle. But can the cloud itself tell us which way to turn? Build a new arrow using the same dot products we already computed.",
+      "visual": "Return candidate ruler to nonoptimal angle and introduce a new aggregate-arrow construction beside it.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [],
+      "requires": [
+        "variance",
+        "coordinate"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "We could test every",
+          "action": "Return candidate ruler to nonoptimal angle and introduce a new aggregate-arrow construction beside it."
+        }
+      ]
+    },
+    {
+      "id": "positive_weight",
+      "narration": "Take one centered point vector. Multiply it by its coordinate on the ruler. A large positive coordinate makes a long arrow pointing toward that point; a small coordinate makes a short contribution.",
+      "visual": "A selected data arrow stretches by its signed projection; label the actual multiplier.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [
+        "weighted_vector"
+      ],
+      "requires": [
+        "coordinate"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "Take one centered point vector.",
+          "action": "Begin isolated signed-weight or whole-data averaging operation, then hold completed evidence."
+        },
+        {
+          "fraction": 0.16243654822335024,
+          "phrase": "Multiply it by its coordinate on the ruler.",
+          "action": "Begin isolated signed-weight or whole-data averaging operation, then hold completed evidence."
+        },
+        {
+          "fraction": 0.38578680203045684,
+          "phrase": "A large positive coordinate makes a long arrow pointing toward that point; a small coordinate makes a short contribution.",
+          "action": "Begin isolated signed-weight or whole-data averaging operation, then hold completed evidence."
+        }
+      ]
+    },
+    {
+      "id": "negative_weight",
+      "narration": "A point behind the origin has a negative coordinate. Multiplying by that negative number reverses its arrow. Opposite ends of an elongated cloud therefore reinforce each other instead of canceling.",
+      "visual": "Explicitly reverse a negative-side vector then show symmetric pair contributions in the same direction.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [],
+      "requires": [
+        "weighted_vector"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "A point behind the origin has a negative coordinate.",
+          "action": "Begin isolated signed-weight or whole-data averaging operation, then hold completed evidence."
+        },
+        {
+          "fraction": 0.26903553299492383,
+          "phrase": "Multiplying by that negative number reverses its arrow.",
+          "action": "Begin isolated signed-weight or whole-data averaging operation, then hold completed evidence."
+        },
+        {
+          "fraction": 0.5532994923857868,
+          "phrase": "Opposite ends of an elongated cloud therefore reinforce each other instead of canceling.",
+          "action": "Begin isolated signed-weight or whole-data averaging operation, then hold completed evidence."
+        }
+      ]
+    },
+    {
+      "id": "average_map",
+      "narration": "Average these weighted arrows over every point. Call the result C u. This operation C is covariance: it takes a direction, and returns this weighted average. The cloud stays fixed; its answer changes with u.",
+      "visual": "Weighted contributions combine head-to-tail; reveal correctly scaled covariance arrow and rotate u slightly.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler",
+        "covariance_arrow"
+      ],
+      "teaches": [
+        "covariance"
+      ],
+      "requires": [
+        "weighted_vector"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "Average these weighted arrows over every point.",
+          "action": "Begin isolated signed-weight or whole-data averaging operation, then hold completed evidence."
+        },
+        {
+          "fraction": 0.2318840579710145,
+          "phrase": "Call the result C u.",
+          "action": "Begin isolated signed-weight or whole-data averaging operation, then hold completed evidence."
+        },
+        {
+          "fraction": 0.3333333333333333,
+          "phrase": "This operation C is covariance: it takes a direction, and returns this weighted average.",
+          "action": "Begin isolated signed-weight or whole-data averaging operation, then hold completed evidence."
+        },
+        {
+          "fraction": 0.7632850241545893,
+          "phrase": "The cloud stays fixed; its answer changes with u.",
+          "action": "Begin isolated signed-weight or whole-data averaging operation, then hold completed evidence."
+        }
+      ]
+    },
+    {
+      "id": "variance_covariance_bridge",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler",
+        "covariance_arrow"
+      ],
+      "teaches": [
+        "variance_covariance"
+      ],
+      "requires": [
+        "variance",
+        "covariance",
+        "dot_product"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Provisional silent visual timing; leave the completed equality visible.",
+      "narration": "Project a weighted arrow onto u. Its coordinate is a times a, the squared coordinate. Average over all thirty-six points. Projecting their average gives the same result. So u dotted with C u is exactly our retained variance.",
+      "visual": "Recall the actual weighted gold-point arrow at a nonoptimal direction. Project the arrow parallel to u and show u dot (a_i x_i)=a_i squared. Display all 36 actual squared contributions and add their divided-by-36 pieces. Align the mean of those scalar components with the parallel component of actual Cu, at the same scale. Settle V=mean(a_i squared)=u dot mean(a_i x_i)=u dot Cu, with a completed reading hold.",
+      "cues": [
+        {
+          "phrase": "Project a weighted arrow onto u.",
+          "action": "Recall the actual weighted gold-point arrow at a nonoptimal direction.",
+          "fraction": 0.0
+        },
+        {
+          "phrase": "Its coordinate is a times a, the squared coordinate.",
+          "action": "Project the arrow parallel to u and show u dot (a_i x_i)=a_i squared.",
+          "fraction": 0.1
+        },
+        {
+          "phrase": "Average over all thirty-six points.",
+          "action": "Display all 36 actual squared contributions and add their divided-by-36 pieces.",
+          "fraction": 0.35
+        },
+        {
+          "phrase": "Projecting their average gives the same result.",
+          "action": "Align the mean of those scalar components with the parallel component of actual Cu, at the same scale.",
+          "fraction": 0.6
+        },
+        {
+          "phrase": "So u dotted with C u is exactly our retained variance.",
+          "action": "Settle V=mean(a_i squared)=u dot mean(a_i x_i)=u dot Cu, with a completed reading hold.",
+          "fraction": 0.8
+        }
+      ],
+      "timing_status": "authored_visual_timing_provisional",
+      "audio_status": "not_generated_for_revised_script"
+    },
+    {
+      "id": "small_turn",
+      "narration": "Freeze the old ruler and its perpendicular direction. Our gold point has fixed coordinates a and b on those two axes. Now turn the ruler by delta radians: the arc length swept on a unit circle. For a tiny turn, the direction changes by approximately delta times the perpendicular unit vector. Dotting that change with our point gives delta times b. On this enlarged coordinate rail, the exact new coordinate moves away from a. The added distance is approximately delta times b. Halve the angle: the remaining gap falls to roughly one quarter, so this error is second order in delta.",
+      "visual": "Enlarge the tracked point. Freeze u0,v0,a,b. Compare exact a_delta=a*cos(delta)+b*sin(delta) and approximate increment delta*b on a signed coordinate close-up with retained baseline. Show unit-circle arc defining radians and computed exact-versus-linear gap; halve delta and display gap ratio approximately one quarter.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler",
+        "covariance_arrow"
+      ],
+      "teaches": [
+        "small_turn"
+      ],
+      "requires": [
+        "unit_direction",
+        "coordinate"
+      ],
+      "dimension": "2d",
+      "pause_after": 1.6,
+      "delivery": "Slow mathematical explanation. Keep separate thought groups; allow the viewer to inspect each transformation.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "Freeze the old ruler and its perpendicular direction.",
+          "action": "Begin the corresponding small-turn geometric operation, then hold its completed result."
+        },
+        {
+          "fraction": 0.2027491408934708,
+          "phrase": "Now turn the ruler by delta radians: the arc length swept on a unit circle.",
+          "action": "Begin the corresponding small-turn geometric operation, then hold its completed result."
+        },
+        {
+          "fraction": 0.3333333333333333,
+          "phrase": "For a tiny turn, the direction changes by approximately delta times the perpendicular unit vector.",
+          "action": "Begin the corresponding small-turn geometric operation, then hold its completed result."
+        },
+        {
+          "fraction": 0.5034364261168385,
+          "phrase": "Dotting that change with our point gives delta times b.",
+          "action": "Begin the corresponding small-turn geometric operation, then hold its completed result."
+        },
+        {
+          "fraction": 0.5996563573883161,
+          "phrase": "On this enlarged coordinate rail, the exact new coordinate moves away from a.",
+          "action": "Begin the corresponding small-turn geometric operation, then hold its completed result."
+        },
+        {
+          "fraction": 0.7336769759450171,
+          "phrase": "The added distance is approximately delta times b.",
+          "action": "Begin the corresponding small-turn geometric operation, then hold its completed result."
+        },
+        {
+          "fraction": 0.8213058419243986,
+          "phrase": "Halve the angle: the remaining gap falls to roughly one quarter, so this error is second order in delta.",
+          "action": "Begin the corresponding small-turn geometric operation, then hold its completed result."
+        }
+      ]
+    },
+    {
+      "id": "square_change",
+      "narration": "Copy those same lengths into an area diagram. For this positive example, the square of a plus delta b contains the old square, two thin rectangles, and one tiny corner. Each rectangle has area a times delta b. Halve delta: each rectangle halves, but the corner quarters. Halve it again. These two strips give the first-order change; this diagram squares our coordinate approximation, not the exact finite rotation.",
+      "visual": "Transform the fixed a length and approximate delta*b increment into a large labeled area decomposition. Halve delta twice; retain initial outlines; show two separate a*delta*b strips and delta\u00b2*b\u00b2 corner with measured areas.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler",
+        "covariance_arrow"
+      ],
+      "teaches": [
+        "first_order"
+      ],
+      "requires": [
+        "small_turn"
+      ],
+      "dimension": "diagram",
+      "pause_after": 1.6,
+      "delivery": "Slow mathematical explanation. Keep separate thought groups; allow the viewer to inspect each transformation.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "Copy those same lengths into an area diagram.",
+          "action": "Start corresponding central-proof transformation at this spoken phrase."
+        },
+        {
+          "fraction": 0.4082125603864734,
+          "phrase": "Each rectangle has area a times delta b.",
+          "action": "Start corresponding central-proof transformation at this spoken phrase."
+        },
+        {
+          "fraction": 0.5072463768115942,
+          "phrase": "Halve delta: each rectangle halves, but the corner quarters.",
+          "action": "Start corresponding central-proof transformation at this spoken phrase."
+        },
+        {
+          "fraction": 0.6545893719806763,
+          "phrase": "Halve it again.",
+          "action": "Start corresponding central-proof transformation at this spoken phrase."
+        }
+      ]
+    },
+    {
+      "id": "sideways_sum",
+      "narration": "Now recover one weighted arrow: a times x. Its coordinate along the frozen perpendicular direction is a times b. Some arrows contribute negatively. Keep those signs. These examples show the rule, but our answer must include all thirty-six points. Add every signed contribution and divide by thirty-six. Averaging their sideways coordinates gives exactly the sideways coordinate of their average arrow. That arrow is C u.",
+      "visual": "Show positive and negative weighted-vector examples with actual perpendicular components. Include all 36 signed a_i*b_i/36 contributions, then match their sum to v0\u00b7C\u00b7u0 numerically and geometrically.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler",
+        "covariance_arrow"
+      ],
+      "teaches": [
+        "sideways_derivative"
+      ],
+      "requires": [
+        "first_order",
+        "covariance"
+      ],
+      "dimension": "2d",
+      "pause_after": 1.6,
+      "delivery": "Slow mathematical explanation. Keep separate thought groups; allow the viewer to inspect each transformation.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "Now recover one weighted arrow: a times x.",
+          "action": "Start corresponding central-proof transformation at this spoken phrase."
+        },
+        {
+          "fraction": 0.26904761904761904,
+          "phrase": "Some arrows contribute negatively.",
+          "action": "Start corresponding central-proof transformation at this spoken phrase."
+        },
+        {
+          "fraction": 0.3952380952380952,
+          "phrase": "These examples show the rule, but our answer must include all thirty-six points.",
+          "action": "Start corresponding central-proof transformation at this spoken phrase."
+        },
+        {
+          "fraction": 0.5880952380952381,
+          "phrase": "Add every signed contribution and divide by thirty-six.",
+          "action": "Start corresponding central-proof transformation at this spoken phrase."
+        },
+        {
+          "fraction": 0.7214285714285714,
+          "phrase": "Averaging their sideways coordinates gives exactly the sideways coordinate of their average arrow.",
+          "action": "Start corresponding central-proof transformation at this spoken phrase."
+        },
+        {
+          "fraction": 0.9571428571428572,
+          "phrase": "That arrow is C u.",
+          "action": "Start corresponding central-proof transformation at this spoken phrase."
+        }
+      ]
+    },
+    {
+      "id": "turn_comparison",
+      "narration": "So the sign of this sideways average predicts the better small turn. Compare equal turns from the same starting ruler: one raises the variance, the other lowers it. Return to the starting direction, then follow the improving sign. At the maximum, that sideways advice disappears.",
+      "visual": "Retain the same baseline and covariance vector. Show actual variance for equal +delta and -delta turns; return to baseline before moving toward optimum. Preserve both comparison numbers.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler",
+        "covariance_arrow"
+      ],
+      "teaches": [],
+      "requires": [
+        "sideways_derivative",
+        "variance"
+      ],
+      "dimension": "2d",
+      "pause_after": 1.1,
+      "delivery": "Give each comparison time to register.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "So the sign of this sideways average predicts the better small turn.",
+          "action": "Start corresponding central-proof transformation at this spoken phrase."
+        },
+        {
+          "fraction": 0.24731182795698925,
+          "phrase": "Compare equal turns from the same starting ruler: one raises the variance, the other lowers it.",
+          "action": "Start corresponding central-proof transformation at this spoken phrase."
+        },
+        {
+          "fraction": 0.5161290322580645,
+          "phrase": "the other lowers it",
+          "action": "Start corresponding central-proof transformation at this spoken phrase."
+        },
+        {
+          "fraction": 0.5913978494623656,
+          "phrase": "Return to the starting direction, then follow the improving sign.",
+          "action": "Start corresponding central-proof transformation at this spoken phrase."
+        },
+        {
+          "fraction": 0.8279569892473119,
+          "phrase": "At the maximum, that sideways advice disappears.",
+          "action": "Start corresponding central-proof transformation at this spoken phrase."
+        }
+      ]
+    },
+    {
+      "id": "eigenvector",
+      "narration": "At the best direction, neither sideways turn can improve the score. The sideways component must vanish. C u is then parallel to u: covariance stretches this direction without turning it. That is an eigenvector.",
+      "visual": "Compare equal nearby turns with remembered best variance. Return to optimum while actual sideways covariance shrinks to zero. Copy unit direction into a parallel arrow scaled by actual covariance. Name the preserved direction and show Cu = lambda u.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler",
+        "covariance_arrow"
+      ],
+      "teaches": [
+        "eigenvector"
+      ],
+      "requires": [
+        "sideways_derivative"
+      ],
+      "dimension": "2d",
+      "pause_after": 1.2,
+      "delivery": "Measured and curious. Pause between mathematical thought groups. Let the inference land.",
+      "cues": [
+        {
+          "phrase": "At the best direction, neither sideways turn can improve the score.",
+          "action": "Compare equal nearby turns with remembered best variance.",
+          "fraction": 0.014746
+        },
+        {
+          "phrase": "The sideways component must vanish.",
+          "action": "Return to optimum while actual sideways covariance shrinks to zero.",
+          "fraction": 0.302016
+        },
+        {
+          "phrase": "C u is then parallel to u: covariance stretches this direction without turning it.",
+          "action": "Copy unit direction into a parallel arrow scaled by actual covariance.",
+          "fraction": 0.464257
+        },
+        {
+          "phrase": "That is an eigenvector.",
+          "action": "Name the preserved direction and show Cu = lambda u.",
+          "fraction": 0.825951
+        }
+      ]
+    },
+    {
+      "id": "eigenvalue",
+      "narration": "The stretch factor is its eigenvalue, lambda. Our variance is u dotted with C u. When C u equals lambda u and u has unit length, that dot product is exactly lambda.",
+      "visual": "Label actual stretch factor. Connect unit arrow and covariance arrow to variance dot product. Substitute Cu = lambda u, then unit norm, retaining the resulting variance.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler",
+        "covariance_arrow"
+      ],
+      "teaches": [
+        "eigenvalue"
+      ],
+      "requires": [
+        "eigenvector",
+        "variance",
+        "variance_covariance"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Measured and curious. Pause between mathematical thought groups. Let the inference land.",
+      "cues": [
+        {
+          "phrase": "The stretch factor is its eigenvalue, lambda.",
+          "action": "Label actual stretch factor.",
+          "fraction": 0.01137
+        },
+        {
+          "phrase": "Our variance is u dotted with C u.",
+          "action": "Connect unit arrow and covariance arrow to variance dot product.",
+          "fraction": 0.2461
+        },
+        {
+          "phrase": "When C u equals lambda u and u has unit length, that dot product is exactly lambda.",
+          "action": "Substitute Cu = lambda u, then unit norm, retaining the resulting variance.",
+          "fraction": 0.475329
+        }
+      ]
+    },
+    {
+      "id": "wrong_axis",
+      "narration": "But look across the cloud. Here too, covariance leaves the direction aligned. It is an eigenvector with a small score, not our maximum. Alignment alone is not enough.",
+      "visual": "Settle the same live ruler to the actual minor eigenvector within 3 seconds. Retain its guide, unit arrow and actual Cu vector in the same cloud. Reveal its computed Cu=lambda*u and variance record on a shared 0-to-2 scale, then hold.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler",
+        "covariance_arrow",
+        "minor-axis-retained-guide",
+        "minor-variance-record",
+        "major-variance-record",
+        "shared-variance-scale"
+      ],
+      "teaches": [
+        "stationary_caveat"
+      ],
+      "requires": [
+        "eigenvector",
+        "eigenvalue"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "But look across the",
+          "action": "Settle minor direction in 3 seconds, retain actual aligned endpoint and its variance record."
+        }
+      ]
+    },
+    {
+      "id": "choose_maximum",
+      "narration": "Choose the eigenvector with the largest eigenvalue. That is the first principal component. Its direction keeps the most variance and therefore gives the smallest average squared reconstruction error.",
+      "visual": "Keep the minor-axis guide and record visible while the same live ruler settles to the major eigenvector within 3 seconds. Reveal the second actual eigenpair and variance on the identical scale. Only after both records appear, emphasize the larger variance. Remove study additions before the 3D chapter.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler",
+        "covariance_arrow",
+        "minor-axis-retained-guide",
+        "minor-variance-record",
+        "major-variance-record",
+        "shared-variance-scale"
+      ],
+      "teaches": [
+        "principal_component"
+      ],
+      "requires": [
+        "stationary_caveat",
+        "equivalence"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "Choose the eigenvector with",
+          "action": "Settle major direction in 3 seconds, compare both actual eigenpairs simultaneously, then emphasize larger variance."
+        }
+      ]
+    },
+    {
+      "id": "second_axis",
+      "narration": "Now reveal a third measurement on those same objects. For this cloud, recomputing in three dimensions keeps the first direction unchanged. To keep a second number, search perpendicular to the first direction, so we do not count its information twice.",
+      "visual": "Same point IDs gain their true third coordinates; recompute 3D covariance and verify that the first eigenvector is unchanged for this deliberately constructed example. Camera tilts; second ruler rotates in the perpendicular plane with a numerically computed remaining-variance score.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [
+        "orthogonal_components"
+      ],
+      "requires": [
+        "principal_component"
+      ],
+      "dimension": "3d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "Now reveal a third measurement on those same objects.",
+          "action": "Preserve all36 point IDs and gold19; enlarge the world then reveal actual depth with native shaded spheres and a meaningful camera tilt."
+        },
+        {
+          "fraction": 0.216,
+          "phrase": "For this cloud, recomputing in three dimensions keeps the first direction unchanged.",
+          "action": "Show recomputed 3D first-eigenvector check for this constructed dataset."
+        },
+        {
+          "fraction": 0.556,
+          "phrase": "To keep a second number, search perpendicular to the first direction, so we do not count its information twice.",
+          "action": "Search within the real perpendicular plane with a live variance number and moving second axis."
+        }
+      ]
+    },
+    {
+      "id": "plane",
+      "narration": "Choose the perpendicular direction with the greatest remaining spread. These two rulers span a plane. Each point now keeps two coordinates; its perpendicular drop to that plane is the two-number reconstruction.",
+      "visual": "Second axis aligns with computed second eigenvector; reconstruct every point on actual tilted PCA plane.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [
+        "rank_two"
+      ],
+      "requires": [
+        "orthogonal_components",
+        "projection"
+      ],
+      "dimension": "3d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "Choose the perpendicular direction with the greatest remaining spread.",
+          "action": "Align the second axis with the computed second eigenvector; show remaining variance increase."
+        },
+        {
+          "fraction": 0.3380952380952381,
+          "phrase": "These two rulers span a plane.",
+          "action": "Grow the actual span of both eigenvectors as a depth-tested plane with a world-coordinate material grid."
+        },
+        {
+          "fraction": 0.4857142857142857,
+          "phrase": "Each point now keeps two coordinates; its perpendicular drop to that plane is the two-number reconstruction.",
+          "action": "Project the same gold point and then all36 exact points onto that plane; retain originals and signed residuals."
+        }
+      ]
+    },
+    {
+      "id": "thickness",
+      "narration": "The short segments are what we lose: the thickness outside that plane. A third component measures that leftover spread. If two eigenvalues tie, several choices of axes can be equally good.",
+      "visual": "Orbit around plane so thickness becomes visible; third normal direction and residual segments remain linked.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [
+        "ties"
+      ],
+      "requires": [
+        "rank_two",
+        "eigenvalue"
+      ],
+      "dimension": "3d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "The short segments are what we lose: the thickness outside that plane.",
+          "action": "Move near the plane edge so the true short residuals become visible without scaling depth."
+        },
+        {
+          "fraction": 0.3776595744680851,
+          "phrase": "A third component measures that leftover spread.",
+          "action": "Show the third normal axis and its numerically verified eigenvalue as the leftover mean square."
+        },
+        {
+          "fraction": 0.6382978723404256,
+          "phrase": "If two eigenvalues tie, several choices of axes can be equally good.",
+          "action": "Explain the tied-eigenvalue caveat as a distinct schematic comparison, not a claim about this unequal dataset."
+        }
+      ]
+    },
+    {
+      "id": "high_dimensions",
+      "narration": "For a hundred measurements, each object has a hundred coordinates. This picture can show only three. The ruler becomes a hundred-entry unit vector, but dot products and weighted averaging still use exactly the same rules.",
+      "visual": "Link tracked dot to feature entries; label scene explicitly as three-coordinate view rather than full geometry.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [
+        "high_dimension"
+      ],
+      "requires": [
+        "covariance",
+        "unit_direction"
+      ],
+      "dimension": "high-d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.007948778940691405,
+          "phrase": "For a hundred measurements, each object has a hundred coordinates.",
+          "action": "Preserve the gold object while revealing its hundred-coordinate row."
+        },
+        {
+          "fraction": 0.299337932128132,
+          "phrase": "This picture can show only three.",
+          "action": "Identify the three visible coordinates separately from the ninety-seven hidden coordinates."
+        },
+        {
+          "fraction": 0.4643593403108151,
+          "phrase": "The ruler becomes a hundred-entry unit vector, but dot products and weighted averaging still use exactly the same rules.",
+          "action": "Reveal the hundred-entry unit-vector dot product and the unchanged weighted-average covariance rule."
+        }
+      ]
+    },
+    {
+      "id": "hidden_features",
+      "narration": "Use a new candidate direction with one half in each of its first four entries. Change a hidden coordinate. The visible point stays put, yet its full dot product changes. A three-dimensional picture cannot certify the answer: the calculation must include every feature.",
+      "visual": "Animate hidden feature value while visible dot stays fixed; recompute complete dot product accumulator.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [
+        "view_limit"
+      ],
+      "requires": [
+        "high_dimension",
+        "coordinate"
+      ],
+      "dimension": "high-d",
+      "pause_after": 1.2,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.008723081733376077,
+          "phrase": "Use a new candidate direction with one half in each of its first four entries.",
+          "action": "Reveal the new four-half candidate, then each of its four weighted feature contributions and their sum."
+        },
+        {
+          "fraction": 0.2556923649287786,
+          "phrase": "Change a hidden coordinate.",
+          "action": "Change only the hidden fourth feature from zero to four and update its contribution and full dot product."
+        },
+        {
+          "fraction": 0.36849083561898655,
+          "phrase": "The visible point stays put, yet its full dot product changes.",
+          "action": "Keep the visible gold point fixed while comparing the exact dot-product change of two."
+        },
+        {
+          "fraction": 0.6187847053189426,
+          "phrase": "A three-dimensional picture cannot certify the answer: the calculation must include every feature.",
+          "action": "Expand the full hundred-coordinate dot product and highlight both visible and hidden feature groups."
+        }
+      ]
+    },
+    {
+      "id": "scaling",
+      "narration": "There is another choice hiding in the measurements: their units. Stretch one feature and the preferred direction changes. Decide whether raw units or standardized features express the differences you want to preserve.",
+      "visual": "Return to same planar cloud and stretch y feature; recompute leading covariance eigenvector continuously.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [
+        "scaling"
+      ],
+      "requires": [
+        "principal_component"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "There is another choice",
+          "action": "Return to same planar cloud and stretch y feature; recompute leading covariance eigenvector continuously."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "narration": "PCA optimizes a linear, squared-distance goal. A direction with large variance need not reveal a cause or a meaningful category. A curved pattern may also need a different representation.",
+      "visual": "Superimpose a clearly labeled new curved example and its best straight-line reconstruction with residuals.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler"
+      ],
+      "teaches": [
+        "limits"
+      ],
+      "requires": [
+        "equivalence",
+        "principal_component"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.0,
+          "phrase": "PCA optimizes a linear,",
+          "action": "Superimpose a clearly labeled new curved example and its best straight-line reconstruction with residuals."
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "narration": "The chain is now complete. Least squared error means most retained variance. A maximum has no sideways covariance component. So its direction is an eigenvector, and its score tells us to choose the largest eigenvalue.",
+      "visual": "Return the same planar cloud and fixed total; set up a nearby direction. Turn to the optimum while actual retained variance increases and discarded square decreases. Test a neighboring direction then return to the maximum, visibly removing the sideways covariance component. Compare the other planar eigenaxis and return to the larger actual eigenvalue with minimum error.",
+      "objects": [
+        "cloud",
+        "tracked_point",
+        "ruler",
+        "covariance_arrow"
+      ],
+      "teaches": [],
+      "requires": [
+        "principal_component",
+        "sideways_derivative",
+        "eigenvalue"
+      ],
+      "dimension": "2d",
+      "pause_after": 0.7,
+      "delivery": "Conversational, precise, unhurried.",
+      "cues": [
+        {
+          "fraction": 0.006351,
+          "phrase": "The chain is now complete.",
+          "action": "Return the same planar cloud and fixed total; set up a nearby direction."
+        },
+        {
+          "fraction": 0.132152,
+          "phrase": "Least squared error means most retained variance.",
+          "action": "Turn to the optimum while actual retained variance increases and discarded square decreases."
+        },
+        {
+          "fraction": 0.365944,
+          "phrase": "A maximum has no sideways covariance component.",
+          "action": "Test a neighboring direction then return to the maximum, visibly removing the sideways covariance component."
+        },
+        {
+          "fraction": 0.586449,
+          "phrase": "So its direction is an eigenvector, and its score tells us to choose the largest eigenvalue.",
+          "action": "Compare the other planar eigenaxis and return to the larger actual eigenvalue with minimum error."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "C is defined with 1/n. Replacing this by 1/(n-1) rescales eigenvalues, not eigenvectors.",
+    "Tiny-turn calculation keeps first-order terms; this is not a guarantee for an arbitrary finite turn.",
+    "Synthetic finite data demonstrate geometry; no claim about meaningful latent causes.",
+    "Neural stock preview narration requires listening review."
+  ],
+  "scene": {
+    "file": "examples/pca/scene.py",
+    "class": "PCAFilm"
+  },
+  "visual_policy": {
+    "persistent_objects": [
+      "cloud",
+      "tracked_point",
+      "ruler",
+      "projection_feet",
+      "covariance_arrow"
+    ],
+    "dimension_justification": "3D needed for an orthogonally constrained second axis and point-to-plane residuals. High-dimensional data shown through feature entries with explicitly partial 3-coordinate view."
+  },
+  "status": "visual_teaching_revision_provisional_timing_audio_stale",
+  "visual_iteration_only": true,
+  "audio_status": "Deferred by user; revised script and authored intervals do not use old audio as synchronized narration.",
+  "comparison_study": "Priority 1 only: simultaneous aligned-candidate evidence. Narration, beat durations and cue timestamps unchanged. Visual-only separate study; no audio.",
+  "unit_length_study": "Priority 2 only. Existing measured phrase boundaries reused; narration/beat durations unchanged. Separate silent visual study."
+}

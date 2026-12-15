@@ -1,0 +1,186 @@
+{
+  "accepted": [
+    {
+      "topic": "replication-direction",
+      "candidate": "scene",
+      "sha256": "7a76e325e2d4be6fa1990080c5944b91e38747817ca4236ecd55ee1773d76c5c",
+      "duration": 63.5,
+      "skillVersion": "v3",
+      "reviewer": "/root",
+      "status": "accepted after independent live review",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "parentCorrectiveCycles": 0,
+      "method": "Prior full narrative review retained where native equivalence and source inspection establish unchanged content. Current immutable hash verified, independent current-source native playback and seeks reviewed, current ten-image author receipt inspected.",
+      "playbackSampleTimes": [
+        23.195,
+        32.746,
+        51.194,
+        61.295
+      ],
+      "independentSeekTimes": [
+        63.499,
+        23,
+        51
+      ],
+      "pauseObservedTime": 44.827,
+      "productionCaptureTimes": [
+        8,
+        9.8,
+        21,
+        24,
+        34.4,
+        43,
+        45,
+        52.2,
+        63.499
+      ],
+      "reasoning": "Starts with antiparallel templates, supplies RNA 3-prime end, visibly adds DNA there, then repeats on opposite template. During opening the leading end advances toward fork while first upper fragment grows away. Newly exposed upper region is bracketed, a new RNA start appears there, then second fragment extends away while leading continues. Leading/lagging names follow this demonstrated constraint. Fixed primer starts, retained strands and moving active ends keep causal continuity.",
+      "style": "Persistent fork and growing backbones own frame. No detached chart, fixed title/footer or recap cards. Semantic colors distinguish parent, RNA, DNA and active ends. Local primer/3-prime labels travel with referents; useful completed geometry remains throughout. Topic-specific schematic transfers approved reference's operation-to-consequence method without arbitrary grid. Holds are explicitly marked for inspection.",
+      "readability": "Observed polarity labels, primer names, moving 3-prime labels, direction arrows, new-template bracket and final names clear neighboring strokes and player controls. Both canonical captures and tall fitted stage retain geometry/labels together. Direction annotations temporarily hidden during leading-end sweep and restored after settling.",
+      "technical": "Native original subject checks rerun current source. Additional7621samples,186450 tick ownership/spacing checks,595399 non-tick state comparisons. Verifier coverage inspected: no tick before active end, no missing crossed lattice site, same non-tick positions/opacity/polyline geometry within1e-6. Current browser pause,seeks and native growth sampled; canonical/tall repair captures fit. Automatic endpoint stop observed.",
+      "scope": "Generic polarity/fragmentation explanation, not full enzyme machinery or primer removal/ligation. Teaching timing, tick spacing and schematic fork offset do not encode physical rates or enzyme coordination.",
+      "evidence": [
+        "../production-captures/replication-direction/scene-7a76e325e2d4/capture-manifest.json",
+        "replication-full-v3-r1-end.png"
+      ],
+      "limits": "Sampled native playback screenshots and seeks, not continuous every-frame perceptual review. Browser fullscreen API unverified. Generic polarity and fragmentation lesson; enzyme machinery, primer removal and ligation outside scope.",
+      "priorFullReview": "replication-full-v3-r0-review.json",
+      "authorRepairCycles": 1,
+      "repair": "Author flagged tick-density variation in own native-image review. Repair uses fixed20px lattice with ticks revealed when activeend passes; backbone positions, geometry, opacity and duration preserved by inspected7621sample equivalence verifier.",
+      "authorRenderReceipt": "../topics/replication-direction/candidates/scene-7a76e325e2d4-author-inspection.json",
+      "authorInspection": "All ten current native images viewed by author; source frozen; no new material issue. Author-found tick density repair confirmed. Parent earlier schematic interpretation retained in history."
+    },
+    {
+      "topic": "multiplicity-count",
+      "candidate": "scene",
+      "sha256": "b732ab0074633943ccc2717afcdc254eccfa24f17149db6afcb3ced09e4f198e",
+      "duration": 86.2,
+      "skillVersion": "v3",
+      "reviewer": "/root",
+      "status": "accepted after independent live review",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "parentCorrectiveCycles": 0,
+      "authorRepairCycles": 1,
+      "priorFullReview": "multiplicity-full-v3-r0-revise.json",
+      "method": "Exact immutable hash checked. Read complete source diff and repaired verifier arithmetic coverage/report. Earlier full narrative review reused where source is unchanged before probability buildup; current native images cover unchanged context. Independent tab4 repaired playback and seeks; separate tab6 assisted current author capture.",
+      "independentSeekTimes": [
+        86.2,
+        72.8,
+        73.05,
+        72.4,
+        78,
+        73.45,
+        73.8,
+        74.25,
+        74.6
+      ],
+      "playbackSamples": [
+        {
+          "time": 72.65,
+          "modality": "AX playback state"
+        },
+        {
+          "time": 75.921,
+          "modality": "AX and native screenshot"
+        },
+        {
+          "time": 86.2,
+          "modality": "automatic endpoint stop and native screenshot"
+        },
+        {
+          "time": 0.19,
+          "modality": "AX restart state"
+        }
+      ],
+      "pauseObservedTime": 8.071,
+      "canonicalRepairImagesViewed": [
+        75.2,
+        75.45,
+        76.8,
+        77.05
+      ],
+      "reasoning": "Explicit independent fair choices yield16 assignments, visibly classified into1,4,6,4,1; retained geometry earns multiplicity. Same six two-left diagrams each contribute1/16. During contribution, counted weight equals previous subtotal plus1/16; incoming term disappears as numerator updates. Completed class probability is named only at6/16 after all six. Final class probabilities sum to1. No physical equilibration or second-law claim.",
+      "style": "Persistent compartment diagrams and stable identity colors carry argument. Tallies and brackets name actual class membership; highlighted rows ground additions. Repair preserves local fixed denominator and numerator anchors while changing current contribution. Whole16-assignment construction remains visible through probability derivation and endpoint. No heading/inset-chart/footer template or recap reset.",
+      "readability": "Current canonical contribution/update pairs keep counted-weight label, fractions, counts and highlighted rows clear. Tall live stage and endpoint preserve same coherent layout. Earlier compact identity and control-clearance findings remain supported by unchanged source and current captures.",
+      "technical": "2602 native samples and12 arithmetic probes inspected. Actual compiled numerator, incoming term, denominator, member highlight and complete-probability label checked separately from intended-string assertions. New source retains enumeration code exactly; diff confined to probability naming/order and added2s result hold. Native playback, backward/forward seeks, explicit pause, automatic end stop and restart observed. Canonical1280x720 and tall1530x1039 PNG dimensions verified.",
+      "evidence": [
+        "multiplicity-full-v3-r1-completed-probability.png",
+        "../production-captures/multiplicity-count/scene-b732ab007463/capture-manifest.json"
+      ],
+      "limits": "Sampled native playback screenshots and seeks, not uninterrupted every-frame perceptual coverage. Browser fullscreen API unverified. Author inspected three addition/update pairs; parent also inspected second and third pairs plus fifth addition in live playback. All six arithmetic pairs checked by inspected native verifier.",
+      "authorRenderReceipt": "../topics/multiplicity-count/candidates/scene-b732ab007463-author-inspection.json",
+      "authorInspection": "Read all15-image current receipt; source unchanged, no material issue; supplied first/fourth/sixth addition-update pairs and completed probability inspected. Prior rejected receipt preserved."
+    },
+    {
+      "topic": "attention-mixture",
+      "candidate": "scene",
+      "sha256": "d87dc41e4ad5bef341b6531e6092cdad4257e5a7780475d4d77324ff6586459c",
+      "duration": 75,
+      "skillVersion": "v3",
+      "reviewer": "/root",
+      "status": "accepted after independent live review",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "parentCorrectiveCycles": 0,
+      "method": "Read complete frozen source, native verifier implementation/report and full-plan. Matched native player immutable link and candidate hash. Assisted21-image author capture in separate tab6; independent tab4 live review and seeks. Reopened approved-components baseline image for direct still comparison.",
+      "playbackSampleTimes": [
+        0.885,
+        18.01,
+        35.956,
+        62.035,
+        69.971,
+        64.744,
+        6.195,
+        11.799
+      ],
+      "pauseObservedTimes": [
+        74.492,
+        17.122
+      ],
+      "independentSeekTimes": [
+        74.999,
+        0.7,
+        64.5,
+        38.5,
+        6,
+        8.5,
+        20.3
+      ],
+      "additionalCanonicalImagesViewed": [
+        7,
+        33.5,
+        44.5,
+        56.5
+      ],
+      "reasoning": "Concrete2D query/key example establishes query norm times signed projection for first dot product and perpendicular zero projections for other keys. Same sqrt2 scale applies to all raw scores. Positive exponent lengths concatenate to an actual common total, then each ratio yields normalized weight. Original values persist while weighted copies shrink and assemble head-to-tail; white output joins actual sum endpoints. Fixed-norm query turn updates dot products, exponentials, common total, weights and value mixture together. No cosine-only or learned-importance claim. Scope is a single illustrative attention mixture, not full Transformer architecture.",
+      "style": "Geometry and actual calculation own shared world. Reference component-construction method transfers through persistent identity colors, copied/scaled vectors, local coefficients and an output earned by geometric addition. Score columns record actual operations and compact coherently with their query geometry; they are not chapter cards or a fixed title/chart/footer template. Shared exponential total and lower value construction remain as evidence. Separate named query/key and value spaces are required by topic; original-value labels occasionally distant but referents remain distinct by position and identity.",
+      "readability": "Observed projection measure/factors, perpendicular markers, score arrows, sum bars, normalization ratios, reframe and weighted assembly remain legible. Current closest20.3 raw-score/division sample has no overlap; full-opacity later division frame also clear. Canonical and settled tall stages fit labels and player controls together. During intentional fades intermediate text is dim; held states are readable. Moving weighted coefficients retain separate local positions with no competing leader route.",
+      "technical": "2791 native samples inspect dot products, shared normalization, positive weights/sum, actual bar lengths/incidence, fixed value geometry, weighted-vector directions/lengths, chain endpoints and output endpoint. Query rotation interpolation tolerances are explicit: norm3e-5, exponent3e-5, weight2e-5. Parent closed-form model independently matches native anchors63/66/69/75 within1e-6, including output geometry; this numeric evidence remains separate from visual review. Play, explicit pause, backward/forward seek and settled endpoint observed.21 PNG dimensions and source hash verified.",
+      "evidence": [
+        "attention-full-v3-r0-end.png",
+        "attention-full-d87d-oracle-comparison.json",
+        "attention-full-independent-oracle.json",
+        "../production-captures/attention-mixture/scene-d87dc41e4ad5/capture-manifest.json"
+      ],
+      "limits": "Sampled native playback screenshots and seeks, not uninterrupted every-frame perceptual coverage. Browser fullscreen API unverified. Final capture74.999 is within settled hold before native duration74.99999999999966. Values shown to2 decimals; normalization checked on native unrounded values.",
+      "authorRenderReceipt": "../topics/attention-mixture/candidates/scene-d87dc41e4ad5-author-inspection.json",
+      "authorInspection": "Read current21-image receipt, hashes/AX times and unchanged source confirmed, no new material defect. Target coefficients during scaling are construction annotations; settled equality checked separately. No parent verdict received before author receipt."
+    }
+  ],
+  "skillVersion": "v3",
+  "reviewer": "/root"
+}

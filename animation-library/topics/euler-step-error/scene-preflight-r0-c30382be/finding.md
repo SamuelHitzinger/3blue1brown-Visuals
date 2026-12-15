@@ -1,0 +1,3 @@
+# Author preflight finding
+
+The first full-source native sweep independently detected the coarse second-step slope annotation at(625,289) intersecting the original exact curve during34–37seconds. Failed source SHA256c30382becf646c8adb3f426fea8954f43fa203d65e991e0e02ba21cca38e97f6 and its report/verifier are preserved here. No parent cue or rendered image preceded this detection. Repair relocates the slope label to(575,230); mathematical construction and timeline remain unchanged. Fresh native checks and subsequent current-source imagery are required. This is a preflight defect, not an independent rendered review cycle.

@@ -1,0 +1,77 @@
+{
+  "topic": "bfs-frontier",
+  "candidate": "scene",
+  "sourceSha256": "aa8f99c09f744c5a9226ba76fbc828787299c2ac83b9eac64c8a221cdf95e8ac",
+  "duration": 78,
+  "skillVersion": "v7",
+  "reviewer": "/root",
+  "status": "independent full review complete; author current-image receipt pending",
+  "verdicts": {
+    "reasoning": "ready",
+    "visualReadability": "ready",
+    "referenceStyle": "ready",
+    "technicalDelivery": "ready"
+  },
+  "captureManifest": "../production-captures/bfs-frontier/scene-aa8f99c09f74/captures.json",
+  "imagesViewed": 35,
+  "canonicalTimes": [
+    0,
+    0.267,
+    3,
+    8,
+    12,
+    14,
+    20,
+    22.5,
+    25,
+    27,
+    32,
+    35,
+    37,
+    38,
+    39,
+    40,
+    44,
+    46,
+    47.5,
+    49,
+    50.5,
+    52,
+    54,
+    56.5,
+    58,
+    60.75,
+    63,
+    65,
+    67,
+    68,
+    74,
+    78
+  ],
+  "tallTimes": [
+    35,
+    44,
+    78
+  ],
+  "reasoningEvidence": [
+    "Independent pre-author six-vertex/seven-edge oracle matches fixed graph and distances S0,a1,b1,c2,t2,d3. All source and complete native verifier read; finite scanned endpoints and parent links agree with original graph.",
+    "At3 two unequal drawn edges each count1;8 teaches gray unseen, blue seen and violet frontier. At12 local parent(a)=S names backward saved link.",
+    "At14 all S neighbors checked;20 same a,b are every1-edge endpoint and t remains unreached, earning lower bound2. At39/40 all1-edge vertices expanded;44 d remains unseen, earning lower bound3. Matching routes subsequently reached. This is an exhaustion argument, not merely two selected paths compared.",
+    "At27 c first parenta,32 duplicate offered,35 rejected without change;37 rejection removed before b-t offer.47.5 d parentc;50.5 duplicate t-d rejected without replacement.",
+    "52 introduces saved-parent recovery;54 and56.5 trace actual t-b-S links;58 settled S-b-t2edges.60.75/63/65/67 trace original alternative edge by edge;68/74/78 retain four-edge alternative and two-edge result. Counts1-4 appear after successive completed traversals and final path expression identifies total. No weighted-cost, unique-path or asymptotic-complexity claim."
+  ],
+  "visualEvidence": [
+    "Same large graph owns whole stage; fixed vertices, meaningful edge traversals, status rings, frontier bracket and preserved parents earn inference. No card/inset/footer explanation template.",
+    "Local parent formulas and orange rejection cue have distinct roles; outgoing annotation completely removed before new offer. Bracket crosses edges but color, grouping and endpoints distinguish role. Close label pair at39 remains readable.",
+    "Initial common1 edge labels and later cumulative alternative counts are read in their traversal context; completed path expression clarifies four total edges. No incorrect numerical equality observed.",
+    "All35 actual JPEGs personally viewed;32canonical3tall. Node glyphs clear rings, strokes stop at node outlines, labels clear navigation and transport. Tall fit preserves proportions and label/graph associations.",
+    "Endpoint holds retain actual competing routes and same parent structure, not a replacement recap slide."
+  ],
+  "technicalEvidence": [
+    "Every35capture image hash/dimensions/actualJPEG and AX immutable source/seek time checked; source hash verified against archived candidate.",
+    "Native report2414states includes30Hz samples and event boundaries. Verifier checks independently enumerated exact-k walk sets, complete adjacency scans before bounds, stable nodes/edges/parents, finite route endpoints, compiled path grammar and counts, glyph/stroke clearance. Read code before treating report as evidence.",
+    "Live backwardseek52/play observed52.205 then61.857 then natural78/Play. Backwardseek20/play/manualpause20.459/Play verified. These are sampled states, not uninterrupted perceptual coverage."
+  ],
+  "issues": [],
+  "limits": "Sparse ordered actual native stills plus sampled playback states and source/native-state inspection. No uninterrupted full-film perceptual coverage or browser fullscreen claim. Complete original-author current-image receipt not yet read; acceptance pending."
+}

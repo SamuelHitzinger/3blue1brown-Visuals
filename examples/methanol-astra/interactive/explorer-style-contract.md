@@ -1,0 +1,13 @@
+# Molecular explorer contract
+
+- Delivery: silent native animlib live scene, standalone 3D, orbit enabled, one-second static hold. Original 120-second film sources are protected.
+- Reference inspected: ani1 approved-components.png and approved-derivative.png; rejected-chart-template.png. Transfer spacious object-led composition, stable colors and referent-bound labels; no grid, dashboard or recap strip.
+- Explicit scope: methanol first; native molecule, atom-label and representation controls; pause/explore/return supplied by host. No reaction simulation, physical clock, arbitrary molecular motion or extra pathway.
+- Canvas: responsive live canvas above the host's reserved bottom control panel (no top control overlay). Check canonical 1280×720 and host viewports 640×800 and 1530×1039 with their reduced canvas heights. Formula and model qualification anchor to the canvas upper-left corner using native viewportOffset, with 24 px ink inset and measured glyph extents. Molecule owns the central frame.
+- Identity: carbon retains film BLUE (#58C4DD), oxygen RED (#FC6255), hydrogen WHITE. Native palette tokens; black field and grey bonds. Label billboards stay on the viewer-facing atom surfaces during orbit.
+- Geometry: reuse methanol coordinates and vector helper patterns from generated/s01.js. Carbon's four neighbors are tetrahedral; CO2 is linear; water coordinates derive from a 104.5° included angle. O2 and CO2 show two distinct surface-to-surface bond rods. Space-filling uses explicitly schematic radii, with no claim of quantitative van der Waals scale.
+- Visible inference: orbit reveals the methanol carbon's four directions and the bent versus linear structures. Static exploration is inspection of models, not frozen reaction dynamics.
+- Controls: stable ids molecule, labels, representation; defaults methanol, true, ball-and-stick. No size slider is necessary. Host supplies quiet native inputs through setControl and controlsRoot:false.
+- Motion/readability: only initial time-zero camera setup; no authored rotation blocks orbit. Unlimited reading hold. Inspect default, turned, alternative molecules, labels off, and space-filling through the real player.
+- Reject: hidden structural participants caused by wrong coordinates; single rods for double bonds; disconnected bonds; atom labels fixed in world orientation; controls covering annotations; empirical-radius claims; technical checks substituted for rendered-image inspection.
+- Evidence: compile all 16 input states and independently measure atom counts, bond order, tetrahedral angles, water angle and CO2 collinearity. Author image receipt follows source-bound captures provided by the orchestrator; independent host review remains separate.

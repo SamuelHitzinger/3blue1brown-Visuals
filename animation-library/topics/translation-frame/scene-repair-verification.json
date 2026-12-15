@@ -1,0 +1,703 @@
+{
+  "sourceSha256": "781a07f3239a4620e638461dce91130906403821bccb3d56c5327e99d4ca16cc",
+  "previousSourceSha256": "05b39aee676a0e44fecd88b3b86ac2f9c49930b6ef2828cfe4bd2ff5d0c54935",
+  "duration": 70,
+  "comparedStates": 8401,
+  "scope": "Only six anticodon polarity-label positions changed;3′ labels move15px inward,5′ labels15px inward, all40px upward. Source is exactly two helper-line substitutions.",
+  "checks": {
+    "allOtherNativePropertiesEquivalent": true,
+    "allBiologicalGeometryAndTimingUnchanged": true,
+    "ownEndpointNearest": true,
+    "allPolarityGlyphGapsAbove30px": true
+  },
+  "metrics": {
+    "minOccupiedPolarityGap": 33.15155399999999,
+    "minOwnVsCompetingEndpointAdvantage": 35.45841605265706,
+    "maxOwnEndpointDistance": 21.18962010041711
+  },
+  "associationReasoning": "Each polarity label is above and slightly outside its own anticodon-arm endpoint. The two labels now flank one90px arm, rather than occupying the narrow space between neighboring triplets. The own-arm endpoint is visibly nearest; occupied labels of neighboring groups stay over30px apart. This is an explicit grouping criterion beyond zero intersection. Actual rendered clarity still needs current-source images.",
+  "witnesses": [
+    {
+      "time": 12.6,
+      "labels": [
+        {
+          "id": "anticodon-3-gly",
+          "position": [
+            -52,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            -58.58825,
+            -77.8945,
+            -45.739804,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-gly",
+          "position": [
+            52,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            45.56375,
+            -77.8945,
+            58.260196,
+            -62.10702
+          ]
+        }
+      ]
+    },
+    {
+      "time": 19.5,
+      "labels": [
+        {
+          "id": "anticodon-3-gly",
+          "position": [
+            -52,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            -58.58825,
+            -77.8945,
+            -45.739804,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-gly",
+          "position": [
+            52,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            45.56375,
+            -77.8945,
+            58.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-3-lys",
+          "position": [
+            223,
+            -5,
+            0
+          ],
+          "glyphBounds": [
+            216.41175,
+            -12.8945,
+            229.260196,
+            2.8929799999999988
+          ]
+        },
+        {
+          "id": "anticodon-5-lys",
+          "position": [
+            327,
+            -5,
+            0
+          ],
+          "glyphBounds": [
+            320.56375,
+            -12.8945,
+            333.260196,
+            2.8929799999999988
+          ]
+        }
+      ]
+    },
+    {
+      "time": 21.6,
+      "labels": [
+        {
+          "id": "anticodon-3-gly",
+          "position": [
+            -52,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            -58.58825,
+            -77.8945,
+            -45.739804,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-gly",
+          "position": [
+            52,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            45.56375,
+            -77.8945,
+            58.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-3-lys",
+          "position": [
+            98,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            91.41175,
+            -77.8945,
+            104.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-lys",
+          "position": [
+            202,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            195.56375,
+            -77.8945,
+            208.260196,
+            -62.10702
+          ]
+        }
+      ]
+    },
+    {
+      "time": 25.5,
+      "labels": [
+        {
+          "id": "anticodon-3-gly",
+          "position": [
+            -52,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            -58.58825,
+            -77.8945,
+            -45.739804,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-gly",
+          "position": [
+            52,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            45.56375,
+            -77.8945,
+            58.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-3-lys",
+          "position": [
+            98,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            91.41175,
+            -77.8945,
+            104.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-lys",
+          "position": [
+            202,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            195.56375,
+            -77.8945,
+            208.260196,
+            -62.10702
+          ]
+        }
+      ]
+    },
+    {
+      "time": 27,
+      "labels": [
+        {
+          "id": "anticodon-3-gly",
+          "position": [
+            -52,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            -58.58825,
+            -77.8945,
+            -45.739804,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-gly",
+          "position": [
+            52,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            45.56375,
+            -77.8945,
+            58.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-3-lys",
+          "position": [
+            98,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            91.41175,
+            -77.8945,
+            104.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-lys",
+          "position": [
+            202,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            195.56375,
+            -77.8945,
+            208.260196,
+            -62.10702
+          ]
+        }
+      ]
+    },
+    {
+      "time": 34,
+      "labels": [
+        {
+          "id": "anticodon-3-gly",
+          "position": [
+            -127,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            -133.58825,
+            -77.8945,
+            -120.739804,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-gly",
+          "position": [
+            -23,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            -29.43625,
+            -77.8945,
+            -16.739804,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-3-lys",
+          "position": [
+            23,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            16.411749999999998,
+            -77.8945,
+            29.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-lys",
+          "position": [
+            127,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            120.56375,
+            -77.8945,
+            133.260196,
+            -62.10702
+          ]
+        }
+      ]
+    },
+    {
+      "time": 45.5,
+      "labels": [
+        {
+          "id": "anticodon-3-lys",
+          "position": [
+            48,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            41.41175,
+            -77.8945,
+            54.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-lys",
+          "position": [
+            152,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            145.56375,
+            -77.8945,
+            158.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-3-ser",
+          "position": [
+            288,
+            -5,
+            0
+          ],
+          "glyphBounds": [
+            281.41175,
+            -12.8945,
+            294.260196,
+            2.8929799999999988
+          ]
+        },
+        {
+          "id": "anticodon-5-ser",
+          "position": [
+            392,
+            -5,
+            0
+          ],
+          "glyphBounds": [
+            385.56375,
+            -12.8945,
+            398.260196,
+            2.8929799999999988
+          ]
+        }
+      ]
+    },
+    {
+      "time": 47.6,
+      "labels": [
+        {
+          "id": "anticodon-3-lys",
+          "position": [
+            48,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            41.41175,
+            -77.8945,
+            54.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-lys",
+          "position": [
+            152,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            145.56375,
+            -77.8945,
+            158.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-3-ser",
+          "position": [
+            198,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            191.41175,
+            -77.8945,
+            204.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-ser",
+          "position": [
+            302,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            295.56375,
+            -77.8945,
+            308.260196,
+            -62.10702
+          ]
+        }
+      ]
+    },
+    {
+      "time": 51.5,
+      "labels": [
+        {
+          "id": "anticodon-3-lys",
+          "position": [
+            48,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            41.41175,
+            -77.8945,
+            54.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-lys",
+          "position": [
+            152,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            145.56375,
+            -77.8945,
+            158.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-3-ser",
+          "position": [
+            198,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            191.41175,
+            -77.8945,
+            204.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-ser",
+          "position": [
+            302,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            295.56375,
+            -77.8945,
+            308.260196,
+            -62.10702
+          ]
+        }
+      ]
+    },
+    {
+      "time": 53,
+      "labels": [
+        {
+          "id": "anticodon-3-lys",
+          "position": [
+            48,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            41.41175,
+            -77.8945,
+            54.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-lys",
+          "position": [
+            152,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            145.56375,
+            -77.8945,
+            158.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-3-ser",
+          "position": [
+            198,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            191.41175,
+            -77.8945,
+            204.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-ser",
+          "position": [
+            302,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            295.56375,
+            -77.8945,
+            308.260196,
+            -62.10702
+          ]
+        }
+      ]
+    },
+    {
+      "time": 60,
+      "labels": [
+        {
+          "id": "anticodon-3-lys",
+          "position": [
+            -27,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            -33.58825,
+            -77.8945,
+            -20.739804,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-lys",
+          "position": [
+            77,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            70.56375,
+            -77.8945,
+            83.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-3-ser",
+          "position": [
+            123,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            116.41175,
+            -77.8945,
+            129.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-ser",
+          "position": [
+            227,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            220.56375,
+            -77.8945,
+            233.260196,
+            -62.10702
+          ]
+        }
+      ]
+    },
+    {
+      "time": 70,
+      "labels": [
+        {
+          "id": "anticodon-3-ser",
+          "position": [
+            48,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            41.41175,
+            -77.8945,
+            54.260196,
+            -62.10702
+          ]
+        },
+        {
+          "id": "anticodon-5-ser",
+          "position": [
+            152,
+            -70,
+            0
+          ],
+          "glyphBounds": [
+            145.56375,
+            -77.8945,
+            158.260196,
+            -62.10702
+          ]
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "trigger": "author actual-image discovery in full05b39aee25-image receipt",
+    "parentConfirmation": "after author cue",
+    "correctiveCycle": 1
+  },
+  "visualStatus": "repaired source visually uninspected; new actual-browser captures required"
+}

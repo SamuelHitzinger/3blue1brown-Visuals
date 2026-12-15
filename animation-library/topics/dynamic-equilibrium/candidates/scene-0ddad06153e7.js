@@ -1,0 +1,71 @@
+export default scene({mode:'2d',end:'hold',background:'#080D18'},s=>{
+ const C={ink:'#F0F2F8',A:'#47D7C8',B:'#FFAC66',quiet:'#677B96'},xy=(x,y)=>[x-640,360-y];
+ s.play(s.camera.to2D({height:720,target:[0,0,0]}),{duration:0});
+ let time=0;const play=(a,d,ease='smooth')=>{s.play(a,{duration:d,ease});time+=d;},until=t=>{s.wait(t-time);time=t;};
+ const tex=(id,t,x,y,z=25,c=C.ink)=>s.latex(id,{tex:t,position:xy(x,y),fontSize:z,fill:c,stroke:'none',opacity:0});
+ const line=(id,a,b,c=C.ink,w=2)=>s.line(id,{points:[xy(...a),xy(...b)],stroke:c,strokeWidth:w,opacity:0});
+ const positions=Array.from({length:12},(_,i)=>[160+(i<8?i*70:(i-8)*140),i<8?237:412]);
+ const model=tex('model',String.raw`A\rightleftharpoons B\quad\text{closed, well-mixed first-order model}`,640,85,27);
+ const tallyName=tex('tally-name',String.raw`12\text{ particles; schematic tally positions}`,386,133,22);
+ let cue=tex('snapshot-initial',String.raw`\text{Initial tally frozen for inspection}`,380,171,23);
+ const particle=positions.map(([x,y],i)=>s.circle('particle-'+i,{position:xy(x,y),radius:13,fill:i<10?C.A:C.B,stroke:C.ink,strokeWidth:1.2,opacity:0}));
+ const count=s.latex('current-count',{tex:String.raw`\text{Current tally: }\animnum{a}A+\animnum{b}B=12`,numbers:{a:10,b:2},numberFormat:{digits:2,decimals:0},position:xy(365,571),fontSize:27,fill:C.ink,stroke:'none',opacity:0});
+ play([model,tallyName,cue,count,...particle].map(e=>e.fadeIn()),.8);until(5);
+ const kA=tex('forward-k',String.raw`A\to B:\quad k_A=0.5\,\mathrm{s}^{-1}`,974,247,28,C.A),kB=tex('reverse-k',String.raw`B\to A:\quad k_B=1\,\mathrm{s}^{-1}`,974,422,28,C.B);
+ let scope=tex('initial-scope',String.raw`\text{For this tally: }10A,\ 2B`,986,152,24),rateName=tex('conditional-name',String.raw`\text{conditional mean rates}`,986,190,23);
+ const contributions=[],owners=[];
+ for(let i=0;i<12;i++){
+  const [x,y]=positions[i],isA=i<10,L=isA?40:80,above=i===8||i===9,sy=y+(above?-39:39),color=isA?C.A:C.B;
+  contributions.push({e:line('contribution-'+i,[x-L/2,sy],[x+L/2,sy],color,7),x,sy,L});
+  owners.push(line('owner-initial-'+i,[x,y+(above?-15:15)],[x,sy+(above?4:-4)],color,1.2));
+ }
+ play([kA,kB,scope,rateName,...owners,...contributions.map(o=>o.e)].map(e=>e.fadeIn()),.6);until(10);
+ play(owners.map(e=>e.fadeOut()),.2);
+ const pack=(balanced,d)=>play(contributions.map((o,i)=>{const isA=i<(balanced?8:10),j=isA?i:i-(balanced?8:10),L=isA?40:80;return o.e.moveTo([140+j*L+L/2-o.x,(isA?322:497)-o.sy].map((v,k)=>k===1?-v:v));}),d);
+ pack(false,2.8);
+ const initialA=tex('initial-forward-total',String.raw`10\times0.5=5\,\mathrm{s}^{-1}`,946,322,30,C.A),initialB=tex('initial-reverse-total',String.raw`2\times1=2\,\mathrm{s}^{-1}`,946,497,30,C.B);
+ const drift=tex('initial-drift',String.raw`\text{mean drift: }5-2=3\quad A\to B`,939,551,23);
+ play([initialA.fadeIn(),initialB.fadeIn(),drift.fadeIn()],.5);until(20);
+ const ghostA=line('initial-length-A',[140,342],[540,342],C.A,2),ghostB=line('initial-length-B',[140,517],[300,517],C.B,2);
+ const ghostALabel=tex('initial-length-A-label',String.raw`\text{initial }5`,604,350,20,C.quiet),ghostBLabel=tex('initial-length-B-label',String.raw`\text{initial }2`,365,532,20,C.quiet);
+ play([initialA.fadeOut(),initialB.fadeOut(),drift.fadeOut(),ghostA.animate({opacity:.4}),ghostB.animate({opacity:.4}),ghostALabel.fadeIn(),ghostBLabel.fadeIn()],.4);
+ play(contributions.map(o=>o.e.moveTo([0,0])),2.6);
+ play(contributions.map(o=>o.e.fadeOut()),.4);
+ s.remove(cue);s.remove(scope);s.remove(rateName);
+ cue=tex('approach-events-cue',String.raw`\text{Two illustrative conversions}`,380,171,23);
+ const eventNote=tex('event-note',String.raw`\text{Event timing is illustrative, not a rate measurement}`,869,610,20);
+ play([cue.fadeIn(),eventNote.fadeIn()],.3);until(24);
+ const event=(i,color,a,b)=>{play([particle[i].animate({fill:color}),count.countTo({a,b})],0);play(particle[i].animate({scale:1.45}),.12);play(particle[i].animate({scale:1}),.18);};
+ event(8,C.B,9,3);until(27);event(9,C.B,8,4);until(29);
+ s.remove(cue);cue=tex('balanced-snapshot-cue',String.raw`\text{New tally frozen for construction}`,380,171,23);
+ scope=tex('balanced-current-scope',String.raw`\text{For this tally: }8A,\ 4B`,986,152,24);rateName=tex('balanced-conditional-name',String.raw`\text{conditional mean rates}`,986,190,23);
+ const balancedOwners=[];
+ for(let i=0;i<12;i++){
+  const [x,y]=positions[i],L=i<8?40:80,color=i<8?C.A:C.B,o=contributions[i];
+  play([o.e.morphTo({kind:'line',points:[xy(x-L/2,y+39),xy(x+L/2,y+39)]}),o.e.animate({position:[0,0],stroke:color})],0);
+  o.x=x;o.sy=y+39;o.L=L;
+  balancedOwners.push(line('owner-balanced-'+i,[x,y+15],[x,y+35],color,1.2));
+ }
+ play([cue,scope,rateName,...balancedOwners,...contributions.map(o=>o.e)].map(e=>e.fadeIn()),.5);until(32.5);
+ play(balancedOwners.map(e=>e.fadeOut()),.2);pack(true,3);
+ const balancedA=tex('balanced-forward-total',String.raw`8\times0.5=4\,\mathrm{s}^{-1}`,946,322,30,C.A),balancedB=tex('balanced-reverse-total',String.raw`4\times1=4\,\mathrm{s}^{-1}`,946,497,30,C.B);
+ const railA=line('common-start',[140,306],[140,513],C.quiet,1.3),railB=line('common-end',[460,306],[460,513],C.quiet,1.3),joins=[];
+ for(let j=1;j<8;j++)joins.push(line('join-A-'+j,[140+40*j,317],[140+40*j,327],C.ink,1));
+ for(let j=1;j<4;j++)joins.push(line('join-B-'+j,[140+80*j,492],[140+80*j,502],C.ink,1));
+ play([balancedA,balancedB,railA,railB,...joins].map(e=>e.fadeIn()),.3);until(42);
+ for(const e of [ghostA,ghostB,ghostALabel,ghostBLabel,scope,rateName])s.remove(e);
+ scope=tex('stationary-scope',String.raw`\text{At stationary balance}`,986,152,25);
+ const expectedName=tex('expected-name',String.raw`\text{expected rates are equal}`,986,190,23);
+ const stationarity=tex('stationary-equation',String.raw`0.5\,\mathbb{E}[N_A]=\mathbb{E}[N_B]`,935,550,24),conservation=tex('expected-conservation',String.raw`\mathbb{E}[N_A]+\mathbb{E}[N_B]=12`,935,583,24);
+ play([scope.fadeIn(),expectedName.fadeIn(),stationarity.fadeIn(),conservation.fadeIn()],.5);until(48);
+ s.remove(scope);scope=tex('expected-counts',String.raw`\mathbb{E}[N_A]=8,\quad\mathbb{E}[N_B]=4`,966,152,26);
+ s.remove(expectedName);const referenceName=tex('reference-rate-name',String.raw`\text{Reference expected rates}`,986,190,23);
+ play([scope.fadeIn(),referenceName.fadeIn()],.4);until(53);
+ // Accepted proof repair: obsolete comparison guides end before later event pulses.
+ s.remove(railA);s.remove(railB);s.remove(cue);
+ cue=tex('fluctuation-cue',String.raw`\text{Illustrative conversions; counts fluctuate}`,380,171,22);
+ play(cue.fadeIn(),.3);until(54);
+ event(0,C.B,7,5);until(57.1);event(9,C.A,8,4);until(59.4);event(10,C.A,9,3);until(62);event(4,C.B,8,4);until(64.7);event(5,C.B,7,5);until(67);
+ s.remove(cue);cue=tex('final-inspection-cue',String.raw`\text{Current tally frozen for inspection}`,380,171,23);
+ play(cue.fadeIn(),.3);until(72);
+});

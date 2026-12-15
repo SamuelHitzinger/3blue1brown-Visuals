@@ -1,0 +1,27 @@
+{
+  "topic": "selection-frequency",
+  "candidate": "scene",
+  "sourceSha256": "821781d11cca4b9531f64dbb8bd7f34381b260a9a3b7f38c52f7679823f1899d",
+  "duration": 82,
+  "skillVersion": "v6",
+  "reviewer": "/root",
+  "status": "accepted complete lesson",
+  "verdicts": {
+    "reasoning": "ready",
+    "visualReadability": "ready",
+    "referenceStyle": "ready",
+    "technicalDelivery": "ready"
+  },
+  "review": "selection-full-v6-r0-review.json",
+  "authorReceipt": "../topics/selection-frequency/candidates/scene-821781d11cca-author-inspection.json",
+  "authorNarrative": "../topics/selection-frequency/candidates/scene-821781d11cca-author-inspection.md",
+  "receiptChecks": {
+    "completeNarrativeRead": true,
+    "imagesVerified": 31,
+    "sourceMatches": true,
+    "actualImageFormatDimensionsAndAXTimes": true
+  },
+  "publishedFullCorrections": 0,
+  "additionalBrowserEvidence": "After saved review, observed endpoint82 in Play state then backward seek57 in Play state.",
+  "limits": "Ordered stills, source/native checks and sampled playback; no uninterrupted perceptual playback or fullscreen API claim. Silent native live lesson, no encoded media."
+}

@@ -1,0 +1,42 @@
+{
+  "version": "v4",
+  "status": "released for batch5 prospective generation",
+  "afterCompletedLessons": 12,
+  "acceptedSeconds": 864.7,
+  "batchCompletedLessons": 3,
+  "batchAcceptedSeconds": 224.7,
+  "evidence": [
+    "../../reviews/batch-04-full-gates.json",
+    "../../reviews/batch-04-proof-gates.json",
+    "../../reviews/batch-04-checkpoint-preparation.json",
+    "../../reviews/batch-04-parent-integrity.json",
+    "../../batches/batch-04-production-observations.md"
+  ],
+  "changes": [
+    {
+      "id": "combined-display-semantics",
+      "prediction": "Authors read whole relations at operation boundaries and holds, distinguish subtotal from complete quantity, and avoid counting an incoming contribution twice.",
+      "regressionRisk": "Preserve target-operation labels during explicit interpolation; do not require every construction tween to be a settled equation."
+    },
+    {
+      "id": "whole-connector-route",
+      "prediction": "Authors inspect competing referents along connector routes, beyond endpoint incidence and glyph clearance.",
+      "regressionRisk": "No blanket ban on leaders or fixed offsets."
+    },
+    {
+      "id": "depicted-meaning-of-marks",
+      "prediction": "Repeated marks follow represented meaning rather than arbitrary code segmentation.",
+      "regressionRisk": "Do not impose uniform spacing when real variation is intended."
+    }
+  ],
+  "baseline": "Three v3 production failures were inspected before edits. Discovery attribution and severity disagreements remain in original records. This is an observational production baseline, not a randomized no-guidance comparison.",
+  "preserved": "Downloaded originals verified unchanged. Prior versions, rejected candidates, receipts and accepted native sources retained. No MP4s.",
+  "validation": {
+    "syntax": "Both working skill directories pass quick_validate.py.",
+    "localLinks": "Relative markdown links in working skill directories resolve.",
+    "collectionIntegrity": "Parent rehashed all12 accepted scene sources and confirmed3 batch4 gates,864.7s and0 collection MP4s.",
+    "recognitionExercise": "Fresh fork-none reader viewed all4 native captures and3 baseline images, independently read v4 ANI/ORCH. Recognized ambiguous routed leader, unmotivated unit-density change, false combined probability. Permitted target-labeled interpolation with final geometry and motion still requiring review. Parent read complete findings and re-viewed4 captures; no skill revision needed. See ../../batches/v4-regression-response.json. This is one recognition sample, not a controlled repeated generation trial.",
+    "newSubjectForwardTest": "Release batch5 determinant-area, convolution-overlap, dynamic-equilibrium under exact hashes in hashes.json. All three still require proof and full independent native gates."
+  },
+  "claimLimit": "No controlled generation improvement, lower defect rate, every-frame visual quality or causal skill effect established."
+}

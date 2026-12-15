@@ -1,0 +1,166 @@
+{
+  "goal": "An expanding cross-disciplinary collection of original, live animlib explanations; evaluate and improve copied skills after every three lessons.",
+  "delivery": "Live fullscreen canvas with seeker, silent; no MP4 generation",
+  "batchSize": 3,
+  "batches": [
+    {
+      "batch": 1,
+      "skillVersion": "v0",
+      "topics": [
+        "basis-images",
+        "neuron-gradient",
+        "membrane-diffusion"
+      ],
+      "checkpoint": "Independent live review of all three; parent edits copied skills from evidence before next dispatch",
+      "status": "three complete lessons accepted; v1 skill checkpoint complete"
+    },
+    {
+      "batch": 2,
+      "status": "three complete lessons accepted; v2 skill checkpoint complete",
+      "topics": [
+        "sn2-inversion",
+        "wave-superposition",
+        "bayes-evidence"
+      ],
+      "skillVersion": "v1"
+    },
+    {
+      "batch": 3,
+      "status": "three complete lessons accepted; v3 skill checkpoint complete",
+      "topics": [
+        {
+          "discipline": "Computer science",
+          "concept": "Merge sort as ordered subsequence invariants"
+        },
+        {
+          "discipline": "Biochemistry",
+          "concept": "Competitive inhibition through enzyme occupancy"
+        },
+        {
+          "discipline": "Multivariable calculus",
+          "concept": "Directional derivative as gradient projection"
+        }
+      ],
+      "skillVersion": "v2"
+    },
+    {
+      "batch": 4,
+      "status": "three complete lessons accepted; v4 skill checkpoint complete",
+      "topics": [
+        {
+          "discipline": "Deep learning",
+          "concept": "Attention as normalized compatibility and weighted value mixing"
+        },
+        {
+          "discipline": "Thermodynamics",
+          "concept": "Entropy and multiplicity from particle arrangements"
+        },
+        {
+          "discipline": "Genetics",
+          "concept": "Replication fork antiparallel strands and discontinuous synthesis"
+        }
+      ],
+      "skillVersion": "v3"
+    },
+    {
+      "batch": 5,
+      "status": "three complete lessons accepted; v5 copied-skill checkpoint complete",
+      "plan": "batches/batch-05-plan.md",
+      "topics": [
+        {
+          "discipline": "Linear algebra",
+          "concept": "Determinant as signed area change"
+        },
+        {
+          "discipline": "Signal processing",
+          "concept": "Convolution from moving overlap"
+        },
+        {
+          "discipline": "Chemistry",
+          "concept": "Dynamic equilibrium through balanced mean conversion"
+        }
+      ],
+      "skillVersion": "v4"
+    },
+    {
+      "batch": 6,
+      "status": "three complete lessons accepted220s; v6 checkpoint complete",
+      "plan": "batches/batch-06-plan.md",
+      "topics": [
+        {
+          "discipline": "Mechanics",
+          "concept": "Angular momentum and radius-dependent rotation"
+        },
+        {
+          "discipline": "Statistics",
+          "concept": "Aggregation reversal through unequal mixture weights"
+        },
+        {
+          "discipline": "Molecular biology",
+          "concept": "Codon frame, peptide transfer and translocation"
+        }
+      ],
+      "skillVersion": "v5"
+    },
+    {
+      "batch": 7,
+      "status": "three complete lessons accepted230.2s; v7 checkpoint complete",
+      "plan": "batches/batch-07-plan.md",
+      "topics": [
+        {
+          "discipline": "Numerical analysis",
+          "concept": "Euler steps, recalculated slopes and fixed-interval error"
+        },
+        {
+          "discipline": "Electromagnetism",
+          "concept": "Motional emf from a swept flux strip"
+        },
+        {
+          "discipline": "Evolutionary dynamics",
+          "concept": "Inherited reproductive weights and allele-frequency change"
+        }
+      ],
+      "skillVersion": "v6"
+    },
+    {
+      "batch": 8,
+      "status": "Two full lessons accepted (ReLU 75s, buffer 78s); BFS repair final gate pending; checkpoint ineligible",
+      "plan": "batches/batch-08-plan.md",
+      "topics": [
+        {
+          "discipline": "Algorithms",
+          "concept": "BFS layers and fewest-edge paths"
+        },
+        {
+          "discipline": "Deep learning",
+          "concept": "Rectified contribution bends a decision boundary"
+        },
+        {
+          "discipline": "Acid-base chemistry",
+          "concept": "Proton transfer and finite buffer reserve"
+        }
+      ],
+      "skillVersion": "v7"
+    },
+    {
+      "batch": 9,
+      "status": "held until batch8 three full acceptances and next copied-skill checkpoint",
+      "plan": "batches/batch-09-plan.md",
+      "topics": [
+        {
+          "discipline": "Linear algebra",
+          "concept": "Least-squares residual and perpendicular minimum"
+        },
+        {
+          "discipline": "Signal processing",
+          "concept": "Aliasing from identical sampled observations"
+        },
+        {
+          "discipline": "Organic chemistry",
+          "concept": "Concerted E2 elimination and antiperiplanar geometry"
+        }
+      ]
+    }
+  ],
+  "continuation": "Do not mark entire open-ended collection complete after a batch. Save checkpoint evidence and continue subsequent batches using revised skills."
+}

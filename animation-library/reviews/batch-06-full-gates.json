@@ -1,0 +1,192 @@
+{
+  "skillVersion": "v5",
+  "reviewer": "/root",
+  "accepted": [
+    {
+      "topic": "aggregation-reversal",
+      "candidate": "scene",
+      "sha256": "3db45226a014c5fa39923fb1c8ea12f1698c1621b42c2aac87e1fc3ea59b381c",
+      "duration": 76,
+      "skillVersion": "v5",
+      "reviewer": "/root",
+      "status": "accepted complete lesson after independent native review",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "canonicalImagesViewed": [
+        5,
+        14,
+        28,
+        35,
+        42.7,
+        45,
+        48.7,
+        54,
+        56.45,
+        58,
+        61.45,
+        64
+      ],
+      "livePlaybackSamples": [
+        10.184,
+        18.615,
+        39.52,
+        48.81
+      ],
+      "explicitPauseTime": 58.159,
+      "seekTimes": [
+        10,
+        39.3,
+        32.05,
+        76
+      ],
+      "tallEndpointObserved": 76,
+      "reasoning": "Actual equal-sized units encode declared synthetic counts. Ten-unit subgroups expose9/10 versus8/10 and4/10 versus3/10. Local comparisons persist while same120 observations concatenate into60 per group and filled/outline outcomes separate into counting lanes. Numerator spans cover actual29 and43 successes; denominator spans cover all60. Persistent condition colors and explicit10/60 versus50/60 easier weights expose unequal mixtures. Complete ratios use summed counts and denominators. No unweighted average or unsupported causal effect asserted.",
+      "style": "Population construction owns frame. Stable unit identities carry local rate into mixture and aggregate; annotation follows occupied row/spans. Full construction survives final naming. Semantic condition color and outcome fill remain stable; no chapter recoloring, card replacement or generic decorative graph. Final causal-limit sentence bounds interpretation; it does not substitute for operation. This is a subject-required row/count construction, not an arbitrary Euler-axis imitation.",
+      "readability": "Canonical subgroup brackets each span ten actualunits, complete denominators clear. Combination/sorting separates lanes so units stay trackable without overlaps. Population sums, weights and complete ratios replace in disjoint intervals; live aggregate fractions stay fixed.56.45/61.45 transition samples show no old/new overlap. Near32.05 label/unit clearance and tall76 controls fit. Proof underbrace issue removed via clean sums. No material defect found.",
+      "technical": "Read complete frozen source, complete verify-scene.mjs and current bound report.4561 native60Hz states check actual unit ID/fill/dimension preservation, pairwise separation, compiled text and glyph bounds, final numerator/denominator geometry, ten-unit batch counts, rational arithmetic, proof membership and deterministic evaluated state. Source-bound22 JPEG capture set independently verified SHA,dimensions,actualAXtime. Observed liveplay, explicitpause, backward and forwardseek and exactendpoint.",
+      "repairProvenance": {
+        "fullPublishedCorrectiveCycles": 0,
+        "fullAuthorReportedMaterialFindings": 0,
+        "productionCue": "Full plan intentionally used clean complete sums following parent nonblocking proof underbrace note. Not unaided first-pass discovery."
+      },
+      "evidence": [
+        "../production-captures/aggregation-reversal/scene-3db45226a014/capture-manifest.json",
+        "aggregation-independent-oracle.json"
+      ],
+      "limits": "Sampled stills and live playback states support observed passages, not everyframe perceptual coverage. Native all-state checks are60Hz samples, not continuous mathematical proof. Fullscreen API unverified. No causal skill-improvement claim.",
+      "authorRenderReceipt": "../topics/aggregation-reversal/candidates/scene-3db45226a014-author-inspection.json",
+      "authorInspection": "Read complete22-image narrative receipt after saving independent review. All current source-bound images actually viewed and hashes/encoding/dimensions checked. Author found no material sampled defect, source unchanged. Playback and tall-interior limits explicitly separate."
+    },
+    {
+      "topic": "angular-momentum-radius",
+      "candidate": "scene",
+      "sha256": "0d098899912e049fb94bff20cf19b2b5a81a83db431778a46ff809d39504cc37",
+      "duration": 74,
+      "skillVersion": "v5",
+      "reviewer": "/root",
+      "status": "accepted complete lesson after independent native review",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "canonicalImagesViewed": [
+        3,
+        30.02,
+        50,
+        58
+      ],
+      "livePlaybackSamples": [
+        29.934,
+        35.989
+      ],
+      "explicitPauseTime": 35.989,
+      "seekTimes": [
+        30.2,
+        31,
+        29.7
+      ],
+      "tallNearEndpoint": 73.999,
+      "reasoning": "Two equal masses preserve opposite identity and fixed axis. Actual radius/tangential momentum boundaries define product area, so contraction halves radius and doubles tangential momentum; fixed mass connects this to tangential speed. Actual paths record initial and final one-physical-second arcs. A labeled rotated reference preserves initial radius and arclength, while final arc is twice as long on half radius. Its midpoint splits two equal lengths, and delta-theta=s/r then earns4x angle and omega inverse-square. Physical clock and freeze cue distinguish motion from reading/copy alignment. Inward-work qualification avoids energy conservation claim.",
+      "independentContentCheck": "Analytic model in angular-full-independent-oracle.json independently derives totalL1.76, contraction phase1.56, finalphase2.44, initial/final arc lengths.44/.88 and copy rotation2.64rad. Source/verifier agree. Polyline rendering approximations remain explicitly bounded.",
+      "style": "Continuous mass/vector world and attached product area transfer approved component construction. Same world then supports recorded arc comparison; reference rotation has explanatory purpose and physical time stays frozen. Local r,p_t,s0,2s0 labels retain referents and colors, with algebra confirming shown factors. Right-hand statements develop from same objects, without scene cards or decorative camera movement.",
+      "readability": "Clock moved left to x180. Local s0 now sits alone above its white reference arc, no competing clock grouping. Current canonical setup, post-contraction hold, arc comparison, formula and tall near-endpoint remain clear. Current images confirm physical-time-frozen cue.",
+      "technical": "Complete frozen source and verifier read.8881 native120Hz samples of30Hz authored interpolation include actual path outlines, vector endpoints, product area, phase/clock, arc radius/arclength, copy angle, glyph/stroke clearance and internal layers. Max area relative error.000216, arc radius error.112px, arc length relative error.000547, copy-angle error.000541rad. Source-bound25 actual JPGs checked hash,dimensions,encoding,AXtime. Live play/pause/backward-forward seek verified.",
+      "repairProvenance": {
+        "publishedFullCorrectiveCycles": 1,
+        "discovery": "Author identified clock/s0 association in original25-image receipt; parent confirmed after cue. Initial parent pass missed it.",
+        "change": "Only clock x432 to180. Parent directly verified exact single-literal source difference; read8881-state full equivalence implementation and report.",
+        "authorCurrentReceipt": "complete15 current images actually inspected"
+      },
+      "evidence": [
+        "../production-captures/angular-momentum-radius/scene-0d098899912e/capture-manifest.json",
+        "angular-full-v5-r0-review.json",
+        "angular-full-v5-r0-revise.json",
+        "angular-full-independent-oracle.json"
+      ],
+      "limits": "Fresh repair-state images plus inherited unchanged-content review, not every-frame perceptual coverage. Source equivalence checked directly; complete native report read, not rerun by parent. No claim of causal skill improvement.",
+      "priorReview": "angular-full-v5-r0-review.json",
+      "reviewerCorrection": {
+        "suspectedDefect": "Initially reported freeze cue absent at30.02/30.2/31 while reviewing grouped images.",
+        "resolution": "Single-image original-detail reinspection clearly shows cue at canonicalx329\u2013535,y599. Earlier tool screenshots30.2/31 also show it. Parent false positive retracted before any production change.",
+        "productionChangeRequired": false
+      },
+      "authorRenderReceipt": "../topics/angular-momentum-radius/scene-author-inspection.json",
+      "authorInspection": "Read complete15-image current-source narrative after saving independent review. Author correctly saw cue in30.02, fixed clock association and no additional material sampled defect. Parent false-positive absence report retracted after original-detail image reinspection. All scientific content unchanged beyond one clock coordinate."
+    },
+    {
+      "topic": "translation-frame",
+      "candidate": "scene",
+      "sha256": "781a07f3239a4620e638461dce91130906403821bccb3d56c5327e99d4ca16cc",
+      "duration": 70,
+      "skillVersion": "v5",
+      "reviewer": "/root",
+      "status": "accepted complete lesson after independent native review",
+      "verdicts": {
+        "reasoning": "ready",
+        "visual_readability": "ready",
+        "reference_style": "ready",
+        "technical_delivery": "ready"
+      },
+      "canonicalImagesViewed": [
+        12.6,
+        19.5,
+        21.6,
+        25.5,
+        34,
+        45.5,
+        51.5,
+        60
+      ],
+      "tallImagesViewed": [
+        25.5,
+        51.5,
+        70
+      ],
+      "livePlaybackSamples": [
+        19.197,
+        30.368
+      ],
+      "explicitPauseTime": 30.368,
+      "seekTimes": [
+        19,
+        25.5,
+        51.5,
+        70
+      ],
+      "reasoning": "Intact oriented transcript, three-base reading frame and persistent peptide/tRNA identities. GGU/CCA, AAA/UUU and UCU/AGA pair antiparallel in correct columns. Existing chain switches from P donor to A incoming aminoacyl tRNA, adding residue at C while retaining N. Both150px translocations move paired mRNA/tRNAs relative to ribosome;100px whole-world reframe is distinct. Final five-residue chain in P on Ser and GCC in empty A. Teaching timing and schematic geometry explicitly qualified. No atomistic or initiation/termination claim.",
+      "style": "Molecular mechanism owns continuous scene; actual matched triplets, visible attachments and preserved peptide beads earn explanation. Semantic colors stay with tRNA identity. Whole-world reframe preserves relative geometry. Repaired polarity labels follow their own arm endpoints and remain legible in both cycles, keeping explanation local without panels or recap cards. Compared with approved reference component/derivative images and rejected chart template.",
+      "technical": "Parent directly verified source differs only by two helper-coordinate substitutions affecting six polarity-label positions. Read complete repair verifier and8401-state native deep-equivalence report, plus only full-verifier change30Hz to120Hz and current8403-state report: biological geometry,timing,identity,text all preserved; base pairing/frame/attachment errors at floating-point precision, no collisions.25 current JPEGs verified hash,encoding,dimensions,AXtime,source. Fresh live play/pause and seeking observed. Parent did not rerun production verifier.",
+      "finding": {
+        "id": "TF-POLARITY-GROUPING",
+        "severity": "material readability/association",
+        "observation": "Neighboring5-prime and3-prime glyphs read as combined5prime3prime between adjacent paired tRNAs, in both cycles, despite nonoverlapping glyph boxes. Parent sees this at25.5/34/51.5/60 and tall transfer interiors.",
+        "provenance": "Author explicitly identified material issue independently during25-image inspection before parent verdict. Parent earlier noticed crowding but had not classified material defect; subsequent confirmation is after author cue.",
+        "scope": "Repair polarity-label grouping only; retain correct bases, orientations, timing and molecular trajectories. Fresh affected-state review needed.",
+        "status": "resolved in viewed current-source states",
+        "resolution": "Each polarity label now sits above and slightly outside its own anticodon-arm endpoint. Neighboring labels no longer read as combined5prime3prime; arm provides own-group association during incoming motion, transfer, translocation and isolated endpoint. No detached caption introduced."
+      },
+      "evidence": [
+        "../production-captures/translation-frame/scene-781a07f3239a/capture-manifest.json",
+        "translation-full-v5-r0-revise.json",
+        "translation-full-independent-oracle.json"
+      ],
+      "authorReceipt": "../topics/translation-frame/candidates/scene-781a07f3239a-author-inspection.json",
+      "limits": "Fresh repair images and limited live states, with inherited unchanged-content review; not every-frame perceptual coverage. Fullscreen not tested for this candidate. No causal skill effect claim.",
+      "priorReview": "translation-full-v5-r0-revise.json",
+      "repairProvenance": {
+        "fullPublishedCorrectiveCycles": 1,
+        "discovery": "Original author current-image inspection, parent confirmed after cue",
+        "scope": "Polarity-label positions only",
+        "metrics": "Minimum occupied polarity gap33.15px, own versus competing endpoint advantage35.46px; scene-specific corroboration, not universal threshold."
+      },
+      "authorInspection": "Read complete25-image current-source receipt after saving independent review. Author actually inspected all22 canonical and3tall images, found repaired own-arm polarity association clear, no additional material finding; source unchanged. Stills/playback limitations explicit."
+    }
+  ],
+  "acceptedSeconds": 220
+}

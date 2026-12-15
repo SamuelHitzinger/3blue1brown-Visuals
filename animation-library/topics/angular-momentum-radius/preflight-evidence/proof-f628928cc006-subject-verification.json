@@ -1,0 +1,1450 @@
+{
+  "source_sha256": "f628928cc006112c2ec4681f593d4e6f8cd25bdfe68cdd7204135128357ad45c",
+  "duration": 7.7999999999999865,
+  "status": "native glyph repair needed",
+  "engine": "unchanged animlib native compileSource/evaluateScene/morphOutline/layoutLatexGeometry",
+  "sampleCount": 937,
+  "metrics": {
+    "maxRelativeAreaError": 0.00004900965966658788,
+    "maxPerpendicularCosine": 0.00003036604737007407,
+    "maxPhaseErrorRadians": 2.6990298884754793e-10,
+    "maxRateError": 0.000011363424346377826,
+    "maxRadiusErrorPixels": 0.0027389566077147265,
+    "maxEndpointIncidencePixels": 0,
+    "maxOppositionError": 1.1368683772161603e-13
+  },
+  "criticalCompiledText": {
+    "radius-name": "r",
+    "momentum-name": "p_t",
+    "area-name": "r\\,p_t",
+    "initial-radius-name": "r_0",
+    "torque-condition": "\\tau_{\\rm ext}=0",
+    "equal-mass-condition": "m_A=m_B",
+    "one-mass-condition": "\\text{each mass:}",
+    "invariant": "r\\,p_t=\\text{constant}",
+    "tangent-description": "p_t:\\ \\text{tangential component}",
+    "angular-rate": "\\omega=\\animnum{w}\\ \\mathrm{rad/s}",
+    "time-mark-description": "\\text{bearing marks: every }1\\,\\mathrm{s}",
+    "frozen-cue": "\\text{physical time frozen}",
+    "physical-clock": "t=\\animnum{t}\\ \\mathrm{s}"
+  },
+  "internalGlyphLayers": "No formula morphs: unchanged syntax single native layer; numeric animnum slots checked at interior times.",
+  "closestGlyphStrokeApproaches": [
+    {
+      "label": "momentum-name",
+      "object": "initial-radius",
+      "clearancePixels": -0.7,
+      "time": 2.191666666666667
+    },
+    {
+      "label": "initial-radius-name",
+      "object": "product-opposite-r",
+      "clearancePixels": 3.6978368091444525,
+      "time": 5.2
+    },
+    {
+      "label": "initial-radius-name",
+      "object": "mass-B",
+      "clearancePixels": 7.629867960574488,
+      "time": 1.2916666666666667
+    },
+    {
+      "label": "initial-radius-name",
+      "object": "product-opposite-p",
+      "clearancePixels": 7.852724514205193,
+      "time": 5.133333333333334
+    },
+    {
+      "label": "initial-radius-name",
+      "object": "opposite-guides",
+      "clearancePixels": 8.881539257349404,
+      "time": 1.7166666666666666
+    },
+    {
+      "label": "initial-radius-name",
+      "object": "initial-radius",
+      "clearancePixels": 9.180616889694381,
+      "time": 0.2
+    },
+    {
+      "label": "momentum-name",
+      "object": "tangent-momentum",
+      "clearancePixels": 14.849747156169457,
+      "time": 3.7083333333333335
+    },
+    {
+      "label": "radius-name",
+      "object": "radius-vector",
+      "clearancePixels": 18.955258416156024,
+      "time": 3.975
+    },
+    {
+      "label": "radius-name",
+      "object": "opposite-guides",
+      "clearancePixels": 19.455592503532966,
+      "time": 3.966666666666667
+    },
+    {
+      "label": "frozen-cue",
+      "object": "opposite-guides",
+      "clearancePixels": 27.103947352856835,
+      "time": 5.2
+    },
+    {
+      "label": "frozen-cue",
+      "object": "initial-radius",
+      "clearancePixels": 27.391999999999985,
+      "time": 0.2
+    },
+    {
+      "label": "physical-clock",
+      "object": "bearing-4",
+      "clearancePixels": 31.235287787567696,
+      "time": 5.2
+    },
+    {
+      "label": "momentum-name",
+      "object": "right-angle",
+      "clearancePixels": 35.47152363384478,
+      "time": 0.19166666666666668
+    },
+    {
+      "label": "area-name",
+      "object": "product-opposite-r",
+      "clearancePixels": 36.099730860050876,
+      "time": 0.19166666666666668
+    },
+    {
+      "label": "area-name",
+      "object": "product-opposite-p",
+      "clearancePixels": 36.20647921789185,
+      "time": 4.858333333333333
+    },
+    {
+      "label": "momentum-name",
+      "object": "mass-A",
+      "clearancePixels": 38.32874456900267,
+      "time": 0.175
+    },
+    {
+      "label": "momentum-name",
+      "object": "radius-vector-head",
+      "clearancePixels": 38.52874456900267,
+      "time": 0.175
+    },
+    {
+      "label": "radius-name",
+      "object": "right-angle",
+      "clearancePixels": 39.71805385339095,
+      "time": 5.2
+    },
+    {
+      "label": "momentum-name",
+      "object": "bearing-0",
+      "clearancePixels": 39.916573169703,
+      "time": 1.2
+    },
+    {
+      "label": "momentum-name",
+      "object": "tangent-momentum-head",
+      "clearancePixels": 41.76691131644678,
+      "time": 0.175
+    },
+    {
+      "label": "radius-name",
+      "object": "mass-A",
+      "clearancePixels": 42.604643885346995,
+      "time": 5.2
+    },
+    {
+      "label": "radius-name",
+      "object": "radius-vector-head",
+      "clearancePixels": 42.80464388534699,
+      "time": 5.2
+    },
+    {
+      "label": "momentum-name",
+      "object": "trace-0",
+      "clearancePixels": 42.928744569002674,
+      "time": 1.2
+    },
+    {
+      "label": "area-name",
+      "object": "radius-vector",
+      "clearancePixels": 43.436346981442696,
+      "time": 0.175
+    },
+    {
+      "label": "physical-clock",
+      "object": "tangent-momentum-head",
+      "clearancePixels": 43.665851815767525,
+      "time": 3.9833333333333334
+    },
+    {
+      "label": "area-name",
+      "object": "opposite-guides",
+      "clearancePixels": 43.936346981442696,
+      "time": 0.18333333333333332
+    },
+    {
+      "label": "momentum-name",
+      "object": "opposite-guides",
+      "clearancePixels": 44.77096149451887,
+      "time": 1.425
+    },
+    {
+      "label": "momentum-name",
+      "object": "radius-vector",
+      "clearancePixels": 44.82874456900267,
+      "time": 0.175
+    },
+    {
+      "label": "area-name",
+      "object": "tangent-momentum",
+      "clearancePixels": 46.39465533319593,
+      "time": 5.141666666666667
+    },
+    {
+      "label": "radius-name",
+      "object": "fixed-axis",
+      "clearancePixels": 46.55788343774657,
+      "time": 5.2
+    }
+  ],
+  "collisions": [
+    {
+      "label": "momentum-name",
+      "object": "initial-radius",
+      "gap": 1.8485560649348145,
+      "time": 3.6666666666666665
+    }
+  ],
+  "labelPairs": [],
+  "equalPhysicalTimeMarks": [
+    {
+      "physicalTime": 0,
+      "theta": -0.2
+    },
+    {
+      "physicalTime": 1,
+      "theta": 0.051428571428571324
+    },
+    {
+      "physicalTime": 2,
+      "theta": 0.38666666666666655
+    },
+    {
+      "physicalTime": 3,
+      "theta": 0.8560000000000003
+    },
+    {
+      "physicalTime": 4,
+      "theta": 1.56
+    }
+  ],
+  "equalTimeAngularAdvances": [
+    0.25142857142857133,
+    0.3352380952380952,
+    0.46933333333333377,
+    0.7039999999999997
+  ],
+  "samples": [
+    {
+      "time": 1,
+      "physicalTime": 0,
+      "theta": -0.2,
+      "radiusMetres": 1.9999999999999998,
+      "momentum": 0.44,
+      "omega": 0.22,
+      "area": 21525,
+      "labels": [
+        {
+          "id": "radius-name",
+          "tex": "r",
+          "bounds": [
+            508.96941363567055,
+            397.4435371638898,
+            520.4214136356705,
+            410.12753716388977
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "momentum-name",
+          "tex": "p_t",
+          "bounds": [
+            649.835718815115,
+            341.7271360617643,
+            672.4683988151149,
+            359.5351360617643
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "area-name",
+          "tex": "r\\,p_t",
+          "bounds": [
+            503.25079286193454,
+            309.48947080224593,
+            538.7748528619345,
+            326.025470802246
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "initial-radius-name",
+          "tex": "r_0",
+          "bounds": [
+            186.8528,
+            323.7088,
+            205.77008,
+            338.290096
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "torque-condition",
+          "tex": "\\tau_{\\rm ext}=0",
+          "bounds": [
+            856.16155,
+            129.2311,
+            957.15645,
+            154.768187
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "equal-mass-condition",
+          "tex": "m_A=m_B",
+          "bounds": [
+            849.2119,
+            186.87505,
+            963.945484,
+            202.93195
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "one-mass-condition",
+          "tex": "\\text{each mass:}",
+          "bounds": [
+            850.2875,
+            260.1875,
+            962.4375,
+            277.8125
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "invariant",
+          "tex": "r\\,p_t=\\text{constant}",
+          "bounds": [
+            806.5786,
+            299.4605,
+            1006.3364,
+            324.5395
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "tangent-description",
+          "tex": "p_t:\\ \\text{tangential component}",
+          "bounds": [
+            802.6608,
+            365.65,
+            1063.1542,
+            386.35
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "angular-rate",
+          "tex": "\\omega=\\animnum{w}\\ \\mathrm{rad/s}",
+          "bounds": [
+            822.4328,
+            437.5,
+            1026.9872,
+            466.5
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "time-mark-description",
+          "tex": "\\text{bearing marks: every }1\\,\\mathrm{s}",
+          "bounds": [
+            793.904,
+            527.2,
+            1039.7359999999999,
+            548.8
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "frozen-cue",
+          "tex": "\\text{physical time frozen}",
+          "bounds": [
+            329.03999999999996,
+            588.092,
+            535.104,
+            609.908
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "physical-clock",
+          "tex": "t=\\animnum{t}\\ \\mathrm{s}",
+          "bounds": [
+            373.1859,
+            75.902,
+            490.3821,
+            94.478
+          ],
+          "oldNewMorphLayers": null
+        }
+      ]
+    },
+    {
+      "time": 1.2,
+      "physicalTime": 0,
+      "theta": -0.2,
+      "radiusMetres": 1.9999999999999998,
+      "momentum": 0.44,
+      "omega": 0.22,
+      "area": 21525,
+      "labels": [
+        {
+          "id": "radius-name",
+          "tex": "r",
+          "bounds": [
+            508.96941363567055,
+            397.4435371638898,
+            520.4214136356705,
+            410.12753716388977
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "momentum-name",
+          "tex": "p_t",
+          "bounds": [
+            649.835718815115,
+            341.7271360617643,
+            672.4683988151149,
+            359.5351360617643
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "area-name",
+          "tex": "r\\,p_t",
+          "bounds": [
+            503.25079286193454,
+            309.48947080224593,
+            538.7748528619345,
+            326.025470802246
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "initial-radius-name",
+          "tex": "r_0",
+          "bounds": [
+            186.8528,
+            323.7088,
+            205.77008,
+            338.290096
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "torque-condition",
+          "tex": "\\tau_{\\rm ext}=0",
+          "bounds": [
+            856.16155,
+            129.2311,
+            957.15645,
+            154.768187
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "equal-mass-condition",
+          "tex": "m_A=m_B",
+          "bounds": [
+            849.2119,
+            186.87505,
+            963.945484,
+            202.93195
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "one-mass-condition",
+          "tex": "\\text{each mass:}",
+          "bounds": [
+            850.2875,
+            260.1875,
+            962.4375,
+            277.8125
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "invariant",
+          "tex": "r\\,p_t=\\text{constant}",
+          "bounds": [
+            806.5786,
+            299.4605,
+            1006.3364,
+            324.5395
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "tangent-description",
+          "tex": "p_t:\\ \\text{tangential component}",
+          "bounds": [
+            802.6608,
+            365.65,
+            1063.1542,
+            386.35
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "angular-rate",
+          "tex": "\\omega=\\animnum{w}\\ \\mathrm{rad/s}",
+          "bounds": [
+            822.4328,
+            437.5,
+            1026.9872,
+            466.5
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "time-mark-description",
+          "tex": "\\text{bearing marks: every }1\\,\\mathrm{s}",
+          "bounds": [
+            793.904,
+            527.2,
+            1039.7359999999999,
+            548.8
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "physical-clock",
+          "tex": "t=\\animnum{t}\\ \\mathrm{s}",
+          "bounds": [
+            373.1859,
+            75.902,
+            490.3821,
+            94.478
+          ],
+          "oldNewMorphLayers": null
+        }
+      ]
+    },
+    {
+      "time": 2.5,
+      "physicalTime": 1.3,
+      "theta": 0.14149253731343264,
+      "radiusMetres": 1.6749999999999992,
+      "momentum": 0.5253731343283586,
+      "omega": 0.3136556025840949,
+      "area": 21525,
+      "labels": [
+        {
+          "id": "radius-name",
+          "tex": "r",
+          "bounds": [
+            503.34948668652464,
+            365.2624296987661,
+            514.8014866865246,
+            377.94642969876605
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "momentum-name",
+          "tex": "p_t",
+          "bounds": [
+            599.9416577411673,
+            255.31169037835355,
+            622.5743377411673,
+            273.11969037835354
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "area-name",
+          "tex": "r\\,p_t",
+          "bounds": [
+            468.5150677764272,
+            268.8118881465034,
+            504.03912777642716,
+            285.34788814650335
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "initial-radius-name",
+          "tex": "r_0",
+          "bounds": [
+            186.8528,
+            323.7088,
+            205.77008,
+            338.290096
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "torque-condition",
+          "tex": "\\tau_{\\rm ext}=0",
+          "bounds": [
+            856.16155,
+            129.2311,
+            957.15645,
+            154.768187
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "equal-mass-condition",
+          "tex": "m_A=m_B",
+          "bounds": [
+            849.2119,
+            186.87505,
+            963.945484,
+            202.93195
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "one-mass-condition",
+          "tex": "\\text{each mass:}",
+          "bounds": [
+            850.2875,
+            260.1875,
+            962.4375,
+            277.8125
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "invariant",
+          "tex": "r\\,p_t=\\text{constant}",
+          "bounds": [
+            806.5786,
+            299.4605,
+            1006.3364,
+            324.5395
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "tangent-description",
+          "tex": "p_t:\\ \\text{tangential component}",
+          "bounds": [
+            802.6608,
+            365.65,
+            1063.1542,
+            386.35
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "angular-rate",
+          "tex": "\\omega=\\animnum{w}\\ \\mathrm{rad/s}",
+          "bounds": [
+            822.4328,
+            437.5,
+            1026.9872,
+            466.5
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "time-mark-description",
+          "tex": "\\text{bearing marks: every }1\\,\\mathrm{s}",
+          "bounds": [
+            793.904,
+            527.2,
+            1039.7359999999999,
+            548.8
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "physical-clock",
+          "tex": "t=\\animnum{t}\\ \\mathrm{s}",
+          "bounds": [
+            373.1859,
+            75.902,
+            490.3821,
+            94.478
+          ],
+          "oldNewMorphLayers": null
+        }
+      ]
+    },
+    {
+      "time": 3.2,
+      "physicalTime": 2,
+      "theta": 0.38666666666666655,
+      "radiusMetres": 1.4999999999999984,
+      "momentum": 0.5866666666666674,
+      "omega": 0.3911111111111121,
+      "area": 21525,
+      "labels": [
+        {
+          "id": "radius-name",
+          "tex": "r",
+          "bounds": [
+            496.4094071404485,
+            346.5271506686878,
+            507.8614071404485,
+            359.21115066868776
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "momentum-name",
+          "tex": "p_t",
+          "bounds": [
+            552.7688734789916,
+            211.21708105348398,
+            575.4015534789916,
+            229.02508105348397
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "area-name",
+          "tex": "r\\,p_t",
+          "bounds": [
+            437.14556300528807,
+            250.62262315341215,
+            472.66962300528803,
+            267.1586231534121
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "initial-radius-name",
+          "tex": "r_0",
+          "bounds": [
+            186.8528,
+            323.7088,
+            205.77008,
+            338.290096
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "torque-condition",
+          "tex": "\\tau_{\\rm ext}=0",
+          "bounds": [
+            856.16155,
+            129.2311,
+            957.15645,
+            154.768187
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "equal-mass-condition",
+          "tex": "m_A=m_B",
+          "bounds": [
+            849.2119,
+            186.87505,
+            963.945484,
+            202.93195
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "one-mass-condition",
+          "tex": "\\text{each mass:}",
+          "bounds": [
+            850.2875,
+            260.1875,
+            962.4375,
+            277.8125
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "invariant",
+          "tex": "r\\,p_t=\\text{constant}",
+          "bounds": [
+            806.5786,
+            299.4605,
+            1006.3364,
+            324.5395
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "tangent-description",
+          "tex": "p_t:\\ \\text{tangential component}",
+          "bounds": [
+            802.6608,
+            365.65,
+            1063.1542,
+            386.35
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "angular-rate",
+          "tex": "\\omega=\\animnum{w}\\ \\mathrm{rad/s}",
+          "bounds": [
+            822.4328,
+            437.5,
+            1026.9872,
+            466.5
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "time-mark-description",
+          "tex": "\\text{bearing marks: every }1\\,\\mathrm{s}",
+          "bounds": [
+            793.904,
+            527.2,
+            1039.7359999999999,
+            548.8
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "physical-clock",
+          "tex": "t=\\animnum{t}\\ \\mathrm{s}",
+          "bounds": [
+            373.1859,
+            75.902,
+            490.3821,
+            94.478
+          ],
+          "oldNewMorphLayers": null
+        }
+      ]
+    },
+    {
+      "time": 4.2,
+      "physicalTime": 3,
+      "theta": 0.8560000000000003,
+      "radiusMetres": 1.249999999999997,
+      "momentum": 0.7040000000000016,
+      "omega": 0.5632000000000025,
+      "area": 21524.999999999996,
+      "labels": [
+        {
+          "id": "radius-name",
+          "tex": "r",
+          "bounds": [
+            478.16621352962227,
+            319.2847305780386,
+            489.61821352962227,
+            331.96873057803856
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "momentum-name",
+          "tex": "p_t",
+          "bounds": [
+            448.64686307666494,
+            170.1063721849263,
+            471.27954307666494,
+            187.9143721849263
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "area-name",
+          "tex": "r\\,p_t",
+          "bounds": [
+            370.8525023947695,
+            243.72479850199986,
+            406.37656239476945,
+            260.26079850199983
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "initial-radius-name",
+          "tex": "r_0",
+          "bounds": [
+            186.8528,
+            323.7088,
+            205.77008,
+            338.290096
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "torque-condition",
+          "tex": "\\tau_{\\rm ext}=0",
+          "bounds": [
+            856.16155,
+            129.2311,
+            957.15645,
+            154.768187
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "equal-mass-condition",
+          "tex": "m_A=m_B",
+          "bounds": [
+            849.2119,
+            186.87505,
+            963.945484,
+            202.93195
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "one-mass-condition",
+          "tex": "\\text{each mass:}",
+          "bounds": [
+            850.2875,
+            260.1875,
+            962.4375,
+            277.8125
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "invariant",
+          "tex": "r\\,p_t=\\text{constant}",
+          "bounds": [
+            806.5786,
+            299.4605,
+            1006.3364,
+            324.5395
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "tangent-description",
+          "tex": "p_t:\\ \\text{tangential component}",
+          "bounds": [
+            802.6608,
+            365.65,
+            1063.1542,
+            386.35
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "angular-rate",
+          "tex": "\\omega=\\animnum{w}\\ \\mathrm{rad/s}",
+          "bounds": [
+            822.4328,
+            437.5,
+            1026.9872,
+            466.5
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "time-mark-description",
+          "tex": "\\text{bearing marks: every }1\\,\\mathrm{s}",
+          "bounds": [
+            793.904,
+            527.2,
+            1039.7359999999999,
+            548.8
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "physical-clock",
+          "tex": "t=\\animnum{t}\\ \\mathrm{s}",
+          "bounds": [
+            373.1859,
+            75.902,
+            490.3821,
+            94.478
+          ],
+          "oldNewMorphLayers": null
+        }
+      ]
+    },
+    {
+      "time": 5.2,
+      "physicalTime": 4,
+      "theta": 1.56,
+      "radiusMetres": 1,
+      "momentum": 0.8799999999999999,
+      "omega": 0.88,
+      "area": 21525,
+      "labels": [
+        {
+          "id": "radius-name",
+          "tex": "r",
+          "bounds": [
+            443.82561088590523,
+            297.724074232904,
+            455.27761088590523,
+            310.40807423290397
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "momentum-name",
+          "tex": "p_t",
+          "bounds": [
+            303.5879971201905,
+            210.47024633795147,
+            326.2206771201905,
+            228.27824633795146
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "area-name",
+          "tex": "r\\,p_t",
+          "bounds": [
+            288.6796798252344,
+            299.38540847998524,
+            324.2037398252344,
+            315.9214084799853
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "initial-radius-name",
+          "tex": "r_0",
+          "bounds": [
+            186.8528,
+            323.7088,
+            205.77008,
+            338.290096
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "torque-condition",
+          "tex": "\\tau_{\\rm ext}=0",
+          "bounds": [
+            856.16155,
+            129.2311,
+            957.15645,
+            154.768187
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "equal-mass-condition",
+          "tex": "m_A=m_B",
+          "bounds": [
+            849.2119,
+            186.87505,
+            963.945484,
+            202.93195
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "one-mass-condition",
+          "tex": "\\text{each mass:}",
+          "bounds": [
+            850.2875,
+            260.1875,
+            962.4375,
+            277.8125
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "invariant",
+          "tex": "r\\,p_t=\\text{constant}",
+          "bounds": [
+            806.5786,
+            299.4605,
+            1006.3364,
+            324.5395
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "tangent-description",
+          "tex": "p_t:\\ \\text{tangential component}",
+          "bounds": [
+            802.6608,
+            365.65,
+            1063.1542,
+            386.35
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "angular-rate",
+          "tex": "\\omega=\\animnum{w}\\ \\mathrm{rad/s}",
+          "bounds": [
+            822.4328,
+            437.5,
+            1026.9872,
+            466.5
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "time-mark-description",
+          "tex": "\\text{bearing marks: every }1\\,\\mathrm{s}",
+          "bounds": [
+            793.904,
+            527.2,
+            1039.7359999999999,
+            548.8
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "frozen-cue",
+          "tex": "\\text{physical time frozen}",
+          "bounds": [
+            329.03999999999996,
+            588.092,
+            535.104,
+            609.908
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "physical-clock",
+          "tex": "t=\\animnum{t}\\ \\mathrm{s}",
+          "bounds": [
+            373.1859,
+            75.605,
+            490.3821,
+            94.478
+          ],
+          "oldNewMorphLayers": null
+        }
+      ]
+    },
+    {
+      "time": 6.5,
+      "physicalTime": 4,
+      "theta": 1.56,
+      "radiusMetres": 1,
+      "momentum": 0.8799999999999999,
+      "omega": 0.88,
+      "area": 21525,
+      "labels": [
+        {
+          "id": "radius-name",
+          "tex": "r",
+          "bounds": [
+            443.82561088590523,
+            297.724074232904,
+            455.27761088590523,
+            310.40807423290397
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "momentum-name",
+          "tex": "p_t",
+          "bounds": [
+            303.5879971201905,
+            210.47024633795147,
+            326.2206771201905,
+            228.27824633795146
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "area-name",
+          "tex": "r\\,p_t",
+          "bounds": [
+            288.6796798252344,
+            299.38540847998524,
+            324.2037398252344,
+            315.9214084799853
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "initial-radius-name",
+          "tex": "r_0",
+          "bounds": [
+            186.8528,
+            323.7088,
+            205.77008,
+            338.290096
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "torque-condition",
+          "tex": "\\tau_{\\rm ext}=0",
+          "bounds": [
+            856.16155,
+            129.2311,
+            957.15645,
+            154.768187
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "equal-mass-condition",
+          "tex": "m_A=m_B",
+          "bounds": [
+            849.2119,
+            186.87505,
+            963.945484,
+            202.93195
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "one-mass-condition",
+          "tex": "\\text{each mass:}",
+          "bounds": [
+            850.2875,
+            260.1875,
+            962.4375,
+            277.8125
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "invariant",
+          "tex": "r\\,p_t=\\text{constant}",
+          "bounds": [
+            806.5786,
+            299.4605,
+            1006.3364,
+            324.5395
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "tangent-description",
+          "tex": "p_t:\\ \\text{tangential component}",
+          "bounds": [
+            802.6608,
+            365.65,
+            1063.1542,
+            386.35
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "angular-rate",
+          "tex": "\\omega=\\animnum{w}\\ \\mathrm{rad/s}",
+          "bounds": [
+            822.4328,
+            437.5,
+            1026.9872,
+            466.5
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "time-mark-description",
+          "tex": "\\text{bearing marks: every }1\\,\\mathrm{s}",
+          "bounds": [
+            793.904,
+            527.2,
+            1039.7359999999999,
+            548.8
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "frozen-cue",
+          "tex": "\\text{physical time frozen}",
+          "bounds": [
+            329.03999999999996,
+            588.092,
+            535.104,
+            609.908
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "physical-clock",
+          "tex": "t=\\animnum{t}\\ \\mathrm{s}",
+          "bounds": [
+            373.1859,
+            75.605,
+            490.3821,
+            94.478
+          ],
+          "oldNewMorphLayers": null
+        }
+      ]
+    },
+    {
+      "time": 7.8,
+      "physicalTime": 4,
+      "theta": 1.56,
+      "radiusMetres": 1,
+      "momentum": 0.8799999999999999,
+      "omega": 0.88,
+      "area": 21525,
+      "labels": [
+        {
+          "id": "radius-name",
+          "tex": "r",
+          "bounds": [
+            443.82561088590523,
+            297.724074232904,
+            455.27761088590523,
+            310.40807423290397
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "momentum-name",
+          "tex": "p_t",
+          "bounds": [
+            303.5879971201905,
+            210.47024633795147,
+            326.2206771201905,
+            228.27824633795146
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "area-name",
+          "tex": "r\\,p_t",
+          "bounds": [
+            288.6796798252344,
+            299.38540847998524,
+            324.2037398252344,
+            315.9214084799853
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "initial-radius-name",
+          "tex": "r_0",
+          "bounds": [
+            186.8528,
+            323.7088,
+            205.77008,
+            338.290096
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "torque-condition",
+          "tex": "\\tau_{\\rm ext}=0",
+          "bounds": [
+            856.16155,
+            129.2311,
+            957.15645,
+            154.768187
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "equal-mass-condition",
+          "tex": "m_A=m_B",
+          "bounds": [
+            849.2119,
+            186.87505,
+            963.945484,
+            202.93195
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "one-mass-condition",
+          "tex": "\\text{each mass:}",
+          "bounds": [
+            850.2875,
+            260.1875,
+            962.4375,
+            277.8125
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "invariant",
+          "tex": "r\\,p_t=\\text{constant}",
+          "bounds": [
+            806.5786,
+            299.4605,
+            1006.3364,
+            324.5395
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "tangent-description",
+          "tex": "p_t:\\ \\text{tangential component}",
+          "bounds": [
+            802.6608,
+            365.65,
+            1063.1542,
+            386.35
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "angular-rate",
+          "tex": "\\omega=\\animnum{w}\\ \\mathrm{rad/s}",
+          "bounds": [
+            822.4328,
+            437.5,
+            1026.9872,
+            466.5
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "time-mark-description",
+          "tex": "\\text{bearing marks: every }1\\,\\mathrm{s}",
+          "bounds": [
+            793.904,
+            527.2,
+            1039.7359999999999,
+            548.8
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "frozen-cue",
+          "tex": "\\text{physical time frozen}",
+          "bounds": [
+            329.03999999999996,
+            588.092,
+            535.104,
+            609.908
+          ],
+          "oldNewMorphLayers": null
+        },
+        {
+          "id": "physical-clock",
+          "tex": "t=\\animnum{t}\\ \\mathrm{s}",
+          "bounds": [
+            373.1859,
+            75.605,
+            490.3821,
+            94.478
+          ],
+          "oldNewMorphLayers": null
+        }
+      ]
+    }
+  ],
+  "visibleRelations": [
+    "Actual radius arrow axis-to-mass-A incidence",
+    "Actual tangential momentum roots at A and is perpendicular to radius",
+    "Product polygon adjacent sides equal the two actual vectors",
+    "Two masses remain opposite with identical contraction",
+    "Equal physical-time bearing marks project actual integrated phase onto persistent initial-radius circle",
+    "Frozen cue distinguishes reading holds from four seconds of physical contraction"
+  ],
+  "limits": "Native numerical and glyph geometry checks do not establish rendered readability. No browser images yet. Product fill intentionally contains its own local area label. Physical phase follows analytic integral sampled at60Hz; evaluated interpolation errors reported."
+}

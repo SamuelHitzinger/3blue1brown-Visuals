@@ -1,0 +1,52 @@
+{
+  "topic": "neuron-gradient",
+  "candidate": "proof",
+  "sourceSha256": "d0d51a876b0c7a0936097d6a47f9780982a5d6aa577ea4cd790c0686667ea754",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\neuron-gradient\\candidates\\proof-d0d51a876b0c.js",
+  "skillVersion": "v0",
+  "skillHashes": {
+    "ani1": "593eee81ca32c7dfd79a00b7618adc6706a258fbec343bebc56f7f44b3cd9647",
+    "orch1": "a8f8dc1e4884fd6f5fcfd534eb460916499fe7c19c314b8bbe127185a3826890"
+  },
+  "nativeDuration": 7,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 56,
+      "stateSha256": "b7d7447863f06046b0be5feae3781b834a8fb4264d2ddd34a9ddda850fcd58e8"
+    },
+    {
+      "time": 0.25,
+      "objects": 56,
+      "stateSha256": "b7d7447863f06046b0be5feae3781b834a8fb4264d2ddd34a9ddda850fcd58e8"
+    },
+    {
+      "time": 1.75,
+      "objects": 56,
+      "stateSha256": "96b68a2a249cc02b0bc9c384e0afb20f9af2a8acf412966f99c37a65ba181c80"
+    },
+    {
+      "time": 3.5,
+      "objects": 56,
+      "stateSha256": "429e5903142dc5240a7e569193fd60a802efc08c9b7185e06edf23f68fb19369"
+    },
+    {
+      "time": 5.25,
+      "objects": 59,
+      "stateSha256": "2acafcf15646590572beecc040e918c2c75542ac353d1b19a454cedc5b98be0d"
+    },
+    {
+      "time": 7,
+      "objects": 59,
+      "stateSha256": "2acafcf15646590572beecc040e918c2c75542ac353d1b19a454cedc5b98be0d"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

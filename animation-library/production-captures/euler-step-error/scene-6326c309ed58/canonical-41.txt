@@ -1,0 +1,20 @@
+Browser tab: 6, Title: "What an Euler step leaves behind · Animation library", URL: "http://127.0.0.1:5175/?topic=euler-step-error".
+0 AXWebArea What an Euler step leaves behind · Animation library, URL: 127.0.0.1:5175/?topic=euler-step-error
+	1 container What an Euler step leaves behind animation player
+		2 AXWebArea What an Euler step leaves behind · Animation library, URL: 127.0.0.1:5175/?topic=euler-step-error&embedded=1
+			3 container viewer
+				4 image Description: What an Euler step leaves behind, ID: canvas
+				5 container viewer-nav
+					6 link Description: Library, Value: 127.0.0.1:5175/
+					7 text What an Euler step leaves behind
+					8 link Description: Source, Value: 127.0.0.1:5175/artifact/topics/euler-step-error/candidates/scene-6326c309ed58.js, ID: source-link
+					9 link Description: Review, Value: 127.0.0.1:5175/artifact/topics/euler-step-error/scene-review-request.json, ID: review-link
+				10 container
+					11 button Description: Play, ID: play
+					12 text Animation progress
+					13 slider (settable, integer) Description: Animation progress, Value: 41, ID: scrubber
+					17 text 0:41 / 1:16
+					15 button Description: Fullscreen, ID: fullscreen
+				16 container Scene controls
+
+The focused UI element is 13 slider (settable, integer) Description: Animation progress, Value: 41, ID: scrubber

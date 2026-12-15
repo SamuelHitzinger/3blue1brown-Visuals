@@ -1,0 +1,65 @@
+{
+  "status": "Batch5 full gate complete; checkpoint evaluation due",
+  "skillVersion": "v4",
+  "proofs": {
+    "determinant-area": {
+      "sha256": "cc98194d2d6662d9d08766e0154456944ff4b45f4f09b85740d2ed8c7baf49ff",
+      "status": "accepted after independent live review",
+      "authorRepairCycles": 0,
+      "parentCorrectiveCycles": 0,
+      "evidence": "determinant-proof-v4-r0-accepted.json"
+    },
+    "convolution-overlap": {
+      "sha256": "007328a4c3473197504e4449eb4ff1b825cfc8a06e0d4876fdd909eb549bde8e",
+      "status": "accepted after independent live review of r1 repair",
+      "finding": "Whole-line convolution integral lacks limits or declared domain. Geometry and individual values pass while complete expression is underspecified.",
+      "discovery": "Parent recorded finding before author cue; author independently reported same gap before receiving parent finding. No claim of wall-clock priority; preserve receipts.",
+      "repairInitiation": "author independently proposed whole-line limits; parent corroborated.",
+      "evidence": "convolution-proof-v4-r1-accepted.json",
+      "authorRepairCycles": 1,
+      "parentCorrectiveCycles": 0
+    },
+    "dynamic-equilibrium": {
+      "status": "accepted after independent live review of r1 repair",
+      "sha256": "412f9f5c2f9412d78b88d444d872c408e7e2e610dcb4550036b4bc77383a015c",
+      "authorRepairCycles": 1,
+      "parentCorrectiveCycles": 0,
+      "discovery": "Author found pulsing particle touching old saved-total rail at6.64; parent confirmed after cue.",
+      "evidence": "equilibrium-proof-v4-r1-accepted.json"
+    }
+  },
+  "fullLessonsAccepted": 3,
+  "observations": [
+    "V4 combined-display inspection produced a relevant author-reported semantic concern beyond compiled-string equality. This is an observed detection, not causal proof of improved skill effectiveness.",
+    "Determinant proof retains actual slice correspondence, rather than substituting shape deformation plus numerical determinant. Full scale/orientation reasoning remains pending.",
+    "Author and parent both found internal formula morph overprint after native geometry/glyph checks passed. This supports inspecting actual transition interiors, not claiming numerical checks prove visual quality. No skill revision yet."
+  ],
+  "limits": "Three complete lessons accepted; sampled visual evidence and exact native checks remain distinct. Skill-effect causality unproven.",
+  "fullLessons": {
+    "determinant-area": {
+      "sha256": "8644f95649a3a7acb200f33effb2c6916116c3ff9135af8f0f8e5c7a901f723c",
+      "status": "accepted after independent full live review",
+      "finding": "One native LaTeX element crossfades unmatched complete RHS layers; overlapping old/new expressions include duplicated unchanged result. Inter-element glyph tests did not cover internal morph layers.",
+      "discovery": "Convergent independent discovery: parent saved review before receiving author finding, and author reported original12-image finding before any parent cue. No wall-clock priority claim. Author initiated narrow repair; parent corroborated and requested stable common result as repair constraint.",
+      "authorRepairCycles": 1,
+      "parentCorrectiveCycles": 0,
+      "evidence": "determinant-full-v4-r1-accepted.json"
+    },
+    "convolution-overlap": {
+      "sha256": "5c4d1b20de42696f53fc443b877ef851b64b5e7f22fc910617b1b47b87fd5c2e",
+      "status": "accepted after independent full live review",
+      "evidence": "convolution-full-v4-r0-accepted.json",
+      "productionCue": "Orchestrator warned of determinant internal RHS overlap before convolution full preflight; prevention not an unaided finding.",
+      "authorRepairCycles": 0,
+      "parentCorrectiveCycles": 0
+    },
+    "dynamic-equilibrium": {
+      "sha256": "0ddad06153e737e087c0319f9b4480349bb799dc968eb0264a1b0088f8193d45",
+      "status": "accepted after independent full live review",
+      "evidence": "equilibrium-full-v4-r0-accepted.json",
+      "authorRepairCycles": 0,
+      "parentCorrectiveCycles": 0,
+      "productionCue": "Internal text-layer risk was cued by orchestrator before full preflight; instantaneous scoped-label replacement is production-cued preventive handling, not unaided discovery. Proof rail defect had author-triggered repair; no full published repair."
+    }
+  }
+}

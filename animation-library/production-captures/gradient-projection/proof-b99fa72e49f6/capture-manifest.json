@@ -1,0 +1,76 @@
+{
+  "sourceSha256": "b99fa72e49f62af45d7db8fcb5549e56b107b31ae817dcc35b049d3c989f2040",
+  "modality": "native player screenshots after direct URL seek; no playback inspected",
+  "captures": [
+    {
+      "time": 0,
+      "source": "/artifact/topics/gradient-projection/candidates/proof-b99fa72e49f6.js",
+      "sample": "0.00 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/proof-b99fa72e49f6/t0.00-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 1.65,
+      "source": "/artifact/topics/gradient-projection/candidates/proof-b99fa72e49f6.js",
+      "sample": "1.65 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/proof-b99fa72e49f6/t1.65-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 2.25,
+      "source": "/artifact/topics/gradient-projection/candidates/proof-b99fa72e49f6.js",
+      "sample": "2.25 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/proof-b99fa72e49f6/t2.25-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 3.5,
+      "source": "/artifact/topics/gradient-projection/candidates/proof-b99fa72e49f6.js",
+      "sample": "3.50 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/proof-b99fa72e49f6/t3.50-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 5.4,
+      "source": "/artifact/topics/gradient-projection/candidates/proof-b99fa72e49f6.js",
+      "sample": "5.40 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/proof-b99fa72e49f6/t5.40-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 7.8,
+      "source": "/artifact/topics/gradient-projection/candidates/proof-b99fa72e49f6.js",
+      "sample": "7.80 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/proof-b99fa72e49f6/t7.80-1280x720.jpg",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "time": 7.8,
+      "source": "/artifact/topics/gradient-projection/candidates/proof-b99fa72e49f6.js",
+      "sample": "7.80 seconds",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/gradient-projection/proof-b99fa72e49f6/t7.80-1530x1039.jpg",
+      "viewport": [
+        1530,
+        1039
+      ]
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "source": "scene.js",
+  "candidate": "candidates/scene-283efa5fb0cd.js",
+  "source_sha256": "283efa5fb0cd3a453129414ddf7569b8e1591b512c803cc10fcf9545b7c44e38",
+  "author": "/root/animation_library_orchestrator/replication_author_v3",
+  "imagesViewed": 12,
+  "modality": "All12 actual PNGs viewed using view_image; native seek stills only, no playback observed",
+  "captures": [
+    {
+      "requestedTime": 3,
+      "viewport": [
+        1280,
+        720
+      ],
+      "modality": "view_image of native seek PNG",
+      "timeEvidence": "Accessibility slider value recorded in capture manifest",
+      "actualAXSliderTime": 3.0,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/3.000-1280x720.png",
+      "finding": "Antiparallel parent orientations and intact fork readable; empty/establish transition itself not sampled."
+    },
+    {
+      "requestedTime": 8,
+      "viewport": [
+        1280,
+        720
+      ],
+      "modality": "view_image of native seek PNG",
+      "timeEvidence": "Accessibility slider value recorded in capture manifest",
+      "actualAXSliderTime": 8.0,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/8.000-1280x720.png",
+      "finding": "RNA A supplies orange active 3-prime end; local start caption clear."
+    },
+    {
+      "requestedTime": 9.8,
+      "viewport": [
+        1280,
+        720
+      ],
+      "modality": "view_image of native seek PNG",
+      "timeEvidence": "Accessibility slider value recorded in capture manifest",
+      "actualAXSliderTime": 9.800000190734863,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/9.800-1280x720.png",
+      "finding": "DNA extension is incident to orange 3-prime end; annotation leader meets that end."
+    },
+    {
+      "requestedTime": 16,
+      "viewport": [
+        1280,
+        720
+      ],
+      "modality": "view_image of native seek PNG",
+      "timeEvidence": "Accessibility slider value recorded in capture manifest",
+      "actualAXSliderTime": 16.0,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/16.000-1280x720.png",
+      "finding": "Template reading and DNA synthesis directions separately named; same RNA and DNA persist."
+    },
+    {
+      "requestedTime": 21,
+      "viewport": [
+        1280,
+        720
+      ],
+      "modality": "view_image of native seek PNG",
+      "timeEvidence": "Accessibility slider value recorded in capture manifest",
+      "actualAXSliderTime": 21.0,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/21.000-1280x720.png",
+      "finding": "Lower RNA primer and 3-prime end are readable; closest RNA L/own-primer gap looks clear."
+    },
+    {
+      "requestedTime": 24,
+      "viewport": [
+        1280,
+        720
+      ],
+      "modality": "view_image of native seek PNG",
+      "timeEvidence": "Accessibility slider value recorded in capture manifest",
+      "actualAXSliderTime": 24.0,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/24.000-1280x720.png",
+      "finding": "Lower DNA extends right at current 3-prime end while upper fragment remains present."
+    },
+    {
+      "requestedTime": 34.4,
+      "viewport": [
+        1280,
+        720
+      ],
+      "modality": "view_image of native seek PNG",
+      "timeEvidence": "Accessibility slider value recorded in capture manifest",
+      "actualAXSliderTime": 34.400001525878906,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/34.400-1280x720.png",
+      "finding": "Upper A extends left as lower leading DNA and fork advance right, with separate reading and fork arrows."
+    },
+    {
+      "requestedTime": 43,
+      "viewport": [
+        1280,
+        720
+      ],
+      "modality": "view_image of native seek PNG",
+      "timeEvidence": "Accessibility slider value recorded in capture manifest",
+      "actualAXSliderTime": 43.0,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/43.000-1280x720.png",
+      "finding": "Newly exposed upper template interval is bracketed and visibly lacks a new child strand."
+    },
+    {
+      "requestedTime": 45,
+      "viewport": [
+        1280,
+        720
+      ],
+      "modality": "view_image of native seek PNG",
+      "timeEvidence": "Accessibility slider value recorded in capture manifest",
+      "actualAXSliderTime": 45.0,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/45.000-1280x720.png",
+      "finding": "New RNA B appears at that interval; its partially faded state at45s is expected during introduction; the fork and lower endpoint are farther right."
+    },
+    {
+      "requestedTime": 52.2,
+      "viewport": [
+        1280,
+        720
+      ],
+      "modality": "view_image of native seek PNG",
+      "timeEvidence": "Accessibility slider value recorded in capture manifest",
+      "actualAXSliderTime": 52.20000076293945,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/52.200-1280x720.png",
+      "finding": "B extends left from its RNA start. Visual consistency concern: B tick pitch and later lower-strand pitch are much denser than earlier DNA."
+    },
+    {
+      "requestedTime": 63.499,
+      "viewport": [
+        1280,
+        720
+      ],
+      "modality": "view_image of native seek PNG",
+      "timeEvidence": "Accessibility slider value recorded in capture manifest",
+      "actualAXSliderTime": 63.499000549316406,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/63.499-1280x720.png",
+      "finding": "Final labels leading and lagging are readable, all three active ends clear. The variable tick pitch is conspicuous at the lower strand junction and between A/B."
+    },
+    {
+      "requestedTime": 63.499,
+      "viewport": [
+        1530,
+        1039
+      ],
+      "modality": "view_image of native seek PNG",
+      "timeEvidence": "Tall capture has requested63.499 and settled-hold note; no separate AX value in manifest",
+      "actualAXSliderTime": null,
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/scene-283efa5fb0cd/63.499-1530x1039.png",
+      "finding": "Settled tall view preserves world and labels, navigation and seeker. Variable nucleotide tick pitch remains visible; no control obstruction."
+    }
+  ],
+  "findings": {
+    "reasoning": "Sampled geometry supports antiparallel orientation, active3-prime addition, leading following the fork, and new lagging primer on newly exposed template",
+    "defect": "Variable authored extension chunk lengths produce inconsistent nucleotide tick density in a shared-scale DNA schematic, clearest at52.2 and63.499",
+    "discoveryProvenance": "Author discovered directly in full current-source PNG inspection before parent fullgate; no prior parent cue about tick spacing",
+    "readability": "No label/stroke or control overlap seen in the12 supplied witnesses",
+    "style": "One continuous fork construction and stable semantic colors, with local names earned after the operation"
+  },
+  "disposition": "Source frozen unchanged; author recommends uniform-spacing tick repair and affected current-source recapture before full gate",
+  "limitations": [
+    "Sparse stills do not establish uninterrupted motion or pacing",
+    "Parent assisted capture is not independent acceptance",
+    "No molecular rates or machinery trajectories represented",
+    "Tall exact AX time is absent in supplied manifest; requested63.499 is recorded separately"
+  ]
+}

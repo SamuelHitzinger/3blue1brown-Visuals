@@ -1,0 +1,90 @@
+[
+  {
+    "case": "A",
+    "images": [
+      {
+        "file": "A-1.jpg",
+        "time": 45.5,
+        "original": "animation-library\\production-captures\\euler-step-error\\scene-6326c309ed58\\canonical-45p5.jpg",
+        "sha256": "807dbedc9a36178b88dff5a65ca52cc3754b8f214cdee74cf21c8414677d1946",
+        "sourceSha256": "6326c309ed588d0803f97f71addb487151609e9e3f736f9e9f6c3d69ab054dfc"
+      }
+    ]
+  },
+  {
+    "case": "B",
+    "images": [
+      {
+        "file": "B-1.jpg",
+        "time": 43.3,
+        "original": "animation-library\\production-captures\\selection-frequency\\scene-821781d11cca\\canonical-43p3.jpg",
+        "sha256": "665272a225c9fbb245f9c2f5b504f4e02f1fa1832d5029bfb7c7e7a1d619cd9c",
+        "sourceSha256": "821781d11cca4b9531f64dbb8bd7f34381b260a9a3b7f38c52f7679823f1899d"
+      },
+      {
+        "file": "B-2.jpg",
+        "time": 43.6,
+        "original": "animation-library\\production-captures\\selection-frequency\\scene-821781d11cca\\canonical-43p6.jpg",
+        "sha256": "54e6b4d7ea5a1d0cf0b3ccecf0f5be0351d488e5743cb939c0cf339430ba09c0",
+        "sourceSha256": "821781d11cca4b9531f64dbb8bd7f34381b260a9a3b7f38c52f7679823f1899d"
+      },
+      {
+        "file": "B-3.jpg",
+        "time": 44.2,
+        "original": "animation-library\\production-captures\\selection-frequency\\scene-821781d11cca\\canonical-44p2.jpg",
+        "sha256": "3f65b3cca4ae16c43f1f3a591c7a014244f5cad774cd476c3ca3f6101d37dbc9",
+        "sourceSha256": "821781d11cca4b9531f64dbb8bd7f34381b260a9a3b7f38c52f7679823f1899d"
+      }
+    ]
+  },
+  {
+    "case": "C",
+    "images": [
+      {
+        "file": "C-1.jpg",
+        "time": 45.5,
+        "original": "animation-library\\production-captures\\euler-step-error\\scene-7793f0536d0a\\canonical-45p5.jpg",
+        "sha256": "2e4856c7a6d562a82c2958bb0c4545d342e2c910fbc111cdb7439a12004e6305",
+        "sourceSha256": "7793f0536d0a21f2a4c1ebe80aa280b6e009198319a07826a267a20707b0b597"
+      }
+    ]
+  },
+  {
+    "case": "D",
+    "images": [
+      {
+        "file": "D-1.jpg",
+        "time": 38,
+        "original": "animation-library\\production-captures\\motional-emf-strip\\scene-00a668ed4072\\canonical-38.jpg",
+        "sha256": "e7b8dc6482549b33df9e0de0b00b11d0169b670442ef722fc107fb5bc32c3e4c",
+        "sourceSha256": "00a668ed40722f7305244ebc651e681ca3877b27a5dad912b788d273340bf0be"
+      },
+      {
+        "file": "D-2.jpg",
+        "time": 41.2,
+        "original": "animation-library\\production-captures\\motional-emf-strip\\scene-00a668ed4072\\canonical-41p2.jpg",
+        "sha256": "77522f4482ea9712a4f7fe0e88a836f190483072927a50e65f8e009185740492",
+        "sourceSha256": "00a668ed40722f7305244ebc651e681ca3877b27a5dad912b788d273340bf0be"
+      },
+      {
+        "file": "D-3.jpg",
+        "time": 44,
+        "original": "animation-library\\production-captures\\motional-emf-strip\\scene-00a668ed4072\\canonical-44.jpg",
+        "sha256": "8af5aa922b3082040d692165dce5ccff0b5f9122db48185b17ac0b94e9b74126",
+        "sourceSha256": "00a668ed40722f7305244ebc651e681ca3877b27a5dad912b788d273340bf0be"
+      }
+    ]
+  },
+  {
+    "case": "E",
+    "images": [
+      {
+        "file": "E-1.jpg",
+        "time": 61,
+        "original": "animation-library\\production-captures\\euler-step-error\\scene-6326c309ed58\\canonical-61.jpg",
+        "sha256": "a7e6056625ab0c596ebba6b2c0faea2496e208993a2c84147f40f4ca8b5a28bd",
+        "sourceSha256": "6326c309ed588d0803f97f71addb487151609e9e3f736f9e9f6c3d69ab054dfc"
+      }
+    ]
+  }
+]

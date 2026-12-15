@@ -1,0 +1,26 @@
+{
+  "topic": "motional-emf-strip",
+  "candidate": "scene",
+  "sourceSha256": "00a668ed40722f7305244ebc651e681ca3877b27a5dad912b788d273340bf0be",
+  "duration": 72.2,
+  "skillVersion": "v6",
+  "reviewer": "/root",
+  "status": "accepted complete lesson",
+  "verdicts": {
+    "reasoning": "ready",
+    "visualReadability": "ready",
+    "referenceStyle": "ready",
+    "technicalDelivery": "ready"
+  },
+  "review": "motional-emf-full-v6-r0-review.json",
+  "authorReceipt": "../topics/motional-emf-strip/candidates/scene-00a668ed4072-author-inspection.json",
+  "authorNarrative": "../topics/motional-emf-strip/candidates/scene-00a668ed4072-author-inspection.md",
+  "receiptChecks": {
+    "completeNarrativeRead": true,
+    "imagesVerified": 25,
+    "sourceMatches": true,
+    "actualImageFormatDimensionsAndAXTimes": true
+  },
+  "publishedFullCorrections": 0,
+  "limits": "Ordered stills, source/native checks and sampled playback; no uninterrupted perceptual playback or fullscreen API claim. Silent native live lesson, no encoded media."
+}

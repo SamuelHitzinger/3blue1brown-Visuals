@@ -1,0 +1,9 @@
+{
+  "authoredBeforeCode": true,
+  "derivation": "Partition twelve equal initial masses by allele; apply reproductive weighting then normalize the complete weighted measure.",
+  "assumptions": {"ploidy":"haploid","reproduction":"asexual","mutation":false,"migration":false,"stochasticRealization":false},
+  "input": {"A":4,"a":8,"parentUnitMass":1,"weights":{"A":2,"a":1}},
+  "independentExpected": {"initialFractionA":"1/3","weightedMassA":8,"weightedMassa":8,"denominator":16,"nextFractionA":"1/2"},
+  "depictedRelations": ["Every parent persists at fixed location with unchanged allele glyph and color","Each expected unit inherits parent allele and connector ownership","Each A family supplies twice the mass of each a family","Final equally sized units are uniformly spaced; all sixteen lie under complete denominator bracket","Complete fraction uses weighted masses only, not parents plus descendants","Initial and result expressions remain locally attached to distinct generations"],
+  "verificationMethod":"Derive expected masses from this model separately from proof literals, inspect executed participant geometry and connector referents at120Hz, count complete denominator participants, check compiled critical text and glyph bounds, then native images."
+}

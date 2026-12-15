@@ -1,0 +1,161 @@
+{
+  "passed": true,
+  "scope": "source and numerics only; encoded-film quality outside this check",
+  "duration": 406,
+  "expected_frames_at60": 24360,
+  "local_cell": [
+    {
+      "h": 0.8,
+      "x_pair_flux": 1.4336000000000002,
+      "volume": 0.5120000000000001,
+      "finite_x_quotient": 2.8,
+      "x_derivative": 2.0,
+      "total_divergence_at_corner": 4.0
+    },
+    {
+      "h": 0.4,
+      "x_pair_flux": 0.15360000000000001,
+      "volume": 0.06399999999999999,
+      "finite_x_quotient": 2.400000000000001,
+      "x_derivative": 2.0,
+      "total_divergence_at_corner": 4.0
+    },
+    {
+      "h": 0.2,
+      "x_pair_flux": 0.017600000000000005,
+      "volume": 0.007999999999999998,
+      "finite_x_quotient": 2.200000000000001,
+      "x_derivative": 2.0,
+      "total_divergence_at_corner": 4.0
+    },
+    {
+      "h": 0.1,
+      "x_pair_flux": 0.002100000000000001,
+      "volume": 0.0010000000000000009,
+      "finite_x_quotient": 2.099999999999999,
+      "x_derivative": 2.0,
+      "total_divergence_at_corner": 4.0
+    },
+    {
+      "h": 0.05,
+      "x_pair_flux": 0.0002562500000000004,
+      "volume": 0.0001250000000000001,
+      "finite_x_quotient": 2.0500000000000016,
+      "x_derivative": 2.0,
+      "total_divergence_at_corner": 4.0
+    }
+  ],
+  "shared_face": {
+    "flux_A": 2.0,
+    "flux_B": -2.0,
+    "area": 1.0,
+    "same_field": true
+  },
+  "original_cell_B_retained_in_partition": true,
+  "refinement": [
+    {
+      "n": 1,
+      "cells": 1,
+      "internal_interfaces": 0,
+      "exterior_faces": 6,
+      "exact_cell_sum": 32.0,
+      "boundary_flux": 32.0,
+      "lower_corner_sum": 16.0,
+      "lower_corner_error": 16.0,
+      "sampling": "lower corner, never midpoint"
+    },
+    {
+      "n": 2,
+      "cells": 8,
+      "internal_interfaces": 12,
+      "exterior_faces": 24,
+      "exact_cell_sum": 32.0,
+      "boundary_flux": 32.0,
+      "lower_corner_sum": 24.0,
+      "lower_corner_error": 8.0,
+      "sampling": "lower corner, never midpoint"
+    },
+    {
+      "n": 4,
+      "cells": 64,
+      "internal_interfaces": 144,
+      "exterior_faces": 96,
+      "exact_cell_sum": 32.0,
+      "boundary_flux": 32.0,
+      "lower_corner_sum": 28.0,
+      "lower_corner_error": 4.0,
+      "sampling": "lower corner, never midpoint"
+    },
+    {
+      "n": 8,
+      "cells": 512,
+      "internal_interfaces": 1344,
+      "exterior_faces": 384,
+      "exact_cell_sum": 32.0,
+      "boundary_flux": 32.0,
+      "lower_corner_sum": 30.0,
+      "lower_corner_error": 2.0,
+      "sampling": "lower corner, never midpoint"
+    }
+  ],
+  "max_internal_cancellation_error": 0.0,
+  "spheres": [
+    {
+      "radius": 0.7,
+      "patch_count": 128,
+      "area": 6.157521601035993,
+      "boundary_flux": 4.310265120725195,
+      "volume_integral": 4.310265120725195,
+      "weights": "analytic curved area a\u00b2 \u0394cos(theta) \u0394phi"
+    },
+    {
+      "radius": 1.0,
+      "patch_count": 128,
+      "area": 12.566370614359172,
+      "boundary_flux": 12.566370614359172,
+      "volume_integral": 12.566370614359172,
+      "weights": "analytic curved area a\u00b2 \u0394cos(theta) \u0394phi"
+    },
+    {
+      "radius": 1.5,
+      "patch_count": 128,
+      "area": 28.274333882308138,
+      "boundary_flux": 42.411500823462205,
+      "volume_integral": 42.411500823462205,
+      "weights": "analytic curved area a\u00b2 \u0394cos(theta) \u0394phi"
+    },
+    {
+      "radius": 2.0,
+      "patch_count": 128,
+      "area": 50.26548245743669,
+      "boundary_flux": 100.53096491487338,
+      "volume_integral": 100.53096491487338,
+      "weights": "analytic curved area a\u00b2 \u0394cos(theta) \u0394phi"
+    }
+  ],
+  "tilted_patch_area_vector_identity": "passed",
+  "omitted_example2": [
+    {
+      "example": 2,
+      "radius": 1.0,
+      "shell_integral": 7.539822368615512,
+      "exact": 7.5398223686155035
+    },
+    {
+      "example": 2,
+      "radius": 1.7,
+      "shell_integral": 107.05469568835315,
+      "exact": 107.05469568835301
+    }
+  ],
+  "omitted_example3": {
+    "upward_disk_flux": 1.9924563593801018e-18,
+    "outward_cap_flux": -2.313412448974797e-18
+  },
+  "hashes": {
+    "model.py": "3ae693a626512f608468b117b083f35c3ec70d0e468d008b8f885a2e3f939293",
+    "film.json": "c0e9fd90a7d04bfde9c02d081cac4b14469852217f4e4e075df8823127e3d56a"
+  },
+  "derived_timeline_sha256": "f0612c5b5808bfee3ee310f127e69c22aa7d9da53af9f45af31510ed248fff1c",
+  "derived_timeline_serialization": "UTF-8 JSON, indent=2, ensure_ascii=False, LF separators, no trailing newline; generated in memory"
+}

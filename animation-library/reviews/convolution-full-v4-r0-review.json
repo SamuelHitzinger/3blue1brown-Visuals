@@ -1,0 +1,52 @@
+{
+  "topic": "convolution-overlap",
+  "candidate": "scene",
+  "sha256": "5c4d1b20de42696f53fc443b877ef851b64b5e7f22fc910617b1b47b87fd5c2e",
+  "duration": 76,
+  "skillVersion": "v4",
+  "reviewer": "/root",
+  "status": "parent full review ready; current author receipt pending",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "ready",
+    "reference_style": "ready",
+    "technical_delivery": "ready"
+  },
+  "playbackSamples": [
+    12.686,
+    20.133,
+    22.203,
+    42.709,
+    51.719,
+    60.204,
+    65.214
+  ],
+  "pauseObservedTime": 22.702,
+  "seekTimes": [
+    75.999,
+    12.5,
+    22,
+    42.5,
+    51.5,
+    60,
+    65
+  ],
+  "canonicalImagesViewed": [
+    14,
+    43.517,
+    49.7
+  ],
+  "reasoning": "Retained h(u) and violet u=.5 point establish identity. Reflection carries tag to tau=-.5 and reverses support; translation gives tau=x-u and hence u=x-tau. Product is exact intersection[0,3] with[x-2,x] at unit height. A rigid copied width becomes corresponding output height, then persistent sample traces rise, plateau and fall; zero established before and after positive area. Whole-real-line integral binds tau while x remains output parameter. Unequal widths correctly produce plateau2..3.",
+  "style": "Same functional world develops through tagged mapping, actual overlap and transferred area measure. Input stays fixed, original h remains for reflection, color roles track f/h/product/tag. Local expressions support actual geometric operations. Final relation remains beside earned output rather than becoming a separate conclusion card. No fixed heading/footer template. Sparse early lower field reserves space for subsequent product/output construction.",
+  "readability": "Observed controls remain clear in canonical and tall viewports. Transfer clears height tick1 at43.517; product-to-sample feed stays attached and avoids formula. Current x and product/output area remain distinct. Sequential area-to-integral change49\u201350 has only one RHS visible; current canonical49.7 readable with stable lhs/equality.",
+  "technical": "Read full source and complete verify-scene.mjs/report.4550 nonempty native states check fixed support, directed tag correspondence, actual native morphOutline product/width geometry, equal40px transfer length, output incidence and retained trace, feed endpoints, exact compiled expressions, glyph bounds/control region and sequential RHS baseline/visibility. Hash and immutable link matched.24 native captures verified by time, actual dimensions and hashes; live play/pause/backward seeks observed.",
+  "productionProvenance": "Before full preflight, orchestrator cued internal formula-crossfade risk from determinant. Author separated RHS visibility preventively. Record as production-cued preflight mitigation; not unaided discovery or proof v4 caused improved output. No published full repair yet.",
+  "authorRepairCycles": 0,
+  "parentCorrectiveCycles": 0,
+  "authorRenderReceipt": null,
+  "evidence": [
+    "../production-captures/convolution-overlap/scene-5c4d1b20de42/capture-manifest.json",
+    "convolution-independent-oracle.json"
+  ],
+  "limits": "Sampled native playback and stills; not uninterrupted every-frame perceptual coverage. Browser fullscreen API unverified. Current author receipt pending. Model is this unit-height rectangular example; no claim of general numerical quadrature lesson."
+}

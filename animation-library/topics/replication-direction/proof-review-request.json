@@ -1,0 +1,46 @@
+{
+  "source": "proof.js",
+  "source_sha256": "d63c463eba939d1699dd54f89ec57b9d7db55e74f66c1c3dac4c149ccc6a97cf",
+  "duration": 7.599999999999998,
+  "status": "awaiting live review",
+  "topic": "replication-direction",
+  "skillVersion": "v3",
+  "setup": [
+    1.1
+  ],
+  "hardestInterior": [
+    2.75,
+    5.15
+  ],
+  "result": [
+    7.6
+  ],
+  "closestGlyphStrokeApproach": {
+    "distance": 8.727000000000004,
+    "time": 0.25833333333333336,
+    "label": "primer-name-A",
+    "object": "primer-A"
+  },
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1530,
+      1039
+    ]
+  ],
+  "visibleRelations": [
+    "template polarity fixed; exposed span stays fixed",
+    "new backbone segment starts at prior 3′ end and terminal tracks active 3′ circle",
+    "3′ label tracks same end at constant 42 px offset",
+    "RNA primer 5′ start is invariant",
+    "local DNA growth and template reading point left; fork movement points right"
+  ],
+  "request": "Capture native source-bound setup/interior/result with controls visible; author must inspect each supplied image before parent gate.",
+  "candidate": "proof",
+  "sourceSha256": "d63c463eba939d1699dd54f89ec57b9d7db55e74f66c1c3dac4c149ccc6a97cf",
+  "url": "http://127.0.0.1:5175/?topic=replication-direction&mode=proof",
+  "independentReviewer": "/root"
+}

@@ -1,0 +1,114 @@
+{
+  "date": "2026-10-06",
+  "source_url": "https://www.youtube.com/watch?v=PFDu9oVAE-g",
+  "method": "In-app browser screenshots; UI seeks; read-only DOM clock; muted",
+  "encoded_video_dimensions_observed": [
+    1280,
+    720
+  ],
+  "displayed_video_dimensions_approximate": [
+    854,
+    480
+  ],
+  "continuous_playback_review": false,
+  "audio_review": false,
+  "limits": "Sparse paused states and ordered playback screenshots, not motion or full-film parity certification. Reference pixels excluded from plugin ZIP.",
+  "frames": [
+    {
+      "file": "first-paused.png",
+      "seconds": 164,
+      "time_evidence": "paused player seek label",
+      "framing": "full viewport",
+      "observation": "Diagonal vector and transformed grid",
+      "sha256": "1c25273ccf0d047e856d39c9a210313d91253b5372314d057ccceadb2109facd"
+    },
+    {
+      "file": "02-54.png",
+      "seconds": 174,
+      "time_evidence": "paused player seek label",
+      "framing": "full viewport",
+      "observation": "Diagonal invariant family",
+      "sha256": "9bff7fa4bb2dda3e8f758b220cd640e107078a7726fed0436ddc5deeec57f117"
+    },
+    {
+      "file": "playback-1.png",
+      "seconds": null,
+      "time_evidence": "playback; stale accessibility time",
+      "framing": "cropped video top",
+      "observation": "Stretch labels; ordered playback sample only",
+      "sha256": "241116fefaa27696a19a83a04bfe3b73cd66fe63a0648d010f92dbd06ffbbe73"
+    },
+    {
+      "file": "playback-2.png",
+      "seconds": null,
+      "time_evidence": "playback; stale accessibility time",
+      "framing": "full viewport",
+      "observation": "Eigenvector and eigenvalue terminology",
+      "sha256": "1efefa7e0bfbde910fa7a5662699501ac5fe188e70a1aa42a6b6c31eb72da26e"
+    },
+    {
+      "file": "03-01-536.png",
+      "seconds": 181.536006,
+      "time_evidence": "paused DOM video.currentTime",
+      "framing": "full viewport",
+      "observation": "Two invariant families before formal labels",
+      "sha256": "1c8b4d4f3480e741139cf4b6c7facb230576420fd5c54468ba22f19e17d26631"
+    },
+    {
+      "file": "03-11-536.png",
+      "seconds": 191.536006,
+      "time_evidence": "paused DOM video.currentTime",
+      "framing": "cropped video top",
+      "observation": "Stretch labels; cannot assess whole composition",
+      "sha256": "95f0edb99a0be3e686e2d99c0a718cc8d5bf529d64566b954226a0721c4a154d"
+    },
+    {
+      "file": "03-21-536.png",
+      "seconds": 201.536006,
+      "time_evidence": "paused DOM video.currentTime",
+      "framing": "full viewport",
+      "observation": "Stretch labels, transformed grid, off-span vector",
+      "sha256": "1b37bd93d4bdd4ba903659d73c0881e5aeb9f1a9663506e0b06542eaadbb0b67"
+    },
+    {
+      "file": "03-31-536.png",
+      "seconds": 211.536006,
+      "time_evidence": "paused DOM video.currentTime",
+      "framing": "full viewport",
+      "observation": "Same families now named eigenvectors; first eigenvalue label",
+      "sha256": "f7ad2909231ea2ca6ec8865f0d1a9bdac6a643913fcf666e43fa55dcd20d1626"
+    },
+    {
+      "file": "04-06-536.png",
+      "seconds": 246.536008,
+      "time_evidence": "paused DOM video.currentTime",
+      "framing": "full viewport",
+      "observation": "3D rotation: cube and fixed axes",
+      "sha256": "02b7c8507a959e78819cf6c353bdbedf5b2946a678bbd0dc3b2cab0b9894b6be"
+    },
+    {
+      "file": "04-11-536.png",
+      "seconds": 251.536008,
+      "time_evidence": "paused DOM video.currentTime",
+      "framing": "full viewport",
+      "observation": "Cube changes orientation against stable axes",
+      "sha256": "31ac2a491fe0b029f42d506bec1a6e8ab0b957c386a09b93b19608baf7813b95"
+    },
+    {
+      "file": "04-16-536.png",
+      "seconds": 256.536007,
+      "time_evidence": "paused DOM video.currentTime",
+      "framing": "full viewport",
+      "observation": "Pink arrow labeled Eigenvector through cube",
+      "sha256": "9b06c6db06d84e779461236d75c0984ed9c956f1c2d160f1358fe5a4018fb90d"
+    },
+    {
+      "file": "04-21-536.png",
+      "seconds": 261.536006,
+      "time_evidence": "paused DOM video.currentTime",
+      "framing": "full viewport",
+      "observation": "Arrow relabeled Axis of rotation",
+      "sha256": "7e47ff4db2fae637a121c3087d8d2d914aa97ac9216acfd9e251b1bc72035503"
+    }
+  ]
+}

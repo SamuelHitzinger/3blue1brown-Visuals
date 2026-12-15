@@ -1,0 +1,16 @@
+{
+  "title": "Definition of BA",
+  "visual_iteration_only": true,
+  "duration": 26,
+  "beats": [
+    {
+      "id": "scene",
+      "start": 0,
+      "duration": 26,
+      "end": 26,
+      "narration": "(visual only)",
+      "visual": "The panel formula 'v \u21a6 S(Rv)' turns into the equation '(SR)v = S(Rv)'. On the left, the grid returns to its original position and v brightens. v then moves twice at the same time. A dotted yellow copy takes the two-step route through Rv to S(Rv). The real v jumps in one smooth motion as the grid is driven directly by the matrix SR, with the motion interpolated linearly between the identity and SR so every frame is true. Both reach exactly the same point, which pulses once, and the dotted copy is removed. In the panel, S and R then morph letter by letter into B and A, giving the general definition '(BA)v = B(Av)', while the concrete SR matrix stays below it.",
+      "cues": []
+    }
+  ]
+}

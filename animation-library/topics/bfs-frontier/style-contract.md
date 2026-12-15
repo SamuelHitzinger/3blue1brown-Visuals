@@ -1,0 +1,17 @@
+# BFS frontier — v7 representative proof contract
+
+Read ANI1 e1665aa9bdd1cc5ed4296fb42fb2a8e81da945e4f2c1cb1598c8a5d871d2c051 and ORCH1 9aa4ae93983401f681855c74f51f0a5b40f96c295f6eafc62fdedaf8010e7626, both ANI linked references, actual API and native runtime implementation. Personally viewed all three bundled baseline images before this design. Evidence is stills and source; reference motion similarity remains unverified.
+
+The approved component image makes persistent geometric participants and local expressions share a world; the derivative image uses an asymmetric construction. The rejected chart has a separate headline, inset plot and detached instructional footer. Transfer the first two mechanisms to one large persistent graph, without axes or a dashboard.
+
+Delivery: silent live native WebGPU canvas/seeker; no encoded video. Canonical 1280×720, 2D camera height 8 target origin, dark #080D18. Navigation occupies y0–44; transport y640–720. Uniform host fit into 1530×1039. Browser fullscreen unverified. All labels use world space, same camera as graph.
+
+Explicit required fixed graph: S,a,b,c,d,t; undirected edges S-a,S-b,a-c,b-c,c-d,b-t,d-t. Stable node-* and edge-* IDs. One vertex per graph identity throughout. Layout is illustrative and edge lengths carry no cost. White neutral vertices/edges; blue #7EA8FF first-discovery parent arrows and seen outlines; orange #FFAC66 current offer and rejected duplicate; violet #C7A0FF same current frontier {a,b}; teal #47D7C8 recovered route. Color roles persist.
+
+Concrete inference: expand every neighbor of S to obtain exactly {a,b}; from this same frontier a offers c first, b offers c again but cannot change its parent, then b offers t. Trace the retained t→b→S parent chain to expose two edges. The proof provides a compact smaller-layer witness; the later full lesson must unfold the explicit exhaustion/minimality argument and compare the four-edge alternative before making a general conclusion.
+
+Motion: forward offers travel on actual trimmed graph edges, stop outside vertex glyphs; parent arrows point backward along the same edges. The duplicate is rejected at c while its original parent remains. Trace t→b then b→S with a separate moving teal marker and accumulated route strokes. No font morph is needed; labels are immutable and operation annotations are removed before unrelated incoming annotations. Co-visible parent and duplicate labels deliberately refer to c together. Native checks will cover the actual compiled glyph layers and full connector routes, with source-bound JPEG review still required.
+
+Entry: empty canvas at t0, explicit camera; no predecessor. Establish graph at .2–.65. S frontier expands .65–1.3; settled layer1 1.3–1.65; a→c 1.65–2.35; establish parent 2.35–2.6; duplicate b→c 2.6–3.3; rejection hold3.3–3.9; b→t 3.9–4.6; parent result hold4.6–5; backward trace5–6.4; final reading hold6.4–8. Exit: original graph retained, same c with parent a, t parent b, b parent S, teal two-edge path, no duplicate c, no claim of unique shortest path. Executed states will be saved separately.
+
+Reject: geometric pulse speed interpreted as distance; duplicate c or reassigned parent; parent arrows mistaken for directed graph edges; animation merely highlights an unexplained route; remote caption used instead of local construction; co-visible annotations imply different active operations; controls cover graph or local algebra. Native correctness is not a visual verdict.

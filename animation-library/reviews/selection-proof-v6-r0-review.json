@@ -1,0 +1,39 @@
+{
+  "topic": "selection-frequency",
+  "candidate": "proof",
+  "sourceSha256": "772c7662f6d4400e004fdca2435525ea8f92b3650a77366bd8f82271d2bea937",
+  "duration": 7.999999999999989,
+  "reviewer": "/root",
+  "status": "Independent rendered review complete; author receipt pending",
+  "verdicts": {
+    "reasoning": "ready",
+    "visualReadability": "ready",
+    "referenceStyle": "ready",
+    "technicalDelivery": "ready"
+  },
+  "evidence": {
+    "nativeCaptures": "../production-captures/selection-frequency/proof-772c7662f6d4/captures.json",
+    "viewedCanonicalTimes": [1.2,2.25,3,3.5,4.141,4.142,4.5,5.55,6.4,7.999],
+    "viewedTallTimes": [7.999],
+    "viewports": [[1280,720],[1530,1039]],
+    "livePlaybackObservedTimes": [1.707,5.256,3.737,4.483],
+    "browserChecks": "Backward seek final hold to1.5; play advances units and reader clock through5.256, then reaches endpoint. Late semantic Pause found no match after endpoint rather than restarting. Second backward seek3.5, play3.737 and explicit semantic pause4.483 succeeded. Forward canonical seeks and settled final hold verified. Fullscreen not tested.",
+    "samplingPrecision": "Native input rejected4.141667; millisecond witnesses4.141 and4.142 bracket the reported closest approach.7.999 is within settled final hold, not claimed exact floating endpoint.",
+    "source": "../topics/selection-frequency/candidates/proof-772c7662f6d4.js",
+    "independentSubjectOracle": "selection-independent-oracle.json",
+    "nativeVerifierInspection": "Read verify.mjs and source-bound report.961 states check actual parent/glyph identity, inherited color, unit size, link endpoints, closest unit approach, glyph outlines, final pool count/spacing and enclosing bracket. Parent did not rerun author verifier. Final-bracket extent check uses conservative .15 halfwidth despite current .13 halfwidth; this does not weaken containment.",
+    "reference": "Previously viewed current copied-skill baseline images; judged concrete object/component correspondence, not palette alone. Reference temporal similarity not fully observed."
+  },
+  "findings": [
+    "Four teal A parents and eight orange a parents stay fixed with unchanged allele glyphs. Weights2 and1 sit above their respective groups. Every first unit and additional A unit emerges from its own retained parent connection.",
+    "At3.5 additional teal units descend; at4.141 and4.142 the closest A4 pair remains individually legible rather than merging. Final pool at4.5 has sixteen equal-size, equally spaced units: eight teal and eight orange. No individual changes allele.",
+    "At5.55 colored brackets and4 times2=8 /8 times1=8 name the two contribution groups. At6.4 and final, one neutral bracket includes both groups and the denominator8+8. Original p=1/3 remains with parent row; p prime=1/2 belongs to contribution pool.",
+    "Weighted expected contribution units and model-weight qualifiers bound the interpretation. No claim of exact realized offspring counts, directed mutation, universal allele superiority or inevitable evolution is displayed. Full lesson still must establish model/notation and equal-weight comparison.",
+    "Parent labels stay inside their own circles, weight labels attach to correct groups, and fan connectors remain readable against dark background. Canonical and tall fitted view preserve all annotations above controls. Local subtotal brackets are distinct from complete denominator.",
+    "The family/contribution construction performs the inference. Top and bottom formulas belong to different retained generations/quantities; they are not decorative headline and takeaway. Under-pool unit label identifies what counted shapes mean. No arbitrary axes or detached explanatory slogan replaces mechanism.",
+    "Color semantics and original objects persist during contribution motion. Ordered samples and sparse playback show a purposeful operation followed by readable count and normalization holds. Full lesson pacing remains a separate gate."
+  ],
+  "materialIssues": [],
+  "provenance": "Initial preflight size repair occurred before published candidate; author-origin reported by production. Production requested precise closest-approach witness. Parent inspected only released772c candidate and supplied no visible-defect cue before this independent gate.",
+  "limits": "Representative proof only. Full explanation not accepted. Stills and sparse live playback do not certify uninterrupted perceptual coverage. Author inspection receipt not read before saving this review."
+}

@@ -1,0 +1,84 @@
+--- v1/ANI1.md
++++ v2/ANI1.md
+@@ -57,6 +57,9 @@
+    brief emphasis on the exact active object, and real reading holds. Translate
+    a whole construction coherently when a new relation needs space. Avoid uniform
+    slide entrances, decorative camera drift, and repeated fade-in/hold/fade-out beats.
++   If freezing a physical process could imply a stable intermediate or stopped
++   motion, mark that instant as frozen for inspection and clear the cue on resume.
++   Teaching time and physical time are different; do not infer rates from holds.
+ 8. **Scope follows depth.** In a short clip, develop a small causal argument.
+    Do not silently turn a plural topic into a catalogue of four or five demos.
+    Preserve explicit user coverage; if it cannot fit, explain the timing conflict
+@@ -103,6 +106,23 @@
+ navigation and seeker occupy space even when the bare canvas looks clear.
+ Revise the proof before authoring all remaining beats.
+ 
++**Inspect your own rendered candidate before submission.** View source-bound native
++images of setup, the closest label/object approach, and result. After a repair,
++inspect the new rendering of the affected passage, not only the rejected image.
++Record source revision, times, image paths, and whether evidence is stills or
++playback. If rendering is centralized, obtain these images from the orchestrator;
++coordinate access to shared browser sessions. If unavailable, report the candidate
++as visually uninspected. Native state and numerical bounds do not replace this
++step, and author inspection does not replace the independent gate.
++
++Check what the renderer actually receives: compare critical compiled label text
++with its intended expression and inspect the displayed glyphs. Successful TeX
++compilation or measured bounds can describe the wrong string. In JavaScript,
++escape TeX backslashes correctly or use a suitable raw literal; reject accidental
++control characters. For live delivery, check both the authored aspect and the
++actual host viewport. Preserve world geometry and screen-space labels together
++when fitting the composition; camera changes alone may not do that.
++
+ **Run a separate style gate.** Use [review-gate.md](references/review-gate.md).
+ When delegation exists, an independent reviewer must inspect the actual proof and
+ reference, not just its source or a self-score. Mathematical correctness,
+--- v1/ORCH1.md
++++ v2/ORCH1.md
+@@ -44,7 +44,21 @@
+ 
+ Ask the author to return an executable scene module, cue-based action schedule, declared dependencies/mutations, and expected exit state. Modules continue shared objects on the master timeline; standalone wrappers are for previews. Do not rebuild persistent objects from screenshots in independent blank scenes.
+ 
++Require a compact author inspection receipt: exact candidate revision, native
++rendered setup/interior/result images viewed, sampled times, and remaining limits.
++An image of a rejected predecessor is not inspection of its repair. When renderer
++or browser access is shared, schedule one owner at a time to capture source-bound
++images, then let the author inspect them; use a separate production tab from the
++independent reviewer. Do not silently omit this step under concurrency pressure.
++If native rendering is unavailable, label the submission visually uninspected and
++retain the independent gate. Keep numerical checks, author inspection, production
++preflight, and independent acceptance as distinct evidence.
++
+ Execute each candidate from its verified entry. Check actual state, protected objects, mathematical/content invariants, duration, and cues. Review rendered frames for readability and layout, native playback for motion and pacing, and requested audio for synchronization and voicing. Include interior motion where labels approach objects or other labels, not only clean endpoints. Use an independent reviewer for perceptual review; code or stills alone cannot certify audiovisual behavior.
++
++Validate critical compiled text against intended labels, not just parser success
++or glyph bounds. Make scientific inspection holds distinguishable from elapsed
++physical time when an unmarked pause could change the implied mechanism.
+ 
+ Publish an immutable candidate source snapshot for each review, identified by hash
+ or equivalent revision. The live player must load that snapshot while the author
+@@ -75,4 +89,10 @@
+ coverage or browser limitations. Do not generate MP4s merely to satisfy a video
+ workflow when the user requested live-only delivery.
+ 
++After host or framing changes, also inspect the actual browser aspect, including a
++different aspect from the authored stage. Check world and screen-space annotations
++together after resize has settled. The host may uniformly fit a canonical stage;
++do not assume a fixed-height camera preserves horizontal visibility. Keep shared
++host validation separate from each scene's content and style review.
++
+ Deliver the live URL and launch command or playable video, plus editable sources, content/timing, runtime manifest, captions when applicable, and a concise verification report tied to actual artifacts. Claim completion only with this evidence and no unresolved major defects; otherwise preserve the best artifacts and state the exact remaining work.
+--- v1/ani1-references/review-gate.md
++++ v2/ani1-references/review-gate.md
+@@ -45,3 +45,10 @@
+ rechecks. Playback screenshots establish those sampled states, not uninterrupted
+ perceptual coverage of the whole animation. Do not manufacture independent
+ review when only the author inspected the output.
++
++Read the author's inspection receipt without inheriting its verdict. Confirm that
++its images show the submitted source, not an earlier failure or the baseline.
++Check displayed labels as expressions with meaning; successful compilation and
++clear glyph bounds cannot establish that the intended text survived escaping.
++For scientific motion, distinguish a frozen teaching instant from physical time.
++For live layouts, separate authored-stage readability from actual viewport fit.

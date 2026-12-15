@@ -1,0 +1,240 @@
+{
+  "passed": true,
+  "scope": "Independent numerics and actual CPU Manim animation/updater meshes; no encoded visual verdict",
+  "hashes": {
+    "scene.py": "9c4320614708b3f35e3d4d5f78abd7195a227e0945bf4e7f10eb5a92624d731b",
+    "model.py": "a377e48f7d45d1f5e3f466d347d84ff36e376c6b87412dea550c3a2bf7cc3d4e"
+  },
+  "numerical_samples": 1001,
+  "max_independent_total_error": 1.7763568394002505e-15,
+  "actual_updater_samples": [
+    {
+      "transition": [
+        -2,
+        -1
+      ],
+      "alpha": 0,
+      "c": -2.0,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -2.0,
+        -3.9999999999999982,
+        -1.9999999999999982
+      ]
+    },
+    {
+      "transition": [
+        -2,
+        -1
+      ],
+      "alpha": 0.1,
+      "c": -1.9885534204613025,
+      "arrow_mesh_error": 8.881784197001252e-16,
+      "wire_mesh_error": 8.881784197001252e-16,
+      "readouts": [
+        -1.9885534204613022,
+        -3.9771068409226036,
+        -1.9771068409226036
+      ]
+    },
+    {
+      "transition": [
+        -2,
+        -1
+      ],
+      "alpha": 0.25,
+      "c": -1.9298962834548918,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -1.9298962834548918,
+        -3.859792566909782,
+        -1.859792566909782
+      ]
+    },
+    {
+      "transition": [
+        -2,
+        -1
+      ],
+      "alpha": 0.5,
+      "c": -1.5,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -1.5,
+        -2.9999999999999996,
+        -0.9999999999999996
+      ]
+    },
+    {
+      "transition": [
+        -2,
+        -1
+      ],
+      "alpha": 0.75,
+      "c": -1.0701037165451082,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -1.0701037165451082,
+        -2.140207433090216,
+        -0.14020743309021588
+      ]
+    },
+    {
+      "transition": [
+        -2,
+        -1
+      ],
+      "alpha": 0.9,
+      "c": -1.0114465795386978,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -1.0114465795386978,
+        -2.022893159077395,
+        -0.022893159077395087
+      ]
+    },
+    {
+      "transition": [
+        -2,
+        -1
+      ],
+      "alpha": 1,
+      "c": -1,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -1.0,
+        -1.9999999999999996,
+        4.440892098500626e-16
+      ]
+    },
+    {
+      "transition": [
+        -1,
+        1
+      ],
+      "alpha": 0,
+      "c": -1.0,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -1.0,
+        -1.9999999999999996,
+        4.440892098500626e-16
+      ]
+    },
+    {
+      "transition": [
+        -1,
+        1
+      ],
+      "alpha": 0.1,
+      "c": -0.9771068409226047,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -0.9771068409226047,
+        -1.954213681845209,
+        0.04578631815479106
+      ]
+    },
+    {
+      "transition": [
+        -1,
+        1
+      ],
+      "alpha": 0.25,
+      "c": -0.8597925669097837,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        -0.8597925669097837,
+        -1.719585133819567,
+        0.2804148661804331
+      ]
+    },
+    {
+      "transition": [
+        -1,
+        1
+      ],
+      "alpha": 0.5,
+      "c": 0.0,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        0.0,
+        0.0,
+        2.0
+      ]
+    },
+    {
+      "transition": [
+        -1,
+        1
+      ],
+      "alpha": 0.75,
+      "c": 0.8597925669097839,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        0.8597925669097839,
+        1.7195851338195687,
+        3.7195851338195687
+      ]
+    },
+    {
+      "transition": [
+        -1,
+        1
+      ],
+      "alpha": 0.9,
+      "c": 0.9771068409226047,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        0.9771068409226047,
+        1.954213681845209,
+        3.954213681845209
+      ]
+    },
+    {
+      "transition": [
+        -1,
+        1
+      ],
+      "alpha": 1,
+      "c": 1,
+      "arrow_mesh_error": 0.0,
+      "wire_mesh_error": 0.0,
+      "readouts": [
+        1.0,
+        1.9999999999999996,
+        3.9999999999999996
+      ]
+    }
+  ],
+  "h": 0.8,
+  "area": 0.64,
+  "volume": 0.512,
+  "common_arrow_scale": 0.32,
+  "final_bounds": [
+    [
+      0.6,
+      -0.4,
+      -0.4
+    ],
+    [
+      1.4,
+      0.4,
+      0.4
+    ]
+  ],
+  "duration": 24,
+  "expected_frames": 1440
+}

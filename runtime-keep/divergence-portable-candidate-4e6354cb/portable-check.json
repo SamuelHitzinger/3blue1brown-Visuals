@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "candidate": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\.runtime\\divergence-portable-candidate-4e6354cb\\installed\\examples\\divergence-transfer",
+  "helper_package": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\.runtime\\package-review-80e70af5",
+  "full_duration": 406,
+  "expected_frames": 24360,
+  "focuses": [
+    {
+      "label": "opening",
+      "start": 0,
+      "end": 204,
+      "entry": "full_scene.py",
+      "class_name": "OpeningFocus"
+    },
+    {
+      "label": "mechanism",
+      "start": 172,
+      "end": 276,
+      "entry": "scene.py",
+      "class_name": "DivergenceMechanism"
+    },
+    {
+      "label": "boundary",
+      "start": 276,
+      "end": 406,
+      "entry": "lesson.py",
+      "class_name": "BoundaryFocus"
+    }
+  ],
+  "checks": [
+    "stdout numerical check",
+    "explicit report outside installation",
+    "full timeline equivalence",
+    "three supported focus clocks",
+    "isolated OpenGL entrypoint imports",
+    "installed tree byte identity and no new files"
+  ],
+  "source_hashes": {
+    "build_timeline.py": "d431faaf77ef6588ca0d8e3ca55f663e9a31c2937de84ce74372ab2af4aade7e",
+    "check.py": "8fcc220c38744231ada299737e914c0db8863b266ab0cec0e57d0d39c91467b8",
+    "film.json": "c0e9fd90a7d04bfde9c02d081cac4b14469852217f4e4e075df8823127e3d56a",
+    "full_scene.py": "b8b516c996096597202c8b4a67f999df55d9dc76c30c8c22421051fe755a16e3",
+    "lesson.py": "5901a6c3f60d05eec97143fea8612825e710b67a0b0fafd22c20456d105fb53d",
+    "lesson_parts.py": "d1bbc75cbcf35018f8ccf0d0ab5bd27b39de8972ab44d1911d8cb508dc670906",
+    "model.py": "3ae693a626512f608468b117b083f35c3ec70d0e468d008b8f885a2e3f939293",
+    "note-coverage.md": "61405421dfe632a96f88ed98e663068bc91c42444e0549f1c79459926fab1350",
+    "notes.md": "1ee250c234c4e5fc1b07622be276a4eb883079bd0d723baf3bf664af52a33c60",
+    "prelude.py": "4e5f5e311798f31dc2bc0657b3b436d58e85a9e8bde04bacf9e5b54d04fcea53",
+    "scene.py": "4ae0bcb4d05a5fcecf267b43febbf5a15d0364b536225b37aea855e2a4e0345b",
+    "symbol-ledger.md": "1f1727c64b08a322e1f07f6d395bb328cfaaadebea029d39fd03082085adf980"
+  },
+  "excluded": [
+    "author_contract.py",
+    "PLAN.md",
+    "timeline.json",
+    "raw notes PDF/pages",
+    "runners/reports/caches",
+    "nested studio copy"
+  ],
+  "not_tested": [
+    "GPU render from candidate",
+    "full-film visual acceptance",
+    "arbitrary start/end scene slicing"
+  ]
+}

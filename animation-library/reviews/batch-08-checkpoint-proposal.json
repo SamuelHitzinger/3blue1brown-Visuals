@@ -1,0 +1,34 @@
+{
+  "status": "proposal only; working skills remain v7 until third full accepted",
+  "trigger": "Three accepted full batch8 lessons, excluding proofs",
+  "evidence": [
+    "bfs-full-v7-r0-initial-independent-review.json",
+    "bfs-full-v7-r0-review.json",
+    "bfs-full-v7-r1-review.json",
+    "relu-full-v7-r0-accepted.json",
+    "buffer-full-v7-r0-accepted.json"
+  ],
+  "observedFailure": "Same edge-adjacent numeral convention introduced as unit edge count then reused as bare traversal ordinals; local arithmetic and final path total correct, but earlier convention makes later weights a plausible wrong reading. Author independently found; parent and production initially underweighted.",
+  "proposedChange": "Require relation review across separated passages when reusing a visual label convention for another quantity or role. Preserve established meaning, or explicitly distinguish new role at its object; color change and a correct final equation alone may not distinguish it.",
+  "minimalEditStrategy": "Extend existing combined-display and identity guidance, avoid a new universal label format or broad workflow. Preserve meaningful parameter changes, ordinal numbering with explicit context, and compact standard notation.",
+  "testsToPrepare": [
+    {
+      "case": "BFS earlier3 versus original78",
+      "purpose": "Reproduce actual failure with unit-cost context, not isolated endpoint only"
+    },
+    {
+      "case": "BFS earlier3 versus repaired78",
+      "purpose": "Accept explicit steps while preserving unweighted costs"
+    },
+    {
+      "case": "ReLU signed-score holds",
+      "purpose": "Accept same quantity changing value as point moves; no mandatory new noun per value"
+    },
+    {
+      "case": "Buffer molecule-to-amount transition",
+      "purpose": "Accept explicitly declared representation change; no ban on changing units when meaning is disclosed"
+    }
+  ],
+  "claimLimit": "Recognition or prospective samples cannot establish causal generation improvement; record actual source-bound outcomes and uncertainty.",
+  "retention": "Do not overwrite original downloads, original BFS r0 candidate/receipt, failed parent initial assessment, or v7 history."
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "gradient-projection",
+  "candidate": "scene",
+  "sha256": "12f599f800debe1536b21e0a16721b90db1bd122376f7b982b005c8e2da88b1b",
+  "reviewer": "/root",
+  "status": "provisional targeted repair; author inspection pending",
+  "verdicts": {
+    "reasoning": "revise",
+    "visual_readability": "unverified",
+    "reference_style": "revise",
+    "technical_delivery": "unverified"
+  },
+  "stillTimes": [
+    0,
+    27,
+    78
+  ],
+  "evidence": [
+    "../production-captures/gradient-projection/scene-12f599f800de/t27.00-1280x720.jpg"
+  ],
+  "finding": "At27s h=-0.400 blue actual sample sits left of the origin. White secant is limited to h=-0.1 through1, so does not visibly reach its defining sample. Source confirms fixed left endpoint Q.x-.2. Correct slope alone does not show the defining incidence.",
+  "repair": "Extend the white secant to include origin and current actual sample for positive and negative h; retain exact slope and existing two-sided limit construction. Reinspect repaired negative-h passage.",
+  "scope": "Source and production native still inspection only; no full live gate yet."
+}

@@ -1,0 +1,52 @@
+{
+  "source_sha256": "d73ab8698bce9724a3748347aa0514f8b8e926595c788464f2da5393f34c40b7",
+  "source": "proof.js",
+  "duration": 7.999999999999989,
+  "criticalIntervals": [
+    [
+      0.8,
+      1.6
+    ],
+    [
+      2,
+      3.2
+    ],
+    [
+      3.2,
+      4.4
+    ],
+    [
+      4.4,
+      6.4
+    ]
+  ],
+  "reviewStatus": "pending independent live gate",
+  "viewport": [
+    1280,
+    720
+  ],
+  "controls": {
+    "nav": [
+      0,
+      44
+    ],
+    "transport": [
+      640,
+      720
+    ]
+  },
+  "checks": [
+    "head-to-tail copy",
+    "same fixed material x through overlap",
+    "white line flat at exact cancellation",
+    "readable component labels at close approaches",
+    "departing packets retain signs and travel direction"
+  ],
+  "topic": "wave-superposition",
+  "candidate": "proof",
+  "skillVersion": "v1",
+  "sourceSha256": "d73ab8698bce9724a3748347aa0514f8b8e926595c788464f2da5393f34c40b7",
+  "url": "http://127.0.0.1:5175/?topic=wave-superposition&mode=proof",
+  "independentReviewer": "/root",
+  "status": "awaiting live review"
+}

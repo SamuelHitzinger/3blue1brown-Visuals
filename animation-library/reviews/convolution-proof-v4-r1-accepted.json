@@ -1,0 +1,51 @@
+{
+  "topic": "convolution-overlap",
+  "candidate": "proof",
+  "sha256": "007328a4c3473197504e4449eb4ff1b825cfc8a06e0d4876fdd909eb549bde8e",
+  "duration": 7.8,
+  "skillVersion": "v4",
+  "reviewer": "/root",
+  "status": "accepted after independent live review of r1 repair",
+  "verdicts": {
+    "reasoning": "ready",
+    "visual_readability": "ready",
+    "reference_style": "ready",
+    "technical_delivery": "ready"
+  },
+  "playbackSamples": [
+    1.608,
+    2.721
+  ],
+  "pauseObservedTime": 3.464,
+  "seekTimes": [
+    7.799,
+    0.8,
+    1.1,
+    5.45
+  ],
+  "canonicalImagesViewed": [
+    4.25
+  ],
+  "reasoning": "Support[0,3] intersect[x-2,x], unit-height product and persistent output sample match independent overlap model. Rigid copied width becomes output ordinate and stays linked during scan. Reflection is deferred to full lesson; initial .5 overlap means proof trail is intentionally partial.",
+  "style": "Actual plots share a causal operation: highlighted product, transferred measured width and retained live sample. No fixed title/footer/card explanation. Formula local to output; color roles stable. Widely routed connectors remain associated with their targets in inspected samples.",
+  "technical": "Read complete native verifier:913 samples check actual morph/rotation geometry, support, area, rigid transfer and output incidence, intended compiled strings and clearance. Play/pause/seeks and settled hold observed.11 PNG dimensions/times bound to source manifest.",
+  "limits": "Sampled native playback and screenshots, not every-frame perceptual review. Browser fullscreen API unverified. Full lesson must still earn reflection, zero-start trace and integral.",
+  "evidence": [
+    "../production-captures/convolution-overlap/proof-007328a4c347/capture-manifest.json",
+    "convolution-proof-v4-r0-revise.json",
+    "convolution-independent-oracle.json"
+  ],
+  "discoveryProvenance": "Convergent independent discovery: parent saved review before receiving author finding; author had independently found and proposed repair before receiving parent cue. No claim of wall-clock priority. Preserve author receipt unchanged; count author-triggered1,parent-cued0.",
+  "authorRenderReceipt": "../topics/convolution-overlap/candidates/proof-007328a4c347-author-inspection.json",
+  "authorInspection": "All seven current-source PNGs actually viewed by author; hashes verified, bounds and neighboring glyphs clear; no new sampled defect. Parent read complete receipt.",
+  "authorRepairCycles": 1,
+  "parentCorrectiveCycles": 0,
+  "priorFinding": {
+    "object": "output-area-relation",
+    "times": "visible from0.2 through7.8; observed at1.008,4.203,5.45,7.799",
+    "issue": "Displayed y(x)=integral f(tau)h(x-tau)d(tau) has no integration limits or stated domain. Standard indefinite-integral reading does not define the plotted scalar y(x). Visual geometry correctly depicts total product area, but notation does not explicitly express that operation.",
+    "requiredCorrection": "Use explicit definite integration over the real line, or clearly declared full-support bounds. Preserve actual overlap-to-ordinate construction. Recheck new integral glyph bounds against neighboring y(x) and x-value labels in canonical and tall frames.",
+    "severity": "reasoning notation ambiguity; targeted repair, not geometry or whole-composition failure"
+  },
+  "repairVerification": "Explicit whole-real-line limits visible in current canonical4.25 and tall7.799. Read seven-image current author receipt. Read native equivalence implementation/report:937 full-state comparisons, only formula tex differs. Unchanged-geometry evidence from r0 remains scoped to that proven equivalence. Current source SHA verified."
+}

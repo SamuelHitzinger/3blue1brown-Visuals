@@ -1,0 +1,52 @@
+{
+  "topic": "gradient-projection",
+  "candidate": "proof",
+  "sourceSha256": "b99fa72e49f62af45d7db8fcb5549e56b107b31ae817dcc35b049d3c989f2040",
+  "archivedSource": "C:\\Users\\samue\\OneDrive\\Documents\\ChatGPT\\Explanation Video Skill\\animation-library\\topics\\gradient-projection\\candidates\\proof-b99fa72e49f6.js",
+  "skillVersion": "v2",
+  "skillHashes": {
+    "ani1": "5ad3ac94e72239b767bd887bccc8d36576aa0ca4a0af365c93cac3c7e0f3a7a2",
+    "orch1": "d987d5d985034023f18bfffa4c8ba3b917f8798f941057975c756ff3450c5cfb"
+  },
+  "nativeDuration": 7.799999999999985,
+  "checks": {
+    "compile": "passed",
+    "repeatCompileAndSeekState": "passed",
+    "uniqueIds": "passed"
+  },
+  "sampledStates": [
+    {
+      "time": 0,
+      "objects": 80,
+      "stateSha256": "4ffa2e4722e023e14278fc9ce4ba578597d681dcee11efaf79bafd200fa6d1c6"
+    },
+    {
+      "time": 0.25,
+      "objects": 80,
+      "stateSha256": "4ffa2e4722e023e14278fc9ce4ba578597d681dcee11efaf79bafd200fa6d1c6"
+    },
+    {
+      "time": 1.9499999999999962,
+      "objects": 80,
+      "stateSha256": "39cbccb3e2e87cfbac913ed331c90f15cd3904888f88d29dd7b0b56f6b53212a"
+    },
+    {
+      "time": 3.8999999999999924,
+      "objects": 80,
+      "stateSha256": "5c98e037967cbf2726189bdc5c4bbdf1314c5b222db77339cc4f1e2f2bab5dd8"
+    },
+    {
+      "time": 5.849999999999989,
+      "objects": 80,
+      "stateSha256": "e035cdbbb4139dae292b0b2345d13f2a8fec152897d6ec5505906be041b962a1"
+    },
+    {
+      "time": 7.799999999999985,
+      "objects": 80,
+      "stateSha256": "4288dbdf56905db0589b6b969f063a2fb43b1c89e0a85b147529fc08eae8e3b2"
+    }
+  ],
+  "limitations": [
+    "Native execution only; live perceptual review belongs to independent parent reviewer."
+  ]
+}

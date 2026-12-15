@@ -1,0 +1,30 @@
+{
+  "topic":"euler-step-error",
+  "candidate":"scene",
+  "sourceSha256":"7793f0536d0a21f2a4c1ebe80aa280b6e009198319a07826a267a20707b0b597",
+  "duration":76,
+  "reviewer":"/root",
+  "status":"Independent repair review complete; current author receipt pending",
+  "verdicts":{"reasoning":"ready","visualReadability":"ready","referenceStyle":"ready","technicalDelivery":"ready"},
+  "baselineReview":"euler-full-v6-r0-review.json",
+  "baselineSourceSha256":"6326c309ed588d0803f97f71addb487151609e9e3f736f9e9f6c3d69ab054dfc",
+  "evidence":{
+    "nativeCaptures":"../production-captures/euler-step-error/scene-7793f0536d0a/captures.json",
+    "viewedCanonicalTimes":[42.25,43,44,44.25,44.5,44.75,45,45.5,46,47,48,76],
+    "viewedTallTimes":[45.5],
+    "captureIntegrity":"All13 source-bound JPEG hashes/dimensions/AX times verified against immutable source.",
+    "preservation":"Read exact two-line diff and complete verify-scene-a01-repair.mjs.9121-state report masks only third-rise-text opacity and requires every other executed field identical, entire states identical outside42–47.4561 full subject checks pass on current source. Prior full27-image review applies to unchanged content, not repaired opacity passage.",
+    "livePlayback":"Current repaired source advances42.213 to52.360, then explicit Pause.13 ordered fresh stills supply visual transition evidence; uninterrupted perceptual viewing is not claimed.",
+    "authorReceipt":"Not read or relayed before this record."
+  },
+  "findings":[
+    "42.25 shows outgoing third-step rise fading alone.43 and44 contain no competing rise expression; fourth-step construction starts thereafter.",
+    "44.25–47 shows only incoming fourth-step rise.45.5 canonical/tall now has one unambiguous0.25 times1.953125 expression; old0.25 times1.5625 is absent. Complete settled value and component geometry preserved.",
+    "42.25 old/new slope labels have separate vertical lanes and distinct step contexts. They do not reproduce A01 adjacent same-region rise grouping. No universal prohibition on simultaneous fading labels inferred.",
+    "48 and76 preserve previous correct endpoint values, accumulated-error bracket and layout. A02 leader crossing unchanged and still nonblocking under prior direct perceptual assessment.",
+    "Repair retains component-to-operand explanation, persistent identities and reading holds. No generic presentation structure introduced."
+  ],
+  "resolvedIssues":["A01"],
+  "materialIssues":[],
+  "limits":"Full acceptance still requires current author receipt and integrity binding. Baseline review preserves discovery provenance: author caught A01, parent initially underweighted it. Native equivalence is supporting evidence, not substitute for fresh visual repair inspection."
+}

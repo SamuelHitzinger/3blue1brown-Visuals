@@ -1,0 +1,113 @@
+{
+  "delivery": "silent live canvas",
+  "proofDuration": 7.6,
+  "proof": [
+    {
+      "start": 0,
+      "end": 0.2,
+      "action": "empty entry"
+    },
+    {
+      "start": 0.2,
+      "end": 0.7,
+      "action": "establish continuous templates, primer-started fragments and local labels"
+    },
+    {
+      "start": 0.7,
+      "end": 1.4,
+      "action": "setup inspection hold, explicitly marked"
+    },
+    {
+      "start": 1.4,
+      "end": 3.8,
+      "action": "A adds eight units at active 3′ end while fork opens"
+    },
+    {
+      "start": 3.8,
+      "end": 6.2,
+      "action": "B adds eight units at active 3′ end while fork opens"
+    },
+    {
+      "start": 6.2,
+      "end": 7.6,
+      "action": "result inspection hold, explicitly marked"
+    }
+  ],
+  "witnesses": {
+    "setup": [
+      1.1
+    ],
+    "hardestInterior": [
+      2.75,
+      5.15
+    ],
+    "result": [
+      7.6
+    ]
+  },
+  "full": {
+    "beats": [
+      {
+        "action": "Establish antiparallel template orientations and intact fork",
+        "start": 0,
+        "end": 5.7
+      },
+      {
+        "action": "RNA A supplies active 3-prime end",
+        "start": 5.7,
+        "end": 9.2
+      },
+      {
+        "action": "Direct DNA addition at moving 3-prime end; template reading and synthesis distinguished",
+        "start": 9.2,
+        "end": 14.6
+      },
+      {
+        "action": "Hold the chemical extension direction",
+        "start": 14.6,
+        "end": 18.6
+      },
+      {
+        "action": "Opposite RNA start on lower template",
+        "start": 18.6,
+        "end": 22.1
+      },
+      {
+        "action": "Lower new strand extends right; template direction earns this difference",
+        "start": 22.1,
+        "end": 29.7
+      },
+      {
+        "action": "Fork opens right; leading extension follows it while upper A extends left",
+        "start": 29.7,
+        "end": 38.6
+      },
+      {
+        "action": "Inspect exposed upper template with no new-strand continuation there",
+        "start": 38.6,
+        "end": 44.6
+      },
+      {
+        "action": "New RNA B primer placed on newly exposed template while fork continues opening",
+        "start": 44.6,
+        "end": 45.4
+      },
+      {
+        "action": "Inspect new 3-prime start",
+        "start": 45.4,
+        "end": 48.4
+      },
+      {
+        "action": "B extends left while lower strand and fork continue right",
+        "start": 48.4,
+        "end": 56.0
+      },
+      {
+        "action": "Name earned leading strand and lagging fragments; settled inspection hold",
+        "start": 56.0,
+        "end": 63.5
+      }
+    ],
+    "duration": 63.5
+  }
+}

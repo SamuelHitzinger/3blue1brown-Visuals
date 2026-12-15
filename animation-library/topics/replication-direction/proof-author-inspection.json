@@ -1,0 +1,78 @@
+{
+  "source": "animation-library/topics/replication-direction/proof.js",
+  "candidate": "animation-library/topics/replication-direction/candidates/proof-d63c463eba93.js",
+  "source_sha256": "d63c463eba939d1699dd54f89ec57b9d7db55e74f66c1c3dac4c149ccc6a97cf",
+  "author": "/root/animation_library_orchestrator/replication_author_v3",
+  "modality": "All five actual native PNGs viewed with view_image. Slider-seek still images only; no playback observed.",
+  "captures": [
+    {
+      "requestedTime": 1.1,
+      "actualSliderTime": 1.100000023841858,
+      "source": "/artifact/topics/replication-direction/candidates/proof-d63c463eba93.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/proof-d63c463eba93/t1.100-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 2.75,
+      "actualSliderTime": 2.75,
+      "source": "/artifact/topics/replication-direction/candidates/proof-d63c463eba93.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/proof-d63c463eba93/t2.750-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 5.15,
+      "actualSliderTime": 5.150000095367432,
+      "source": "/artifact/topics/replication-direction/candidates/proof-d63c463eba93.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/proof-d63c463eba93/t5.150-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requestedTime": 7.6,
+      "actualSliderTime": 7.598999977111816,
+      "source": "/artifact/topics/replication-direction/candidates/proof-d63c463eba93.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/proof-d63c463eba93/t7.599-1280x720.png",
+      "viewport": [
+        1280,
+        720
+      ],
+      "note": "Slider End key quantizes to7.599; inside settled final hold."
+    },
+    {
+      "requestedTime": 7.6,
+      "actualSliderTime": 7.598999977111816,
+      "source": "/artifact/topics/replication-direction/candidates/proof-d63c463eba93.js",
+      "path": "C:/Users/samue/OneDrive/Documents/ChatGPT/Explanation Video Skill/animation-library/production-captures/replication-direction/proof-d63c463eba93/t7.599-1530x1039.png",
+      "viewport": [
+        1530,
+        1039
+      ],
+      "note": "Settled after resize; final hold."
+    }
+  ],
+  "findings": [
+    "Setup: both antiparallel parental orientations and two RNA primer starts are readable; 3-prime end circles and their labels identify the left ends of both fragments.",
+    "2.75 s: fragment A is longer on the left with its end circle and 3-prime label moved together; B and both primer starts retain identity; fork is farther right.",
+    "5.15 s: A remains extended, B now extends left at its own active end; template-reading, synthesis and fork-opening arrows name distinct processes.",
+    "Settled canonical result: both added backbones stay incident to their orange active ends; both 3-prime labels clear the strokes. Adjacent A 5-prime and B 3-prime labels remain distinct and legible.",
+    "Taller settled viewport: entire construction, labels, navigation and seeker remain visible together. No text/control overlap observed.",
+    "Reference correspondence: continuous fork geometry owns the frame; local colors bind DNA, RNA and active ends. No detached panel or takeaway-card structure. Direction annotations support the actual accumulated strand geometry."
+  ],
+  "material_defects": [],
+  "disposition": "No material defect found in supplied stills. Freeze source unchanged; submit for independent parent gate.",
+  "limitations": [
+    "Sparse stills do not establish uninterrupted motion or pacing.",
+    "Native verifier provides sampled incidence and bound evidence; stills do not establish physical molecular trajectories.",
+    "Generic schematic intentionally omits molecular machinery and actual rates.",
+    "Parent assisted production capture; capture assistance is not independent acceptance."
+  ],
+  "provenance": "No parent content defect cue preceded this inspection. Earlier moveTo suspicion was explicitly withdrawn and disproved; no repair was made."
+}
