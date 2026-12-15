@@ -288,21 +288,24 @@ export class WebGLBackend {
       const atomsHere = Boolean(this.atoms?.hasDraws(batchIndex));
       let cinematic = false;
       if (batch.look) {
-        // Cinematic: atoms into single-sample scene targets, post chain into this view (color + restored depth).
-        if (!this.post && !this.postFailed) try { this.post = new GLPost(gl); } catch { this.postFailed = true; }
-        const rect = batch.rect ?? [0, 0, width, height];
-        if (this.post?.beginScene(rect, width, height)) {
-          if (atomsHere) this.atoms!.draw(batchIndex, atomCamera, 'cinematic');
-          this.post.composite(batch.look, c, rect, width, height, light); cinematic = true;
+        if (atomsHere) {
+          // Cinematic / post chain: atoms into single-sample scene targets, post chain into this view (color + restored depth).
+          if (!this.post && !this.postFailed) try { this.post = new GLPost(gl); } catch { this.postFailed = true; }
+          const rect = batch.rect ?? [0, 0, width, height];
+          if (this.post?.beginScene(rect, width, height)) {
+            this.atoms!.draw(batchIndex, atomCamera, 'cinematic');
+            this.post.composite(batch.look, c, rect, width, height, light); cinematic = true;
+          }
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(x, y, w, h); gl.enable(gl.SCISSOR_TEST); gl.scissor(x, y, w, h); gl.useProgram(this.program);
         }
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(x, y, w, h); gl.enable(gl.SCISSOR_TEST); gl.scissor(x, y, w, h); gl.useProgram(this.program);
-        // Degraded (no post chain): keep the look's background behind directly shaded atoms.
-        if (!cinematic) { gl.clearColor(...batch.look.background, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
+        // Non-atom view or degraded (no post chain): keep the look's background behind ordinary geometry / directly shaded atoms.
+        if (!cinematic && (atomsHere || batch.rect)) { gl.clearColor(...batch.look.background, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
       }
       const count = batch.floatCount / VERTEX_FLOATS;
       const commands = batch.commands ?? [{ first, count: batch.opaqueVertices, opaque: true }, { first: first+batch.opaqueVertices, count: count-batch.opaqueVertices, opaque: false }];
       const draw = (command: Extract<RenderCommand,{first:number}>) => {
-        gl.useProgram(this.program);gl.bindVertexArray(this.vao);gl.depthMask(command.opaque);
+        gl.useProgram(this.program);gl.bindVertexArray(this.vao);
+        if(command.noDepthTest){gl.disable(gl.DEPTH_TEST);gl.depthMask(false);}else{gl.enable(gl.DEPTH_TEST);gl.depthMask(command.opaque);}
         gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
         this.modelTextures.bind(command.modelMaterial);
         if(command.imageBinding){this.images??=new GLImages(gl);this.images.bind(command.imageBinding);gl.uniform1i(gl.getUniformLocation(this.program,'imageColor'),3);}
@@ -330,7 +333,7 @@ export class WebGLBackend {
       first += count;
     }
     this.images?.endFrame(); this.atoms?.endFrame();
-    gl.depthMask(true); gl.disable(gl.SCISSOR_TEST); gl.bindVertexArray(null);
+    gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.SCISSOR_TEST); gl.bindVertexArray(null);
     for (const [mesh,resource] of this.meshes) if (!used.has(mesh)) {
       gl.deleteBuffer(resource.vertices); gl.deleteBuffer(resource.indices); gl.deleteVertexArray(resource.vao); this.meshes.delete(mesh);
     }

@@ -57,8 +57,8 @@ const isText = (geometry: Geometry): boolean => geometry.kind === 'text' || geom
 
 /** textOnly skips shape tessellation while retaining groups and the text portions of mixed morphs. */
 export function buildDrawItems(frame:Frame,camera:CameraState,width:number,height:number,palette:PaletteResolver,view?:string,textOnly=false,retained?:RetainedGeometry,elementIds?:ReadonlySet<string>,assetGeometry?:AssetGeometryResolver):GeometryDrawItem[] {
-  // Anchor visibility needs opaque occluders even during text overlap inspection.
-  if((textOnly || elementIds) && frame.elements.some(e=>e.view===view && (!elementIds || elementIds.has(e.id)) && [e.geometry,e.morph?.from,e.morph?.to].some(g=>g?.labelOcclusion && g.labelOcclusion!=='depth'))) {
+  // Anchor visibility needs opaque occluders even during text overlap inspection (only hide/fade raycast occluders).
+  if((textOnly || elementIds) && frame.elements.some(e=>e.view===view && (!elementIds || elementIds.has(e.id)) && [e.geometry,e.morph?.from,e.morph?.to].some(g=>g?.labelOcclusion==='hide' || g?.labelOcclusion==='fade'))) {
     return buildDrawItems(frame,camera,width,height,palette,view,false,retained,undefined,assetGeometry)
       .filter(item=>(!textOnly || item.component==='content') && (!elementIds || elementIds.has(item.elementId)));
   }
@@ -113,6 +113,9 @@ export function buildDrawItems(frame:Frame,camera:CameraState,width:number,heigh
       labels.set(element.id, { point: origin, offset: viewportOffset, mode: labelGeometry.labelOcclusion,
         fitAnchor: element.billboard ? applyTransforms([0,0,0]) : undefined });
     }
+    // World-space labels in 3D (perspective > 0) draw on top without depth test by default so 3D geometry cannot hide them;
+    // opt out with labelOcclusion: 'depth' (or explicit 'overlay' | 'hide' | 'fade').
+    const noDepthTest = isText(labelGeometry) && element.space !== 'screen' && labelGeometry.labelOcclusion === undefined && camera.perspective > 0;
     let cameraDependentGeometry = false;
     const axes:Vec3[]=[[1,0,0],[0,1,0],[0,0,1]];
     const normalBasis=element.billboard&&element.space!=='screen'
@@ -144,7 +147,7 @@ export function buildDrawItems(frame:Frame,camera:CameraState,width:number,heigh
         for(const mesh of meshes) {
           const depth=Math.min(...mesh.centers.map(center=>depthAt(...center.map((_,axis)=>instanceOrigin[axis]+center.reduce((sum,v,i)=>sum+v*instanceBasis[i][axis],0)) as Vec3)));
           items.push({depth:element.space==='screen'?-1e9:depth,vertices:new Float32Array(0),
-            transparent:false,screen:element.space==='screen',groups,elementId:element.id,component:mesh.component,modelMaterial:mesh.modelMaterial,imageBinding:mesh.imageBinding,mesh,instance});
+            transparent:false,screen:element.space==='screen',...(noDepthTest?{noDepthTest:true}:{}),groups,elementId:element.id,component:mesh.component,modelMaterial:mesh.modelMaterial,imageBinding:mesh.imageBinding,mesh,instance});
         }
         continue;
       }
@@ -212,11 +215,11 @@ export function buildDrawItems(frame:Frame,camera:CameraState,width:number,heigh
         for(let j=0;j<vertices.length;j+=3*VERTEX_FLOATS) {
           const depth=depthAt((vertices[j]+vertices[j+VERTEX_FLOATS]+vertices[j+2*VERTEX_FLOATS])/3,
             (vertices[j+1]+vertices[j+VERTEX_FLOATS+1]+vertices[j+2*VERTEX_FLOATS+1])/3,(vertices[j+2]+vertices[j+VERTEX_FLOATS+2]+vertices[j+2*VERTEX_FLOATS+2])/3);
-          items.push({depth,vertices:vertices.subarray(j,j+3*VERTEX_FLOATS),transparent,screen,groups,imageBinding,modelMaterial:imported?.material,castShadow:castShadow&&component==='fill',elementId:element.id,component,retentionUnsafe,...(cameraDependentGeometry?{cameraDependentGeometry:true}:{})});
+          items.push({depth,vertices:vertices.subarray(j,j+3*VERTEX_FLOATS),transparent,screen,...(noDepthTest?{noDepthTest:true}:{}),groups,imageBinding,modelMaterial:imported?.material,castShadow:castShadow&&component==='fill',elementId:element.id,component,retentionUnsafe,...(cameraDependentGeometry?{cameraDependentGeometry:true}:{})});
         }
       } else {
         const depth=screen?-1e9:project([sumX/points.length,sumY/points.length,sumZ/points.length],camera,width,height).depth;
-        items.push({depth,vertices,transparent,screen,groups,imageBinding,modelMaterial:imported?.material,castShadow:castShadow&&component==='fill',elementId:element.id,component,retentionUnsafe,...(cameraDependentGeometry?{cameraDependentGeometry:true}:{})});
+        items.push({depth,vertices,transparent,screen,...(noDepthTest?{noDepthTest:true}:{}),groups,imageBinding,modelMaterial:imported?.material,castShadow:castShadow&&component==='fill',elementId:element.id,component,retentionUnsafe,...(cameraDependentGeometry?{cameraDependentGeometry:true}:{})});
       }
     };
     const contours=(paths:Vec3[][],alpha=1,color=element.fill,component:DrawComponent='fill'):void=>{if(color!=='none')addTriangles(triangulateContours(paths),color,alpha,undefined,component);};

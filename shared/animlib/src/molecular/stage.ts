@@ -57,7 +57,7 @@ export function createMolecularStage(deps: { kit: MolecularKit; choreography: Ch
   /** Anonymous blob shape variants chosen by id when no seed is given. */
   const BLOB_VARIANTS = 6;
   // 'navy' is the default WEHI-style look (deep blue fog + AO, world-unit distances for scale 0.1);
-  // 'cinematic' (or any other string) is passed through to the engine's look presets.
+  // 'cinematic', 'schematic' (or any other string) is passed through to the engine's look presets.
   const LOOKS: Record<string, AnyRecord> = {
     // Fog and focus follow the live camera distance (engine defaults), so zooms across scales stay legible.
     navy: { background: '#071226', ambientOcclusion: { radius: 1.5, strength: 0.95 }, fog: { color: '#071226', desaturate: 0.55 }, depthOfField: { maxBlur: 0.014 }, exposure: 1.05, toneMap: 'aces' },

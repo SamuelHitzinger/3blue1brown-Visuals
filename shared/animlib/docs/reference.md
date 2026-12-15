@@ -38,7 +38,10 @@ export default scene({ mode: '2d', end: 'hold' }, s => {
 - `scene` options: `mode: '2d' | '3d'` (default `'2d'`), `end: 'hold' | 'advance'`
   (default `'hold'`), `audio` (registered audio asset ID), `orbit` (default `true`
   in 3D, set `false` explicitly when unwanted), `background` (opaque palette token,
-  default the palette background `BLACK`), `lighting` (§11.2).
+  default the palette background `BLACK`), `look: 'cinematic' | 'schematic' | { ... }`
+  (`'schematic'` gives a flat slate-navy `#0D1117` background with exact palette colors
+  and no AO/fog/DOF for 2D or 3D explanatory diagrams; `'cinematic'` enables the deep
+  navy `#050b16` molecular post stack, §14.9), `lighting` (§11.2).
 - `end: 'advance'` moves on when forward playback reaches the end (the last
   scene always holds). Duration is the final cursor, or the audio length if
   longer. The application may impose stricter rules on controls/orbit.
@@ -829,10 +832,12 @@ export default scene({ mode: '3d', end: 'hold' }, s => {
   local positions. Values clamp, map linearly between evenly spaced stops and
   interpolate across triangles (no interior bands: refine where the field
   changes fast). Replaces fill RGB, keeps alpha/lighting. No automatic legend.
-- `labelOcclusion` (text/LaTeX): `'depth'` (default, per-glyph depth test),
-  `'overlay'` (draw over world geometry in its view), `'hide'` (hide when the
-  anchor is behind an opaque fill in the same view), `'fade'` (occluded at 20%).
-  Screen-space labels ignore it. There is no automatic label collision avoidance.
+- `labelOcclusion` (text/LaTeX): omitted renders on top of 3D geometry without
+  depth testing when `camera.perspective > 0` (and depth-tested in 2D); `'depth'`
+  opts into per-glyph 3D depth testing, `'overlay'` projects over world geometry
+  with viewport-fit shifting, `'hide'` hides when the anchor is behind an opaque
+  fill in the same view, `'fade'` dims occluded labels to 20%. Screen-space
+  labels ignore it. There is no automatic label collision avoidance.
 
 ### 11.8 Camera, orbit and 2D↔3D
 
@@ -1581,15 +1586,19 @@ export default scene({ mode: '3d', look: 'cinematic' }, s => {
 - `clearView: true` (background crowds): instances in the camera's sightline to
   its target, or nearly touching the lens, fade away each frame, for any camera
   path. Peripheral foreground molecules stay.
-- `look: 'cinematic'` (or an object overriding `background` (token or `#rrggbb`,
-  default `#050b16`), `ambientOcclusion: { radius (world, 0.5), strength (0.9) }`,
+- `look: 'cinematic' | 'schematic'` (or an object overriding `background` (token or
+  `#rrggbb`, default `#050b16`), `ambientOcclusion: { radius (world, 0.5), strength (0.9) }`,
   `fog: { color, near, far, desaturate (0.7) }` (eye distances; defaults camera
   distance → 2.2×), `depthOfField: { focus, range, maxBlur }` (focus defaults to
   `camera.focus.distance` or camera distance, so camera focus animations rack
   focus; `maxBlur` 0–0.04 of view height, default 0.012), `exposure`,
-  `toneMap: 'aces' | 'none'`; `false` disables an effect). It applies to atoms:
-  contact shading, haze toward the background, defocus. Ordinary elements
-  (labels, arrows) draw crisp on top, depth-tested against the atoms.
+  `toneMap: 'aces' | 'none'`; `false` disables an effect). `'schematic'` sets
+  background `#0D1117`, disables AO, fog and DOF, keeps `exposure: 1` and
+  `toneMap: 'none'` so flat palette colors stay exact (usable in both 2D and 3D
+  scenes, via `scene({ mode: '2d', look: 'schematic' })` or `s.look('schematic')`).
+  `'cinematic'` applies to atoms: contact shading, haze toward the background,
+  defocus. Ordinary elements (labels, arrows) draw crisp on top, depth-tested
+  against the atoms.
 - Composition: one or two focused hero molecules near the camera target, a
   dense dim crowd behind (fog and blur do the dimming), continuous gentle camera
   motion (`s.camera.path`), labels with `glow`.

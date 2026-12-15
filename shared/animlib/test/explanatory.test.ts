@@ -52,6 +52,34 @@ describe('explanatory geometry',()=>{
       expect(evaluateScene(c,0)).toEqual(f);
     }
   });
+  it('renders 3D world-space text and LaTeX labels on top without depth test by default, with opt-out to depth',async()=>{
+    const c=await compileSource("export default scene({mode:'3d'},s=>{s.box('b',{width:3,height:3,depth:1});s.text('t',{text:'Top',position:[0,0,-2]});s.latex('l',{tex:'x^2',position:[1,0,-2]});s.text('optout',{text:'Behind',position:[0,0,-2],labelOcclusion:'depth'});s.text('hud',{text:'HUD',space:'screen',position:[0,120]});s.wait(1);});");
+    const f=evaluateScene(c,0);
+    const items=buildDrawItems(f,f.camera,640,480,paletteResolver());
+    // Default 3D labels stay in world space but draw after 3D geometry with depth test disabled.
+    const tItem=items.find(i=>i.elementId==='t' && i.component==='content')!;
+    const lItem=items.find(i=>i.elementId==='l' && i.component==='content')!;
+    const optOut=items.find(i=>i.elementId==='optout' && i.component==='content')!;
+    const boxItem=items.find(i=>i.elementId==='b' && i.component==='fill')!;
+    expect(tItem.noDepthTest).toBe(true);
+    expect(lItem.noDepthTest).toBe(true);
+    expect(optOut.noDepthTest).toBeUndefined();
+    expect(boxItem.noDepthTest).toBeUndefined();
+    // Composed draw order places noDepthTest labels after depth-tested 3D geometry and marks commands noDepthTest.
+    const { composeItems } = await import('../src/composition.js');
+    const composed=composeItems(items.filter(i=>!i.screen),0);
+    const lastDepthTested=composed.commands.reduce((last,cmd,i)=>'first' in cmd && !cmd.noDepthTest ? i : last,-1);
+    const firstNoDepth=composed.commands.findIndex(cmd=>'first' in cmd && cmd.noDepthTest);
+    expect(firstNoDepth).toBeGreaterThan(lastDepthTested);
+
+    // 2D scenes (perspective === 0) keep normal depth-tested rendering.
+    const c2d=await compileSource("export default scene({mode:'2d'},s=>{s.text('t',{text:'2D'});s.latex('l',{tex:'x'});s.wait(1);});");
+    const f2d=evaluateScene(c2d,0);
+    const items2d=buildDrawItems(f2d,f2d.camera,640,480,paletteResolver());
+    expect(items2d.find(i=>i.elementId==='t' && i.component==='content')!.noDepthTest).toBeUndefined();
+    expect(items2d.find(i=>i.elementId==='l' && i.component==='content')!.noDepthTest).toBeUndefined();
+  });
+
   it('uses displayed overlay footprints and hidden anchors in overlap diagnostics',async()=>{
     const c=await scene("s.box('b',{width:3,height:3,depth:1});s.text('a',{text:'TEXT',position:[1,0,-2],labelOcclusion:'overlay'});s.text('b-label',{text:'TEXT',position:[1,0,-2],labelOcclusion:'overlay'});s.text('hidden',{text:'TEXT',position:[1,0,-2],labelOcclusion:'hide'})");
     const f=evaluateScene(c,0),issues=detectOverlaps(f,{width:640,height:480});

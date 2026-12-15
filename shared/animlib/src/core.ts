@@ -8,6 +8,8 @@ export { detectOverlaps, detectSceneOverlaps } from "./overlap.js";
 export { validateRenderableScene } from './render-validation.js';
 export { getLocalBounds, getWorldBounds, getCameraBounds, getScreenBounds } from "./bounds.js";
 export { Color, THREE_BLUE_ONE_BROWN_PALETTE } from "./palette.js";
+export { CINEMATIC_BACKGROUND, SCHEMATIC_BACKGROUND, resolveLook, validateLook } from "./look.js";
+export type { ResolvedLook } from "./look.js";
 export { importPDB } from './molecular-data.js';
 export { createMolecularEnvelope, createMolecularEnvelopeParts } from './molecular-envelope.js';
 export type { MolecularEnvelopeOptions, MolecularEnvelopePartsOptions } from './molecular-envelope.js';

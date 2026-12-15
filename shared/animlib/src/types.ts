@@ -86,7 +86,7 @@ export interface Material {
 export interface Geometry extends ExplanatoryGeometry {
   /** Static host-owned mesh; inline vertices/indices/normals are mutually exclusive. */
   asset?: AssetGeometryRef;
-  /** Text/LaTeX: default depth tests glyphs; other modes act on the whole label anchor. */
+  /** Text/LaTeX: omitted renders on top without depth test in 3D (perspective > 0) and depth-tested in 2D; set "depth" to opt into 3D depth testing, or "overlay" / "hide" / "fade" for anchor-based modes. */
   labelOcclusion?: "depth" | "overlay" | "hide" | "fade";
   kind: "circle" | "sphere" | "rectangle" | "path" | "line" | "arrow" | "text" | "latex" | "mesh" | "group" | "model" | "atoms";
   model?: ModelReference;
@@ -309,7 +309,7 @@ export interface SceneOptions {
   background?: PaletteColor;
   /** Omitted inherits across handoffs; "studio" resets to the original lighting. */
   lighting?: SceneLighting | "studio";
-  /** Cinematic post stack (SSAO, fog, depth of field, tone mapping, FXAA). Not inherited. */
+  /** Scene look preset ('cinematic' post stack or 'schematic' flat #0D1117 background) or custom LookOptions. Not inherited. */
   look?: SceneLook;
 }
 
