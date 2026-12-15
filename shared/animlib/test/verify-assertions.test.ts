@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { withOfflineScene } from '../src/core.js';
-import { CONTACT_MIN_GAP, evaluateAssertions, validateAssertion } from '../src/verify/assertions.js';
+import {
+  CONTACT_MIN_GAP, DEFAULT_LEGIBLE_MIN_HEIGHT, DEFAULT_SAFE_AREA_MARGIN,
+  evaluateAssertions, hostSceneAssertions, labelGlyphHeight, validateAssertion,
+} from '../src/verify/assertions.js';
 import type { Assertion } from '../src/verify/assertions.js';
 import { compileExpression } from '../src/verify/expr.js';
 
@@ -244,5 +247,211 @@ describe('review round 4: no false passes', () => {
   it('legible measures glyph extent, so a rotated tiny label fails', async () => {
     const scene = `export default scene({ mode: '2d' }, s => { s.text('t', { text: 'a long but tiny caption', position: [0, 0], fontSize: 0.08, rotation: Math.PI / 2 }); s.wait(1); });`;
     expect((await run(scene, [{ kind: 'legible', during: [0, 1] }]))[0].status).toBe('fail');
+  });
+});
+
+describe('real glyph-height legibility', () => {
+  it('uses base font size (em) height so tall multiline/fraction LaTeX with tiny glyphs fails', async () => {
+    const tallFraction = (size: number) => `export default scene({ mode: '2d' }, s => {
+      s.latex('eq', { tex: String.raw\`\\frac{\\frac{a+b}{c+d}}{\\frac{e+f}{g+h}}\`, position: [0, 0], fontSize: ${size} });
+      s.wait(1);
+    });`;
+    const multiline = (size: number) => `export default scene({ mode: '2d' }, s => {
+      s.latex('lines', { tex: String.raw\`\\begin{aligned}x &= 1\\\\y &= 2\\\\z &= 3\\end{aligned}\`, position: [0, 0], fontSize: ${size} });
+      s.wait(1);
+    });`;
+    // At camera height 8, fontSize 0.14 gives em = 0.0175 (< 0.028) even though the multi-level fraction box is > 0.05 tall.
+    const [badFrac] = await run(tallFraction(0.14), [{ kind: 'legible', during: [0, 1] }]);
+    expect(badFrac.status).toBe('fail');
+    expect(badFrac.measured).toBeCloseTo(0.14 / 8, 4);
+    expect(badFrac.limit).toBe(DEFAULT_LEGIBLE_MIN_HEIGHT);
+
+    const [badMulti] = await run(multiline(0.14), [{ kind: 'legible', during: [0, 1] }]);
+    expect(badMulti.status).toBe('fail');
+    expect(badMulti.measured).toBeCloseTo(0.14 / 8, 4);
+
+    // Readable fontSize 0.30 at camera height 8 (em = 0.0375 >= 0.028) passes.
+    const [goodFrac] = await run(tallFraction(0.3), [{ kind: 'legible', during: [0, 1] }]);
+    expect(goodFrac.status).toBe('pass');
+    expect(goodFrac.measured).toBeCloseTo(0.3 / 8, 4);
+
+    // Exemplar-sized label (0.24 at camera height 8 -> 0.030) passes the 0.028 default.
+    const exemplarLike = `export default scene({ mode: '2d' }, s => {
+      s.text('coupling', { text: 'weak coupling', position: [0, 0], fontSize: 0.24 });
+      s.latex('det', { tex: String.raw\`\\det A = 1\`, space: 'screen', position: [0, 120], fontSize: 30 });
+      s.wait(1);
+    });`;
+    const [exRes] = await run(exemplarLike, [{ kind: 'legible', during: [0, 1] }]);
+    expect(exRes.status).toBe('pass');
+    expect(exRes.measured).toBeCloseTo(0.24 / 8, 4);
+
+    // Screen-space label too small at 720p (16 / 720 = 0.0222 < 0.028) fails.
+    const smallScreen = `export default scene({ mode: '2d' }, s => {
+      s.text('tiny', { text: 'Small HUD', space: 'screen', position: [0, 0], fontSize: 16 });
+      s.wait(1);
+    });`;
+    const [smRes] = await run(smallScreen, [{ kind: 'legible', during: [0, 1] }]);
+    expect(smRes.status).toBe('fail');
+    expect(smRes.measured).toBeCloseTo(16 / 720, 4);
+
+    // Rotated legible label still passes; helper matches.
+    const rotated = `export default scene({ mode: '2d' }, s => {
+      s.text('rot', { text: 'Vertical', position: [0, 0], fontSize: 0.32, rotation: Math.PI / 2 });
+      s.wait(1);
+    });`;
+    await withOfflineScene(rotated, {}, sampler => {
+      expect(labelGlyphHeight(sampler.sample(0), 'rot', { width: 1280, height: 720 })).toBeCloseTo(0.32 / 8, 4);
+    });
+    expect((await run(rotated, [{ kind: 'legible', during: [0, 1] }]))[0].status).toBe('pass');
+  });
+});
+
+describe('safeArea assertion', () => {
+  it('passes centered labels and fails labels intruding into the margin or clipped at an edge', async () => {
+    const centered = `export default scene({ mode: '2d' }, s => {
+      s.text('ok', { text: 'Centered', position: [0, 0], fontSize: 0.4 });
+      s.wait(1);
+    });`;
+    const [ok] = await run(centered, [{ kind: 'safeArea', during: [0, 1] }]);
+    expect(ok.status).toBe('pass');
+    expect(ok.limit).toBe(DEFAULT_SAFE_AREA_MARGIN);
+    expect(ok.measured!).toBeGreaterThan(0.04);
+
+    // At 1280x720, half height is 360px; 4% margin is 28.8px. Placing a 30px label at y = 345 puts its top past the margin.
+    const nearEdge = `export default scene({ mode: '2d' }, s => {
+      s.text('edge', { text: 'Too high', space: 'screen', position: [0, 345], fontSize: 30 });
+      s.wait(1);
+    });`;
+    const [failEdge] = await run(nearEdge, [{ kind: 'safeArea', during: [0, 1] }]);
+    expect(failEdge.status).toBe('fail');
+    expect(failEdge.measured!).toBeLessThan(0.04);
+    expect(failEdge.worstAt).toBe(0);
+    expect(failEdge.detail).toMatch(/edge.*top/);
+
+    // Clipped completely off the right edge.
+    const clipped = `export default scene({ mode: '2d' }, s => {
+      s.text('clip', { text: 'Clipped off right', space: 'screen', position: [620, 0], fontSize: 30 });
+      s.wait(1);
+    });`;
+    const [failClip] = await run(clipped, [{ kind: 'safeArea', during: [0, 1] }]);
+    expect(failClip.status).toBe('fail');
+    expect(failClip.measured!).toBeLessThan(0);
+    expect(failClip.detail).toMatch(/clip.*right/);
+
+    // Hidden label (opacity <= 0.05) outside safe area is ignored; opacity 0.1 fails.
+    const faded = (op: number) => `export default scene({ mode: '2d' }, s => {
+      s.text('f', { text: 'Corner', space: 'screen', position: [620, 0], fontSize: 30, opacity: ${op} });
+      s.wait(1);
+    });`;
+    expect((await run(faded(0.04), [{ kind: 'safeArea', during: [0, 1] }]))[0].status).toBe('pass');
+    expect((await run(faded(0.1), [{ kind: 'safeArea', during: [0, 1] }]))[0].status).toBe('fail');
+
+    // ids filtering and hostSceneAssertions helper.
+    const mixed = `export default scene({ mode: '2d' }, s => {
+      s.text('good', { text: 'Inside', position: [0, 0], fontSize: 0.4 });
+      s.text('bad', { text: 'Outside', space: 'screen', position: [620, 0], fontSize: 30 });
+      s.wait(1);
+    });`;
+    const [onlyGood, onlyBad] = await run(mixed, [
+      { kind: 'safeArea', during: [0, 1], ids: ['good'] },
+      { kind: 'safeArea', during: [0, 1], ids: ['bad'] },
+    ]);
+    expect(onlyGood.status).toBe('pass');
+    expect(onlyBad.status).toBe('fail');
+    expect(hostSceneAssertions(5).map(a => a.kind)).toEqual(['legible', 'safeArea']);
+    expect(() => validateAssertion({ kind: 'safeArea', during: [0, 1], margin: 0.5 }, 'x')).toThrow(/margin/);
+  });
+});
+
+describe('textClear transition coverage', () => {
+  it('fails when one label fades out while another fades in on the same spot, and passes when sequential', async () => {
+    // Short 0.16s crossfade tucked between 0.25s grid ticks (1.04..1.20) so old 4fps sampling would have missed it.
+    const crossfade = `export default scene({ mode: '2d' }, s => {
+      const a = s.text('a', { text: 'Phase One', position: [0, 0], fontSize: 0.5 });
+      const b = s.text('b', { text: 'Phase Two', position: [0, 0], fontSize: 0.5, opacity: 0 });
+      s.wait(1.04);
+      s.play([a.fadeOut(), b.fadeIn()], { duration: 0.16 });
+      s.wait(0.8);
+    });`;
+    const [crossRes] = await run(crossfade, [{ kind: 'textClear', during: [0, 2] }]);
+    expect(crossRes.status).toBe('fail');
+    expect(crossRes.worstAt!).toBeGreaterThan(1.04);
+    expect(crossRes.worstAt!).toBeLessThan(1.2);
+    expect(crossRes.detail).toMatch(/a × b/);
+
+    // Sequential fade-out then fade-in on the exact same spot passes cleanly.
+    const sequential = `export default scene({ mode: '2d' }, s => {
+      const a = s.text('a', { text: 'Phase One', position: [0, 0], fontSize: 0.5 });
+      const b = s.text('b', { text: 'Phase Two', position: [0, 0], fontSize: 0.5, opacity: 0 });
+      s.wait(0.5);
+      s.play(a.fadeOut(), { duration: 0.4 });
+      s.play(b.fadeIn(), { duration: 0.4 });
+      s.wait(0.7);
+    });`;
+    const [seqRes] = await run(sequential, [{ kind: 'textClear', during: [0, 2] }]);
+    expect(seqRes.status).toBe('pass');
+
+    // Respects the > 0.05 opacity threshold.
+    const threshold = (op: number) => `export default scene({ mode: '2d' }, s => {
+      s.text('a', { text: 'Overlap', position: [0, 0], fontSize: 0.5, opacity: 1 });
+      s.text('b', { text: 'Overlap', position: [0, 0], fontSize: 0.5, opacity: ${op} });
+      s.wait(1);
+    });`;
+    expect((await run(threshold(0.04), [{ kind: 'textClear', during: [0, 1] }]))[0].status).toBe('pass');
+    expect((await run(threshold(0.08), [{ kind: 'textClear', during: [0, 1] }]))[0].status).toBe('fail');
+  });
+});
+
+describe('noOverprint assertion', () => {
+  it('flags visible unmapped replacement morphs and substantial cross-label box overprints', async () => {
+    // 1) Visible unmapped LaTeX replacement morph on one ID (detectOverlaps cannot catch single-ID morphs).
+    const unmappedLatex = `export default scene({ mode: '2d' }, s => {
+      const eq = s.latex('eq', { tex: 'x^2 + 1', position: [0, 0], fontSize: 0.6 });
+      s.wait(0.5);
+      s.play(eq.morphTo({ kind: 'latex', tex: 'y = 2x', fontSize: 0.6 }, { map: {} }), { duration: 0.5 });
+      s.wait(0.5);
+    });`;
+    const [badMorph] = await run(unmappedLatex, [{ kind: 'noOverprint', during: [0, 1.5] }]);
+    expect(badMorph.status).toBe('fail');
+    expect(badMorph.detail).toMatch(/eq/);
+
+    // 2) Named-part LaTeX morph is a valid transform, not an overprint.
+    const mappedLatex = `export default scene({ mode: '2d' }, s => {
+      const eq = s.latex('eq', { tex: String.raw\`\\animpart{lhs}{x^2}=\\animpart{rhs}{4}\`, position: [0, 0], fontSize: 0.6 });
+      s.wait(0.3);
+      s.play(eq.morphTo({ kind: 'latex', tex: String.raw\`\\animpart{lhs}{x}=\\animpart{rhs}{2}\`, fontSize: 0.6 }, { map: { lhs: 'lhs', rhs: 'rhs' } }), { duration: 0.5 });
+      s.wait(0.3);
+    });`;
+    expect((await run(mappedLatex, [{ kind: 'noOverprint', during: [0, 1.1] }]))[0].status).toBe('pass');
+
+    // 3) Fade out -> change at zero opacity -> fade in passes.
+    const cleanReplace = `export default scene({ mode: '2d' }, s => {
+      const eq = s.latex('eq', { tex: 'x^2 + 1', position: [0, 0], fontSize: 0.6 });
+      s.wait(0.3);
+      s.play(eq.fadeOut(), { duration: 0.3 });
+      s.play(eq.morphTo({ kind: 'latex', tex: 'y = 2x', fontSize: 0.6 }, { map: {} }), { duration: 0.2 });
+      s.play(eq.fadeIn(), { duration: 0.3 });
+      s.wait(0.3);
+    });`;
+    expect((await run(cleanReplace, [{ kind: 'noOverprint', during: [0, 1.4] }]))[0].status).toBe('pass');
+
+    // 4) Distinct label drawn inside the bounding box of an existing label (> 30% of smaller box, even inside the hole of 'O').
+    const boxOverprint = `export default scene({ mode: '2d' }, s => {
+      s.text('ring', { text: 'O', position: [0, 0], fontSize: 2 });
+      s.text('dot', { text: '.', position: [0, 0], fontSize: 0.2 });
+      s.wait(1);
+    });`;
+    const [boxRes] = await run(boxOverprint, [{ kind: 'noOverprint', during: [0, 1] }]);
+    expect(boxRes.status).toBe('fail');
+    expect(boxRes.measured!).toBeGreaterThan(0.3);
+    expect(boxRes.detail).toMatch(/ring × dot|dot × ring/);
+
+    // 5) Same-text fontSize morph is valid (renders one layer).
+    const scaleText = `export default scene({ mode: '2d' }, s => {
+      const t = s.text('t', { text: 'Energy', position: [0, 0], fontSize: 0.4 });
+      s.play(t.morphTo({ kind: 'text', text: 'Energy', fontSize: 0.6 }), { duration: 0.5 });
+      s.wait(0.5);
+    });`;
+    expect((await run(scaleText, [{ kind: 'noOverprint', during: [0, 1] }]))[0].status).toBe('pass');
   });
 });

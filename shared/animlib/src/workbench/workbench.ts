@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { SceneCompileError, getScreenBounds, withOfflineScene } from '../core.js';
 import type { AssetRegistry } from '../core.js';
 
-import { evaluateAssertions } from '../verify/assertions.js';
+import { DEFAULT_LEGIBLE_MIN_HEIGHT, evaluateAssertions, labelGlyphHeight } from '../verify/assertions.js';
 import type { Assertion, AssertionResult } from '../verify/assertions.js';
 /** The slice of the native renderer (tools/offline-render.mjs: WebGPU via Dawn, ffmpeg) the workbench uses. */
 interface Gpu { readonly format: string; dispose(): void }
@@ -127,11 +127,12 @@ export class Workbench {
           else if (clipped && (clipped.left < width * 0.02 || clipped.right > width * 0.98 || clipped.top < height * 0.02 || clipped.bottom > height * 0.98) && area(full) < width * height * 0.5) edge.push(id);
           if (clipped) { left = Math.min(left, clipped.left); top = Math.min(top, clipped.top); right = Math.max(right, clipped.right); bottom = Math.max(bottom, clipped.bottom); }
         }
-        // Legibility: visible text / LaTeX whose on-screen height is under ~2.2% of the frame (≈ 16 px at 720p).
+        // Legibility: visible text / LaTeX whose projected glyph (em) height is under DEFAULT_LEGIBLE_MIN_HEIGHT of the frame.
         const small: string[] = [];
         for (const e of frame.elements) {
           if ((e.geometry.kind !== 'text' && e.geometry.kind !== 'latex') || e.opacity < 0.5) continue;
-          try { const b = getScreenBounds(frame, e.id, { width, height, clip: true, assetGeometry: sampler.assetGeometry }); if (b && b.bottom > b.top && b.bottom - b.top < height * 0.022) small.push(e.id); } catch { /* no bounds */ }
+          const h = labelGlyphHeight(frame, e.id, { width, height });
+          if (h !== undefined && h < DEFAULT_LEGIBLE_MIN_HEIGHT) small.push(e.id);
         }
         if (!(right > left)) return { time, span: [0, 0] as [number, number], offset: [0, 0] as [number, number], offscreen, edge, small };
         const r = (v: number) => Math.round(v * 100) / 100;
