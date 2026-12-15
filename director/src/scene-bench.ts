@@ -11,18 +11,16 @@ import type { Kit } from './plan.ts';
 import type { BeatTiming } from './timing.ts';
 
 export interface NarratedScene { beats: BeatTiming[]; duration: number; kit?: Kit }
-/** The look a kit renders in must be the one the scene declares (fades and backgrounds assume it). */
-const LOOK = /\blook\s*:\s*(['"])(schematic|cinematic)\1/;
-
 export class SceneBench {
   readonly bench: Workbench;
   readonly scene: NarratedScene;
   constructor(bench: Workbench, scene: NarratedScene) { this.bench = bench; this.scene = scene; }
   full(source: string) { return withNarration(source, this.scene); }
+  /** The look a kit renders in must be the one the scene declares (fades and backgrounds assume it), read from the compiled scene. */
   async compile(source: string, expected?: { ids?: string[]; duration?: number }) {
     const report = await this.bench.compile(this.full(source), expected);
     if (!report.ok || !this.scene.kit || lookFor(this.scene.kit) !== 'schematic') return report; // molecular stages set the cinematic look themselves
-    const want = lookFor(this.scene.kit), got = LOOK.exec(source)?.[2];
+    const want = lookFor(this.scene.kit), got = report.look;
     return got === want ? report : { ...report, warnings: [...report.warnings, `Declare look: '${want}' in the scene options (kit ${this.scene.kit}${got ? `, not '${got}'` : ''}).`] };
   }
   check(source: string, assertions: Assertion[]) { return this.bench.check(this.full(source), assertions); }

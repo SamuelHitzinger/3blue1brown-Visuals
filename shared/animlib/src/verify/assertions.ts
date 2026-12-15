@@ -121,7 +121,7 @@ export type Assertion =
   | { kind: 'ropeIntegrity'; id: string; during: Interval; maxStretch?: number; maxContour?: number; why?: string }
   | { kind: 'cutHolds'; ids: string[]; during: Interval; why?: string }
   | { kind: 'legible'; during: Interval; minHeight?: number; ids?: string[]; why?: string }
-  | { kind: 'safeArea'; during: Interval; margin?: number; ids?: string[]; why?: string }
+  | { kind: 'safeArea'; during: Interval; margin?: number; bottom?: number; ids?: string[]; why?: string }
   | { kind: 'strandIntegrity'; id: string; during: Interval; whole?: boolean; why?: string };
 
 export const ASSERTION_KINDS = ['exists', 'onScreen', 'moves', 'still', 'near', 'apart', 'smooth', 'follows', 'areaRatio', 'textClear', 'noOverprint', 'contact', 'ropeIntegrity', 'strandIntegrity', 'cutHolds', 'legible', 'safeArea'] as const;
@@ -157,7 +157,7 @@ export const ASSERTION_DOC = `Assertions (scene-local seconds; ids are scene ele
 - {"kind":"textClear","during"} — no two visible (opacity > 0.05) text/LaTeX labels overlap on screen, including mid-fade during transitions.
 - {"kind":"noOverprint","during","maxOverlap"?:0.3} — no visible (opacity > 0.05) text/LaTeX label overprints another label (> maxOverlap of the smaller label's screen box) or performs a visible unmapped whole-expression morph on one id; fade out completely before replacing or use named \\animpart morphs.
 - {"kind":"legible","during","minHeight"?:0.028,"ids"?:[...]} — every visible label's projected glyph (em) height is at least minHeight of the frame height (~30 px at 1080p; base font size scale, not the multiline/fraction box; host adds this for the whole scene); with ids, those labels must also be present, text and visible throughout (a missing title fails).
-- {"kind":"safeArea","during","margin"?:0.04,"ids"?:[...]} — every visible (opacity > 0.05) text/LaTeX label's screen box lies inside the frame inset by margin on every side (host adds this for the whole scene).
+- {"kind":"safeArea","during","margin"?:0.04,"bottom"?:margin,"ids"?:[...]} — every visible (opacity > 0.05) text/LaTeX label's screen box lies inside the frame inset by margin on every side (bottom: a larger inset for the bottom edge, e.g. a subtitle band) (host adds this for the whole scene).
 - {"kind":"contact","a","b","during","maxGap"} — molecular (atoms) elements: the closest atom surfaces of a and b stay within maxGap world units (molecular scenes: 1 unit = 1 nm, so 0.3 = 3 Å) — real contact, not bounding boxes; only atoms still present count. a / b may select atoms of an element: "dna@bp:40-70" (both strands), "dna@strand1:40-70", "dna@strand2:40-70", "rpa@chain:A", "x@group:a-b". "minGap" bounds interpenetration: atom surfaces may not overlap deeper than that (default -0.15: deposited complexes touch at about -0.1 with these radii; anything deeper is a clash). Sampled 10 times per second.
 - {"kind":"ropeIntegrity","id","during","maxStretch"?:1.2,"maxContour"?:1.08} — two checks in one kind. With a bare id (a dynamic DNA / flexible strand): axis strain — no segment stretched beyond maxStretch × its rest length and total contour within maxContour of rest. With a strand or base-pair selection ("dna@strand2:0-219"): material — every selected nucleotide is present in the strand's own material and consecutive nucleotide centroids stay within 0.9 nm (maxStretch / maxContour do not apply). Base pairs are 0-based.
 - {"kind":"strandIntegrity","id":"dna@strand1:0-159","during","whole"?:false} — the selected strand material: every selected nucleotide present in the strand's own material and consecutive nucleotide centroids within 0.9 nm (a hand-off display never stands in for material); requires a strand or base-pair selection; with whole: true the selection must cover the entire molecule.
@@ -199,7 +199,7 @@ export function validateAssertion(a: unknown, path: string): Assertion {
     case 'noOverprint': if (x.maxOverlap !== undefined) { num('maxOverlap', 0); if ((x.maxOverlap as number) > 1) throw new Error(`${path}.maxOverlap must be ≤ 1.`); } break;
     case 'contact': str('a'); str('b'); num('maxGap'); if (x.minGap !== undefined && (typeof x.minGap !== 'number' || !Number.isFinite(x.minGap))) throw new Error(`${path}.minGap must be a number (negative = allowed interpenetration).`); parseTarget(x.a as string); parseTarget(x.b as string); break;
     case 'legible': if (x.minHeight !== undefined) num('minHeight'); if (x.ids !== undefined && (!Array.isArray(x.ids) || !x.ids.length || !x.ids.every(i => typeof i === 'string' && i.trim()))) throw new Error(`${path}.ids must list label element ids.`); break;
-    case 'safeArea': if (x.margin !== undefined) { num('margin', 0); if ((x.margin as number) >= 0.5) throw new Error(`${path}.margin must be < 0.5.`); } if (x.ids !== undefined && (!Array.isArray(x.ids) || !x.ids.length || !x.ids.every(i => typeof i === 'string' && i.trim()))) throw new Error(`${path}.ids must list label element ids.`); break;
+    case 'safeArea': if (x.margin !== undefined) { num('margin', 0); if ((x.margin as number) >= 0.5) throw new Error(`${path}.margin must be < 0.5.`); } if (x.bottom !== undefined) { num('bottom', 0); if ((x.bottom as number) >= 0.5) throw new Error(`${path}.bottom must be < 0.5.`); } if (x.ids !== undefined && (!Array.isArray(x.ids) || !x.ids.length || !x.ids.every(i => typeof i === 'string' && i.trim()))) throw new Error(`${path}.ids must list label element ids.`); break;
     case 'strandIntegrity': str('id'); if (!/@(strand1|strand2|bp):\d+-\d+$/.test(x.id as string)) throw new Error(`${path}.id must select strand material, e.g. "dna@strand1:0-159" (strandIntegrity checks nucleotides, not the rope axis).`); parseTarget(x.id as string); if (x.whole !== undefined && typeof x.whole !== 'boolean') throw new Error(`${path}.whole must be a boolean.`); break;
     case 'cutHolds': if (!Array.isArray(x.ids) || !x.ids.length) throw new Error(`${path}.ids must list element ids.`); break;
     case 'ropeIntegrity': str('id'); parseTarget(x.id as string); if (x.maxStretch !== undefined) num('maxStretch', 1); if (x.maxContour !== undefined) num('maxContour', 1); break;
@@ -610,10 +610,11 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
                 ['top', b.top / viewport.height],
                 ['bottom', (viewport.height - b.bottom) / viewport.height],
               ];
-              let clearance = Infinity, edge = 'left';
-              for (const [name, value] of edges) if (value < clearance) { clearance = value; edge = name; }
+              // The tightest edge relative to what it requires (the bottom may require more, e.g. under subtitles).
+              let clearance = Infinity, edge = 'left', slack = Infinity;
+              for (const [name, value] of edges) { const need = name === 'bottom' ? (a.bottom ?? margin) : margin; if (value - need < slack) { slack = value - need; clearance = value; edge = name; } }
               if (clearance < worst) { worst = clearance; worstAt = t; }
-              if (clearance < margin && !violations.has(e.id)) violations.set(e.id, { t, edge, clearance });
+              if (slack < 0 && !violations.has(e.id)) violations.set(e.id, { t, edge, clearance });
             }
           }
           if (named) {
@@ -622,7 +623,7 @@ export function evaluateAssertions(assertions: Assertion[], sampler: Sampler, vi
           }
           if (!violations.size && unmeasured) return { ...base, status: 'unknown', coverage, detail: `A visible label could not be measured (${unmeasured}): its screen box could not be projected.` };
           if (!violations.size) return { ...base, status: 'pass', measured: Number.isFinite(worst) ? worst : undefined, limit: margin, unit: 'edge clearance / frame dimension', ...(Number.isFinite(worst) ? { worstAt } : {}), coverage, detail: `Every visible label stays inside the ${(margin * 100).toFixed(1)}% safe-area margin.` };
-          return { ...base, status: 'fail', measured: worst, limit: margin, unit: 'edge clearance / frame dimension', worstAt, coverage, detail: `Label outside ${(margin * 100).toFixed(1)}% safe area: ${[...violations].slice(0, 8).map(([id, v]) => `${id} (${v.edge} clearance ${(v.clearance * 100).toFixed(1)}% at ${v.t.toFixed(2)} s)`).join(', ')}${violations.size > 8 ? ', …' : ''}.` };
+          return { ...base, status: 'fail', measured: worst, limit: margin, unit: 'edge clearance / frame dimension', worstAt, coverage, detail: `Label outside the ${(margin * 100).toFixed(1)}%${a.bottom !== undefined ? ` (bottom ${(a.bottom * 100).toFixed(1)}%)` : ''} safe area: ${[...violations].slice(0, 8).map(([id, v]) => `${id} (${v.edge} clearance ${(v.clearance * 100).toFixed(1)}% at ${v.t.toFixed(2)} s)`).join(', ')}${violations.size > 8 ? ', …' : ''}.` };
         }
         case 'textClear': {
           const sampleTimes = transitionTimes(a.during, sampler.duration, 10, sampler.scene);

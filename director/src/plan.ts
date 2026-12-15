@@ -9,7 +9,7 @@
  */
 import { validateAssertion, ASSERTION_DOC } from './assertions.ts';
 import type { Assertion } from './assertions.ts';
-import { checkTime, estimateSeconds, resolveTime } from './timing.ts';
+import { BEAT_ID, checkTime, estimateSeconds, resolveTime } from './timing.ts';
 import type { BeatTiming, TimeRef } from './timing.ts';
 
 /** Visual kits. Every kit but `molecular` renders in the flat schematic look; `molecular` is the opt-in
@@ -87,7 +87,8 @@ function scene(value: unknown, path: string, narrated: boolean): SceneDraft {
   if (o.mode !== '2d' && o.mode !== '3d') throw new Error(`${path}.mode must be "2d" or "3d".`);
   const beats = narrated ? list(o.beats, `${path}.beats`, 1, 16).map((b, i) => {
     const p = `${path}.beats[${i}]`, x = obj(b, p);
-    return { id: id(x.id, `${p}.id`), say: text(x.say, `${p}.say`, 420), pauseAfter: num(x.pauseAfter ?? 0, `${p}.pauseAfter`, 0, 8), focus: text(x.focus, `${p}.focus`, 600) };
+    if (typeof x.id !== 'string' || !BEAT_ID.test(x.id) || x.id === 'start' || x.id === 'end') throw new Error(`${p}.id must be a short beat id of letters and digits, like "b3" (no hyphens; not "start" or "end").`);
+    return { id: x.id, say: text(x.say, `${p}.say`, 420), pauseAfter: num(x.pauseAfter ?? 0, `${p}.pauseAfter`, 0, 8), focus: text(x.focus, `${p}.focus`, 600) };
   }) : [];
   unique(beats.map(b => b.id), `${path} beat ids`);
   if (beats.some(b => b.id === 'start' || b.id === 'end')) throw new Error(`${path}: "start" and "end" are reserved; name beats like "b1".`);

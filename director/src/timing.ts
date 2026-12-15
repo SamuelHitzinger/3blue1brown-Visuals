@@ -20,7 +20,20 @@ export interface BeatTiming {
   words: { id: string; text: string; start: number; end: number }[];
 }
 
-const ANCHOR = /^(start|end|[a-z][a-z0-9-]{0,47}(?:\.end)?)\s*(?:([+-])\s*(\d+(?:\.\d+)?))?$/;
+/** Beat ids: a letter, then letters or digits (no hyphens, so "b2-1" always means one second before b2). */
+/** Captions mode burns up to two subtitle lines into the bottom of the frame (fraction of its height): labels stay above. */
+export const CAPTION_BAND = 0.17;
+export const BEAT_ID = /^[a-z][a-z0-9]{0,15}$/;
+/** The one anchor grammar: validation, resolution and the sandbox prelude all use this source. */
+const ANCHOR_SOURCE = String.raw`^(?:(start|end)|([a-z][a-z0-9]{0,15})(\.end)?)\s*(?:([+-])\s*(\d+(?:\.\d+)?))?$`;
+const ANCHOR = new RegExp(ANCHOR_SOURCE);
+export interface Anchor { base: 'start' | 'end' | 'beat'; beat?: string; speechEnd: boolean; offset: number }
+export function parseAnchor(v: string): Anchor | undefined {
+  const m = ANCHOR.exec(v.trim());
+  if (!m) return undefined;
+  const offset = m[4] ? (m[4] === '-' ? -1 : 1) * Number(m[5]) : 0;
+  return m[1] ? { base: m[1] as 'start' | 'end', speechEnd: false, offset } : { base: 'beat', beat: m[2], speechEnd: Boolean(m[3]), offset };
+}
 
 /** Checks a time reference before any narration exists: numbers in [0, duration], anchors that name a beat. */
 export function checkTime(v: unknown, path: string, ctx: { beats?: Set<string>; duration?: number; narrated: boolean }): TimeRef {
@@ -32,28 +45,22 @@ export function checkTime(v: unknown, path: string, ctx: { beats?: Set<string>; 
   }
   if (typeof v !== 'string') throw new Error(`${path} must be a time: seconds${ctx.narrated ? ' (only 0) or a beat anchor like "b2", "b2.end", "b2+1.5", "end-1"' : ''}.`);
   if (!ctx.narrated) throw new Error(`${path} must be a number of seconds (this film has no narration beats).`);
-  const m = ANCHOR.exec(v.trim());
-  if (!m) throw new Error(`${path} "${v}" is not a time anchor: use "<beatId>", "<beatId>.end", optionally "+1.5" / "-0.5", or "start" / "end".`);
-  const base = m[1].replace(/\.end$/, '');
-  if (base !== 'start' && base !== 'end' && !ctx.beats?.has(base)) throw new Error(`${path} "${v}" names no beat of this scene (beats: ${[...(ctx.beats ?? [])].join(', ')}).`);
+  const a = parseAnchor(v);
+  if (!a) throw new Error(`${path} "${v}" is not a time anchor: use "<beatId>", "<beatId>.end", optionally "+1.5" / "-0.5", or "start" / "end".`);
+  if (a.base === 'beat' && !ctx.beats?.has(a.beat!)) throw new Error(`${path} "${v}" names no beat of this scene (beats: ${[...(ctx.beats ?? [])].join(', ')}).`);
   return v.trim();
 }
 
 /** Seconds for a time reference, given the scene's resolved beats and duration. */
 export function resolveTime(v: TimeRef, beats: Map<string, BeatTiming>, duration: number): number {
   if (typeof v === 'number') return v;
-  const m = ANCHOR.exec(v);
-  if (!m) throw new Error(`Bad time anchor "${v}".`);
-  let t: number;
-  if (m[1] === 'start') t = 0;
-  else if (m[1] === 'end') t = duration;
-  else {
-    const end = m[1].endsWith('.end'), b = beats.get(m[1].replace(/\.end$/, ''));
-    if (!b) throw new Error(`Time anchor "${v}" names no beat.`);
-    t = end ? b.speechEnd : b.start;
-  }
-  if (m[2]) t += (m[2] === '-' ? -1 : 1) * Number(m[3]);
-  return t;
+  const a = parseAnchor(v);
+  if (!a) throw new Error(`Bad time anchor "${v}".`);
+  if (a.base === 'start') return a.offset;
+  if (a.base === 'end') return duration + a.offset;
+  const b = beats.get(a.beat!);
+  if (!b) throw new Error(`Time anchor "${v}" names no beat.`);
+  return (a.speechEnd ? b.speechEnd : b.start) + a.offset;
 }
 
 export const words = (text: string) => text.trim().split(/\s+/).filter(Boolean).length;
@@ -77,9 +84,9 @@ export function narrationPrelude(beats: BeatTiming[], duration: number): string 
   const data = { duration: r(duration), beats: beats.map(b => ({ id: b.id, say: b.say, start: r(b.start), speechEnd: r(b.speechEnd), end: r(b.end), words: b.words.map(w => [w.text, r(w.start), r(w.end)]) })) };
   return `const __narration = (() => { const d = ${JSON.stringify(data)}; const byId = Object.fromEntries(d.beats.map(b => [b.id, b])); `
     + `const norm = w => String(w).toLowerCase().replace(/[^\\p{L}\\p{N}'-]+/gu, ''); `
-    + `const at = ref => { if (typeof ref === 'number') return ref; const m = /^(start|end|[a-z][a-z0-9-]*(?:\\.end)?)\\s*(?:([+-])\\s*(\\d+(?:\\.\\d+)?))?$/.exec(String(ref).trim()); if (!m) throw new Error('__narration.at: bad anchor ' + ref); `
-    + `let t; if (m[1] === 'start') t = 0; else if (m[1] === 'end') t = d.duration; else { const b = byId[m[1].replace(/\\.end$/, '')]; if (!b) throw new Error('__narration.at: no beat ' + m[1]); t = m[1].endsWith('.end') ? b.speechEnd : b.start; } `
-    + `return m[2] ? t + (m[2] === '-' ? -1 : 1) * Number(m[3]) : t; }; `
+    + `const at = ref => { if (typeof ref === 'number') return ref; const m = new RegExp(${JSON.stringify(ANCHOR_SOURCE)}).exec(String(ref).trim()); if (!m) throw new Error('__narration.at: bad anchor ' + ref); `
+    + `let t; if (m[1] === 'start') t = 0; else if (m[1] === 'end') t = d.duration; else { const b = byId[m[2]]; if (!b) throw new Error('__narration.at: no beat ' + m[2]); t = m[3] ? b.speechEnd : b.start; } `
+    + `return m[4] ? t + (m[4] === '-' ? -1 : 1) * Number(m[5]) : t; }; `
     + `const word = (beat, w) => { const b = byId[beat]; if (!b) throw new Error('__narration.word: no beat ' + beat); const x = b.words.find(v => norm(v[0]) === norm(w)); if (!x) throw new Error('__narration.word: "' + w + '" is not spoken in ' + beat); return x[1]; }; `
     + `return Object.freeze({ duration: d.duration, beats: Object.freeze(d.beats.map(b => Object.freeze({ id: b.id, say: b.say, start: b.start, speechEnd: b.speechEnd, end: b.end }))), at, word }); })(); `;
 }

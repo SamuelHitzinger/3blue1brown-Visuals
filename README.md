@@ -22,7 +22,7 @@ adapter; for voice, `ELEVENLABS_API_KEY` / `ELEVENLABS_VOICE_ID` in the environm
 ## How a film is made (`director/`)
 
 ```
-topic ─► plan: script beats + visual plan ─► editor (≤ 2 revisions) ─► narration ─► resolve beats to seconds
+topic ─► plan: script beats + visual plan ─► editor (≤ 3 revisions, fails closed) ─► narration ─► resolve beats to seconds
       ─► per scene: author ⇄ host checks ─► critic ─► ≤ 2 repairs ─► render ─► frame-accurate assembly
       ─► film.mp4 (+ film.srt) or film.draft.mp4
 ```
@@ -35,10 +35,13 @@ topic ─► plan: script beats + visual plan ─► editor (≤ 2 revisions) �
    staged and retired) and WEHI mechanism rules (what changes, what causes it, what keeps moving).
 2. **Editor** (`editorial.ts`). A separate session reads the script as a teacher and editor — truth, teaching,
    picture/word sync, speakability, pacing, feasibility — before anything is spent. Major notes go back to the
-   planner (at most two revisions).
+   planner (at most three revisions). The gate fails closed: an editor error, or a plan still not approved, stops
+   the run; the approval is stored with the plan's hash and the request (`editorial/approval.json`), so a resumed
+   run never uses an edited plan or one made for a different request.
 3. **Narration** (`narration/`). `voice`: ElevenLabs per beat (`with-timestamps`, PCM 24 kHz, neighbouring text
    for prosody), word times from the character alignment, cached per beat in `~/.cache/film-narration`
-   (`FILM_NARRATION_CACHE`), never retried after a request was sent. `captions`: the same timing from a reading
+   (`FILM_NARRATION_CACHE`), never retried after a request was sent; a run reuses its own `audio/` while the
+   script and voice are unchanged. `captions`: the same timing from a reading
    clock, no audio. `none`: a labels-only film on numeric times.
 4. **Resolve** (`timing.ts`). Beat anchors become seconds; the scene's length is its narration (0.8 s lead-in,
    beats and pauses, 1.2 s tail). Scene sources get a read-only `__narration` object on their first line
@@ -46,7 +49,8 @@ topic ─► plan: script beats + visual plan ─► editor (≤ 2 revisions) �
 5. **Author** (`author.ts`). A session writes the scene through host tools on immutable candidates — `compile`,
    `edit`, `check`, `look`, `docs`, `dispute`, `submit`. Submission is gated: it compiles, creates every planned
    entity, hits the duration, declares its kit's look, and passes every undisputed assertion — the plan's plus the
-   host's on every scene: glyph height at delivery size (`legible`), 4% safe margins (`safeArea`), no overlapping
+   host's on every scene, measured at the delivery size: glyph height (`legible`), 4% safe margins (`safeArea`; in
+   captions mode labels also stay above the bottom 17% caption band), no overlapping
    labels including mid-fade (`textClear`), no expression drawn over a visible one (`noOverprint`), state kept
    across cuts (`cutHolds`).
 6. **Review** (`critic.ts`). A separate session judges gate-passing candidates from 2×640 px frames with the words

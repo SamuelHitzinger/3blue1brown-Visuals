@@ -23,7 +23,21 @@ export function llmConfig(env: Record<string, string | undefined> = process.env)
   };
 }
 
-export type LlmErrorCode = 'CONFIG' | 'AUTH' | 'MODEL' | 'LIMIT' | 'PROVIDER' | 'ABORTED' | 'TURN_LIMIT' | 'OUTPUT';
+/**
+ * Provider error text for debug logs: credentials (bearer tokens, key=value secrets, long key-like strings),
+ * e-mail addresses and URL query strings are masked, and the text is capped.
+ */
+export function redact(text: string): string {
+  return text
+    .replace(/\b(bearer|basic)\s+[^\s"',;]+/gi, '$1 [redacted]')
+    .replace(/\b([\w-]*(?:key|token|secret|password|authorization|cookie|session)[\w-]*)(["']?\s*[:=]\s*["']?)[^\s"',;&}]+/gi, '$1$2[redacted]')
+    .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, '[email]')
+    .replace(/(https?:\/\/[^\s?"']+)\?[^\s"']*/g, '$1?[redacted]')
+    .replace(/\b(?=[A-Za-z0-9_\-]*\d)(?=[A-Za-z0-9_\-]*[A-Za-z])[A-Za-z0-9_\-]{32,}\b/g, '[redacted]')
+    .slice(0, 600);
+}
+
+export type LlmErrorCode ='CONFIG' | 'AUTH' | 'MODEL' | 'LIMIT' | 'PROVIDER' | 'ABORTED' | 'TURN_LIMIT' | 'OUTPUT';
 export class LlmError extends Error {
   readonly code: LlmErrorCode; readonly retryable: boolean;
   constructor(code: LlmErrorCode, message: string, retryable = false) {
@@ -99,7 +113,7 @@ export class PiLlm implements Llm {
           await runtime.getAuth(this.config.provider, { minOAuthValidityMs: Math.max(0, remaining) + 60_000, signal: task.signal }).catch(() => undefined);
           attempt--; continue;
         }
-        if (process.env.FILM_DEBUG) console.error(`[llm] attempt ${attempt} failed: ${failure.code} ${failure.message}${error instanceof Error && !(error instanceof LlmError) ? ` (${error.message.slice(0, 300)})` : ""}`);
+        if (process.env.FILM_DEBUG) console.error(`[llm] attempt ${attempt} failed: ${failure.code} ${redact(failure.message)}${error instanceof Error && !(error instanceof LlmError) ? ` (${redact(error.message).slice(0, 300)})` : ""}`);
         if (!failure.retryable || attempt >= 3) throw failure;
         await new Promise(ok => setTimeout(ok, 2000 * 2 ** (attempt - 1)));
       }
@@ -157,7 +171,7 @@ export class PiLlm implements Llm {
       const last = [...session.messages].reverse().find(m => m.role === 'assistant') as { stopReason?: string; errorMessage?: string } | undefined;
       if (last?.stopReason === 'length') throw new LlmError('OUTPUT', 'Response exceeded the output limit.');
       if (!terminatedBy && last?.stopReason !== 'stop') {
-        if (process.env.FILM_DEBUG) console.error('[llm] stop', last?.stopReason, last?.errorMessage);
+        if (process.env.FILM_DEBUG) console.error('[llm] stop', last?.stopReason, redact(last?.errorMessage ?? ''));
         throw classify(new Error(last?.errorMessage ?? 'Incomplete model response'));
       }
       return { text: session.getLastAssistantText()?.trim() ?? '', turns, ...(terminatedBy ? { terminatedBy } : {}) };

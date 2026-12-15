@@ -17,6 +17,7 @@ import { makeFilm } from './film.ts';
 import type { FilmEvent } from './film.ts';
 import { PiLlm } from './llm.ts';
 import type { FilmRequest } from './planner.ts';
+import { maxFilmSeconds } from './planner.ts';
 import { NARRATION_MODES } from './plan.ts';
 import type { NarrationMode } from './plan.ts';
 import { narrationEnv } from './narration/index.ts';
@@ -59,7 +60,7 @@ async function main() {
     const narration = flag('narration', 'voice') as NarrationMode;
     if (!NARRATION_MODES.includes(narration)) throw new Error(`--narration must be one of ${NARRATION_MODES.join(', ')}.`);
     request = { topic: args[1], seconds: Number(flag('seconds', '60')), narration, ...(flag('audience') ? { audience: flag('audience') } : {}), ...(flag('notes') ? { notes: flag('notes') } : {}) };
-    if (!(request.seconds >= 8 && request.seconds <= 600)) throw new Error('--seconds must be 8–600.');
+    if (!(request.seconds >= 8 && request.seconds <= maxFilmSeconds(narration))) throw new Error(`--seconds must be 8–${maxFilmSeconds(narration)} for --narration ${narration}.`);
     out = flag('out', join('films', slug(request.topic)))!;
   } else if (command === 'resume' && args[1]) {
     out = args[1]; request = JSON.parse(await readFile(join(out, 'request.json'), 'utf8'));

@@ -50,7 +50,7 @@ export interface CompileDiagnostic { code: string; severity: string; message: st
  * `ids` are the element ids seen at sampled times (every `idSampling.step` s plus the end), not an exhaustive
  * inventory: an element that exists only between samples can be missed.
  */
-export interface CompileReport { ok: boolean; duration?: number; ids?: string[]; idSampling?: { step: number; samples: number }; marks?: Record<string, number>; error?: string; diagnostic?: CompileDiagnostic; warnings: string[] }
+export interface CompileReport { ok: boolean; duration?: number; ids?: string[]; /** The scene's declared look preset ('custom' for look options, absent when none is declared). */ look?: string; idSampling?: { step: number; samples: number }; marks?: Record<string, number>; error?: string; diagnostic?: CompileDiagnostic; warnings: string[] }
 
 export function diagnostic(error: unknown): string {
   if (error instanceof SceneCompileError) {
@@ -88,7 +88,8 @@ export class Workbench {
         const warnings: string[] = [];
         if (expected?.ids) { const missing = expected.ids.filter(id => !ids.has(id)); if (missing.length) warnings.push(`Planned entities missing (create them with exactly these ids): ${missing.join(', ')}.`); }
         if (expected?.duration !== undefined && Math.abs(duration - expected.duration) > Math.max(0.5, expected.duration * 0.05)) warnings.push(`Duration is ${duration.toFixed(2)} s; the plan says ${expected.duration} s (end with s.wait to fill time, or shorten).`);
-        return { ok: true, duration, ids: [...ids].sort(), idSampling: { step, samples }, marks: sampler.scene.marks ?? {}, warnings };
+        const look = sampler.scene.options.look, declared = look === undefined ? undefined : typeof look === 'string' ? look : 'custom';
+        return { ok: true, duration, ids: [...ids].sort(), ...(declared ? { look: declared } : {}), idSampling: { step, samples }, marks: sampler.scene.marks ?? {}, warnings };
       }, { modelAssets: this.modelAssets, executionLimitMs: 10_000 });
     } catch (error) {
       const d = error instanceof SceneCompileError ? error.diagnostic : undefined;

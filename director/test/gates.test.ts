@@ -1,0 +1,183 @@
+/** Fail-closed gates and the review-round fixes: editorial approval, run-directory requests, anchors, captions, logs, look. */
+import { mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { makeFilm, REVISIONS } from '../src/film.ts';
+import type { Llm, LlmTask, LlmResult } from '../src/llm.ts';
+import { redact } from '../src/llm.ts';
+import { checkTime, parseAnchor, resolveTime, withNarration, narrationPrelude } from '../src/timing.ts';
+import type { BeatTiming } from '../src/timing.ts';
+import { WORD_TOKEN } from '../src/narration/alignment.ts';
+import { narrateScene } from '../src/narration/index.ts';
+import { maxFilmSeconds } from '../src/planner.ts';
+import { Workbench } from '../src/workbench.ts';
+import { SceneBench } from '../src/scene-bench.ts';
+
+const plan = {
+  title: 'A ball rolls', topic: 'rolling', audience: 'test', question: 'Does the ball reach the wall?', answer: 'It touches the wall.',
+  claims: [{ id: 'reach', text: 'The ball reaches the wall', basis: 'test fixture' }],
+  scenes: [{
+    id: 'scene-0', kit: 'general', mode: '2d', duration: 4, purpose: 'roll', setup: 'ball at left', transition: 'cut', continuity: 'opening', endState: 'ball at wall',
+    entities: [{ id: 'ball', meaning: 'ball', look: 'red disc' }], events: [{ id: 'roll', start: 0, end: 3, what: 'ball rolls right', cause: 'push', continues: 'nothing', actors: ['ball'] }],
+    shots: [{ start: 0, camera: 'static wide' }], labels: [], assertions: [{ kind: 'exists', ids: ['ball'], during: [0, 4] }],
+  }, {
+    id: 'scene-1', kit: 'general', mode: '2d', duration: 4, purpose: 'rest', setup: 'ball at wall', transition: 'fade', continuity: 'same ball', endState: 'ball at wall',
+    entities: [{ id: 'ball', meaning: 'ball', look: 'red disc' }], events: [{ id: 'rest', start: 0, end: 3, what: 'ball rests', cause: 'wall', continues: 'nothing', actors: ['ball'] }],
+    shots: [{ start: 0, camera: 'static wide' }], labels: [], assertions: [{ kind: 'exists', ids: ['ball'], during: [0, 4] }],
+  }],
+};
+
+/** Planner that always submits the fixture; the editor's behaviour is given. */
+class Editorial implements Llm {
+  label = 'editorial';
+  plans = 0; edits = 0;
+  editor: 'approve' | 'revise' | 'throw' | 'approve-after-1';
+  constructor(editor: Editorial['editor']) { this.editor = editor; }
+  async run(task: LlmTask): Promise<LlmResult> {
+    const names = (task.tools ?? []).map(t => t.name), tool = (n: string) => task.tools!.find(t => t.name === n)!;
+    if (names.includes('submit_plan')) { this.plans++; await tool('submit_plan').execute({ plan }, new AbortController().signal); return { text: '', turns: [], terminatedBy: 'submit_plan' }; }
+    if (names.includes('submit_edit')) {
+      this.edits++;
+      if (this.editor === 'throw') throw new Error('provider unavailable');
+      const approve = this.editor === 'approve' || (this.editor === 'approve-after-1' && this.edits > 1);
+      await tool('submit_edit').execute(approve ? { verdict: 'approve', notes: [], summary: 'clear' }
+        : { verdict: 'revise', notes: [{ scene: 'scene-0', severity: 'major', problem: 'the push is never shown', fix: 'show the push' }], summary: 'missing cause' }, new AbortController().signal);
+      return { text: '', turns: [], terminatedBy: 'submit_edit' };
+    }
+    throw new Error(`unexpected task: ${names.join(', ')}`);
+  }
+}
+const request = { topic: 'rolling', seconds: 8, narration: 'none' as const };
+
+describe('editorial gate (fails closed)', () => {
+  it('stops before narration when the editor never approves, after the allowed revisions', async () => {
+    const out = await mkdtemp(join(tmpdir(), 'gate-revise-')), llm = new Editorial('revise');
+    await expect(makeFilm(request, { out, llm, until: 'audio' })).rejects.toThrow(/did not approve the plan after 3 revisions.*push is never shown/s);
+    expect(llm.edits).toBe(REVISIONS + 1);
+    expect(llm.plans).toBe(REVISIONS + 1);
+    const files = await readdir(out);
+    expect(files).not.toContain('plan.json');
+    expect(files).not.toContain('plan.resolved.json');
+    expect(await readdir(join(out, 'editorial'))).toContain(`edit${REVISIONS}.json`);
+  });
+
+  it('stops when the editor fails, instead of treating the plan as approved', async () => {
+    const out = await mkdtemp(join(tmpdir(), 'gate-throw-'));
+    await expect(makeFilm(request, { out, llm: new Editorial('throw'), until: 'plan' })).rejects.toThrow(/Editorial review failed.*provider unavailable/);
+    expect(await readdir(out)).not.toContain('plan.json');
+  });
+
+  it('approves a revised plan and records the approval; resume reuses it without asking again', async () => {
+    const out = await mkdtemp(join(tmpdir(), 'gate-ok-')), llm = new Editorial('approve-after-1');
+    await makeFilm(request, { out, llm, until: 'plan' });
+    expect([llm.plans, llm.edits]).toEqual([2, 2]);
+    const approval = JSON.parse(await readFile(join(out, 'editorial', 'approval.json'), 'utf8'));
+    expect(approval.editorial).toBe(true);
+    const again = new Editorial('throw');
+    await makeFilm(request, { out, llm: again, until: 'plan' });
+    expect([again.plans, again.edits]).toEqual([0, 0]);
+  });
+
+  it('refuses a plan that changed after approval, or one made without the editor', async () => {
+    const out = await mkdtemp(join(tmpdir(), 'gate-tamper-'));
+    await makeFilm(request, { out, llm: new Editorial('approve'), until: 'plan' });
+    const planPath = join(out, 'plan.json');
+    await writeFile(planPath, (await readFile(planPath, 'utf8')).replace('A ball rolls', 'A ball flies'));
+    await expect(makeFilm(request, { out, llm: new Editorial('approve'), until: 'plan' })).rejects.toThrow(/changed after it was approved/);
+    const skipped = await mkdtemp(join(tmpdir(), 'gate-skip-'));
+    await makeFilm(request, { out: skipped, llm: new Editorial('throw'), until: 'plan', editorial: false });
+    await expect(makeFilm(request, { out: skipped, llm: new Editorial('approve'), until: 'plan' })).rejects.toThrow(/--no-editorial/);
+  });
+
+  it('never reuses a run directory\'s plan for a different request', async () => {
+    const out = await mkdtemp(join(tmpdir(), 'gate-request-'));
+    await makeFilm(request, { out, llm: new Editorial('approve'), until: 'plan' });
+    await expect(makeFilm({ ...request, topic: 'sliding' }, { out, llm: new Editorial('approve'), until: 'plan' })).rejects.toThrow(/different request/);
+    await expect(makeFilm({ ...request, seconds: 9 }, { out, llm: new Editorial('approve'), until: 'plan' })).rejects.toThrow(/different request/);
+    expect(JSON.parse(await readFile(join(out, 'request.json'), 'utf8')).topic).toBe('rolling');
+  });
+
+  it('caps requests at what eight scenes can hold', async () => {
+    expect(maxFilmSeconds('voice')).toBe(480);
+    expect(maxFilmSeconds('none')).toBe(600);
+    await expect(makeFilm({ topic: 'x', seconds: 600, narration: 'captions' }, { out: await mkdtemp(join(tmpdir(), 'gate-long-')), llm: new Editorial('approve'), until: 'plan' })).rejects.toThrow(/8–480/);
+  });
+});
+
+describe('narration reuse', () => {
+  it('reuses a run\'s timed narration when the script is unchanged and re-times it when a beat changes', async () => {
+    const out = await mkdtemp(join(tmpdir(), 'narr-reuse-'));
+    const narrated = { ...plan, scenes: [{ ...plan.scenes[0], duration: undefined, beats: [{ id: 'b1', say: 'The ball rolls to the wall.', pauseAfter: 3.5, focus: 'ball rolls' }],
+      events: [{ ...plan.scenes[0].events[0], start: 'b1', end: 'b1.end' }], assertions: [{ kind: 'exists', ids: ['ball'], during: ['start', 'end'] }] }] };
+    const llm: Llm = { label: 'n', run: async task => {
+      const t = task.tools!.find(x => x.name === 'submit_plan') ?? task.tools!.find(x => x.name === 'submit_edit')!;
+      await t.execute(t.name === 'submit_plan' ? { plan: narrated } : { verdict: 'approve', notes: [], summary: 'ok' }, new AbortController().signal);
+      return { text: '', turns: [], terminatedBy: t.name };
+    } };
+    const events: string[] = [];
+    const r = { topic: 'rolling', seconds: 8, narration: 'captions' as const };
+    await makeFilm(r, { out, llm, until: 'audio', onEvent: e => events.push(e.type) });
+    await makeFilm(r, { out, llm, until: 'audio', onEvent: e => events.push(e.type) });
+    expect(events.filter(e => e === 'narration')).toHaveLength(1);
+    expect(events.filter(e => e === 'narration-reused')).toHaveLength(1);
+    const saved = JSON.parse(await readFile(join(out, 'audio', 'scene-0.json'), 'utf8'));
+    expect(saved.script).toMatch(/^[0-9a-f]+$/);
+  });
+});
+
+describe('anchor grammar (one parser for plans and the prelude)', () => {
+  const beats: BeatTiming[] = [{ id: 'b1', say: 'a b', start: 0.8, speechEnd: 2, end: 2.5, words: [] }, { id: 'b2', say: 'c d', start: 2.5, speechEnd: 4, end: 6, words: [] }];
+  it('rejects what the prelude cannot evaluate and accepts subtraction', () => {
+    const ctx = { beats: new Set(['b1', 'b2']), narrated: true };
+    expect(() => checkTime('end.end', 'x', ctx)).toThrow(/not a time anchor|names no beat/);
+    expect(() => checkTime('start.end', 'x', ctx)).toThrow(/not a time anchor|names no beat/);
+    expect(checkTime('b2-1', 'x', ctx)).toBe('b2-1');
+    expect(resolveTime('b2-1', new Map(beats.map(b => [b.id, b])), 7.2)).toBeCloseTo(1.5, 6);
+    expect(resolveTime('b2.end + 0.5', new Map(beats.map(b => [b.id, b])), 7.2)).toBeCloseTo(4.5, 6);
+    // Beat ids have no hyphens, so b-2 can only mean two seconds before beat b starts.
+    expect(parseAnchor('b-2')).toMatchObject({ base: 'beat', beat: 'b', offset: -2 });
+    expect(parseAnchor('b2.middle')).toBeUndefined();
+  });
+  it('the prelude resolves every anchor the plan accepts to the same second', async () => {
+    const prelude = narrationPrelude(beats, 7.2);
+    const at = new Function(`${prelude}; return __narration.at;`)() as (v: string | number) => number;
+    const map = new Map(beats.map(b => [b.id, b]));
+    for (const v of ['start', 'end', 'end-1', 'b1', 'b1.end', 'b2+1.5', 'b2-1', 'b2.end - 0.25', 0]) expect(at(v)).toBeCloseTo(resolveTime(v as string, map, 7.2), 6);
+    expect(() => at('end.end')).toThrow();
+  });
+});
+
+describe('captions keep numbers whole', () => {
+  it('3.14 and 1,000 are one token each; sentence punctuation still splits', () => {
+    expect('Pi is 3.14, and 1,000 pieces. Then, 2.'.match(WORD_TOKEN)).toEqual(['Pi', 'is', '3.14', 'and', '1,000', 'pieces', 'Then', '2']);
+  });
+  it('a captions cue never breaks a number', async () => {
+    const audio = await narrateScene({ sceneId: 's', beats: [{ id: 'b1', say: 'The value is 3.14 today.', pauseAfter: 0 }], leadIn: 0.5, tail: 0.5, mode: 'captions', cacheDir: tmpdir(), outDir: tmpdir() });
+    expect(audio.captions.map(c => c.text).join(' ')).toContain('3.14');
+    expect(audio.beats[0].words.map(w => w.text)).toContain('3.14');
+  });
+});
+
+describe('debug logs never carry credentials', () => {
+  it('masks keys, bearer tokens, e-mail addresses and query strings', () => {
+    const raw = 'HTTP 401 at https://api.example.com/v1/x?key=abc123: Authorization: Bearer sk-proj-ABCdef1234567890ABCdef1234567890 api_key="xyz-987" from someone@example.org; id 9f8e7d6c5b4a39281706f5e4d3c2b1a0ffee';
+    const out = redact(raw);
+    for (const secret of ['abc123', 'sk-proj-ABCdef', 'xyz-987', 'someone@example.org', '9f8e7d6c5b4a39281706f5e4d3c2b1a0ffee']) expect(out).not.toContain(secret);
+    expect(out).toMatch(/HTTP 401/);
+  });
+});
+
+describe('look check reads the compiled scene', () => {
+  const body = `s => { s.circle('c', { position: [0, 0], radius: 1 }); s.wait(1); }`;
+  it('a comment or another call does not count as a declared look; the option does', async () => {
+    const bench = new SceneBench(new Workbench(undefined), { beats: [], duration: 1, kit: 'math' });
+    const declared = await bench.compile(`export default scene({ mode: '2d', look: 'schematic' }, ${body});`);
+    expect(declared.warnings.join(' ')).not.toMatch(/Declare look/);
+    const commented = await bench.compile(`// look: 'schematic'\nexport default scene({ mode: '2d' }, ${body});`);
+    expect(commented.warnings.join(' ')).toMatch(/Declare look: 'schematic'/);
+    const wrong = await bench.compile(`export default scene({ mode: '2d', look: 'cinematic' }, ${body});`);
+    expect(wrong.warnings.join(' ')).toMatch(/not 'cinematic'/);
+    void withNarration;
+  });
+});

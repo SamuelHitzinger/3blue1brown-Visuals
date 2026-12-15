@@ -1,8 +1,8 @@
 import { NarrationError } from './types.ts';
 import type { Alignment, WordTime } from './types.ts';
 
-/** Matches spoken word tokens (letters, numbers, combining marks, and internal apostrophes/hyphens). */
-export const WORD_TOKEN = /[\p{L}\p{N}\p{M}]+(?:['’\-][\p{L}\p{N}\p{M}]+)*/gu;
+/** Matches spoken word tokens (letters, numbers, combining marks, internal apostrophes/hyphens, and the . or , inside a number: 3.14, 1,000). */
+export const WORD_TOKEN = /[\p{L}\p{N}\p{M}]+(?:(?:['’\-]|(?<=\p{N})[.,](?=\p{N}))[\p{L}\p{N}\p{M}]+)*/gu;
 
 export interface WordSpan {
   start: number;

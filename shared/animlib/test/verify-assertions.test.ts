@@ -361,6 +361,26 @@ describe('safeArea assertion', () => {
     expect(hostSceneAssertions(5).map(a => a.kind)).toEqual(['legible', 'safeArea']);
     expect(() => validateAssertion({ kind: 'safeArea', during: [0, 1], margin: 0.5 }, 'x')).toThrow(/margin/);
   });
+
+  it('bottom reserves a larger band at the bottom edge only (a subtitle band)', async () => {
+    // At 1280x720 a 30 px label centred at y = -260 has its bottom about 85 px (12%) above the frame's bottom edge.
+    const low = `export default scene({ mode: '2d' }, s => {
+      s.text('low', { text: 'Low label', space: 'screen', position: [0, -260], fontSize: 30 });
+      s.text('high', { text: 'High label', space: 'screen', position: [0, 260], fontSize: 30 });
+      s.wait(1);
+    });`;
+    const [plain, band, highOnly] = await run(low, [
+      { kind: 'safeArea', during: [0, 1] },
+      { kind: 'safeArea', during: [0, 1], bottom: 0.17 },
+      { kind: 'safeArea', during: [0, 1], bottom: 0.17, ids: ['high'] },
+    ]);
+    expect(plain.status).toBe('pass');
+    expect(band.status).toBe('fail');
+    expect(band.detail).toMatch(/bottom 17\.0%.*low \(bottom clearance/);
+    expect(band.detail).not.toMatch(/high \(/);
+    expect(highOnly.status).toBe('pass');
+    expect(() => validateAssertion({ kind: 'safeArea', during: [0, 1], bottom: 0.6 }, 'x')).toThrow(/bottom/);
+  });
 });
 
 describe('textClear transition coverage', () => {

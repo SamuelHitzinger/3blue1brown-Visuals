@@ -1,7 +1,7 @@
 /**
  * Topic → film, one pipeline for every field:
  *
- *   plan (script beats + visual plan) → editorial gate (≤ 2 revisions, before anything is spent)
+ *   plan (script beats + visual plan) → editorial gate (≤ 3 revisions, fails closed, before anything is spent)
  *   → narration (voice: ElevenLabs, cached per beat; captions: reading clock; none: numeric times)
  *   → resolve beat anchors to seconds → per scene: author ⇄ host checks → critic → ≤ 2 repairs
  *   → render → frame-accurate assembly (dip fades in silence, one audio track, subtitles from the same edit list).
@@ -34,9 +34,10 @@ import { defaultLibrary, listLibrary, registryFor, catalog } from './assets.ts';
 import type { AssetLibrary } from './assets.ts';
 import { Workbench, hash } from './workbench.ts';
 import { SceneBench } from './scene-bench.ts';
-import { LEAD_IN, TAIL } from './timing.ts';
+import { CAPTION_BAND, LEAD_IN, TAIL, withNarration } from './timing.ts';
 import type { BeatTiming } from './timing.ts';
 import { narrateScene, srt } from './narration/index.ts';
+import { settingsFromEnv } from './narration/env.ts';
 import type { Cue } from './narration/index.ts';
 
 const run = promisify(execFile);
@@ -46,7 +47,7 @@ export interface FilmOptions {
   repairRounds?: number; review?: boolean; ffmpeg?: string; signal?: AbortSignal; onEvent?: (e: FilmEvent) => void;
   /** Opening title card from the plan (default on). */
   title?: boolean;
-  /** Editorial review of the plan before narration and animation (default on; at most 2 revisions). */
+  /** Editorial review of the plan before narration and animation (default on; at most REVISIONS revisions; fails closed). */
   editorial?: boolean;
   /** Stop after the approved plan, or after the narration is timed. */
   until?: 'plan' | 'audio';
@@ -114,39 +115,80 @@ export async function makeFilm(request: FilmRequest, options: FilmOptions): Prom
   }
 }
 
-/** Plan, then the editorial gate: the editor approves or the planner revises against its notes (≤ 2 revisions). */
+/** Planner revisions the editor may ask for before the run stops (the editor reviews up to REVISIONS + 1 drafts). */
+export const REVISIONS = 3;
+/** What a run directory's plan was made for: a different request never reuses it. */
+const requestKey = (r: FilmRequest) => hash(JSON.stringify({ topic: r.topic, seconds: r.seconds, audience: r.audience ?? null, notes: r.notes ?? null, narration: narrationOf(r) }));
+
+/**
+ * Plan, then the editorial gate, which fails closed: the editor must approve the exact draft that is used (no major
+ * notes); the planner revises against its notes up to REVISIONS times. An editor error or a draft still not approved
+ * stops the run before anything is spent. The approval is recorded with the draft's hash and re-checked on resume.
+ */
 async function approvedScript(request: FilmRequest, options: FilmOptions, ctx: { dir: string; llm: Llm; library: AssetLibrary; emit: (e: FilmEvent) => void }): Promise<FilmDraft> {
-  const planPath = join(ctx.dir, 'plan.json'), narration = narrationOf(request);
-  const saved = await readJson<unknown>(planPath);
-  if (saved) return validateDraft(saved, narration, { minScenes: 1, maxScenes: 8, maxSeconds: 1e4 });
+  const planPath = join(ctx.dir, 'plan.json'), approvalPath = join(ctx.dir, 'editorial', 'approval.json'), narration = narrationOf(request);
+  const editorial = options.editorial !== false;
+  const saved = await exists(planPath) ? await readFile(planPath, 'utf8') : undefined;
+  if (saved) {
+    const approval = await readJson<{ request?: string; draft?: string; editorial?: boolean }>(approvalPath);
+    if (approval?.request !== requestKey(request))
+      throw new Error(`${ctx.dir} holds a plan for a different request (or one from before requests were recorded). Use a new --out directory, or delete plan.json and editorial/ to plan again.`);
+    if (approval.draft !== hash(saved)) throw new Error(`${planPath} changed after it was approved. Delete it (and editorial/) to plan again.`);
+    if (editorial && approval.editorial === false) throw new Error(`${planPath} was made with --no-editorial; pass --no-editorial again, or delete it to plan with the editorial review.`);
+    return validateDraft(JSON.parse(saved), narration, { minScenes: 1, maxScenes: 8, maxSeconds: 1e4 });
+  }
   let draft = await planFilm({ llm: ctx.llm, request, library: ctx.library, signal: options.signal, onEvent: ctx.emit });
-  if (options.editorial !== false) {
+  if (editorial) {
     for (let revision = 0; ; revision++) {
       await atomicWrite(join(ctx.dir, 'editorial', `draft${revision}.json`), JSON.stringify(draft, null, 2));
       let edit: Edit;
       try { edit = await editDraft({ llm: ctx.llm, draft, seconds: request.seconds, signal: options.signal }); }
-      catch (error) { ctx.emit({ type: 'edit-failed', revision, message: (error as Error).message }); break; }
+      catch (error) { throw new Error(`Editorial review failed (${(error as Error).message}); nothing was narrated or animated. Run again, or pass --no-editorial to skip the review.`, { cause: error }); }
       await atomicWrite(join(ctx.dir, 'editorial', `edit${revision}.json`), JSON.stringify(edit, null, 2));
-      ctx.emit({ type: 'edit', revision, verdict: edit.verdict, majors: edit.notes.filter(n => n.severity === 'major').length, minors: edit.notes.filter(n => n.severity === 'minor').length });
-      if (editPasses(edit) || revision >= 2) break;
+      const majors = edit.notes.filter(n => n.severity === 'major');
+      ctx.emit({ type: 'edit', revision, verdict: edit.verdict, majors: majors.length, minors: edit.notes.length - majors.length });
+      if (editPasses(edit)) break;
+      if (revision >= REVISIONS)
+        throw new Error(`The editor did not approve the plan after ${REVISIONS} revisions (${majors.length} major note${majors.length === 1 ? '' : 's'}: ${majors.map(n => `${n.scene}: ${n.problem}`).join('; ').slice(0, 400) || edit.summary}). See ${join(ctx.dir, 'editorial')}; refine the topic or notes and run again.`);
       draft = await planFilm({ llm: ctx.llm, request, library: ctx.library, revise: { draft, notes: editText(edit) }, signal: options.signal, onEvent: ctx.emit });
     }
   }
-  await atomicWrite(planPath, JSON.stringify(draft, null, 2));
+  const text = JSON.stringify(draft, null, 2);
+  await atomicWrite(approvalPath, JSON.stringify({ request: requestKey(request), draft: hash(text), editorial, approved: new Date().toISOString() }, null, 2));
+  await atomicWrite(planPath, text);
   return draft;
 }
 
-/** Per-scene narration timing (and audio). Voice chunks come from the shared cache when unchanged. */
+/** Voice identity for the narration fingerprint, or undefined when no voice is configured (captions need none). */
+function voiceIdentity(env: Record<string, string | undefined>): string | undefined {
+  try { const { settings } = settingsFromEnv(env); return hash(JSON.stringify({ voiceId: settings.voiceId, modelId: settings.modelId, voice: settings.voiceSettings })); } catch { return undefined; }
+}
+
+/**
+ * Per-scene narration timing (and audio). A scene's audio/<id>.json (+ .wav) from an earlier run is reused when its
+ * script fingerprint matches and — if a voice is configured now — the voice matches too; otherwise voice chunks come
+ * from the shared cache, and only new text is synthesised.
+ */
 async function timeNarration(script: FilmDraft, options: FilmOptions, ctx: { dir: string; emit: (e: FilmEvent) => void }): Promise<{ beats: BeatTiming[]; duration: number; wav?: string; cues: Cue[] }[]> {
+  type Saved = { script?: string; voice?: string; mode: string; duration: number; wav?: string; beats: BeatTiming[]; captions: Cue[] };
   const mode = script.narration, out: { beats: BeatTiming[]; duration: number; wav?: string; cues: Cue[] }[] = [];
+  const env = options.env ?? process.env, voice = mode === 'voice' ? voiceIdentity(env) : undefined;
   for (const [i, s] of script.scenes.entries()) {
     if (mode === 'none') { out.push({ beats: [], duration: s.duration!, cues: [] }); continue; }
     const prev = script.scenes[i - 1]?.beats.at(-1)?.say, next = script.scenes[i + 1]?.beats[0]?.say;
-    const audio = await narrateScene({ sceneId: s.id, beats: s.beats.map(b => ({ id: b.id, say: b.say, pauseAfter: b.pauseAfter })), leadIn: LEAD_IN, tail: TAIL, mode,
-      previousText: prev, nextText: next, cacheDir: options.narrationCache ?? process.env.FILM_NARRATION_CACHE ?? join(homedir(), '.cache', 'film-narration'), outDir: join(ctx.dir, 'audio'),
-      signal: options.signal, env: options.env ?? process.env });
-    const beats: BeatTiming[] = audio.beats.map(b => { const d = s.beats.find(x => x.id === b.id)!; return { id: b.id, say: d.say, focus: d.focus, start: b.start, speechEnd: b.speechEnd, end: b.end, words: b.words }; });
-    await atomicWrite(join(ctx.dir, 'audio', `${s.id}.json`), JSON.stringify({ mode: audio.mode, duration: audio.duration, wav: audio.wav ? basename(audio.wav) : undefined, beats, captions: audio.captions }, null, 2));
+    const input = { sceneId: s.id, beats: s.beats.map(b => ({ id: b.id, say: b.say, pauseAfter: b.pauseAfter })), leadIn: LEAD_IN, tail: TAIL, mode };
+    const fingerprint = hash(JSON.stringify({ ...input, focus: s.beats.map(b => b.focus ?? null), prev: prev ?? null, next: next ?? null, version: 2 }));
+    const jsonPath = join(ctx.dir, 'audio', `${s.id}.json`), saved = await readJson<Saved>(jsonPath);
+    if (saved?.script === fingerprint && saved.mode === mode && (mode !== 'voice' || (saved.wav && await exists(join(ctx.dir, 'audio', saved.wav)) && (!voice || saved.voice === voice)))) {
+      const wav = saved.wav ? join(ctx.dir, 'audio', saved.wav) : undefined;
+      ctx.emit({ type: 'narration-reused', scene: s.id, mode, duration: +saved.duration.toFixed(2) });
+      out.push({ beats: saved.beats, duration: saved.duration, wav, cues: saved.captions }); continue;
+    }
+    const audio = await narrateScene({ ...input, previousText: prev, nextText: next, cacheDir: options.narrationCache ?? process.env.FILM_NARRATION_CACHE ?? join(homedir(), '.cache', 'film-narration'),
+      outDir: join(ctx.dir, 'audio'), signal: options.signal, env });
+    // A beat starts when its first word does (the provider's leading silence is not part of it); it ends where the next begins.
+    const beats: BeatTiming[] = audio.beats.map(b => { const d = s.beats.find(x => x.id === b.id)!; return { id: b.id, say: d.say, focus: d.focus, start: Math.min(b.words[0]?.start ?? b.start, b.speechEnd), speechEnd: b.speechEnd, end: b.end, words: b.words }; });
+    await atomicWrite(jsonPath, JSON.stringify({ script: fingerprint, voice: mode === 'voice' ? voice : undefined, mode: audio.mode, duration: audio.duration, wav: audio.wav ? basename(audio.wav) : undefined, beats, captions: audio.captions } satisfies Saved, null, 2));
     ctx.emit({ type: 'narration', scene: s.id, mode, duration: +audio.duration.toFixed(2), beats: beats.length });
     out.push({ beats, duration: audio.duration, wav: audio.wav, cues: audio.captions });
   }
@@ -154,13 +196,13 @@ async function timeNarration(script: FilmDraft, options: FilmOptions, ctx: { dir
 }
 
 /** Host template assertions: labels readable, inside the safe area and clear of each other; planned cuts keep state. */
-function withHostChecks(scene: ScenePlan): ScenePlan {
+function withHostChecks(scene: ScenePlan, narration: NarrationMode): ScenePlan {
   const whole: [number, number] = [0, scene.duration];
   const cuts = scene.shots.filter(s => s.start > 0.05 && s.start < scene.duration - 0.05);
   return { ...scene, assertions: [...scene.assertions,
     { kind: 'legible' as const, during: whole, why: 'host: every label is readable at delivery size' },
     { kind: 'textClear' as const, during: whole, why: 'host: no two labels overlap, including during transitions' },
-    { kind: 'safeArea' as const, during: whole, why: 'host: labels stay inside the safe area' },
+    { kind: 'safeArea' as const, during: whole, ...(narration === 'captions' ? { bottom: CAPTION_BAND } : {}), why: narration === 'captions' ? 'host: labels stay inside the safe area and above the burned-in caption band' : 'host: labels stay inside the safe area' },
     { kind: 'noOverprint' as const, during: whole, why: 'host: an expression is replaced by a morph or fade, never drawn over a visible one' },
     ...cuts.map(s => ({ kind: 'cutHolds' as const, ids: scene.entities.map(e => e.id), during: [s.start, s.start] as [number, number], why: `host: state is preserved across the cut at ${s.start} s` }))] };
 }
@@ -170,8 +212,8 @@ async function produceFilm(request: FilmRequest, options: FilmOptions, revision:
   const runId = newRunIdentity(); // engine, director and asset identity read afresh for this run only
   const emit = (e: FilmEvent) => options.onEvent?.(e);
   await mkdir(dir, { recursive: true });
-  await writeFile(join(dir, 'request.json'), JSON.stringify(request, null, 2));
   const script = await approvedScript(request, options, { dir, llm, library, emit });
+  await writeFile(join(dir, 'request.json'), JSON.stringify(request, null, 2));
   emit({ type: 'plan', title: script.title, narration: script.narration, scenes: script.scenes.map(s => `${s.id} (${s.kit}${s.duration ? `, ${s.duration}s` : `, ${s.beats.length} beats`})`) });
   if (options.until === 'plan') return { dir, script, scenes: [], draft: true };
 
@@ -187,22 +229,25 @@ async function produceFilm(request: FilmRequest, options: FilmOptions, revision:
   const structures = await listLibrary(library);
   const needed = new Set(plan.scenes.flatMap(s => s.structures?.map(x => x.id) ?? []));
   const modelAssets = needed.size ? await registryFor(structures.filter(s => needed.has(s.id)).map(s => s.path)) : undefined;
-  const bench = new Workbench(modelAssets);
+  // Checks, sheets and layout readouts measure at the delivery size: screen-space text is sized in pixels.
+  const [width, height] = options.size ?? [1920, 1080], fps = options.fps ?? 30;
+  const bench = new Workbench(modelAssets, { width, height });
   const outcomes: SceneOutcome[] = [];
   try {
     let previous: { scene: ScenePlan; source: string } | undefined;
     const policy = { review: options.review ?? true, repairRounds: options.repairRounds ?? 2 };
     const contracts: string[] = [];
     for (const planned of plan.scenes) {
-      const scene = withHostChecks(planned);
+      const scene = withHostChecks(planned, plan.narration);
       const sceneDir = join(dir, 'scenes', scene.id);
       const done = await readJson<SceneOutcome>(join(sceneDir, 'outcome.json'));
-      const contract = await evaluationContract(scene, { plan, previous: previous?.source, assets: structures.filter(s => scene.structures?.some(x => x.id === s.id)).map(s => s.path), policy, run: runId });
+      const contract = await evaluationContract(scene, { plan, previous: previous && withNarration(previous.source, previous.scene), size: [width, height], assets: structures.filter(s => scene.structures?.some(x => x.id === s.id)).map(s => s.path), policy, run: runId });
       contracts.push(contract);
       if (done && await exists(join(sceneDir, 'accepted.js'))) {
         const source = await readFile(join(sceneDir, 'accepted.js'), 'utf8');
         // Reuse only evidence produced under this exact contract, and re-check the acceptance rule it claims.
-        const gateHolds = done.status !== 'accepted' || !policy.review || Boolean(done.review && reviewPasses(done.review, done.disputes));
+        // A best-effort scene is reused only if it was judged; one that missed its review (critic outage) is retried.
+        const gateHolds = !policy.review || (done.status === 'accepted' ? Boolean(done.review && reviewPasses(done.review, done.disputes)) : done.status === 'failed' || Boolean(done.review) || done.failing.length > 0);
         if (done.contract === contract && done.candidate === hash(source) && gateHolds) {
           outcomes.push(done); previous = { scene, source };
           emit({ type: 'scene-reused', scene: scene.id, status: done.status }); continue;
@@ -218,7 +263,7 @@ async function produceFilm(request: FilmRequest, options: FilmOptions, revision:
     const draft = outcomes.some(o => o.status !== 'accepted');
     let film: string | undefined, subtitles: string | undefined, duration: number | undefined;
     if (usable.length) {
-      const [width, height] = options.size ?? [1920, 1080], fps = options.fps ?? 30, ffmpeg = options.ffmpeg ?? process.env.FFMPEG ?? 'ffmpeg';
+      const ffmpeg = options.ffmpeg ?? process.env.FFMPEG ?? 'ffmpeg';
       const clips: Clip[] = [];
       if (options.title !== false) {
         const source = titleCard(plan), titleBench = new SceneBench(bench, { beats: [], duration: 0 }), compiled = await titleBench.compile(source);
@@ -325,12 +370,12 @@ export function engineIdentity(run: RunIdentity = newRunIdentity()): Promise<str
  * claims, the predecessor scene's accepted source, the bytes of the structures it uses, the acceptance policy,
  * and the engine build plus director code and prompts. Any change re-validates the scene; renders are keyed by it too.
  */
-export async function evaluationContract(scene: ScenePlan, context: { plan: FilmPlan; previous?: string; assets: string[]; policy: { review: boolean; repairRounds: number }; run?: RunIdentity }): Promise<string> {
+export async function evaluationContract(scene: ScenePlan, context: { plan: FilmPlan; previous?: string; size?: [number, number]; assets: string[]; policy: { review: boolean; repairRounds: number }; run?: RunIdentity }): Promise<string> {
   // Asset bytes are hashed once per run (content, not size or timestamps); a later run re-reads them.
   const run = context.run ?? newRunIdentity();
   const assets = await Promise.all([...context.assets].sort().map(p => { let h = run.assets.get(p); if (!h) { h = readFile(p).then(b => hash(b.toString('latin1'))); run.assets.set(p, h); } return h; }));
   const film = { title: context.plan.title, question: context.plan.question, answer: context.plan.answer, claims: context.plan.claims, narration: context.plan.narration };
-  return hash(JSON.stringify({ engine: await engineIdentity(run), scene, film, previous: context.previous ? hash(context.previous) : null, assets, policy: context.policy }));
+  return hash(JSON.stringify({ engine: await engineIdentity(run), scene, film, previous: context.previous ? hash(context.previous) : null, size: context.size ?? null, assets, policy: context.policy }));
 }
 
 /** Host-made opening title: the film title, and the question if it fits on one line. */

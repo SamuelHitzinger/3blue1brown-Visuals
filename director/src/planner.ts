@@ -13,9 +13,12 @@ import type { AssetLibrary } from './assets.ts';
 
 export interface FilmRequest { topic: string; seconds: number; audience?: string; notes?: string; narration?: NarrationMode }
 export const narrationOf = (r: FilmRequest): NarrationMode => r.narration ?? 'voice';
+/** Longest request a plan can meet: 8 scenes of at most 45 s narrated (120 s silent), and plans may run 25% short. */
+export const maxFilmSeconds = (narration: NarrationMode) => narration === 'none' ? 600 : Math.floor(8 * 45 / 0.75);
 
 export async function planFilm(input: { llm: Llm; request: FilmRequest; library: AssetLibrary; revise?: { draft: FilmDraft; notes: string }; signal?: AbortSignal; onEvent?: (e: { type: string; [k: string]: unknown }) => void }): Promise<FilmDraft> {
   const { request, library } = input, narration = narrationOf(request);
+  if (!(request.seconds >= 8 && request.seconds <= maxFilmSeconds(narration))) throw new Error(`A ${narration} film can be planned for 8–${maxFilmSeconds(narration)} s (requested ${request.seconds} s).`);
   let plan: FilmDraft | undefined;
   const tools = [
     { name: 'structure_library', description: 'List the molecular structures already available as assets (id, PDB accession, title, chains).',

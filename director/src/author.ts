@@ -14,7 +14,7 @@ import { ASSERTION_DOC } from './assertions.ts';
 import { authoringReference, lookupReference } from './reference.ts';
 import { compositionText, continuityText, eventTimes, hash } from './workbench.ts';
 import type { SceneBench } from './scene-bench.ts';
-import { beatAt } from './timing.ts';
+import { beatAt, CAPTION_BAND } from './timing.ts';
 
 const PROMPTS = new URL('../prompts/', import.meta.url), EXEMPLARS = new URL('../exemplars/', import.meta.url);
 const EXEMPLAR: Record<Kit, string[]> = {
@@ -164,6 +164,7 @@ export async function authorScene(input: AuthorInput): Promise<AuthorResult> {
     `Scenes: ${plan.scenes.map((s, i) => `${i + 1}. ${s.id} (${s.kit}, ${s.duration}s): ${s.purpose}`).join(' | ')}`,
     `Implement scene ${sceneIndex + 1} "${scene.id}". Its plan (times in seconds; assertions are indexed from 0):\n${JSON.stringify({ ...scene, beats: undefined }, null, 1)}`,
     scene.beats.length ? `Narration, already recorded (scene seconds; use __narration.at / __narration.word in the source rather than copying numbers):\n${scene.beats.map(b => `[${b.id}] ${b.start.toFixed(2)}–${b.speechEnd.toFixed(2)} s, pause to ${b.end.toFixed(2)} s: "${b.say}"\n    planned picture: ${b.focus ?? ''}`).join('\n')}` : '',
+    plan.narration === 'captions' ? `Captions are burned into the bottom ${Math.round(CAPTION_BAND * 100)}% of the frame: keep every label above that band (the host safeArea check enforces it); the picture itself may extend behind it.` : '',
     input.previous ? `The previous scene "${input.previous.scene.id}" ended in this state: ${input.previous.scene.endState}. Its source, for continuity of ids, colours, layout and camera:\n\`\`\`js\n${input.previous.source}\n\`\`\`` : '',
     input.structures ? `Molecular structures available as assets (use the id as \`asset\`, and chain ids from this list):\n${input.structures}` : '',
     input.repair ? `REPAIR ROUND. A reviewer watched your previous submission and found problems. Start from that source (it is stored as candidate c0 — use edit on "c0" for local fixes, or compile a rewrite) and fix every blocker and major finding without breaking what works:\n${input.repair.findings}` : '',
