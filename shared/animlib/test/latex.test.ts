@@ -1,4 +1,5 @@
 import {describe,it,expect} from 'vitest';
+import {compileSource} from '../src/compiler.js';
 import {flattenSvgPath,layoutLatex,layoutLatexGeometry,rewriteParts,validateLatexMap} from '../src/latex.js';
 import type { Geometry } from '../src/types.js';
 describe('named LaTeX parts',()=> {
@@ -88,5 +89,25 @@ describe('SVG glyph command fidelity',()=>{
     expect(contours[0]).toContainEqual([40,0,0]);
     expect(Math.max(...contours[0].map(p=>p[1]))).toBeGreaterThan(8);
     expect(Math.min(...contours[0].map(p=>p[1]))).toBeLessThan(-8);
+  });
+});
+
+describe('LaTeX compile-time error preflight', () => {
+  it('surfaces an explicit error naming the label and TeX error for unknown macros and parse errors', async () => {
+    await expect(compileSource(`export default scene({ mode: '2d' }, s => {
+      s.latex('bad-macro', { tex: String.raw\`\\unknownMacro{x}\`, position: [0, 0] });
+      s.wait(1);
+    });`)).rejects.toThrow(/bad-macro.*Undefined control sequence \\unknownMacro/);
+
+    await expect(compileSource(`export default scene({ mode: '2d' }, s => {
+      s.latex('bad-brace', { tex: String.raw\`\\frac{a\`, position: [0, 0] });
+      s.wait(1);
+    });`)).rejects.toThrow(/bad-brace.*Missing close brace/);
+
+    // Also catches broken LaTeX in a morph target and names the label.
+    await expect(compileSource(`export default scene({ mode: '2d' }, s => {
+      const eq = s.latex('morph-eq', { tex: 'x^2', position: [0, 0] });
+      s.play(eq.morphTo({ kind: 'latex', tex: String.raw\`\\notAMacro{y}\` }, { map: {} }), { duration: 1 });
+    });`)).rejects.toThrow(/morph-eq.*Undefined control sequence \\notAMacro/);
   });
 });
