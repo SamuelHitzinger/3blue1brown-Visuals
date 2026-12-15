@@ -166,14 +166,14 @@ export class Workbench {
 
   private device() { return this.gpu ??= offline().then(m => m.openGpu()); }
 
-  /** Contact sheet at `times` (3 columns), and an optional motion strip of 6 frames at 1/6 s around `stripAt`. */
-  async look(source: string, times: number[], stripAt?: number[]): Promise<{ sheet: Buffer; times: number[]; strips: { at: number; times: number[]; image: Buffer }[] }> {
+  /** Contact sheet at `times` (default 3 columns of 480 px cells), and an optional motion strip of 6 frames at 1/6 s around `stripAt`. */
+  async look(source: string, times: number[], stripAt?: number[], layout: { columns: number; cellWidth: number } = { columns: 3, cellWidth: 480 }): Promise<{ sheet: Buffer; times: number[]; strips: { at: number; times: number[]; image: Buffer }[] }> {
     // Rendered at the configured viewport (the cells are downscaled), so sheets, stills and layout readouts all
     // describe the same screen-space geometry — screen-space text is sized in pixels.
     return (await offline()).renderScene(await this.device(), source, { width: this.viewport.width, height: this.viewport.height, modelAssets: this.modelAssets, input: this.input() }, async shot => {
       const clamp = (t: number) => Math.max(0, Math.min(shot.duration, t));
       const ts = [...new Set(times.map(t => Math.round(clamp(t) * 100) / 100))].sort((a, b) => a - b).slice(0, 12);
-      const sheet = await shot.sheet(ts, 3, 480);
+      const sheet = await shot.sheet(ts, layout.columns, layout.cellWidth);
       const strips = [];
       for (const at of (stripAt ?? []).slice(0, 3)) {
         const st = Array.from({ length: 6 }, (_, i) => Math.round(clamp(at - 0.5 + i / 6) * 1000) / 1000);

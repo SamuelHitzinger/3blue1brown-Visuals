@@ -1,99 +1,132 @@
 /**
  * The film plan: the commitments the scene authors are checked against. A film is a sequence of scenes;
- * each scene is one continuously evaluated system (a "sequence" in film terms) that may contain several
- * camera shots (cuts inside the scene keep the system's state). Scenes join with a fade or a cut.
+ * each scene is one continuously evaluated system that may contain several camera shots (cuts inside the
+ * scene keep the system's state). Scenes join with a dip through the background or a cut.
+ *
+ * Narrated films are planned on narration beats: events, shots, labels and assertions name beats ("b2",
+ * "b2.end", "b2+1.5") instead of seconds. The plan as submitted is a FilmDraft; once the narration is timed
+ * (timing.ts) every scene is resolved to a numeric ScenePlan, which is what authors and critics work on.
  */
 import { validateAssertion, ASSERTION_DOC } from './assertions.ts';
 import type { Assertion } from './assertions.ts';
+import { checkTime, estimateSeconds, resolveTime } from './timing.ts';
+import type { BeatTiming, TimeRef } from './timing.ts';
 
-export const KITS = ['molecular', 'math', 'physics', 'general'] as const;
+/** Visual kits. Every kit but `molecular` renders in the flat schematic look; `molecular` is the opt-in
+ * cinematic atomistic look (PDB structures, ambient occlusion, depth of field). */
+export const KITS = ['math', 'physics', 'bio-schematic', 'general', 'molecular'] as const;
 export type Kit = typeof KITS[number];
+export const NARRATION_MODES = ['voice', 'captions', 'none'] as const;
+/** voice: spoken narration with subtitles; captions: the same script as burned-in captions on a reading clock
+ * (no audio); none: a labels-only film on numeric times. */
+export type NarrationMode = typeof NARRATION_MODES[number];
+export const lookFor = (kit: Kit): 'schematic' | 'cinematic' => kit === 'molecular' ? 'cinematic' : 'schematic';
 
 export interface Claim { id: string; text: string; basis: string }
 export interface Entity { id: string; meaning: string; look: string }
-export interface PlannedEvent { id: string; start: number; end: number; what: string; cause: string; continues: string; actors: string[] }
-export interface PlannedShot { start: number; camera: string }
-export interface PlannedLabel { text: string; for: string; start: number; end: number }
-export interface ScenePlan {
+/** One narration beat: what is said, the silence after it, and what the picture shows meanwhile. */
+export interface Beat { id: string; say: string; pauseAfter: number; focus: string }
+export interface PlannedEvent<T = number> { id: string; start: T; end: T; what: string; cause: string; continues: string; actors: string[] }
+export interface PlannedShot<T = number> { start: T; camera: string }
+export interface PlannedLabel<T = number> { text: string; for: string; start: T; end: T }
+interface SceneCore<T> {
   id: string;
   kit: Kit;
   mode: '2d' | '3d';
-  duration: number;
   purpose: string;
   setup: string;
   /** Element ids the author must create, with what they stand for. */
   entities: Entity[];
   /** Overlapping intervals are intended: they are the concurrent processes. */
-  events: PlannedEvent[];
-  shots: PlannedShot[];
-  labels: PlannedLabel[];
+  events: PlannedEvent<T>[];
+  shots: PlannedShot<T>[];
+  labels: PlannedLabel<T>[];
   endState: string;
-  /** How this scene follows the previous one. */
+  /** How this scene follows the previous one: a dip through the background, or a hard cut. */
   transition: 'fade' | 'cut';
   continuity: string;
-  assertions: Assertion[];
   /** PDB structures needed (molecular kit). */
   structures?: { id: string; pdb: string; chains?: string[]; role: string }[];
 }
-export interface FilmPlan {
-  title: string;
-  topic: string;
-  audience: string;
-  question: string;
-  answer: string;
-  claims: Claim[];
-  scenes: ScenePlan[];
-}
+export type DraftAssertion = { kind: string; during: [TimeRef, TimeRef]; [k: string]: unknown };
+/** A scene as planned: times may be beat anchors; narrated scenes take their length from their narration. */
+export interface SceneDraft extends SceneCore<TimeRef> { duration?: number; beats: Beat[]; assertions: DraftAssertion[] }
+/** A scene as authored and judged: numeric times, its real duration and its timed narration. */
+export interface ScenePlan extends SceneCore<number> { duration: number; beats: BeatTiming[]; assertions: Assertion[] }
+interface FilmCore { title: string; topic: string; audience: string; question: string; answer: string; claims: Claim[]; narration: NarrationMode }
+export interface FilmDraft extends FilmCore { scenes: SceneDraft[] }
+export interface FilmPlan extends FilmCore { scenes: ScenePlan[] }
 
 const ID = /^[a-z][a-z0-9-]{0,47}$/;
 
-export function validatePlan(value: unknown, limits = { minScenes: 1, maxScenes: 8, maxSeconds: 300 }): FilmPlan {
+export interface PlanLimits { minScenes: number; maxScenes: number; maxSeconds: number }
+/** Validates a submitted plan before any narration exists. `narration` comes from the request, not the model. */
+export function validateDraft(value: unknown, narration: NarrationMode, limits: PlanLimits = { minScenes: 1, maxScenes: 8, maxSeconds: 300 }): FilmDraft {
   const o = obj(value, 'plan');
-  const plan: FilmPlan = {
+  const plan: FilmDraft = {
     title: text(o.title, 'title', 120), topic: text(o.topic, 'topic', 400), audience: text(o.audience, 'audience', 400),
     question: text(o.question, 'question', 400), answer: text(o.answer, 'answer', 800),
     claims: list(o.claims, 'claims', 1, 30).map((c, i) => { const x = obj(c, `claims[${i}]`); return { id: id(x.id, `claims[${i}].id`), text: text(x.text, `claims[${i}].text`, 600), basis: text(x.basis, `claims[${i}].basis`, 600) }; }),
-    scenes: list(o.scenes, 'scenes', limits.minScenes, limits.maxScenes).map((s, i) => scene(s, `scenes[${i}]`)),
+    narration,
+    scenes: list(o.scenes, 'scenes', limits.minScenes, limits.maxScenes).map((s, i) => scene(s, `scenes[${i}]`, narration !== 'none')),
   };
   unique(plan.claims.map(c => c.id), 'claim ids');
   unique(plan.scenes.map(s => s.id), 'scene ids');
-  const total = plan.scenes.reduce((n, s) => n + s.duration, 0);
-  if (total > limits.maxSeconds) throw new Error(`The scenes add up to ${total} s; the limit is ${limits.maxSeconds} s.`);
+  const total = draftSeconds(plan);
+  if (total > limits.maxSeconds) throw new Error(`The scenes add up to ${total.toFixed(0)} s${narration !== 'none' ? ' (estimated from the narration at about 2.6 words per second plus pauses)' : ''}; the limit is ${limits.maxSeconds.toFixed(0)} s.`);
   return plan;
 }
+/** Planned length: the given durations, or for narrated scenes the estimate from their beats. */
+export const sceneSeconds = (s: SceneDraft) => s.duration ?? estimateSeconds(s.beats);
+export const draftSeconds = (p: FilmDraft) => p.scenes.reduce((n, s) => n + sceneSeconds(s), 0);
 
-function scene(value: unknown, path: string): ScenePlan {
+function scene(value: unknown, path: string, narrated: boolean): SceneDraft {
   const o = obj(value, path);
   const kit = o.kit as Kit;
   if (!KITS.includes(kit)) throw new Error(`${path}.kit must be one of ${KITS.join(', ')}.`);
   if (o.mode !== '2d' && o.mode !== '3d') throw new Error(`${path}.mode must be "2d" or "3d".`);
-  const duration = num(o.duration, `${path}.duration`, 4, 120);
-  const within = (t: number, p: string) => { if (t > duration + 1e-9) throw new Error(`${p} (${t}) is after the scene ends (${duration} s).`); return t; };
+  const beats = narrated ? list(o.beats, `${path}.beats`, 1, 16).map((b, i) => {
+    const p = `${path}.beats[${i}]`, x = obj(b, p);
+    return { id: id(x.id, `${p}.id`), say: text(x.say, `${p}.say`, 420), pauseAfter: num(x.pauseAfter ?? 0, `${p}.pauseAfter`, 0, 8), focus: text(x.focus, `${p}.focus`, 600) };
+  }) : [];
+  unique(beats.map(b => b.id), `${path} beat ids`);
+  if (beats.some(b => b.id === 'start' || b.id === 'end')) throw new Error(`${path}: "start" and "end" are reserved; name beats like "b1".`);
+  const duration = narrated ? undefined : num(o.duration, `${path}.duration`, 4, 120);
+  if (narrated) { const est = estimateSeconds(beats); if (est > 120) throw new Error(`${path}: its narration runs about ${est.toFixed(0)} s; keep a scene under 120 s (split it).`); }
+  const ctx = { beats: new Set(beats.map(b => b.id)), duration, narrated };
+  const time = (v: unknown, p: string) => checkTime(v, p, ctx);
   const entities = list(o.entities, `${path}.entities`, 1, 40).map((e, i) => { const x = obj(e, `${path}.entities[${i}]`); return { id: elementId(x.id, `${path}.entities[${i}].id`), meaning: text(x.meaning, `${path}.entities[${i}].meaning`, 600), look: text(x.look, `${path}.entities[${i}].look`, 600) }; });
   unique(entities.map(e => e.id), `${path} entity ids`);
   const known = new Set(entities.map(e => e.id));
   const ref = (v: unknown, p: string) => { const s = elementId(v, p); if (!known.has(s)) throw new Error(`${p} "${s}" is not one of this scene's entities (${[...known].join(', ')}).`); return s; };
+  const ordered = (a: TimeRef, b: TimeRef, p: string) => { if (typeof a === 'number' && typeof b === 'number' && b < a) throw new Error(`${p}: end (${b}) is before start (${a}).`); };
   const events = list(o.events, `${path}.events`, 1, 30).map((e, i) => {
-    const p = `${path}.events[${i}]`, x = obj(e, p), start = within(num(x.start, `${p}.start`, 0), `${p}.start`), end = within(num(x.end, `${p}.end`, start), `${p}.end`);
+    const p = `${path}.events[${i}]`, x = obj(e, p), start = time(x.start, `${p}.start`), end = time(x.end, `${p}.end`);
+    ordered(start, end, p);
     return { id: id(x.id, `${p}.id`), start, end, what: text(x.what, `${p}.what`, 1000), cause: text(x.cause, `${p}.cause`, 600), continues: text(x.continues, `${p}.continues`, 600), actors: list(x.actors, `${p}.actors`, 1, 12).map((a, j) => ref(a, `${p}.actors[${j}]`)) };
   });
-  const shots = list(o.shots, `${path}.shots`, 1, 8).map((v, i) => { const p = `${path}.shots[${i}]`, x = obj(v, p); return { start: within(num(x.start, `${p}.start`, 0), `${p}.start`), camera: text(x.camera, `${p}.camera`, 400) }; });
-  if (shots[0].start !== 0) throw new Error(`${path}.shots[0].start must be 0.`);
+  const shots = list(o.shots, `${path}.shots`, 1, 8).map((v, i) => { const p = `${path}.shots[${i}]`, x = obj(v, p); return { start: time(x.start, `${p}.start`), camera: text(x.camera, `${p}.camera`, 400) }; });
+  if (shots[0].start !== 0 && shots[0].start !== 'start') throw new Error(`${path}.shots[0].start must be 0.`);
   const labels = list(o.labels ?? [], `${path}.labels`, 0, 20).map((v, i) => {
-    const p = `${path}.labels[${i}]`, x = obj(v, p), start = within(num(x.start, `${p}.start`, 0), `${p}.start`), end = within(num(x.end, `${p}.end`, start), `${p}.end`);
-    const label = text(x.text, `${p}.text`, 60);
-    if (label.split(/\s+/).length > 6) throw new Error(`${p}.text must be a short label (≤ 6 words).`);
-    if (end - start < Math.min(2, 0.5 + label.split(/\s+/).length * 0.35)) throw new Error(`${p} is on screen for ${(end - start).toFixed(1)} s; give it at least ${Math.min(2, 0.5 + label.split(/\s+/).length * 0.35).toFixed(1)} s to be read.`);
+    const p = `${path}.labels[${i}]`, x = obj(v, p), start = time(x.start, `${p}.start`), end = time(x.end, `${p}.end`);
+    ordered(start, end, p);
+    const label = text(x.text, `${p}.text`, 80);
+    if (label.split(/\s+/).length > 8) throw new Error(`${p}.text must be a short label (≤ 8 words; an equation counts as one).`);
+    if (typeof start === 'number' && typeof end === 'number') { const need = readTime(label); if (end - start < need) throw new Error(`${p} is on screen for ${(end - start).toFixed(1)} s; give it at least ${need.toFixed(1)} s to be read.`); }
     if (typeof x.for !== 'string') throw new Error(`${p}.for must name an entity.`);
     checkRef(x.for, known, `${p}.for`);
     return { text: label, for: x.for, start, end };
   });
   const assertions = list(o.assertions, `${path}.assertions`, 1, 30).map((a, i) => {
-    const p = `${path}.assertions[${i}]`, x = validateAssertion(a, p);
-    within(x.during[1], `${p}.during[1]`);
-    for (const k of ['id', 'a', 'b'] as const) if (k in x && typeof (x as Record<string, unknown>)[k] === 'string') checkRef((x as Record<string, unknown>)[k] as string, known, `${p}.${k}`);
-    if ('ids' in x && x.ids) x.ids.forEach((v, j) => checkRef(v, known, `${p}.ids[${j}]`));
-    return x;
+    const p = `${path}.assertions[${i}]`, x = obj(a, p);
+    if (!Array.isArray(x.during) || x.during.length !== 2) throw new Error(`${p}.during must be [start, end].`);
+    const during: [TimeRef, TimeRef] = [time(x.during[0], `${p}.during[0]`), time(x.during[1], `${p}.during[1]`)];
+    ordered(during[0], during[1], `${p}.during`);
+    validateAssertion({ ...x, during: [0, 0] }, p); // shape and parameters; times are checked above and resolved later
+    const y = { ...x, during } as DraftAssertion;
+    for (const k of ['id', 'a', 'b'] as const) if (typeof y[k] === 'string') checkRef(y[k] as string, known, `${p}.${k}`);
+    if (Array.isArray(y.ids)) (y.ids as string[]).forEach((v, j) => checkRef(v, known, `${p}.ids[${j}]`));
+    return y;
   });
   const structures = o.structures === undefined ? undefined : list(o.structures, `${path}.structures`, 0, 12).map((v, i) => {
     const p = `${path}.structures[${i}]`, x = obj(v, p);
@@ -101,9 +134,42 @@ function scene(value: unknown, path: string): ScenePlan {
     return { id: id(x.id, `${p}.id`), pdb: x.pdb.toUpperCase(), ...(x.chains !== undefined ? { chains: list(x.chains, `${p}.chains`, 1, 32).map(c => { if (typeof c !== 'string' || !/^[A-Za-z0-9]{1,4}$/.test(c)) throw new Error(`${p}.chains entries are chain IDs.`); return c; }) } : {}), role: text(x.role, `${p}.role`, 800) };
   });
   if (o.transition !== 'fade' && o.transition !== 'cut') throw new Error(`${path}.transition must be "fade" or "cut".`);
-  return { id: id(o.id, `${path}.id`), kit, mode: o.mode, duration, purpose: text(o.purpose, `${path}.purpose`, 1500), setup: text(o.setup, `${path}.setup`, 2000),
+  return { id: id(o.id, `${path}.id`), kit, mode: o.mode, ...(duration !== undefined ? { duration } : {}), beats, purpose: text(o.purpose, `${path}.purpose`, 1500), setup: text(o.setup, `${path}.setup`, 2000),
     entities, events, shots, labels, endState: text(o.endState, `${path}.endState`, 1200), transition: o.transition, continuity: text(o.continuity, `${path}.continuity`, 1200), assertions,
     ...(structures ? { structures } : {}) };
+}
+
+/** Seconds a label needs on screen to be read. */
+export const readTime = (label: string) => Math.min(2, 0.5 + label.split(/\s+/).length * 0.35);
+
+/**
+ * Numeric scene from a draft and its timed narration (or, without narration, its planned duration). Never
+ * fails on timing after narration has been paid for: times are clamped into the scene, inverted intervals
+ * collapse, and labels are extended to their reading time; each adjustment is reported.
+ */
+export function resolveScene(draft: SceneDraft, timing: { beats: BeatTiming[]; duration: number }): { scene: ScenePlan; adjustments: string[] } {
+  const duration = timing.duration, beats = new Map(timing.beats.map(b => [b.id, b])), adjustments: string[] = [];
+  const at = (v: TimeRef, p: string) => {
+    const t = resolveTime(v, beats, duration), c = Math.max(0, Math.min(duration, t));
+    if (Math.abs(c - t) > 0.05) adjustments.push(`${p} "${v}" = ${t.toFixed(2)} s lies outside the scene (0–${duration.toFixed(2)} s); clamped to ${c.toFixed(2)} s.`);
+    return Math.round(c * 1000) / 1000;
+  };
+  const span = (a: TimeRef, b: TimeRef, p: string): [number, number] => {
+    const s = at(a, `${p}.start`), e = at(b, `${p}.end`);
+    if (e < s) { adjustments.push(`${p}: "${b}" (${e.toFixed(2)} s) is before "${a}" (${s.toFixed(2)} s); collapsed to ${s.toFixed(2)} s.`); return [s, s]; }
+    return [s, e];
+  };
+  const events = draft.events.map(e => { const [start, end] = span(e.start, e.end, `events.${e.id}`); return { ...e, start, end }; });
+  const shots = draft.shots.map((s, i) => ({ ...s, start: i === 0 ? 0 : at(s.start, `shots[${i}].start`) })).sort((a, b) => a.start - b.start);
+  const labels = draft.labels.map((l, i) => {
+    let [start, end] = span(l.start, l.end, `labels[${i}]`);
+    const need = readTime(l.text);
+    if (end - start < need - 1e-6) { const e2 = Math.min(duration, start + need), s2 = Math.max(0, e2 - need); adjustments.push(`labels[${i}] "${l.text}" extended to ${(e2 - s2).toFixed(1)} s so it can be read.`); start = s2; end = e2; }
+    return { ...l, start, end };
+  });
+  const assertions = draft.assertions.map((a, i) => validateAssertion({ ...a, during: span(a.during[0], a.during[1], `assertions[${i}].during`) }, `${draft.id}.assertions[${i}]`));
+  const { duration: _planned, beats: _beats, ...rest } = draft;
+  return { scene: { ...rest, duration, beats: timing.beats, events, shots, labels, assertions }, adjustments };
 }
 
 /** Assertion targets may name an entity or a helper-created child ("plane/square"). */
@@ -120,25 +186,35 @@ function id(v: unknown, p: string): string { if (typeof v !== 'string' || !ID.te
 function elementId(v: unknown, p: string): string { if (typeof v !== 'string' || !/^[A-Za-z][A-Za-z0-9_-]{0,47}$/.test(v)) throw new Error(`${p} must be an element id (letters, digits, _ or -).`); return v; }
 function unique(values: string[], what: string) { const seen = new Set<string>(); for (const v of values) { if (seen.has(v)) throw new Error(`Duplicate ${what}: ${v}.`); seen.add(v); } }
 
-export const PLAN_CONTRACT = `Return the plan by calling submit_plan with one JSON object:
+/** The submit_plan contract the planner reads, for the film's narration mode. */
+export function planContract(narration: NarrationMode): string {
+  const narrated = narration !== 'none';
+  const t = (beat: string, n: string) => narrated ? `"${beat}"` : n;
+  return `Return the plan by calling submit_plan with one JSON object:
 {
   "title": "film title", "topic": "the topic as asked", "audience": "who watches and what they already know",
   "question": "the question the film answers", "answer": "the observation on screen that answers it",
   "claims": [{"id": "claim-id", "text": "a fact the film shows", "basis": "where it comes from: source, textbook result, or derivation"}],
   "scenes": [{
-    "id": "scene-id", "kit": "molecular" | "math" | "physics" | "general", "mode": "2d" | "3d", "duration": seconds (4–120),
-    "purpose": "what this scene makes visible",
+    "id": "scene-id", "kit": "math" | "physics" | "bio-schematic" | "general" | "molecular", "mode": "2d" | "3d",${narrated ? '' : ' "duration": seconds (4–120),'}
+${narrated ? `    "beats": [{"id": "b1", "say": "one or two spoken sentences", "pauseAfter": seconds of silence after it (0–8), "focus": "what the picture shows and where the eye should be while this is said"}],
+` : ''}    "purpose": "what this scene makes visible",
     "setup": "the state at t = 0: what is on screen and already moving",
     "entities": [{"id": "elementId", "meaning": "what it stands for", "look": "how it looks"}],
-    "events": [{"id": "event-id", "start": s, "end": s, "what": "what changes", "cause": "what causes it", "continues": "what keeps moving meanwhile", "actors": ["elementId"]}],
-    "shots": [{"start": 0, "camera": "framing and camera move"}, {"start": s, "camera": "cut to …"}],
-    "labels": [{"text": "short label", "for": "elementId", "start": s, "end": s}],
+    "events": [{"id": "event-id", "start": ${t('b1', 's')}, "end": ${t('b2.end', 's')}, "what": "what changes", "cause": "what causes it", "continues": "what keeps moving meanwhile", "actors": ["elementId"]}],
+    "shots": [{"start": 0, "camera": "framing and camera move"}, {"start": ${t('b3', 's')}, "camera": "cut to …"}],
+    "labels": [{"text": "short label or equation", "for": "elementId", "start": ${t('b2+0.5', 's')}, "end": ${t('b4', 's')}}],
     "endState": "the state at the end", "transition": "fade" | "cut", "continuity": "what carries over from the previous scene (or 'opening')",
-    "assertions": [ … see below … ],
+    "assertions": [ … see below; "during": [${t('b1', 't0')}, ${t('end', 't1')}] … ],
     "structures": [{"id": "asset-id", "pdb": "1ABC", "chains": ["A"], "role": "which entity uses it"}]   // molecular kit only
   }]
 }
-${ASSERTION_DOC}
+${narrated ? `Times in a narrated film are beat anchors, never seconds: "b2" (beat b2 starts being spoken), "b2.end" (its words
+are finished), with an optional offset ("b2+1.5", "b3.end-0.4"), "start" / 0 and "end" (the scene's end). The scene's
+length is its narration: a ${0.8} s lead-in, every beat's speech and pause, then a ${1.2} s tail. The host times the narration
+and converts every anchor to seconds before the scene is animated.
+` : ''}${ASSERTION_DOC}
 Rules the host enforces: entity ids are the element ids the scene must create; assertion and label targets name entities
-(or a helper child "entity/part"); times lie inside the scene; labels ≤ 6 words with time to read them; scene durations
-add up to the requested length.`;
+(or a helper child "entity/part"); times lie inside the scene; labels are short with time to read them; the film's
+length is about the requested length (±25%${narrated ? ', estimated at 2.6 spoken words per second plus pauses' : ''}).`;
+}

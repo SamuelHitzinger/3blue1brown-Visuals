@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { compareKeys, reviewKey, reviewPasses, witnessTimes } from '../src/critic.ts';
 import type { Review } from '../src/critic.ts';
 
-const review = (over: Partial<Review> = {}): Review => ({ verdict: 'accept', scores: { causal: 3, concurrency: 3, motion: 3, camera: 3, labels: 3, completeness: 3 }, findings: [], insufficient: [], summary: '', rulings: [], ...over });
+const review = (over: Partial<Review> = {}): Review => ({ verdict: 'accept', scores: { causal: 3, concurrency: 3, motion: 3, camera: 3, labels: 3, completeness: 3, teaching: 3, sync: 3 }, findings: [], insufficient: [], summary: '', rulings: [], ...over });
 
 describe('review gate', () => {
   it('needs an explicit accept, nothing unjudged, and every dispute upheld', () => {
@@ -17,7 +17,7 @@ describe('review gate', () => {
   });
 
   it('ranks blockers and majors before score totals', () => {
-    const high = review({ scores: { causal: 4, concurrency: 4, motion: 4, camera: 4, labels: 4, completeness: 2 }, findings: [{ time: 1, severity: 'major', problem: 'p', fix: 'f' }] });
+    const high = review({ scores: { causal: 4, concurrency: 4, motion: 4, camera: 4, labels: 4, completeness: 2, teaching: 4, sync: 4 }, findings: [{ time: 1, severity: 'major', problem: 'p', fix: 'f' }] });
     expect(compareKeys(reviewKey(review()), reviewKey(high))).toBeGreaterThan(0);
   });
 

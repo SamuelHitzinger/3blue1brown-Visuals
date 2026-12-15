@@ -1,7 +1,7 @@
 /**
  * Author-facing API reference: the mandatory core contract plus the sections a kit needs, cut from
  * shared/animlib/docs/reference.md by section number. Interactive-lesson material (controls, drag,
- * behaviors, audio, persistence) is left out: films are non-interactive and labels-only.
+ * behaviors, audio, persistence) is left out: films are non-interactive; narration audio is the host's.
  */
 import { readFile } from 'node:fs/promises';
 import type { Kit } from './plan.ts';
@@ -12,6 +12,7 @@ const CORE = ['1', '2', '3', '4', '4.1', '4.2', '5', '5.1', '5.2', '6', '7', '7.
 const KIT_SECTIONS: Record<Kit, string[]> = {
   math: ['6.1', '6.2', '6.3', '11.5', '11.8', '11.9', '12', '12.1'],
   physics: ['11', '11.1', '11.2', '11.4', '11.5', '11.6', '11.8', '12'],
+  'bio-schematic': ['6.1', '6.2', '11.8', '12', '12.1', '14.5', '14.6'],
   molecular: ['11.8', '14', '14.9', '14.10'],
   general: ['11', '11.1', '11.2', '11.3', '11.4', '11.5', '11.6', '11.7', '11.8', '12'],
 };

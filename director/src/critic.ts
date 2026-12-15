@@ -11,9 +11,11 @@ import type { Llm } from './llm.ts';
 import { pngImage } from './llm.ts';
 import type { FilmPlan, ScenePlan } from './plan.ts';
 import type { AssertionResult } from './assertions.ts';
-import { Workbench, compositionText, continuityText, eventTimes } from './workbench.ts';
+import { compositionText, continuityText, eventTimes } from './workbench.ts';
+import type { SceneBench } from './scene-bench.ts';
+import { beatAt } from './timing.ts';
 
-export const DIMENSIONS = ['causal', 'concurrency', 'motion', 'camera', 'labels', 'completeness'] as const;
+export const DIMENSIONS = ['causal', 'concurrency', 'motion', 'camera', 'labels', 'completeness', 'teaching', 'sync'] as const;
 export interface Finding { time: number; severity: 'blocker' | 'major' | 'minor'; problem: string; fix: string }
 export interface Ruling { assertion: number; ruling: 'upheld' | 'rejected'; reason: string }
 export interface Review {
@@ -61,12 +63,18 @@ export function witnessTimes(scene: ScenePlan, checks: AssertionResult[], disput
   return out.sort((a, b) => a - b);
 }
 
-export async function reviewScene(input: { llm: Llm; bench: Workbench; plan: FilmPlan; scene: ScenePlan; source: string; checks: AssertionResult[]; disputes: Dispute[]; dir: string; round: number; signal?: AbortSignal; previous?: { scene: ScenePlan; source: string } }): Promise<Review> {
+export async function reviewScene(input: { llm: Llm; bench: SceneBench; plan: FilmPlan; scene: ScenePlan; source: string; checks: AssertionResult[]; disputes: Dispute[]; dir: string; round: number; signal?: AbortSignal; previous?: { scene: ScenePlan; source: string } }): Promise<Review> {
   const { scene, disputes } = input;
+  /** Each frame time with the words being spoken then (narrated films). */
+  const spoken = (ts: number[]) => ts.map((t, i) => {
+    const b = beatAt(scene.beats, t), w = b?.words.filter(x => x.start <= t + 0.6 && x.end >= t - 1.2).map(x => x.text).join(' ');
+    return `${i + 1}. t=${t.toFixed(2)} s${b ? (t > b.speechEnd ? ` — pause after [${b.id}]` : ` — [${b.id}] "…${w}…"`) : scene.beats.length ? ' — lead-in (silence)' : ''}`;
+  }).join('\n');
   const times = witnessTimes(scene, input.checks, disputes);
   // Motion strips around the two longest events' middles: where concurrency and continuity show.
   const strips = [...scene.events].sort((a, b) => (b.end - b.start) - (a.end - a.start)).slice(0, 2).map(e => (e.start + e.end) / 2);
-  const look = await input.bench.look(input.source, times, strips);
+  // Two columns of 640 px cells: label legibility and collisions are judged near delivery size.
+  const look = await input.bench.look(input.source, times, strips, { columns: 2, cellWidth: 640 });
   await writeFile(join(input.dir, `review${input.round}.sheet.png`), look.sheet);
   for (const [i, s] of look.strips.entries()) await writeFile(join(input.dir, `review${input.round}.strip${i}.png`), s.image);
   let review: Review | undefined, looks = 0;
@@ -84,9 +92,9 @@ export async function reviewScene(input: { llm: Llm; bench: Workbench; plan: Fil
     async execute({ times: ts }: { times: number[] }) {
       if (looks >= 2) return { text: 'Observation budget used. Judge with the evidence you have; list anything unresolved under "insufficient".', error: true };
       looks++;
-      const extra = await input.bench.look(input.source, ts);
+      const extra = await input.bench.look(input.source, ts, undefined, { columns: 2, cellWidth: 640 });
       await writeFile(join(input.dir, `review${input.round}.look${looks}.png`), extra.sheet);
-      return { text: `Frames at t = ${extra.times.map(t => t.toFixed(2)).join(', ')} s (3 columns).`, images: [pngImage(extra.sheet)] };
+      return { text: `Frames (2 columns):\n${spoken(extra.times)}`, images: [pngImage(extra.sheet)] };
     },
   };
   const tool = {
@@ -110,7 +118,7 @@ export async function reviewScene(input: { llm: Llm; bench: Workbench; plan: Fil
       review = args; return { text: 'Review recorded.', terminate: true };
     },
   };
-  const continuity = input.previous ? await input.bench.continuity(input.previous.source, input.source).then(x => continuityText(x, scene.transition), () => '') : '';
+  const continuity = input.previous ? await input.bench.continuity(input.previous, input.source).then(x => continuityText(x, scene.transition), () => '') : '';
   const composition = await input.bench.composition(input.source, scene.entities.map(e => e.id), times).then(compositionText, () => '');
   const prompt = [
     `Film: "${input.plan.title}" — question: ${input.plan.question} Answer shown on screen: ${input.plan.answer}`,
@@ -120,7 +128,8 @@ export async function reviewScene(input: { llm: Llm; bench: Workbench; plan: Fil
     composition ? `Measured composition of the planned entities at the sheet times (frame fractions):\n${composition}` : '',
     continuity ? `Previous scene "${input.previous!.scene.id}" ended: ${input.previous!.scene.endState}\nMeasured continuity at the boundary (${scene.transition}; ids shared with the previous scene's last frame):\n${continuity}\nJudge continuity against the plan's continuity statement: ${scene.continuity}` : '',
     disputes.length ? `Author disputes — rule on each in "rulings" ("upheld" only if the assertion is inappropriate as written AND its purpose is visibly met on screen):\n${disputes.map(d => `#${d.index}: ${d.reason}`).join('\n')}` : '',
-    `Image 1: contact sheet, 3 columns, frames at t = ${look.times.map(t => t.toFixed(2)).join(', ')} s (left→right, top→bottom); failing, uncertain or disputed assertions are covered first.`,
+    scene.beats.length ? `Narration (beats with their times; subtitles are added later):\n${scene.beats.map(b => `[${b.id}] ${b.start.toFixed(2)}–${b.speechEnd.toFixed(2)} s (pause to ${b.end.toFixed(2)} s): "${b.say}" — planned picture: ${b.focus ?? ''}`).join('\n')}` : '',
+    `Image 1: contact sheet, 2 columns (left→right, top→bottom); failing, uncertain or disputed assertions are covered first. Frames:\n${spoken(look.times)}`,
     ...look.strips.map((s, i) => `Image ${i + 2}: motion strip, 6 frames spaced 1/6 s at t = ${s.times.join(', ')} s.`),
     'Use `look` (at most twice) if a decisive moment is not shown, and `source` to check how something is driven. List under "insufficient" only what frames, extra looks and the source together cannot settle. Then call submit_review.',
   ].filter(Boolean).join('\n\n');

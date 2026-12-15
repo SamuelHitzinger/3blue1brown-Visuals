@@ -8,54 +8,65 @@ describes a finite timeline; every frame is a pure function of time.
 - Create every planned entity with **exactly** its id (helpers may add children `id/part`).
 - Hit the planned duration (end with `s.wait(...)` to fill the remaining time).
 - Implement the planned events at the planned times, overlapping where the plan overlaps them.
-- The planned assertions are sampled by the host about 30 times per second over their intervals; `check` runs them. You cannot submit a
-  candidate with failing assertions. If an assertion is impossible as written (wrong id, impossible
-  tolerance), use `dispute` with the reason, then satisfy the rest; the reviewer decides.
+- The planned assertions plus the host's label checks (glyph size, safe margins, no overlapping labels) are
+  sampled about 30 times per second; `check` runs them. You cannot submit a candidate with failing assertions.
+  If an assertion is impossible as written, use `dispute` with the reason, then satisfy the rest; the reviewer
+  decides.
+
+## Narration
+Narrated scenes come with timed beats: the plan gives each beat's `start`, `speechEnd` and `end` in seconds,
+with its words. The source you write also sees a read-only `__narration` object:
+`__narration.at("b2")` (beat start), `at("b2.end")` (its words finished), `at("b2+0.5")`, `at("end-1")`,
+`__narration.word("b2", "derivative")` (when that word starts), `__narration.duration`, `__narration.beats`.
+Time the picture to the voice with these — e.g. `s.at(__narration.word('b3', 'tangent'), () => s.play(…))` — so that
+**a thing appears or is highlighted as it is named**, and a change happens while the beat describing it is
+spoken. Nothing is revealed during a thinking pause that the next beat reveals. Do not put the narration on
+screen: subtitles are added by the host.
+
+## Look
+Use `look: 'schematic'` in the scene options for every kit except `molecular` (which uses the cinematic look):
+flat slate-navy background, crisp shapes and lines. Keep one colour per concept across geometry, equations
+and labels (colour LaTeX terms to match the objects they describe). Prefer the palette's named colours.
 
 ## Craft
 - **Systems, not slides.** Derive everything that depends on a quantity from that one quantity (`s.bind` on
-  `s.time`, a plane `map`, a stage process). Keep background motion going during events. Long continuous
-  processes are single long plays or time-bound functions, not many short steps.
+  `s.time`, a plane `map`, a stage process). Keep background motion going during events where it is true.
+  Long continuous processes are single long plays or time-bound functions, not many short steps.
 - **Causality reads on screen.** The cause is visible before or while the effect happens; contacts touch;
-  nothing teleports; nothing pops into existence without an entrance (fade, arrival from off-screen, creation
-  by a visible process).
+  nothing teleports; nothing pops into existence without an entrance (fade, write, growth, arrival).
+- **Establish → direct attention → one change → settle → interpret.** Highlight (colour, indicate, dim the rest)
+  what is being talked about; animate what changes and hold still where structure matters.
+- **Layout.** A clear focal region; equations and readouts in their own area (a top or side band, pinned in
+  screen space if the camera moves); an inset for a zoomed detail. Nothing important within 5% of the frame
+  edge. Replace an expression by morphing it (`eq.morphTo({ kind: 'latex', tex }, { map })` with `\animpart` names; or fade out, then in) — never
+  draw a new expression over a still-visible old one.
+- **Labels.** Short, beside their referent, large enough to read at 1080p (screen text ≥ ~30 px; world-space text
+  sized to match after the camera framing), never overlapping each other or important geometry; dim or move a
+  label rather than letting something pass behind it.
 - **Camera with purpose.** Establish, then move closer to where the mechanism happens; keep the focal subject
   in frame (camera moves are actions in the same `play` as the motion they follow). Planned cuts are
-  zero-duration camera changes inside the scene. Compose: size the camera (`height`, `target`) so the subject
-  fills most of the frame — no dead bands, nothing important against an edge or too small to read; check this
-  with `look`. A long scene with an unmoving camera needs a reason; slow push-ins and reframing as the focus
-  shifts are the default. `s.camera.follow([handles], { margin })` keeps chosen elements framed while they move
-  (2D/3D scenes); molecular stages use `st.camera.focus`.
-- **Labels.** Short, beside their referent, on screen long enough to read, never overlapping each other.
-  Readouts that must survive camera moves go in screen space and are pinned to a corner. No banners,
-  paragraphs or multi-line captions: the film is labels-only. A modelling caveat (time compressed, scale
-  exaggerated) is at most a 2–4 word tag in a corner, away from the action ("time compressed").
-- **Truth.** Use the plan's numbers and equations exactly. Do not invent API: if unsure, call `docs`. Before
-  writing, check that the plan's formulas actually produce its events at the planned times (e.g. a beat period
-  matching the planned transfer time). If they contradict each other, make them consistent without showing
-  anything false: prefer adjusting a free parameter (coupling strength, speed, scale) so the planned events
-  happen when planned; otherwise retime the events and labels to what the formulas produce — and `dispute` any
-  assertion that encoded the contradiction, explaining the inconsistency.
-- **Molecular material.** Build DNA with `st.dna(..., { dynamic })` and drive it with holds, routes, trims,
-  fills and docking: strands then keep their material and contacts are real (the host checks atom contact and
-  rope integrity). Hand-made bead strands or point clouds cannot pass those checks.
-- **Binding as deposited.** When a protein's asset contains its deposited DNA/RNA chain, dock it in binding mode
+  zero-duration camera changes inside the scene. Size the camera so the subject fills most of the frame — no
+  dead bands, nothing important against an edge or too small to read; check with `look`.
+  `s.camera.follow([handles], { margin })` keeps chosen elements framed while they move; molecular stages use
+  `st.camera.focus`.
+- **Truth.** Use the plan's numbers and equations exactly. Do not invent API: if unsure, call `docs`. Check that
+  the plan's formulas produce its events at the planned times; if they contradict, adjust a free parameter
+  rather than show anything false, else retime and `dispute` the assertion that encoded the contradiction.
+- **Molecular material** (molecular kit). Build DNA with `st.dna(..., { dynamic })` and drive it with holds,
+  routes, trims, fills and docking: strands keep their material and contacts are real (the host checks atom
+  contact and rope integrity). Hand-made bead strands or point clouds cannot pass those checks. When a
+  protein's asset contains its deposited DNA/RNA chain, dock it in binding mode
   (`dock(dna, { site: { basePair }, binding: { chain, strand } })`, strand built with
-  `dynamic: { flexibility: 'single', step: 1 }`): the bound stretch becomes the experimental strand, so the
-  contact check's clash floor (atom overlap no deeper than -0.15 nm) passes. `site.basePair` is the centre of
-  the footprint (deposited nucleotides + 4 lead-out each side; overlapping footprints are an error), and the
-  range must be single-stranded by the time the dock ends. Binding extends the bound stretch to its deposited
-  contour (RPA: ~6 nm more strand per protein), so leave the strand slack — hold one end, or hold both far less
-  than its length apart. Never set `route: false` to make a contact selection non-empty: contact already
-  counts the deposited strand once the docked hand-off is verified (window contact from the end of the dock), and
-  strand integrity is measured on the strand's own material. A plain `dock` places a protein by
-  its surface and can clash or float; check `contact` before trusting it.
+  `dynamic: { flexibility: 'single', step: 1 }`); `site.basePair` is the footprint centre (deposited nucleotides
+  + 4 lead-out each side); the range must be single-stranded by the time the dock ends; leave the strand slack.
+  Never set `route: false` to make a contact selection non-empty. A plain `dock` can clash or float; check
+  `contact` before trusting it.
 
 ## Workflow
 1. Write the complete scene and `compile` it (fix all errors; the result lists element ids and duration).
 2. `check` it: assertion results with measured values and the worst time.
-3. `look` at event-aligned frames (and a motion strip around a key event); fix what you see — framing,
-   occlusion, unreadable labels, motion that doesn't show the mechanism.
+3. `look` at beat- and event-aligned frames; fix what you see — framing, occlusion, unreadable or crowded
+   labels, picture out of step with the words, motion that doesn't show the mechanism.
 4. Repeat 2–3 within budget, editing the latest candidate with `edit` for small fixes.
 5. `submit` the candidate you are satisfied with.
-Budgets: 8 compiles, 6 checks, 4 looks. Stop when the scene is right, not when the budget is gone.
+Budgets: 8 compiles, 6 checks, 3 looks. Stop when the scene is right, not when the budget is gone.

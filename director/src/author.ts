@@ -12,11 +12,13 @@ import type { FilmPlan, ScenePlan, Kit } from './plan.ts';
 import type { AssertionResult } from './assertions.ts';
 import { ASSERTION_DOC } from './assertions.ts';
 import { authoringReference, lookupReference } from './reference.ts';
-import { Workbench, compositionText, continuityText, eventTimes, hash } from './workbench.ts';
+import { compositionText, continuityText, eventTimes, hash } from './workbench.ts';
+import type { SceneBench } from './scene-bench.ts';
+import { beatAt } from './timing.ts';
 
 const PROMPTS = new URL('../prompts/', import.meta.url), EXEMPLARS = new URL('../exemplars/', import.meta.url);
 const EXEMPLAR: Record<Kit, string[]> = {
-  math: ['math-shear.js'], physics: ['physics-coupled-oscillators.js'], molecular: ['molecular-resection.js'], general: ['physics-coupled-oscillators.js', 'math-shear.js'],
+  math: ['math-shear.js'], physics: ['physics-coupled-oscillators.js'], 'bio-schematic': ['bio-schematic-ribosome.js'], molecular: ['molecular-resection.js'], general: ['physics-coupled-oscillators.js', 'math-shear.js'],
 };
 
 export interface Candidate { id: string; hash: string; source: string; compiled?: { ok: boolean; duration?: number; warnings: string[]; error?: string }; checks?: AssertionResult[] }
@@ -25,7 +27,7 @@ export interface AuthorResult {
   candidates: Candidate[]; turns: TurnInfo[]; usage: { compiles: number; checks: number; looks: number };
 }
 export interface AuthorInput {
-  llm: Llm; bench: Workbench; plan: FilmPlan; scene: ScenePlan; dir: string;
+  llm: Llm; bench: SceneBench; plan: FilmPlan; scene: ScenePlan; dir: string;
   structures?: string; previous?: { scene: ScenePlan; source: string };
   repair?: { source: string; findings: string };
   signal?: AbortSignal; onEvent?: (e: { type: string; [k: string]: unknown }) => void;
@@ -55,7 +57,7 @@ export async function authorScene(input: AuthorInput): Promise<AuthorResult> {
   const { bench, plan, scene, dir } = input;
   await mkdir(dir, { recursive: true });
   const candidates: Candidate[] = [], disputes: { index: number; reason: string }[] = [];
-  const usage = { compiles: 0, checks: 0, looks: 0 }, limits = { compiles: 8, checks: 6, looks: 4 };
+  const usage = { compiles: 0, checks: 0, looks: 0 }, limits = { compiles: 8, checks: 6, looks: 3 };
   const disputed = () => new Set(disputes.map(d => d.index));
   let accepted: Candidate | undefined;
   const expected = { ids: scene.entities.map(e => e.id), duration: scene.duration };
@@ -113,7 +115,7 @@ export async function authorScene(input: AuthorInput): Promise<AuthorResult> {
         if (!(await compileCandidate(c)).ok) return { text: `${c.id} does not compile.`, error: true };
         const results = await checkCandidate(c);
         const composition = await bench.composition(c.source, scene.entities.map(e => e.id), eventTimes(scene, 8)).then(compositionText, () => '');
-        const continuity = input.previous ? await bench.continuity(input.previous.source, c.source).then(x => continuityText(x, scene.transition), () => '') : '';
+        const continuity = input.previous ? await bench.continuity(input.previous, c.source).then(x => continuityText(x, scene.transition), () => '') : '';
         return { text: `${c.id} assertions:\n${results.map(describe).join('\n')}${passing(c, disputed()) ? '\nAll required checks pass.' : ''}${composition ? `\n\nComposition (advisory, measured on the planned entities):\n${composition}` : ''}${continuity ? `\n\nContinuity with the end of the previous scene (advisory, ${scene.transition}):\n${continuity}` : ''}` };
       } },
     { name: 'look', description: 'Render a contact sheet of the candidate at event-aligned times (default: the plan\'s event starts/middles/ends and cuts; or give up to 12 times), plus optional motion strips (6 frames over 1 s) centred on up to 2 times. Returns images in time order (left→right, top→bottom).',
@@ -127,7 +129,8 @@ export async function authorScene(input: AuthorInput): Promise<AuthorResult> {
         await writeFile(join(dir, `${c.id}.look${n}.png`), look.sheet);
         for (const [i, s] of look.strips.entries()) await writeFile(join(dir, `${c.id}.look${n}.strip${i}.png`), s.image);
         emit('look', { candidate: c.id });
-        return { text: `${c.id} contact sheet (3 columns, 960×540 frames) at t = ${look.times.map(t => t.toFixed(2)).join(', ')} s.${look.strips.map(s => `\nMotion strip around ${s.at} s: t = ${s.times.join(', ')}.`).join('')}`,
+        const spoken = (t: number) => { const b = beatAt(scene.beats, t); return b ? (t > b.speechEnd ? ` (pause after ${b.id})` : ` (${b.id}: "${b.words.filter(w => w.start <= t + 0.6 && w.end >= t - 1.2).map(w => w.text).join(' ')}")`) : ''; };
+        return { text: `${c.id} contact sheet (3 columns, left→right, top→bottom) at t = ${look.times.map(t => `${t.toFixed(2)}${spoken(t)}`).join(', ')} s.${look.strips.map(s => `\nMotion strip around ${s.at} s: t = ${s.times.join(', ')}.`).join('')}`,
           images: [pngImage(look.sheet), ...look.strips.map(s => pngImage(s.image))] };
       } },
     { name: 'docs', description: 'Look up the animlib API reference by section number ("14.10") or keyword ("camera.path").',
@@ -159,7 +162,8 @@ export async function authorScene(input: AuthorInput): Promise<AuthorResult> {
     `Film: "${plan.title}". Audience: ${plan.audience}. Question: ${plan.question} Answer shown on screen: ${plan.answer}`,
     `Claims (facts the film shows):\n${plan.claims.map(c => `- ${c.id}: ${c.text} (basis: ${c.basis})`).join('\n')}`,
     `Scenes: ${plan.scenes.map((s, i) => `${i + 1}. ${s.id} (${s.kit}, ${s.duration}s): ${s.purpose}`).join(' | ')}`,
-    `Implement scene ${sceneIndex + 1} "${scene.id}". Its plan (assertions are indexed from 0):\n${JSON.stringify(scene, null, 1)}`,
+    `Implement scene ${sceneIndex + 1} "${scene.id}". Its plan (times in seconds; assertions are indexed from 0):\n${JSON.stringify({ ...scene, beats: undefined }, null, 1)}`,
+    scene.beats.length ? `Narration, already recorded (scene seconds; use __narration.at / __narration.word in the source rather than copying numbers):\n${scene.beats.map(b => `[${b.id}] ${b.start.toFixed(2)}–${b.speechEnd.toFixed(2)} s, pause to ${b.end.toFixed(2)} s: "${b.say}"\n    planned picture: ${b.focus ?? ''}`).join('\n')}` : '',
     input.previous ? `The previous scene "${input.previous.scene.id}" ended in this state: ${input.previous.scene.endState}. Its source, for continuity of ids, colours, layout and camera:\n\`\`\`js\n${input.previous.source}\n\`\`\`` : '',
     input.structures ? `Molecular structures available as assets (use the id as \`asset\`, and chain ids from this list):\n${input.structures}` : '',
     input.repair ? `REPAIR ROUND. A reviewer watched your previous submission and found problems. Start from that source (it is stored as candidate c0 — use edit on "c0" for local fixes, or compile a rewrite) and fix every blocker and major finding without breaking what works:\n${input.repair.findings}` : '',
@@ -167,7 +171,7 @@ export async function authorScene(input: AuthorInput): Promise<AuthorResult> {
   if (input.repair) { const c: Candidate = { id: 'c0', hash: hash(input.repair.source), source: input.repair.source }; candidates.push(c); await writeFile(join(dir, 'c0.js'), c.source); }
   await writeFile(join(dir, 'prompt.md'), prompt);
 
-  const result = await input.llm.run({ system: await systemPrompt(scene.kit), prompt, tools, maxTurns: 30, signal: input.signal,
+  const result = await input.llm.run({ system: await systemPrompt(scene.kit), prompt, tools, maxTurns: 18, signal: input.signal,
     onTurn: t => emit('turn', { index: t.index, tools: t.toolCalls, text: t.text.slice(0, 300) }) }).catch(error => {
     emit('author-error', { message: error instanceof Error ? error.message : String(error) });
     return { text: '', turns: [] as TurnInfo[] };
