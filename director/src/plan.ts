@@ -64,7 +64,7 @@ export interface PlanLimits { minScenes: number; maxScenes: number; maxSeconds: 
 export function validateDraft(value: unknown, narration: NarrationMode, limits: PlanLimits = { minScenes: 1, maxScenes: 8, maxSeconds: 300 }): FilmDraft {
   const o = obj(value, 'plan');
   const plan: FilmDraft = {
-    title: text(o.title, 'title', 120), topic: text(o.topic, 'topic', 400), audience: text(o.audience, 'audience', 400),
+    title: text(o.title, 'title', 120), topic: text(o.topic, 'topic', 400), audience: text(o.audience, 'audience', 800),
     question: text(o.question, 'question', 400), answer: text(o.answer, 'answer', 800),
     claims: list(o.claims, 'claims', 1, 30).map((c, i) => { const x = obj(c, `claims[${i}]`); return { id: id(x.id, `claims[${i}].id`), text: text(x.text, `claims[${i}].text`, 600), basis: text(x.basis, `claims[${i}].basis`, 600) }; }),
     narration,
