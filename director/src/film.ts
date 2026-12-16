@@ -141,15 +141,17 @@ async function approvedScript(request: FilmRequest, options: FilmOptions, ctx: {
   }
   let draft = await planFilm({ llm: ctx.llm, request, library: ctx.library, signal: options.signal, onEvent: ctx.emit });
   if (editorial) {
+    let last: Edit | undefined;
     for (let revision = 0; ; revision++) {
       await atomicWrite(join(ctx.dir, 'editorial', `draft${revision}.json`), JSON.stringify(draft, null, 2));
       let edit: Edit;
-      try { edit = await editDraft({ llm: ctx.llm, draft, seconds: request.seconds, signal: options.signal }); }
+      try { edit = await editDraft({ llm: ctx.llm, draft, seconds: request.seconds, previous: last, signal: options.signal }); }
       catch (error) { throw new Error(`Editorial review failed (${(error as Error).message}); nothing was narrated or animated. Run again, or pass --no-editorial to skip the review.`, { cause: error }); }
       await atomicWrite(join(ctx.dir, 'editorial', `edit${revision}.json`), JSON.stringify(edit, null, 2));
       const majors = edit.notes.filter(n => n.severity === 'major');
       ctx.emit({ type: 'edit', revision, verdict: edit.verdict, majors: majors.length, minors: edit.notes.length - majors.length });
       if (editPasses(edit)) break;
+      last = edit;
       if (revision >= REVISIONS)
         throw new Error(`The editor did not approve the plan after ${REVISIONS} revisions (${majors.length} major note${majors.length === 1 ? '' : 's'}: ${majors.map(n => `${n.scene}: ${n.problem}`).join('; ').slice(0, 400) || edit.summary}). See ${join(ctx.dir, 'editorial')}; refine the topic or notes and run again.`);
       draft = await planFilm({ llm: ctx.llm, request, library: ctx.library, revise: { draft, notes: editText(edit) }, signal: options.signal, onEvent: ctx.emit });

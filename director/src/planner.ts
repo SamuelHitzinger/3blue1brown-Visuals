@@ -50,7 +50,7 @@ export async function planFilm(input: { llm: Llm; request: FilmRequest; library:
     `Narration: ${narration === 'voice' ? 'spoken voice-over (beats are read aloud by a narrator; subtitles are added)' : narration === 'captions' ? 'the beats are shown as captions at reading speed (no audio) — write them exactly as you would for a voice-over' : 'none — a labels-only film on numeric times'}.`,
     request.audience ? `Audience: ${request.audience}` : 'Audience: curious adults with high-school science and maths.',
     request.notes ? `Notes from the requester: ${request.notes}` : '',
-    input.revise ? `REVISION. An editor reviewed your previous plan before any narration was recorded. Keep what works; fix every point below and resubmit the whole plan.\nEditor's notes:\n${input.revise.notes}\n\nPrevious plan:\n${JSON.stringify(input.revise.draft)}` : '',
+    input.revise ? `REVISION. An editor reviewed your previous plan before any narration was recorded. Fix every point below and change nothing else: keep every other scene, beat, entity, id, time and label exactly as it was (unchanged parts were accepted). Resubmit the whole plan.\nEditor's notes:\n${input.revise.notes}\n\nPrevious plan:\n${JSON.stringify(input.revise.draft)}` : '',
   ].filter(Boolean).join('\n');
   await input.llm.run({ system, prompt, tools, maxTurns: 16, signal: input.signal, onTurn: t => input.onEvent?.({ type: 'plan-turn', index: t.index, tools: t.toolCalls }) });
   if (!plan) throw new Error('The planner did not submit a valid plan.');

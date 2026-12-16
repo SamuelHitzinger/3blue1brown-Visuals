@@ -16,7 +16,8 @@ describes a finite timeline; every frame is a pure function of time.
 ## Narration
 Narrated scenes come with timed beats: the plan gives each beat's `start`, `speechEnd` and `end` in seconds,
 with its words. The source you write also sees a read-only `__narration` object:
-`__narration.at("b2")` (beat start), `at("b2.end")` (its words finished), `at("b2+0.5")`, `at("end-1")`,
+`__narration.at("b2")` (beat start), `at("b2@tangent")` (the word "tangent" of b2), `at("b2.end")` (its words finished),
+`at("b2+0.5")`, `at("end-1")`,
 `__narration.word("b2", "derivative")` (when that word starts), `__narration.duration`, `__narration.beats`.
 Time the picture to the voice with these — e.g. `s.at(__narration.word('b3', 'tangent'), () => s.play(…))` — so that
 **a thing appears or is highlighted as it is named**, and a change happens while the beat describing it is

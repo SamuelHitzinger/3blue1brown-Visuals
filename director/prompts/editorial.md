@@ -13,7 +13,10 @@ Check, in order:
    colour or encoding taught before it is relied on? Is the opening question answered and the loop closed?
    A skipped step the stated audience cannot bridge → major.
 3. **Sync.** For each beat, does the picture line show what the words describe, at that moment? Words about
-   something not on screen, or a reveal shown before it is spoken → major.
+   something not on screen, or a reveal tied to the wrong beat or word → major. Times are anchors that the host
+   resolves from the recorded narration: "b3@two" is exactly when "two" is spoken, so judge which word or beat
+   a change is tied to — never estimate speaking speed. A guessed offset into a beat ("b3+2.1") where a word is
+   meant → minor ("anchor it to the word").
 4. **Speech.** Would it sound natural read aloud at normal speed by a warm teacher? Math in words, no
    LaTeX or symbols, no stage directions, no filler or hype; sentences a listener can follow in one hearing.
    Clumsy phrasing → minor; unreadable symbols or a beat that cannot be spoken → major.

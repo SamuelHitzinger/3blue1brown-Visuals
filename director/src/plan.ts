@@ -94,7 +94,7 @@ function scene(value: unknown, path: string, narrated: boolean): SceneDraft {
   if (beats.some(b => b.id === 'start' || b.id === 'end')) throw new Error(`${path}: "start" and "end" are reserved; name beats like "b1".`);
   const duration = narrated ? undefined : num(o.duration, `${path}.duration`, 4, 120);
   if (narrated) { const est = estimateSeconds(beats); if (est > 45) throw new Error(`${path}: its narration runs about ${est.toFixed(0)} s; a scene is one sub-idea of 15–40 s — split it into scenes that hand over their state.`); }
-  const ctx = { beats: new Set(beats.map(b => b.id)), duration, narrated };
+  const ctx = { beats: new Set(beats.map(b => b.id)), says: new Map(beats.map(b => [b.id, b.say])), duration, narrated };
   const time = (v: unknown, p: string) => checkTime(v, p, ctx);
   const entities = list(o.entities, `${path}.entities`, 1, 24).map((e, i) => { const x = obj(e, `${path}.entities[${i}]`); return { id: elementId(x.id, `${path}.entities[${i}].id`), meaning: text(x.meaning, `${path}.entities[${i}].meaning`, 600), look: text(x.look, `${path}.entities[${i}].look`, 600) }; });
   unique(entities.map(e => e.id), `${path} entity ids`);
@@ -204,14 +204,16 @@ ${narrated ? `    "beats": [{"id": "b1", "say": "one or two spoken sentences", "
     "entities": [{"id": "elementId", "meaning": "what it stands for", "look": "how it looks"}],
     "events": [{"id": "event-id", "start": ${t('b1', 's')}, "end": ${t('b2.end', 's')}, "what": "what changes", "cause": "what causes it", "continues": "what keeps moving meanwhile", "actors": ["elementId"]}],
     "shots": [{"start": 0, "camera": "framing and camera move"}, {"start": ${t('b3', 's')}, "camera": "cut to …"}],
-    "labels": [{"text": "short label or equation", "for": "elementId", "start": ${t('b2+0.5', 's')}, "end": ${t('b4', 's')}}],
+    "labels": [{"text": "short label or equation", "for": "elementId", "start": ${t('b2@radius', 's')}, "end": ${t('b4', 's')}}],
     "endState": "the state at the end", "transition": "fade" | "cut", "continuity": "what carries over from the previous scene (or 'opening')",
     "assertions": [ … see below; "during": [${t('b1', 't0')}, ${t('end', 't1')}] … ],
     "structures": [{"id": "asset-id", "pdb": "1ABC", "chains": ["A"], "role": "which entity uses it"}]   // molecular kit only
   }]
 }
-${narrated ? `Times in a narrated film are beat anchors, never seconds: "b2" (beat b2 starts being spoken), "b2.end" (its words
-are finished), with an optional offset ("b2+1.5", "b3.end-0.4"), "start" / 0 and "end" (the scene's end). The scene's
+${narrated ? `Times in a narrated film are beat anchors, never seconds: "b2" (beat b2 starts being spoken), "b2@radius" (the
+word "radius" of b2 starts being spoken — use this whenever something should appear or change as a word is said;
+never guess offsets into a beat), "b2.end" (its words are finished), with an optional offset ("b2@radius+0.3",
+"b3.end-0.4", "b2+1.5" for timing a pause), "start" / 0 and "end" (the scene's end). The scene's
 length is its narration: a ${0.8} s lead-in, every beat's speech and pause, then a ${1.2} s tail. The host times the narration
 and converts every anchor to seconds before the scene is animated.
 ` : ''}${ASSERTION_DOC}

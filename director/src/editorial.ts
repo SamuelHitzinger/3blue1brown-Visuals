@@ -29,7 +29,8 @@ export function scriptText(d: FilmDraft): string {
       `End state: ${s.endState}`].join('\n'))].join('\n\n');
 }
 
-export async function editDraft(input: { llm: Llm; draft: FilmDraft; seconds: number; signal?: AbortSignal }): Promise<Edit> {
+/** `previous`: the editor's notes on the draft this one revises — checked first, so a revision converges instead of being re-judged from scratch. */
+export async function editDraft(input: { llm: Llm; draft: FilmDraft; seconds: number; previous?: Edit; signal?: AbortSignal }): Promise<Edit> {
   let edit: Edit | undefined;
   const sceneIds = new Set(input.draft.scenes.map(s => s.id));
   const tool = {
@@ -49,7 +50,9 @@ export async function editDraft(input: { llm: Llm; draft: FilmDraft; seconds: nu
   const narrated = input.draft.narration !== 'none';
   const prompt = [`Requested length: about ${input.seconds} s. Narration: ${input.draft.narration}.`,
     narrated ? 'Read the beats aloud in your head at a calm pace: that is the film’s soundtrack, and the picture lines describe what is on screen at that moment.' : 'This film is labels-only: judge the visual plan and labels.',
-    scriptText(input.draft), 'Call submit_edit.'].join('\n\n');
+    scriptText(input.draft),
+    input.previous ? `This is a revision. Your notes on the previous draft were:\n${editText(input.previous)}\n\nFirst check each of those notes: resolved or not (an unresolved one keeps its severity). Then look for problems the revision introduced. Do not re-open what you accepted before; raise a new major only for something that would mislead the viewer or lose them.` : '',
+    'Call submit_edit.'].filter(Boolean).join('\n\n');
   const system = await readFile(new URL('../prompts/editorial.md', import.meta.url), 'utf8');
   // A session that ends without calling submit_edit is asked once more; a second miss fails the gate.
   for (let attempt = 0; attempt < 2 && !edit; attempt++)

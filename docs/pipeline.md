@@ -77,6 +77,17 @@ Neon and Opus confirmed most of the round above independently. What they added, 
   parts ≥ ~45 px at 1080p (illustrative enlargement when true scale is too small), containers with drawn openings,
   coloured terms only while their referent is on screen, moving parts never sweeping through labels.
 
+### Third round: what the proof runs showed
+
+- The editorial gate diverged on two voice films (major notes 3 → 1 → 3 → 5): most notes were the editor
+  estimating speech speed against guessed offsets ("b3+2.65 is before *two* is spoken"), and each planner
+  rewrite disturbed accepted scenes. Now: **word anchors** (`b3@two`, resolved from the recorded words, the same
+  in the plan and in `__narration.at`), the editor re-checks its own previous notes first, and the planner
+  changes only what the notes ask.
+- A silent provider stream stalled a film for 36 min: model sessions with no activity for 10 min are abandoned
+  and retried. Critic and editor sessions that end without a verdict are asked once more.
+- `0.37\%` reached the screen: plain-text labels with TeX escapes are a compile warning.
+
 ### Proof films
 
 See "Proof runs" below (math, physics and cell biology; captions first, then voice).

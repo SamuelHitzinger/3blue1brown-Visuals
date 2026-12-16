@@ -250,3 +250,28 @@ describe('plain-text labels', () => {
     expect(ok.warnings).toEqual([]);
   });
 });
+
+describe('word anchors', () => {
+  const say = 'Watch the tangent turn, Newton’s 3.14 radians.';
+  const w = (t: string, s: number) => ({ id: 'x', text: t, start: s, end: s + 0.3 });
+  const b: BeatTiming = { id: 'b2', say, start: 1, speechEnd: 4, end: 4.5, words: [w('Watch', 1), w('the', 1.3), w('tangent', 1.6), w('turn,', 2.0), w('Newton’s', 2.4), w('3.14', 2.9), w('radians.', 3.4)] };
+  const ctx = { beats: new Set(['b2']), says: new Map([['b2', say]]), narrated: true };
+  it('validates the word against the beat text', () => {
+    expect(checkTime('b2@tangent', 'x', ctx)).toBe('b2@tangent');
+    expect(checkTime("b2@newton's+0.2", 'x', ctx)).toBe("b2@newton's+0.2");
+    expect(checkTime('b2@3.14-0.1', 'x', ctx)).toBe('b2@3.14-0.1');
+    expect(() => checkTime('b2@cosine', 'x', ctx)).toThrow(/not a word of b2/);
+    expect(parseAnchor('b2@two-1')).toMatchObject({ beat: 'b2', word: 'two', offset: -1 });
+  });
+  it('resolves to the spoken word, the same in the plan and in the scene prelude', () => {
+    const map = new Map([['b2', b]]);
+    expect(resolveTime('b2@tangent', map, 6)).toBeCloseTo(1.6, 6);
+    expect(resolveTime('b2@TURN+0.5', map, 6)).toBeCloseTo(2.5, 6);
+    const n = new Function(`${narrationPrelude([b], 6)}; return __narration;`)() as { at: (v: string) => number };
+    for (const v of ['b2@tangent', 'b2@turn+0.5', "b2@Newton's", 'b2@3.14-0.1', 'b2.end', 'end-1']) expect(n.at(v)).toBeCloseTo(resolveTime(v, map, 6), 6);
+  });
+  it('falls back to the word position when the narration words differ from the script', () => {
+    const odd: BeatTiming = { ...b, words: [] };
+    expect(resolveTime('b2@turn', new Map([['b2', odd]]), 6)).toBeCloseTo(1 + 3 * 3 / 7, 6);
+  });
+});
