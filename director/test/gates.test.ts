@@ -277,6 +277,7 @@ describe('word anchors', () => {
     expect(checkTime('b2@tangent', 'x', ctx)).toBe('b2@tangent');
     expect(checkTime("b2@newton's+0.2", 'x', ctx)).toBe("b2@newton's+0.2");
     expect(checkTime('b2@3.14-0.1', 'x', ctx)).toBe('b2@3.14-0.1');
+    expect(checkTime('b2@newton+0.2', 'x', ctx)).toBe('b2@newton+0.2'); // a possessive matches its noun
     expect(() => checkTime('b2@cosine', 'x', ctx)).toThrow(/not a word of b2/);
     expect(parseAnchor('b2@two-1')).toMatchObject({ beat: 'b2', word: 'two', offset: -1 });
   });
@@ -285,7 +286,8 @@ describe('word anchors', () => {
     expect(resolveTime('b2@tangent', map, 6)).toBeCloseTo(1.6, 6);
     expect(resolveTime('b2@TURN+0.5', map, 6)).toBeCloseTo(2.5, 6);
     const n = new Function(`${narrationPrelude([b], 6)}; return __narration;`)() as { at: (v: string) => number };
-    for (const v of ['b2@tangent', 'b2@turn+0.5', "b2@Newton's", 'b2@3.14-0.1', 'b2.end', 'end-1']) expect(n.at(v)).toBeCloseTo(resolveTime(v, map, 6), 6);
+    expect(resolveTime('b2@newton', map, 6)).toBeCloseTo(2.4, 6);
+    for (const v of ['b2@tangent', 'b2@turn+0.5', "b2@Newton's", 'b2@newton', 'b2@3.14-0.1', 'b2.end', 'end-1']) expect(n.at(v)).toBeCloseTo(resolveTime(v, map, 6), 6);
   });
   it('falls back to the word position when the narration words differ from the script', () => {
     const odd: BeatTiming = { ...b, words: [] };

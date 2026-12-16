@@ -32,7 +32,8 @@ export const BEAT_ID = /^[a-z][a-z0-9]{0,15}$/;
 const ANCHOR_SOURCE = String.raw`^(?:(start|end)|([a-z][a-z0-9]{0,15})(?:(\.end)|@([\p{L}\p{N}][\p{L}\p{N}\p{M}'’]*(?:[.,]\p{N}+)*))?)\s*(?:([+-])\s*(\d+(?:\.\d+)?))?$`;
 const ANCHOR = new RegExp(ANCHOR_SOURCE, 'u');
 /** One word normalisation for plans, resolution and the prelude: case, curly apostrophes and edge punctuation ignored. */
-const NORM_JS = String.raw`w => String(w).toLowerCase().replace(/[’‘]/g, "'").replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu, '').replace(/[^\p{L}\p{N}\p{M}'.,-]+/gu, '')`;
+// A possessive matches its noun: "b2@height" finds "height’s".
+const NORM_JS = String.raw`w => String(w).toLowerCase().replace(/[’‘]/g, "'").replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}\p{M}]+$/gu, '').replace(/[^\p{L}\p{N}\p{M}'.,-]+/gu, '').replace(/'s$/u, '')`;
 export const normWord = new Function(`return ${NORM_JS}`)() as (w: string) => string;
 const spoken = (say: string) => say.split(/\s+/).map(normWord).filter(Boolean);
 export interface Anchor { base: 'start' | 'end' | 'beat'; beat?: string; speechEnd: boolean; word?: string; offset: number }
