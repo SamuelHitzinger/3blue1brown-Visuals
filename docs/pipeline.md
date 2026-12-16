@@ -218,6 +218,12 @@ still could not draw θ, which the author prompt recommended.
 | v3 voice | bio-translation | 88.1 s | 3/3 | approved after 2 | sync 4; "uh pairs with U" |
 | v3 voice | math-sin-derivative | 86.5 s | 3/3 | approved after 1 | motion 4; "co-zeen" |
 | v3 voice | physics-pendulum | 88.3 s | 3/3 | approved after 1 | 4 on five of six axes |
+| v4 voice | bio-translation | 87.6 s | 3/3 | approved after 1 | mRNA runs off the frame; gaps 2.3 s |
+| v4 voice | math-sin-derivative | 79.2 s | 3/3 | approved first time | |
+| v4 voice | physics-pendulum | 76.0 s | 3/3 | approved after 1 | units on every number |
+
+The v4 films were rendered before the review round on the fourth-round fixes; their audio was then brought to
+−16 LUFS (dual mono) with the final loudness stage (the earlier stage had made them −13.5 LUFS).
 
 Films are written to `films/` in the main checkout (not in git).
 
