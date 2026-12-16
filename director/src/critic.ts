@@ -150,9 +150,13 @@ export async function reviewScene(input: { llm: Llm; bench: SceneBench; plan: Fi
     ...look.strips.map((s, i) => `Image ${i + 2}: motion strip, 6 frames spaced 1/6 s at t = ${s.times.join(', ')} s.`),
     'Use `look` (at most twice) if a decisive moment is not shown, and `source` to check how something is driven. List under "insufficient" only what frames, extra looks and the source together cannot settle. Then call submit_review.',
   ].filter(Boolean).join('\n\n');
-  await input.llm.run({ system: await readFile(new URL('../prompts/critic.md', import.meta.url), 'utf8'), prompt, tools: [lookTool, sourceTool, tool], maxTurns: 8, signal: input.signal,
-    images: [pngImage(look.sheet), ...look.strips.map(s => pngImage(s.image))] });
-  if (!review) throw new Error('The reviewer did not submit a review.');
+  const system = await readFile(new URL('../prompts/critic.md', import.meta.url), 'utf8'), images = [pngImage(look.sheet), ...look.strips.map(s => pngImage(s.image))];
+  // A session that ends without submit_review is asked once more (a missing review would cost a repair round).
+  for (let attempt = 0; attempt < 2 && !review; attempt++)
+    await input.llm.run({ system, prompt: attempt ? `${prompt}
+
+Your previous session ended without a review. Judge the scene and call submit_review exactly once.` : prompt, tools: [lookTool, sourceTool, tool], maxTurns: 8, signal: input.signal, images });
+  if (!review) throw new Error('The reviewer did not submit a review (two sessions).');
   await writeFile(join(input.dir, `review${input.round}.json`), JSON.stringify(review, null, 2));
   return review;
 }

@@ -240,3 +240,13 @@ describe('editor session without a verdict', () => {
     await expect(editDraft({ llm: silent, draft, seconds: 8 })).rejects.toThrow(/did not submit a verdict/);
   });
 });
+
+describe('plain-text labels', () => {
+  it('a TeX escape in s.text is a compile warning (it renders literally)', async () => {
+    const bench = new Workbench(undefined);
+    const bad = await bench.compile(String.raw`export default scene({ mode: '2d', look: 'schematic' }, s => { s.text('pct', { text: '0.37\\% longer', fontSize: 0.4 }); s.wait(1); });`);
+    expect(bad.warnings.join(' ')).toMatch(/TeX escapes literally: pct/);
+    const ok = await bench.compile(`export default scene({ mode: '2d', look: 'schematic' }, s => { s.text('pct', { text: '0.37% longer', fontSize: 0.4 }); s.wait(1); });`);
+    expect(ok.warnings).toEqual([]);
+  });
+});

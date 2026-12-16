@@ -80,12 +80,15 @@ export class Workbench {
     let report: CompileReport;
     try {
       report = await withOfflineScene(source, this.input(), sampler => {
-        const duration = sampler.scene.duration, ids = new Set<string>(), step = Math.max(0.25, duration / 80);
+        const duration = sampler.scene.duration, ids = new Set<string>(), escaped = new Set<string>(), step = Math.max(0.25, duration / 80);
+        // Plain text renders backslashes literally: a TeX escape there ("0.37\\%", "\\theta") shows on screen as typed.
+        const note = (e: { id: string; geometry: { kind: string; text?: string } }) => { ids.add(e.id); if (e.geometry.kind === 'text' && /\\[A-Za-z%$#&_{}^]/.test(e.geometry.text ?? '')) escaped.add(e.id); };
         let samples = 0;
-        for (let t = 0; t <= duration + 1e-9; t += step, samples++) for (const e of sampler.sample(t).elements) ids.add(e.id);
-        for (const e of sampler.sample(duration).elements) ids.add(e.id);
+        for (let t = 0; t <= duration + 1e-9; t += step, samples++) for (const e of sampler.sample(t).elements) note(e);
+        for (const e of sampler.sample(duration).elements) note(e);
         samples++;
         const warnings: string[] = [];
+        if (escaped.size) warnings.push(`Plain-text labels show TeX escapes literally: ${[...escaped].sort().join(', ')}. Write the character itself (%, °, ×, θ) or use s.latex for math.`);
         if (expected?.ids) { const missing = expected.ids.filter(id => !ids.has(id)); if (missing.length) warnings.push(`Planned entities missing (create them with exactly these ids): ${missing.join(', ')}.`); }
         if (expected?.duration !== undefined && Math.abs(duration - expected.duration) > Math.max(0.5, expected.duration * 0.05)) warnings.push(`Duration is ${duration.toFixed(2)} s; the plan says ${expected.duration} s (end with s.wait to fill time, or shorten).`);
         const look = sampler.scene.options.look, declared = look === undefined ? undefined : typeof look === 'string' ? look : 'custom';

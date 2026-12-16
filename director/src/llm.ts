@@ -134,12 +134,17 @@ export class PiLlm implements Llm {
       systemPrompt: task.system, appendSystemPromptOverride: () => [] });
     await resourceLoader.reload();
     let terminatedBy: string | undefined;
+    // Watchdog: a provider stream that goes silent (no events, no tool calls) is abandoned and retried.
+    let lastActivity = Date.now();
+    const touch = () => { lastActivity = Date.now(); };
     const customTools: ToolDefinition[] = (task.tools ?? []).map(tool => defineTool({
       name: tool.name, label: tool.name, description: tool.description, parameters: tool.parameters,
       async execute(_id: string, args: any) {
+        touch();
         try {
           const result = await tool.execute(args, signal);
           if (result.terminate && !result.error) terminatedBy = tool.name;
+          touch();
           return { content: [{ type: 'text' as const, text: result.text }, ...(result.images ?? [])], details: {},
             ...(result.error ? { isError: true } : {}), ...(result.terminate && !result.error ? { terminate: true } : {}) };
         } catch (error) {
@@ -153,8 +158,14 @@ export class PiLlm implements Llm {
     const turns: TurnInfo[] = [];
     const abort = () => { void session.abort(); };
     signal.addEventListener('abort', abort, { once: true });
+    const stallMs = Number(process.env.FILM_LLM_STALL_MS) || 10 * 60_000;
+    const watchdog = setInterval(() => {
+      if (Date.now() - lastActivity > stallMs && !controller.signal.aborted)
+        controller.abort(new LlmError('PROVIDER', `No model activity for ${Math.round(stallMs / 1000)} s; the request was abandoned.`, true));
+    }, Math.max(1000, Math.min(30_000, stallMs / 4)));
     try {
       session.subscribe(event => {
+        touch();
         if (process.env.FILM_DEBUG && !['message_update', 'tool_execution_update'].includes(event.type)) console.error(`[llm:event] ${new Date().toISOString().slice(11, 19)} ${event.type}${'toolName' in event ? ` ${(event as { toolName?: string }).toolName}` : ''}`);
         if (event.type === 'turn_end' && event.message.role === 'assistant') {
           const m = event.message;
@@ -165,7 +176,8 @@ export class PiLlm implements Llm {
           if (turns.length >= (task.maxTurns ?? 24) && !terminatedBy) controller.abort(new LlmError('TURN_LIMIT', 'Turn limit reached.'));
         }
       });
-      await session.prompt(task.prompt, task.images?.length ? { images: task.images } : undefined);
+      try { await session.prompt(task.prompt, task.images?.length ? { images: task.images } : undefined); }
+      catch (error) { if (controller.signal.reason instanceof LlmError) throw controller.signal.reason; throw error; }
       if (controller.signal.aborted && controller.signal.reason instanceof LlmError) throw controller.signal.reason;
       signal.throwIfAborted();
       const last = [...session.messages].reverse().find(m => m.role === 'assistant') as { stopReason?: string; errorMessage?: string } | undefined;
@@ -176,6 +188,7 @@ export class PiLlm implements Llm {
       }
       return { text: session.getLastAssistantText()?.trim() ?? '', turns, ...(terminatedBy ? { terminatedBy } : {}) };
     } finally {
+      clearInterval(watchdog);
       signal.removeEventListener('abort', abort);
       session.dispose();
     }
