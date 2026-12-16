@@ -24,13 +24,14 @@ What was carried over from the team repository:
 | `main` | **Current work.** The unified pipeline: director (topic in, narrated film out), animlib engine, molecular kit. Moved up from `unified-pipeline` on 2026-12-16 |
 | `archive/aha-app` | The Aha! learning app (web app, lesson generation, narration, CI) as `main` held it before 2026-12-16 |
 | `archive/reference-film` | The hand-made WEHI reconstruction (`film/`: 8 shots, shot order, render script), removed from `main` on 2026-12-16 |
-| `molecular-animations` | Molecular-film branch (Drew Berry homologous recombination reconstruction); 54 commits not in `main` |
-| `film-pipeline`, `unified-pipeline`, `feature/cinematic-molecular`, `overhaul/repo-revision` | Intermediate states, fully contained in `main` |
-| `codex/*` | Earlier feature branches (animlib studio, lecture visual catalog, authoring efficiency) |
+| `archive/codex/*` | Earlier unmerged feature branches (animlib studio integration, lecture visual catalog, animation authoring efficiency), renamed from `codex/*` on 2026-12-16 |
 | `archive/explanation-studio` | The first, Manim-based pipeline ("Explanation Video Skill", 2026-10-06 to 10-10), an unrelated history |
 | `archive/desmos-studio` | Desmos-based visual studio experiment (2026-10-19 to 10-20), an unrelated history |
 | `archive/backup-2026-10-21/*` | WIP commits that existed only in the 2026-10-21 branch-backup bundles |
 | `archive/icloud-amilibsam` | A merge commit that existed only in an old iCloud Desktop clone |
+
+Only `main` and `archive/*` remain. Branches fully contained in `main` (`film-pipeline`, `unified-pipeline`,
+`molecular-animations`, `feature/cinematic-molecular`, `overhaul/repo-revision`, `t3/*`) were deleted on 2026-12-16.
 
 ## Local layout (`C:\Users\samue\Stuff\3yellow3white`)
 
