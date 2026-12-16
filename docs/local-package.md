@@ -21,10 +21,11 @@ What was carried over from the team repository:
 
 | Branch | Contents |
 | --- | --- |
-| `film-pipeline` | **Current work.** Director (topic in, film out), animlib engine, molecular kit, WEHI reference film. The Aha! web app was removed here |
-| `main` | The Aha! learning app (web app, lesson generation, narration) and the animlib it shipped with |
-| `molecular-animations` | Molecular-film branch (Drew Berry homologous recombination reconstruction); 54 commits not in `film-pipeline` |
-| `feature/cinematic-molecular`, `overhaul/repo-revision` | Intermediate states, fully contained in the branches above |
+| `main` | **Current work.** The unified pipeline: director (topic in, narrated film out), animlib engine, molecular kit. Moved up from `unified-pipeline` on 2026-12-16 |
+| `archive/aha-app` | The Aha! learning app (web app, lesson generation, narration, CI) as `main` held it before 2026-12-16 |
+| `archive/reference-film` | The hand-made WEHI reconstruction (`film/`: 8 shots, shot order, render script), removed from `main` on 2026-12-16 |
+| `molecular-animations` | Molecular-film branch (Drew Berry homologous recombination reconstruction); 54 commits not in `main` |
+| `film-pipeline`, `unified-pipeline`, `feature/cinematic-molecular`, `overhaul/repo-revision` | Intermediate states, fully contained in `main` |
 | `codex/*` | Earlier feature branches (animlib studio, lecture visual catalog, authoring efficiency) |
 | `archive/explanation-studio` | The first, Manim-based pipeline ("Explanation Video Skill", 2026-10-06 to 10-10), an unrelated history |
 | `archive/desmos-studio` | Desmos-based visual studio experiment (2026-10-19 to 10-20), an unrelated history |
@@ -47,7 +48,10 @@ Git-tracked source is described in the README. Local-only folders (git-ignored, 
 | `legacy/DELETION-MANIFEST.md` | What was removed during consolidation and why |
 | `data/production/` | The Docker deployments of the Aha! site (:8080 / :8081 / :8082) and the GitHub Pages demo build |
 | `data/*` | Evaluation and proof runs (text, scene source and videos kept; frames and binaries dropped) |
-| `films/`, `film/out/` | Director run directories and renders |
+| `films/` | Director run directories: the current proof films (`unified-v3`, `unified-v3-voice`, `unified-v4-voice`) and new runs |
+| `legacy/films-pre-unified/` | Earlier director runs (pilot, q-, r2–r4, unified, unified-v2), moved out of `films/` on 2026-12-16 |
+| `media/reference/wehi-hr/reconstruction/` | Renders of the hand-made reconstruction (per-shot clips, sheets, `film.mp4`), formerly `film/out/` |
+| `structures/library/` | The director's named structure library (`.aatm`), formerly `film/assets/` |
 | `dist/aha-video-local-v3`, `dist/animlib-studio-local` | Builds that Codex installs plugins from (`~/.codex/config.toml`) |
 
 Kept outside the package because tools expect them there: `~/.aha` (video plugin data), `~/.molfilm` (structure

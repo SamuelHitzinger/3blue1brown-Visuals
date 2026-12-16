@@ -7,7 +7,7 @@ stretch, contour, seek determinism) and review dense consecutive frames, not onl
 
 ## Status after round 5 (2026-10-23)
 
-Film: `film/out/film.mp4` — 8 shots, 132 s at 720p, reconstructing reference 0:22–3:24 (titles/chromosomes
+Film: `film/out/film.mp4` (the `film/` reconstruction now lives on branch `archive/reference-film`) — 8 shots, 132 s at 720p, reconstructing reference 0:22–3:24 (titles/chromosomes
 0:00–0:22 and the RPA close-up 0:56–1:05 not built). Astra verdict: **PROGRESS** each round; molecular transition
 continuity still **FAIL** overall (route/hold pops fixed; remaining failures are loose contacts and gaps).
 

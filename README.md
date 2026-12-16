@@ -103,9 +103,11 @@ timeline: every frame is a pure function of time. [API reference](shared/animlib
 |---|---|
 | `director` | The pipeline: plan, editor, narration, author, check, review, render, assemble; CLI and SDK |
 | `shared/animlib` | Engine: sandboxed scene compiler, scheduler, timeline, WebGPU/WebGL2 renderer, kits, checks |
-| `structures` | wwPDB download and AATM preparation |
-| `film` | The hand-made WEHI reconstruction (8 shots) used as a molecular reference and fixture set |
+| `structures` | wwPDB download and AATM preparation; `library.json` names the director's structure library (`npm run library -w @molfilm/structures` fills `structures/library/`) |
 | `docs` | Pipeline notes and history, reference analysis, research notes, the local package map |
+
+The hand-made WEHI reconstruction (8 shots, `film/`) lives on branch `archive/reference-film`; the Aha! web app on
+`archive/aha-app`.
 
 ```sh
 npm run check       # build, typecheck, tests (animlib, structures, director)

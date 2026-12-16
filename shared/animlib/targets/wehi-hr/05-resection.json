@@ -38,7 +38,7 @@
   ],
   "coverage": [
     {
-      "file": "film/shots/05-resection.js (repository only)",
+      "file": "film/shots/05-resection.js (branch archive/reference-film)",
       "note": "hand-made reconstruction (route-wrapping, not binding mode)"
     }
   ],

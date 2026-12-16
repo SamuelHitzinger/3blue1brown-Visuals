@@ -1,5 +1,5 @@
 /**
- * Molecular structures for molecular-kit scenes. A library directory (seeded with film/assets) plus a cache of
+ * Molecular structures for molecular-kit scenes. A library directory (structures/library, fetched from structures/library.json) plus a cache of
  * structures fetched on demand from RCSB through the structures package. Asset ids are file names: library
  * assets keep their names ("rpa"), fetched ones are "pdb-<id>" ("pdb-1axc").
  */
@@ -18,7 +18,7 @@ export interface StructureInfo { id: string; path: string; accession?: string; t
 
 export interface AssetLibrary { dirs: string[]; cache: string }
 export function defaultLibrary(env: Record<string, string | undefined> = process.env): AssetLibrary {
-  return { dirs: [join(REPO, 'film', 'assets')], cache: resolve(env.FILM_STRUCTURES ?? join(homedir(), '.molfilm', 'structures')) };
+  return { dirs: [join(REPO, 'structures', 'library')], cache: resolve(env.FILM_STRUCTURES ?? join(homedir(), '.molfilm', 'structures')) };
 }
 
 /** Reads the AATM header only. */

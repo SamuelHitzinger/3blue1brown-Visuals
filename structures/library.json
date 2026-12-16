@@ -1,5 +1,5 @@
 {
-  "_comment": "RCSB PDB entries (CC0) fetched into film/assets/<name>.aatm by `bun film/fetch-structures.ts`. Chains are selected per shot.",
+  "_comment": "RCSB PDB entries (CC0) fetched into structures/library/<name>.aatm by `npm run library -w @molfilm/structures`. The director lists them as named molecular assets; chains are selected per scene.",
   "nucleosome": { "accession": "1KX5", "description": "Nucleosome core particle, 147 bp" },
   "cas9": { "accession": "4OO8", "description": "SpCas9–sgRNA–target DNA (the film's DNA-cutting enzyme)" },
   "mrn-dna": { "accession": "9Q9J", "description": "Human Mre11–Rad50 on DNA (MRN sensing state)" },

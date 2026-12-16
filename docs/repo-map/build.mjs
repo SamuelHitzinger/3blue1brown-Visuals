@@ -237,7 +237,7 @@ function fallbackDescription(node) {
   if (/\.d\.mts$/.test(base)) return 'Type declarations for the JavaScript module next to it.';
   if (/tsconfig/.test(base)) return 'TypeScript configuration.';
   if (/vite(st)?[.\w]*config/.test(base)) return 'Vite / Vitest configuration.';
-  if (base === '.gitignore') return 'Ignored paths: dependencies, build output, local data and caches, film assets and renders, director run outputs.';
+  if (base === '.gitignore') return 'Ignored paths: dependencies, build output, local data and caches, the structure library, director run outputs.';
   if (base === '.gitattributes') return 'Line-ending and binary attributes.';
   if (/\.json$/.test(base)) return 'JSON data.';
   return 'File.';

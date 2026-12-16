@@ -9,6 +9,7 @@
   },
   "scripts": {
     "fetch": "bun scripts/fetch-atoms.ts",
+    "library": "bun scripts/fetch-library.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },

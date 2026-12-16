@@ -1,7 +1,7 @@
 /**
  * Editorial gate: a separate session reads the script and visual plan as a teacher and editor would, before
  * any narration is recorded or any scene is animated (the spending boundary). It approves, or returns notes
- * that the planner revises against (the film loop allows at most two revisions).
+ * that the planner revises against (the film loop allows at most REVISIONS = 3 revisions, see film.ts).
  */
 import { readFile } from 'node:fs/promises';
 import { Type } from 'typebox';
