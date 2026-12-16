@@ -23,8 +23,27 @@ import { applyLabelOcclusion, type LabelAnchor } from './label-occlusion.js';
 import { resolveAssetGeometry } from './asset-geometry.js';
 import type { AssetGeometryResolver } from './asset-types.js';
 
-/** Plain text as MathJax 3 text mode: without textmacros it treats only \\, \{, \} and \$ as escapes and shows every other character (%, _, &, #, ^, ~) as typed, so only those four are escaped. */
-export function textTex(text:string):string {return String.raw`\text{`+text.replace(/[\\{}$]/g,c=>'\\'+c)+'}';}
+/** Characters text mode has no glyph for, drawn as inline math inside the text (MathJax's \text{} switches to math at $...$). */
+const GREEK:Record<string,string>={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',µ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',ς:'varsigma',τ:'tau',υ:'upsilon',φ:'varphi',χ:'chi',ψ:'psi',ω:'omega'};
+const SUPER='⁰¹²³⁴⁵⁶⁷⁸⁹',SUB='₀₁₂₃₄₅₆₇₈₉',FRACTION:Record<string,string>={'½':'1}{2','⅓':'1}{3','⅔':'2}{3','¼':'1}{4','¾':'3}{4'};
+const ACCENT:Record<string,string>={'\u0301':'acute','\u0300':'grave','\u0308':'ddot','\u0303':'tilde','\u0302':'hat','\u030A':'mathring','\u0304':'bar'};
+function textChar(c:string):string {
+  if(c==='\\'||c==='{'||c==='}'||c==='$') return '\\'+c;
+  if(GREEK[c]) return '$\\'+GREEK[c]+'$';
+  if(SUPER.includes(c)) return '$^{'+SUPER.indexOf(c)+'}$';
+  if(SUB.includes(c)) return '$_{'+SUB.indexOf(c)+'}$';
+  if(c==='ⁿ') return '$^{n}$';
+  if(FRACTION[c]) return '$\\tfrac{'+FRACTION[c]+'}$';
+  const [base,...marks]=[...c.normalize('NFD')];
+  if(marks.length&&/^[A-Za-z]$/.test(base!)) { const accent=ACCENT[marks[0]!]; return accent?'$\\'+accent+'{\\mathrm{'+base+'}}$':base!; }
+  return c;
+}
+/**
+ * Plain text as MathJax 3 text mode. Without textmacros it treats only \\, \{, \} and \$ as escapes and shows every
+ * other ASCII character (%, _, &, #, ^, ~) as typed, so only those four are escaped; Greek letters, super- and
+ * subscript digits, fractions and accented letters, which text mode has no glyph for, are drawn as inline math.
+ */
+export function textTex(text:string):string {return '\\text{'+[...text.normalize('NFC')].map(textChar).join('')+'}';}
 function contains(contour:Vec3[],point:Vec3):boolean {
   let inside=false;
   for(let i=0,j=contour.length-1;i<contour.length;j=i++) {

@@ -183,7 +183,8 @@ async function timeNarration(script: FilmDraft, options: FilmOptions, ctx: { dir
     const prev = script.scenes[i - 1]?.beats.at(-1)?.say, next = script.scenes[i + 1]?.beats[0]?.say;
     const input = { sceneId: s.id, beats: s.beats.map(b => ({ id: b.id, say: b.say, pauseAfter: b.pauseAfter })), leadIn: LEAD_IN, tail: tailAfter(s.beats), mode };
     // Version 3: the scene tail overlaps the last pause. A respelled beat (see speechText) changes what is said.
-    const said = mode === 'voice' && s.beats.some(b => speechText(b.say.trim()) !== b.say.trim()) ? s.beats.map(b => speechText(b.say.trim())) : undefined;
+    const texts = [...s.beats.map(b => b.say), prev, next].map(t => t?.trim());
+    const said = mode === 'voice' && texts.some(t => t && speechText(t) !== t) ? texts.map(t => t && speechText(t)) : undefined;
     const fingerprint = hash(JSON.stringify({ ...input, focus: s.beats.map(b => b.focus ?? null), prev: prev ?? null, next: next ?? null, said, version: 3 }));
     const jsonPath = join(ctx.dir, 'audio', `${s.id}.json`), saved = await readJson<Saved>(jsonPath);
     if (saved?.script === fingerprint && saved.mode === mode && (mode !== 'voice' || (saved.wav && await exists(join(ctx.dir, 'audio', saved.wav)) && (!voice || saved.voice === voice)))) {
@@ -442,20 +443,22 @@ export function wavBytes(samples: Int16Array, rate: number): Buffer {
 }
 
 /** Spoken-word delivery loudness (EBU R128): -16 LUFS integrated, true peak at most -1.5 dBTP. */
-export const LOUDNESS = { I: -16, TP: -1.5, LRA: 11 } as const;
+export const LOUDNESS = { I: -16, TP: -1.5 } as const;
 
 /**
- * The loudnorm filter for a narration track: measured in a first pass, then applied as one linear gain (ffmpeg
- * falls back to its dynamic mode only if that gain would break the true-peak limit), so long silences do not pump.
+ * The filter that brings a narration track to delivery loudness: its integrated loudness is measured (as dual mono,
+ * since players send a mono track to both speakers), then one constant gain lifts it to LOUDNESS.I and a limiter
+ * on 4x-oversampled audio holds peaks under LOUDNESS.TP. A constant gain keeps every sentence at the same level;
+ * loudnorm's dynamic mode drifts by several dB across the long silences between scenes.
  */
 export async function loudness(ffmpeg: string, wav: string): Promise<string> {
-  const target = `I=${LOUDNESS.I}:TP=${LOUDNESS.TP}:LRA=${LOUDNESS.LRA}`;
-  const { stderr } = await run(ffmpeg, ['-hide_banner', '-nostats', '-i', wav, '-af', `loudnorm=${target}:print_format=json`, '-f', 'null', '-'], { maxBuffer: 16 << 20 });
+  const { stderr } = await run(ffmpeg, ['-hide_banner', '-nostats', '-i', wav, '-af', `loudnorm=I=${LOUDNESS.I}:TP=${LOUDNESS.TP}:dual_mono=true:print_format=json`, '-f', 'null', '-'], { maxBuffer: 16 << 20 });
   const json = /\{[^{}]*"input_i"[^{}]*\}/.exec(stderr);
-  const m = json ? JSON.parse(json[0]) as Record<string, string> : undefined;
-  const measured = m && [m.input_i, m.input_lra, m.input_tp, m.input_thresh, m.target_offset].every(v => Number.isFinite(Number(v)))
-    ? `:measured_I=${m.input_i}:measured_LRA=${m.input_lra}:measured_TP=${m.input_tp}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true` : '';
-  return `loudnorm=${target}${measured},aresample=48000`;
+  const measured = json ? Number((JSON.parse(json[0]) as { input_i?: string }).input_i) : NaN;
+  // Silence (or no measurement) has no loudness to correct.
+  if (!Number.isFinite(measured)) return 'aresample=48000';
+  const gain = LOUDNESS.I - measured, limit = 10 ** ((LOUDNESS.TP - 0.5) / 20);
+  return `aresample=96000,volume=${gain.toFixed(2)}dB,alimiter=limit=${limit.toFixed(4)}:level=false:attack=5:release=50:latency=true,aresample=48000`;
 }
 
 /**
@@ -503,7 +506,11 @@ export async function assemble(clips: Clip[], out: string, opts: { ffmpeg: strin
     audioInput = join(opts.work, `film-audio-${process.pid}.wav`);
     await writeFile(audioInput, wavBytes(track, rate));
     args.push('-i', audioInput);
-    graph += `;[${clips.length}:a]${await loudness(opts.ffmpeg, audioInput)}[a]`;
+    const level = await loudness(opts.ffmpeg, audioInput).catch(async error => {
+      await Promise.all([audioInput && rm(audioInput, { force: true }), pendingSrt && rm(pendingSrt, { force: true })]);
+      throw error;
+    });
+    graph += `;[${clips.length}:a]${level}[a]`;
     maps.push('-map', '[a]');
   }
   if (opts.narration === 'voice' && pendingSrt) {

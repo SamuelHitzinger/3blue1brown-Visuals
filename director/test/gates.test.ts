@@ -300,8 +300,15 @@ describe('final playback review (Neon)', () => {
     const { speechText } = await import('../src/narration/pronunciation.ts');
     expect(speechText('So the derivative of sine is cosine.')).toBe('So the derivative of sine is co-sign.');
     expect(speechText('Cosines add up.')).toBe('Co-signs add up.');
+    expect(speechText('The cosine’s sign flips; cosine-squared stays.')).toBe('The co-sign’s sign flips; co-sign-squared stays.');
+    expect(speechText('Cosineish words stay.')).toBe('Cosineish words stay.');
     expect(speechText('Look below. A pairs with U, and G pairs with C.')).toBe('Look below. Ay pairs with U, and G pairs with C.');
     expect(speechText('A ribosome reads the strand.')).toBe('A ribosome reads the strand.');
+    expect(speechText('A line connects P to Q.')).toBe('A line connects P to Q.');
+    expect(speechText('The base A comes next.')).toBe('The base Ay comes next.');
+    expect(speechText('A and B are points. Go from A to B.')).toBe('Ay and B are points. Go from Ay to B.');
+    expect(speechText('Plan A works.')).toBe('Plan Ay works.');
+    expect(speechText('It rises. A tiny step remains.')).toBe('It rises. A tiny step remains.');
 
     const sent: string[] = [];
     const rate = 24000, seconds = 2;
@@ -323,10 +330,8 @@ describe('final playback review (Neon)', () => {
     expect(sent).toEqual(['The slope is co-sign.']);
     expect(audio.beats[0].words.map(w => w.text)).toEqual(['The', 'slope', 'is', 'cosine']);
     expect(audio.captions.map(c => c.text).join(' ')).toBe('The slope is cosine.');
-    // Cut 0.25 s after the last word: the burst at 1.8 s is gone.
-    const lastWord = audio.beats[0].words.at(-1)!.end;
-    expect(audio.duration).toBeCloseTo(lastWord + 0.25, 3);
-    expect(audio.duration).toBeLessThan(1.8);
+    // Cut 0.06 s into the silence after the speech (which ends at 1.2 s): the burst at 1.8 s is gone.
+    expect(audio.duration).toBeCloseTo(1.26, 2);
   });
 
   it('a question stays captioned through its thinking pause', async () => {
@@ -336,24 +341,92 @@ describe('final playback review (Neon)', () => {
     expect(question.end).toBeCloseTo(answer.start, 6);
   });
 
-  it('a beat that stops mid-sentence is rejected with the word-anchor alternative', async () => {
-    const { validateDraft } = await import('../src/plan.ts');
+  it('a new beat that stops mid-sentence is rejected with the word-anchor alternative; an approved plan still loads', async () => {
+    const { validateDraft, checkNewPlan } = await import('../src/plan.ts');
     const voiced = (say: string) => ({ ...plan, scenes: plan.scenes.map(({ duration: _, ...sc }) => ({ ...sc, events: sc.events.map(e => ({ ...e, start: 'start', end: 'b1.end' })), assertions: [{ kind: 'exists', ids: ['ball'], during: ['start', 'end'] }], beats: [{ id: 'b1', say, pauseAfter: 0, focus: 'the ball' }] })) });
-    expect(() => validateDraft(voiced('It brings'), 'voice')).toThrow(/ends mid-sentence.*b1@word/);
-    expect(validateDraft(voiced('It brings the ball to the wall.'), 'voice').scenes).toHaveLength(2);
+    expect(() => checkNewPlan(validateDraft(voiced('It brings'), 'voice'))).toThrow(/ends mid-sentence.*b1@word/);
+    expect(validateDraft(voiced('It brings'), 'voice').scenes).toHaveLength(2); // resume of an approved plan
+    for (const say of ['It brings the ball to the wall.', 'Is it “done.”', 'Wait for it…', 'Look:']) expect(() => checkNewPlan(validateDraft(voiced(say), 'voice'))).not.toThrow();
   });
 
-  it('narration is normalized to spoken-word loudness without losing its silences', async () => {
+  it('narration is brought to spoken-word loudness by one constant gain, the same before and after a silence', async () => {
     const { loudness, LOUDNESS } = await import('../src/film.ts');
-    const dir = await mkdtemp(join(tmpdir(), 'loud-'));
-    const rate = 24000, samples = new Int16Array(4 * rate);
-    for (let i = rate; i < 3 * rate; i++) samples[i] = Math.round(2000 * Math.sin(2 * Math.PI * 220 * i / rate) * (0.6 + 0.4 * Math.sin(i / 900)));
+    const { execFile } = await import('node:child_process');
+    const { promisify } = await import('node:util');
+    const ffmpeg = process.env.FFMPEG ?? 'ffmpeg', dir = await mkdtemp(join(tmpdir(), 'loud-'));
+    // Two identical quiet "sentences" (-30 dBFS-ish with a sharp peak each) separated by 4 s of digital silence.
+    const rate = 24000, samples = new Int16Array(12 * rate);
+    for (const at of [1, 7]) for (let i = 0; i < 3 * rate; i++) samples[at * rate + i] = Math.round((i % 4800 === 0 ? 30000 : 1500) * Math.sin(2 * Math.PI * 220 * i / rate));
     const header = Buffer.alloc(44);
     header.write('RIFF', 0); header.writeUInt32LE(36 + samples.byteLength, 4); header.write('WAVEfmt ', 8); header.writeUInt32LE(16, 16); header.writeUInt16LE(1, 20); header.writeUInt16LE(1, 22);
     header.writeUInt32LE(rate, 24); header.writeUInt32LE(rate * 2, 28); header.writeUInt16LE(2, 32); header.writeUInt16LE(16, 34); header.write('data', 36); header.writeUInt32LE(samples.byteLength, 40);
-    const wav = join(dir, 'a.wav');
+    const wav = join(dir, 'a.wav'), out = join(dir, 'b.wav');
     await writeFile(wav, Buffer.concat([header, Buffer.from(samples.buffer)]));
-    const filter = await loudness(process.env.FFMPEG ?? 'ffmpeg', wav);
-    expect(filter).toMatch(new RegExp(`^loudnorm=I=${LOUDNESS.I}:TP=${LOUDNESS.TP}:LRA=${LOUDNESS.LRA}:measured_I=-?[\\d.]+.*,aresample=48000$`));
+    const filter = await loudness(ffmpeg, wav);
+    expect(filter).toMatch(/^aresample=96000,volume=[\d.]+dB,alimiter=.*level=false.*,aresample=48000$/);
+    const run = promisify(execFile);
+    await run(ffmpeg, ['-hide_banner', '-loglevel', 'error', '-y', '-i', wav, '-af', filter, out]);
+    const level = async (from: number) => Number(/mean_volume: (-?[\d.]+) dB/.exec((await run(ffmpeg, ['-hide_banner', '-nostats', '-ss', String(from), '-t', '3', '-i', out, '-af', 'volumedetect', '-f', 'null', '-'])).stderr)![1]);
+    expect(Math.abs(await level(1) - await level(7))).toBeLessThan(0.2);
+    const { stderr } = await run(ffmpeg, ['-hide_banner', '-nostats', '-i', out, '-af', 'loudnorm=dual_mono=true:print_format=json', '-f', 'null', '-']);
+    const m = JSON.parse(/\{[^{}]*"input_i"[^{}]*\}/.exec(stderr)![0]) as { input_i: string; input_tp: string };
+    expect(Math.abs(Number(m.input_i) - LOUDNESS.I)).toBeLessThan(1);
+    expect(Number(m.input_tp)).toBeLessThanOrEqual(LOUDNESS.TP + 0.3);
+  });
+});
+
+describe('second final-review round (Astra)', () => {
+  it('a symbol said aloud after the last word is kept when the speech is trimmed', async () => {
+    const rate = 24000;
+    const fetchImpl: typeof fetch = async (_url, init) => {
+      const text = (JSON.parse(String(init!.body)) as { text: string }).text, chars = [...text];
+      // Words end at 1.0 s; the "%" is spoken until 1.5 s.
+      const starts = chars.map((_, i) => i * 1.0 / (chars.length - 2)), ends = starts.map((s, i) => i === chars.length - 2 ? 1.5 : i === chars.length - 1 ? 1.6 : s + 0.01);
+      const pcm = new Int16Array(2 * rate); pcm.fill(500, 0, 1.5 * rate);
+      return new Response(JSON.stringify({ audio_base64: Buffer.from(pcm.buffer).toString('base64'),
+        alignment: { characters: chars, character_start_times_seconds: starts.map((s, i) => i >= chars.length - 2 ? Math.max(s, 1.0) : s), character_end_times_seconds: ends.map((e, i) => i >= chars.length - 2 ? e : Math.min(e, 1.0)) } }), { status: 200 });
+    };
+    const dir = await mkdtemp(join(tmpdir(), 'pct-'));
+    const audio = await narrateScene({ sceneId: 's', beats: [{ id: 'b1', say: 'It rises by 25%.', pauseAfter: 0 }], leadIn: 0, tail: 0, mode: 'voice', cacheDir: dir, outDir: dir, fetchImpl, env: { ELEVENLABS_API_KEY: 'k', ELEVENLABS_VOICE_ID: 'v' } });
+    expect(audio.duration).toBeCloseTo(1.56, 2);
+  });
+
+  it('a failed loudness measurement leaves no partial files', async () => {
+    const { assemble } = await import('../src/film.ts');
+    const out = await mkdtemp(join(tmpdir(), 'loudfail-'));
+    const wav = join(out, 'scene.wav');
+    const header = Buffer.alloc(44);
+    header.write('RIFF', 0); header.writeUInt32LE(36 + 4800, 4); header.write('WAVEfmt ', 8); header.writeUInt32LE(16, 16); header.writeUInt16LE(1, 20); header.writeUInt16LE(1, 22);
+    header.writeUInt32LE(24000, 24); header.writeUInt32LE(48000, 28); header.writeUInt16LE(2, 32); header.writeUInt16LE(16, 34); header.write('data', 36); header.writeUInt32LE(4800, 40);
+    await writeFile(wav, Buffer.concat([header, Buffer.alloc(4800)]));
+    await expect(assemble([{ path: join(out, 'missing.mp4'), frames: 10, fadeIn: false, background: '0x0D1117', wav, cues: [{ start: 0, end: 0.5, text: 'hello there friend' }] }],
+      join(out, 'film.mp4'), { ffmpeg: join(out, 'no-such-ffmpeg'), fps: 10, narration: 'voice', subtitles: join(out, 'film.srt'), work: out })).rejects.toThrow();
+    expect((await readdir(out)).sort()).toEqual(['scene.wav']);
+  });
+});
+
+describe('third final-review round (Neon)', () => {
+  it('trimming keeps a trailing consonant that outlasts the alignment, and keeps a clip that never falls quiet', async () => {
+    const { trimSpeech } = await import('../src/narration/audio.ts');
+    const rate = 24000, pcm = new Int16Array(2 * rate);
+    pcm.fill(3000, 0, rate); pcm.fill(200, rate, 1.4 * rate); // a soft "s" running 0.4 s past the aligned end at 1.0 s
+    const cut = trimSpeech(new Uint8Array(pcm.buffer), 1.0);
+    expect(cut.length / 2 / rate).toBeCloseTo(1.46, 2);
+    const loud = new Int16Array(rate).fill(3000);
+    expect(trimSpeech(new Uint8Array(loud.buffer), 0.2).length).toBe(loud.byteLength);
+  });
+
+  it('"A" before a lone letter that is not a joined symbol keeps its article', async () => {
+    const { speechText } = await import('../src/narration/pronunciation.ts');
+    expect(speechText('A T cell responds.')).toBe('A T cell responds.');
+    expect(speechText('A point P moves. A force F pulls.')).toBe('A point P moves. A force F pulls.');
+    expect(speechText('A triangle with vertices A, B, and C has area K.')).toBe('A triangle with vertices Ay, B, and C has area K.');
+    expect(speechText('A pairs with U.')).toBe('Ay pairs with U.');
+  });
+
+  it('a closing question is cleared before the scene dips out', async () => {
+    const audio = await narrateScene({ sceneId: 's', beats: [{ id: 'b1', say: 'What happens next?', pauseAfter: 3 }], leadIn: 0.5, tail: 0, mode: 'captions', cacheDir: tmpdir(), outDir: tmpdir() });
+    expect(audio.captions.at(-1)!.end).toBeLessThanOrEqual(audio.duration - 0.4 + 1e-9);
+    expect(audio.captions.at(-1)!.end).toBeGreaterThan(audio.duration - 1);
   });
 });

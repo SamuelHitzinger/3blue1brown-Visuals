@@ -6,7 +6,7 @@
 import { readFile } from 'node:fs/promises';
 import { Type } from 'typebox';
 import type { Llm } from './llm.ts';
-import { planContract, validateDraft, draftSeconds } from './plan.ts';
+import { checkNewPlan, planContract, validateDraft, draftSeconds } from './plan.ts';
 import type { FilmDraft, NarrationMode } from './plan.ts';
 import { catalog, ensureStructure, listLibrary } from './assets.ts';
 import type { AssetLibrary } from './assets.ts';
@@ -34,6 +34,7 @@ export async function planFilm(input: { llm: Llm; request: FilmRequest; library:
       async execute({ plan: value }: { plan: unknown }) {
         try {
           const p = validateDraft(typeof value === 'string' ? JSON.parse(value) : value, narration, { minScenes: 1, maxScenes: 8, maxSeconds: request.seconds * 1.25 });
+          checkNewPlan(p);
           const total = draftSeconds(p);
           if (total < request.seconds * 0.75) throw new Error(`The scenes add up to about ${total.toFixed(0)} s; the request is ${request.seconds} s (±25%).${narration !== 'none' ? ' The length comes from the narration (about 2.6 words per second plus pauses): write more beats or longer pauses where the viewer needs time.' : ''}`);
           const ids = new Set((await listLibrary(library)).map(s => s.id));

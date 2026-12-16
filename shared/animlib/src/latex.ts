@@ -53,6 +53,9 @@ export function rewriteParts(source:string): {tex:string; parts:Set<string>} {
   while(cursor<source.length) {
     const start=source.indexOf('\\animpart',cursor);
     if(start<0) {result+=source.slice(cursor);break;}
+    // An escaped backslash before it (\\animpart, as plain text 'C:\animparts' becomes) is a literal backslash, not the macro.
+    let slashes=0; for(let i=start-1;i>=0&&source[i]==='\\';i--) slashes++;
+    if(slashes%2===1) {result+=source.slice(cursor,start+9);cursor=start+9;continue;}
     result+=source.slice(cursor,start);
     const [id,afterId]=braced(start+9),[body,afterBody]=braced(afterId);
     if(!/^[A-Za-z][A-Za-z0-9_-]*$/.test(id)) throw new Error(`Invalid LaTeX part name: ${id}`);

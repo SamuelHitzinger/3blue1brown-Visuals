@@ -37,7 +37,8 @@ list no finding that touches it. Look at every frame as a viewer at full size wo
   the space (an equation band, an inset, a second view).
 - **Cramped or tiny.** Text or a key detail too small to read at full size, or packed against another element, is
   a `major` finding under `labels` or `camera`. So is crowding: in the scene's busiest frame, more readouts,
-  charts and labels than the narration of that moment needs, or two identical labels visible at once.
+  charts and labels than the narration of that moment needs, or two identical labels visible at once (unless they
+  name two different things that colour or position tells apart).
 - **Text as typed.** A visible backslash or TeX command in a label ("0.37\%"), or a number with no unit or
   stated scale (raw coordinates, an unexplained "×8.5"), is a `major` finding under `labels`.
 - **Collisions and walls.** A moving part sweeping through a label or leader line, or an actor passing through a

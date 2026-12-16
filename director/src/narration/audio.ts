@@ -25,19 +25,30 @@ export function silence(seconds: number): Uint8Array {
 }
 
 /**
- * One beat's speech, cut `keep` seconds after its last word ends and faded over `fade` seconds at both
- * ends. The voice sometimes adds a breath or click well after the last word; cut there it would sound as a blip.
+ * One beat's speech, ended where the voice falls quiet after its last spoken character and faded over `fade`
+ * seconds at both ends. From `lastSpokenEnd` it finds the first `quiet` seconds below `floorDb` and cuts `keep`
+ * seconds into them, so a trailing consonant or decay is kept while a breath or click the voice adds after a
+ * pause is dropped. Without such a stretch within `search` seconds the clip is kept whole.
  */
-export function trimSpeech(pcm: Uint8Array, lastWordEnd: number, keep = 0.25, fade = 0.01): Uint8Array {
+export function trimSpeech(pcm: Uint8Array, lastSpokenEnd: number, { floorDb = -50, quiet = 0.15, keep = 0.06, search = 1, fade = 0.01 } = {}): Uint8Array {
   const total = sampleCount(pcm);
-  const n = Math.min(total, Math.max(1, Math.round((lastWordEnd + keep) * SAMPLE_RATE)));
+  const view = new DataView(pcm.buffer, pcm.byteOffset, pcm.byteLength);
+  const floor = 32768 * 10 ** (floorDb / 20), win = Math.round(0.01 * SAMPLE_RATE), need = Math.round(quiet / 0.01);
+  const from = Math.max(0, Math.min(total, Math.round(lastSpokenEnd * SAMPLE_RATE))), until = Math.min(total, from + Math.round(search * SAMPLE_RATE));
+  let n = total, run = 0;
+  for (let w = from; w + win <= until; w += win) {
+    let loud = false;
+    for (let i = w; i < w + win && !loud; i++) loud = Math.abs(view.getInt16(2 * i, true)) >= floor;
+    run = loud ? 0 : run + 1;
+    if (run === need) { n = Math.max(1, Math.min(total, w + win - need * win + Math.round(keep * SAMPLE_RATE))); break; }
+  }
   const out = new Uint8Array(pcm.subarray(0, n * 2));
-  const view = new DataView(out.buffer, out.byteOffset, out.byteLength);
+  const outView = new DataView(out.buffer, out.byteOffset, out.byteLength);
   const ramp = Math.min(Math.round(fade * SAMPLE_RATE), Math.floor(n / 2));
   for (let i = 0; i < ramp; i++) {
     const g = i / ramp;
-    view.setInt16(2 * i, Math.round(view.getInt16(2 * i, true) * g), true);
-    view.setInt16(2 * (n - 1 - i), Math.round(view.getInt16(2 * (n - 1 - i), true) * g), true);
+    outView.setInt16(2 * i, Math.round(outView.getInt16(2 * i, true) * g), true);
+    outView.setInt16(2 * (n - 1 - i), Math.round(outView.getInt16(2 * (n - 1 - i), true) * g), true);
   }
   return out;
 }

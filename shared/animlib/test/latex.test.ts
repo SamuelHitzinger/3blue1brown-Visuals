@@ -115,6 +115,11 @@ describe('LaTeX compile-time error preflight', () => {
 
 describe('plain text',()=> {
   it('shows every character as typed, one glyph each, with no stray backslash',()=> {
-    for(const text of ['16° takes 0.37% longer','a_b c&d e#f g^h i~j','{k} $5 x\\y']) expect(layoutLatex(textTex(text)).paths.length).toBe(text.replace(/\s/g,'').length);
+    for(const text of ['16° takes 0.37% longer','a_b c&d e#f g^h i~j','{k} $5 x\\y','C:\\animparts']) expect(layoutLatex(textTex(text)).paths.length).toBe(text.replace(/\s/g,'').length);
+  });
+  it('draws Greek letters, super- and subscripts, fractions and accents that text mode has no glyph for',()=> {
+    for(const c of [...'αβγδεζηθικλμνξπρστυφχψωΓΘΛΞΠΣΦΨΩΔ²³¹⁰⁴ⁿ₀₁₂µ½¼¾√∞≤≥≠≈±×÷°→·′éèüöñçå']) expect(()=>layoutLatex(textTex(`a${c}b`))).not.toThrow();
+    expect(layoutLatex(textTex('θ = 10°')).paths.length).toBe(5);
+    expect(layoutLatex(textTex('x²')).paths.length).toBe(2);
   });
 });

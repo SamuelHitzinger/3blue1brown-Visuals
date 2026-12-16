@@ -24,7 +24,7 @@ export interface BeatTiming {
 }
 
 /** Beat ids: a letter, then letters or digits (no hyphens, so "b2-1" always means one second before b2). */
-/** Captions mode burns up to two subtitle lines into the bottom of the frame (fraction of its height): labels stay above. */
+/** Bottom band of the frame (fraction of its height) where subtitles go: burned in for captions, a soft track for voice. Labels stay above. */
 export const CAPTION_BAND = 0.18;
 export const BEAT_ID = /^[a-z][a-z0-9]{0,15}$/;
 /** The one anchor grammar: validation, resolution and the sandbox prelude all use this source. */

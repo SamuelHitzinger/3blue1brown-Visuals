@@ -91,6 +91,14 @@ async function writeCachedBeat(cacheDir: string, key: string, pcm: Uint8Array, a
   await atomicWrite(join(cacheDir, `${key}.json`), JSON.stringify(alignment));
 }
 
+/** End time of the last character that is said aloud, in clip seconds; punctuation and spaces are not. */
+function lastSpokenEnd(a: Alignment): number {
+  for (let i = a.characters.length - 1; i >= 0; i--) {
+    if (!/^[\s.,!?;:…"'“”‘’()\[\]{}—–-]*$/u.test(a.characters[i]!)) return a.character_end_times_seconds[i]!;
+  }
+  return 0;
+}
+
 /**
  * Give aligned words the script's own spelling: respellings replace one word with one word, so the n-th word
  * timed is the n-th word of the script. Kept as aligned when the counts differ.
@@ -170,8 +178,9 @@ export async function narrateScene(input: NarrateSceneInput): Promise<SceneAudio
 
     const offsetSec = samples / SAMPLE_RATE;
     const timed = alignWords(synthesized.alignment, beat.id, offsetSec, sampleCount(synthesized.pcm) / SAMPLE_RATE);
-    // Cut a little after the last word: the end time of trailing punctuation can run past a breath or click.
-    const speech = trimSpeech(synthesized.pcm, timed.words.at(-1)!.end - offsetSec);
+    // End where the voice falls quiet after the last spoken character (a word, or a symbol said aloud like %):
+    // the end time of trailing punctuation can run past a breath or click the voice adds after the sentence.
+    const speech = trimSpeech(synthesized.pcm, Math.max(timed.words.at(-1)!.end - offsetSec, lastSpokenEnd(synthesized.alignment)));
     const beatSamples = sampleCount(speech);
     const beatPcmDuration = beatSamples / SAMPLE_RATE;
     const aligned = inScriptWords({ ...timed, speechEnd: Math.min(timed.speechEnd, offsetSec + beatPcmDuration) }, script);

@@ -76,6 +76,16 @@ export function validateDraft(value: unknown, narration: NarrationMode, limits: 
   if (total > limits.maxSeconds) throw new Error(`The scenes add up to ${total.toFixed(0)} s${narration !== 'none' ? ' (estimated from the narration at about 2.6 words per second plus pauses)' : ''}; the limit is ${limits.maxSeconds.toFixed(0)} s.`);
   return plan;
 }
+/**
+ * Rules for a new plan, not for one already approved: every beat is whole sentences. A sentence split across beats
+ * reads as a flash cue ("It brings" | "phenylalanine.") and a break in the voice.
+ */
+export function checkNewPlan(plan: FilmDraft): void {
+  for (const [i, s] of plan.scenes.entries()) for (const [j, b] of s.beats.entries()) {
+    if (!/[.!?…:]["'”’)\]]*$/.test(b.say.trim())) throw new Error(`scenes[${i}].beats[${j}].say ends mid-sentence ("${b.say.trim().slice(-40)}"): a beat is one or two whole sentences. To time a change to one word, keep the sentence whole and anchor the change with "${b.id}@word".`);
+  }
+}
+
 /** Planned length: the given durations, or for narrated scenes the estimate from their beats. */
 export const sceneSeconds = (s: SceneDraft) => s.duration ?? estimateSeconds(s.beats);
 export const draftSeconds = (p: FilmDraft) => p.scenes.reduce((n, s) => n + sceneSeconds(s), 0);
@@ -88,10 +98,7 @@ function scene(value: unknown, path: string, narrated: boolean): SceneDraft {
   const beats = narrated ? list(o.beats, `${path}.beats`, 1, 16).map((b, i) => {
     const p = `${path}.beats[${i}]`, x = obj(b, p);
     if (typeof x.id !== 'string' || !BEAT_ID.test(x.id) || x.id === 'start' || x.id === 'end') throw new Error(`${p}.id must be a short beat id of letters and digits, like "b3" (no hyphens; not "start" or "end").`);
-    const say = text(x.say, `${p}.say`, 420);
-    // A sentence split across beats reads as a flash cue ("It brings" | "phenylalanine.") and a break in the voice.
-    if (!/[.!?…:]["'”’)\]]*$/.test(say.trim())) throw new Error(`${p}.say ends mid-sentence ("${say.trim().slice(-40)}"): a beat is one or two whole sentences. To time a change to one word, keep the sentence whole and anchor the change with "${x.id}@word".`);
-    return { id: x.id, say, pauseAfter: num(x.pauseAfter ?? 0, `${p}.pauseAfter`, 0, 8), focus: text(x.focus, `${p}.focus`, 600) };
+    return { id: x.id, say: text(x.say, `${p}.say`, 420), pauseAfter: num(x.pauseAfter ?? 0, `${p}.pauseAfter`, 0, 8), focus: text(x.focus, `${p}.focus`, 600) };
   }) : [];
   unique(beats.map(b => b.id), `${path} beat ids`);
   if (beats.some(b => b.id === 'start' || b.id === 'end')) throw new Error(`${path}: "start" and "end" are reserved; name beats like "b1".`);
