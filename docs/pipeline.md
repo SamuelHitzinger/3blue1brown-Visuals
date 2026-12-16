@@ -225,7 +225,8 @@ still could not draw θ, which the author prompt recommended.
 The v4 films were rendered before the review round on the fourth-round fixes; their audio was then brought to
 −16 LUFS (dual mono) with the final loudness stage (the earlier stage had made them −13.5 LUFS). Neon's listening check of v4 found the remaining audio defects
 above; they led to respellings for the three base/amino-acid names, silencing inhales before a beat's first word,
-and caption lines that no longer end on "how" or "between".
+and caption lines that no longer end on "how" or "between". A test sentence with the real voice confirmed the respellings
+(GWAH-neen, AD-uh-neen, AL-uh-neen) and clean sentence boundaries.
 
 Films are written to `films/` in the main checkout (not in git).
 
