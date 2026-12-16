@@ -3,11 +3,15 @@ import { WORD_TOKEN } from './alignment.ts';
 /**
  * Respellings for words the voice reads wrongly. Each replaces one spoken word with one word (a hyphen keeps
  * it one token), so word n of what is sent is word n of the script and timings map back one to one.
- * Found in playback review: "cosine" read as "co-zeen".
+ * Found in playback review: "cosine" read as "co-zeen"; "alanine" as "al-uh-nine", "guanine" as "gwa-nee-nuh",
+ * "adenine" as "ad-nine" (each is said "-neen").
  */
 const RESPELL: Array<[RegExp, string]> = [
   // The stem of a word: also "cosine’s", "cosine-squared".
   [/^cosine(?=$|s$|['’]s$|-)/i, 'co-sign'],
+  [/^alanine(?=$|s$|['’]s$)/i, 'alla-neen'],
+  [/^guanine(?=$|s$|['’]s$)/i, 'gwah-neen'],
+  [/^adenine(?=$|s$|['’]s$)/i, 'adda-neen'],
 ];
 
 /** A lone capital letter used as a symbol (U, G, C, P), not the article "A" or the pronoun "I". */

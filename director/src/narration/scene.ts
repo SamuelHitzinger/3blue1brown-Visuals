@@ -91,10 +91,18 @@ async function writeCachedBeat(cacheDir: string, key: string, pcm: Uint8Array, a
   await atomicWrite(join(cacheDir, `${key}.json`), JSON.stringify(alignment));
 }
 
+const UNSPOKEN = /^[\s.,!?;:…"'“”‘’()\[\]{}—–-]*$/u;
+
+/** Start time of the first character that is said aloud, in clip seconds. */
+function firstSpokenStart(a: Alignment): number {
+  const i = a.characters.findIndex(c => !UNSPOKEN.test(c));
+  return i < 0 ? 0 : a.character_start_times_seconds[i]!;
+}
+
 /** End time of the last character that is said aloud, in clip seconds; punctuation and spaces are not. */
 function lastSpokenEnd(a: Alignment): number {
   for (let i = a.characters.length - 1; i >= 0; i--) {
-    if (!/^[\s.,!?;:…"'“”‘’()\[\]{}—–-]*$/u.test(a.characters[i]!)) return a.character_end_times_seconds[i]!;
+    if (!UNSPOKEN.test(a.characters[i]!)) return a.character_end_times_seconds[i]!;
   }
   return 0;
 }
@@ -180,7 +188,7 @@ export async function narrateScene(input: NarrateSceneInput): Promise<SceneAudio
     const timed = alignWords(synthesized.alignment, beat.id, offsetSec, sampleCount(synthesized.pcm) / SAMPLE_RATE);
     // End where the voice falls quiet after the last spoken character (a word, or a symbol said aloud like %):
     // the end time of trailing punctuation can run past a breath or click the voice adds after the sentence.
-    const speech = trimSpeech(synthesized.pcm, Math.max(timed.words.at(-1)!.end - offsetSec, lastSpokenEnd(synthesized.alignment)));
+    const speech = trimSpeech(synthesized.pcm, Math.max(timed.words.at(-1)!.end - offsetSec, lastSpokenEnd(synthesized.alignment)), { firstSpokenStart: firstSpokenStart(synthesized.alignment) });
     const beatSamples = sampleCount(speech);
     const beatPcmDuration = beatSamples / SAMPLE_RATE;
     const aligned = inScriptWords({ ...timed, speechEnd: Math.min(timed.speechEnd, offsetSec + beatPcmDuration) }, script);

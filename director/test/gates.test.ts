@@ -432,3 +432,29 @@ describe('third final-review round (Neon)', () => {
     expect(audio.captions.at(-1)!.end).toBeGreaterThan(audio.duration - 1);
   });
 });
+
+describe('v4 playback check (Neon)', () => {
+  it('base and amino-acid names the voice misread are respelled; phenylalanine is left alone', async () => {
+    const { speechText } = await import('../src/narration/pronunciation.ts');
+    expect(speechText('Guanine pairs with cytosine. Uracil pairs with adenine.')).toBe('Gwah-neen pairs with cytosine. Uracil pairs with adda-neen.');
+    expect(speechText('Alanine joins phenylalanine; two alanines.')).toBe('Alla-neen joins phenylalanine; two alla-neens.');
+  });
+
+  it('no caption line ends on "the", "how" or "between" when another break fits', async () => {
+    for (const say of ['The horizontal part of the radius is the cosine of x.', 'The derivative of sine measures how fast that height changes per radian.',
+      'The ribosome forms a peptide bond between them. Now the second carrier holds both.']) {
+      const audio = await narrateScene({ sceneId: 's', beats: [{ id: 'b1', say, pauseAfter: 0 }], leadIn: 0.5, tail: 0.5, mode: 'captions', cacheDir: tmpdir(), outDir: tmpdir() });
+      for (const c of audio.captions) for (const line of c.text.split('\n').slice(0, -1)) expect(line).not.toMatch(/\b(the|how|between)$/i);
+    }
+  });
+
+  it('an inhale before the first word is silenced without moving word times', async () => {
+    const { trimSpeech } = await import('../src/narration/audio.ts');
+    const rate = 24000, pcm = new Int16Array(rate);
+    pcm.fill(2000, 0, 0.1 * rate); pcm.fill(6000, 0.3 * rate, 0.8 * rate); // inhale, then speech from 0.3 s
+    const out = new Int16Array(trimSpeech(new Uint8Array(pcm.buffer), 0.8, { firstSpokenStart: 0.3 }).buffer.slice(0));
+    expect(Math.max(...out.subarray(0, 0.2 * rate).map(Math.abs))).toBe(0);
+    expect(out[Math.round(0.3 * rate)]).toBe(6000);
+    expect(out.length).toBeGreaterThan(0.8 * rate);
+  });
+});

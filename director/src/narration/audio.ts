@@ -28,9 +28,11 @@ export function silence(seconds: number): Uint8Array {
  * One beat's speech, ended where the voice falls quiet after its last spoken character and faded over `fade`
  * seconds at both ends. From `lastSpokenEnd` it finds the first `quiet` seconds below `floorDb` and cuts `keep`
  * seconds into them, so a trailing consonant or decay is kept while a breath or click the voice adds after a
- * pause is dropped. Without such a stretch within `search` seconds the clip is kept whole.
+ * pause is dropped. Without such a stretch within `search` seconds the clip is kept whole. Before
+ * `firstSpokenStart` less `lead` seconds the clip is silenced (an inhale before the first word), keeping its length
+ * so word times stay as aligned.
  */
-export function trimSpeech(pcm: Uint8Array, lastSpokenEnd: number, { floorDb = -50, quiet = 0.15, keep = 0.06, search = 1, fade = 0.01 } = {}): Uint8Array {
+export function trimSpeech(pcm: Uint8Array, lastSpokenEnd: number, { firstSpokenStart = 0, lead = 0.08, floorDb = -50, quiet = 0.15, keep = 0.06, search = 1, fade = 0.01 } = {}): Uint8Array {
   const total = sampleCount(pcm);
   const view = new DataView(pcm.buffer, pcm.byteOffset, pcm.byteLength);
   const floor = 32768 * 10 ** (floorDb / 20), win = Math.round(0.01 * SAMPLE_RATE), need = Math.round(quiet / 0.01);
@@ -45,6 +47,12 @@ export function trimSpeech(pcm: Uint8Array, lastSpokenEnd: number, { floorDb = -
   const out = new Uint8Array(pcm.subarray(0, n * 2));
   const outView = new DataView(out.buffer, out.byteOffset, out.byteLength);
   const ramp = Math.min(Math.round(fade * SAMPLE_RATE), Math.floor(n / 2));
+  const silent = Math.max(0, Math.min(n - 2 * ramp, Math.round((firstSpokenStart - lead) * SAMPLE_RATE) - ramp));
+  out.fill(0, 0, silent * 2);
+  for (let i = 0; i < ramp && silent > 0; i++) {
+    const at = silent + i;
+    outView.setInt16(2 * at, Math.round(outView.getInt16(2 * at, true) * i / ramp), true);
+  }
   for (let i = 0; i < ramp; i++) {
     const g = i / ramp;
     outView.setInt16(2 * i, Math.round(outView.getInt16(2 * i, true) * g), true);

@@ -88,7 +88,7 @@ function wrapTwoLines(tokens: string[], maxLine = MAX_LINE_CHARS): string[] | nu
     if (left.length <= maxLine && right.length <= maxLine) {
       const imbalance = Math.abs(left.length - right.length);
       // Prefer breaking after clause or sentence punctuation, and never after a word that opens a phrase.
-      const score = imbalance + [-6, -6, 0, 8][breakCost(tokens, k)]!;
+      const score = imbalance + [-6, -6, 0, 30][breakCost(tokens, k)]!;
       if (score < bestScore) {
         bestScore = score;
         bestSplit = k;
@@ -109,7 +109,8 @@ const WEAK_END = new Set([
   'a', 'an', 'the', 'of', 'to', 'in', 'on', 'at', 'by', 'for', 'from', 'with', 'into', 'onto', 'over', 'under',
   'and', 'or', 'but', 'nor', 'so', 'as', 'than', 'that', 'which', 'who', 'its', 'their', 'his', 'her', 'our',
   'your', 'my', 'this', 'these', 'those', 'is', 'are', 'was', 'were', 'be', 'if', 'when', 'where', 'while',
-  'no', 'not', 'each', 'every', 'per',
+  'no', 'not', 'each', 'every', 'per', 'how', 'what', 'why', 'whether', 'between', 'about', 'across', 'along',
+  'around', 'through', 'toward', 'towards', 'within', 'without', 'after', 'before', 'during', 'via', 'like',
 ]);
 
 /** Cost of ending a cue after `tokens[k - 1]`: sentence end best, clause punctuation next, a function word worst. */
@@ -145,6 +146,13 @@ export function buildCues(
       let j = i + 1;
       while (j < words.length && wrapTwoLines(tokens.slice(i, j + 1)) !== null) {
         j++;
+      }
+
+      // A slice whose only two-line wrap ends a line on a word that opens a phrase ("…a peptide bond between /
+      // them.") ends instead at its last sentence end or clause punctuation, if one leaves at least three words.
+      const wrapped = wrapTwoLines(tokens.slice(i, j));
+      if (wrapped?.length === 2 && breakCost(wrapped[0]!.split(' '), wrapped[0]!.split(' ').length) === 3) {
+        for (let k = j - 1; k >= i + 3; k--) if (breakCost(tokens, k) <= 1) { j = k; break; }
       }
 
       // If more words remain in this beat, break at the best phrase boundary in the latter part of the slice:
