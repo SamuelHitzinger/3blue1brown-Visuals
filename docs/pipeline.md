@@ -88,9 +88,138 @@ Neon and Opus confirmed most of the round above independently. What they added, 
   and retried. Critic and editor sessions that end without a verdict are asked once more.
 - `0.37\%` reached the screen: plain-text labels with TeX escapes are a compile warning.
 
+### Fourth round: full playback review of six films, then three code reviews
+
+Neon watched all six v3 films (captions and voice, math / physics / biology) at 2 fps with the audio. Voice beat
+captions on every topic (voice physics: 4/4 on almost every axis; captioned physics: composition 2). What it found
+and what changed:
+
+- **`0.37\%` on screen was an engine bug**, not an author's: MathJax 3 text mode (no textmacros) treats only `\\`,
+  `\{`, `\}` and `\# Topic → film pipeline
+
+## Unified pipeline (2026-12, branch `unified-pipeline`)
+
+One pipeline replaces the three ways films were made before: the Aha! narrated lessons (`main`: script →
+ElevenLabs → scene generation, 3Blue1Brown-schematic), the director's labels-only films (`film-pipeline`: typed
+plan → gated author → critic, WEHI-style) and the Manim Explanation Studio (archived as `archive/explanation-studio`).
+The README describes the stages; this section records why the pieces were chosen.
+
+### What the visual review found (Neon, frames and full playback)
+
+| Source | Clarity / style / motion / composition / labels (0–4) | Kept | Dropped |
+|---|---|---|---|
+| Aha! lessons, schematic (`main`) | ≈ 3.5 / 3.5 / 3.5 / 3.0 / 3.0, narration fit 3.5 | narration core, pedagogy prompt, beat timing, schematic biology | free-form scene generation without host checks |
+| Manim Explanation Studio | 3.6 / 3.5 / 3.2 / 3.3 / 3.3 | slate-navy look, colour-linked geometry ↔ equations, layout zones, insets | Manim runtime, local TTS models |
+| Director films (`film-pipeline`) | 2.5 / 1.8 / 2.6 / 1.9 / 1.6 | typed plan, gated author tools, assertions, critic, resume, renders | pure-black look, labels-only, box-based legibility, sharing one clock between plan and picture |
+| Multiscale molecular cinema | ≈ 1.5–2.5 | `molecularStage` as an opt-in kit | as the default for biology (crowds hide mechanisms and labels; 10–48 M tokens per lesson) |
+| WEHI reconstruction (hand-made) | 2.7 / 3.0 / 3.2 / 2.8 / 1.2 | reference for mechanism and concurrency | labels over bright atoms |
+
+### Design decisions (planning partners: gpt-6.3-astra and gemini-4-neon, converged)
+
+- **Beats are the clock.** The planner writes narration beats and anchors everything visual on them; the host
+  turns anchors into seconds after narration exists, so the author never reconciles two clocks and an anchor
+  error is caught before any audio is paid for. Timing after narration never fails: out-of-range anchors are
+  clamped and short labels extended, each reported (`timing-adjusted`).
+- **The editor is the spending boundary.** Script problems are cheapest before narration and animation.
+- **Schematic by default, molecular by choice.** Schematic biology read far clearer than atomistic scenes.
+- **Deterministic label checks, judged sync.** Glyph height, margins, overlaps and overprinting are measured by
+  the host; text over geometry, sync and teaching are the critic's (it sees the spoken words per frame).
+- **No overlapping transitions.** Dip fades sit inside each scene's silent lead-in and tail, so the audio track,
+  the subtitles and the video share one integer-frame edit list.
+- Cut for now: reference-image routing, supersampling, dual-aspect checks, other TTS providers, interactive export.
+
+### Code review round (Astra 6.3) and what changed
+
+Every finding was reproduced against the code before it was fixed (commit `070defc7`, tests in
+`director/test/gates.test.ts`):
+
+| Finding | Fix |
+|---|---|
+| Editorial gate failed open (editor error or a third "revise" still proceeded; resume skipped it) | Fails closed: ≤ 3 revisions, then the run stops before narration; `editorial/approval.json` binds the request and the plan hash, re-checked on resume |
+| A different request in the same `--out` reused the old plan | Refused with a clear error |
+| Checks ran at 1280×720 while films deliver 1080p | The workbench measures at the delivery size; size is part of the evaluation contract |
+| Run-local narration never reused | `audio/<scene>.json` + WAV reused while script and voice are unchanged |
+| `end.end`, `b2-1` accepted by one parser and not the other | One anchor grammar for plans and the in-scene prelude; beat ids cannot be `start`/`end` or contain `-` |
+| Beat start included the provider's leading silence | A beat starts at its first word |
+| Captions split `3.14` and `1,000` | Number separators stay inside the token |
+| Predecessor identity hashed the source without its narration | Hashes the source as evaluated |
+| A best-effort scene that missed its review was reused forever | Retried |
+| Burned captions could cover labels | Captions mode: `safeArea` keeps labels above the bottom 18% |
+| `FILM_DEBUG` printed raw provider errors | Redacted (keys, tokens, e-mail, query strings) |
+| Look check matched source text (comments) | Reads the compiled scene's declared look |
+| Infeasible lengths accepted | 480 s narrated / 600 s silent |
+
+The critic was too lenient on framing (pivots cropped, half the frame empty, still scored 4). It now receives the
+host's composition samples as binding evidence: camera 4 is rejected over measured framing problems, and
+persistent ones need a finding (commit `0173929a`).
+
+### Second round: Neon and Opus code reviews, Neon full-playback review
+
+Neon and Opus confirmed most of the round above independently. What they added, and what changed:
+
+- **Narration cut by a short scene** (both): the compile tolerance let a narrated scene end up to 5% early, and
+  the clip length came from the video, so the last words were dropped. A narrated scene now fails compile if it
+  ends before its narration; the clip is never shorter than its audio (last frame held); cues past a clip's end
+  are dropped.
+- **`__narration.word` with curly apostrophes, numbers; `at('constructor')`** — fixed in the prelude.
+- **ElevenLabs `normalized_alignment`** was preferred over `alignment` (the original text), so subtitles showed
+  "two hundred five" for "205". `alignment` first; beat cache version 2.
+- **Exemplars failed the host checks at 1080p** (ribosome label overlap, math readout too small and outside the
+  margin): fixed, and `test/exemplars.test.ts` keeps them passing.
+- Subtitles published only after the encode succeeds; superseded subtitles tracked; title card sized to fit and
+  without a question that points at a picture; a skipped title no longer forces a fade; `fileURLToPath`; damaged
+  cache entries are re-synthesised; prompts state the real sampling rates and `legible` samples transitions.
+- **Playback review** (scores 2–4; correctness 4/4 in all three films): captions band raised to 18% and no cue of
+  one or two stranded words; planner, author, editor and critic rules for same-stage cuts (no dip), referenced
+  parts ≥ ~45 px at 1080p (illustrative enlargement when true scale is too small), containers with drawn openings,
+  coloured terms only while their referent is on screen, moving parts never sweeping through labels.
+
+### Third round: what the proof runs showed
+
+- The editorial gate diverged on two voice films (major notes 3 → 1 → 3 → 5): most notes were the editor
+  estimating speech speed against guessed offsets ("b3+2.65 is before *two* is spoken"), and each planner
+  rewrite disturbed accepted scenes. Now: **word anchors** (`b3@two`, resolved from the recorded words, the same
+  in the plan and in `__narration.at`), the editor re-checks its own previous notes first, and the planner
+  changes only what the notes ask.
+- A silent provider stream stalled a film for 36 min: model sessions with no activity for 10 min are abandoned
+  and retried. Critic and editor sessions that end without a verdict are asked once more.
+- `0.37\%` reached the screen: plain-text labels with TeX escapes are a compile warning.
+
+ as escapes, so `textTex` escaping `%` printed the backslash. Now only those four are escaped,
+  and Greek letters, super/subscript digits, fractions and accented letters (no text glyph) are drawn as inline math.
+- **Pronunciation**: the voice said "co-zeen" and read the base "A" as "uh". The voice now reads a respelled copy
+  (`narration/pronunciation.ts`: "co-sign"; "Ay" for a symbol A — mid-sentence, joined to another letter, or among
+  base letters), one word for one word, so captions, word timings and anchors keep the script.
+- **Breaths and clicks** the voice adds after a sentence: each beat is cut where the signal stays below −50 dBFS for
+  150 ms after its last spoken character, and faded over 10 ms at both ends.
+- **Loudness** was −23 LUFS: the track is measured as dual mono and lifted by one constant gain to −16 LUFS with a
+  limiter on 4× oversampled audio (true peak ≤ −1.5 dBTP). loudnorm's dynamic mode drifted ~4 dB across silences.
+- **Dead air**: 3–4 s silent holds between scenes came from the tail adding to the last beat's pause; the closing
+  hold now overlaps it (at least 1.2 s in all). A title card without a question is 1 s shorter.
+- **Captions**: cues and the lines inside them break at sentence ends, then commas, never after "the / of / to /
+  and"; a question stays up through its thinking pause; a new plan may not split a sentence across beats ("It
+  brings" | "phenylalanine." was a 0.5 s flash cue) and is pointed to a word anchor instead. Voiced films keep labels
+  above the same 18% band, since players draw the soft subtitle track there.
+- **Prompts**: a long strand or track runs straight off the frame instead of curling to stay inside; one label per
+  thing; numbers carry units or a stated scale; the critic counts crowding, TeX escapes and unitless numbers as major.
+
+Astra 6.3, Neon and Opus then reviewed the change. Their findings, all fixed with tests: the first "A" rule misread
+"A point P moves"; the sentence rule blocked resuming approved films (it now applies to new plans only); the fixed
+0.25 s trim could clip a spoken "%" or a trailing consonant; a failed loudness pass left partial files; plain text
+still could not draw θ, which the author prompt recommended.
+
 ### Proof films
 
-See "Proof runs" below (math, physics and cell biology; captions first, then voice).
+| Run | Film | Length | Scenes | Editor | Notes (Neon playback scores, 1–4) |
+|---|---|---|---|---|---|
+| v3 captions | bio-translation | 74.2 s | 3/3 accepted | approved after 2 revisions | correctness 4; curled mRNA tail |
+| v3 captions | math-sin-derivative | 76.7 s | 3/3 | approved after 2 | 3–4 throughout |
+| v3 captions | physics-pendulum | 89.1 s | 3/3 | approved after 2 | composition 2: `0.37\%`, crowding |
+| v3 voice | bio-translation | 88.1 s | 3/3 | approved after 2 | sync 4; "uh pairs with U" |
+| v3 voice | math-sin-derivative | 86.5 s | 3/3 | approved after 1 | motion 4; "co-zeen" |
+| v3 voice | physics-pendulum | 88.3 s | 3/3 | approved after 1 | 4 on five of six axes |
+
+Films are written to `films/` in the main checkout (not in git).
 
 ## History: the labels-only film pipeline (2026-10, branch `film-pipeline`)
 
