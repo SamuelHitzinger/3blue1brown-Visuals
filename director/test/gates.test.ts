@@ -292,3 +292,66 @@ describe('word anchors', () => {
     expect(resolveTime('b2@turn', new Map([['b2', odd]]), 6)).toBeCloseTo(1 + 3 * 3 / 7, 6);
   });
 });
+
+describe('final playback review (Neon)', () => {
+  it('the voice reads a respelled copy; words, captions and anchors keep the script', async () => {
+    const { speechText } = await import('../src/narration/pronunciation.ts');
+    expect(speechText('So the derivative of sine is cosine.')).toBe('So the derivative of sine is co-sign.');
+    expect(speechText('Cosines add up.')).toBe('Co-signs add up.');
+    expect(speechText('Look below. A pairs with U, and G pairs with C.')).toBe('Look below. Ay pairs with U, and G pairs with C.');
+    expect(speechText('A ribosome reads the strand.')).toBe('A ribosome reads the strand.');
+
+    const sent: string[] = [];
+    const rate = 24000, seconds = 2;
+    const fetchImpl: typeof fetch = async (_url, init) => {
+      const text = (JSON.parse(String(init!.body)) as { text: string }).text;
+      sent.push(text);
+      // Speech over the first 1.2 s, then silence, then a breath-like burst at 1.8 s.
+      const samples = new Int16Array(seconds * rate);
+      for (let i = 0; i < 1.2 * rate; i++) samples[i] = 8000;
+      for (let i = 1.8 * rate; i < 1.85 * rate; i++) samples[i] = 12000;
+      const chars = [...text], step = 1.2 / chars.length;
+      return new Response(JSON.stringify({
+        audio_base64: Buffer.from(samples.buffer).toString('base64'),
+        alignment: { characters: chars, character_start_times_seconds: chars.map((_, i) => i * step), character_end_times_seconds: chars.map((_, i) => i === chars.length - 1 ? 1.9 : (i + 1) * step) },
+      }), { status: 200 });
+    };
+    const dir = await mkdtemp(join(tmpdir(), 'say-'));
+    const audio = await narrateScene({ sceneId: 's', beats: [{ id: 'b1', say: 'The slope is cosine.', pauseAfter: 0 }], leadIn: 0, tail: 0, mode: 'voice', cacheDir: dir, outDir: dir, fetchImpl, env: { ELEVENLABS_API_KEY: 'k', ELEVENLABS_VOICE_ID: 'v' } });
+    expect(sent).toEqual(['The slope is co-sign.']);
+    expect(audio.beats[0].words.map(w => w.text)).toEqual(['The', 'slope', 'is', 'cosine']);
+    expect(audio.captions.map(c => c.text).join(' ')).toBe('The slope is cosine.');
+    // Cut 0.25 s after the last word: the burst at 1.8 s is gone.
+    const lastWord = audio.beats[0].words.at(-1)!.end;
+    expect(audio.duration).toBeCloseTo(lastWord + 0.25, 3);
+    expect(audio.duration).toBeLessThan(1.8);
+  });
+
+  it('a question stays captioned through its thinking pause', async () => {
+    const audio = await narrateScene({ sceneId: 's', beats: [{ id: 'b1', say: 'Will the same carrier stay?', pauseAfter: 3 }, { id: 'b2', say: 'No, it leaves.', pauseAfter: 0 }], leadIn: 0.5, tail: 0.5, mode: 'captions', cacheDir: tmpdir(), outDir: tmpdir() });
+    const [question, answer] = audio.captions;
+    expect(question.text).toMatch(/\?$/);
+    expect(question.end).toBeCloseTo(answer.start, 6);
+  });
+
+  it('a beat that stops mid-sentence is rejected with the word-anchor alternative', async () => {
+    const { validateDraft } = await import('../src/plan.ts');
+    const voiced = (say: string) => ({ ...plan, scenes: plan.scenes.map(({ duration: _, ...sc }) => ({ ...sc, events: sc.events.map(e => ({ ...e, start: 'start', end: 'b1.end' })), assertions: [{ kind: 'exists', ids: ['ball'], during: ['start', 'end'] }], beats: [{ id: 'b1', say, pauseAfter: 0, focus: 'the ball' }] })) });
+    expect(() => validateDraft(voiced('It brings'), 'voice')).toThrow(/ends mid-sentence.*b1@word/);
+    expect(validateDraft(voiced('It brings the ball to the wall.'), 'voice').scenes).toHaveLength(2);
+  });
+
+  it('narration is normalized to spoken-word loudness without losing its silences', async () => {
+    const { loudness, LOUDNESS } = await import('../src/film.ts');
+    const dir = await mkdtemp(join(tmpdir(), 'loud-'));
+    const rate = 24000, samples = new Int16Array(4 * rate);
+    for (let i = rate; i < 3 * rate; i++) samples[i] = Math.round(2000 * Math.sin(2 * Math.PI * 220 * i / rate) * (0.6 + 0.4 * Math.sin(i / 900)));
+    const header = Buffer.alloc(44);
+    header.write('RIFF', 0); header.writeUInt32LE(36 + samples.byteLength, 4); header.write('WAVEfmt ', 8); header.writeUInt32LE(16, 16); header.writeUInt16LE(1, 20); header.writeUInt16LE(1, 22);
+    header.writeUInt32LE(rate, 24); header.writeUInt32LE(rate * 2, 28); header.writeUInt16LE(2, 32); header.writeUInt16LE(16, 34); header.write('data', 36); header.writeUInt32LE(samples.byteLength, 40);
+    const wav = join(dir, 'a.wav');
+    await writeFile(wav, Buffer.concat([header, Buffer.from(samples.buffer)]));
+    const filter = await loudness(process.env.FFMPEG ?? 'ffmpeg', wav);
+    expect(filter).toMatch(new RegExp(`^loudnorm=I=${LOUDNESS.I}:TP=${LOUDNESS.TP}:LRA=${LOUDNESS.LRA}:measured_I=-?[\\d.]+.*,aresample=48000$`));
+  });
+});

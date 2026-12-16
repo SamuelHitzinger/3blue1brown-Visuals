@@ -24,6 +24,24 @@ export function silence(seconds: number): Uint8Array {
   return new Uint8Array(Math.round(seconds * SAMPLE_RATE) * 2);
 }
 
+/**
+ * One beat's speech, cut `keep` seconds after its last word ends and faded over `fade` seconds at both
+ * ends. The voice sometimes adds a breath or click well after the last word; cut there it would sound as a blip.
+ */
+export function trimSpeech(pcm: Uint8Array, lastWordEnd: number, keep = 0.25, fade = 0.01): Uint8Array {
+  const total = sampleCount(pcm);
+  const n = Math.min(total, Math.max(1, Math.round((lastWordEnd + keep) * SAMPLE_RATE)));
+  const out = new Uint8Array(pcm.subarray(0, n * 2));
+  const view = new DataView(out.buffer, out.byteOffset, out.byteLength);
+  const ramp = Math.min(Math.round(fade * SAMPLE_RATE), Math.floor(n / 2));
+  for (let i = 0; i < ramp; i++) {
+    const g = i / ramp;
+    view.setInt16(2 * i, Math.round(view.getInt16(2 * i, true) * g), true);
+    view.setInt16(2 * (n - 1 - i), Math.round(view.getInt16(2 * (n - 1 - i), true) * g), true);
+  }
+  return out;
+}
+
 export function joinPcm(parts: Uint8Array[]): Uint8Array {
   const totalBytes = parts.reduce((sum, part) => sum + part.length, 0);
   const output = new Uint8Array(totalBytes);

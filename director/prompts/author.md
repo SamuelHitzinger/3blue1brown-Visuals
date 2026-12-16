@@ -43,7 +43,8 @@ and labels (colour LaTeX terms to match the objects they describe). Prefer the p
   draw a new expression over a still-visible old one.
 - **Labels.** Short, beside their referent, large enough to read at 1080p (screen text ≥ ~30 px; world-space text
   sized to match after the camera framing), never overlapping each other or important geometry; dim or move a
-  label rather than letting something pass behind it.
+  label rather than letting something pass behind it. One label per thing on screen: never two identical labels
+  (two "8°") visible at once unless they name two different things that the colour or position tells apart.
 - **Camera with purpose.** Establish, then move closer to where the mechanism happens; keep the focal subject
   in frame (camera moves are actions in the same `play` as the motion they follow). Planned cuts are
   zero-duration camera changes inside the scene. Size the camera so the subject fills most of the frame — no
@@ -53,6 +54,8 @@ and labels (colour LaTeX terms to match the objects they describe). Prefer the p
   swing or path, not just the start). The subject group spans at least about 60% of the frame's width or height;
   if the subject is naturally compact, use the free side for the equation or readout band rather than leaving it
   empty. The `look` result reports the measured span and any entity at the edge or off-screen: fix those first.
+  The exception is something long that continues beyond the frame (an mRNA strand, a track, a membrane): let it
+  run straight off the edge, as it would in a cropped view; never bend, curl or squash it to keep it inside.
 - **Visible at delivery size.** Every part the narration refers to (a vector component, an angle wedge, a gap,
   a bracket) is at least ~45 px at 1080p; if the plan's true scale is smaller, exaggerate it in an inset or at an
   illustrative angle and say so with a label. Moving parts never sweep through labels or leader lines: move or
@@ -62,6 +65,8 @@ and labels (colour LaTeX terms to match the objects they describe). Prefer the p
   its coloured referent on screen while it is shown.
   `s.camera.follow([handles], { margin })` keeps chosen elements framed while they move; molecular stages use
   `st.camera.focus`.
+- **Numbers on screen** carry their unit or a stated scale; never raw world coordinates or an unexplained scale
+  factor ("×8.5"). Plain text shows characters as typed: write %, °, ×, θ directly, never a TeX escape.
 - **Truth.** Use the plan's numbers and equations exactly. Do not invent API: if unsure, call `docs`. Check that
   the plan's formulas produce its events at the planned times; if they contradict, adjust a free parameter
   rather than show anything false, else retime and `dispute` the assertion that encoded the contradiction.

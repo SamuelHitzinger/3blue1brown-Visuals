@@ -35,10 +35,11 @@ import { defaultLibrary, listLibrary, registryFor, catalog } from './assets.ts';
 import type { AssetLibrary } from './assets.ts';
 import { Workbench, hash } from './workbench.ts';
 import { SceneBench } from './scene-bench.ts';
-import { CAPTION_BAND, LEAD_IN, TAIL, withNarration } from './timing.ts';
+import { CAPTION_BAND, LEAD_IN, tailAfter, withNarration } from './timing.ts';
 import type { BeatTiming } from './timing.ts';
 import { narrateScene, srt } from './narration/index.ts';
 import { settingsFromEnv } from './narration/env.ts';
+import { speechText } from './narration/pronunciation.ts';
 import type { Cue } from './narration/index.ts';
 
 const run = promisify(execFile);
@@ -180,8 +181,10 @@ async function timeNarration(script: FilmDraft, options: FilmOptions, ctx: { dir
   for (const [i, s] of script.scenes.entries()) {
     if (mode === 'none') { out.push({ beats: [], duration: s.duration!, cues: [] }); continue; }
     const prev = script.scenes[i - 1]?.beats.at(-1)?.say, next = script.scenes[i + 1]?.beats[0]?.say;
-    const input = { sceneId: s.id, beats: s.beats.map(b => ({ id: b.id, say: b.say, pauseAfter: b.pauseAfter })), leadIn: LEAD_IN, tail: TAIL, mode };
-    const fingerprint = hash(JSON.stringify({ ...input, focus: s.beats.map(b => b.focus ?? null), prev: prev ?? null, next: next ?? null, version: 2 }));
+    const input = { sceneId: s.id, beats: s.beats.map(b => ({ id: b.id, say: b.say, pauseAfter: b.pauseAfter })), leadIn: LEAD_IN, tail: tailAfter(s.beats), mode };
+    // Version 3: the scene tail overlaps the last pause. A respelled beat (see speechText) changes what is said.
+    const said = mode === 'voice' && s.beats.some(b => speechText(b.say.trim()) !== b.say.trim()) ? s.beats.map(b => speechText(b.say.trim())) : undefined;
+    const fingerprint = hash(JSON.stringify({ ...input, focus: s.beats.map(b => b.focus ?? null), prev: prev ?? null, next: next ?? null, said, version: 3 }));
     const jsonPath = join(ctx.dir, 'audio', `${s.id}.json`), saved = await readJson<Saved>(jsonPath);
     if (saved?.script === fingerprint && saved.mode === mode && (mode !== 'voice' || (saved.wav && await exists(join(ctx.dir, 'audio', saved.wav)) && (!voice || saved.voice === voice)))) {
       const wav = saved.wav ? join(ctx.dir, 'audio', saved.wav) : undefined;
@@ -206,7 +209,8 @@ function withHostChecks(scene: ScenePlan, narration: NarrationMode): ScenePlan {
   return { ...scene, assertions: [...scene.assertions,
     { kind: 'legible' as const, during: whole, why: 'host: every label is readable at delivery size' },
     { kind: 'textClear' as const, during: whole, why: 'host: no two labels overlap, including during transitions' },
-    { kind: 'safeArea' as const, during: whole, ...(narration === 'captions' ? { bottom: CAPTION_BAND } : {}), why: narration === 'captions' ? 'host: labels stay inside the safe area and above the burned-in caption band' : 'host: labels stay inside the safe area' },
+    // Captions are burned in; a voiced film carries a subtitle track that players draw over the same band.
+    { kind: 'safeArea' as const, during: whole, ...(narration !== 'none' ? { bottom: CAPTION_BAND } : {}), why: narration !== 'none' ? 'host: labels stay inside the safe area and above the subtitle band' : 'host: labels stay inside the safe area' },
     { kind: 'noOverprint' as const, during: whole, why: 'host: an expression is replaced by a morph or fade, never drawn over a visible one' },
     ...cuts.map(s => ({ kind: 'cutHolds' as const, ids: scene.entities.map(e => e.id), during: [s.start, s.start] as [number, number], why: `host: state is preserved across the cut at ${s.start} s` }))] };
 }
@@ -397,7 +401,7 @@ export function titleCard(plan: { title: string; question: string }, size: [numb
   const title = s.text('title', { text: ${JSON.stringify(plan.title)}, space: 'screen', position: [0, ${question ? Math.round(40 * k) : 0}], fontSize: ${titleSize} });
   ${question ? `const question = s.text('question', { text: ${JSON.stringify(question)}, space: 'screen', position: [0, ${Math.round(-50 * k)}], fontSize: ${questionSize}, fill: Color.GREY_B });` : ''}
   s.play([title.fadeIn()${question ? ', question.fadeIn()' : ''}], { duration: 0.8 });
-  s.wait(2.4);
+  s.wait(${question ? 2.4 : 1.4});
   s.play([title.fadeOut()${question ? ', question.fadeOut()' : ''}], { duration: 0.6 });
 });`;
 }
@@ -435,6 +439,23 @@ export function wavBytes(samples: Int16Array, rate: number): Buffer {
   b.write('data', 36, 'ascii'); b.writeUInt32LE(samples.length * 2, 40);
   for (let i = 0; i < samples.length; i++) b.writeInt16LE(samples[i], 44 + 2 * i);
   return b;
+}
+
+/** Spoken-word delivery loudness (EBU R128): -16 LUFS integrated, true peak at most -1.5 dBTP. */
+export const LOUDNESS = { I: -16, TP: -1.5, LRA: 11 } as const;
+
+/**
+ * The loudnorm filter for a narration track: measured in a first pass, then applied as one linear gain (ffmpeg
+ * falls back to its dynamic mode only if that gain would break the true-peak limit), so long silences do not pump.
+ */
+export async function loudness(ffmpeg: string, wav: string): Promise<string> {
+  const target = `I=${LOUDNESS.I}:TP=${LOUDNESS.TP}:LRA=${LOUDNESS.LRA}`;
+  const { stderr } = await run(ffmpeg, ['-hide_banner', '-nostats', '-i', wav, '-af', `loudnorm=${target}:print_format=json`, '-f', 'null', '-'], { maxBuffer: 16 << 20 });
+  const json = /\{[^{}]*"input_i"[^{}]*\}/.exec(stderr);
+  const m = json ? JSON.parse(json[0]) as Record<string, string> : undefined;
+  const measured = m && [m.input_i, m.input_lra, m.input_tp, m.input_thresh, m.target_offset].every(v => Number.isFinite(Number(v)))
+    ? `:measured_I=${m.input_i}:measured_LRA=${m.input_lra}:measured_TP=${m.input_tp}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true` : '';
+  return `loudnorm=${target}${measured},aresample=48000`;
 }
 
 /**
@@ -482,7 +503,8 @@ export async function assemble(clips: Clip[], out: string, opts: { ffmpeg: strin
     audioInput = join(opts.work, `film-audio-${process.pid}.wav`);
     await writeFile(audioInput, wavBytes(track, rate));
     args.push('-i', audioInput);
-    maps.push('-map', `${clips.length}:a`);
+    graph += `;[${clips.length}:a]${await loudness(opts.ffmpeg, audioInput)}[a]`;
+    maps.push('-map', '[a]');
   }
   if (opts.narration === 'voice' && pendingSrt) {
     args.push('-i', pendingSrt);

@@ -46,9 +46,13 @@ the scene purpose.
   thinking pause of 3–5 s only right after a spoken question the viewer can answer from what was shown
   (no answer, label or highlight appears during it; the next beat reveals it). Never two long pauses in a row.
   Speech runs at normal speed: slow the reasoning down with simpler steps and pauses, never slower words.
-- Length follows the narration: about 2.6 words per second plus pauses, plus a 0.8 s lead-in and 1.2 s tail per
-  scene. Hit the requested length by choosing how much to explain, not by padding or rushing.
+- Length follows the narration: about 2.6 words per second plus pauses, plus a 0.8 s lead-in per scene and a
+  closing hold of 1.2 s (the last beat's pause counts toward it). Hit the requested length by choosing how much to explain, not by padding or rushing.
 - In captions mode the same beats are shown as subtitles: write them exactly as for a voice.
+- A speech voice reads the beats: write every symbol as it is said. A letter that names something gets a word
+  that says so ("the base A", "point P"), never a bare capital opening a sentence, where it is read as "a".
+- A number on screen carries its unit or a stated scale ("1.05 string lengths", "8.5× enlarged" with the
+  enlargement shown). Never show raw world coordinates or an unexplained scale factor.
 
 ## 4. Scenes
 A scene is one sub-idea told in one continuous picture: **15–40 s, about 3–8 beats, at most ~12 events and

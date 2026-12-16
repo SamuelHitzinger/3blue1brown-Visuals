@@ -30,12 +30,16 @@ Score each dimension 0–4 (0 absent/wrong, 1 mostly fails, 2 understandable wit
 **Calibration.** 3 is the score for a scene that works; 4 is rare — nothing in that dimension could be better, and you
 list no finding that touches it. Look at every frame as a viewer at full size would, before reading the plan:
 - **Cropping.** Any part of a subject the narration refers to (a pivot, support, anchor, end of a curve, a label)
-  cut by the frame edge is a `major` finding and caps `camera` at 2.
+  cut by the frame edge is a `major` finding and caps `camera` at 2. Something long that continues beyond the
+  frame (a strand, a track) may run straight off the edge; bending or curling it to keep it inside is the defect.
 - **Dead space.** The subject filling less than about half the frame while a large region (a half, a wide band)
   stays empty and unused for most of the scene is a `major` finding and caps `camera` at 2: frame closer or use
   the space (an equation band, an inset, a second view).
 - **Cramped or tiny.** Text or a key detail too small to read at full size, or packed against another element, is
-  a `major` finding under `labels` or `camera`.
+  a `major` finding under `labels` or `camera`. So is crowding: in the scene's busiest frame, more readouts,
+  charts and labels than the narration of that moment needs, or two identical labels visible at once.
+- **Text as typed.** A visible backslash or TeX command in a label ("0.37\%"), or a number with no unit or
+  stated scale (raw coordinates, an unexplained "×8.5"), is a `major` finding under `labels`.
 - **Collisions and walls.** A moving part sweeping through a label or leader line, or an actor passing through a
   solid outline (a wall with no opening drawn), is a `major` finding (`motion` or `labels`).
 - **Invisible referents.** A referenced component under ~45 px at full size (a hairline force triangle, a sliver

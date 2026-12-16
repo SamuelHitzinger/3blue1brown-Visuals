@@ -11,6 +11,8 @@ export type TimeRef = number | string;
 /** Silence before the first beat (the picture establishes first) and after the last one (room for the dip fade). */
 export const LEAD_IN = 0.8;
 export const TAIL = 1.2;
+/** Silence after a scene's last words: its last pause already holds the picture, so the tail only tops it up to TAIL. */
+export const tailAfter = (beats: { pauseAfter: number }[]) => Math.max(0, TAIL - (beats.at(-1)?.pauseAfter ?? 0));
 /** Planning estimate of speaking rate (words per second) — only for length budgeting before any audio exists. */
 export const ESTIMATE_WPS = 2.6;
 
@@ -87,7 +89,7 @@ export const words = (text: string) => text.trim().split(/\s+/).filter(Boolean).
 
 /** Planning estimate of a narrated scene's length (before audio): lead-in, speech at ESTIMATE_WPS, pauses, tail. */
 export function estimateSeconds(beats: { say: string; pauseAfter: number }[]): number {
-  return LEAD_IN + beats.reduce((n, b) => n + words(b.say) / ESTIMATE_WPS + b.pauseAfter, 0) + TAIL;
+  return LEAD_IN + beats.reduce((n, b) => n + words(b.say) / ESTIMATE_WPS + b.pauseAfter, 0) + tailAfter(beats);
 }
 
 /**

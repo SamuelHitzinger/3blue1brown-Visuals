@@ -88,7 +88,10 @@ function scene(value: unknown, path: string, narrated: boolean): SceneDraft {
   const beats = narrated ? list(o.beats, `${path}.beats`, 1, 16).map((b, i) => {
     const p = `${path}.beats[${i}]`, x = obj(b, p);
     if (typeof x.id !== 'string' || !BEAT_ID.test(x.id) || x.id === 'start' || x.id === 'end') throw new Error(`${p}.id must be a short beat id of letters and digits, like "b3" (no hyphens; not "start" or "end").`);
-    return { id: x.id, say: text(x.say, `${p}.say`, 420), pauseAfter: num(x.pauseAfter ?? 0, `${p}.pauseAfter`, 0, 8), focus: text(x.focus, `${p}.focus`, 600) };
+    const say = text(x.say, `${p}.say`, 420);
+    // A sentence split across beats reads as a flash cue ("It brings" | "phenylalanine.") and a break in the voice.
+    if (!/[.!?…:]["'”’)\]]*$/.test(say.trim())) throw new Error(`${p}.say ends mid-sentence ("${say.trim().slice(-40)}"): a beat is one or two whole sentences. To time a change to one word, keep the sentence whole and anchor the change with "${x.id}@word".`);
+    return { id: x.id, say, pauseAfter: num(x.pauseAfter ?? 0, `${p}.pauseAfter`, 0, 8), focus: text(x.focus, `${p}.focus`, 600) };
   }) : [];
   unique(beats.map(b => b.id), `${path} beat ids`);
   if (beats.some(b => b.id === 'start' || b.id === 'end')) throw new Error(`${path}: "start" and "end" are reserved; name beats like "b1".`);
@@ -214,7 +217,7 @@ ${narrated ? `Times in a narrated film are beat anchors, never seconds: "b2" (be
 word "radius" of b2 starts being spoken — use this whenever something should appear or change as a word is said;
 never guess offsets into a beat), "b2.end" (its words are finished), with an optional offset ("b2@radius+0.3",
 "b3.end-0.4", "b2+1.5" for timing a pause), "start" / 0 and "end" (the scene's end). The scene's
-length is its narration: a ${0.8} s lead-in, every beat's speech and pause, then a ${1.2} s tail. The host times the narration
+length is its narration: a ${0.8} s lead-in, every beat's speech and pause, then a hold of ${1.2} s after the last words (the last pause counts toward it). The host times the narration
 and converts every anchor to seconds before the scene is animated.
 ` : ''}${ASSERTION_DOC}
 Rules the host enforces: entity ids are the element ids the scene must create; assertion and label targets name entities

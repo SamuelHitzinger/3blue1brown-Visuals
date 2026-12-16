@@ -189,11 +189,13 @@ export function buildCues(
   }
 
   // Extend each cue's end into following silence up to +0.4 s, never past the next cue's start or scene end.
+  // A question stays up through the thinking pause after it, until the next words begin.
   for (let idx = 0; idx < cues.length; idx++) {
     const cue = cues[idx]!;
     const nextStart = idx + 1 < cues.length ? cues[idx + 1]!.start : sceneDuration;
     const cap = Math.min(nextStart, sceneDuration);
-    cue.end = Math.max(cue.end, Math.min(cue.end + MAX_CUE_PAUSE_EXTEND_SEC, cap));
+    const hold = /\?["'”’)\]]*$/.test(cue.text) ? Infinity : MAX_CUE_PAUSE_EXTEND_SEC;
+    cue.end = Math.max(cue.end, Math.min(cue.end + hold, cap));
   }
 
   return cues;

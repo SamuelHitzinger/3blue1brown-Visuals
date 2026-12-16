@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { describe, expect, it } from 'vitest';
-import { checkTime, estimateSeconds, narrationPrelude, withNarration, LEAD_IN, TAIL } from '../src/timing.ts';
+import { checkTime, estimateSeconds, narrationPrelude, tailAfter, withNarration, LEAD_IN, TAIL } from '../src/timing.ts';
 import type { BeatTiming } from '../src/timing.ts';
 import { resolveScene, validateDraft } from '../src/plan.ts';
 import { assemble, readWav, wavBytes } from '../src/film.ts';
@@ -39,7 +39,10 @@ describe('beat-anchored plans', () => {
   });
 
   it('estimates a narrated scene from words and pauses', () => {
-    expect(estimateSeconds(draftScene.beats)).toBeCloseTo(LEAD_IN + 8 / 2.6 + 2.5 + TAIL, 5);
+    // The last pause (2 s) already holds the picture longer than TAIL, so no tail is added after it.
+    expect(tailAfter(draftScene.beats)).toBe(0);
+    expect(estimateSeconds(draftScene.beats)).toBeCloseTo(LEAD_IN + 8 / 2.6 + 2.5, 5);
+    expect(tailAfter([{ pauseAfter: 0.5 }])).toBeCloseTo(TAIL - 0.5, 9);
   });
 
   it('resolves anchors to seconds and never fails after narration exists', () => {

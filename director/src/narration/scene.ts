@@ -1,10 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { alignWords, validateAlignment } from './alignment.ts';
-import { atomicWrite, encodeWav, joinPcm, sampleCount, SAMPLE_RATE, sha256, silence } from './audio.ts';
+import { alignWords, attachDisplayTokens, validateAlignment, WORD_TOKEN } from './alignment.ts';
+import type { AlignedBeat } from './alignment.ts';
+import { atomicWrite, encodeWav, joinPcm, sampleCount, SAMPLE_RATE, sha256, silence, trimSpeech } from './audio.ts';
 import { buildCues, clockBeat } from './captions.ts';
 import { synthesizeBeat } from './elevenlabs.ts';
 import { settingsFromEnv } from './env.ts';
+import { speechText } from './pronunciation.ts';
 import { NarrationError } from './types.ts';
 import type { Alignment, Beat, BeatTime, NarrateSceneInput, SceneAudio, SpeechSettings, WordTime } from './types.ts';
 
@@ -90,6 +92,18 @@ async function writeCachedBeat(cacheDir: string, key: string, pcm: Uint8Array, a
 }
 
 /**
+ * Give aligned words the script's own spelling: respellings replace one word with one word, so the n-th word
+ * timed is the n-th word of the script. Kept as aligned when the counts differ.
+ */
+export function inScriptWords(aligned: AlignedBeat, script: string): AlignedBeat {
+  const matches = [...script.matchAll(WORD_TOKEN)];
+  if (matches.length !== aligned.words.length) return aligned;
+  const words = aligned.words.map((w, n) => ({ ...w, text: matches[n]![0] }));
+  const spans = matches.map(m => ({ start: m.index!, end: m.index! + m[0].length }));
+  return { ...aligned, text: script, words, displayTokens: attachDisplayTokens(script, spans, words) };
+}
+
+/**
  * Produce audio and word-level timing for one scene, in either `'voice'` (ElevenLabs + WAV)
  * or `'captions'` (offline reading clock, no WAV) mode.
  */
@@ -135,9 +149,12 @@ export async function narrateScene(input: NarrateSceneInput): Promise<SceneAudio
       throw new NarrationError('ABORTED', 'Narration was aborted.');
     }
     const beat = input.beats[i]!;
-    const text = beat.say.trim();
-    const previous = i > 0 ? input.beats[i - 1]!.say.trim() : (input.previousText?.trim() || undefined);
-    const next = i + 1 < input.beats.length ? input.beats[i + 1]!.say.trim() : (input.nextText?.trim() || undefined);
+    const script = beat.say.trim();
+    // The voice reads a respelled copy where it would mispronounce a word; captions and timings keep the script.
+    const text = speechText(script);
+    const said = (t: string | undefined) => (t?.trim() ? speechText(t.trim()) : undefined);
+    const previous = said(i > 0 ? input.beats[i - 1]!.say : input.previousText);
+    const next = said(i + 1 < input.beats.length ? input.beats[i + 1]!.say : input.nextText);
 
     const key = beatCacheKey({ text, previous, next, settings: config.settings });
     let synthesized = await readCachedBeat(input.cacheDir, key);
@@ -152,11 +169,14 @@ export async function narrateScene(input: NarrateSceneInput): Promise<SceneAudio
     }
 
     const offsetSec = samples / SAMPLE_RATE;
-    const beatSamples = sampleCount(synthesized.pcm);
+    const timed = alignWords(synthesized.alignment, beat.id, offsetSec, sampleCount(synthesized.pcm) / SAMPLE_RATE);
+    // Cut a little after the last word: the end time of trailing punctuation can run past a breath or click.
+    const speech = trimSpeech(synthesized.pcm, timed.words.at(-1)!.end - offsetSec);
+    const beatSamples = sampleCount(speech);
     const beatPcmDuration = beatSamples / SAMPLE_RATE;
-    const aligned = alignWords(synthesized.alignment, beat.id, offsetSec, beatPcmDuration);
+    const aligned = inScriptWords({ ...timed, speechEnd: Math.min(timed.speechEnd, offsetSec + beatPcmDuration) }, script);
 
-    parts.push(synthesized.pcm);
+    parts.push(speech);
     samples += beatSamples;
 
     if (beat.pauseAfter > 0) {
