@@ -23,7 +23,8 @@ import { applyLabelOcclusion, type LabelAnchor } from './label-occlusion.js';
 import { resolveAssetGeometry } from './asset-geometry.js';
 import type { AssetGeometryResolver } from './asset-types.js';
 
-export function textTex(text:string):string {return String.raw`\text{`+text.replace(/[\\{}$&#%_^~]/g,c=>({'\\':String.raw`\backslash `,'{':String.raw`\{`,'}':String.raw`\}`,'$':String.raw`\$`,'&':String.raw`\&`,'#':String.raw`\#`,'%':String.raw`\%`,'_':String.raw`\_`,'^':String.raw`\textasciicircum `,'~':String.raw`\textasciitilde `}[c]!))+'}';}
+/** Plain text as MathJax 3 text mode: without textmacros it treats only \\, \{, \} and \$ as escapes and shows every other character (%, _, &, #, ^, ~) as typed, so only those four are escaped. */
+export function textTex(text:string):string {return String.raw`\text{`+text.replace(/[\\{}$]/g,c=>'\\'+c)+'}';}
 function contains(contour:Vec3[],point:Vec3):boolean {
   let inside=false;
   for(let i=0,j=contour.length-1;i<contour.length;j=i++) {

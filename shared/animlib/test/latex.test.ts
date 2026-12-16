@@ -2,6 +2,7 @@ import {describe,it,expect} from 'vitest';
 import {compileSource} from '../src/compiler.js';
 import {flattenSvgPath,layoutLatex,layoutLatexGeometry,rewriteParts,validateLatexMap} from '../src/latex.js';
 import type { Geometry } from '../src/types.js';
+import {textTex} from '../src/render-geometry.js';
 describe('named LaTeX parts',()=> {
   it('retains surrounding fraction layout and tags named descendants',()=> {
     const layout=layoutLatex(String.raw`\frac{\animpart{numerator}{x+1}}{\animpart{denominator}{2}}`);
@@ -109,5 +110,11 @@ describe('LaTeX compile-time error preflight', () => {
       const eq = s.latex('morph-eq', { tex: 'x^2', position: [0, 0] });
       s.play(eq.morphTo({ kind: 'latex', tex: String.raw\`\\notAMacro{y}\` }, { map: {} }), { duration: 1 });
     });`)).rejects.toThrow(/morph-eq.*Undefined control sequence \\notAMacro/);
+  });
+});
+
+describe('plain text',()=> {
+  it('shows every character as typed, one glyph each, with no stray backslash',()=> {
+    for(const text of ['16° takes 0.37% longer','a_b c&d e#f g^h i~j','{k} $5 x\\y']) expect(layoutLatex(textTex(text)).paths.length).toBe(text.replace(/\s/g,'').length);
   });
 });
