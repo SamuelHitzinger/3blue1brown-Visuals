@@ -87,9 +87,8 @@ function wrapTwoLines(tokens: string[], maxLine = MAX_LINE_CHARS): string[] | nu
     const right = tokens.slice(k).join(' ');
     if (left.length <= maxLine && right.length <= maxLine) {
       const imbalance = Math.abs(left.length - right.length);
-      // Slight preference for breaking right after clause or sentence punctuation.
-      const punctBonus = /[,;:.!?—–]["'”’)\]]*$/.test(tokens[k - 1]!) ? -6 : 0;
-      const score = imbalance + punctBonus;
+      // Prefer breaking after clause or sentence punctuation, and never after a word that opens a phrase.
+      const score = imbalance + [-6, -6, 0, 8][breakCost(tokens, k)]!;
       if (score < bestScore) {
         bestScore = score;
         bestSplit = k;
@@ -104,6 +103,23 @@ function wrapTwoLines(tokens: string[], maxLine = MAX_LINE_CHARS): string[] | nu
 }
 
 const SENTENCE_END_TOKEN = /[.!?…]["'”’)\]]*$/;
+const CLAUSE_END_TOKEN = /[,;:—–]["'”’)\]]*$/;
+/** Words a cue should not end on: the phrase they open continues on the next cue. */
+const WEAK_END = new Set([
+  'a', 'an', 'the', 'of', 'to', 'in', 'on', 'at', 'by', 'for', 'from', 'with', 'into', 'onto', 'over', 'under',
+  'and', 'or', 'but', 'nor', 'so', 'as', 'than', 'that', 'which', 'who', 'its', 'their', 'his', 'her', 'our',
+  'your', 'my', 'this', 'these', 'those', 'is', 'are', 'was', 'were', 'be', 'if', 'when', 'where', 'while',
+  'no', 'not', 'each', 'every', 'per',
+]);
+
+/** Cost of ending a cue after `tokens[k - 1]`: sentence end best, clause punctuation next, a function word worst. */
+function breakCost(tokens: string[], k: number): 0 | 1 | 2 | 3 {
+  const last = tokens[k - 1]!;
+  if (SENTENCE_END_TOKEN.test(last)) return 0;
+  if (CLAUSE_END_TOKEN.test(last)) return 1;
+  if (WEAK_END.has(last.toLowerCase().replace(/[^\p{L}']/gu, ''))) return 3;
+  return 2;
+}
 
 /**
  * Split beats into caption cues of at most ~42 chars per line and max 2 lines, breaking at word boundaries.
@@ -131,22 +147,35 @@ export function buildCues(
         j++;
       }
 
-      // If more words remain in this beat, prefer breaking cleanly at a sentence boundary in the latter half.
+      // If more words remain in this beat, break at the best phrase boundary in the latter part of the slice:
+      // a sentence end, else clause punctuation, else any word that does not open a phrase.
       if (j < words.length && j - i >= 2) {
-        const minSplit = i + Math.max(1, Math.floor((j - i) * 0.4));
-        for (let k = j; k >= minSplit; k--) {
-          if (SENTENCE_END_TOKEN.test(tokens[k - 1]!)) {
-            j = k;
-            break;
-          }
+        const span = j - i;
+        const floors = [0.4, 0.5, 0.6];
+        let best = j;
+        for (let cost = 0; cost <= 2; cost++) {
+          const minSplit = i + Math.max(1, Math.floor(span * floors[cost]!));
+          const k = [...Array(j - minSplit + 1).keys()].map(d => j - d).find(k => breakCost(tokens, k) <= cost);
+          if (k !== undefined) { best = k; break; }
         }
+        j = best;
       }
 
-      // Never strand one or two words of a beat on a cue of their own: split the rest in balanced halves instead.
+      // Never strand one or two words of a beat on a cue of their own: split the rest near the middle instead,
+      // at the best phrase boundary there.
       const rest = words.length - j;
       if (rest > 0 && rest < 3) {
-        const k = i + Math.ceil((words.length - i) / 2);
-        if (k > i && k < j && wrapTwoLines(tokens.slice(k)) !== null) j = k;
+        const total = words.length - i;
+        let bestK = -1;
+        let bestScore = Infinity;
+        for (let k = i + 1; k < words.length; k++) {
+          const minSide = total >= 6 ? 3 : 2;
+          if (k - i < minSide || words.length - k < minSide) continue;
+          if (wrapTwoLines(tokens.slice(i, k)) === null || wrapTwoLines(tokens.slice(k)) === null) continue;
+          const score = Math.abs((k - i) / total - 0.5) * 10 + breakCost(tokens, k) * 1.5;
+          if (score < bestScore) { bestScore = score; bestK = k; }
+        }
+        if (bestK > 0) j = bestK;
       }
 
       const lines = wrapTwoLines(tokens.slice(i, j)) ?? [tokens.slice(i, j).join(' ')];

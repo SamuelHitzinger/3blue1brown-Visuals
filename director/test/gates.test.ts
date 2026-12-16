@@ -210,6 +210,23 @@ describe('second review round (Neon, Opus, playback)', () => {
     for (const c of audio.captions) expect(c.text.split(/\s+/).length).toBeGreaterThanOrEqual(3);
   });
 
+  it('caption cues break at phrase boundaries, never after a function word', async () => {
+    const says = [
+      'Twice the arc means nearly twice the offset, so nearly twice the downhill acceleration.',
+      'From rest, that gives nearly twice the speed and distance in the same time, which is what we see on the screen here.',
+      'The ribosome reads the next codon on the messenger strand and waits for a matching transfer molecule to arrive with its amino acid.',
+    ];
+    for (const say of says) {
+      const audio = await narrateScene({ sceneId: 's', beats: [{ id: 'b1', say, pauseAfter: 0 }], leadIn: 0.5, tail: 0.5, mode: 'captions', cacheDir: tmpdir(), outDir: tmpdir() });
+      const cues = audio.captions.map(c => c.text.replace(/\n/g, ' '));
+      expect(cues.join(' ')).toBe(say);
+      for (const c of cues.slice(0, -1)) expect(c).not.toMatch(/\b(the|a|an|of|to|and|with|its|on)$/i);
+      for (const c of audio.captions) for (const line of c.text.split('\n')) expect(line.length).toBeLessThanOrEqual(42);
+    }
+    const first = await narrateScene({ sceneId: 's', beats: [{ id: 'b1', say: says[0], pauseAfter: 0 }], leadIn: 0.5, tail: 0.5, mode: 'captions', cacheDir: tmpdir(), outDir: tmpdir() });
+    expect(first.captions[0].text.replace(/\n/g, ' ')).toBe('Twice the arc means nearly twice the offset,');
+  });
+
   it('the title card leaves out a question that points at a picture and fits long titles', async () => {
     const { titleCard } = await import('../src/film.ts');
     expect(titleCard({ title: 'Sine', question: 'Here, how fast does the height change?' })).not.toContain('question');
