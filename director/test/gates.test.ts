@@ -280,6 +280,8 @@ describe('word anchors', () => {
     expect(checkTime('b2@newton+0.2', 'x', ctx)).toBe('b2@newton+0.2'); // a possessive matches its noun
     expect(() => checkTime('b2@cosine', 'x', ctx)).toThrow(/not a word of b2/);
     expect(parseAnchor('b2@two-1')).toMatchObject({ beat: 'b2', word: 'two', offset: -1 });
+    expect(parseAnchor('b2@Sixty-four+0.5')).toMatchObject({ beat: 'b2', word: 'Sixty-four', offset: 0.5 });
+    expect(checkTime('b2@well-known', 'x', { ...ctx, says: new Map([['b2', 'A well-known result.']]) })).toBe('b2@well-known');
   });
   it('resolves to the spoken word, the same in the plan and in the scene prelude', () => {
     const map = new Map([['b2', b]]);

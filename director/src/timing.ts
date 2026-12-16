@@ -29,7 +29,7 @@ export const CAPTION_BAND = 0.18;
 export const BEAT_ID = /^[a-z][a-z0-9]{0,15}$/;
 /** The one anchor grammar: validation, resolution and the sandbox prelude all use this source. */
 // Groups: 1 start|end, 2 beat id, 3 ".end", 4 spoken word (no hyphen, so "b2@two-1" is an offset), 5 sign, 6 seconds.
-const ANCHOR_SOURCE = String.raw`^(?:(start|end)|([a-z][a-z0-9]{0,15})(?:(\.end)|@([\p{L}\p{N}][\p{L}\p{N}\p{M}'’]*(?:[.,]\p{N}+)*))?)\s*(?:([+-])\s*(\d+(?:\.\d+)?))?$`;
+const ANCHOR_SOURCE = String.raw`^(?:(start|end)|([a-z][a-z0-9]{0,15})(?:(\.end)|@([\p{L}\p{N}][\p{L}\p{N}\p{M}'’]*(?:[.,]\p{N}+|-\p{L}[\p{L}\p{N}\p{M}'’]*)*))?)\s*(?:([+-])\s*(\d+(?:\.\d+)?))?$`;
 const ANCHOR = new RegExp(ANCHOR_SOURCE, 'u');
 /** One word normalisation for plans, resolution and the prelude: case, curly apostrophes and edge punctuation ignored. */
 // A possessive matches its noun: "b2@height" finds "height’s".
