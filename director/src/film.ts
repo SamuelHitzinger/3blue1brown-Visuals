@@ -524,8 +524,9 @@ export async function assemble(clips: Clip[], out: string, opts: { ffmpeg: strin
       ...(opts.narration === 'voice' && pendingSrt ? ['-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng'] : []),
       '-movflags', '+faststart', resolve(out)], { maxBuffer: 16 << 20, cwd: pendingSrt ? dirname(pendingSrt) : undefined });
   } catch (error) { if (pendingSrt) await rm(pendingSrt, { force: true }); throw error; }
+  // The joined narration is an intermediate: the film carries the levelled audio, the scenes keep their own WAVs.
+  finally { if (audioInput) await rm(audioInput, { force: true }); }
   if (pendingSrt) await rename(pendingSrt, opts.subtitles!);
-  if (audioInput) await rename(audioInput, `${audioInput}.done`).catch(() => {});
   return seconds(total);
 }
 

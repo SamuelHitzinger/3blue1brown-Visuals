@@ -41,10 +41,15 @@ topic ─► plan: script beats + visual plan ─► editor (≤ 3 revisions, fa
 3. **Narration** (`narration/`). `voice`: ElevenLabs per beat (`with-timestamps`, PCM 24 kHz, neighbouring text
    for prosody), word times from the character alignment, cached per beat in `~/.cache/film-narration`
    (`FILM_NARRATION_CACHE`), never retried after a request was sent; a run reuses its own `audio/` while the
-   script and voice are unchanged. `captions`: the same timing from a reading
-   clock, no audio. `none`: a labels-only film on numeric times.
-4. **Resolve** (`timing.ts`). Beat anchors become seconds; the scene's length is its narration (0.8 s lead-in,
-   beats and pauses, 1.2 s tail). Scene sources get a read-only `__narration` object on their first line
+   script and voice are unchanged. The voice reads a respelled copy where it mispronounces a word ("co-sign",
+   "gwah-neen"; `narration/pronunciation.ts`), one word for one word, so captions and timings keep the script.
+   Each beat's audio ends where the voice falls quiet after its last word, and an inhale before its first word is
+   silenced. Captions break at sentence ends, then commas, never after "the / of / how / between"; a question stays
+   up through its thinking pause. `captions`: the same timing from a reading clock, no audio. `none`: a
+   labels-only film on numeric times.
+4. **Resolve** (`timing.ts`). Beat anchors become seconds — a beat's start (`"b2"`), its end (`"b2.end"`) or the
+   moment a word is spoken (`"b2@tangent"`), each with an optional offset; the scene's length is its narration (0.8 s
+   lead-in, beats and pauses, and a closing hold of at least 1.2 s that the last pause counts toward). Scene sources get a read-only `__narration` object on their first line
    (`__narration.at('b3')`, `__narration.word('b3', 'tangent')`) so the picture is timed to the words.
 5. **Author** (`author.ts`). A session writes the scene through host tools on immutable candidates — `compile`,
    `edit`, `check`, `look`, `docs`, `dispute`, `submit`. Submission is gated: it compiles, creates every planned
@@ -59,7 +64,8 @@ topic ─► plan: script beats + visual plan ─► editor (≤ 3 revisions, fa
    author.
 7. **Assemble** (`film.ts`). Clips are cut to exact frame counts and joined end to end; `fade` boundaries dip
    through the background inside the scenes' silent lead-in and tail. One edit list places the audio
-   (sample-exact) and the subtitles: soft track + `film.srt` for voice, burned in for captions.
+   (sample-exact) and the subtitles: soft track + `film.srt` for voice, burned in for captions. The narration is
+   brought to −16 LUFS (measured as dual mono) by one constant gain and a true-peak limiter at −1.5 dBTP.
 
 **Looks.** Every kit but `molecular` renders in the flat **schematic** look (slate-navy `#0D1117`, no AO / fog /
 depth of field): `math`, `physics`, `bio-schematic` (cell biology as clear diagrams — see
