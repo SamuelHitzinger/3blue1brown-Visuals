@@ -165,7 +165,7 @@ function resolveSpec(from, spec) {
   }
   let target = posix.normalize(posix.join(posix.dirname(from), spec));
   target = target.replace(/^shared\/animlib\/dist\//, 'shared/animlib/src/');
-  const candidates = [target, target.replace(/\.js$/, '.ts'), target.replace(/\.mjs$/, '.mts'), `${target}.ts`, `${target}/index.ts`, target.replace(/\.js$/, '.d.mts')];
+  const candidates = [target, target.replace(/\.js$/, '.ts'), target.replace(/\.mjs$/, '.mts'), `${target}.ts`, `${target}.tsx`, target.replace(/\.js$/, '.tsx'), `${target}/index.ts`, target.replace(/\.js$/, '.d.mts')];
   for (const c of candidates) if (trackedSet.has(c)) return c;
   warnings.push(`unresolved import ${spec} in ${from}`);
   return null;

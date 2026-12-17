@@ -1,0 +1,44 @@
+.git
+.github
+**/node_modules
+**/dist
+frontend/site
+**/.env
+**/.env.*
+**/.narration
+**/data
+**/.aha
+**/.pi
+**/auth.json
+**/coverage
+**/*.sqlite*
+**/*.pem
+**/*.key
+**/id_ed25519*
+**/id_rsa*
+**/secrets
+**/.ssh
+**/__pycache__
+
+# Local-only media, archives, film runs and structure files are never build inputs.
+media/
+legacy/
+films/
+structures/library/
+
+# Repository evidence and local tooling are not Docker build inputs.
+# Keep shared/animlib/docs and fixtures: the runtime image uses them.
+docs/
+research/
+scenegen/
+.tmp*/
+.test-tmp/
+out/
+exports/
+**/*.log
+**/*.tsbuildinfo
+**/.venv
+**/venv
+**/.pytest_cache
+.idea/
+.vscode/

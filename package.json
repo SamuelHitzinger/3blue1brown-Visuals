@@ -5,18 +5,28 @@
   "workspaces": [
     "shared/animlib",
     "structures",
-    "director"
+    "director",
+    "backend",
+    "frontend/app"
   ],
   "overrides": {
     "@xmldom/xmldom": "0.9.12"
   },
   "scripts": {
-    "build": "npm run build -w animlib",
-    "typecheck": "npm run typecheck -w animlib && npm run typecheck -w @molfilm/structures && npm run typecheck -w @molfilm/director",
-    "test": "npm test -w animlib && npm test -w @molfilm/structures && npm test -w @molfilm/director",
+    "build": "npm run build -w animlib && npm run build:preview -w @aha/backend && npm run build -w aha",
+    "typecheck": "npm run typecheck -w animlib && npm run typecheck -w @molfilm/structures && npm run typecheck -w @molfilm/director && npm run typecheck -w @aha/backend && npm run typecheck -w aha",
+    "test": "npm test -w animlib && npm test -w @molfilm/structures && npm test -w @molfilm/director && npm test -w @aha/backend && npm test -w aha && bun test scripts/scene-insertion-integration.test.ts",
     "check": "npm run build && npm run typecheck && npm test",
-    "structure": "npm run fetch -w @molfilm/structures --",
     "film": "node director/src/cli.ts",
+    "structure": "npm run fetch -w @molfilm/structures --",
+    "dev": "npm run build && npm run dev -w @aha/backend",
+    "start": "npm run build && npm run start -w @aha/backend",
+    "app:dev": "npm run dev -w aha",
+    "agents:login": "npm run agents:login -w @aha/backend",
+    "agents:status": "npm run agents:status -w @aha/backend",
+    "agents:check": "npm run agents:check -w @aha/backend",
+    "agents:logout": "npm run agents:logout -w @aha/backend",
+    "agents:thumbnails": "npm run agents:thumbnails -w @aha/backend --",
     "map": "node docs/repo-map/build.mjs"
   },
   "devDependencies": {

@@ -21,8 +21,8 @@ What was carried over from the team repository:
 
 | Branch | Contents |
 | --- | --- |
-| `main` | **Current work.** The unified pipeline: director (topic in, narrated film out), animlib engine, molecular kit. Moved up from `unified-pipeline` on 2026-12-16 |
-| `archive/aha-app` | The Aha! learning app (web app, lesson generation, narration, CI) as `main` held it before 2026-12-16 |
+| `main` | **Current work.** The film pipeline (director: topic in, narrated film out), the Aha! website (backend + frontend/app, Docker release, CI) and the animlib engine they share. Moved up from `unified-pipeline` on 2026-12-16; the website was brought back on 2026-12-17 |
+| `archive/aha-app` | The website's own line of history, as `main` held it before 2026-12-16 (its code is on `main` again) |
 | `archive/reference-film` | The hand-made WEHI reconstruction (`film/`: 8 shots, shot order, render script), removed from `main` on 2026-12-16 |
 | `archive/codex/*` | Earlier unmerged feature branches (animlib studio integration, lecture visual catalog, animation authoring efficiency), renamed from `codex/*` on 2026-12-16 |
 | `archive/explanation-studio` | The first, Manim-based pipeline ("Explanation Video Skill", 2026-10-06 to 10-10), an unrelated history |

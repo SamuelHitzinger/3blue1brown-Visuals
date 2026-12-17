@@ -1,4 +1,10 @@
-# Explanatory film generator
+# Explanatory film generator and the Aha! website
+
+Two apps on one animation engine (`shared/animlib`):
+
+- **The film generator** (`director/`): topic in, narrated film out. Described first, below.
+- **The Aha! website** (`backend/`, `frontend/app/`): course material in, interactive narrated lessons in the
+  browser. See [The website](#the-website-aha) below.
 
 Topic in, film out: one pipeline plans, narrates, animates, checks, reviews and renders short explanatory films
 for any field — mathematics, physics, cell and molecular biology. Visuals carry the reasoning (in the spirit of
@@ -78,6 +84,29 @@ earlier exports are renamed aside and `manifest.json` records each revision.
 
 SDK: `import { makeFilm } from './director/src/film.ts'` — `makeFilm({ topic, seconds, narration }, { out, onEvent })`.
 
+## The website (Aha!)
+
+Turn course material into short, narrated, interactive visual lessons. Upload notes, slides, documents or photos;
+Aha plans the explanation, reviews it, narrates it with ElevenLabs and animates every scene with the same engine.
+Scenes stream into the player as they finish, and you can pause anywhere to ask a follow-up question that becomes a
+new scene. Lessons have draggable objects, sliders and orbitable 3D views; the library keeps, searches and archives
+them.
+
+```sh
+npm ci
+npm run dev                                 # builds everything and serves http://localhost:8080
+VIDEO_GENERATOR=simulated npm run dev       # fixture lessons with a test tone, no AI credentials
+npm run app:dev                             # frontend hot reload (keep npm run dev running)
+```
+
+Real generation needs `backend/.env.local` (copy `backend/.env.example`, add an ElevenLabs key) and
+`npm run agents:login`. The server listens on `127.0.0.1`; set `HOST=0.0.0.0` for other devices. The website's
+backend keeps its own Pi agent packages (1.1.0) next to the director's (1.10.0).
+
+- [Website architecture](docs/website-architecture.md): how a lesson is generated, narrated, delivered and played
+- [Model and narration setup](docs/website-agents.md): credentials, configuration, server login
+- [Deployment](docs/website-deployment.md): CI, Docker release, runtime storage, identity proxy
+
 ## The animation library (`shared/animlib`)
 
 A standalone, installable package (`npm pack` in `shared/animlib`) that any agent drives through the `animlib`
@@ -103,12 +132,16 @@ timeline: every frame is a pure function of time. [API reference](shared/animlib
 |---|---|
 | `director` | The pipeline: plan, editor, narration, author, check, review, render, assemble; CLI and SDK |
 | `shared/animlib` | Engine: sandboxed scene compiler, scheduler, timeline, WebGPU/WebGL2 renderer, kits, checks |
+| `backend` | Website server: Bun, lesson generation (`src/agents`), narration (`src/narration`), prompts |
+| `frontend/app` | Website React app; its build is served from `frontend/site` |
+| `shared/video`, `shared/study-plan.ts` | Request and manifest types shared by the website's backend and frontend |
+| `scripts` | Website release packaging, container smoke tests and deployment; `Dockerfile`, `compose.yaml` |
 | `structures` | wwPDB download and AATM preparation; `library.json` names the director's structure library (`npm run library -w @molfilm/structures` fills `structures/library/`) |
 | `docs` | Pipeline notes and history, reference analysis, research notes, the local package map |
 
-The hand-made WEHI reconstruction (8 shots, `film/`) lives on branch `archive/reference-film`; the Aha! web app on
-`archive/aha-app`.
+The hand-made WEHI reconstruction (8 shots, `film/`) lives on branch `archive/reference-film`. `archive/aha-app`
+keeps the website's own history up to 2026-10-21, when it still had its own `main`.
 
 ```sh
-npm run check       # build, typecheck, tests (animlib, structures, director)
+npm run check       # build, typecheck, tests (animlib, structures, director, website backend + frontend)
 ```

@@ -17,8 +17,10 @@ export const groups = [
     desc: 'wwPDB download and preparation: fetches mmCIF/PDB files from RCSB, parses them with a streaming CIF reader and writes AATM v1 atoms assets (the binary format the molecular renderer loads). Used by the director when the planner fetches a structure, and by scripts/fetch-library.ts, which fills the named structure library (structures/library.json → structures/library/).' },
   { id: 'docs', parent: 'repo', label: 'Docs', kind: 'system', color: '#c9d1d9', hint: [0.85, 0.65],
     desc: 'Repository-level documentation: the pipeline status and design history, the shot-by-shot analysis of the WEHI reference, research notes on seekable molecular motion and the development goals.' },
+  { id: 'web', parent: 'repo', label: 'Aha! website', kind: 'system', color: '#f778ba', hint: [0.85, -0.6],
+    desc: 'Course material in, interactive narrated lessons out: a Bun server (backend/) that plans, reviews, narrates and animates lessons on the same engine, and a React app (frontend/app/) that streams and plays them. Released as one Docker image.' },
   { id: 'workspace', parent: 'repo', label: 'Workspace config', kind: 'system', color: '#8b949e', hint: [-0.1, -0.85],
-    desc: 'npm workspaces root (shared/animlib, structures, director), top-level scripts (`npm run check` = build + typecheck + tests), git configuration and the README.' },
+    desc: 'npm workspaces root (shared/animlib, structures, director, backend, frontend/app), top-level scripts (`npm run check` = build + typecheck + tests), git configuration and the README.' },
   { id: 'external', parent: 'repo', label: 'External systems & libraries', kind: 'external-group', color: '#a5a5a5', hint: [-0.95, -0.05],
     desc: 'Everything outside the repository that the code depends on at runtime: the LLM provider, RCSB, ffmpeg, GPUs, and the npm packages with the biggest architectural role.' },
   { id: 'outputs', parent: 'repo', label: 'Runtime artifacts (git-ignored)', kind: 'artifact-group', color: '#d4b85a', hint: [0.2, 0.95],
@@ -109,6 +111,14 @@ export const groups = [
   { id: 'structures.scripts', parent: 'structures', label: 'Scripts', hint: [-0.7, 0.5], desc: 'CLI entry: `bun scripts/fetch-atoms.ts <pdbId>` (also spawned by the director).' },
   { id: 'structures.tests', parent: 'structures', label: 'Tests', kind: 'tests', hint: [0.7, 0.6], desc: 'bun tests: mmCIF parsing, AATM output, atomic writes.' },
   { id: 'structures.config', parent: 'structures', label: 'Package config', kind: 'config', hint: [0.8, -0.8], desc: 'package.json (bun ≥ 1.4.2) and tsconfig.' },
+  // website
+  { id: 'web.server', parent: 'web', label: 'Server', hint: [-0.6, -0.4], desc: 'Bun HTTP API: uploads and course material, study plans, lesson storage (SQLite), identity, logging, token usage.' },
+  { id: 'web.agents', parent: 'web', label: 'Lesson generation', hint: [0, -0.55], desc: 'backend/src/agents and backend/prompts: storyline, editorial review, visual planning, scene authoring and repair against animlib, visual gate, thumbnails.' },
+  { id: 'web.narration', parent: 'web', label: 'Narration', hint: [0.65, -0.3], desc: 'ElevenLabs speech per lesson, word timing and subtitles.' },
+  { id: 'web.app', parent: 'web', label: 'React app', hint: [0.55, 0.4], desc: 'frontend/app: courses, library, lesson player (animlib Player), follow-up questions; built into frontend/site.' },
+  { id: 'web.shared', parent: 'web', label: 'Shared types', hint: [0, 0.1], desc: 'shared/video and shared/study-plan.ts: request and manifest types used by server and app.' },
+  { id: 'web.deploy', parent: 'web', label: 'Release & deploy', kind: 'config', hint: [-0.6, 0.6], desc: 'Dockerfile, compose.yaml, CI, release packaging, container smoke tests and deployment scripts.' },
+  { id: 'web.tests', parent: 'web', label: 'Tests', kind: 'tests', hint: [0.1, 0.85], desc: 'bun tests for the server, node tests for the app, the scene-insertion integration test.' },
 ];
 
 // ── File placement (first match wins; paths are repo-relative) ─────────────────────────────────────────────
@@ -154,6 +164,11 @@ export const placement = [
   [/^shared\/animlib\/test\//, 'animlib.tests'],
   [/^shared\/animlib\/fixtures\//, 'animlib.fixtures'],
   [/^shared\/animlib\/[^/]+$/, 'animlib.config'],
+  // website
+  [/^backend\/src\/agents\//, 'web.agents'], [/^backend\/prompts\//, 'web.agents'], [/^backend\/src\/narration\//, 'web.narration'],
+  [/^backend\/test\//, 'web.tests'], [/^frontend\/app\/tests\//, 'web.tests'], [/^scripts\/.*\.test\.ts$/, 'web.tests'],
+  [/^backend\//, 'web.server'], [/^frontend\/app\//, 'web.app'], [/^shared\/(video\/|study-plan\.ts$)/, 'web.shared'],
+  [/^(scripts|\.github)\//, 'web.deploy'], [/^(Dockerfile|compose\.yaml|\.dockerignore)$/, 'web.deploy'],
   // structures, docs, root
   [/^structures\/src\//, 'structures.src'], [/^structures\/scripts\//, 'structures.scripts'], [/^structures\/test\//, 'structures.tests'], [/^structures\/[^/]+$/, 'structures.config'],
   [/^docs\/[^/]+\.md$/, 'docs'],
@@ -167,7 +182,7 @@ export const staleHeaders = new Set(['shared/animlib/tools/offline-render.mjs'])
 
 export const fileDescriptions = {
   'README.md': 'Repository overview: how a film is made, the animation library, the layout of the repository.',
-  'package.json': 'npm workspaces root (shared/animlib, structures, director) and the top-level scripts: build, typecheck, test, check, structure, film, and map (runs the older hand-built map builder in docs/repo-map/build.mjs).',
+  'package.json': 'npm workspaces root (shared/animlib, structures, director, backend, frontend/app) and the top-level scripts: build, typecheck, test, check, structure, film, and map (runs the older hand-built map builder in docs/repo-map/build.mjs).',
   'package-lock.json': 'Locked dependency tree for all workspaces.',
   'director/src/film.ts': 'Topic → film (`makeFilm`). Writes a revision manifest, plans (or reuses plan.json), then for each scene: host assertions (legible, cutHolds at every cut) → evaluation contract → reuse or produce the scene (author ⇄ critic, 2 repair rounds by default and configurable with `--repairs`, best attempt ranked lexicographically) → render a title card and every scene that did not fail (accepted and best-effort; failed scenes are skipped) → ffmpeg xfade assembly → film.mp4 when every scene is accepted, otherwise film.draft.mp4; manifest.json, report.json.',
   'director/src/plan.ts': 'The FilmPlan contract and its validator: question, answer, claims, scenes (kit, duration, entities, events, shots, labels, continuity, assertions, structures). Everything authors are checked against.',
@@ -258,7 +273,7 @@ export const fileDescriptions = {
 
 // ── External systems, libraries and runtime artifacts ──────────────────────────────────────────────────────
 export const externals = [
-  { id: 'ext:pi', parent: 'ext.services', label: 'LLM provider (Pi → openai-codex / gpt-6-astra)', kind: 'service', desc: 'The model behind every planner, author and critic session, reached through the Pi login in ~/.pi/agent. Override with FILM_PROVIDER / FILM_MODEL / FILM_THINKING.' },
+  { id: 'ext:pi', parent: 'ext.services', label: 'LLM provider (Pi → openai-codex / gpt-6.3-astra)', kind: 'service', desc: 'The model behind every planner, author and critic session, reached through the Pi login in ~/.pi/agent. Override with FILM_PROVIDER / FILM_MODEL / FILM_THINKING.' },
   { id: 'ext:rcsb', parent: 'ext.services', label: 'RCSB PDB (files.rcsb.org)', kind: 'service', desc: 'Source of every real molecular structure (mmCIF / PDB, CC0).' },
   { id: 'ext:ffmpeg', parent: 'ext.services', label: 'ffmpeg', kind: 'service', desc: 'H.264 encoding of rendered frames and xfade assembly of clips ($FFMPEG or on PATH).' },
   { id: 'ext:dawn', parent: 'ext.services', label: 'Native WebGPU (Dawn)', kind: 'service', desc: 'GPU adapter used offline through the `webgpu` npm package: every film frame is rendered here.' },
