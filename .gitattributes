@@ -5,3 +5,6 @@ shared/animlib/fixtures/**/*.cif -text -whitespace
 
 # Release scripts run in Linux CI/containers and WSL on Windows.
 *.sh text eol=lf
+
+# npm rewrites package bin scripts to LF on install; keep them LF so installs do not dirty the tree.
+director/src/cli.ts text eol=lf
